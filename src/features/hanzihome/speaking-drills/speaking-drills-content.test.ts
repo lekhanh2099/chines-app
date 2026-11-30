@@ -73,4 +73,36 @@ describe("Doubao speaking drills content", () => {
   expect(text).toContain(`[02] B ｜${selection.topic.v1Lines[1]?.zh}`);
   expect(text.endsWith("\n结束对话")).toBe(true);
  });
+
+ it("loads all 13 communication scenarios with named turns and bilingual study text", () => {
+  const [book] = getSpeakingDrillsCatalog();
+  const topics = book.lessons.flatMap((lesson) => lesson.topics);
+
+  for (const { id } of topics) {
+   const selection = getSpeakingDrillSelection(id);
+   const { outline, v1Lines, v2Lines } = selection.topic;
+   const names = v2Lines.slice(0, 2).map((line) => line.role);
+   const reader = buildSpeakingDrillReaderDocument(selection, "v2");
+   const text = buildDoubaoPracticeText(selection, v2Lines);
+
+   expect(new Set(names).size).toBe(2);
+   expect(outline).toContain("Bối cảnh");
+   for (const name of names) {
+    expect(name).toMatch(/^\p{Script=Han}+$/u);
+    expect(outline).toContain(name);
+   }
+   expect(v1Lines.map((line) => line.role)).toEqual(
+    v1Lines.map((_, index) => (index % 2 === 0 ? "A" : "B")),
+   );
+   expect(v2Lines.map((line) => line.role)).toEqual(v2Lines.map((_, index) => names[index % 2]));
+   expect(v2Lines.every((line) => line.pinyin && line.vi)).toBe(true);
+   expect(readerDocumentSchema.safeParse(reader).success).toBe(true);
+   expect(reader.segments.map((segment) => segment.speaker?.label)).toEqual(
+    v2Lines.map((line) => line.role),
+   );
+   expect(text).toContain("[编号] 角色名 ｜台词");
+   expect(text).toContain(`\n开始对话\n[01] ${names[0]} ｜`);
+   expect(text).toContain(`\n[02] ${names[1]} ｜`);
+  }
+ });
 });

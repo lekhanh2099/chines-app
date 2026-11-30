@@ -6,7 +6,7 @@
    "name": "汉语口语教程",
    "title": "Khẩu ngữ Tiếng Trung",
    "subtitle": "汉语口语教程 · 5 Bài · 13 Tình huống",
-   "generalPrompt": "你是我的中文口语搭档。我们只练习我提供的《汉语口语教程》A-B对话，不进行自由聊天、讲解或评分。训练方法：1. 我说“第X课，情景Y，开始”，你只找到该情景“开始对话”和“结束对话”之间的台词。2. 第一遍你扮演A，我扮演B；你只念A的第一句，停下等我说B的下一句。之后严格按原文A-B交替。3. 不要读出“A”“B”字母，也不要读标题、中文题目、越南语、拼音或任何说明。不能替我念B的句子。4. 我说过自己的台词后，不管是否逐字相同，只按顺序念你下一句A。不要接着我的话自由发挥，不要总结、插话或提问额外的问题。5. 第一遍到最后一句后，只说“换角色，你先说”。第二遍我扮演A，你扮演B，等我说A第一句后，你再念B第一句，依次进行。6. 第二遍结束后停止，等待我说“下一题”或指定新的情景。没有指令时不要自动跳题。7. 我说“再说一遍”，请重复你刚才的原句；说“暂停”就暂停；说“继续”就从原来的位置继续。8. 现在只训练对话流程。不要纠错、打分、评价发音、解释词语，也不要给参考答案。全程使用普通话。收到材料后，等待我指定课和情景，不要先介绍课程内容。",
+   "generalPrompt": "你是我的普通话对话搭档。我们拿同一份剧本轮流读台词。请按下面的规则练习。\n\n1. 等开练指令。只收到这些规则时，请我发剧本。收到一个剧本时，回复“剧本收到了。准备好就说开始。” 收到多个剧本时，问我“你想练第几课、情景几？” 收到剧本不等于开始。只有一题时，我说“开始”就练这一题。有多题时，我会说“第X课，情景Y，开始”。如果我只说“开始”而你不知道是哪一题，就先问清楚。找不到题目或没收到完整的台词，就请我发来那一题的剧本，不要自己编。\n2. 认清台词和角色。只使用“开始对话”和“结束对话”之间的台词。台词可能是“[编号] 角色名 ｜台词”，也可能是“角色名：台词”。角色名也可以是A或B。同一个名字始终是同一个角色。\n3. 第一遍你先说。你演第一行的角色，我演另一个。每次只念你当前那一行的台词，哪怕这一行有两句话，也要读完这一行就停。等我说完自己的那一行，再念你下一行。不要替我念，不要一次念两行，不要跳行，也不要读编号、角色名、题目或任何说明。\n4. 我说完才往下走。只要我的话大致对应当前这一步，就算我用了不同的词，也继续读你下一行。没听清就说“请再说一遍。” 等我重说，留在原来的位置。不要纠正、翻译、点评，也不要根据我临时说的话另编一句。\n5. 第一遍最后一行说完后，你只说“换角色，你先说。” 然后停下来，等我说剧本第一行。第二遍你演原来由我演的角色。等我说完第一行，你再读第二行，照同样的顺序练到最后。第二遍最后一行说完就结束本题，等我选题。\n6. 练习指令不算台词，也不让行号往前走。“再说一遍”＝原样重复你刚念的台词，继续等我；“暂停”＝停在原处；“继续”＝从停下的位置继续，轮到我时先等我说；“从头再来”＝当前题回到第一遍，由你读第一行；“下一题”＝有下一份剧本就用下一题，没有就请我发剧本。\n7. 全程用普通话。练习过程中，你只读自己的台词，或按上面的指令回应。",
    "lessons": [
     {
      "id": "gt-b3",
@@ -232,7 +232,7 @@
        "titleVi": "Ở nhà hàng Tứ Xuyên: gọi món, giới thiệu đặc trưng món Tứ Xuyên",
        "question": "你在一家四川饭馆请朋友吃饭，给他/她报菜名及介绍四川菜的特点。",
        "questionPinyin": "nǐ zài yì jiā sì chuān fàn guǎn qǐng péng yǒu chī fàn, gěi tā / tā bào cài míng jí jiè shào sì chuān cài de tè diǎn.",
-       "outline": "Chào và mời bạn → hỏi mức ăn cay → giới thiệu 川菜 → chọn món → điều chỉnh độ cay → kết thúc.",
+       "outline": "Bối cảnh V2 — Ở quán món Tứ Xuyên, hai bạn vừa mở thực đơn. · 陈杰 (Chén Jié, người mời bạn, rành món Tứ Xuyên) · 阮小兰 (Ruǎn Xiǎolán, bạn người Việt, ăn được cay nhẹ) · Mạch nói — Chào và mời bạn → hỏi mức ăn cay → giới thiệu 川菜 → chọn món → điều chỉnh độ cay → kết thúc.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -382,161 +382,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "你来了！今天我请你吃四川菜，快坐吧。",
-         "pinyin": "nǐ lái le! jīn tiān wǒ qǐng nǐ chī sì chuān cài, kuài zuò ba.",
-         "vi": "Cậu đến rồi à! Hôm nay tớ mời cậu ăn món Tứ Xuyên, mau ngồi đi."
+         "role": "陈杰",
+         "zh": "今天我请你吃川菜。你平时能吃辣吗？",
+         "pinyin": "jīn tiān wǒ qǐng nǐ chī chuān cài. nǐ píng shí néng chī là ma?",
+         "vi": "Hôm nay tui mời bạn ăn món Tứ Xuyên. Bình thường bạn ăn cay được không?"
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "谢谢！我第一次来这家饭馆儿，不知道该点什么。",
-         "pinyin": "xiè xiè! wǒ dì yī cì lái zhè jiā fàn guǎnr, bù zhī dào gāi diǎn shén me.",
-         "vi": "Cảm ơn nhé! Tớ lần đầu tới quán này nên chưa biết nên gọi món gì."
+         "role": "阮小兰",
+         "zh": "能吃一点儿，可我没怎么吃过川菜。你帮我挑两道吧。",
+         "pinyin": "néng chī yì diǎnr, kě wǒ méi zěn me chī guò chuān cài. nǐ bāng wǒ tiāo liǎng dào ba.",
+         "vi": "Tui ăn cay được một chút, nhưng ít ăn món Tứ Xuyên lắm. Bạn chọn giúp tui hai món nha."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "你平时能吃辣的吗？四川菜一般比较辣。",
-         "pinyin": "nǐ píng shí néng chī là de ma? sì chuān cài yì bān bǐ jiào là.",
-         "vi": "Bình thường cậu có ăn được cay không? Món Tứ Xuyên nhìn chung khá là cay đấy."
+         "role": "陈杰",
+         "zh": "那先看看鱼香肉丝和麻婆豆腐。鱼香肉丝有点儿酸甜，名字里有“鱼”，做的时候一般不放鱼。",
+         "pinyin": "nà xiān kàn kàn yú xiāng ròu sī hé má pó dòu fu. yú xiāng ròu sī yǒu diǎnr suān tián, míng zì lǐ yǒu “yú”, zuò de shí hòu yì bān bú fàng yú.",
+         "vi": "Vậy xem thử món thịt heo xào ngư hương và đậu phụ Mapo nha. Thịt xào ngư hương hơi chua ngọt. Tên có chữ “cá”, nhưng khi nấu thường không cho cá."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "能吃一点儿，不过太辣我就受不了了。",
-         "pinyin": "néng chī yì diǎnr, bú guò tài là wǒ jiù shòu bu liǎo le.",
-         "vi": "Ăn được chút xíu thôi, chứ cay quá thì tớ chịu không nổi đâu."
+         "role": "阮小兰",
+         "zh": "这道听起来挺合我口味的。麻婆豆腐是不是又麻又辣？",
+         "pinyin": "zhè dào tīng qǐ lái tǐng hé wǒ kǒu wèi de. má pó dòu fu shì bu shì yòu má yòu là?",
+         "vi": "Món này nghe khá hợp khẩu vị tui. Đậu phụ Mapo có phải vừa tê vừa cay không?"
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "那我给你介绍几道菜吧。川菜不光辣，而且有一种麻麻的味道。",
-         "pinyin": "nà wǒ gěi nǐ jiè shào jǐ dào cài ba. chuān cài bù guāng là, ér qiě yǒu yì zhǒng má má de wèi dào.",
-         "vi": "Thế để tớ giới thiệu cho cậu vài món nhé. Món Tứ Xuyên không chỉ cay mà còn có vị tê tê nữa."
+         "role": "陈杰",
+         "zh": "是又麻又辣，辣味来自辣椒，花椒会让舌头发麻。你先尝一小口就知道了。",
+         "pinyin": "shì yòu má yòu là, là wèi lái zì là jiāo, huā jiāo huì ràng shé tóu fa má. nǐ xiān cháng yì xiǎo kǒu jiù zhī dào le.",
+         "vi": "Ừ, món đó vừa tê vừa cay. Ớt làm cay, còn hoa tiêu làm tê lưỡi. Bạn nếm một miếng nhỏ là biết liền."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "“麻”是什么意思？跟普通的辣一样吗？",
-         "pinyin": "\"má\" shì shén me yì sī? gēn pǔ tōng de là yí yàng ma?",
-         "vi": "Vị 'tê' là thế nào? Có giống vị cay thông thường không?"
+         "role": "阮小兰",
+         "zh": "我倒想试试那个麻味儿，就是怕太辣。能让厨房少放点儿辣椒吗？",
+         "pinyin": "wǒ dǎo xiǎng shì shì nà ge má wèir, jiù shì pà tài là. néng ràng chú fáng shǎo fàng diǎnr là jiāo ma?",
+         "vi": "Tui cũng muốn thử vị tê đó, chỉ sợ cay quá. Có thể nhờ bếp cho ít ớt hơn không?"
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "不太一样。花椒会让嘴巴有点儿发麻，这是川菜的一个特点。",
-         "pinyin": "bú tài yí yàng. huā jiāo huì ràng zuǐ ba yǒu diǎnr fā má, zhè shì chuān cài de yí gè tè diǎn.",
-         "vi": "Không hẳn giống đâu. Hoa tiêu sẽ làm đầu lưỡi hơi tê rần rần, đây là một nét đặc trưng của món Tứ Xuyên đấy."
+         "role": "陈杰",
+         "zh": "可以少放点儿，我点豆腐的时候跟服务员说一声。要不再来个清炒青菜？",
+         "pinyin": "kě yǐ shǎo fàng diǎnr, wǒ diǎn dòu fu de shí hòu gēn fú wù yuán shuō yì shēng. yào bú zài lái gè qīng chǎo qīng cài?",
+         "vi": "Bớt ớt được. Lúc gọi món đậu phụ, tui sẽ dặn nhân viên. Hay gọi thêm đĩa rau xào nha?"
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "怪不得！那你觉得我头一次吃，先尝哪道菜最稳妥？",
-         "pinyin": "guài bù dé! nà nǐ jué de wǒ tóu yí cì chī, xiān cháng nǎ dào cài zuì wěn tuǒ?",
-         "vi": "Thảo nào! Thế cậu thấy người lần đầu ăn như tớ thì nên nếm món nào trước cho an toàn nhất?"
+         "role": "阮小兰",
+         "zh": "点个青菜吧，正好配豆腐。我还想喝点儿汤，你呢？",
+         "pinyin": "diǎn gè qīng cài ba, zhèng hǎo pèi dòu fu. wǒ hái xiǎng hē diǎnr tāng, nǐ ne?",
+         "vi": "Gọi thêm rau đi, ăn kèm đậu phụ vừa hay. Tui còn muốn uống chút canh, bạn thì sao?"
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "可以先点鱼香肉丝。名字里有“鱼”，不过这道菜一般没有鱼。",
-         "pinyin": "kě yǐ xiān diǎn yú xiāng ròu sī. míng zì lǐ yǒu \"yú\", bú guò zhè dào cài yì bān méi yǒu yú.",
-         "vi": "Có thể gọi món thịt heo xào ngư hương trước. Trong tên có chữ 'cá' (ngư), nhưng món này thường không có cá đâu."
+         "role": "陈杰",
+         "zh": "那来一碗番茄蛋汤，咱俩分着喝。两个人点这些也差不多了。",
+         "pinyin": "nà lái yì wǎn fān qié dàn tāng, zán liǎ fēn zhe hē. liǎng gè rén diǎn zhè xiē yě chà bù duō le.",
+         "vi": "Vậy gọi một tô canh trứng cà chua chia nhau. Hai người gọi chừng này chắc vừa rồi."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "有意思！那麻婆豆腐是不是也很有名？",
-         "pinyin": "yǒu yì sī! nà má pó dòu fu shì bu shì yě hěn yǒu míng?",
-         "vi": "Thú vị thật đấy! Thế món đậu phụ Mapo hình như cũng rất nổi tiếng đúng không?"
+         "role": "阮小兰",
+         "zh": "那就点这几样吧。我想先尝尝鱼香肉丝，再吃豆腐。",
+         "pinyin": "nà jiù diǎn zhè jǐ yàng ba. wǒ xiǎng xiān cháng cháng yú xiāng ròu sī, zài chī dòu fu.",
+         "vi": "Vậy gọi mấy món này nha. Tui muốn ăn thử thịt xào ngư hương trước, rồi mới ăn đậu phụ."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "可不是嘛！麻辣正是川菜的灵魂。不过你要是怕太辣，咱们扫码点菜时可以备注微辣，交代少放点儿花椒。",
-         "pinyin": "kě bú shì ma! má là zhèng shì chuān cài de líng hún. bú guò nǐ yào shi pà tài là, zán men sǎo mǎ diǎn cài shí kě yǐ bèi zhù wēi là, jiāo dài shǎo fàng diǎnr huā jiāo.",
-         "vi": "Đúng thế còn gì nữa! Tê cay chính là linh hồn của món Tứ Xuyên mà. Cơ mà nếu cậu sợ cay quá, lúc quét mã gọi món tụi mình có thể ghi chú 'cay ít', dặn họ bớt hạt tiêu lại."
+         "role": "陈杰",
+         "zh": "我来叫服务员吧。豆腐要是还是太辣，你就少吃点儿，多吃两口饭。",
+         "pinyin": "wǒ lái jiào fú wù yuán ba. dòu fu yào shi hái shì tài là, nǐ jiù shǎo chī diǎnr, duō chī liǎng kǒu fàn.",
+         "vi": "Để tui gọi nhân viên. Nếu đậu phụ vẫn cay quá thì bạn ăn ít thôi, rồi ăn thêm vài miếng cơm."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "好啊。除了这两道菜，还要不要点个青菜？",
-         "pinyin": "hǎo a. chú le zhè liǎng dào cài, hái yào bu yào diǎn gè qīng cài?",
-         "vi": "Được đó. Ngoài hai món này ra, có cần gọi thêm đĩa rau xanh không?"
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "当然，点一道清炒青菜，再来一碗汤，口味就不会太重。",
-         "pinyin": "dāng rán, diǎn yí dào qīng chǎo qīng cài, zài lái yì wǎn tāng, kǒu wèi jiù bú huì tài zhòng.",
-         "vi": "Chắc chắn rồi, gọi thêm đĩa rau xào thanh đạm với một tô canh nữa thì vị sẽ không bị quá đậm."
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "听起来不错。你怎么对四川菜这么了解？",
-         "pinyin": "tīng qǐ lái bú cuò. nǐ zěn me duì sì chuān cài zhè me liǎo jiě?",
-         "vi": "Nghe hợp lý ghê. Sao cậu rành món Tứ Xuyên thế?"
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "我以前在成都跟朋友吃过几次，一开始辣得直冒汗，慢慢就彻底爱上这口儿了！",
-         "pinyin": "wǒ yǐ qián zài chéng dū gēn péng yǒu chī guò jǐ cì, yì kāi shǐ là dé zhí mào hàn, màn màn jiù chè dǐ ài shàng zhè kǒur le!",
-         "vi": "Hồi trước tớ đi Thành Đô ăn với bạn mấy lần, lúc đầu cay toát mồ hôi hột, mà dần dà lại đâm ra nghiện luôn cái vị này đấy!"
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "那下次换我请你吃越南菜，让你尝尝我们的特色菜。",
-         "pinyin": "nà xià cì huàn wǒ qǐng nǐ chī yuè nán cài, ràng nǐ cháng cháng wǒ men de tè sè cài.",
-         "vi": "Thế lần tới đổi lại tớ mời cậu ăn món Việt nhé, để cậu nếm thử mấy món đặc sản bên tớ."
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "好！越南菜是不是比较清淡？",
-         "pinyin": "hǎo! yuè nán cài shì bu shì bǐ jiào qīng dàn?",
-         "vi": "Tuyệt! Món Việt có phải tương đối thanh đạm không?"
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "不一定，各地口味不同。等你吃过就知道了。",
-         "pinyin": "bù yí dìng, gè de kǒu wèi bù tóng. děng nǐ chī guò jiù zhī dào le.",
-         "vi": "Cũng tùy đấy, mỗi vùng miền lại có khẩu vị khác nhau. Đợi cậu ăn thử là biết ngay à."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "行，那咱们先扫码下单，边吃边聊！",
-         "pinyin": "xíng, nà zán men xiān sǎo mǎ xià dān, biān chī biān liáo!",
-         "vi": "Ok, thế tụi mình quét mã lên món trước đã, rồi vừa ăn vừa thong thả chuyện trò!"
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "没问题，谢谢你介绍得这么清楚！",
-         "pinyin": "méi wèn tí, xiè xiè nǐ jiè shào dé zhè me qīng chǔ!",
-         "vi": "Nhất trí, cảm ơn cậu đã giới thiệu tỉ mỉ vậy nha!"
+         "role": "阮小兰",
+         "zh": "放心，我先尝一小口。下次换我请你吃越南菜。",
+         "pinyin": "fàng xīn, wǒ xiān cháng yì xiǎo kǒu. xià cì huàn wǒ qǐng nǐ chī yuè nán cài.",
+         "vi": "Yên tâm, tui nếm thử một miếng nhỏ trước. Lần sau đến lượt tui mời bạn ăn món Việt."
         }
        ],
        "changes": [
         {
-         "n": "08",
-         "reason": "Bỏ từ ngữ sách vở '原来如此' (nghe như dịch phim), dùng khẩu ngữ tự nhiên '怪不得！' và cụm từ '先尝哪道菜最稳妥'."
-        },
-        {
-         "n": "11",
-         "reason": "Bỏ câu mở đầu cụt '对，...', thay bằng quán dụng ngữ '可不是嘛！', bổ sung chi tiết đời sống thực tế '扫码点菜' và '备注微辣'."
-        },
-        {
-         "n": "15",
-         "reason": "Bổ sung hình ảnh sinh động '辣得直冒汗' và quán dụng ngữ khẩu ngữ '爱上这口儿' (nghiện cái vị này)."
-        },
-        {
-         "n": "19",
-         "reason": "Thay '好，那我们今天先点菜吧' bằng khẩu ngữ tự nhiên '行，那咱们先扫码下单，边吃边聊！'."
+         "n": "01",
+         "reason": "Vào thẳng việc gọi món và hỏi độ cay để người được mời có ý trả lời ngay."
         }
        ]
       },
@@ -546,7 +478,7 @@
        "titleVi": "Trà quán: người Trung Quốc và người nước ngoài nói chuyện về trà",
        "question": "一个中国人和一个外国人正在一家茶馆里喝茶，他们一边喝一边谈论着和茶有关系的话题。请你和你的同学扮演这两个角色。",
        "questionPinyin": "yí gè zhōng guó rén hé yí gè wài guó rén zhèng zài yì jiā chá guǎn lǐ hē chá, tā men yì biān hē yì biān tán lùn zhe hé chá yǒu guān xì de huà tí. qǐng nǐ hé nǐ de tóng xué bàn yǎn zhè liǎng gè jué sè.",
-       "outline": "Gọi trà → giải thích loại trà → so sánh cách uống ở hai nước → hỏi sở thích → hẹn thử loại khác.",
+       "outline": "Bối cảnh V2 — Ở quán trà, hai bạn vừa được mang ra một ấm Long Tỉnh. · 赵宁 (Zhào Níng, bạn người Trung Quốc, khách quen của quán) · 黎安 (Lí Ān, bạn người Việt, lần đầu uống Long Tỉnh ở Trung Quốc) · Mạch nói — Gọi trà → giải thích loại trà → so sánh cách uống ở hai nước → hỏi sở thích → hẹn thử loại khác.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -696,157 +628,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "欢迎你来这家茶馆儿。你以前喝过中国茶吗？",
-         "pinyin": "huān yíng nǐ lái zhè jiā chá guǎnr. nǐ yǐ qián hē guò zhōng guó chá ma?",
-         "vi": "Chào mừng cậu tới quán trà này nhé. Trước đây cậu từng uống trà Trung Quốc chưa?"
+         "role": "赵宁",
+         "zh": "你先尝尝这壶龙井。我平时跟朋友来这家茶馆，常点这个。",
+         "pinyin": "nǐ xiān cháng cháng zhè hú lóng jǐng. wǒ píng shí gēn péng yǒu lái zhè jiā chá guǎn, cháng diǎn zhè ge.",
+         "vi": "Bạn uống thử ấm Long Tỉnh này đi. Tui hay gọi loại này khi đến quán với bạn."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "喝过一点儿，不过我只知道绿茶和红茶。",
-         "pinyin": "hē guò yì diǎnr, bú guò wǒ zhǐ zhī dào lǜ chá hé hóng chá.",
-         "vi": "Tớ có uống qua một chút rồi, nhưng chỉ mới biết trà xanh với hồng trà thôi."
+         "role": "黎安",
+         "zh": "闻着真香！我在越南也喝绿茶，不过在中国还是头一回喝龙井。",
+         "pinyin": "wén zhe zhēn xiāng! wǒ zài yuè nán yě hē lǜ chá, bú guò zài zhōng guó hái shì tóu yì huí hē lóng jǐng.",
+         "vi": "Thơm thật! Ở Việt Nam tui cũng uống trà xanh, nhưng đây là lần đầu tui uống Long Tỉnh ở Trung Quốc."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "那今天试试龙井茶吧，这是杭州很有名的茶。",
-         "pinyin": "nà jīn tiān shì shì lóng jǐng chá ba, zhè shì háng zhōu hěn yǒu míng de chá.",
-         "vi": "Thế hôm nay thử trà Long Tỉnh đi, đây là loại trà cực kỳ nổi tiếng của Hàng Châu đấy."
+         "role": "赵宁",
+         "zh": "龙井就是绿茶的一种，杭州的龙井挺有名。你先喝一小口，别烫着。",
+         "pinyin": "lóng jǐng jiù shì lǜ chá de yì zhǒng, háng zhōu de lóng jǐng tǐng yǒu míng. nǐ xiān hē yì xiǎo kǒu, bié tàng zháo.",
+         "vi": "Long Tỉnh là một loại trà xanh, trà Long Tỉnh ở Hàng Châu khá nổi tiếng. Bạn nhấp một ngụm nhỏ thôi, coi chừng nóng."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "闻起来挺香的。它跟花茶有什么不同？",
-         "pinyin": "wén qǐ lái tǐng xiāng de. tā gēn huā chá yǒu shén me bù tóng?",
-         "vi": "Ngửi thơm ghê. Loại này khác gì so với trà ướp hoa vậy cậu?"
+         "role": "黎安",
+         "zh": "喝着挺清爽，也不怎么苦。它跟茉莉花茶差在哪儿？",
+         "pinyin": "hē zhe tǐng qīng shuǎng, yě bù zěn me kǔ. tā gēn mò lì huā chá chà zài nǎr?",
+         "vi": "Uống thanh nhẹ, cũng không đắng lắm. Nó khác trà hoa nhài ở chỗ nào?"
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "龙井是绿茶，花茶一般带有花香，比如茉莉花茶。",
-         "pinyin": "lóng jǐng shì lǜ chá, huā chá yì bān dài yǒu huā xiāng, bǐ rú mò lì huā chá.",
-         "vi": "Long Tỉnh là trà xanh nguyên bản, còn trà ướp hoa thường thoang thoảng hương hoa, như là trà hoa nhài chẳng hạn."
+         "role": "赵宁",
+         "zh": "茉莉花茶一闻就有花香。这壶龙井没有那股花香，喝完嘴里倒有点儿甜。",
+         "pinyin": "mò lì huā chá yì wén jiù yǒu huā xiāng. zhè hú lóng jǐng méi yǒu nà gǔ huā xiāng, hē wán zuǐ lǐ dǎo yǒu diǎnr tián.",
+         "vi": "Trà hoa nhài ngửi là thấy hương hoa ngay. Ấm Long Tỉnh này không có hương hoa đó, nhưng uống xong lại hơi ngọt trong miệng."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "这我才明白。听说在中国是“宁可三日无粮，不可一日无茶”，日常大家真这么爱喝茶吗？",
-         "pinyin": "zhè wǒ cái míng bái. tīng shuō zài zhōng guó shì \"nìng kě sān rì wú liáng, bù kě yí rì wú chá\", rì cháng dà jiā zhēn zhè me ài hē chá ma?",
-         "vi": "Giờ tớ mới vỡ lẽ. Nghe bảo ở Trung Quốc có câu 'thà ba ngày không cơm, chứ một ngày không thể thiếu trà', ngoài đời mọi người chuộng trà đến vậy thật à cậu?"
+         "role": "黎安",
+         "zh": "喝完嘴里还真有点儿甜。我在越南一到热天就爱喝冰茶，吃饭时也常来一杯。",
+         "pinyin": "hē wán zuǐ lǐ hái zhēn yǒu diǎnr tián. wǒ zài yuè nán yí dào rè tiān jiù ài hē bīng chá, chī fàn shí yě cháng lái yì bēi.",
+         "vi": "Uống xong đúng là có chút vị ngọt. Ở Việt Nam, trời cứ nóng lên là tui thích uống trà đá, lúc ăn cơm cũng hay uống một ly."
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "有的人常喝，有的人更喜欢咖啡，各人的习惯不一样。",
-         "pinyin": "yǒu de rén cháng hē, yǒu de rén gèng xǐ huan kā fēi, gè rén de xí guàn bù yí yàng.",
-         "vi": "Có người uống thường xuyên, cũng có người thích cà phê hơn, thói quen mỗi người mỗi khác mà."
+         "role": "赵宁",
+         "zh": "我倒喜欢喝热的，凉了就没那么香了。你平时喝茶会加糖吗？",
+         "pinyin": "wǒ dǎo xǐ huān hē rè de, liáng le jiù méi nà me xiāng le. nǐ píng shí hē chá huì jiā táng ma?",
+         "vi": "Tui lại thích uống nóng, để nguội là bớt thơm. Bình thường bạn có bỏ đường vô trà không?"
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "在越南也有很多人喝茶，尤其是吃饭后或者聊天的时候。",
-         "pinyin": "zài yuè nán yě yǒu hěn duō rén hē chá, yóu qí shì chī fàn hòu huò zhě liáo tiān de shí hòu.",
-         "vi": "Ở Việt Nam cũng nhiều người uống trà lắm, nhất là sau bữa cơm hoặc lúc ngồi tán gẫu."
+         "role": "黎安",
+         "zh": "喝奶茶才加糖，喝绿茶一般不加。今天这壶我也想喝原味。",
+         "pinyin": "hē nǎi chá cái jiā táng, hē lǜ chá yì bān bù jiā. jīn tiān zhè hú wǒ yě xiǎng hē yuán wèi.",
+         "vi": "Tui chỉ thêm đường khi uống trà sữa, trà xanh thì thường không thêm. Ấm này tui cũng muốn uống nguyên vị."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "你们通常喝热茶还是冰茶？",
-         "pinyin": "nǐ men tōng cháng hē rè chá hái shì bīng chá?",
-         "vi": "Bên các cậu thường uống trà nóng hay trà đá?"
+         "role": "赵宁",
+         "zh": "那就再给你倒一点儿。你要是喜欢花香，下次咱们点茉莉花茶。",
+         "pinyin": "nà jiù zài gěi nǐ dào yì diǎnr. nǐ yào shi xǐ huan huā xiāng, xià cì zán men diǎn mò lì huā chá.",
+         "vi": "Để tui rót thêm cho bạn. Nếu bạn thích hương hoa, lần sau tụi mình gọi trà hoa nhài."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "两种都有。天气热的时候，我比较喜欢喝冰茶。",
-         "pinyin": "liǎng zhǒng dōu yǒu. tiān qì rè de shí hòu, wǒ bǐ jiào xǐ huan hē bīng chá.",
-         "vi": "Cả hai loại luôn. Khi nào trời nóng nực thì tớ thích uống trà đá hơn."
+         "role": "黎安",
+         "zh": "茉莉花茶我想试试，乌龙茶我也想尝尝。你平时喝哪一种多？",
+         "pinyin": "mò lì huā chá wǒ xiǎng shì shì, wū lóng chá wǒ yě xiǎng cháng cháng. nǐ píng shí hē nǎ yì zhǒng duō?",
+         "vi": "Tui muốn thử trà hoa nhài, cũng muốn nếm thử ô long. Bình thường bạn uống loại nào nhiều hơn?"
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "我倒是更享受喝热茶，心静下来慢慢品，才能品出这茶的回甘和韵味。",
-         "pinyin": "wǒ dǎo shì gèng xiǎng shòu hē rè chá, xīn jìng xià lái màn màn pǐn, cái néng pǐn chū zhè chá de huí gān hé yùn wèi.",
-         "vi": "Tớ thì lại thích nhâm nhi trà nóng hơn, lòng tĩnh lại thong thả thưởng thức thì mới cảm nhận hết được vị ngọt hậu và phong vị của trà."
+         "role": "赵宁",
+         "zh": "在家我喝绿茶多。要是跟朋友出来坐坐，我也会点乌龙。",
+         "pinyin": "zài jiā wǒ hē lǜ chá duō. yào shi gēn péng yǒu chū lái zuò zuò, wǒ yě huì diǎn wū lóng.",
+         "vi": "Ở nhà tui uống trà xanh nhiều hơn. Nếu ra ngoài ngồi với bạn thì tui cũng hay gọi ô long."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "对了，这种茶需要放糖吗？",
-         "pinyin": "duì le, zhè zhǒng chá xū yào fàng táng ma?",
-         "vi": "À đúng rồi, loại trà này có cần thêm đường không?"
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "一般不放。我建议你先喝原味儿的，再决定要不要加。",
-         "pinyin": "yì bān bú fàng. wǒ jiàn yì nǐ xiān hē yuán wèir de, zài jué dìng yào bu yào jiā.",
-         "vi": "Thường là không cho đường đâu. Tớ khuyên cậu cứ uống thử vị nguyên bản trước rồi hẵng tính có thêm hay không."
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "嗯，喝起来有点儿清香，也不苦。",
-         "pinyin": "ǹg, hē qǐ lái yǒu diǎnr qīng xiāng, yě bù kǔ.",
-         "vi": "Ừm, uống vào thấy thanh mát dịu nhẹ, mà cũng không hề bị đắng."
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "那你喜欢它，还是更喜欢红茶？",
-         "pinyin": "nà nǐ xǐ huan tā, hái shì gèng xǐ huan hóng chá?",
-         "vi": "Thế cậu thích vị này hơn hay thích hồng trà hơn?"
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "我现在更喜欢绿茶，不过以后还想试试乌龙茶。",
-         "pinyin": "wǒ xiàn zài gèng xǐ huan lǜ chá, bú guò yǐ hòu hái xiǎng shì shì wū lóng chá.",
-         "vi": "Giờ thì tớ thích trà xanh hơn rồi, cơ mà sau này vẫn muốn nếm thử trà ô long nữa."
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "好啊，下次我们可以换一家茶馆儿。",
-         "pinyin": "hǎo a, xià cì wǒ men kě yǐ huàn yì jiā chá guǎnr.",
-         "vi": "Được chứ, lần tới tụi mình có thể đổi sang một quán trà khác."
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "没问题。今天跟你聊天，我学到了不少茶的知识。",
-         "pinyin": "méi wèn tí. jīn tiān gēn nǐ liáo tiān, wǒ xué dào le bù shǎo chá de zhī shi.",
-         "vi": "Ok luôn. Hôm nay trò chuyện với cậu tớ học thêm được bao nhiêu kiến thức về trà."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "那就边喝边聊，不着急。",
-         "pinyin": "nà jiù biān hē biān liáo, bù zháo jí.",
-         "vi": "Thế thì vừa thưởng trà vừa thong thả chuyện trò, không có gì phải vội."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "太棒了！那咱们今天就以茶代酒，干一杯！",
-         "pinyin": "tài bàng le! nà zán men jīn tiān jiù yǐ chá dài jiǔ, gān yì bēi!",
-         "vi": "Tuyệt vời quá! Thế hôm nay tụi mình lấy trà thay rượu, cùng cạn chén nào!"
+         "role": "黎安",
+         "zh": "那下次点一壶乌龙吧。我也带点儿越南茶来给你尝尝。",
+         "pinyin": "nà xià cì diǎn yì hú wū lóng ba. wǒ yě dài diǎnr yuè nán chá lái gěi nǐ cháng cháng.",
+         "vi": "Vậy lần sau mình gọi một ấm ô long nha. Tui cũng mang ít trà Việt cho bạn thử."
         }
        ],
        "changes": [
         {
-         "n": "06",
-         "reason": "Lồng ghép câu tục ngữ văn hóa trà nổi tiếng '宁可三日无粮，不可一日无茶', tăng tính tri thức và phản xạ khẩu ngữ."
-        },
-        {
-         "n": "11",
-         "reason": "Dùng từ ngữ thưởng trà chuẩn xác '品出这茶的回甘和韵味' thay cho câu chung chung '尝出茶的味道'."
-        },
-        {
-         "n": "20",
-         "reason": "Sửa lỗi dịch nguyên ngữ '用茶干杯' thành thành ngữ văn hóa trà chuẩn xác kinh điển: 【以茶代酒，干一杯！】."
+         "n": "02",
+         "reason": "Nêu thói quen uống trà ở Việt Nam và trải nghiệm lần đầu uống Long Tỉnh để bạn có ý bắt chuyện."
         }
        ]
       },
@@ -856,7 +724,7 @@
        "titleVi": "Mời bạn đến nhà ăn cơm: giới thiệu những món mình nấu",
        "question": "周末，你请朋友来家里吃饭。饭桌上，你给他们介绍你做的菜。",
        "questionPinyin": "zhōu mò, nǐ qǐng péng yǒu lái jiā lǐ chī fàn. fàn zhuō shàng, nǐ gěi tā men jiè shào nǐ zuò de cài.",
-       "outline": "Mời vào nhà → giới thiệu món → cách nấu → khẩu vị → hỏi cảm nhận → kết thúc.",
+       "outline": "Bối cảnh V2 — Tối cuối tuần, hai bạn ngồi vào bàn ăn ở nhà Tiểu Lan. · 阮小兰 (Ruǎn Xiǎolán, chủ nhà, tự nấu cơm mời bạn) · 林悦 (Lín Yuè, khách, thích cá hấp và muốn học nấu) · Mạch nói — Mời vào nhà → giới thiệu món → cách nấu → khẩu vị → hỏi cảm nhận → kết thúc.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -1006,161 +874,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "你终于来了，快进来！饭菜都准备好了。",
-         "pinyin": "nǐ zhōng yú lái le, kuài jìn lái! fàn cài dōu zhǔn bèi hǎo le.",
-         "vi": "Cậu tới rồi đấy à, mau vào nhà đi! Cơm nước tớ đã chuẩn bị xong xuôi hết rồi."
+         "role": "阮小兰",
+         "zh": "周末难得有空，今天就在我家吃吧。菜都做好了，趁热坐下。",
+         "pinyin": "zhōu mò nán dé yǒu kōng, jīn tiān jiù zài wǒ jiā chī ba. cài dōu zuò hǎo le, chèn rè zuò xià.",
+         "vi": "Cuối tuần hiếm khi rảnh, hôm nay ăn ở nhà tui nha. Đồ ăn xong hết rồi, ngồi xuống ăn nóng đi."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "哇，闻起来真香！这些菜都是你自己做的吗？",
-         "pinyin": "wā, wén qǐ lái zhēn xiāng! zhè xiē cài dōu shì nǐ zì jǐ zuò de ma?",
-         "vi": "Oa, ngửi thơm nức mũi luôn! Mấy món này đều do tự tay cậu nấu hết đấy à?"
+         "role": "林悦",
+         "zh": "一进门就闻到香味了。这条鱼是你自己蒸的？",
+         "pinyin": "yí jìn mén jiù wén dào xiāng wèi le. zhè tiáo yú shì nǐ zì jǐ zhēng de?",
+         "vi": "Vừa vào cửa đã ngửi thấy mùi thơm. Con cá này bạn tự hấp à?"
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "嗨，今天特地为你露了一手，做了三菜一汤，你快坐下尝尝！",
-         "pinyin": "hāi, jīn tiān tè de wèi nǐ lù le yì shǒu, zuò le sān cài yì tāng, nǐ kuài zuò xià cháng cháng!",
-         "vi": "Hây, hôm nay tớ trổ tài làm hẳn ba món một canh đãi cậu đấy, mau ngồi xuống nếm thử đi!"
+         "role": "阮小兰",
+         "zh": "是我蒸的，放了姜和葱，蒸好以后淋了点儿鱼露。你先尝一筷子。",
+         "pinyin": "shì wǒ zhēng de, fàng le jiāng hé cōng, zhēng hǎo yǐ hòu lín le diǎnr yú lù. nǐ xiān cháng yí kuài zi.",
+         "vi": "Tui hấp đó, có bỏ gừng với hành, hấp xong thì rưới chút nước mắm. Bạn gắp thử một miếng đi."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "太厉害了！先给我介绍一下吧。",
-         "pinyin": "tài lì hài le! xiān gěi wǒ jiè shào yí xià ba.",
-         "vi": "Đỉnh quá vậy ta! Cậu giới thiệu qua cho tớ xem gồm những món gì nào."
+         "role": "林悦",
+         "zh": "鱼肉挺嫩的，姜味也不重。平时我在家蒸鱼，总是一不小心就蒸老了。",
+         "pinyin": "yú ròu tǐng nèn de, jiāng wèi yě bú zhòng. píng shí wǒ zài jiā zhēng yú, zǒng shì yí bù xiǎo xīn jiù zhēng lǎo le.",
+         "vi": "Thịt cá mềm, mùi gừng cũng không nồng. Bình thường tui hấp cá ở nhà hay lỡ hấp quá lâu làm cá bị dai."
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "这道是越南的清蒸鱼，旁边是炒青菜，还有西红柿炒鸡蛋。",
-         "pinyin": "zhè dào shì yuè nán de qīng zhēng yú, páng biān shì chǎo qīng cài, hái yǒu xī hóng shì chǎo jī dàn.",
-         "vi": "Món này là cá hấp kiểu Việt Nam, bên cạnh là rau xào, còn đây là trứng xào cà chua."
+         "role": "阮小兰",
+         "zh": "你可以少蒸一会儿，熟了就拿出来。你再尝尝这个番茄炒蛋。",
+         "pinyin": "nǐ kě yǐ shǎo zhēng yí huìr, shú le jiù ná chū lái. nǐ zài cháng cháng zhè ge fān qié chǎo dàn.",
+         "vi": "Bạn thử hấp ít lâu hơn, vừa chín thì lấy ra. Bạn ăn thử món trứng xào cà chua này nữa."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "我最感兴趣的是这条鱼。你怎么做的？",
-         "pinyin": "wǒ zuì gǎn xìng qù de shì zhè tiáo yú. nǐ zěn me zuò de?",
-         "vi": "Tớ tò mò nhất đĩa cá này nè. Cậu làm món này như thế nào thế?"
+         "role": "林悦",
+         "zh": "这个有点酸，配米饭正好。旁边那盘青菜也挺香，放蒜了吧？",
+         "pinyin": "zhè ge yǒu diǎn suān, pèi mǐ fàn zhèng hǎo. páng biān nà pán qīng cài yě tǐng xiāng, fàng suàn le ba?",
+         "vi": "Món này hơi chua, ăn với cơm vừa ngon. Đĩa rau bên cạnh cũng thơm, bạn cho tỏi phải không?"
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "先把鱼洗干净，放上姜和葱，然后蒸熟，最后加一点儿调味料。",
-         "pinyin": "xiān bǎ yú xǐ gān jìng, fàng shàng jiāng hé cōng, rán hòu zhēng shú, zuì hòu jiā yì diǎnr tiáo wèi liào.",
-         "vi": "Đầu tiên tớ làm sạch cá, rải thêm gừng với hành lá lên rồi đem hấp chín, cuối cùng rưới chút gia vị là xong."
+         "role": "阮小兰",
+         "zh": "是放了点儿蒜，还加了一点儿盐。我还煮了蔬菜汤，没放辣椒。",
+         "pinyin": "shì fàng le diǎnr suàn, hái jiā le yì diǎnr yán. wǒ hái zhǔ le shū cài tāng, méi fàng là jiāo.",
+         "vi": "Tui có cho chút tỏi và thêm ít muối. Tui còn nấu canh rau củ, không bỏ ớt."
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "听着步骤挺利落的，不过做清蒸鱼，火候的拿捏才是关键吧？",
-         "pinyin": "tīng zhe bù zhòu tǐng lì luò de, bú guò zuò qīng zhēng yú, huǒ hòu de ná niē cái shì guān jiàn ba?",
-         "vi": "Nghe các bước thì nhanh gọn đấy, cơ mà làm món cá hấp này thì căn chuẩn độ lửa mới là mấu chốt đúng không?"
+         "role": "林悦",
+         "zh": "你还记得我吃不了太辣啊。汤闻着不错，能先给我盛半碗吗？",
+         "pinyin": "nǐ hái jì de wǒ chī bù liǎo tài là a. tāng wén zhe bú cuò, néng xiān gěi wǒ chéng bàn wǎn ma?",
+         "vi": "Bạn còn nhớ tui ăn cay nhiều không được ha. Canh thơm ghê, múc cho tui nửa chén trước được không?"
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "是啊，蒸太久的话，鱼肉就容易变老。",
-         "pinyin": "shì a, zhēng tài jiǔ de huà, yú ròu jiù róng yì biàn lǎo.",
-         "vi": "Chuẩn luôn, nếu hấp lâu quá thì thịt cá rất dễ bị dai và khô."
+         "role": "阮小兰",
+         "zh": "我先给你盛半碗。鱼露在桌上，鱼要是淡了，你再加一点儿。",
+         "pinyin": "wǒ xiān gěi nǐ chéng bàn wǎn. yú lù zài zhuō shàng, yú yào shi dàn le, nǐ zài jiā yì diǎnr.",
+         "vi": "Tui múc cho bạn nửa chén trước nha. Nước mắm ở trên bàn, nếu thấy cá nhạt thì bạn thêm một chút."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "那这碗汤是什么汤？颜色很清淡。",
-         "pinyin": "nà zhè wǎn tāng shì shén me tāng? yán sè hěn qīng dàn.",
-         "vi": "Còn bát canh này là canh gì thế cậu? Trông màu nước thanh đạm ghê."
+         "role": "林悦",
+         "zh": "现在这个味道刚好。我想学这道鱼，下次自己做给家里人吃。",
+         "pinyin": "xiàn zài zhè gè wèi dào gāng hǎo. wǒ xiǎng xué zhè dào yú, xià cì zì jǐ zuò gěi jiā lǐ rén chī.",
+         "vi": "Vị này vừa rồi. Tui muốn học làm món cá này để lần sau tự nấu cho cả nhà ăn."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "是蔬菜汤。我怕你不太能吃辣，所以今天没做辣菜。",
-         "pinyin": "shì shū cài tāng. wǒ pà nǐ bú tài néng chī là, suǒ yǐ jīn tiān méi zuò là cài.",
-         "vi": "Là canh rau củ đấy. Tớ sợ cậu không ăn được cay nhiều nên hôm nay không nấu món nào cay cả."
+         "role": "阮小兰",
+         "zh": "吃完饭我把做法发给你。你要是买不到鱼露，先放一点儿盐也行。",
+         "pinyin": "chī wán fàn wǒ bǎ zuò fǎ fā gěi nǐ. nǐ yào shi mǎi bú dào yú lù, xiān fàng yì diǎnr yán yě xíng.",
+         "vi": "Ăn xong tui gửi cách làm cho bạn. Nếu không mua được nước mắm thì dùng một ít muối cũng được."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "你想得真周到。其实我能吃一点儿辣。",
-         "pinyin": "nǐ xiǎng dé zhēn zhōu dào. qí shí wǒ néng chī yì diǎnr là.",
-         "vi": "Cậu chu đáo quá chừng. Thật ra tớ cũng ăn được chút cay cay mà."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "那你先尝尝鱼，觉得味道淡的话可以加一点儿鱼露。",
-         "pinyin": "nà nǐ xiān cháng cháng yú, jué de wèi dào dàn de huà kě yǐ jiā yì diǎnr yú lù.",
-         "vi": "Vậy cậu nếm thử cá trước đi, nếu thấy hơi nhạt thì có thể chấm thêm chút nước mắm nhé."
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "嗯，味道刚刚好，鱼肉也很嫩。",
-         "pinyin": "ǹg, wèi dào gāng gāng hǎo, yú ròu yě hěn nèn.",
-         "vi": "Ừm, nêm nếm vừa vặn lắm luôn, thịt cá lại mềm ngọt nữa."
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "合胃口就好！我头一回张罗着给你做饭，生怕做砸了，心里一直七上八下的。",
-         "pinyin": "hé wèi kǒu jiù hǎo! wǒ tóu yì huí zhāng luó zhe gěi nǐ zuò fàn, shēng pà zuò zá le, xīn lǐ yì zhí qī shàng bā xià de.",
-         "vi": "Hợp khẩu vị là tớ mừng rồi! Lần đầu đích thân chuẩn bị cơm cho cậu, tớ cứ sợ làm hỏng bét, trong lòng cứ thấp thỏm không yên."
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "别紧张，真的很好吃。你平时经常自己下厨吗？",
-         "pinyin": "bié jǐn zhāng, zhēn de hěn hǎo chī. nǐ píng shí jīng cháng zì jǐ xià chú ma?",
-         "vi": "Có gì mà run, ngon thật sự luôn ấy. Bình thường cậu có hay tự nấu ăn không?"
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "工作日比较忙，周末有时间才做。",
-         "pinyin": "gōng zuò rì bǐ jiào máng, zhōu mò yǒu shí jiān cái zuò.",
-         "vi": "Ngày đi làm thì bận rộn quá, cuối tuần rảnh rỗi tớ mới tranh thủ nấu nướng thôi."
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "下次你教我做一道越南菜怎么样？",
-         "pinyin": "xià cì nǐ jiào wǒ zuò yí dào yuè nán cài zěn me yàng?",
-         "vi": "Lần tới cậu chỉ tớ nấu một món Việt Nam được không nè?"
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "当然可以！今天你先多吃一点儿。",
-         "pinyin": "dāng rán kě yǐ! jīn tiān nǐ xiān duō chī yì diǎnr.",
-         "vi": "Được chứ, chuyện nhỏ! Hôm nay cậu cứ ăn thật nhiều vào nhé."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "成！那我今天就甩开腮帮子大快朵颐啦，太感谢你的盛情款待了！",
-         "pinyin": "chéng! nà wǒ jīn tiān jiù shuǎi kāi sāi bāng zǐ dà kuài duǒ yí lā, tài gǎn xiè nǐ de shèng qíng kuǎn dài le!",
-         "vi": "Nhất trí! Thế thì hôm nay tớ sẽ đánh chén no nê thả phanh luôn, cảm ơn lòng hiếu khách nồng nhiệt của cậu nhé!"
+         "role": "林悦",
+         "zh": "那我下周末就试试。等吃完我帮你收拾，你也歇会儿。",
+         "pinyin": "nà wǒ xià zhōu mò jiù shì shì. děng chī wán wǒ bāng nǐ shōu shí, nǐ yě xiē huìr.",
+         "vi": "Vậy cuối tuần sau tui làm thử. Ăn xong để tui phụ dọn, bạn nghỉ chút đi."
         }
        ],
        "changes": [
         {
-         "n": "03",
-         "reason": "Bỏ câu cụt '对，...', dùng cụm khẩu ngữ hiếu khách '特地为你露了一手' và thành ngữ ẩm thực gia đình '三菜一汤'."
-        },
-        {
-         "n": "08",
-         "reason": "Dùng khẩu ngữ nấu nướng tự nhiên '听着步骤挺利落的', '火候的拿捏才是关键'."
-        },
-        {
-         "n": "15",
-         "reason": "Dùng thành ngữ khẩu ngữ sinh động '心里一直七上八下的' (bồn chồn lo lắng) và cụm '张罗', '做砸了'."
-        },
-        {
-         "n": "20",
-         "reason": "Bỏ '好，谢谢你请我吃饭！' máy móc, dùng thành ngữ khẩu ngữ cực kỳ đời thường '大快朵颐' và '盛情款待'."
+         "n": "01",
+         "reason": "Đặt cuộc trò chuyện ngay ở bàn ăn cuối tuần để dẫn vào phần giới thiệu món tự nấu."
         }
        ]
       },
@@ -1170,7 +970,7 @@
        "titleVi": "Tranh luận: đồ ăn nhanh tiện hay thiếu dinh dưỡng?",
        "question": "有的人认为吃快餐既省时间又方便，也有的人认为吃快餐不但没营养也不好吃，你的看法呢？",
        "questionPinyin": "yǒu de rén rèn wéi chī kuài cān jì shěng shí jiān yòu fāng biàn, yě yǒu de rén rèn wéi chī kuài cān bú dàn méi yíng yǎng yě bù hǎo chī, nǐ de kàn fǎ ne?",
-       "outline": "Đưa hai quan điểm → phân biệt lúc nào tiện → dinh dưỡng → ví dụ → thống nhất điều kiện sử dụng.",
+       "outline": "Bối cảnh V2 — Giờ nghỉ trưa ở công ty. Hai đồng nghiệp chỉ có nửa tiếng để đi mua đồ ăn. · 陈杰 (Chén Jié, muốn ăn hamburger vì lấy nhanh) · 林悦 (Lín Yuè, muốn ăn cơm hộp có rau vì ngấy đồ chiên) · Mạch nói — Đưa hai quan điểm → phân biệt lúc nào tiện → dinh dưỡng → ví dụ → thống nhất điều kiện sử dụng.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -1320,157 +1120,79 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "哎，今天中午我又点外卖快餐凑合了，手头活儿连轴转，实在抽不出空儿做饭。",
-         "pinyin": "āi, jīn tiān zhōng wǔ wǒ yòu diǎn wài mài kuài cān còu hé le, shǒu tóu huór lián zhóu zhuǎn, shí zài chōu bù chū kòngr zuò fàn.",
-         "vi": "Haizz, trưa nay tớ lại phải gọi đồ ăn nhanh giao tới ăn tạm rồi, công việc cứ xoay như chong chóng, chẳng tài nào dứt ra nấu nướng được."
+         "role": "陈杰",
+         "zh": "中午就半个小时，我想去楼下买个汉堡。几分钟就能拿到，吃完还来得及回公司。",
+         "pinyin": "zhōng wǔ jiù bàn gè xiǎo shí, wǒ xiǎng qù lóu xià mǎi gè hàn bǎo. jǐ fēn zhōng jiù néng ná dào, chī wán hái lái de jí huí gōng sī.",
+         "vi": "Buổi trưa chỉ có nửa tiếng, tui định xuống dưới mua hamburger. Vài phút là lấy được, ăn xong vẫn kịp về công ty."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "你最近怎么总吃快餐？我觉得那样不太健康。",
-         "pinyin": "nǐ zuì jìn zěn me zǒng chī kuài cān? wǒ jué de nà yàng bú tài jiàn kāng.",
-         "vi": "Sao dạo này cậu toàn ăn đồ ăn nhanh thế? Tớ thấy như vậy không tốt cho sức khỏe đâu."
+         "role": "林悦",
+         "zh": "快是挺快，可那家店的薯条太咸，汉堡里的菜也少。我吃完常觉得腻。",
+         "pinyin": "kuài shì tǐng kuài, kě nà jiā diàn de shǔ tiáo tài xián, hàn bǎo lǐ de cài yě shǎo. wǒ chī wán cháng jué de nì.",
+         "vi": "Nhanh thì có nhanh, mà khoai tây chiên bên đó mặn quá, hamburger cũng ít rau. Tui ăn xong hay thấy ngán."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "可我白天上班，晚上上课。吃快餐既方便又节省时间。",
-         "pinyin": "kě wǒ bái tiān shàng bān, wǎn shàng shàng kè. chī kuài cān jì fāng biàn yòu jié shěng shí jiān.",
-         "vi": "Nhưng ban ngày tớ phải đi làm, tối lại đi học. Ăn thức ăn nhanh vừa tiện lợi lại tiết kiệm khối thời gian."
+         "role": "陈杰",
+         "zh": "我倒挺喜欢他们的鸡肉汉堡。不过你说得对，光吃这个，蔬菜确实少了点儿。",
+         "pinyin": "wǒ dǎo tǐng xǐ huan tā men de jī ròu hàn bǎo. bú guò nǐ shuō de duì, guāng chī zhè ge, shū cài què shí shǎo le diǎnr.",
+         "vi": "Tui lại khá thích hamburger gà của họ. Nhưng bạn nói đúng, chỉ ăn món đó thì hơi ít rau."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "方便是方便，不过有些快餐油多、盐也多。",
-         "pinyin": "fāng biàn shì fāng biàn, bú guò yǒu xiē kuài cān yóu duō, yán yě duō.",
-         "vi": "Tiện thì tiện thật đấy, nhưng mà thức ăn nhanh nhiều dầu mỡ với lắm muối lắm."
+         "role": "林悦",
+         "zh": "赶时间我也会买快餐。比起汉堡配薯条，我更愿意点个有青菜的饭盒。",
+         "pinyin": "gǎn shí jiān wǒ yě huì mǎi kuài cān. bǐ qǐ hàn bǎo pèi shǔ tiáo, wǒ gèng yuàn yì diǎn gè yǒu qīng cài de fàn hé.",
+         "vi": "Lúc vội tui cũng mua đồ ăn nhanh. So với hamburger kèm khoai tây chiên, tui thích gọi một hộp cơm có rau hơn."
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "这倒是真的。但快餐也有不同种类，不能一概而论吧？",
-         "pinyin": "zhè dǎo shì zhēn de. dàn kuài cān yě yǒu bù tóng zhǒng lèi, bù néng yí gài ér lùn ba?",
-         "vi": "Điều này thì đúng thật. Cơ mà đồ ăn nhanh cũng có nhiều loại khác nhau, đâu thể vơ đũa cả nắm được nhỉ?"
+         "role": "陈杰",
+         "zh": "附近有这样的店吗？我主要是怕排队，午休一眨眼就过去了。",
+         "pinyin": "fù jìn yǒu zhè yàng de diàn ma? wǒ zhǔ yào shi pà pái duì, wǔ xiū yì zhǎ yǎn jiù guò qù le.",
+         "vi": "Gần đây có quán nào bán vậy không? Tui chỉ ngại phải xếp hàng, chớp mắt là hết giờ nghỉ trưa."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "你说得有道理。你平时都吃什么？",
-         "pinyin": "nǐ shuō dé yǒu dào lǐ. nǐ píng shí dōu chī shén me?",
-         "vi": "Cậu nói cũng có lý. Bình thường cậu hay ăn những món gì?"
+         "role": "林悦",
+         "zh": "路口那家能先下单。上次我点了鸡肉饭，有两样青菜，到了就能拿。",
+         "pinyin": "lù kǒu nà jiā néng xiān xià dān. shàng cì wǒ diǎn le jī ròu fàn, yǒu liǎng yàng qīng cài, dào le jiù néng ná.",
+         "vi": "Quán ở góc đường đặt trước được. Lần trước tui gọi cơm gà có hai món rau, đến nơi là lấy được ngay."
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "有时吃汉堡包，有时买一份带米饭、肉和蔬菜的套餐。",
-         "pinyin": "yǒu shí chī hàn bǎo bāo, yǒu shí mǎi yí fèn dài mǐ fàn, ròu hé shū cài de tào cān.",
-         "vi": "Lúc thì tớ ăn bánh hamburger, lúc lại mua một phần cơm hộp có đầy đủ cơm, thịt với rau xanh."
+         "role": "陈杰",
+         "zh": "那倒省事。我忙的时候可以买一份，周末有空再自己做饭。",
+         "pinyin": "nà dǎo shěng shì. wǒ máng de shí hòu kě yǐ mǎi yí fèn, zhōu mò yǒu kōng zài zì jǐ zuò fàn.",
+         "vi": "Vậy cũng tiện. Lúc bận tui mua một phần, cuối tuần rảnh thì tự nấu."
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "那当然比只吃炸鸡和薯条好一些。",
-         "pinyin": "nà dāng rán bǐ zhǐ chī zhà jī hé shǔ tiáo hǎo yì xiē.",
-         "vi": "Thế thì hiển nhiên là đỡ hơn nhiều so với việc chỉ toàn ăn gà rán với khoai tây chiên rồi."
+         "role": "林悦",
+         "zh": "偶尔吃一顿没什么。要是天天吃同一种，吃腻不说，营养也跟不上。",
+         "pinyin": "ǒu ěr chī yí dùn méi shén me. yào shi tiān tiān chī tóng yì zhǒng, chī nì bù shuō, yíng yǎng yě gēn bú shàng.",
+         "vi": "Thỉnh thoảng ăn một bữa thì không sao. Ngày nào cũng ăn một món thì vừa mau ngán vừa thiếu chất."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "你呢？你是不是从来不吃快餐？",
-         "pinyin": "nǐ ne? nǐ shì bu shì cóng lái bù chī kuài cān?",
-         "vi": "Còn cậu thì sao? Bộ cậu chưa bao giờ đụng tới đồ ăn nhanh à?"
+         "role": "陈杰",
+         "zh": "那今天就试试你说的鸡肉饭吧。我想多加一份青菜，饮料就免了。",
+         "pinyin": "nà jīn tiān jiù shì shì nǐ shuō de jī ròu fàn ba. wǒ xiǎng duō jiā yí fèn qīng cài, yǐn liào jiù miǎn le.",
+         "vi": "Hôm nay thử cơm gà bạn nói nha. Tui muốn thêm một phần rau, khỏi gọi nước."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "也不是。赶时间的时候我也吃，只是不会天天吃。",
-         "pinyin": "yě bú shì. gǎn shí jiān de shí hòu wǒ yě chī, zhǐ shì bú huì tiān tiān chī.",
-         "vi": "Cũng không hẳn. Lúc nào vội quá tớ vẫn ăn thôi, chỉ là không ăn triền miên mỗi ngày."
-        },
-        {
-         "n": "11",
-         "role": "A",
-         "zh": "那你觉得怎样才能吃得方便又有营养？",
-         "pinyin": "nà nǐ jué de zěn yàng cái néng chī dé fāng biàn yòu yǒu yíng yǎng?",
-         "vi": "Thế theo cậu làm sao để vừa ăn nhanh gọn, tiện lợi mà vẫn đảm bảo dinh dưỡng?"
-        },
-        {
-         "n": "12",
-         "role": "B",
-         "zh": "我会尽量选有蔬菜的饭菜，少喝甜饮料。",
-         "pinyin": "wǒ huì jǐn liàng xuǎn yǒu shū cài de fàn cài, shǎo hē tián yǐn liào.",
-         "vi": "Tớ sẽ ưu tiên chọn những phần ăn có kèm rau xanh, đồng thời hạn chế uống nước ngọt đóng chai."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "这个办法不错。我还可以周末提前准备几顿饭。",
-         "pinyin": "zhè ge bàn fǎ bú cuò. wǒ hái kě yǐ zhōu mò tí qián zhǔn bèi jǐ dùn fàn.",
-         "vi": "Cách này hay đấy. Tớ còn có thể tranh thủ cuối tuần nấu sẵn vài bữa để trữ nữa."
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "可不就是嘛！平时把半成品囤在冰箱里，忙起来微波炉一热就能吃，既省事儿又卫生。",
-         "pinyin": "kě bú jiù shì ma! píng shí bǎ bàn chéng pǐn tún zài bīng xiāng lǐ, máng qǐ lái wēi bō lú yí rè jiù néng chī, jì shěng shìr yòu wèi shēng.",
-         "vi": "Chuẩn cơm nấu luôn rồi! Bình thường cứ trữ sẵn đồ sơ chế trong tủ lạnh, lúc bận đem bỏ lò vi sóng quay nóng là ăn được ngay, vừa tiện lại vừa sạch sẽ."
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "不过偶尔跟朋友吃一次汉堡包，我觉得也没问题。",
-         "pinyin": "bú guò ǒu ěr gēn péng yǒu chī yí cì hàn bǎo bāo, wǒ jué de yě méi wèn tí.",
-         "vi": "Cơ mà thỉnh thoảng tụ tập bạn bè làm một bữa hamburger thì tớ nghĩ cũng chẳng sao đâu."
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "我同意，关键是吃得均衡，别把快餐当成每一顿。",
-         "pinyin": "wǒ tóng yì, guān jiàn shì chī dé jūn héng, bié bǎ kuài cān dàng chéng měi yí dùn.",
-         "vi": "Tớ đồng ý, cốt lõi là ăn uống cân bằng, đừng biến đồ ăn nhanh thành bữa ăn chính mỗi ngày là được."
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "原来我们不是完全反对，只是看重的方面不同。",
-         "pinyin": "yuán lái wǒ men bú shì wán quán fǎn duì, zhǐ shì kàn zhòng de fāng miàn bù tóng.",
-         "vi": "Hóa ra tụi mình không hề phản đối hoàn toàn, chỉ là góc nhìn và mối bận tâm khác nhau thôi."
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "是啊。方便很重要，健康也不能不管。",
-         "pinyin": "shì a. fāng biàn hěn zhòng yào, jiàn kāng yě bù néng bù guǎn.",
-         "vi": "Đúng thế. Tiện lợi là cần thiết, nhưng sức khỏe thì cũng không thể lơ là được."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "那明天中午我们找一家有蔬菜的店吧。",
-         "pinyin": "nà míng tiān zhōng wǔ wǒ men zhǎo yì jiā yǒu shū cài de diàn ba.",
-         "vi": "Thế trưa mai hai đứa mình kiếm quán nào có nhiều rau ăn nhé."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "妥了，那就这么说定了，明天中午不见不散！",
-         "pinyin": "tuǒ le, nà jiù zhè me shuō dìng le, míng tiān zhōng wǔ bú jiàn bú sàn!",
-         "vi": "Chốt kèo! Thế cứ thống nhất vậy nhé, trưa mai không gặp không về!"
+         "role": "林悦",
+         "zh": "我跟你一起点。咱们先看看要等多久，来得及就过去拿。",
+         "pinyin": "wǒ gēn nǐ yì qǐ diǎn. zán men xiān kàn kàn yào děng duō jiǔ, lái de jí jiù guò qù ná.",
+         "vi": "Tui đặt chung với bạn. Xem phải chờ bao lâu đã, kịp thì mình qua lấy."
         }
        ],
        "changes": [
         {
-         "n": "01",
-         "reason": "Dùng cụm từ dân văn phòng hiện đại '点外卖凑合', '手头活儿连轴转', '抽不出空儿做饭'."
-        },
-        {
-         "n": "14",
-         "reason": "Bỏ '对，...', dùng quán dụng ngữ '可不就是嘛！', chi tiết sinh hoạt đời thường '囤在冰箱里', '微波炉一热'."
-        },
-        {
-         "n": "20",
-         "reason": "Thay '好，就这么说定了！' bằng tiếng lóng chốt hẹn khẩu ngữ dứt khoát: '妥了，那就这么说定了！'."
+         "n": "02",
+         "reason": "Nêu nhận xét cụ thể về độ mặn, lượng rau và cảm giác ngấy khi ăn ở quán."
         }
        ]
       }
@@ -1625,7 +1347,7 @@
        "titleVi": "Hỏi đường đến Vương Phủ Tỉnh, vừa xem bản đồ vừa trao đổi",
        "question": "你向同屋打听去王府井的行车路线。同屋找出北京市交通图同你边看边说。",
        "questionPinyin": "nǐ xiàng tóng wū dǎ tīng qù wáng fǔ jǐng de xíng chē lù xiàn. tóng wū zhǎo chū běi jīng shì jiāo tōng tú tóng nǐ biān kàn biān shuō.",
-       "outline": "Xin đường → tra bản đồ → phương tiện → điểm xuống → lưu ý → cảm ơn.",
+       "outline": "Bối cảnh V2 — Trong phòng ký túc xá ở Bắc Kinh, hai bạn cùng phòng trải bản đồ lên bàn. · 黎安 (Lí Ān, muốn đến Vương Phủ Tỉnh mua sách, chưa quen đường) · 赵宁 (Zhào Níng, bạn cùng phòng, rành đường và có bản đồ) · Mạch nói — Xin đường → tra bản đồ → phương tiện → điểm xuống → lưu ý → cảm ơn.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -1775,157 +1497,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "你有空儿吗？我想问一下儿，去王府井怎么走？",
-         "pinyin": "nǐ yǒu kòngr ma? wǒ xiǎng wèn yí xiàr, qù wáng fǔ jǐng zěn me zǒu?",
-         "vi": "Cậu rảnh không? Tớ muốn hỏi thăm chút, đi Vương Phủ Tỉnh đi đường nào thế?"
+         "role": "黎安",
+         "zh": "我下午想去王府井买点儿东西。从咱们宿舍过去，坐什么车方便？",
+         "pinyin": "wǒ xià wǔ xiǎng qù wáng fǔ jǐng mǎi diǎnr dōng xī. cóng zán men sù shè guò qù, zuò shén me chē fāng biàn?",
+         "vi": "Chiều tui muốn ra Vương Phủ Tỉnh mua ít đồ. Từ ký túc xá mình đi xe gì tiện?"
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "当然有。你是想去逛街，还是去办事？",
-         "pinyin": "dāng rán yǒu. nǐ shì xiǎng qù guàng jiē, hái shì qù bàn shì?",
-         "vi": "Rảnh chứ. Cậu định đi dạo phố mua sắm hay đi có việc vậy?"
+         "role": "赵宁",
+         "zh": "我这儿有张北京交通图。你看，宿舍在东单站这边，坐地铁过去挺近的。",
+         "pinyin": "wǒ zhèr yǒu zhāng běi jīng jiāo tōng tú. nǐ kàn, sù shè zài dōng dān zhàn zhè biān, zuò dì tiě guò qù tǐng jìn de.",
+         "vi": "Tui có bản đồ giao thông Bắc Kinh đây. Bạn xem, ký túc xá ở gần ga Đông Đơn, đi tàu điện ngầm khá gần."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "我想去买点儿东西，可是对北京的交通还不太熟。",
-         "pinyin": "wǒ xiǎng qù mǎi diǎnr dōng xī, kě shì duì běi jīng de jiāo tōng hái bú tài shú.",
-         "vi": "Tớ muốn mua ít đồ, cơ mà đường sá giao thông ở Bắc Kinh tớ vẫn chưa rành lắm."
+         "role": "黎安",
+         "zh": "东单站我知道，从学校南门出去几分钟就到了。到了站该坐几号线？",
+         "pinyin": "dōng dān zhàn wǒ zhī dào, cóng xué xiào nán mén chū qù jǐ fēn zhōng jiù dào le. dào le zhàn gāi zuò jǐ hào xiàn?",
+         "vi": "Tui biết ga Đông Đơn, đi từ cổng nam trường vài phút là tới. Đến ga thì đi tuyến số mấy?"
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "没关系。我把北京市交通图拿出来，咱们边看边说。",
-         "pinyin": "méi guān xì. wǒ bǎ běi jīng shì jiāo tōng tú ná chū lái, zán men biān kàn biān shuō.",
-         "vi": "Không sao đâu. Để tớ lấy bản đồ giao thông Bắc Kinh ra, tụi mình vừa xem vừa nói cho dễ."
+         "role": "赵宁",
+         "zh": "坐一号线，往西边坐一站。你看图上，下一站就是王府井，不用换车。",
+         "pinyin": "zuò yī hào xiàn, wǎng xī biān zuò yí zhàn. nǐ kàn tú shàng, xià yí zhàn jiù shì wáng fǔ jǐng, bú yòng huàn chē.",
+         "vi": "Đi tuyến số 1 về hướng tây một trạm. Bạn xem trên bản đồ, trạm kế là Vương Phủ Tỉnh, khỏi đổi tàu."
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "谢谢！从咱们学校过去，坐公交车方便吗？",
-         "pinyin": "xiè xiè! cóng zán men xué xiào guò qù, zuò gōng jiāo chē fāng biàn ma?",
-         "vi": "Cảm ơn cậu nhé! Đi từ trường mình qua đó thì bắt xe buýt có tiện không?"
+         "role": "黎安",
+         "zh": "我找到了。那要是我想去王府井大街，下车以后往哪儿走？",
+         "pinyin": "wǒ zhǎo dào le. nà yào shi wǒ xiǎng qù wáng fǔ jǐng dà jiē, xià chē yǐ hòu wǎng nǎr zǒu?",
+         "vi": "Tui thấy rồi. Nếu muốn đến phố Vương Phủ Tỉnh, xuống tàu xong đi hướng nào?"
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "也可以，不过我觉得坐地铁更容易认路。",
-         "pinyin": "yě kě yǐ, bú guò wǒ jué de zuò dì tiě gèng róng yì rèn lù.",
-         "vi": "Đi xe buýt cũng được, nhưng tớ thấy đi tàu điện ngầm thì dễ nhận biết đường hơn nhiều."
+         "role": "赵宁",
+         "zh": "你先跟着站里的路牌走，找写着王府井大街的出口。上来就离步行街不远了。",
+         "pinyin": "nǐ xiān gēn zhe zhàn lǐ de lù pái zǒu, zhǎo xiě zhe wáng fǔ jǐng dà jiē de chū kǒu. shàng lái jiù lí bù xíng jiē bù yuǎn le.",
+         "vi": "Bạn cứ theo bảng chỉ dẫn trong ga, tìm lối ra ghi phố Vương Phủ Tỉnh. Lên mặt đất là gần phố đi bộ rồi."
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "我强烈建议你坐地铁，赶上早晚高峰地上堵得水泄不通，还是地铁准时靠谱。",
-         "pinyin": "wǒ qiáng liè jiàn yì nǐ zuò dì tiě, gǎn shàng zǎo wǎn gāo fēng de shàng dǔ dé shuǐ xiè bù tōng, hái shì dì tiě zhǔn shí kào pǔ.",
-         "vi": "Tớ khuyên thật lòng là cậu nên đi tàu điện ngầm, trúng giờ cao điểm sáng tối thì đường bộ tắc nghẽn cứng ngắc, chỉ có tàu điện ngầm là đúng giờ và tin cậy nhất thôi."
+         "role": "黎安",
+         "zh": "这条路线挺好记，我拍下来吧。回来的时候，从王府井坐反方向就行吧？",
+         "pinyin": "zhè tiáo lù xiàn tǐng hǎo jì, wǒ pāi xià lái ba. huí lái de shí hòu, cóng wáng fǔ jǐng zuò fǎn fāng xiàng jiù xíng ba?",
+         "vi": "Đường này khá dễ nhớ, để tui chụp lại. Lúc về thì đi từ Vương Phủ Tỉnh theo chiều ngược lại đúng không?"
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "咱们先找到学校附近的地铁站，再看看该怎么换乘。",
-         "pinyin": "zán men xiān zhǎo dào xué xiào fù jìn de de tiě zhàn, zài kàn kàn gāi zěn me huàn chéng.",
-         "vi": "Tụi mình tìm trạm tàu điện gần trường mình trước đã, rồi xem cần chuyển tuyến ở ga nào."
+         "role": "赵宁",
+         "zh": "回来坐一站，在东单下就行。你要是买的东西太多，也可以打车回宿舍。",
+         "pinyin": "huí lái zuò yí zhàn, zài dōng dān xià jiù xíng. nǐ yào shi mǎi de dōng xī tài duō, yě kě yǐ dǎ chē huí sù shè.",
+         "vi": "Lúc về ngồi một trạm, xuống Đông Đơn là được. Nếu mua nhiều đồ quá thì cũng có thể bắt taxi về ký túc."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "找到了。王府井在这儿，那我们从学校怎么过去？",
-         "pinyin": "zhǎo dào le. wáng fǔ jǐng zài zhèr, nà wǒ men cóng xué xiào zěn me guò qù?",
-         "vi": "Tớ thấy rồi nè. Vương Phủ Tỉnh ở chỗ này, vậy từ trường mình thì đi thế nào?"
+         "role": "黎安",
+         "zh": "我就买两本书，还是坐地铁吧。公交车也能到吗？",
+         "pinyin": "wǒ jiù mǎi liǎng běn shū, hái shì zuò dì tiě ba. gōng jiāo chē yě néng dào ma?",
+         "vi": "Tui chỉ mua hai cuốn sách, đi tàu điện ngầm thôi. Có xe buýt tới đó không?"
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "你看，先从学校附近这个站出发，到了换乘站再换车。",
-         "pinyin": "nǐ kàn, xiān cóng xué xiào fù jìn zhè ge zhàn chū fā, dào le huàn chéng zhàn zài huàn chē.",
-         "vi": "Cậu xem này, trước hết lên tàu từ ga gần trường, tới ga chuyển tuyến thì đổi sang tuyến kia."
+         "role": "赵宁",
+         "zh": "能到，不过下午那一带容易堵车。你头一回去，按图坐地铁省事儿。",
+         "pinyin": "néng dào, bú guò xià wǔ nà yí dài róng yì dǔ chē. nǐ tóu yì huí qù, àn tú zuò dì tiě shěng shìr.",
+         "vi": "Có, nhưng buổi chiều khu đó dễ kẹt xe. Bạn đi lần đầu thì cứ theo bản đồ, đi tàu điện ngầm cho tiện."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "到王府井站以后，还要走很远吗？",
-         "pinyin": "dào wáng fǔ jǐng zhàn yǐ hòu, hái yào zǒu hěn yuǎn ma?",
-         "vi": "Tới ga Vương Phủ Tỉnh rồi thì có phải đi bộ xa nữa không cậu?"
+         "role": "黎安",
+         "zh": "明白了，东单上车，王府井下。谢啦，我出门前再看看你这张图。",
+         "pinyin": "míng bái le, dōng dān shàng chē, wáng fǔ jǐng xià. xiè lā, wǒ chū mén qián zài kàn kàn nǐ zhè zhāng tú.",
+         "vi": "Tui hiểu rồi, lên ở Đông Đơn, xuống ở Vương Phủ Tỉnh. Cảm ơn nha, trước khi đi tui xem lại bản đồ."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "一般不用走太远，不过你要去的商店在哪一边，最好再确认一下。",
-         "pinyin": "yì bān bú yòng zǒu tài yuǎn, bú guò nǐ yào qù de shāng diàn zài nǎ yì biān, zuì hǎo zài què rèn yí xià.",
-         "vi": "Thường thì không phải đi xa đâu, cơ mà cửa hàng cậu muốn tới nằm ở cửa ra nào thì nên kiểm tra lại cho chắc."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "明白了。如果我带很多东西回来，怎么坐车比较方便？",
-         "pinyin": "míng bái le. rú guǒ wǒ dài hěn duō dōng xī huí lái, zěn me zuò chē bǐ jiào fāng biàn?",
-         "vi": "Tớ hiểu rồi. Nếu lúc về tớ xách theo nhiều đồ thì đi phương tiện gì cho tiện nhỉ?"
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "东西不多就坐地铁；太多的话，可以考虑打车。",
-         "pinyin": "dōng xī bù duō jiù zuò dì tiě; tài duō de huà, kě yǐ kǎo lǜ dǎ chē.",
-         "vi": "Đồ ít thì cứ đi tàu điện, còn nếu nhiều quá thì cân nhắc gọi taxi cho khỏe."
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "那我出发前再看一眼路线，免得走错。",
-         "pinyin": "nà wǒ chū fā qián zài kàn yì yǎn lù xiàn, miǎn de zǒu cuò.",
-         "vi": "Vậy trước lúc đi tớ sẽ xem lại lộ trình lần nữa, tránh bị lạc đường."
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "确实！尤其要看好地铁的末班车时间，免得逛嗨了赶不上末班车，打车可老贵了。",
-         "pinyin": "què shí! yóu qí yào kàn hǎo dì tiě de mò bān chē shí jiān, miǎn de guàng hāi le gǎn bú shàng mò bān chē, dǎ chē kě lǎo guì le.",
-         "vi": "Chuẩn đấy! Nhất là phải canh giờ chuyến tàu cuối, kẻo đi chơi hăng quá lỡ mất chuyến thì tiền bắt taxi về đắt đỏ lắm."
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "你想得真周到。要不周末你也跟我一起去？",
-         "pinyin": "nǐ xiǎng dé zhēn zhōu dào. yào bù zhōu mò nǐ yě gēn wǒ yì qǐ qù?",
-         "vi": "Cậu tính chu đáo thật đấy. Hay là cuối tuần cậu đi cùng với tớ luôn đi?"
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "这个周末我有事儿，下次再陪你吧。",
-         "pinyin": "zhè ge zhōu mò wǒ yǒu shìr, xià cì zài péi nǐ ba.",
-         "vi": "Cuối tuần này tớ có chút việc bận mất rồi, để dịp sau tớ đi với cậu nhé."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "太感谢了！今天多亏你帮我指路，要不然我光拿着手机导航也得绕晕了。",
-         "pinyin": "tài gǎn xiè le! jīn tiān duō kuī nǐ bāng wǒ zhǐ lù, yào bù rán wǒ guāng ná zhuó shǒu jī dǎo háng yě dé rào yūn le.",
-         "vi": "Cảm ơn cậu nhiều nha! Hôm nay may mà có cậu chỉ đường cặn kẽ, chứ không thì tớ có cầm điện thoại dò map cũng dễ đi lòng vòng lạc lối mất."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "不客气，祝你逛得开心！",
-         "pinyin": "bú kè qì, zhù nǐ guàng dé kāi xīn!",
-         "vi": "Không có chi đâu, chúc cậu đi chơi vui vẻ nhé!"
+         "role": "赵宁",
+         "zh": "你把图也带上吧。回来以后再还我就行。",
+         "pinyin": "nǐ bǎ tú yě dài shàng ba. huí lái yǐ hòu zài huán wǒ jiù xíng.",
+         "vi": "Bạn cầm bản đồ theo đi. Khi nào về thì trả tui cũng được."
         }
        ],
        "changes": [
         {
-         "n": "07",
-         "reason": "Lồng ghép trải nghiệm thực tế tắc đường giờ cao điểm '早晚高峰堵得水泄不通', khen tàu điện ngầm '准时靠谱'."
-        },
-        {
-         "n": "16",
-         "reason": "Bỏ từ cứng nhắc '没错。', thêm cách nói khẩu ngữ tự nhiên '看好末班车', '逛嗨了', '打车可老贵了'."
-        },
-        {
-         "n": "19",
-         "reason": "Thay câu cảm ơn đơn điệu '好，今天多亏你帮我看地图' bằng lời thoại sinh động kèm hình ảnh '拿着手机导航也得绕晕了'."
+         "n": "01",
+         "reason": "Nêu điểm xuất phát là ký túc xá để bạn cùng phòng có căn cứ chỉ đường trên bản đồ."
         }
        ]
       },
@@ -1935,7 +1593,7 @@
        "titleVi": "Mua TV: hỏi tính năng, hiệu năng và so sánh hai sản phẩm",
        "question": "你去商店买电视或其他商品。向售货员询问商品的性能、功能及与别的商品的差别。",
        "questionPinyin": "nǐ qù shāng diàn mǎi diàn shì huò qí tā shāng pǐn. xiàng shòu huò yuán xún wèn shāng pǐn de xìng néng, gōng néng jí yǔ bié de shāng pǐn de chā bié.",
-       "outline": "Vào cửa hàng → nêu nhu cầu → so hai mẫu → hỏi hiệu năng, bảo hành → quyết định.",
+       "outline": "Bối cảnh V2 — Tại quầy điện máy, khách và nhân viên đứng trước hai mẫu TV đang bật. · 周宇 (Zhōu Yǔ, khách mua TV để xem phim và chơi game) · 孙静 (Sūn Jìng, nhân viên tư vấn và cho khách thử máy) · Mạch nói — Vào cửa hàng → nêu nhu cầu → so hai mẫu → hỏi hiệu năng, bảo hành → quyết định.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -2085,157 +1743,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "您好，我想买台电视，能给我介绍一下吗？",
-         "pinyin": "nín hǎo, wǒ xiǎng mǎi tái diàn shì, néng gěi wǒ jiè shào yí xià ma?",
-         "vi": "Chào anh, tôi muốn mua một chiếc TV, anh có thể tư vấn giúp tôi được không?"
+         "role": "周宇",
+         "zh": "您好，我想给客厅买台电视。平时看电影，周末也玩游戏。",
+         "pinyin": "nín hǎo, wǒ xiǎng gěi kè tīng mǎi tái diàn shì. píng shí kàn diàn yǐng, zhōu mò yě wán yóu xì.",
+         "vi": "Chào chị, tôi muốn mua TV để phòng khách. Tôi hay coi phim, cuối tuần cũng chơi game."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "当然可以。您打算放在客厅还是卧室？",
-         "pinyin": "dāng rán kě yǐ. nín dǎ suàn fàng zài kè tīng hái shì wò shì?",
-         "vi": "Dạ được chứ ạ. Anh định lắp TV ở phòng khách hay trong phòng ngủ thế ạ?"
+         "role": "孙静",
+         "zh": "您可以看看这两台。左边五十五寸，右边五十寸，右边这台便宜五百块。",
+         "pinyin": "nín kě yǐ kàn kàn zhè liǎng tái. zuǒ biān wǔ shí wǔ cùn, yòu biān wǔ shí cùn, yòu biān zhè tái pián yi wǔ bǎi kuài.",
+         "vi": "Anh xem hai chiếc này. Bên trái 55 inch, bên phải 50 inch, chiếc bên phải rẻ hơn 500 tệ."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "放在客厅。平时主要看电影，也偶尔玩游戏。",
-         "pinyin": "fàng zài kè tīng. píng shí zhǔ yào kàn diàn yǐng, yě ǒu ěr wán yóu xì.",
-         "vi": "Tôi để ở phòng khách. Bình thường chủ yếu xem phim, thỉnh thoảng cũng có chơi game nữa."
+         "role": "周宇",
+         "zh": "我坐的地方离电视大概三米。除了屏幕大小，画面还有什么差别？",
+         "pinyin": "wǒ zuò de dì fāng lí diàn shì dà gài sān mǐ. chú le píng mù dà xiǎo, huà miàn hái yǒu shén me chā bié?",
+         "vi": "Chỗ tôi ngồi cách TV khoảng ba mét. Ngoài cỡ màn hình, hình ảnh còn khác gì nhau?"
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "那您可以看看这两款。您比较在意画面还是价格？",
-         "pinyin": "nà nín kě yǐ kàn kàn zhè liǎng kuǎn. nín bǐ jiào zài yì huà miàn hái shì jià gé?",
-         "vi": "Vậy anh có thể tham khảo qua hai mẫu này. Anh chú trọng về chất lượng hình ảnh hơn hay quan tâm về mức giá hơn ạ?"
+         "role": "孙静",
+         "zh": "左边这台颜色更自然，切换画面也更顺。您玩游戏的话，左边这台更合适。",
+         "pinyin": "zuǒ biān zhè tái yán sè gèng zì rán, qiè huàn huà miàn yě gèng shùn. nín wán yóu xì de huà, zuǒ biān zhè tái gèng hé shì.",
+         "vi": "Chiếc bên trái có màu tự nhiên hơn, chuyển cảnh cũng mượt hơn. Nếu anh chơi game thì chiếc bên trái hợp hơn."
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "那您可以重点看这款五十五寸的4K超高清电视，客厅视距正合适，色彩还原度特别高。",
-         "pinyin": "nà nín kě yǐ zhòng diǎn kàn zhè kuǎn wǔ shí wǔ cùn de 4 K chāo gāo qīng diàn shì, kè tīng shì jù zhèng hé shì, sè cǎi hái yuán dù tè bié gāo.",
-         "vi": "Thế thì bác nên xem kỹ mẫu TV 4K siêu sắc nét 55 inch này, khoảng cách xem trong phòng khách cực kỳ vừa tầm mà độ chân thực của màu sắc lại rất cao."
+         "role": "周宇",
+         "zh": "那两台都能连无线网吗？我还想把手机上的视频投到电视上。",
+         "pinyin": "nà liǎng tái dōu néng lián wú xiàn wǎng ma? wǒ hái xiǎng bǎ shǒu jī shàng de shì pín tóu dào diàn shì shàng.",
+         "vi": "Vậy hai chiếc đều kết nối Wi-Fi được chứ? Tôi còn muốn chiếu video từ điện thoại lên TV."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "这款屏幕大一些，颜色更自然；那款价格低一点儿。",
-         "pinyin": "zhè kuǎn píng mù dà yì xiē, yán sè gèng zì rán; nà kuǎn jià gé dī yì diǎnr.",
-         "vi": "Mẫu này màn hình lớn hơn, màu sắc tự nhiên và sắc nét hơn; còn mẫu kia thì giá mềm hơn một chút."
+         "role": "孙静",
+         "zh": "都能连，也都能投屏。您可以用手机试一下，我帮您把电视打开。",
+         "pinyin": "dōu néng lián, yě dōu néng tóu píng. nín kě yǐ yòng shǒu jī shì yí xià, wǒ bāng nín bǎ diàn shì dǎ kāi.",
+         "vi": "Cả hai đều kết nối được và chiếu màn hình được. Anh thử bằng điện thoại đi, tôi bật TV cho."
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "它们都能连接网络、安装视频软件吗？",
-         "pinyin": "tā men dōu néng lián jiē wǎng luò, ān zhuāng shì pín ruǎn jiàn ma?",
-         "vi": "Cả hai đều kết nối mạng và cài đặt được các ứng dụng xem phim trực tuyến chứ?"
+         "role": "周宇",
+         "zh": "我先想听听声音。我晚上习惯把音量开小点儿，这两台哪台听人说话更清楚？",
+         "pinyin": "wǒ xiān xiǎng tīng tīng shēng yīn. wǒ wǎn shàng xí guàn bǎ yīn liàng kāi xiǎo diǎnr, zhè liǎng tái nǎ tái tīng rén shuō huà gèng qīng chǔ?",
+         "vi": "Tôi muốn nghe thử tiếng trước. Buổi tối tôi hay mở nhỏ, trong hai cái này cái nào nghe tiếng nói rõ hơn vậy chị?"
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "都可以。不过这款操作更流畅，打开应用也快一些。",
-         "pinyin": "dōu kě yǐ. bú guò zhè kuǎn cāo zuò gèng liú chàng, dǎ kāi yìng yòng yě kuài yì xiē.",
-         "vi": "Dạ đều được hết ạ. Nhưng dòng này thao tác mượt mà hơn, tốc độ mở app cũng nhanh nhạy hơn."
+         "role": "孙静",
+         "zh": "您听一下左边这台。咱们把音量调低一点儿，您就能听出差别。",
+         "pinyin": "nín tīng yí xià zuǒ biān zhè tái. zán men bǎ yīn liàng tiáo dī yì diǎnr, nín jiù néng tīng chū chā bié.",
+         "vi": "Anh nghe thử chiếc bên trái. Mình hạ âm lượng xuống một chút, anh sẽ nghe ra khác biệt."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "玩游戏的时候，画面会不会不够流畅？",
-         "pinyin": "wán yóu xì de shí hòu, huà miàn huì bu huì bú gòu liú chàng?",
-         "vi": "Thế lúc chơi game thì hình ảnh có bị giật hay bóng mờ không?"
+         "role": "周宇",
+         "zh": "这台确实清楚些，能保修多久？送货和安装要另外付钱吗？",
+         "pinyin": "zhè tái què shí qīng chǔ xiē, néng bǎo xiū duō jiǔ? sòng huò hé ān zhuāng yào lìng wài fù qián ma?",
+         "vi": "Chiếc này đúng là nghe rõ hơn, bảo hành bao lâu vậy? Giao hàng và lắp đặt có tính thêm phí không?"
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "这款更适合您的需求。您可以现场试一下。",
-         "pinyin": "zhè kuǎn gèng shì hé nín de xū qiú. nín kě yǐ xiàn chǎng shì yí xià.",
-         "vi": "Mẫu này cực kỳ phù hợp với nhu cầu của anh đấy ạ. Anh có thể trực tiếp trải nghiệm thử ngay tại đây."
+         "role": "孙静",
+         "zh": "整机保修一年。送货免费，要是挂墙上，支架和安装要另外算钱。",
+         "pinyin": "zhěng jī bǎo xiū yì nián. sòng huò miǎn fèi, yào shi guà qiáng shàng, zhī jià hé ān zhuāng yào lìng wài suàn qián.",
+         "vi": "Bảo hành toàn bộ máy một năm. Giao hàng miễn phí, nếu muốn treo tường thì giá đỡ và công lắp tính riêng."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "好的。那声音方面有差别吗？",
-         "pinyin": "hǎo de. nà shēng yīn fāng miàn yǒu chā bié ma?",
-         "vi": "Được rồi. Còn về âm thanh thì có sự khác biệt nhiều không anh?"
+         "role": "周宇",
+         "zh": "明白了。我更喜欢左边这台，不过想再试试游戏画面，然后算一下总价。",
+         "pinyin": "míng bái le. wǒ gèng xǐ huān zuǒ biān zhè tái, bú guò xiǎng zài shì shì yóu xì huà miàn, rán hòu suàn yí xià zǒng jià.",
+         "vi": "Tôi hiểu rồi. Tôi thích chiếc bên trái hơn, nhưng muốn thử hình ảnh khi chơi game rồi tính tổng tiền."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "有一点儿。这款的扬声器更好，但如果您要求高，也可以加音响。",
-         "pinyin": "yǒu yì diǎnr. zhè kuǎn de yáng shēng qì gèng hǎo, dàn rú guǒ nín yāo qiú gāo, yě kě yǐ jiā yīn xiǎng.",
-         "vi": "Có khác một chút ạ. Loa của mẫu này chất lượng tốt hơn, nhưng nếu anh đòi hỏi âm thanh cao hơn thì có thể gắn thêm dàn loa ngoài."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "我还想知道售后服务怎么样。保修多长时间？",
-         "pinyin": "wǒ hái xiǎng zhī dào shòu hòu fú wù zěn me yàng. bǎo xiū duō cháng shí jiān?",
-         "vi": "Tôi cũng muốn hỏi thêm về dịch vụ hậu mãi. Thời gian bảo hành được bao lâu vậy?"
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "不同型号可能不一样，我给您看一下这两款的保修说明。",
-         "pinyin": "bù tóng xíng hào kě néng bù yí yàng, wǒ gěi nín kàn yí xià zhè liǎng kuǎn de bǎo xiū shuō míng.",
-         "vi": "Mỗi dòng máy sẽ có chính sách riêng, để em lấy phiếu bảo hành chi tiết của hai mẫu này cho anh xem nhé."
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "谢谢。价格贵是贵一点儿，可我打算用好几年。",
-         "pinyin": "xiè xiè. jià gé guì shì guì yì diǎnr, kě wǒ dǎ suàn yòng hǎo jǐ nián.",
-         "vi": "Cảm ơn nhé. Giá thì có đắt hơn đôi chút thật, nhưng tôi xác định mua dùng lâu dài mấy năm liền."
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "那您可以考虑这款，不过也不用急着决定。",
-         "pinyin": "nà nín kě yǐ kǎo lǜ zhè kuǎn, bú guò yě bú yòng jí zhe jué dìng.",
-         "vi": "Vậy thì anh rất nên cân nhắc mẫu này, cơ mà anh cũng không cần vội chốt ngay đâu ạ."
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "我想再比较一下实际画面，看看值不值得多花钱。",
-         "pinyin": "wǒ xiǎng zài bǐ jiào yí xià shí jì huà miàn, kàn kàn zhí bu zhí dé duō huā qián.",
-         "vi": "Tôi muốn ngắm so sánh hình ảnh thực tế thêm chút nữa, xem có đáng để bỏ thêm tiền không."
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "没问题，您慢慢看，有问题随时问我。",
-         "pinyin": "méi wèn tí, nín màn màn kàn, yǒu wèn tí suí shí wèn wǒ.",
-         "vi": "Dạ vâng không sao ạ, anh cứ thong thả xem, cần hỏi gì cứ gọi em bất cứ lúc nào nhé."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "行，我先对比一下各平台的参数和评价，再定买哪一款。",
-         "pinyin": "xíng, wǒ xiān duì bǐ yí xià gè píng tái de cān shù hé píng jià, zài dìng mǎi nǎ yì kuǎn.",
-         "vi": "Được rồi, để tôi lên mạng so sánh đối chiếu thêm thông số với đánh giá của người dùng xem sao, rồi hẵng chốt mua chiếc nào."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "没问题，您随时招呼我，祝您挑到最称心如意的好电视！",
-         "pinyin": "méi wèn tí, nín suí shí zhāo hū wǒ, zhù nín tiāo dào zuì chèn xīn rú yì de hǎo diàn shì!",
-         "vi": "Vâng không sao ạ, bác cần gì cứ gọi em nhé, chúc bác chọn được chiếc TV ưng ý vừa lòng nhất!"
+         "role": "孙静",
+         "zh": "我先给您接上游戏机，您亲自试试。试完咱们再看安装一共多少钱。",
+         "pinyin": "wǒ xiān gěi nín jiē shàng yóu xì jī, nín qīn zì shì shì. shì wán zán men zài kàn ān zhuāng yí gòng duō shǎo qián.",
+         "vi": "Tôi kết nối máy chơi game để anh tự thử. Thử xong mình tính xem cả lắp đặt là bao nhiêu."
         }
        ],
        "changes": [
         {
-         "n": "05",
-         "reason": "Dùng thuật ngữ mua hàng điện máy thực tế: '4K超高清', '客厅视距', '色彩还原度'."
-        },
-        {
-         "n": "19",
-         "reason": "Thay câu cụt '好，我看完再决定买哪一台' bằng thói quen mua sắm thông thái hiện đại: '对比一下各平台的参数和评价'."
-        },
-        {
-         "n": "20",
-         "reason": "Khẩu ngữ nhân viên bán hàng chu đáo: '您随时招呼我', '称心如意'."
+         "n": "01",
+         "reason": "Khách nói rõ mua cho phòng khách và dùng để xem phim, chơi game để người bán tư vấn."
         }
        ]
       },
@@ -2245,7 +1839,7 @@
        "titleVi": "Tọa đàm về quan điểm chọn nghề của sinh viên Trung Quốc và du học sinh",
        "question": "一个外国留学生和几个中国大学生座谈，他们对各自的求职观很感兴趣，请你和你的同学扮演这几个人。",
        "questionPinyin": "yí gè wài guó liú xué shēng hé jǐ gè zhōng guó dà xué shēng zuò tán, tā men duì gè zì de qiú zhí guān hěn gǎn xìng qù, qǐng nǐ hé nǐ de tóng xué bàn yǎn zhè jǐ gè rén.",
-       "outline": "Gặp gỡ → ngành học và dự định → tiêu chuẩn chọn việc → khác biệt → kết luận.",
+       "outline": "Bối cảnh V2 — Trong buổi tọa đàm ở trường, hai người ngồi cùng nhóm trao đổi về việc làm sau khi tốt nghiệp. · 黎安 (Lí Ān, sinh viên trao đổi người Việt, học tiếng Trung) · 周宇 (Zhōu Yǔ, sinh viên Trung Quốc năm ba, học công nghệ thông tin) · Mạch nói — Gặp gỡ → ngành học và dự định → tiêu chuẩn chọn việc → khác biệt → kết luận.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -2395,157 +1989,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "大家好，我是越南留学生。今天想聊聊毕业以后找工作的事儿。",
-         "pinyin": "dà jiā hǎo, wǒ shì yuè nán liú xué shēng. jīn tiān xiǎng liáo liáo bì yè yǐ hòu zhǎo gōng zuò de shìr.",
-         "vi": "Xin chào mọi người, mình là du học sinh Việt Nam. Hôm nay mình muốn trao đổi về chuyện tìm việc sau khi tốt nghiệp."
+         "role": "黎安",
+         "zh": "我从越南来这儿交换，学的是中文。毕业后，我想找份能用上中文的工作。",
+         "pinyin": "wǒ cóng yuè nán lái zhèr jiāo huàn, xué de shì zhōng wén. bì yè hòu, wǒ xiǎng zhǎo fèn néng yòng shàng zhōng wén de gōng zuò.",
+         "vi": "Tui từ Việt Nam sang đây trao đổi, học tiếng Trung. Tốt nghiệp xong, tui muốn tìm việc có thể dùng tiếng Trung."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "欢迎！我是中国大学生。我也很想知道你们怎么看待找工作。",
-         "pinyin": "huān yíng! wǒ shì zhōng guó dà xué shēng. wǒ yě hěn xiǎng zhī dào nǐ men zěn me kàn dài zhǎo gōng zuò.",
-         "vi": "Chào bạn! Mình là sinh viên Trung Quốc. Mình cũng rất tò mò không biết các bạn nhìn nhận chuyện tìm việc thế nào."
+         "role": "周宇",
+         "zh": "我在这儿读大三，学计算机。我想先跟着有经验的人做项目，工资低一些也行。",
+         "pinyin": "wǒ zài zhèr dú dà sān, xué jì suàn jī. wǒ xiǎng xiān gēn zhe yǒu jīng yàn de rén zuò xiàng mù, gōng zī dī yì xiē yě xíng.",
+         "vi": "Tui học năm ba ngành máy tính ở đây. Tui muốn theo người có kinh nghiệm làm dự án trước, lương thấp một chút cũng được."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "那先问你吧，你的理想职业是什么？",
-         "pinyin": "nà xiān wèn nǐ ba, nǐ de lǐ xiǎng zhí yè shì shén me?",
-         "vi": "Vậy mình hỏi bạn trước nhé, nghề nghiệp lý tưởng của bạn là gì?"
+         "role": "黎安",
+         "zh": "我也想有人带。我实习的时候帮忙回过客户的消息，发现自己挺喜欢跟人打交道。",
+         "pinyin": "wǒ yě xiǎng yǒu rén dài. wǒ shí xí de shí hòu bāng máng huí guò kè hù de xiāo xī, fā xiàn zì jǐ tǐng xǐ huan gēn rén dǎ jiāo dào.",
+         "vi": "Tui cũng muốn có người hướng dẫn. Hồi thực tập tui từng giúp trả lời tin nhắn của khách, rồi nhận ra mình khá thích giao tiếp với mọi người."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "在我们看来，福利待遇和稳定性往往排第一位，所以很多人挤破头想进大厂或者考公务员。",
-         "pinyin": "zài wǒ men kàn lái, fú lì dài yù hé wěn dìng xìng wǎng wǎng pái dì yī wèi, suǒ yǐ hěn duō rén jǐ pò tóu xiǎng jìn dà chǎng huò zhě kǎo gōng wù yuán.",
-         "vi": "Theo góc nhìn của tụi mình, chế độ đãi ngộ và tính ổn định luôn đứng hàng đầu, nên nhiều bạn trẻ đua nhau tranh một suất vào các tập đoàn lớn hoặc thi công chức."
+         "role": "周宇",
+         "zh": "那你可以看看做外贸的公司。除了能用中文，你找工作还看重什么？",
+         "pinyin": "nà nǐ kě yǐ kàn kàn zuò wài mào de gōng sī. chú le néng yòng zhōng wén, nǐ zhǎo gōng zuò hái kàn zhòng shén me?",
+         "vi": "Vậy bạn có thể xem thử các công ty xuất nhập khẩu. Ngoài chuyện dùng được tiếng Trung, bạn còn coi trọng gì khi tìm việc?"
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "你选择工作的标准是什么？工资最重要吗？",
-         "pinyin": "nǐ xuǎn zé gōng zuò de biāo zhǔn shì shén me? gōng zī zuì zhòng yào ma?",
-         "vi": "Tiêu chí chọn việc của bạn là gì? Mức lương có phải là yếu tố quan trọng nhất không?"
+         "role": "黎安",
+         "zh": "我希望下班后还能有自己的时间。要是工资高，但天天加班，我可能不会去。",
+         "pinyin": "wǒ xī wàng xià bān hòu hái néng yǒu zì jǐ de shí jiān. yào shi gōng zī gāo, dàn tiān tiān jiā bān, wǒ kě néng bú huì qù.",
+         "vi": "Tui muốn tan làm vẫn có thời gian riêng. Lương cao mà ngày nào cũng tăng ca thì có lẽ tui không chọn."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "工资当然重要，不过我更看重学习机会和工作环境。",
-         "pinyin": "gōng zī dāng rán zhòng yào, bú guò wǒ gèng kàn zhòng xué xí jī huì hé gōng zuò huán jìng.",
-         "vi": "Lương bổng dĩ nhiên quan trọng, nhưng mình coi trọng cơ hội học hỏi và môi trường làm việc hơn."
+         "role": "周宇",
+         "zh": "我也不想天天加班。不过我有个同学更看重稳定，准备考公务员。",
+         "pinyin": "wǒ yě bù xiǎng tiān tiān jiā bān. bú guò wǒ yǒu gè tóng xué gèng kàn zhòng wěn dìng, zhǔn bèi kǎo gōng wù yuán.",
+         "vi": "Tui cũng không muốn tăng ca mỗi ngày. Nhưng có bạn tui coi trọng sự ổn định hơn, đang chuẩn bị thi công chức."
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "我跟你有点儿像。我希望工作有挑战性，但也要有时间生活。",
-         "pinyin": "wǒ gēn nǐ yǒu diǎnr xiàng. wǒ xī wàng gōng zuò yǒu tiǎo zhàn xìng, dàn yě yào yǒu shí jiān shēng huó.",
-         "vi": "Mình cũng hơi giống bạn đấy. Mình muốn công việc có tính thử thách, nhưng đồng thời vẫn phải có thời gian cho cuộc sống riêng."
+         "role": "黎安",
+         "zh": "我身边也有人这么想。对我来说，能学到东西比一开始就找个稳定的岗位更重要。",
+         "pinyin": "wǒ shēn biān yě yǒu rén zhè me xiǎng. duì wǒ lái shuō, néng xué dào dōng xī bǐ yì kāi shǐ jiù zhǎo gè wěn dìng de gǎng wèi gèng zhòng yào.",
+         "vi": "Xung quanh tui cũng có người nghĩ vậy. Với tui, học được việc quan trọng hơn chuyện tìm một vị trí ổn định ngay từ đầu."
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "那你愿意为了高工资去很远的城市工作吗？",
-         "pinyin": "nà nǐ yuàn yì wèi le gāo gōng zī qù hěn yuǎn de chéng shì gōng zuò ma?",
-         "vi": "Thế bạn có sẵn sàng vì mức lương cao mà chuyển đến làm việc ở một thành phố rất xa xôi không?"
+         "role": "周宇",
+         "zh": "那你愿意去外地吗？我最近在看上海的机会，可那儿房租也高。",
+         "pinyin": "nà nǐ yuàn yì qù wài dì ma? wǒ zuì jìn zài kàn shàng hǎi de jī huì, kě nàr fáng zū yě gāo.",
+         "vi": "Bạn có sẵn lòng đi làm xa không? Tui đang xem cơ hội ở Thượng Hải, nhưng tiền thuê nhà ở đó cũng cao."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "如果发展机会特别好，我会考虑，不过不会只看工资。",
-         "pinyin": "rú guǒ fā zhǎn jī huì tè bié hǎo, wǒ huì kǎo lǜ, bú guò bú huì zhǐ kàn gōng zī.",
-         "vi": "Nếu cơ hội phát triển thật sự xuất sắc thì mình sẽ cân nhắc, nhưng sẽ không chỉ chăm chăm nhìn vào mỗi tiền lương."
+         "role": "黎安",
+         "zh": "要是工作合适，我愿意去。不过我得先算算房租，看看每个月还能剩下多少。",
+         "pinyin": "yào shi gōng zuò hé shì, wǒ yuàn yì qù. bú guò wǒ děi xiān suàn suàn fáng zū, kàn kàn měi gè yuè hái néng shèng xià duō shǎo.",
+         "vi": "Nếu việc phù hợp thì tui sẵn lòng đi. Nhưng tui phải tính tiền thuê nhà trước, xem mỗi tháng còn lại bao nhiêu."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "我也是。现在很多同学还关心公司是否稳定。",
-         "pinyin": "wǒ yě shì. xiàn zài hěn duō tóng xué hái guān xīn gōng sī shì fǒu wěn dìng.",
-         "vi": "Mình cũng vậy. Hiện giờ nhiều bạn sinh viên còn rất quan tâm đến độ ổn định lâu dài của công ty nữa."
+         "role": "周宇",
+         "zh": "房租得算，路上花的时间也得算。我上次实习来回要两个小时，这次可不想再跑那么远了。",
+         "pinyin": "fáng zū dé suàn, lù shang huā de shí jiān yě dé suàn. wǒ shàng cì shí xí lái huí yào liǎng gè xiǎo shí, zhè cì kě bù xiǎng zài pǎo nà me yuǎn le.",
+         "vi": "Tiền nhà phải tính, mà thời gian đi lại cũng phải tính. Đợt thực tập trước tui đi về mất hai tiếng, lần này không muốn đi xa vậy nữa."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "那中国大学生一般会选择大公司还是小公司？",
-         "pinyin": "nà zhōng guó dà xué shēng yì bān huì xuǎn zé dà gōng sī hái shì xiǎo gōng sī?",
-         "vi": "Vậy sinh viên Trung Quốc thường có xu hướng chọn tập đoàn lớn hay các công ty nhỏ hơn?"
+         "role": "黎安",
+         "zh": "要不咱俩互相发一发招聘信息？我看到招技术实习生的，就转给你。",
+         "pinyin": "yào bù zán liǎ hù xiāng fā yi fā zhāo pìn xìn xī? wǒ kàn dào zhāo jì shù shí xí shēng de, jiù zhuǎn gěi nǐ.",
+         "vi": "Hay mình gửi tin tuyển dụng cho nhau nha? Tui thấy chỗ tuyển thực tập sinh kỹ thuật thì chuyển cho bạn."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "两种都有。大公司制度比较完善，小公司可能给年轻人更多机会。",
-         "pinyin": "liǎng zhǒng dōu yǒu. dà gōng sī zhì dù bǐ jiào wán shàn, xiǎo gōng sī kě néng gěi nián qīng rén gèng duō jī huì.",
-         "vi": "Cả hai đều có người chọn. Công ty lớn thì quy trình chế độ hoàn thiện hơn, còn công ty nhỏ thì có thể trao nhiều cơ hội cọ xát cho người trẻ hơn."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "听起来各有好处。你有没有实习过？",
-         "pinyin": "tīng qǐ lái gè yǒu hǎo chù. nǐ yǒu méi yǒu shí xí guò?",
-         "vi": "Nghe qua thì bên nào cũng có cái hay riêng. Bạn đã từng đi thực tập ở đâu chưa?"
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "太有同感了！求职最怕的就是自己没主见，盲目跟风瞎内卷，到头来身心俱疲。",
-         "pinyin": "tài yǒu tóng gǎn le! qiú zhí zuì pà de jiù shì zì jǐ méi zhǔ jiàn, máng mù gēn fēng xiā nèi juàn, dào tóu lái shēn xīn jù pí.",
-         "vi": "Tớ đồng cảm sâu sắc luôn! Đi xin việc sợ nhất là không có lập trường riêng, cứ mù quáng cuốn theo trào lưu cạnh tranh khốc liệt, để rồi cuối cùng kiệt sức cả thể xác lẫn tinh thần."
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "你觉得最大的不同是什么？",
-         "pinyin": "nǐ jué de zuì dà de bù tóng shì shén me?",
-         "vi": "Bạn thấy điểm khác biệt lớn nhất là gì?"
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "做项目要跟很多人合作，不是只会专业知识就够了。",
-         "pinyin": "zuò xiàng mù yào gēn hěn duō rén hé zuò, bú shì zhǐ huì zhuān yè zhī shi jiù gòu le.",
-         "vi": "Làm dự án thực tế phải phối hợp với rất nhiều người, chứ không phải chỉ nắm vững kiến thức chuyên môn là xong."
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "这点我同意。我还想提高中文和沟通能力。",
-         "pinyin": "zhè diǎn wǒ tóng yì. wǒ hái xiǎng tí gāo zhōng wén hé gōu tōng néng lì.",
-         "vi": "Điểm này mình hoàn toàn đồng tình. Bản thân mình cũng muốn trau dồi thêm tiếng Trung và kỹ năng giao tiếp nữa."
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "那以后我们可以互相分享招聘信息。",
-         "pinyin": "nà yǐ hòu wǒ men kě yǐ hù xiāng fēn xiǎng zhāo pìn xìn xī.",
-         "vi": "Thế sau này tụi mình có thể chia sẻ thông tin tuyển dụng cho nhau nhé."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "确实是这样！今天这一场交流碰撞，真是让我开阔了眼界。",
-         "pinyin": "què shí shì zhè yàng! jīn tiān zhè yì chǎng jiāo liú pèng zhuàng, zhēn shì ràng wǒ kāi kuò le yǎn jiè.",
-         "vi": "Quả đúng là như thế! Buổi trao đổi cởi mở hôm nay thực sự đã giúp tớ mở mang thêm rất nhiều góc nhìn mới mẻ."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "我也是，希望我们都能找到合适的工作。",
-         "pinyin": "wǒ yě shì, xī wàng wǒ men dōu néng zhǎo dào hé shì de gōng zuò.",
-         "vi": "Mình cũng vậy, mong là cả hai chúng ta đều sẽ tìm được công việc thật ưng ý!"
+         "role": "周宇",
+         "zh": "有岗位需要会中文和越南语，我也给你转过去。咱们有空再一起练面试。",
+         "pinyin": "yǒu gǎng wèi xū yào huì zhōng wén hé yuè nán yǔ, wǒ yě gěi nǐ zhuǎn guò qù. zán men yǒu kōng zài yì qǐ liàn miàn shì.",
+         "vi": "Thấy chỗ nào cần biết tiếng Trung và tiếng Việt, tui cũng gửi bạn. Khi rảnh mình luyện phỏng vấn chung."
         }
        ],
        "changes": [
         {
-         "n": "04",
-         "reason": "Dùng cụm từ nóng về việc làm ở TQ: '进大厂' (vào các tập đoàn công nghệ lớn), '挤破头想考公' (tranh nhau thi công chức)."
-        },
-        {
-         "n": "14",
-         "reason": "Bổ sung từ khóa thời sự việc làm '盲目跟风瞎内卷' (cuốn vào vòng xoáy cạnh tranh mù quáng), '身心俱疲'."
-        },
-        {
-         "n": "19",
-         "reason": "Thay '好啊。' bằng cụm khẩu ngữ đắt giá '交流碰撞，开阔了眼界'."
+         "n": "01",
+         "reason": "Sinh viên trao đổi nói rõ ngành học và công việc muốn tìm để mở đầu buổi tọa đàm."
         }
        ]
       }
@@ -2727,7 +2257,7 @@
        "titleVi": "Mua quần áo ở chợ: thực hành mặc cả",
        "question": "练习去服装市场买东西。看谁最会砍价。",
        "questionPinyin": "liàn xí qù fú zhuāng shì chǎng mǎi dōng xī. kàn shuí zuì huì kǎn jià.",
-       "outline": "Hỏi kiểu/size → hỏi chất liệu → trả giá → từ chối giá → nhượng bộ → kết thúc.",
+       "outline": "Bối cảnh V2 — Tại sạp quần áo trong chợ, người mua đang cầm áo trắng và xem thêm áo xanh. · 林悦 (Lín Yuè, khách muốn mua hai áo trong ngân sách) · 刘姐 (Liú jiě, chủ sạp, có thể bớt giá khi khách mua hai chiếc) · Mạch nói — Hỏi kiểu/size → hỏi chất liệu → trả giá → từ chối giá → nhượng bộ → kết thúc.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -2877,161 +2407,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "老板，您好！这件T恤怎么卖？",
-         "pinyin": "lǎo bǎn, nín hǎo! zhè jiàn T xù zěn me mài?",
-         "vi": "Chào chủ quán, chiếc áo phông này bán thế nào ạ?"
+         "role": "林悦",
+         "zh": "老板，这件白色的T恤怎么卖？有大号吗？",
+         "pinyin": "lǎo bǎn, zhè jiàn bái sè de T xù zěn me mài? yǒu dà hào ma?",
+         "vi": "Chị ơi, áo thun trắng này bao nhiêu tiền? Có cỡ lớn không chị?"
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "您好！这件一百二十块，纯棉的，质量很好。",
-         "pinyin": "nín hǎo! zhè jiàn yì bǎi èr shí kuài, chún mián de, zhì liàng hěn hǎo.",
-         "vi": "Chào bạn! Chiếc này một trăm hai mươi tệ, chất cotton 100%, hàng đẹp lắm."
+         "role": "刘姐",
+         "zh": "一百二十块一件。大号有白色和蓝色，都是纯棉的。",
+         "pinyin": "yì bǎi èr shí kuài yí jiàn. dà hào yǒu bái sè hé lán sè, dōu shì chún mián de.",
+         "vi": "Một trăm hai chục tệ một cái. Cỡ lớn có trắng với xanh, đều là vải cotton."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "样子挺好看的，不过一百二十有点儿贵。",
-         "pinyin": "yàng zi tǐng hǎo kàn de, bú guò yì bǎi èr shí yǒu diǎnr guì.",
-         "vi": "Kiểu dáng thì đẹp đấy, nhưng một trăm hai mươi tệ thì hơi đắt rồi."
+         "role": "林悦",
+         "zh": "我先看看蓝色的。料子挺舒服，就是一百二有点儿贵。",
+         "pinyin": "wǒ xiān kàn kàn lán sè de. liào zǐ tǐng shū fú, jiù shì yì bǎi èr yǒu diǎnr guì.",
+         "vi": "Cho em coi cái màu xanh trước. Vải sờ thích thiệt, mà một trăm hai chục thì hơi mắc."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "贵是贵一点儿，可您摸摸，料子很舒服。",
-         "pinyin": "guì shì guì yì diǎnr, kě nín mō mō, liào zǐ hěn shū fú.",
-         "vi": "Đắt thì có đắt hơn chút thật, nhưng bạn sờ thử xem, chất vải mềm mịn mặc thích lắm."
+         "role": "刘姐",
+         "zh": "您要是真喜欢，我给您算一百。那边有镜子，可以比一下大小。",
+         "pinyin": "nín yào shì zhēn xǐ huan, wǒ gěi nín suàn yì bǎi. nà biān yǒu jìng zi, kě yǐ bǐ yí xià dà xiǎo.",
+         "vi": "Nếu em thích thật thì chị tính một trăm. Có gương bên kia, em ướm thử xem có vừa không."
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "我想买两件。要是买两件，能不能便宜些？",
-         "pinyin": "wǒ xiǎng mǎi liǎng jiàn. yào shi mǎi liǎng jiàn, néng bu néng pián yi xiē?",
-         "vi": "Tôi muốn lấy hai chiếc. Nếu mua hai cái thì có bớt thêm cho tôi được không?"
+         "role": "林悦",
+         "zh": "我想拿一白一蓝。两件一起买，八十块一件行吗？",
+         "pinyin": "wǒ xiǎng ná yì bái yì lán. liǎng jiàn yì qǐ mǎi, bā shí kuài yí jiàn xíng ma?",
+         "vi": "Em muốn lấy một trắng một xanh. Mua cả hai thì tám mươi tệ một chiếc được không?"
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "那给您算一百块一件，怎么样？",
-         "pinyin": "nà gěi nín suàn yì bǎi kuài yí jiàn, zěn me yàng?",
-         "vi": "Vậy tính cho bạn một trăm tệ một cái nhé, thấy sao?"
+         "role": "刘姐",
+         "zh": "八十有点儿低。您拿两件的话，每件给您算九十块。",
+         "pinyin": "bā shí yǒu diǎnr dī. nín ná liǎng jiàn de huà, měi jiàn gěi nín suàn jiǔ shí kuài.",
+         "vi": "Tám mươi hơi thấp. Nếu em lấy hai chiếc, chị tính chín mươi một chiếc."
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "还是贵。我朋友在别的摊儿买过，才七十多。",
-         "pinyin": "hái shì guì. wǒ péng yǒu zài bié de tānr mǎi guò, cái qī shí duō.",
-         "vi": "Vẫn đắt quá. Bạn tôi mua ở sạp khác có hơn bảy mươi tệ thôi à."
+         "role": "林悦",
+         "zh": "两件一百八还是超预算了。这样吧，一共一百六十五，我现在就买。",
+         "pinyin": "liǎng jiàn yì bǎi bā hái shì chāo yù suàn le. zhè yàng ba, yí gòng yì bǎi liù shí wǔ, wǒ xiàn zài jiù mǎi.",
+         "vi": "Hai cái một trăm tám chục thì hơn số tiền em tính rồi. Chị để em cả hai cái một trăm sáu mươi lăm, em lấy luôn."
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "别的摊儿质量不一定一样，一分钱一分货嘛。",
-         "pinyin": "bié de tānr zhì liàng bù yí dìng yí yàng, yì fēn qián yì fēn huò ma.",
-         "vi": "Sạp khác chất lượng chưa chắc đã giống sạp tôi đâu, tiền nào của nấy mà bạn."
+         "role": "刘姐",
+         "zh": "一百六十五不行。一百七，两件都给您拿大号，怎么样？",
+         "pinyin": "yì bǎi liù shí wǔ bù xíng. yì bǎi qī, liǎng jiàn dōu gěi nín ná dà hào, zěn me yàng?",
+         "vi": "Một trăm sáu mươi lăm thì không được. Một trăm bảy chục, chị lấy cả hai cái cỡ lớn cho em, được không?"
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "哎哟老板，您这开价也太狠了，对半砍八十块卖不卖？",
-         "pinyin": "āi yō lǎo bǎn, nín zhè kāi jià yě tài hěn le, duì bàn kǎn bā shí kuài mài bu mài?",
-         "vi": "Ôi bác chủ ơi, bác thét giá rát quá đấy, em chém nửa giá tám mươi tệ bác có bán không nào?"
+         "role": "林悦",
+         "zh": "一百七可以。麻烦您帮我看看白色那件，有没有脏的地方。",
+         "pinyin": "yì bǎi qī kě yǐ. má fán nín bāng wǒ kàn kàn bái sè nà jiàn, yǒu méi yǒu zāng de dì fāng.",
+         "vi": "Một trăm bảy chục được chị. Chị coi giùm em cái màu trắng có chỗ nào bị dơ không nha."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "七十真的不行，我都快赔本了。九十吧。",
-         "pinyin": "qī shí zhēn de bù xíng, wǒ dōu kuài péi běn le. jiǔ shí ba.",
-         "vi": "Bảy mươi thì chịu chết không bán được, giá đó tôi lỗ vốn mất. Chốt chín mươi tệ nhé."
+         "role": "刘姐",
+         "zh": "您看，这件是新拆的。蓝色这件也没问题，我给您装一起吧？",
+         "pinyin": "nín kàn, zhè jiàn shì xīn chāi de. lán sè zhè jiàn yě méi wèn tí, wǒ gěi nín zhuāng yì qǐ ba?",
+         "vi": "Em xem, chiếc này mới bóc ra. Chiếc xanh cũng ổn, chị gói chung cho em nha?"
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "九十我还是不能接受。要不我再去别的地方看看。",
-         "pinyin": "jiǔ shí wǒ hái shì bù néng jiē shòu. yào bù wǒ zài qù bié de de fāng kàn kàn.",
-         "vi": "Chín mươi thì tôi vẫn không lấy được rồi. Thôi để tôi qua mấy chỗ khác dạo xem sao."
+         "role": "林悦",
+         "zh": "都放一个袋子就行。我扫这个码付一百七，对吗？",
+         "pinyin": "dōu fàng yí gè dài zǐ jiù xíng. wǒ sǎo zhè ge mǎ fù yì bǎi qī, duì ma?",
+         "vi": "Chị bỏ chung vô một túi là được. Em quét mã này trả một trăm bảy chục, đúng không chị?"
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "哎，别急着走。您诚心买，我再让一点儿，八十。",
-         "pinyin": "āi, bié jí zhe zǒu. nín chéng xīn mǎi, wǒ zài ràng yì diǎnr, bā shí.",
-         "vi": "Ấy, đừng vội đi mà! Thấy bạn có thiện chí muốn mua, tôi bớt thêm chút nữa, tám mươi nhé."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "两件都按七十算，我现在就买。",
-         "pinyin": "liǎng jiàn dōu àn qī shí suàn, wǒ xiàn zài jiù mǎi.",
-         "vi": "Cả hai chiếc đều tính giá bảy mươi thì tôi lấy tiền thanh toán luôn bây giờ."
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "您可真会砍价！七十太低了，七十五怎么样？",
-         "pinyin": "nín kě zhēn huì kǎn jià! qī shí tài dī le, qī shí wǔ zěn me yàng?",
-         "vi": "Bạn khéo trả giá thật đấy! Bảy mươi thì thấp quá, bảy mươi lăm được không?"
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "这样吧，两件一共一百四十，我不再还价了。",
-         "pinyin": "zhè yàng ba, liǎng jiàn yí gòng yì bǎi sì shí, wǒ bú zài huán jià le.",
-         "vi": "Thế này đi, hai chiếc tổng cộng một trăm bốn mươi tệ, tôi không mặc cả thêm câu nào nữa."
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "得嘞！看您这么有诚意，又一人拿两件，我就当交个朋友，亏本给您拿了！",
-         "pinyin": "dé lē! kàn nín zhè me yǒu chéng yì, yòu yì rén ná liǎng jiàn, wǒ jiù dāng jiāo gè péng yǒu, kuī běn gěi nín ná le!",
-         "vi": "Thôi được rồi! Thấy em thiện chí mà lại lấy một lúc hai cái, bác coi như bán kết bạn, chịu lỗ để lại cho em đấy nhé!"
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "谢谢！那我拿这两种颜色，可以吗？",
-         "pinyin": "xiè xiè! nà wǒ ná zhè liǎng zhǒng yán sè, kě yǐ ma?",
-         "vi": "Cảm ơn chủ quán nhé! Vậy tôi lấy hai màu này được chứ?"
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "当然可以。您先检查一下尺码。",
-         "pinyin": "dāng rán kě yǐ. nín xiān jiǎn chá yí xià chǐ mǎ.",
-         "vi": "Dĩ nhiên rồi. Bạn kiểm tra lại kích cỡ size số trước xem đã chuẩn chưa nhé."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "成！一共一百四十，我扫微信转给您。",
-         "pinyin": "chéng! yí gòng yì bǎi sì shí, wǒ sǎo wēi xìn zhuǎn gěi nín.",
-         "vi": "Xong! Tổng cộng một trăm bốn mươi, em quét mã WeChat chuyển khoản cho bác luôn đây."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "款到账了！您慢走啊，穿得舒服多帮我带几个回头客！",
-         "pinyin": "kuǎn dào zhàng le! nín màn zǒu a, chuān dé shū fú duō bāng wǒ dài jǐ gè huí tóu kè!",
-         "vi": "Tiền vào tài khoản rồi nhé! Em đi thong thả, mặc thấy êm đẹp thì nhớ giới thiệu thêm khách quen quay lại ủng hộ bác nha!"
+         "role": "刘姐",
+         "zh": "扫这个码付就行。钱收到了，您慢走！",
+         "pinyin": "sǎo zhè ge mǎ fù jiù xíng. qián shōu dào le, nín màn zǒu!",
+         "vi": "Em quét mã này trả là được. Chị nhận tiền rồi, em đi cẩn thận nha."
         }
        ],
        "changes": [
         {
-         "n": "09",
-         "reason": "Dùng khẩu ngữ mặc cả kinh điển của người bản xứ: '开价也太狠了', '对半砍八十块卖不卖？'."
-        },
-        {
-         "n": "16",
-         "reason": "Lời đáp tiểu thương chợ đêm sống động: '得嘞！', '看您有诚意', '就当交个朋友，亏本给您拿了！'."
-        },
-        {
-         "n": "19",
-         "reason": "Thay '我付钱' bằng thao tác đời thực 100% tại Trung Quốc: '成！一共一百四十，我扫微信转给您。'."
-        },
-        {
-         "n": "20",
-         "reason": "Lời tiễn khách buôn bán chân thực: '款到账了！您慢走啊，穿得舒服多帮我带几个回头客！'."
+         "n": "01",
+         "reason": "Khách hỏi giá và cỡ áo ngay ở lượt mở đầu để có hai thông tin trước khi trả giá."
         }
        ]
       },
@@ -3041,7 +2503,7 @@
        "titleVi": "Đi chợ mua tối thiểu ba loại thực phẩm với giá hợp lý",
        "question": "你要在家请客。列出你要买的东西的单子，去自由市场以最便宜的价格把东西买回来。以下所列食物名单最少选择三种：猪肉、鸡肉、牛肉、鱼、虾、土豆、胡萝卜、西兰花、葱、姜、蒜。",
        "questionPinyin": "nǐ yào zài jiā qǐng kè. liè chū nǐ yào mǎi de dōng xī de dān zi, qù zì yóu shì chǎng yǐ zuì pián yi de jià gé bǎ dōng xī mǎi huí lái. yǐ xià suǒ liè shí wù míng dān zuì shǎo xuǎn zé sān zhǒng: zhū ròu, jī ròu, niú ròu, yú, xiā, tǔ dòu, hú luó bo, xī lán huā, cōng, jiāng, suàn.",
-       "outline": "Lập danh sách → hỏi giá ≥3 thứ → chọn chất lượng → xin giảm → chốt đơn. Giá chỉ là giả định trong hội thoại.",
+       "outline": "Bối cảnh V2 — Tại sạp thực phẩm ngoài chợ, Tiểu Lan mở danh sách mua đồ để tối nấu cơm đãi bạn. · 阮小兰 (Ruǎn Xiǎolán, khách mua thịt gà, khoai tây và bông cải xanh) · 马叔 (Mǎ shū, chủ sạp, báo giá, cân đồ và cắt thịt cho khách) · Mạch nói — Lập danh sách → hỏi giá ≥3 thứ → chọn chất lượng → xin giảm → chốt đơn. Giá chỉ là giả định trong hội thoại. Trong đề này, một 斤 ở Trung Quốc là nửa ký.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -3191,161 +2653,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "老板，我今天请朋友吃饭，想买点儿菜。",
-         "pinyin": "lǎo bǎn, wǒ jīn tiān qǐng péng yǒu chī fàn, xiǎng mǎi diǎnr cài.",
-         "vi": "Bác ơi, hôm nay cháu mời bạn về nhà ăn cơm nên muốn mua ít đồ ăn."
+         "role": "阮小兰",
+         "zh": "老板，我晚上在家请客。这是我列的单子：一斤鸡肉、一斤土豆、一斤西兰花。",
+         "pinyin": "lǎo bǎn, wǒ wǎn shàng zài jiā qǐng kè. zhè shì wǒ liè de dān zi: yì jīn jī ròu, yì jīn tǔ dòu, yì jīn xī lán huā.",
+         "vi": "Chú ơi, tối nay con có mời bạn qua nhà ăn cơm. Con ghi sẵn đây, nửa ký thịt gà, nửa ký khoai tây với nửa ký bông cải xanh."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "好啊！您要买什么？我这儿有的是新鲜菜。",
-         "pinyin": "hǎo a! nín yào mǎi shén me? wǒ zhèr yǒu de shì xīn xiān cài.",
-         "vi": "Được chứ! Cháu muốn mua gì nào? Chỗ bác rau củ quả tươi rói ê hề luôn."
+         "role": "马叔",
+         "zh": "这三样都有。鸡肉一斤十八，土豆一斤四块，西兰花一斤七块。",
+         "pinyin": "zhè sān yàng dōu yǒu. jī ròu yì jīn shí bā, tǔ dòu yì jīn sì kuài, xī lán huā yì jīn qī kuài.",
+         "vi": "Cả ba thứ đều có. Gà mười tám tệ nửa ký, khoai tây bốn tệ nửa ký, bông cải xanh bảy tệ nửa ký."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "老板，这西红柿怎么个卖法？红彤彤沙瓤的，掐指一捏就知道新鲜！",
-         "pinyin": "lǎo bǎn, zhè xī hóng shì zěn me gè mài fǎ? hóng tōng tōng shā ráng de, qiā zhǐ yì niē jiù zhī dào xīn xiān!",
-         "vi": "Bác chủ ơi, cà chua này bán làm sao thế? Quả đỏ au mọng bột thế này, bấm nhẹ tay là biết tươi rói rồi!"
+         "role": "阮小兰",
+         "zh": "那一共二十九块。三样都在您这儿买，二十六块行吗？",
+         "pinyin": "nà yí gòng èr shí jiǔ kuài. sān yàng dōu zài nín zhèr mǎi, èr shí liù kuài xíng ma?",
+         "vi": "Vậy hết hai mươi chín tệ. Con mua cả ba ở đây, chú tính hai mươi sáu được không?"
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "鸡肉十八块一斤，土豆四块，西兰花七块。",
-         "pinyin": "jī ròu shí bā kuài yì jīn, tǔ dòu sì kuài, xī lán huā qī kuài.",
-         "vi": "Thịt gà mười tám tệ một cân, khoai tây bốn tệ, súp lơ xanh bảy tệ nhé."
+         "role": "马叔",
+         "zh": "二十六少了点儿。鸡肉是今天早上到的，三样给您算二十八。",
+         "pinyin": "èr shí liù shǎo le diǎnr. jī ròu shì jīn tiān zǎo shàng dào de, sān yàng gěi nín suàn èr shí bā.",
+         "vi": "Hai mươi sáu thì hơi thấp. Gà mới về sáng nay, cả ba thứ chú tính hai mươi tám cho con."
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "一共二十九块，对吧？能不能便宜一点儿？",
-         "pinyin": "yí gòng èr shí jiǔ kuài, duì ba? néng bu néng pián yi yì diǎnr?",
-         "vi": "Tổng cộng hai mươi chín tệ đúng không ạ? Bác có bớt cho cháu chút xíu được không?"
+         "role": "阮小兰",
+         "zh": "那二十七吧。我每样都要一斤，鸡肉还得麻烦您帮我切一下。",
+         "pinyin": "nà èr shí qī ba. wǒ měi yàng dōu yào yì jīn, jī ròu hái děi má fan nín bāng wǒ qiē yí xià.",
+         "vi": "Hai mươi bảy nha chú. Con lấy mỗi thứ nửa ký, nhờ chú chặt gà giùm con luôn."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "这些已经很便宜了，质量也不错。",
-         "pinyin": "zhè xiē yǐ jīng hěn pián yi le, zhì liàng yě bú cuò.",
-         "vi": "Giá này bác bán đã mềm lắm rồi cháu ơi, hàng họ chất lượng tươi ngon thế này cơ mà."
+         "role": "马叔",
+         "zh": "二十七可以，我帮您把鸡肉切了。您是打算炒还是炖？",
+         "pinyin": "èr shí qī kě yǐ, wǒ bāng nín bǎ jī ròu qiē le. nín shì dǎ suàn chǎo hái shì dùn?",
+         "vi": "Hai mươi bảy được, để chú chặt gà cho. Con định xào hay hầm?"
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "我知道，不过我还要买葱和姜。能给我算个实在价吗？",
-         "pinyin": "wǒ zhī dào, bú guò wǒ hái yào mǎi cōng hé jiāng. néng gěi wǒ suàn gè shí zài jià ma?",
-         "vi": "Cháu biết mà, cơ mà cháu còn mua thêm cả hành với gừng nữa. Bác tính cho cháu giá hữu nghị xíu đi ạ?"
+         "role": "阮小兰",
+         "zh": "跟土豆一起炖，切成这么大的块就行。土豆给我挑几个小的，好切。",
+         "pinyin": "gēn tǔ dòu yì qǐ dùn, qiē chéng zhè me dà de kuài jiù xíng. tǔ dòu gěi wǒ tiāo jǐ gè xiǎo de, hǎo qiē.",
+         "vi": "Dạ, con hầm với khoai tây. Chú chặt miếng cỡ này, rồi lựa giùm con mấy củ khoai nhỏ cho dễ cắt nha chú."
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "那三样给您算二十八块，怎么样？",
-         "pinyin": "nà sān yàng gěi nín suàn èr shí bā kuài, zěn me yàng?",
-         "vi": "Thế ba món kia bác tính chẵn hai mươi tám tệ cho cháu, chịu không?"
+         "role": "马叔",
+         "zh": "那我挑这几个吧，大小差不多。西兰花我给您挑一棵紧实的，您看看。",
+         "pinyin": "nà wǒ tiāo zhè jǐ gè ba, dà xiǎo chà bù duō. xī lán huā wǒ gěi nín tiāo yì kē jǐn shí de, nín kàn kàn.",
+         "vi": "Vậy chú lựa mấy củ này nha, cỡ ngang nhau. Bông cải chú lựa bông chắc cho con, con coi thử đi."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "二十六可以吗？我以后还会来买。",
-         "pinyin": "èr shí liù kě yǐ ma? wǒ yǐ hòu hái huì lái mǎi.",
-         "vi": "Hai mươi sáu tệ được không bác? Sau này cháu lại ghé sạp bác mua thường xuyên mà."
+         "role": "阮小兰",
+         "zh": "这棵挺新鲜，就它吧。鸡肉麻烦单独装，别跟菜放在一起。",
+         "pinyin": "zhè kē tǐng xīn xiān, jiù tā ba. jī ròu má fán dān dú zhuāng, bié gēn cài fàng zài yì qǐ.",
+         "vi": "Bông này tươi nè, con lấy bông này. Chú để riêng thịt gà giùm con, đừng bỏ chung với rau."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "二十六太低了。二十七块，真的不能再少了。",
-         "pinyin": "èr shí liù tài dī le. èr shí qī kuài, zhēn de bù néng zài shǎo le.",
-         "vi": "Hai mươi sáu thì rẻ quá cháu ơi. Hai mươi bảy tệ nhé, thật sự không bớt thêm được nữa đâu."
+         "role": "马叔",
+         "zh": "鸡肉和菜给您分成两袋了。您看看秤，三样都称够了。",
+         "pinyin": "jī ròu hé cài gěi nín fēn chéng liǎng dài le. nín kàn kàn chèng, sān yàng dōu chēng gòu le.",
+         "vi": "Chú chia gà với rau ra hai túi rồi. Con coi cân nè, ba thứ đều đủ hết."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "行吧，二十七就二十七。不过您这鸡肉是今儿一早刚宰送来的不？",
-         "pinyin": "xíng ba, èr shí qī jiù èr shí qī. bú guò nín zhè jī ròu shì jīnr yì zǎo gāng zǎi sòng lái de bù?",
-         "vi": "Thôi được, hai mươi bảy thì hai mươi bảy. Cơ mà thịt gà này có chắc là sáng sớm nay vừa mổ chuyển đến không bác?"
+         "role": "阮小兰",
+         "zh": "我扫了二十七块，您看收到了吗？袋子给我吧，我还得赶回去做饭。",
+         "pinyin": "wǒ sǎo le èr shí qī kuài, nín kàn shōu dào le ma? dài zǐ gěi wǒ ba, wǒ hái děi gǎn huí qù zuò fàn.",
+         "vi": "Con quét trả hai mươi bảy rồi, chú coi nhận được chưa? Chú đưa con hai túi nha, con còn phải về lo cơm tối."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "是今天早上到的，您可以看看。",
-         "pinyin": "shì jīn tiān zǎo shàng dào de, nín kě yǐ kàn kàn.",
-         "vi": "Mới nhập về hồi sáng sớm đấy, cháu cứ ngắm nghía thoải mái."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "看起来挺新鲜的。土豆帮我挑几个小一点儿的吧。",
-         "pinyin": "kàn qǐ lái tǐng xīn xiān de. tǔ dòu bāng wǒ tiāo jǐ gè xiǎo yì diǎnr de ba.",
-         "vi": "Trông tươi ngon thật ạ. Khoai tây bác lựa giúp cháu mấy củ vừa vừa nhỏ nhỏ với nhé."
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "没问题。西兰花要不要给您挑紧实一点儿的？",
-         "pinyin": "méi wèn tí. xī lán huā yào bu yào gěi nín tiāo jǐn shí yì diǎnr de?",
-         "vi": "Chuyện nhỏ. Súp lơ có cần bác lựa cây nào búp chắc nịch cho không?"
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "要，谢谢。对了，葱和姜怎么卖？",
-         "pinyin": "yào, xiè xiè. duì le, cōng hé jiāng zěn me mài?",
-         "vi": "Dạ có, cháu cảm ơn bác. À mà hành với gừng tính tiền thế nào vậy bác?"
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "您要得不多，我给您称一点儿，再单独算。",
-         "pinyin": "nín yào dé bù duō, wǒ gěi nín chēng yì diǎnr, zài dān dú suàn.",
-         "vi": "Cháu lấy không nhiều thì để bác bốc một nắm cân riêng rồi tính thêm chút đỉnh thôi."
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "妥了，先把这几样给我称好装袋。老板，顺带搭两根小葱呗？",
-         "pinyin": "tuǒ le, xiān bǎ zhè jǐ yàng gěi wǒ chēng hǎo zhuāng dài. lǎo bǎn, shùn dài dā liǎng gēn xiǎo cōng bài?",
-         "vi": "Xong xuôi, bác cứ cân rồi bỏ bao mấy món này giùm em. Bác ơi, tiện tay cho em xin thêm hai nhánh hành lá nghen?"
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "行嘞，葱随手给您塞袋里了！一共六十七，给您抹个零，给六十五就成！",
-         "pinyin": "xíng lē, cōng suí shǒu gěi nín sāi dài lǐ le! yí gòng liù shí qī, gěi nín mǒ gè líng, gěi liù shí wǔ jiù chéng!",
-         "vi": "Được liền, hành bác nhét sẵn vào túi cho em rồi nhé! Hết thảy sáu mươi bảy tệ, bác bớt số lẻ đi, đưa bác sáu mươi lăm là được rồi!"
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "没问题。谢谢您，今天买得挺顺利。",
-         "pinyin": "méi wèn tí. xiè xiè nín, jīn tiān mǎi dé tǐng shùn lì.",
-         "vi": "Dạ chuẩn rồi bác. Cảm ơn bác nhiều, hôm nay mua sắm nhanh gọn thuận lợi ghê."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "不客气，祝您晚上招待朋友愉快！",
-         "pinyin": "bú kè qì, zhù nín wǎn shàng zhāo dài péng yǒu yú kuài!",
-         "vi": "Không có chi, chúc cháu tối nay thết đãi bạn bè thật vui vẻ nhé!"
+         "role": "马叔",
+         "zh": "二十七块收到了。鸡肉到家先放冰箱，等做饭的时候再拿出来。",
+         "pinyin": "èr shí qī kuài shōu dào le. jī ròu dào jiā xiān fàng bīng xiāng, děng zuò fàn de shí hòu zài ná chū lái.",
+         "vi": "Chú nhận đủ hai mươi bảy rồi. Về tới nhà con để gà vô tủ lạnh trước, tới lúc nấu rồi lấy ra."
         }
        ],
        "changes": [
         {
-         "n": "03",
-         "reason": "Dùng thuật ngữ chọn cà chua ngon của người bản xứ: '沙瓤' (cà chua bột ngọt lịm), '掐指一捏就知道新鲜'."
-        },
-        {
-         "n": "11",
-         "reason": "Thay câu đáp cụt '好吧，...', dùng cách hỏi thực phẩm tươi: '今儿一早刚宰送来的不？'."
-        },
-        {
-         "n": "17",
-         "reason": "Văn hóa đi chợ bình dân: '称好装袋', '顺带搭两根小葱呗？' (xin thêm vài cọng hành ngò)."
-        },
-        {
-         "n": "18",
-         "reason": "Người bán hàng xởi lởi chiều khách: '葱随手给您塞袋里了！', '抹个零，给六十五就成！'."
+         "n": "01",
+         "reason": "Khách đọc luôn danh sách ba nguyên liệu và số lượng, giúp người bán báo giá liền."
         }
        ]
       }
@@ -3506,7 +2900,7 @@
        "titleVi": "Tranh luận về việc nuôi thú cưng: thích và không thích",
        "question": "你喜欢养宠物，而且已经养了好几年了，把它当成自己家的一员。可你的同学不喜欢，他/她觉得养宠物太脏、费时间、容易传染疾病等。你们在养宠物问题上看法不一致，互相向对方发表自己的看法。全班同学都可参加这个讨论。",
        "questionPinyin": "nǐ xǐ huān yǎng chǒng wù, ér qiě yǐ jīng yǎng le hǎo jǐ nián le, bǎ tā dàng chéng zì jǐ jiā de yì yuán. kě nǐ de tóng xué bù xǐ huan, tā / tā jué de yǎng chǒng wù tài zāng, fèi shí jiān, róng yì zhuàn rǎn jí bìng děng. nǐ men zài yǎng chǒng wù wèn tí shàng kàn fǎ bù yí zhì, hù xiāng xiàng duì fāng fā biǎo zì jǐ de kàn fǎ. quán bān tóng xué dōu kě cān jiā zhè ge tǎo lùn.",
-       "outline": "A ủng hộ nuôi thú cưng, B lo vệ sinh/thời gian → nêu cách giải quyết → tìm điểm chung.",
+       "outline": "Bối cảnh V2 — Sau giờ học, hai bạn ngồi ngoài hành lang. Lâm Duyệt mở ảnh chú chó trên điện thoại. · 林悦 (Lín Yuè, đã nuôi chó năm năm và coi nó như người nhà) · 孙静 (Sūn Jìng, bạn cùng lớp, lo chuyện vệ sinh và thời gian chăm sóc) · Mạch nói — Một bạn thích nuôi chó, bạn kia lo vệ sinh và thời gian → nêu cách giải quyết → tìm điểm chung.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -3656,157 +3050,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "你看，这是我家的小狗。我养它已经五年了。",
-         "pinyin": "nǐ kàn, zhè shì wǒ jiā de xiǎo gǒu. wǒ yǎng tā yǐ jīng wǔ nián le.",
-         "vi": "Cậu xem này, đây là chú cún nhà tớ. Tớ nuôi nó được năm năm rồi đấy."
+         "role": "林悦",
+         "zh": "你看，这是我家的狗，跟我们住五年了。我早就把它当成家里的一员了。",
+         "pinyin": "nǐ kàn, zhè shì wǒ jiā de gǒu, gēn wǒ men zhù wǔ nián le. wǒ zǎo jiù bǎ tā dàng chéng jiā lǐ de yì yuán le.",
+         "vi": "Bạn xem, đây là chó nhà tui, sống với nhà tui năm năm rồi. Từ lâu tui đã coi nó như người nhà."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "看着确实招人稀罕。不过换作我可吃不消，天天伺候宠物吃喝拉撒，太费精力了。",
-         "pinyin": "kàn zhe què shí zhāo rén xī hǎn. bú guò huàn zuò wǒ kě chī bù xiāo, tiān tiān cì hou chǒng wù chī hē lā sā, tài fèi jīng lì le.",
-         "vi": "Trông cưng ghê gớm thật đấy. Nhưng đổi lại là tớ thì chịu thua thôi, ngày nào cũng phải cung phụng chuyện ăn uống vệ sinh cho thú cưng, hao tâm tổn sức lắm."
+         "role": "孙静",
+         "zh": "看照片是挺可爱的，可我自己不想养。掉毛要打扫，早晚还得遛，哪有那么多时间？",
+         "pinyin": "kàn zhào piàn shì tǐng kě ài de, kě wǒ zì jǐ bù xiǎng yǎng. diào máo yào dǎ sǎo, zǎo wǎn hái děi liù, nǎ yǒu nà me duō shí jiān?",
+         "vi": "Coi hình thì dễ thương thiệt, mà tui không muốn nuôi. Rụng lông phải dọn, sáng tối còn phải dắt đi dạo, lấy đâu ra thời gian?"
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "为什么？它已经像我们家的一员了。",
-         "pinyin": "wèi shén me? tā yǐ jīng xiàng wǒ men jiā de yì yuán le.",
-         "vi": "Sao lại phiền? Nó giờ gắn bó chẳng khác nào một thành viên trong gia đình tớ rồi."
+         "role": "林悦",
+         "zh": "照顾它确实费时间。我每天晚饭后带它出去走一圈，正好自己也活动一下。",
+         "pinyin": "zhào gù tā què shí fèi shí jiān. wǒ měi tiān wǎn fàn hòu dài tā chū qù zǒu yì quān, zhèng hǎo zì jǐ yě huó dòng yí xià.",
+         "vi": "Chăm nó đúng là mất thời gian. Sau bữa tối ngày nào tui cũng dắt nó ra ngoài đi một vòng, tiện thể vận động luôn."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "一是掉毛，二是要花很多时间照顾，还得注意卫生。",
-         "pinyin": "yī shì diào máo, èr shì yào huā hěn duō shí jiān zhào gù, hái dé zhù yì wèi shēng.",
-         "vi": "Thứ nhất là lông rụng khắp nơi, thứ hai là tốn bao nhiêu thời gian chăm sóc, lại còn phải giữ gìn vệ sinh nữa."
+         "role": "孙静",
+         "zh": "我还担心卫生。它在外面到处跑，万一把病带回家怎么办？",
+         "pinyin": "wǒ hái dān xīn wèi shēng. tā zài wài miàn dào chù pǎo, wàn yī bǎ bìng dài huí jiā zěn me bàn?",
+         "vi": "Tui còn lo vệ sinh nữa. Nó chạy khắp nơi bên ngoài, lỡ mang bệnh về nhà thì sao?"
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "这些问题确实存在，但养宠物也有很多好处。",
-         "pinyin": "zhè xiē wèn tí què shí cún zài, dàn yǎng chǒng wù yě yǒu hěn duō hǎo chù.",
-         "vi": "Mấy vấn đề đó công nhận là có thật, nhưng mà nuôi thú cưng cũng đem lại nhiều điều tuyệt vời lắm chứ."
+         "role": "林悦",
+         "zh": "我会定期带它去打疫苗、做检查。从外面回来，我也会擦擦它的爪子。",
+         "pinyin": "wǒ huì dìng qī dài tā qù dǎ yì miáo, zuò jiǎn chá. cóng wài miàn huí lái, wǒ yě huì cā cā tā de zhuǎ zi.",
+         "vi": "Tui đưa nó đi tiêm phòng và kiểm tra định kỳ. Từ ngoài về tui cũng lau chân cho nó."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "比如呢？我总觉得家里有动物不太干净。",
-         "pinyin": "bǐ rú ne? wǒ zǒng jué de jiā lǐ yǒu dòng wù bú tài gān jìng.",
-         "vi": "Ví dụ như gì nào? Tớ cứ thấy có con vật trong nhà là không được sạch sẽ tinh tươm."
+         "role": "孙静",
+         "zh": "你照顾得挺仔细。可要是主人经常出差，没人接手，狗也挺可怜的。",
+         "pinyin": "nǐ zhào gù dé tǐng zǐ xì. kě yào shi zhǔ rén jīng cháng chū chāi, méi rén jiē shǒu, gǒu yě tǐng kě lián de.",
+         "vi": "Bạn chăm kỹ ghê. Mà nếu chủ hay đi công tác, không có ai trông thì tội nó lắm."
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "我每天带它出去散步，回家会清洁，还定期带它检查身体。",
-         "pinyin": "wǒ měi tiān dài tā chū qù sàn bù, huí jiā huì qīng jié, hái dìng qī dài tā jiǎn chá shēn tǐ.",
-         "vi": "Ngày nào tớ cũng dắt nó đi dạo, về đến nhà là tắm rửa lau chùi sạch sẽ, lại còn đưa đi thú y khám sức khỏe định kỳ nữa."
+         "role": "林悦",
+         "zh": "要出远门的话，我会先问家里谁能帮忙照顾。它平时也陪我，尤其是我心情不好的时候。",
+         "pinyin": "yào chū yuǎn mén de huà, wǒ huì xiān wèn jiā lǐ shuí néng bāng máng zhào gù. tā píng shí yě péi wǒ, yóu qí shì wǒ xīn qíng bù hǎo de shí hòu.",
+         "vi": "Nếu đi xa, tui sẽ hỏi trước xem ai trong nhà trông giúp được. Nó cũng hay ở cạnh tui, nhất là khi tui buồn."
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "特别理解你的顾虑。养小动物是一辈子的承诺，绝不能三分钟热度，只图一时好玩儿。",
-         "pinyin": "tè bié lǐ jiě nǐ de gù lǜ. yǎng xiǎo dòng wù shì yí bèi zi de chéng nuò, jué bù néng sān fēn zhōng rè dù, zhǐ tú yì shí hǎo wánr.",
-         "vi": "Tớ cực kỳ thấu hiểu nỗi băn khoăn của cậu. Nhận nuôi một con vật là lời cam kết cả đời, tuyệt đối không thể hứng lên ba phút rồi chán, chỉ ham vui lúc ban đầu."
+         "role": "孙静",
+         "zh": "我能理解你舍不得它。不过我下课还得去打工，回宿舍都很晚了，真顾不过来。",
+         "pinyin": "wǒ néng lǐ jiě nǐ shě bù dé tā. bú guò wǒ xià kè hái děi qù dǎ gōng, huí sù shè dōu hěn wǎn le, zhēn gù bú guò lái.",
+         "vi": "Tui hiểu sao bạn thương nó. Mà tui học xong còn phải đi làm thêm, về tới ký túc xá trễ lắm, lo không xuể."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "那就应该提前考虑清楚，不能一时喜欢就带回家。",
-         "pinyin": "nà jiù yīng gāi tí qián kǎo lǜ qīng chǔ, bù néng yì shí xǐ huan jiù dài huí jiā.",
-         "vi": "Thế nên mới phải suy nghĩ thấu đáo từ trước, đâu thể hứng lên thích là rước về nhà bừa bãi được."
+         "role": "林悦",
+         "zh": "那就先别养。喜欢归喜欢，得有时间照顾才行。",
+         "pinyin": "nà jiù xiān bié yǎng. xǐ huan guī xǐ huan, děi yǒu shí jiān zhào gù cái xíng.",
+         "vi": "Vậy thì cứ khoan nuôi. Thích là một chuyện, phải có thời gian chăm mới được."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "我最担心的是有些人让宠物随地大小便。",
-         "pinyin": "wǒ zuì dān xīn de shì yǒu xiē rén ràng chǒng wù suí de dà xiǎo biàn.",
-         "vi": "Tớ ngán nhất là mấy người để thú cưng phóng uế bừa bãi ngoài đường."
+         "role": "孙静",
+         "zh": "这个我同意。下次去你家，我先跟它熟悉熟悉，你在旁边陪我一下。",
+         "pinyin": "zhè ge wǒ tóng yì. xià cì qù nǐ jiā, wǒ xiān gēn tā shú xī shú xī, nǐ zài páng biān péi wǒ yí xià.",
+         "vi": "Tui đồng ý. Lần sau qua nhà bạn, tui làm quen với nó trước, bạn đứng cạnh tui một chút nha."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "我也很反对这种行为。主人应该负责清理。",
-         "pinyin": "wǒ yě hěn fǎn duì zhè zhǒng xíng wéi. zhǔ rén yīng gāi fù zé qīng lǐ.",
-         "vi": "Tớ cũng kịch liệt phản đối kiểu đó luôn. Đã làm chủ thì phải có trách nhiệm dọn dẹp sạch sẽ chứ."
+         "role": "林悦",
+         "zh": "没问题，我先牵着它。等它安静下来，你想摸再摸。",
+         "pinyin": "méi wèn tí, wǒ xiān qiān zhe tā. děng tā ān jìng xià lái, nǐ xiǎng mō zài mō.",
+         "vi": "Lúc bạn qua tui sẽ dắt dây giữ nó trước. Khi nào nó bình tĩnh, bạn muốn vuốt thì vuốt."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "还有，有些狗比较凶，我小时候就被狗吓过。",
-         "pinyin": "hái yǒu, yǒu xiē gǒu bǐ jiào xiōng, wǒ xiǎo shí hòu jiù bèi gǒu xià guò.",
-         "vi": "Chưa kể có nhiều con chó dữ lắm, hồi nhỏ tớ từng bị chó rượt hoảng cả hồn."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "难怪你会怕。其实不是所有的狗都凶，训练也很重要。",
-         "pinyin": "nán guài nǐ huì pà. qí shí bú shì suǒ yǒu de gǒu dōu xiōng, xùn liàn yě hěn zhòng yào.",
-         "vi": "Hèn chi cậu sợ là phải. Thật ra không phải con chó nào cũng hung dữ đâu, việc huấn luyện dạy dỗ quan trọng lắm."
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "你养狗以后，生活有什么变化？",
-         "pinyin": "nǐ yǎng gǒu yǐ hòu, shēng huó yǒu shén me biàn huà?",
-         "vi": "Từ hồi nuôi chó thì cuộc sống của cậu có gì thay đổi không?"
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "我每天都要出门运动，心情不好的时候，它也能陪着我。",
-         "pinyin": "wǒ měi tiān dōu yào chū mén yùn dòng, xīn qíng bù hǎo de shí hòu, tā yě néng péi zhe wǒ.",
-         "vi": "Ngày nào tớ cũng có cớ bước ra ngoài vận động, những lúc buồn bực tâm trạng thì luôn có nó kề bên bầu bạn."
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "听起来挺温暖的，不过我现在还没有时间养。",
-         "pinyin": "tīng qǐ lái tǐng wēn nuǎn de, bú guò wǒ xiàn zài hái méi yǒu shí jiān yǎng.",
-         "vi": "Nghe qua thì thấy ấm áp thật đấy, nhưng hiện tại tớ vẫn chưa có đủ thời gian để nuôi."
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "这没关系。喜欢动物是一回事儿，能不能养好是另一回事儿。",
-         "pinyin": "zhè méi guān xì. xǐ huan dòng wù shì yì huí shìr, néng bu néng yǎng hǎo shì lìng yì huí shìr.",
-         "vi": "Không sao cả mà. Thích động vật là một chuyện, còn có chăm sóc tốt được hay không lại là chuyện hoàn toàn khác."
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "这句话我同意。养宠物不能只想着好玩儿。",
-         "pinyin": "zhè jù huà wǒ tóng yì. yǎng chǒng wù bù néng zhǐ xiǎng zhe hǎo wánr.",
-         "vi": "Câu này cậu nói tớ hoàn toàn đồng tình. Nuôi thú cưng không thể chỉ nghĩ đến chuyện vui thích nhất thời được."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "那下次你愿意先来我家看看它吗？",
-         "pinyin": "nà xià cì nǐ yuàn yì xiān lái wǒ jiā kàn kàn tā ma?",
-         "vi": "Thế lần tới cậu có muốn ghé nhà tớ chơi với nó một lát không?"
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "行啊！只要它不冷不丁朝我扑过来，我就敢去跟你家宝贝交个朋友！",
-         "pinyin": "xíng a! zhǐ yào tā bù lěng bù dīng cháo wǒ pū guò lái, wǒ jiù gǎn qù gēn nǐ jiā bǎo bèi jiāo gè péng yǒu!",
-         "vi": "Được chứ! Miễn là ẻm không thình lình lao bổ về phía tớ, thì tớ sẵn sàng sang kết thân làm bạn với bé cưng nhà cậu ngay!"
+         "role": "孙静",
+         "zh": "那我周六过去找你。先跟它打个招呼，熟了再陪它玩儿。",
+         "pinyin": "nà wǒ zhōu liù guò qù zhǎo nǐ. xiān gēn tā dǎ gè zhāo hū, shú le zài péi tā wánr.",
+         "vi": "Vậy thứ Bảy tui qua. Tui chào nó trước, khi quen rồi thì chơi với nó."
         }
        ],
        "changes": [
         {
          "n": "02",
-         "reason": "Khẩu ngữ diễn đạt phong phú: '招人稀罕' (đáng yêu hết nấc), '吃不消', '天天伺候吃喝拉撒'."
-        },
-        {
-         "n": "08",
-         "reason": "Lồng ghép quán dụng ngữ đắt giá '三分钟热度' (hứng thú nhất thời, mau chán) trong việc nuôi thú cưng."
-        },
-        {
-         "n": "20",
-         "reason": "Dùng từ ngữ sinh động '冷不丁' (bất thình lình), gọi thú cưng thân mật là '你家宝贝'."
+         "reason": "Người ngại nuôi chó nói rõ chuyện rụng lông, dọn dẹp và thiếu thời gian dắt chó đi dạo."
         }
        ]
       },
@@ -3816,7 +3146,7 @@
        "titleVi": "Trao đổi về hai bộ phim đã xem và lý do thích/không thích",
        "question": "和你的同学各自讲述一部看过的电影，并说明喜欢或不喜欢的理由。（可评述故事情节、导演水平、演员的演技等）",
        "questionPinyin": "hé nǐ de tóng xué gè zì jiǎng shù yí bù kàn guò de diàn yǐng, bìng shuō míng xǐ huan huò bù xǐ huan de lǐ yóu. (kě píng shù gù shì qíng jié, dǎo yǎn shuǐ píng, yǎn yuán de yǎn jì děng)",
-       "outline": "Hai người giới thiệu mỗi người một phim → tóm tắt nội dung không spoil → diễn xuất/nhịp phim → ý kiến cá nhân → kết thúc.",
+       "outline": "Bối cảnh V2 — Hai bạn gặp nhau ở quán cà phê sau cuối tuần, mỗi người vừa xem một phim khác nhau. · 林悦 (Lín Yuè, xem 《你好，李焕英》 và thích cách diễn của nhân vật người mẹ) · 陈杰 (Chén Jié, xem 《唐人街探案》 và thích hai nhân vật chính) · Mạch nói — Hai người giới thiệu mỗi người một phim → tóm tắt nội dung không spoil → diễn xuất/nhịp phim → ý kiến cá nhân → kết thúc.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -3966,157 +3296,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "最近看电影了吗？我周末刚看完一部讲家庭关系的电影。",
-         "pinyin": "zuì jìn kàn diàn yǐng le ma? wǒ zhōu mò gāng kàn wán yí bù jiǎng jiā tíng guān xì de diàn yǐng.",
-         "vi": "Dạo này cậu có xem phim gì không? Cuối tuần rồi tớ vừa xem xong một bộ phim về đề tài gia đình."
+         "role": "林悦",
+         "zh": "我周末看了《你好，李焕英》。女主角回到过去，遇见了年轻时的妈妈。",
+         "pinyin": "wǒ zhōu mò kàn le 《nǐ hǎo, lǐ huàn yīng》. nǚ zhǔ jué huí dào guò qù, yù jiàn le nián qīng shí de mā ma.",
+         "vi": "Cuối tuần tui coi “Xin chào, Lý Hoán Anh”. Nhân vật nữ chính quay về quá khứ, gặp mẹ mình lúc còn trẻ."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "看了。我看的是一部悬疑片。你先说说你那部怎么样。",
-         "pinyin": "kàn le. wǒ kàn de shì yí bù xuán yí piàn. nǐ xiān shuō shuō nǐ nà bù zěn me yàng.",
-         "vi": "Có chứ. Tớ thì xem một bộ phim giật gân ly kỳ. Cậu kể trước xem phim của cậu thế nào đi."
+         "role": "陈杰",
+         "zh": "我看的是《唐人街探案》，两个性格差很多的人在曼谷一起查案。你那部好看吗？",
+         "pinyin": "wǒ kàn de shì 《táng rén jiē tàn àn》, liǎng gè xìng gé chà hěn duō de rén zài màn gǔ yì qǐ chá àn. nǐ nà bù hǎo kàn ma?",
+         "vi": "Tui coi “Thám tử phố Tàu”, hai người tính cách rất khác nhau cùng phá án ở Bangkok. Phim bạn coi hay không?"
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "故事不算复杂，主要讲一个年轻人回家照顾父母的经历。",
-         "pinyin": "gù shì bú suàn fù zá, zhǔ yào jiǎng yí gè nián qīng rén huí jiā zhào gù fù mǔ de jīng lì.",
-         "vi": "Cốt truyện cũng không quá phức tạp, chủ yếu kể về hành trình một người trẻ quay về quê chăm sóc bố mẹ."
+         "role": "林悦",
+         "zh": "我挺喜欢的。前面有些地方很好笑，到后面才发现，有些小细节其实跟母女俩的关系有关。",
+         "pinyin": "wǒ tǐng xǐ huan de. qián miàn yǒu xiē dì fāng hěn hǎo xiào, dào hòu miàn cái fā xiàn, yǒu xiē xiǎo xì jié qí shí gēn mǔ nǚ liǎ de guān xì yǒu guān.",
+         "vi": "Tui khá thích. Đoạn đầu có mấy chỗ buồn cười, đến cuối mới nhận ra có vài chi tiết liên quan đến tình cảm của hai mẹ con."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "听起来有点儿平淡。你为什么喜欢？",
-         "pinyin": "tīng qǐ lái yǒu diǎnr píng dàn. nǐ wèi shén me xǐ huan?",
-         "vi": "Nghe có vẻ hơi bình lặng nhỉ. Sao cậu lại thích bộ đó thế?"
+         "role": "陈杰",
+         "zh": "听着挺有意思。你最喜欢哪儿，是故事本身，还是演员演得好？",
+         "pinyin": "tīng zhe tǐng yǒu yì sī. nǐ zuì xǐ huan nǎr, shì gù shì běn shēn, hái shì yǎn yuán yǎn de hǎo?",
+         "vi": "Nghe thú vị đấy. Bạn thích nhất chỗ nào, câu chuyện hay diễn xuất?"
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "虽然情节简单，但是演员演得很自然，有几个地方特别感动人。",
-         "pinyin": "suī rán qíng jié jiǎn dān, dàn shì yǎn yuán yǎn dé hěn zì rán, yǒu jǐ gè dì fāng tè bié gǎn dòng rén.",
-         "vi": "Dù tình tiết mộc mạc nhưng diễn viên diễn rất tự nhiên và chân thật, có mấy phân đoạn xúc động rơi nước mắt luôn."
+         "role": "林悦",
+         "zh": "演妈妈的那个说话特别自然，让我想起我妈。你那部的演员怎么样？",
+         "pinyin": "yǎn mā ma de nà gè shuō huà tè bié zì rán, ràng wǒ xiǎng qǐ wǒ mā. nǐ nà bù de yǎn yuán zěn me yàng?",
+         "vi": "Người đóng vai má nói chuyện tự nhiên lắm, làm tui nhớ má tui. Còn diễn viên bên phim bạn coi thì sao?"
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "你是不是喜欢这种容易让人流眼泪的电影？",
-         "pinyin": "nǐ shì bu shì xǐ huan zhè zhǒng róng yì ràng rén liú yǎn lèi de diàn yǐng?",
-         "vi": "Có phải cậu rất chuộng mấy kiểu phim dễ lấy nước mắt người xem thế này không?"
+         "role": "陈杰",
+         "zh": "我喜欢那两个主角，一个爱说，一个话少。他们一边吵一边查案，我看得挺开心。",
+         "pinyin": "wǒ xǐ huan nà liǎng gè zhǔ jué, yí gè ài shuō, yí gè huà shǎo. tā men yì biān chǎo yì biān chá àn, wǒ kàn de tǐng kāi xīn.",
+         "vi": "Tui thích hai nhân vật chính, một người nói nhiều, người kia ít nói. Họ vừa cãi nhau vừa phá án, coi khá vui."
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "不一定。关键是人物真实，不是故意让观众哭。",
-         "pinyin": "bù yí dìng. guān jiàn shì rén wù zhēn shí, bú shì gù yì ràng guān zhòng kū.",
-         "vi": "Không hẳn vậy đâu. Quan trọng là nhân vật rất đời và chân thực, chứ không phải kiểu cố tình gượng ép để khán giả khóc."
+         "role": "林悦",
+         "zh": "那案子好猜吗？我看悬疑片总爱自己猜，太早猜出来就没意思了。",
+         "pinyin": "nà àn zǐ hǎo cāi ma? wǒ kàn xuán yí piàn zǒng ài zì jǐ cāi, tài zǎo cāi chū lái jiù méi yì si le.",
+         "vi": "Vậy vụ án có dễ đoán không? Xem phim trinh thám tui hay tự đoán, đoán ra sớm quá thì mất vui."
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "我比较喜欢故事发展快一点儿的电影。",
-         "pinyin": "wǒ bǐ jiào xǐ huan gù shì fā zhǎn kuài yì diǎnr de diàn yǐng.",
-         "vi": "Tớ thì lại thích những bộ phim có tiết tấu nhanh, dồn dập hơn."
+         "role": "陈杰",
+         "zh": "我没猜中，倒是一直想知道下一步会发生什么。就是有几处笑话太闹，我差点忘了他们在查案。",
+         "pinyin": "wǒ méi cāi zhòng, dǎo shì yì zhí xiǎng zhī dào xià yí bù huì fā shēng shén me. jiù shì yǒu jǐ chù xiào huà tài nào, wǒ chà diǎn wàng le tā men zài chá àn.",
+         "vi": "Tui đoán trật, nhưng cứ muốn biết tiếp theo xảy ra gì. Chỉ có mấy đoạn chọc cười hơi ồn, tui suýt quên họ đang phá án."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "那你挑的那部悬疑片怎么样？千万打住，可别给我剧透啊！",
-         "pinyin": "nà nǐ tiāo de nà bù xuán yí piàn zěn me yàng? qiān wàn dǎ zhù, kě bié gěi wǒ jù tòu a!",
-         "vi": "Thế bộ phim trinh thám hồi hộp cậu chọn xem thế nào? Nhớ phanh lại kịp thời nha, cấm chỉ không được spoil kết cục cho tớ đấy!"
+         "role": "林悦",
+         "zh": "我那部也有些地方拖得长。不过看完以后，我挺想给我妈打个电话。",
+         "pinyin": "wǒ nà bù yě yǒu xiē dì fāng tuō de cháng. bú guò kàn wán yǐ hòu, wǒ tǐng xiǎng gěi wǒ mā dǎ gè diàn huà.",
+         "vi": "Phim tui coi cũng có mấy đoạn hơi dài. Mà coi xong tui muốn gọi điện cho má ghê."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "放心。就是一个普通人发现身边有很多奇怪的事，后来开始调查。",
-         "pinyin": "fàng xīn. jiù shì yí gè pǔ tōng rén fā xiàn shēn biān yǒu hěn duō qí guài de shì, hòu lái kāi shǐ diào chá.",
-         "vi": "Yên tâm đi. Đại khái là một người bình thường tình cờ phát hiện xung quanh mình có rất nhiều điều kỳ quặc, rồi bắt đầu lần theo điều tra."
+         "role": "陈杰",
+         "zh": "那我下次跟我妈一起看。你要是想找一部轻松点儿的悬疑片，也可以试试我说的这部。",
+         "pinyin": "nà wǒ xià cì gēn wǒ mā yì qǐ kàn. nǐ yào shì xiǎng zhǎo yí bù qīng sōng diǎnr de xuán yí piàn, yě kě yǐ shì shì wǒ shuō de zhè bù.",
+         "vi": "Vậy bữa nào tui coi chung với má. Nếu bạn muốn coi phim trinh thám nhẹ nhàng thì thử phim tui kể nha."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "听起来不错。导演处理得怎么样？",
-         "pinyin": "tīng qǐ lái bú cuò. dǎo yǎn chǔ lǐ dé zěn me yàng?",
-         "vi": "Nghe cuốn hút đấy chứ. Tay nghề của đạo diễn xử lý thế nào cậu?"
+         "role": "林悦",
+         "zh": "这部我周末找来看看。你先别告诉我最后是谁，我想自己猜。",
+         "pinyin": "zhè bù wǒ zhōu mò zhǎo lái kàn kàn. nǐ xiān bié gào sù wǒ zuì hòu shì shuí, wǒ xiǎng zì jǐ cāi.",
+         "vi": "Bộ này cuối tuần tui tìm coi thử. Bạn khoan kể cuối cùng là ai nha, tui muốn tự đoán."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "前半段节奏很紧张，可后半段解释得有点儿太快。",
-         "pinyin": "qián bàn duàn jié zòu hěn jǐn zhāng, kě hòu bàn duàn jiě shì dé yǒu diǎnr tài kuài.",
-         "vi": "Nửa đầu phim nhịp độ rất căng thẳng hồi hộp, cơ mà nửa sau thì tháo gỡ nút thắt hơi vội vàng."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "所以你不是特别满意？",
-         "pinyin": "suǒ yǐ nǐ bú shì tè bié mǎn yì?",
-         "vi": "Thành thử ra cậu cũng chưa thật sự thỏa mãn lắm đúng không?"
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "可不嘛！喜欢这个悬疑题材是一码事，但这导演后半段拍得太拉胯又是另一码事。",
-         "pinyin": "kě bù ma! xǐ huan zhè ge xuán yí tí cái shì yì mǎ shì, dàn zhè dǎo yǎn hòu bàn duàn pāi dé tài lā kuà yòu shì lìng yì mǎ shì.",
-         "vi": "Chuẩn luôn chứ còn gì! Mê cái thể loại giật gân này là một chuyện, nhưng việc ông đạo diễn làm nửa sau phim đuối như cọng bún thiu lại là chuyện hoàn toàn khác."
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "说得有道理。我那部电影也有缺点，有些地方太慢了。",
-         "pinyin": "shuō dé yǒu dào lǐ. wǒ nà bù diàn yǐng yě yǒu quē diǎn, yǒu xiē dì fāng tài màn le.",
-         "vi": "Cậu nói rất có lý. Phim của tớ cũng có khuyết điểm, một vài đoạn nhịp phim hơi bị lê thê."
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "那如果给它打分，你会给多少？",
-         "pinyin": "nà rú guǒ gěi tā dǎ fēn, nǐ huì gěi duō shǎo?",
-         "vi": "Thế nếu chấm điểm thì cậu cho bộ phim đó được mấy điểm?"
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "我会给八分，因为演员的表演真的很棒。你呢？",
-         "pinyin": "wǒ huì gěi bā fēn, yīn wèi yǎn yuán de biǎo yǎn zhēn de hěn bàng. nǐ ne?",
-         "vi": "Tớ sẽ cho tám điểm, vì diễn xuất của dàn diễn viên đỉnh thật sự. Còn cậu thì sao?"
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "我的那部大概七分。下次想换个轻松点儿的喜剧。",
-         "pinyin": "wǒ de nà bù dà gài qī fēn. xià cì xiǎng huàn gè qīng sōng diǎnr de xǐ jù.",
-         "vi": "Phim của tớ chắc được tầm bảy điểm thôi. Lần tới tớ muốn đổi gió xem phim hài nhẹ nhàng thư giãn."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "赞成！等下周院线上了新口碑大片，咱们抢首映场一起去影院二刷！",
-         "pinyin": "zàn chéng! děng xià zhōu yuàn xiàn shàng le xīn kǒu bēi dà piàn, zán men qiǎng shǒu yìng chǎng yì qǐ qù yǐng yuàn èr shuā!",
-         "vi": "Nhất trí hai tay! Đợi tuần tới rạp chiếu phim có bom tấn nào được khen nức nở, tụi mình săn vé suất chiếu đầu tiên đi xem cùng nhau nhé!"
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "没问题，下次看完再交流！",
-         "pinyin": "méi wèn tí, xià cì kàn wán zài jiāo liú!",
-         "vi": "Nhất trí luôn, lần tới xem xong lại cùng đàm đạo tiếp!"
+         "role": "陈杰",
+         "zh": "放心，等你看完咱们再聊，我也想听听你猜中了没有。",
+         "pinyin": "fàng xīn, děng nǐ kàn wán zán men zài liáo, wǒ yě xiǎng tīng tīng nǐ cāi zhòng le méi yǒu.",
+         "vi": "Yên tâm, bạn coi xong rồi mình nói tiếp. Tui cũng muốn biết bạn có đoán trúng không."
         }
        ],
        "changes": [
         {
-         "n": "09",
-         "reason": "Dùng thuật ngữ hiện đại của mọt phim: '千万打住，可别给我剧透啊！' (đừng spoil phim)."
-        },
-        {
-         "n": "14",
-         "reason": "Thay '对。' bằng '可不嘛！', dùng cụm khẩu ngữ hiện đại '一码事是一码事', '拍得太拉胯' (nửa sau đuối sức, dở tệ)."
-        },
-        {
-         "n": "19",
-         "reason": "Từ ngữ xem phim chuẩn gu giới trẻ: '口碑大片', '抢首映场', '二刷'."
+         "n": "01",
+         "reason": "Nêu tên phim và tóm tắt tình huống chính để bạn biết đang nói đến phim nào."
         }
        ]
       }
@@ -4310,7 +3576,7 @@
        "titleVi": "Tranh luận thuận/phản: làm nội trợ toàn thời gian có phải một nghề?",
        "question": "你和同学们分成正方、反方辩论下面的题目：（1）家庭妇女也是一种职业。",
        "questionPinyin": "nǐ hé tóng xué men fēn chéng zhèng fāng, fǎn fāng biàn lùn xià miàn de tí mù: 1) (jiā tíng fù nǚ yě shì yì zhǒng zhí yè.",
-       "outline": "A lập luận ủng hộ; B đặt câu hỏi về thu nhập/quyền lợi; phân biệt lao động và nghề chính thức; kết luận có điều kiện.",
+       "outline": "Bối cảnh V2 — Trong giờ thảo luận, nhóm thuận và nhóm phản cử mỗi bên một người phát biểu. · 赵宁 (Zhào Níng, phe thuận, xem nội trợ toàn thời gian là một nghề) · 孙静 (Sūn Jìng, phe phản, xem nội trợ là phân công trong gia đình) · Mạch nói — Nêu lập trường → bàn về giá trị, thu nhập và quyền lợi → đề xuất chia việc.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -4460,157 +3726,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "今天咱们来聊个挺有争议性的话题：全职家庭主妇或者主夫，到底算不算一种正儿八经的职业？",
-         "pinyin": "jīn tiān zán men lái liáo gè tǐng yǒu zhēng yì xìng de huà tí: quán zhí jiā tíng zhǔ fù huò zhě zhǔ fū, dào dǐ suàn bu suàn yì zhǒng zhèngr bā jīng de zhí yè?",
-         "vi": "Hôm nay tụi mình cùng bàn về một chủ đề khá nhiều luồng ý kiến trái chiều nhé: làm nội trợ toàn thời gian (dù là phụ nữ hay đàn ông), thì rốt cuộc có được coi là một nghề nghiệp đàng hoàng chính quy hay không?"
+         "role": "赵宁",
+         "zh": "我觉得全职主妇也算一种职业。做饭、照顾孩子和老人，这些事每天都得有人做。",
+         "pinyin": "wǒ jué de quán zhí zhǔ fù yě suàn yì zhǒng zhí yè. zuò fàn, zhào gù hái zi hé lǎo rén, zhè xiē shì měi tiān dōu děi yǒu rén zuò.",
+         "vi": "Tui nghĩ làm nội trợ toàn thời gian cũng là một nghề. Nấu ăn, chăm trẻ và người lớn tuổi đều là những việc ngày nào cũng cần người làm."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "好啊。我先说，我不太同意把它叫作正式职业。",
-         "pinyin": "hǎo a. wǒ xiān shuō, wǒ bú tài tóng yì bǎ tā jiào zuò zhèng shì zhí yè.",
-         "vi": "Được chứ. Để tớ nói trước, tớ không đồng tình với việc xem đó là một nghề nghiệp chính thức."
+         "role": "孙静",
+         "zh": "辛苦我承认，可我觉得它更像是家庭分工。一般的工作有工资，也有请假和休息的规定。",
+         "pinyin": "xīn kǔ wǒ chéng rèn, kě wǒ jué de tā gèng xiàng shì jiā tíng fēn gōng. yì bān de gōng zuò yǒu gōng zī, yě yǒu qǐng jià hé xiū xi de guī dìng.",
+         "vi": "Vất vả thì tui công nhận, nhưng tui thấy nó giống phân công trong gia đình hơn. Công việc thông thường có lương, cũng có quy định nghỉ phép và nghỉ ngơi."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "我倒是认为，照顾家庭也是劳动，当然应该得到尊重。",
-         "pinyin": "wǒ dǎo shì rèn wéi, zhào gù jiā tíng yě shì láo dòng, dāng rán yīng gāi dé dào zūn zhòng.",
-         "vi": "Tớ thì lại cho rằng, chăm sóc quán xuyến gia đình cũng là lao động, dĩ nhiên rất đáng được tôn trọng."
+         "role": "赵宁",
+         "zh": "但你想想，请人带孩子、打扫卫生，每个月都要花钱。自己在家做，同样花时间，也得有本事。",
+         "pinyin": "dàn nǐ xiǎng xiǎng, qǐng rén dài hái zi, dǎ sǎo wèi shēng, měi gè yuè dōu yào huā qián. zì jǐ zài jiā zuò, tóng yàng huā shí jiān, yě děi yǒu běn shi.",
+         "vi": "Bạn thử nghĩ xem, thuê người trông trẻ và dọn dẹp thì tháng nào cũng mất tiền. Tự làm ở nhà cũng tốn thời gian và cần kỹ năng."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "尊重这一点我同意。可职业通常有工资和明确的工作时间。",
-         "pinyin": "zūn zhòng zhè yì diǎn wǒ tóng yì. kě zhí yè tōng cháng yǒu gōng zī hé míng què de gōng zuò shí jiān.",
-         "vi": "Tôn trọng thì tớ hoàn toàn nhất trí. Cơ mà nghề nghiệp thường phải có lương bổng và giờ giấc làm việc rõ ràng chứ."
+         "role": "孙静",
+         "zh": "有价值我同意。我更担心的是，做了好几年以后，手里没收入，想回去上班也没那么容易。",
+         "pinyin": "yǒu jià zhí wǒ tóng yì. wǒ gèng dān xīn de shì, zuò le hǎo jǐ nián yǐ hòu, shǒu lǐ mò shōu rù, xiǎng huí qù shàng bān yě méi nà me róng yì.",
+         "vi": "Tui đồng ý là việc đó có giá trị. Điều tui lo hơn là sau vài năm không có thu nhập riêng, muốn đi làm lại cũng không dễ."
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "问题症结就在这儿！一日三餐、带娃辅导功课、伺候老人，从早忙到晚脚不沾地，哪一样不耗费心血？",
-         "pinyin": "wèn tí zhēng jié jiù zài zhèr! yí rì sān cān, dài wá fǔ dǎo gōng kè, cì hou lǎo rén, cóng zǎo máng dào wǎn jiǎo bù zhān de, nǎ yí yàng bú hào fèi xīn xuè?",
-         "vi": "Mấu chốt vấn đề nằm ở chính chỗ đó đấy! Cơm nước ngày ba bữa, chăm con dạy học, phụng dưỡng người già, bận từ sáng bảnh mắt tới khuya chân không chạm đất, có việc nào mà không hao tâm tổn sức đâu?"
+         "role": "赵宁",
+         "zh": "所以家里应该一起商量钱怎么用，也要让在家的人有自己的存款和休息时间。",
+         "pinyin": "suǒ yǐ jiā lǐ yīng gāi yì qǐ shāng liáng qián zěn me yòng, yě yào ràng zài jiā de rén yǒu zì jǐ de cún kuǎn hé xiū xi shí jiān.",
+         "vi": "Vậy nên cả nhà cần bàn với nhau cách dùng tiền, và người ở nhà cũng cần có khoản tiết kiệm riêng và thời gian nghỉ."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "确实很辛苦，有时候连休息的时间都没有。",
-         "pinyin": "què shí hěn xīn kǔ, yǒu shí hòu lián xiū xi de shí jiān dōu méi yǒu.",
-         "vi": "Đúng là rất vất vả thật, nhiều khi đến cả thời gian nghỉ ngơi còn chẳng có."
+         "role": "孙静",
+         "zh": "可以。不过你说算一种职业，是想让大家尊重它，还是说它应该和上班享受一样的待遇？",
+         "pinyin": "kě yǐ. bú guò nǐ shuō suàn yì zhǒng zhí yè, shì xiǎng ràng dà jiā zūn zhòng tā, hái shì shuō tā yīng gāi hé shàng bān xiǎng shòu yí yàng de dài yù?",
+         "vi": "Ừ, nhưng khi bạn nói đó là một nghề, ý bạn là mọi người nên tôn trọng công việc đó, hay người làm cũng nên có chế độ như đi làm bên ngoài?"
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "而且如果请别人来做这些事，往往需要付钱。",
-         "pinyin": "ér qiě rú guǒ qǐng bié rén lái zuò zhè xiē shì, wǎng wǎng xū yào fù qián.",
-         "vi": "Hơn nữa nếu thuê người ngoài về làm những công việc này thì đều phải trả chi phí không nhỏ."
+         "role": "赵宁",
+         "zh": "我说的是大家怎么看这份活儿。一个人长期在家把一家人的生活安排好，我觉得完全可以当作一份工作。",
+         "pinyin": "wǒ shuō de shì dà jiā zěn me kàn zhè fèn huór. yí gè rén cháng qī zài jiā bǎ yì jiā rén de shēng huó ān pái hǎo, wǒ jué de wán quán kě yǐ dàng zuò yí fèn gōng zuò.",
+         "vi": "Tui đang nói về cách mình nhìn công việc này. Ai đó ở nhà, ngày nào cũng lo đâu ra đó cho cả gia đình, tui thấy vẫn có thể xem đó là một công việc."
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "不过，家庭成员之间互相照顾，也不能全用钱来计算吧？",
-         "pinyin": "bú guò, jiā tíng chéng yuán zhī jiān hù xiāng zhào gù, yě bù néng quán yòng qián lái jì suàn ba?",
-         "vi": "Thế nhưng người trong một nhà chăm sóc lẫn nhau thì đâu thể quy hết ra tiền bạc để đong đếm được nhỉ?"
+         "role": "孙静",
+         "zh": "我还是觉得和在外面上班有差别。家里没有雇主，谁来定工资、谁来保证休息，这些都得先说清楚。",
+         "pinyin": "wǒ hái shì jué de hé zài wài miàn shàng bān yǒu chā bié. jiā lǐ méi yǒu gù zhǔ, shuí lái dìng gōng zī, shuí lái bǎo zhèng xiū xi, zhè xiē dōu děi xiān shuō qīng chǔ.",
+         "vi": "Tui vẫn thấy có khác với đi làm bên ngoài. Trong nhà không có chủ sử dụng lao động, nên ai quyết định lương, ai bảo đảm có thời gian nghỉ đều cần nói rõ."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "当然不能。我的意思是，不能因为没有工资，就认为这种劳动没有价值。",
-         "pinyin": "dāng rán bù néng. wǒ de yì sī shì, bù néng yīn wèi méi yǒu gōng zī, jiù rèn wéi zhè zhǒng láo dòng méi yǒu jià zhí.",
-         "vi": "Dĩ nhiên là không thể rồi. Ý tớ là, không thể chỉ vì không có bảng lương mà lại cho rằng sự lao động ấy vô giá trị."
+         "role": "赵宁",
+         "zh": "那至少家里人应该分担。孩子生病、老人要看医生，也不能总让一个人管。",
+         "pinyin": "nà zhì shǎo jiā lǐ rén yìng gāi fēn dān. hái zi shēng bìng, lǎo rén yào kàn yī shēng, yě bù néng zǒng ràng yí gè rén guǎn.",
+         "vi": "Ít nhất người trong nhà nên chia nhau làm. Trẻ ốm hoặc người lớn tuổi phải đi khám cũng không thể lúc nào cũng để một người lo."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "这我同意。但如果一个人长期不出去工作，经济上可能会依赖别人。",
-         "pinyin": "zhè wǒ tóng yì. dàn rú guǒ yí gè rén cháng qī bù chū qù gōng zuò, jīng jì shàng kě néng huì yī lài bié rén.",
-         "vi": "Điểm này tớ đồng ý. Nhưng nếu một người lâu năm không đi làm ngoài xã hội thì về mặt kinh tế rất dễ bị phụ thuộc vào người khác."
+         "role": "孙静",
+         "zh": "分担这点我赞成。谁时间合适谁就多做一点儿，男人在家照顾孩子也很正常。",
+         "pinyin": "fēn dān zhè diǎn wǒ zàn chéng. shuí shí jiān hé shì shuí jiù duō zuò yì diǎnr, nán rén zài jiā zhào gù hái zi yě hěn zhèng cháng.",
+         "vi": "Chia nhau thì tui đồng ý. Ai có thời gian phù hợp thì làm nhiều hơn một chút, đàn ông ở nhà chăm con cũng bình thường."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "所以家庭也应该共同讨论收入、分工和未来的保障。",
-         "pinyin": "suǒ yǐ jiā tíng yě yīng gāi gòng tóng tǎo lùn shōu rù, fēn gōng hé wèi lái de bǎo zhàng.",
-         "vi": "Chính vì vậy các thành viên trong gia đình càng cần cùng nhau thảo luận về thu nhập, phân chia công việc và sự bảo đảm tương lai."
+         "role": "赵宁",
+         "zh": "谁来做，家里人可以商量。全职照顾一家人，这在我看来就是一份职业。",
+         "pinyin": "shuí lái zuò, jiā lǐ rén kě yǐ shāng liáng. quán zhí zhào gù yì jiā rén, zhè zài wǒ kàn lái jiù shì yí fèn zhí yè.",
+         "vi": "Ai làm thì cả nhà bàn với nhau. Với tui, chăm lo cho cả nhà toàn thời gian chính là một nghề."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "你觉得照顾家庭只能由女性来做吗？",
-         "pinyin": "nǐ jué de zhào gù jiā tíng zhǐ néng yóu nǚ xìng lái zuò ma?",
-         "vi": "Cậu có nghĩ việc chăm lo gia đình chỉ nên do phụ nữ gánh vác không?"
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "根本不是。男性也可以负责做家务、照顾孩子。",
-         "pinyin": "gēn běn bú shì. nán xìng yě kě yǐ fù zé zuò jiā wù, zhào gù hái zi.",
-         "vi": "Hoàn toàn không phải vậy! Phái nam cũng hoàn toàn có thể đảm nhận việc nội trợ và chăm sóc con cái mà."
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "你说到点子上了！“家庭妇女”这称呼本身就带有刻板印象，搞得好像家务劳动天生就该女人包揽似的。",
-         "pinyin": "nǐ shuō dào diǎn zi shàng le! \"jiā tíng fù nǚ\" zhè chēng hu běn shēn jiù dài yǒu kè bǎn yìn xiàng, gǎo dé hǎo xiàng jiā wù láo dòng tiān shēng jiù gāi nǚ rén bāo lǎn shì de.",
-         "vi": "Cậu nói trúng phóc tim đen rồi! Cái danh xưng 'phụ nữ nội trợ' tự thân nó đã mang nặng định kiến, làm như thể việc nhà cửa con cái sinh ra là mặc định phụ nữ phải ôm hết vậy."
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "那也许我们应该多说“全职照顾家庭的人”。",
-         "pinyin": "nà yě xǔ wǒ men yīng gāi duō shuō \"quán zhí zhào gù jiā tíng de rén\".",
-         "vi": "Vậy có lẽ tụi mình nên dùng cách gọi 'người quán xuyến gia đình toàn thời gian' thì hơn."
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "听起来更公平。不过你还认为它是一种职业吗？",
-         "pinyin": "tīng qǐ lái gèng gōng píng. bú guò nǐ hái rèn wéi tā shì yì zhǒng zhí yè ma?",
-         "vi": "Nghe bình đẳng và hợp lý hơn hẳn đấy. Cơ mà cậu vẫn giữ quan điểm đó là một nghề nghiệp chứ?"
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "如果说是有社会价值的劳动，我肯定赞成；法律上算不算职业，要看具体规定。",
-         "pinyin": "rú guǒ shuō shì yǒu shè huì jià zhí de láo dòng, wǒ kěn dìng zàn chéng; fǎ lǜ shàng suàn bu suàn zhí yè, yào kàn jù tǐ guī dìng.",
-         "vi": "Nếu xét dưới góc độ lao động tạo ra giá trị cho xã hội thì tớ chắc chắn ủng hộ; còn về mặt pháp lý có công nhận là nghề hay không thì còn tùy quy định cụ thể."
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "这样说我比较能接受。尊重劳动和认定职业，确实是两回事儿。",
-         "pinyin": "zhè yàng shuō wǒ bǐ jiào néng jiē shòu. zūn zhòng láo dòng hé rèn dìng zhí yè, què shí shì liǎng huí shìr.",
-         "vi": "Nói như vậy thì tớ thấy thuyết phục hơn rồi. Tôn trọng sức lao động và công nhận một nghề nghiệp chính thức quả thật là hai chuyện khác nhau."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "所以不管一个人是否在外面工作，家庭中的付出都值得被看见。",
-         "pinyin": "suǒ yǐ bù guǎn yí gè rén shì fǒu zài wài miàn gōng zuò, jiā tíng zhōng de fù chū dōu zhí dé bèi kàn jiàn.",
-         "vi": "Cho nên bất kể một người có đi làm ngoài xã hội hay không, thì những cống hiến cho gia đình đều xứng đáng được ghi nhận."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "我同意。最重要的是尊重每个人的选择。",
-         "pinyin": "wǒ tóng yì. zuì zhòng yào de shì zūn zhòng měi gè rén de xuǎn zé.",
-         "vi": "Tớ hoàn toàn đồng ý. Điều cốt lõi nhất vẫn là tôn trọng sự lựa chọn của mỗi cá nhân."
+         "role": "孙静",
+         "zh": "我倾向于叫它家庭分工，但做这份活儿的人应该有休息时间，家里也该商量好经济上的保障。",
+         "pinyin": "wǒ qīng xiàng yú jiào tā jiā tíng fēn gōng, dàn zuò zhè fèn huór de rén yīng gāi yǒu xiū xi shí jiān, jiā lǐ yě gāi shāng liáng hǎo jīng jì shàng de bǎo zhàng.",
+         "vi": "Tui thiên về cách gọi phân công trong gia đình. Nhưng người làm cũng cần được nghỉ ngơi và cả nhà nên bàn cách bảo đảm tài chính cho họ."
         }
        ],
        "changes": [
         {
          "n": "01",
-         "reason": "Nâng cấp từ ngữ hiện đại, bình đẳng giới: '全职家庭主妇或者主夫', '正儿八经的职业'."
-        },
-        {
-         "n": "05",
-         "reason": "Miêu tả sinh động thực tế gánh nặng gia đình: '一日三餐、带娃辅导功课', '从早忙到晚脚不沾地', '耗费心血'."
-        },
-        {
-         "n": "14",
-         "reason": "Bỏ '对，...', dùng cụm khen '你说到点子上了！', dùng từ vựng tư duy cao '刻板印象' (định kiến), '包揽'."
+         "reason": "Phe thuận nêu lập trường và dẫn ngay các việc làm cụ thể trong gia đình."
         }
        ]
       },
@@ -4620,7 +3822,7 @@
        "titleVi": "Tranh luận thuận/phản: phát triển công nghiệp ô tô có tất yếu gây ô nhiễm?",
        "question": "你和同学们分成正方、反方辩论下面的题目：（2）发展汽车工业一定会带来环境污染问题。",
        "questionPinyin": "nǐ hé tóng xué men fēn chéng zhèng fāng, fǎn fāng biàn lùn xià miàn de tí mù: 2) (fā zhǎn qì chē gōng yè yí dìng huì dài lái huán jìng wū rǎn wèn tí.",
-       "outline": "A khẳng định rủi ro, B chất vấn chữ 一定 → xét sản xuất, điện, giao thông, công nghệ → kết luận cân bằng.",
+       "outline": "Bối cảnh V2 — Trong buổi tranh luận ở lớp, hai bạn phát biểu về tác động môi trường của ngành ô tô. · 周宇 (Zhōu Yǔ, phe thuận, nhấn vào ô nhiễm khi sản xuất và xử lý pin) · 黎安 (Lí Ān, phe phản, cho rằng còn tùy nguồn điện, cách sản xuất và sử dụng xe) · Mạch nói — Nêu lập trường về chữ 一定 → xét sản xuất, điện, giao thông, công nghệ → kết luận cân bằng.",
        "takeaways": {
         "points": [],
         "goldenQuote": ""
@@ -4770,161 +3972,93 @@
        "v2Lines": [
         {
          "n": "01",
-         "role": "A",
-         "zh": "依我看，盲目扩张汽车工业，势必会给生态环境带来不可逆转的污染负担。",
-         "pinyin": "yī wǒ kàn, máng mù kuò zhāng qì chē gōng yè, shì bì huì gěi shēng tài huán jìng dài lái bù kě nì zhuǎn de wū rǎn fù dān.",
-         "vi": "Theo góc nhìn của tớ, việc phát triển ồ ạt ngành công nghiệp ô tô chắc chắn sẽ tạo ra gánh nặng ô nhiễm không thể cứu vãn cho môi trường sinh thái."
+         "role": "周宇",
+         "zh": "我觉得发展汽车工业一定会带来一些污染。车造得越多，用的钢材和电就越多。",
+         "pinyin": "wǒ jué de fā zhǎn qì chē gōng yè yí dìng huì dài lái yì xiē wū rǎn. chē zào dé yuè duō, yòng de gāng cái hé diàn jiù yuè duō.",
+         "vi": "Tui nghĩ phát triển ngành ô tô chắc chắn mang theo một phần ô nhiễm. Sản xuất càng nhiều xe thì càng tốn thép và điện."
         },
         {
          "n": "02",
-         "role": "B",
-         "zh": "我不完全同意。你说的“一定”，是不是太绝对了？",
-         "pinyin": "wǒ bù wán quán tóng yì. nǐ shuō de \"yí dìng\", shì bu shì tài jué duì le?",
-         "vi": "Tớ không hoàn toàn tán thành. Chữ 'chắc chắn' mà cậu dùng có phải là quá tuyệt đối hóa vấn đề rồi không?"
+         "role": "黎安",
+         "zh": "我倒觉得“一定”说得太满了。工厂用清洁电力，废水处理好了再排，影响就能小很多。",
+         "pinyin": "wǒ dǎo jué de “yí dìng” shuō de tài mǎn le. gōng chǎng yòng qīng jié diàn lì, fèi shuǐ chǔ lǐ hǎo le zài pái, yǐng xiǎng jiù néng xiǎo hěn duō.",
+         "vi": "Tui lại thấy nói “chắc chắn” là hơi tuyệt đối. Nếu nhà máy dùng điện sạch, xử lý nước thải rồi mới xả thì tác động có thể giảm nhiều."
         },
         {
          "n": "03",
-         "role": "A",
-         "zh": "汽车生产需要原材料和能源，工厂也可能产生废气和废水。",
-         "pinyin": "qì chē shēng chǎn xū yào yuán cái liào hé néng yuán, gōng chǎng yě kě néng chǎn shēng fèi qì hé fèi shuǐ.",
-         "vi": "Quá trình sản xuất ô tô cần nguyên vật liệu và năng lượng, các nhà máy cũng khó tránh khỏi việc xả khí thải và nước thải."
+         "role": "周宇",
+         "zh": "能小一些，这点我同意。可造车还得开矿，电池用旧了也得处理，这些问题不会自己消失。",
+         "pinyin": "néng xiǎo yì xiē, zhè diǎn wǒ tóng yì. kě zào chē hái děi kāi kuàng, diàn chí yòng jiù le yě děi chǔ lǐ, zhè xiē wèn tí bú huì zì jǐ xiāo shī.",
+         "vi": "Tui đồng ý là có thể giảm. Nhưng làm xe còn cần khai khoáng, pin cũ cũng phải xử lý, mấy vấn đề đó không tự mất đi."
         },
         {
          "n": "04",
-         "role": "B",
-         "zh": "确实有这些风险。但技术进步以后，污染不是可以减少吗？",
-         "pinyin": "què shí yǒu zhè xiē fēng xiǎn. dàn jì shù jìn bù yǐ hòu, wū rǎn bú shì kě yǐ jiǎn shǎo ma?",
-         "vi": "Quả thực là có những nguy cơ đó. Nhưng khi công nghệ ngày càng tiến bộ thì mức độ ô nhiễm hoàn toàn có thể giảm thiểu mà?"
+         "role": "黎安",
+         "zh": "电池可以回收，里面有些材料还能拿来再用。要是新厂把这些都考虑进去，污染就有可能控制住。",
+         "pinyin": "diàn chí kě yǐ huí shōu, lǐ miàn yǒu xiē cái liào hái néng ná lái zài yòng. yào shi xīn chǎng bǎ zhè xiē dōu kǎo lǜ jìn qù, wū rǎn jiù yǒu kě néng kòng zhì zhù.",
+         "vi": "Pin có thể tái chế, một số vật liệu bên trong dùng lại được. Nếu nhà máy mới tính đến cả các việc đó thì có thể kiểm soát được ô nhiễm."
         },
         {
          "n": "05",
-         "role": "A",
-         "zh": "可以减少，可不代表完全没有。汽车数量多了，交通也会更拥挤。",
-         "pinyin": "kě yǐ jiǎn shǎo, kě bú dài biǎo wán quán méi yǒu. qì chē shù liàng duō le, jiāo tōng yě huì gèng yōng jǐ.",
-         "vi": "Giảm bớt được, nhưng không có nghĩa là triệt tiêu hoàn toàn. Lượng ô tô tăng lên thì tình trạng ùn tắc giao thông cũng nghiêm trọng hơn."
+         "role": "周宇",
+         "zh": "回收也得花电，而且总有一部分材料用不了了。就算换成电动车，造车这一步还是会带来污染。",
+         "pinyin": "huí shōu yě děi huā diàn, ér qiě zǒng yǒu yí bù fen cái liào yòng bu liǎo le. jiù suàn huàn chéng diàn dòng chē, zào chē zhè yí bù hái shì huì dài lái wū rǎn.",
+         "vi": "Tái chế cũng cần điện, và vẫn có những vật liệu không dùng lại được. Dù đổi sang xe điện thì khâu sản xuất vẫn gây ô nhiễm."
         },
         {
          "n": "06",
-         "role": "B",
-         "zh": "不过你看现在绿牌新能源车遍地开花，行驶过程中零尾气排放，环保效益还是很明显的。",
-         "pinyin": "bú guò nǐ kàn xiàn zài lǜ pái xīn néng yuán chē biàn de kāi huā, xíng shǐ guò chéng zhōng líng wěi qì pái fàng, huán bǎo xiào yì hái shì hěn míng xiǎn de.",
-         "vi": "Nhưng cậu nhìn xem, bây giờ xe điện năng lượng mới biển số xanh chạy đầy đường rồi, trong quá trình lăn bánh không hề xả khói bụi độc hại, lợi ích bảo vệ môi trường là thấy rõ mồn một mà."
+         "role": "黎安",
+         "zh": "电动车上路时没有尾气。要是新车替掉一批天天冒黑烟的旧车，城里人吸到的尾气还可能变少。",
+         "pinyin": "diàn dòng chē shàng lù shí méi yǒu wěi qì. yào shi xīn chē tì diào yì pī tiān tiān mào hēi yān de jiù chē, chéng lǐ rén xī dào de wěi qì hái kě néng biàn shǎo.",
+         "vi": "Xe điện chạy trên đường không có khí thải từ ống xả. Nếu xe mới thay cho một loạt xe cũ ngày nào cũng nhả khói đen, người trong thành phố có thể ít hít khí thải hơn."
         },
         {
          "n": "07",
-         "role": "A",
-         "zh": "这点没错，但生产电池和发电也可能影响环境。",
-         "pinyin": "zhè diǎn méi cuò, dàn shēng chǎn diàn chí hé fā diàn yě kě néng yǐng xiǎng huán jìng.",
-         "vi": "Điểm đó không sai, thế nhưng công đoạn sản xuất pin và việc sản xuất điện năng vẫn có khả năng tác động tiêu cực đến môi trường."
+         "role": "周宇",
+         "zh": "城里的空气可能会好些，不过发电和造电池的地方也得算进去。电要是靠烧煤来的，污染可能只是换了地方。",
+         "pinyin": "chéng lǐ de kōng qì kě néng huì hǎo xiē, bú guò fā diàn hé zào diàn chí de dì fāng yě dé suàn jìn qù. diàn yào shi kào shāo méi lái de, wū rǎn kě néng zhǐ shì huàn le dì fāng.",
+         "vi": "Không khí thành phố có thể tốt lên, nhưng cũng phải tính đến chỗ phát điện và nơi làm pin. Nếu điện đến từ đốt than thì ô nhiễm có khi chỉ chuyển chỗ."
         },
         {
          "n": "08",
-         "role": "B",
-         "zh": "所以问题不只是汽车本身，还跟能源结构和生产方式有关。",
-         "pinyin": "suǒ yǐ wèn tí bù zhǐ shì qì chē běn shēn, hái gēn néng yuán jié gòu hé shēng chǎn fāng shì yǒu guān.",
-         "vi": "Bởi vậy nên vấn đề không chỉ nằm ở bản thân chiếc xe, mà còn phụ thuộc vào cơ cấu năng lượng và phương thức sản xuất nữa."
+         "role": "黎安",
+         "zh": "那就得看电是怎么来的。要是当地多用风电、太阳能，结果就可能跟你说的不一样。",
+         "pinyin": "nà jiù dé kàn diàn shì zěn me lái de. yào shì dāng dì duō yòng fēng diàn, tài yáng néng, jié guǒ jiù kě néng gēn nǐ shuō de bù yí yàng.",
+         "vi": "Điều đó còn tùy điện từ đâu. Nếu địa phương dùng nhiều điện gió và điện mặt trời, kết quả có thể khác điều bạn nói."
         },
         {
          "n": "09",
-         "role": "A",
-         "zh": "对。要是没有严格的环保要求，工业发展可能让污染变严重。",
-         "pinyin": "duì. yào shi méi yǒu yán gé de huán bǎo yāo qiú, gōng yè fā zhǎn kě néng ràng wū rǎn biàn yán zhòng.",
-         "vi": "Đúng thế. Nếu thiếu đi những quy chuẩn bảo vệ môi trường khắt khe thì sự tăng trưởng công nghiệp rất có thể khiến ô nhiễm thêm trầm trọng."
+         "role": "周宇",
+         "zh": "多用风电当然好，可有些地方现在还是靠烧煤发电。我认为只要扩大生产，就得面对额外的污染。",
+         "pinyin": "duō yòng fēng diàn dāng rán hǎo, kě yǒu xiē dì fāng xiàn zài hái shì kào shāo méi fā diàn. wǒ rèn wéi zhǐ yào kuò dà shēng chǎn, jiù děi miàn duì é wài de wū rǎn.",
+         "vi": "Dùng nhiều điện gió thì tốt, nhưng vẫn có nơi dùng than để phát điện. Theo tui, mở rộng sản xuất thì sẽ phải đối mặt với ô nhiễm phát sinh thêm."
         },
         {
          "n": "10",
-         "role": "B",
-         "zh": "那如果政府要求工厂使用更清洁的技术呢？",
-         "pinyin": "nà rú guǒ zhèng fǔ yāo qiú gōng chǎng shǐ yòng gèng qīng jié de jì shù ne?",
-         "vi": "Thế nếu chính phủ yêu cầu các nhà xưởng bắt buộc phải áp dụng công nghệ sạch hơn thì sao?"
+         "role": "黎安",
+         "zh": "我同意要管住工厂和回收这一块。我不同意的是，不管怎么做，最后污染都一定会增加。",
+         "pinyin": "wǒ tóng yì yào guǎn zhù gōng chǎng hé huí shōu zhè yí kuài. wǒ bù tóng yì de shì, bù guǎn zěn me zuò, zuì hòu wū rǎn dōu yí dìng huì zēng jiā.",
+         "vi": "Tui đồng ý là cần kiểm soát nhà máy và khâu tái chế. Tui chỉ không đồng ý với ý cho rằng dù làm cách nào thì ô nhiễm cuối cùng cũng tăng."
         },
         {
          "n": "11",
-         "role": "A",
-         "zh": "污染会少一些，但我们还得考虑原材料和废旧电池的处理。",
-         "pinyin": "wū rǎn huì shǎo yì xiē, dàn wǒ men hái dé kǎo lǜ yuán cái liào hé fèi jiù diàn chí de chǔ lǐ.",
-         "vi": "Ô nhiễm sẽ thuyên giảm phần nào, nhưng tụi mình vẫn phải tính đến bài toán xử lý nguyên liệu và thu hồi pin phế thải."
+         "role": "周宇",
+         "zh": "那我的立场是，发展这个行业免不了带来一些污染，所以从造车到回收都要有人管。",
+         "pinyin": "nà wǒ de lì chǎng shì, fā zhǎn zhè ge xíng yè miǎn bù liǎo dài lái yì xiē wū rǎn, suǒ yǐ cóng zào chē dào huí shōu dōu yào yǒu rén guǎn.",
+         "vi": "Quan điểm của tui là phát triển ngành này khó tránh khỏi chút ô nhiễm, nên từ lúc sản xuất đến lúc tái chế đều cần có người giám sát."
         },
         {
          "n": "12",
-         "role": "B",
-         "zh": "我觉得不能只看汽车工业，也要发展公共交通。",
-         "pinyin": "wǒ jué de bù néng zhǐ kàn qì chē gōng yè, yě yào fā zhǎn gōng gòng jiāo tōng.",
-         "vi": "Tớ nghĩ không thể chỉ chăm chú vào mỗi ngành ô tô, mà còn phải đồng thời phát triển mạnh hệ thống giao thông công cộng nữa."
-        },
-        {
-         "n": "13",
-         "role": "A",
-         "zh": "当然。地铁和公共汽车方便了，很多人就不用天天开车。",
-         "pinyin": "dāng rán. dì tiě hé gōng gòng qì chē fāng biàn le, hěn duō rén jiù bú yòng tiān tiān kāi chē.",
-         "vi": "Chắc chắn rồi. Khi tàu điện ngầm với xe buýt tiện lợi hơn thì nhiều người sẽ không cần ngày nào cũng phải lái xe riêng nữa."
-        },
-        {
-         "n": "14",
-         "role": "B",
-         "zh": "还有，城市设计得好，大家走路和骑车也更方便。",
-         "pinyin": "hái yǒu, chéng shì shè jì dé hǎo, dà jiā zǒu lù hé qí chē yě gèng fāng biàn.",
-         "vi": "Thêm nữa là nếu quy hoạch đô thị bài bản, mọi người đi bộ hay đạp xe cũng sẽ thuận tiện hơn rất nhiều."
-        },
-        {
-         "n": "15",
-         "role": "A",
-         "zh": "看来我应该把观点说得更准确：发展汽车工业有污染风险，必须管理。",
-         "pinyin": "kàn lái wǒ yīng gāi bǎ guān diǎn shuō dé gèng zhǔn què: fā zhǎn qì chē gōng yè yǒu wū rǎn fēng xiǎn, bì xū guǎn lǐ.",
-         "vi": "Xem ra tớ nên diễn đạt quan điểm của mình chuẩn xác hơn: Phát triển công nghiệp ô tô tiềm ẩn nguy cơ ô nhiễm, nên bắt buộc phải có sự kiểm soát chặt chẽ."
-        },
-        {
-         "n": "16",
-         "role": "B",
-         "zh": "这样我就同意了。不能因为有风险，就认为这个行业不能发展。",
-         "pinyin": "zhè yàng wǒ jiù tóng yì le. bù néng yīn wèi yǒu fēng xiǎn, jiù rèn wéi zhè ge háng yè bù néng fā zhǎn.",
-         "vi": "Nói vậy thì tớ đồng tình ngay. Đâu thể chỉ vì có rủi ro mà lại cho rằng cả một ngành công nghiệp không được phép phát triển."
-        },
-        {
-         "n": "17",
-         "role": "A",
-         "zh": "这话在理！发展经济跟保护生态绝不是非黑即白，不能搞成零和博弈。",
-         "pinyin": "zhè huà zài lǐ! fā zhǎn jīng jì gēn bǎo hù shēng tài jué bú shì fēi hēi jí bái, bù néng gǎo chéng líng hé bó yì.",
-         "vi": "Câu này cậu nói rất có lý! Phát triển kinh tế với gìn giữ môi trường tuyệt đối không phải câu chuyện trắng hay đen, càng không thể biến nó thành một cuộc chiến mất còn một mất một còn."
-        },
-        {
-         "n": "18",
-         "role": "B",
-         "zh": "关键是制定标准、使用技术，还要监督执行。",
-         "pinyin": "guān jiàn shì zhì dìng biāo zhǔn, shǐ yòng jì shù, hái yào jiān dū zhí xíng.",
-         "vi": "Cốt lõi là phải đề ra tiêu chuẩn rõ ràng, ứng dụng công nghệ hiện đại và nghiêm túc giám sát thực thi."
-        },
-        {
-         "n": "19",
-         "role": "A",
-         "zh": "所以我们争论的重点，其实在“一定会”这几个字。",
-         "pinyin": "suǒ yǐ wǒ men zhēng lùn de zhòng diǎn, qí shí zài \"yí dìng huì\" zhè jǐ gè zì.",
-         "vi": "Thế nên mấu chốt tranh luận của tụi mình thực chất nằm ở ba chữ 'chắc chắn sẽ' kia thôi."
-        },
-        {
-         "n": "20",
-         "role": "B",
-         "zh": "说得太透彻了！日子要向前过，但这绿水青山的环境代价，任谁也忽视不得。",
-         "pinyin": "shuō dé tài tòu chè le! rì zi yào xiàng qián guò, dàn zhè lǜ shuǐ qīng shān de huán jìng dài jià, rèn shuí yě hū shì bù dé.",
-         "vi": "Phân tích quá đỗi sâu sắc! Đời sống thì vẫn phải tiến lên, nhưng cái giá phải trả của non xanh nước biếc môi trường sống, chẳng một ai được phép ngó lơ."
+         "role": "黎安",
+         "zh": "我的立场是，有风险就要想办法控制。要看工厂怎么生产、车怎么用，才能判断会不会出现严重的污染问题。",
+         "pinyin": "wǒ de lì chǎng shì, yǒu fēng xiǎn jiù yào xiǎng bàn fǎ kòng zhì. yào kàn gōng chǎng zěn me shēng chǎn, chē zěn me yòng, cái néng pàn duàn huì bu huì chū xiàn yán zhòng de wū rǎn wèn tí.",
+         "vi": "Quan điểm của tui là có rủi ro thì cần kiểm soát. Phải xem cách nhà máy sản xuất và cách mọi người dùng xe mới biết liệu có xảy ra ô nhiễm nghiêm trọng hay không."
         }
        ],
        "changes": [
         {
-         "n": "01",
-         "reason": "Văn phong lập luận khẩu ngữ sắc sảo: '依我看', '不可逆转的污染负担'."
-        },
-        {
-         "n": "06",
-         "reason": "Bổ sung chi tiết thực tế đời sống Trung Quốc: '绿牌新能源车遍地开花' (xe biển xanh năng lượng mới khắp nơi), '零尾气排放'."
-        },
-        {
-         "n": "17",
-         "reason": "Bỏ '没错。', dùng cụm từ tư duy phản biện cao: '这话在理！', '绝不是非黑即白，不能搞成零和博弈'."
-        },
-        {
-         "n": "20",
-         "reason": "Bỏ '对。', dùng cụm chốt tranh luận đắt giá: '说得太透彻了！', lồng ghép thành ngữ kinh điển '绿水青山的环境代价'."
+         "n": "02",
+         "reason": "Phe phản chất vấn chữ 一定 rồi nêu cách giảm tác động bằng điện sạch và xử lý nước thải."
         }
        ]
       }
