@@ -19,7 +19,6 @@ import {
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { defaultAppLocale, isAppLocale, localizePathname } from "@/i18n/config";
-import { LocaleSwitcher } from "./LocaleSwitcher";
 
 type ProfileSettingsMenuProps = {
  user?: User | null;
@@ -163,13 +162,6 @@ export function ProfileSettingsMenu({ user, focusModeEnabled }: ProfileSettingsM
         <ShieldCheck />
         {profile.providerLabel}
        </Badge>
-      </div>
-
-      <div className="grid gap-2 border-b border-border-default p-2">
-       <Typography variant="caption" tone="muted" weight="bold" className="px-1">
-        {tCommon("language")}
-       </Typography>
-       <LocaleSwitcher size="sm" />
       </div>
 
       <div className="grid gap-1 p-2">

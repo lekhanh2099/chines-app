@@ -18,7 +18,6 @@ vi.mock("@/components/providers/QueryProvider", () => ({
   isResolved: true,
  }),
 }));
-vi.mock("@/components/layout/header/LocaleSwitcher", () => ({ LocaleSwitcher: () => null }));
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock("@/components/tanstack-form/hooks/form", async (importOriginal) => {
  const original = await importOriginal<typeof import("@/components/tanstack-form/hooks/form")>();
@@ -61,4 +60,15 @@ describe("LoginPage session admission", () => {
    expect(toast.success).not.toHaveBeenCalled();
   },
  );
+});
+
+it.each(appLocales)("%s hides the interface language selector on login", async (locale) => {
+ const messages = await loadAppMessages(locale);
+ const markup = renderToStaticMarkup(
+  <NextIntlClientProvider locale={locale} messages={messages}>
+   <LoginPage />
+  </NextIntlClientProvider>,
+ );
+
+ expect(markup).not.toContain(`aria-label="${messages.Shell.localeSwitcher.label}"`);
 });
