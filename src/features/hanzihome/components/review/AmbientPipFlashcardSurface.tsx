@@ -3,6 +3,7 @@
 import { Volume2 } from "lucide-react";
 import { ActionCard } from "@/components/ui/actions/action-card";
 import { Button } from "@/components/ui/actions/button";
+import { Typography } from "@/components/ui/display/typography";
 import {
  HanziText,
  StudyInstructionText,
@@ -45,6 +46,7 @@ export function AmbientPipFlashcardSurface({
  speakTracked: ReturnType<typeof usePipAutoAdvance>["speakTracked"];
 }) {
  const example = currentItem.examples[0];
+ const exampleSource = example?.source_ref;
 
  return (
   <div className="relative flex flex-1 flex-col justify-center px-4 py-2 text-center">
@@ -114,10 +116,14 @@ export function AmbientPipFlashcardSurface({
        <StudyInstructionText tone="accent" weight="bold">
         {currentItem.pinyin}
        </StudyInstructionText>
-       <StudyInstructionText tone="muted">·</StudyInstructionText>
-       <StudyInstructionText tone="default" weight="bold">
-        {currentItem.meaning.hanviet}
-       </StudyInstructionText>
+       {currentItem.meaning.hanviet ? (
+        <>
+         <StudyInstructionText tone="muted">·</StudyInstructionText>
+         <StudyInstructionText tone="default" weight="bold">
+          {currentItem.meaning.hanviet}
+         </StudyInstructionText>
+        </>
+       ) : null}
       </div>
 
       <StudyInstructionText tone="secondary" weight="semibold">
@@ -127,6 +133,11 @@ export function AmbientPipFlashcardSurface({
       {example ? (
        <div className="mx-auto flex max-w-xs items-start gap-1.5 rounded-xl border border-border-default/50 bg-bg-subtle p-2 text-left">
         <div className="grid flex-1 gap-1">
+         {exampleSource === "Ngữ pháp" || exampleSource === "Bài tập" ? (
+          <Typography variant="bodySmall" tone="muted">
+           {exampleSource}
+          </Typography>
+         ) : null}
          <HanziText as="p" size="inherit" weight="semibold" leading="relaxed">
           {renderHighlightedZh(example.zh, currentItem.hanzi)}
          </HanziText>

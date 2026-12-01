@@ -50,9 +50,9 @@ describe("Nhịp cầu static content", () => {
   const catalog = getTextbookCatalog().find((book) => book.key === "nhip-cau");
   expect(catalog?.lessons).toHaveLength(15);
   expect(lessons.map((lesson) => lesson.vocab.length)).toEqual([
-   60, 43, 64, 62, 59, 58, 54, 65, 57, 59, 63, 50, 42, 71, 24,
+   70, 54, 75, 71, 71, 69, 65, 65, 67, 59, 75, 62, 42, 71, 24,
   ]);
-  expect(lessons.flatMap((lesson) => lesson.vocab)).toHaveLength(831);
+  expect(lessons.flatMap((lesson) => lesson.vocab)).toHaveLength(940);
   expect(lessons.map((lesson) => lesson.sections.map((section) => section.category))).toEqual(
    Array.from({ length: 15 }, () => ["text", "vocab", "vocab", "grammar", "text", "practice"]),
   );
@@ -68,13 +68,19 @@ describe("Nhịp cầu static content", () => {
     createHash("sha256")
      .update(
       JSON.stringify(
-       lesson.vocab.map((word) => [word.hanzi, word.pinyin, word.pos, word.hanviet, word.meaning]),
+       lesson.vocab
+        .filter((word) => !word.id.startsWith(`${lesson.id}-vocab-bo-sung-`))
+        .map((word) => [word.hanzi, word.pinyin, word.pos, word.hanviet, word.meaning]),
       ),
      )
      .digest("hex"),
    ),
   ).toEqual(expectedVocabularyHashes);
-  expect(lessons.flatMap((lesson) => lesson.vocab).filter((word) => !word.pos)).toHaveLength(65);
+  const workbookVocab = lessons.flatMap((lesson) =>
+   lesson.vocab.filter((word) => !word.id.startsWith(`${lesson.id}-vocab-bo-sung-`)),
+  );
+  expect(workbookVocab).toHaveLength(831);
+  expect(workbookVocab.filter((word) => !word.pos)).toHaveLength(65);
   for (const lesson of lessons) {
    const table = lesson.sections
     .flatMap((section) => section.blocks)
@@ -159,9 +165,22 @@ describe("Nhịp cầu static content", () => {
 
  it("locks the reconciled source sections and excludes only export chatter and progress", () => {
   expect(
-   lessons.map((lesson) =>
-    createHash("sha256").update(JSON.stringify(lesson.sections)).digest("hex"),
-   ),
+   lessons.map((lesson) => {
+    const sections = lesson.sections.map((section) => ({
+     ...section,
+     blocks: section.blocks.map((block) =>
+      block.id === `${lesson.id}-workbook-vocab`
+       ? {
+          ...block,
+          rows: block.rows
+           .filter((row, index) => index === 0 || !row[7])
+           .map((row) => row.slice(0, 7)),
+         }
+       : block,
+     ),
+    }));
+    return createHash("sha256").update(JSON.stringify(sections)).digest("hex");
+   }),
   ).toEqual(expectedSectionHashes);
   const serialized = JSON.stringify(lessons);
   expect(serialized).not.toContain("ĐÃ HOÀN THÀNH BÀI");

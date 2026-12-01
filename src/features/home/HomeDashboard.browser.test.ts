@@ -433,7 +433,7 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1").each(dashboardViewportCases)(
     await page.getByRole("option", { name: /^Học nhanh IT/ }).click();
     await sourceSelector.click();
     await page.getByRole("option", { name: "Bài đã mark (1)", exact: true }).click();
-    await browserExpect(hub.locator("#unified-vocab-hub-heading")).toContainText("· 60 từ,");
+    await browserExpect(hub.locator("#unified-vocab-hub-heading")).toContainText("· 70 từ,");
     await page.getByRole("button", { name: "Clear bookmarks fixture", exact: true }).click();
     await browserExpect(sourceSelector).toHaveText("Bài đã mark (0)");
     await browserExpect(hub.locator("#unified-vocab-hub-heading")).toHaveText(

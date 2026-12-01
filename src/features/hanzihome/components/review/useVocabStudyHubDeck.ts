@@ -54,10 +54,6 @@ export function useVocabStudyHubDeck({ defaultSource }: { defaultSource: HubSour
   [bookmarkedGroups],
  );
  const totalBookmarkedLessons = allBookmarkedLessons.length;
- const allBookmarkedVocabCount = useMemo(
-  () => allBookmarkedLessons.reduce((sum, l) => sum + l.vocabCount, 0),
-  [allBookmarkedLessons],
- );
 
  // Derive active source mode dynamically when the user hasn't explicitly picked one yet,
  // so hydrated bookmarked lessons automatically activate "bookmarked-lessons".
@@ -95,6 +91,10 @@ export function useVocabStudyHubDeck({ defaultSource }: { defaultSource: HubSour
  });
  const bookmarkedBundle =
   selectedBookmarkedLessons.length > 0 ? bookmarkedBundleQuery.data : EMPTY_BOOKMARKED_BUNDLE;
+ const allBookmarkedVocabCount =
+  bookmarkedSelection === "all" && bookmarkedBundle && !bookmarkedBundleQuery.isPlaceholderData
+   ? bookmarkedBundle.vocabItems.length
+   : allBookmarkedLessons.reduce((sum, lesson) => sum + lesson.vocabCount, 0);
 
  const anyLesson = useVocabStudyHubAnyLesson({ enabled: sourceMode === "lessons" });
  const anyLessonBundle = anyLesson.bundle;
