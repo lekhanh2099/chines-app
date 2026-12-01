@@ -268,7 +268,7 @@ export function VideoDictationPanel({
       value={draft}
       placeholder={t("dictationMode.inputPlaceholder")}
       aria-label={t("dictationMode.inputAria")}
-      className="min-w-0 flex-1"
+      className="min-w-0 flex-1 placeholder:[font-family:var(--font-vietnamese)]"
       onChange={(event) => onDraftChange(event.target.value)}
       onKeyDown={handleInputKeyDown}
      />
