@@ -36,6 +36,7 @@ import {
  parseBulkCustomVocabInput,
 } from "./vocab-hub-custom";
 import { UnifiedVocabStudyHub } from "./UnifiedVocabStudyHub";
+import { UnifiedVocabStudyHubInlineFlow } from "./UnifiedVocabStudyHubInlineFlow";
 
 const { mockLearningState } = vi.hoisted(() => ({
  mockLearningState: {
@@ -95,6 +96,17 @@ vi.mock("@/components/providers/QueryProvider", () => ({
 
 vi.mock("@/i18n/navigation", () => ({
  Link: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
+ useRouter: () => ({ push: vi.fn() }),
+}));
+
+vi.mock("@/features/speech/MandarinTtsProvider", () => ({
+ useMandarinTtsControls: () => ({
+  isSpeaking: false,
+  isLoading: false,
+  speakingRequestText: null,
+  speakSequence: vi.fn(),
+  stop: vi.fn(),
+ }),
 }));
 
 /** Serves the lesson route from the bundled content, as the server does. */
@@ -109,6 +121,35 @@ function serveBundledLessons() {
 }
 
 describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
+ it("renders the book example and translation together in the inline vocabulary hub", async () => {
+  const fetchMock = serveBundledLessons();
+  try {
+   const groups = getBookmarkedTextbookGroups(["nhip-cau-lesson-01"]);
+   const bundle = await buildStudyBundleFromBookmarkedLessons(
+    groups.flatMap((group) => group.lessons),
+   );
+   const item = bundle.vocabItems.find((word) => word.hanzi === "坚持下去");
+   if (!item) throw new Error("Missing the sourced vocabulary fixture");
+   const messages = await loadAppMessages("vi");
+   const markup = renderToStaticMarkup(
+    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <QueryClientProvider client={new QueryClient()}>
+      <UnifiedVocabStudyHubInlineFlow
+       activeBundle={{ ...bundle, vocabItems: [item] }}
+       isExternalOpen={false}
+       onReturnFromExternal={() => undefined}
+      />
+     </QueryClientProvider>
+    </NextIntlClientProvider>,
+   );
+   expect(markup).toContain(">Ngữ pháp</p>");
+   expect(markup).toContain(">坚持下去</mark>");
+   expect(markup).toContain("Dù có khó khăn gì cũng phải kiên trì đến cùng.");
+  } finally {
+   fetchMock.mockRestore();
+  }
+ });
+
  it("loads the IT / Web communication vocabulary corpus with 10 groups and core-20 day-1 preset", () => {
   const corpus = getItWebVocabCorpus();
   expect(corpus.groups.length).toBe(10);
@@ -147,6 +188,55 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
    const bundle = await buildStudyBundleFromBookmarkedLessons(selectedEntries);
    expect(bundle.vocabItems.length).toBeGreaterThan(20);
    expect(bundle.practiceItems.length).toBeGreaterThan(10);
+  } finally {
+   fetchMock.mockRestore();
+  }
+ });
+
+ it("loads sourced semester vocabulary and keeps one card per matching reading and meaning", async () => {
+  const groups = getBookmarkedTextbookGroups([
+   "nhip-cau-lesson-01",
+   "nhip-cau-lesson-02",
+   "nhip-cau-lesson-12",
+   "business-chinese-tm3-lesson-01",
+  ]);
+  const fetchMock = serveBundledLessons();
+  try {
+   const bundle = await buildStudyBundleFromBookmarkedLessons(
+    groups.flatMap((group) => group.lessons),
+   );
+   expect(fetchMock).toHaveBeenCalledWith(
+    "/api/hanzihome/textbooks/tm3/lessons/1",
+    expect.objectContaining({ cache: "no-cache" }),
+   );
+   expect(bundle.vocabItems.filter((word) => word.hanzi === "坚持下去")).toMatchObject([
+    {
+     pinyin: "jiānchíxiàqù",
+     examples: [
+      {
+       zh: "无论有什么困难，也要坚持下去。",
+       vi: "Dù có khó khăn gì cũng phải kiên trì đến cùng.",
+       source_ref: "Ngữ pháp",
+      },
+     ],
+    },
+   ]);
+   expect(bundle.vocabItems.find((word) => word.hanzi === "信用卡")).toMatchObject({
+    meaning: { meaning_vi: "thẻ tín dụng" },
+    examples: [
+     {
+      zh: "信用卡可以给大学生提供良好的信用报告。",
+      source_ref: "Bài tập",
+     },
+    ],
+   });
+   expect(bundle.vocabItems.filter((word) => word.hanzi === "尽管")).toMatchObject([
+    { meaning: { meaning_vi: "cho dù" } },
+    { meaning: { meaning_vi: "cứ, cứ việc (không cần e ngại)" } },
+   ]);
+   expect(
+    bundle.vocabItems.find((word) => word.id === "nhip-cau-lesson-01-vocab-row-2"),
+   ).toMatchObject({ hanzi: "发布", meaning: { meaning_vi: "đưa ra, phát, đăng" } });
   } finally {
    fetchMock.mockRestore();
   }
@@ -251,7 +341,7 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
   );
   expect(markup).toContain("Học từ vựng &amp; Bài tập PiP");
   expect(markup).toContain("Bài đã mark (1)");
-  expect(markup).toContain("Ôn tất cả (1 bài · 60 từ)");
+  expect(markup).toContain("Ôn tất cả (1 bài · 70 từ)");
   expect(markup).toContain("Mở PiP học ngay");
   expect(markup).toContain("Chọn nguồn từ vựng");
   expect(markup).toContain("Chọn bài học đã đánh dấu");
@@ -415,6 +505,7 @@ describe("PiP any-lesson source", () => {
   try {
    const bundle = await buildStudyBundleFromBookmarkedLessons([entry]);
    expect(fetchMock).toHaveBeenCalledWith("/api/hanzihome/textbooks/khau-ngu/lessons/3", {
+    cache: "no-cache",
     signal: undefined,
    });
    expect(bundle.title).toBe(`${entry.bookLabel} · ${entry.title}`);
@@ -457,7 +548,7 @@ describe("PiP any-lesson source", () => {
    const bundle = await buildStudyBundleFromBookmarkedLessons([entry]);
    expect(fetchMock).toHaveBeenCalledWith(
     `/api/hanzihome/textbooks/${entry.bookKey}/lessons/${entry.number}`,
-    { signal: undefined },
+    { cache: "no-cache", signal: undefined },
    );
    expect(bundle.vocabItems.map((item) => item.hanzi)).toEqual(["套"]);
   } finally {

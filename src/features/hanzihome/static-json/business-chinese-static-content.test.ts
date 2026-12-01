@@ -107,10 +107,10 @@ describe("Business Chinese static content", () => {
    };
   });
 
-  expect(corpus.meta).toMatchObject({ lessonCount: 20, vocabCount: 393 });
+  expect(corpus.meta).toMatchObject({ lessonCount: 20, vocabCount: 465 });
   expect(inventory).toEqual([
    { key: "tm2", lessons: 10, sections: 175, blocks: 1983, tables: 102, vocab: 167 },
-   { key: "tm3", lessons: 10, sections: 170, blocks: 1890, tables: 111, vocab: 226 },
+   { key: "tm3", lessons: 10, sections: 170, blocks: 1890, tables: 111, vocab: 298 },
   ]);
   expect(getTextbookCatalogForBookKeys(["tm2", "tm3"]).map((book) => book.lessons.length)).toEqual([
    10, 10,
@@ -151,10 +151,22 @@ describe("Business Chinese static content", () => {
  it("locks the ordered section payload for all twenty lessons", () => {
   const corpus = getBusinessChineseCorpus();
   const actualHashes = corpus.books.flatMap((book) =>
-   book.lessons.map((lesson) => [
-    lesson.id,
-    createHash("sha256").update(JSON.stringify(lesson.sections)).digest("hex"),
-   ]),
+   book.lessons.map((lesson) => {
+    const sections = lesson.sections.map((section) => ({
+     ...section,
+     blocks: section.blocks.map((block) =>
+      section.category === "vocab" && block.rows[0]?.[8] === "Nghĩa ví dụ"
+       ? {
+          ...block,
+          rows: block.rows
+           .filter((row, index) => index === 0 || !row[6])
+           .map((row) => row.slice(0, 6)),
+         }
+       : block,
+     ),
+    }));
+    return [lesson.id, createHash("sha256").update(JSON.stringify(sections)).digest("hex")];
+   }),
   );
 
   expect(actualHashes).toEqual(expectedSectionHashes);

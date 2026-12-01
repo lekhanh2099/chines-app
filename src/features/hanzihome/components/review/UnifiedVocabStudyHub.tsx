@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/forms/select";
 import { Card } from "@/components/ui/layout/card";
 import { useDocumentPip } from "@/features/hanzihome/hooks/useDocumentPip";
+import { cn } from "@/lib/utils";
 import { CustomVocabVaultManager } from "./CustomVocabVaultManager";
 import { UniversalAmbientPip, type UniversalPipMode } from "./UniversalAmbientPip";
 import { UnifiedVocabStudyHubInlineFlow } from "./UnifiedVocabStudyHubInlineFlow";
@@ -62,7 +63,6 @@ export function UnifiedVocabStudyHub({
 
  // Inline & PiP Flow State
  const [activeFlowMode] = useState<UniversalPipMode>("dictation");
- const [isInlineOpen, setIsInlineOpen] = useState<boolean>(defaultOpenInline);
  const [isInAppFloatingOpen, setIsInAppFloatingOpen] = useState<boolean>(false);
  const {
   isSupported: isPipSupported,
@@ -111,11 +111,14 @@ export function UnifiedVocabStudyHub({
    : activeBundle.title;
 
  return (
-  <section aria-labelledby="unified-vocab-hub-heading" className="grid h-full w-full min-w-0 gap-3">
+  <section
+   aria-labelledby="unified-vocab-hub-heading"
+   className={cn("grid w-full min-w-0 gap-3", !defaultOpenInline && "h-full")}
+  >
    <Card
     variant="section"
     padding="md"
-    className="flex h-full min-w-0 flex-col justify-between gap-3"
+    className={cn("flex min-w-0 flex-col justify-between gap-3", !defaultOpenInline && "h-full")}
    >
     {/* Top Block: Left Eyebrow + Right Source Selector + Middle Title */}
     <div className="grid min-w-0 gap-1.5">
@@ -154,7 +157,7 @@ export function UnifiedVocabStudyHub({
       as="h3"
       variant="body"
       weight="black"
-      clamp="one"
+      clamp={defaultOpenInline ? undefined : "one"}
       aria-live="polite"
      >
       {headingText}
@@ -162,8 +165,13 @@ export function UnifiedVocabStudyHub({
     </div>
 
     {/* Bottom Block: 1 Scope Select on Left + 1 Primary Button on Right */}
-    <div className="flex items-center justify-between gap-2 border-t border-border-default/60 pt-2">
-     <div className="min-w-0 flex-1">
+    <div
+     className={cn(
+      "flex items-center justify-between gap-2 border-t border-border-default/60 pt-2",
+      defaultOpenInline && "flex-wrap",
+     )}
+    >
+     <div className={cn("min-w-0 flex-1", defaultOpenInline && "basis-full sm:basis-auto")}>
       {sourceMode === "bookmarked-lessons" ? (
        <BookmarkedLessonScopeSelect
         bookmarkedGroups={bookmarkedGroups}
@@ -223,22 +231,19 @@ export function UnifiedVocabStudyHub({
       />
      </div>
     ) : null}
-
-    {/* Inline Unified Study Flow (when defaultOpenInline is used on /vocab/review) */}
-    {isInlineOpen && (hasActiveVocab || hasActivePractice) ? (
-     <UnifiedVocabStudyHubInlineFlow
-      isExternalOpen={isPipOpen || isInAppFloatingOpen}
-      sourceMode={sourceMode}
-      activeBundle={activeBundle}
-      activeFlowMode={activeFlowMode}
-      onCloseInline={() => setIsInlineOpen(false)}
-      onReturnFromExternal={() => {
-       if (isPipOpen) closePip();
-       if (isInAppFloatingOpen) setIsInAppFloatingOpen(false);
-      }}
-     />
-    ) : null}
    </Card>
+
+   {defaultOpenInline && (hasActiveVocab || hasActivePractice) ? (
+    <UnifiedVocabStudyHubInlineFlow
+     key={`${sourceMode}:${bookmarkedSelection}:${itSelection}:${anyLesson.selection}`}
+     isExternalOpen={isPipOpen || isInAppFloatingOpen}
+     activeBundle={activeBundle}
+     onReturnFromExternal={() => {
+      if (isPipOpen) closePip();
+      if (isInAppFloatingOpen) setIsInAppFloatingOpen(false);
+     }}
+    />
+   ) : null}
 
    {/* Document PiP Portal */}
    {isPipOpen && pipWindow

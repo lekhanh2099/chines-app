@@ -135,7 +135,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "发布", "fābù", "动", "phát bố", "đưa ra, phát, đăng", "Từ vựng"],
         ["2", "宣布", "xuānbù", "动", "tuyên bố", "tuyên bố, thông báo", "Từ vựng"],
         ["3", "救助", "jiùzhù", "动", "cứu trợ", "cứu giúp, giúp đỡ", "Từ vựng"],
@@ -211,7 +221,117 @@
         ["57", "无论", "wúlùn", "连", "vô luận", "bất kể", "Từ vựng"],
         ["58", "挫折", "cuòzhé", "名", "thốt chiết", "thất bại, trắc trở", "Từ vựng"],
         ["59", "挣", "zhèng", "动", "tránh", "kiếm (tiền)", "Từ vựng"],
-        ["60", "心理", "xīnlǐ", "名", "tâm lý", "tâm lý", "Từ vựng"]
+        ["60", "心理", "xīnlǐ", "名", "tâm lý", "tâm lý", "Từ vựng"],
+        [
+         "61",
+         "坚持下去",
+         "jiānchíxiàqù",
+         "动",
+         "",
+         "kiên trì tiếp tục, tiếp tục đến cùng",
+         "Ngữ pháp",
+         "无论有什么困难，也要坚持下去。",
+         "Dù có khó khăn gì cũng phải kiên trì đến cùng."
+        ],
+        [
+         "62",
+         "激动",
+         "jīdòng",
+         "形",
+         "kích động",
+         "xúc động, xúc động mạnh",
+         "Bài tập",
+         "我激动得手都颤抖了，拆开信反复看了好几遍。",
+         "Tôi xúc động đến run tay, mở thư ra đọc đi đọc lại mấy lượt."
+        ],
+        [
+         "63",
+         "资助",
+         "zīzhù",
+         "动",
+         "",
+         "tài trợ, hỗ trợ về tiền bạc",
+         "Bài tập",
+         "三个大学生自己提出申请资助失学儿童。",
+         "Ba sinh viên tự đề nghị xin tài trợ cho trẻ em phải bỏ học."
+        ],
+        [
+         "64",
+         "基金会",
+         "jījīnhuì",
+         "名",
+         "",
+         "quỹ, tổ chức quản lý quỹ",
+         "Bài tập",
+         "基金会号召社会救助失学儿童。",
+         "Quỹ kêu gọi xã hội giúp đỡ trẻ em phải bỏ học."
+        ],
+        [
+         "65",
+         "遇到",
+         "yùdào",
+         "动",
+         "",
+         "gặp, gặp phải",
+         "Bài tập",
+         "杨青在学习上遇到了困难，咱们怎么鼓励她呢？",
+         "Dương Thanh gặp khó khăn trong học tập, chúng ta động viên cô ấy thế nào?"
+        ],
+        [
+         "66",
+         "复习",
+         "fùxí",
+         "动",
+         "",
+         "ôn tập",
+         "Ngữ pháp",
+         "其实，多抄一遍对他复习生词有好处。",
+         "Thật ra, chép thêm một lần sẽ giúp cậu ấy ôn từ mới."
+        ],
+        [
+         "67",
+         "并不",
+         "bìngbù",
+         "副",
+         "",
+         "thực ra không, hoàn toàn không",
+         "Ngữ pháp",
+         "这次水灾，他捐了很多钱，尽管他并不富裕。",
+         "Trong đợt lũ này, ông ấy quyên góp nhiều tiền dù bản thân không khá giả."
+        ],
+        [
+         "68",
+         "下去",
+         "xiàqù",
+         "动",
+         "",
+         "tiếp tục (bổ ngữ chỉ sự việc kéo dài về sau)",
+         "Ngữ pháp",
+         "照这样争论下去，永远不会有结果。",
+         "Cứ tranh luận tiếp như vậy thì sẽ chẳng bao giờ có kết quả."
+        ],
+        [
+         "69",
+         "上学",
+         "shàngxué",
+         "动",
+         "",
+         "đi học",
+         "Bài tập",
+         "他们渴望上学，每天盼着能够重新回到校园。",
+         "Các em khao khát được đi học, ngày nào cũng mong có thể trở lại trường."
+        ],
+        [
+         "70",
+         "心里",
+         "xīnlǐ",
+         "名",
+         "",
+         "trong lòng, trong bụng",
+         "Ngữ pháp",
+         "尽管经理脸上没表现出来，可是心里已经很生气了。",
+         "Dù giám đốc không biểu lộ ra mặt, trong lòng ông đã rất giận."
+        ]
        ]
       },
       {
@@ -3301,6 +3421,96 @@
      "pos": "名",
      "hanviet": "tâm lý",
      "meaning": "tâm lý"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-坚持下去",
+     "hanzi": "坚持下去",
+     "traditional": "",
+     "pinyin": "jiānchíxiàqù",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "kiên trì tiếp tục, tiếp tục đến cùng"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-激动",
+     "hanzi": "激动",
+     "traditional": "",
+     "pinyin": "jīdòng",
+     "pos": "形",
+     "hanviet": "kích động",
+     "meaning": "xúc động, xúc động mạnh"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-资助",
+     "hanzi": "资助",
+     "traditional": "",
+     "pinyin": "zīzhù",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "tài trợ, hỗ trợ về tiền bạc"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-基金会",
+     "hanzi": "基金会",
+     "traditional": "",
+     "pinyin": "jījīnhuì",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "quỹ, tổ chức quản lý quỹ"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-遇到",
+     "hanzi": "遇到",
+     "traditional": "",
+     "pinyin": "yùdào",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "gặp, gặp phải"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-复习",
+     "hanzi": "复习",
+     "traditional": "",
+     "pinyin": "fùxí",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "ôn tập"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-并不",
+     "hanzi": "并不",
+     "traditional": "",
+     "pinyin": "bìngbù",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "thực ra không, hoàn toàn không"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-下去",
+     "hanzi": "下去",
+     "traditional": "",
+     "pinyin": "xiàqù",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "tiếp tục (bổ ngữ chỉ sự việc kéo dài về sau)"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-上学",
+     "hanzi": "上学",
+     "traditional": "",
+     "pinyin": "shàngxué",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "đi học"
+    },
+    {
+     "id": "nhip-cau-lesson-01-vocab-bo-sung-心里",
+     "hanzi": "心里",
+     "traditional": "",
+     "pinyin": "xīnlǐ",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "trong lòng, trong bụng"
     }
    ]
   },
@@ -3414,7 +3624,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "差不多", "chàbuduō", "形", "sát bất đa", "gần như, xấp xỉ, cũng như", "Từ vựng"],
         ["2", "传", "zhuàn", "名", "truyện", "truyện, tiểu sử", "Từ vựng"],
         ["3", "代表", "dàibiǎo", "名、动", "đại biểu", "đại diện, đại biểu", "Từ vựng"],
@@ -3473,7 +3693,128 @@
         ["40", "无数", "wúshù", "形", "vô số", "vô số", "Từ vựng"],
         ["41", "于是", "yúshì", "连", "vu thị", "thế là, vậy là", "Từ vựng"],
         ["42", "从此", "cóngcǐ", "副", "tùng thử", "từ đó", "Từ vựng"],
-        ["43", "懒", "lǎn", "形", "lãn", "lười", "Từ vựng"]
+        ["43", "懒", "lǎn", "形", "lãn", "lười", "Từ vựng"],
+        [
+         "44",
+         "凡是",
+         "fánshì",
+         "副",
+         "",
+         "phàm là, hễ là, tất cả những gì thuộc nhóm nào đó",
+         "Ngữ pháp",
+         "凡是这个作家写的小说，我没有不看的",
+         "Tiểu thuyết nào của tác giả này tôi cũng đọc."
+        ],
+        [
+         "45",
+         "责任",
+         "zérèn",
+         "名",
+         "",
+         "trách nhiệm, bổn phận",
+         "Bài tập",
+         "治病救人是我的责任，你们不用称赞我。",
+         "Chữa bệnh cứu người là trách nhiệm của tôi, mọi người không cần khen tôi."
+        ],
+        [
+         "46",
+         "马虎",
+         "mǎhu",
+         "形",
+         "",
+         "qua loa, cẩu thả",
+         "Bài tập",
+         "我有个朋友叫小刚，干什么都特别马虎。",
+         "Tôi có một người bạn tên Tiểu Cương, làm gì cũng rất cẩu thả."
+        ],
+        [
+         "47",
+         "批评",
+         "pīpíng",
+         "动",
+         "phê bình",
+         "phê bình, chỉ ra lỗi",
+         "Ngữ pháp",
+         "他犯的又不是什么大错，何必批评呢？",
+         "Cậu ấy có phạm lỗi gì lớn đâu, cần gì phải phê bình?"
+        ],
+        [
+         "48",
+         "不得不",
+         "bùdébù",
+         "副",
+         "bất đắc bất",
+         "buộc phải, không thể không",
+         "Bài tập",
+         "他暂时拿不出那么多钱，不得不去向别人借。",
+         "Anh ấy tạm thời chưa xoay được nhiều tiền như vậy nên buộc phải đi vay người khác."
+        ],
+        [
+         "49",
+         "救助",
+         "jiùzhù",
+         "动",
+         "cứu trợ",
+         "cứu trợ, giúp đỡ người gặp khó khăn",
+         "Bài tập",
+         "救助的孩子都很感激他们的救助人。",
+         "Những đứa trẻ được cứu trợ đều rất biết ơn người đã giúp mình."
+        ],
+        [
+         "50",
+         "故意",
+         "gùyì",
+         "副",
+         "cố ý",
+         "cố ý, có chủ tâm",
+         "Ngữ pháp",
+         "他迟到又不是故意的，你何必责备他呢？",
+         "Cậu ấy đâu có cố tình đến trễ, bạn cần gì phải trách cậu ấy?"
+        ],
+        [
+         "51",
+         "原谅",
+         "yuánliàng",
+         "动",
+         "",
+         "tha thứ, bỏ qua lỗi",
+         "Ngữ pháp",
+         "其实他只是一时糊涂，请你原谅他",
+         "Thật ra anh ấy chỉ nhất thời hồ đồ, xin bạn tha thứ cho anh ấy."
+        ],
+        [
+         "52",
+         "失学",
+         "shīxué",
+         "动",
+         "thất học",
+         "phải bỏ học, mất cơ hội đi học",
+         "Bài tập",
+         "去年他因为生活困难失学了，从此他再也没跨进过学校大门。",
+         "Năm ngoái cậu ấy phải bỏ học vì hoàn cảnh khó khăn, từ đó chưa hề bước qua cổng trường nữa."
+        ],
+        [
+         "53",
+         "态度",
+         "tàidù",
+         "名",
+         "",
+         "thái độ",
+         "Bài tập",
+         "你觉得大夫和两位小姐的工作态度怎么样？",
+         "Bạn thấy thái độ làm việc của bác sĩ và hai cô gái thế nào?"
+        ],
+        [
+         "54",
+         "尽管",
+         "jǐnguǎn",
+         "副",
+         "tận quản",
+         "cứ, cứ việc (không cần e ngại)",
+         "Ngữ pháp",
+         "孩子的事尽管让他们自己决定，何必管那么多呢？",
+         "Chuyện của bọn trẻ cứ để chúng tự quyết, can thiệp nhiều làm gì?"
+        ]
        ]
       },
       {
@@ -6090,6 +6431,105 @@
      "pos": "形",
      "hanviet": "lãn",
      "meaning": "lười"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-凡是",
+     "hanzi": "凡是",
+     "traditional": "",
+     "pinyin": "fánshì",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "phàm là, hễ là, tất cả những gì thuộc nhóm nào đó"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-责任",
+     "hanzi": "责任",
+     "traditional": "",
+     "pinyin": "zérèn",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "trách nhiệm, bổn phận"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-马虎",
+     "hanzi": "马虎",
+     "traditional": "",
+     "pinyin": "mǎhu",
+     "pos": "形",
+     "hanviet": "",
+     "meaning": "qua loa, cẩu thả"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-批评",
+     "hanzi": "批评",
+     "traditional": "",
+     "pinyin": "pīpíng",
+     "pos": "动",
+     "hanviet": "phê bình",
+     "meaning": "phê bình, chỉ ra lỗi"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-不得不",
+     "hanzi": "不得不",
+     "traditional": "",
+     "pinyin": "bùdébù",
+     "pos": "副",
+     "hanviet": "bất đắc bất",
+     "meaning": "buộc phải, không thể không"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-救助",
+     "hanzi": "救助",
+     "traditional": "",
+     "pinyin": "jiùzhù",
+     "pos": "动",
+     "hanviet": "cứu trợ",
+     "meaning": "cứu trợ, giúp đỡ người gặp khó khăn"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-故意",
+     "hanzi": "故意",
+     "traditional": "",
+     "pinyin": "gùyì",
+     "pos": "副",
+     "hanviet": "cố ý",
+     "meaning": "cố ý, có chủ tâm"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-原谅",
+     "hanzi": "原谅",
+     "traditional": "",
+     "pinyin": "yuánliàng",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "tha thứ, bỏ qua lỗi"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-失学",
+     "hanzi": "失学",
+     "traditional": "",
+     "pinyin": "shīxué",
+     "pos": "动",
+     "hanviet": "thất học",
+     "meaning": "phải bỏ học, mất cơ hội đi học"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-态度",
+     "hanzi": "态度",
+     "traditional": "",
+     "pinyin": "tàidù",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "thái độ"
+    },
+    {
+     "id": "nhip-cau-lesson-02-vocab-bo-sung-尽管",
+     "hanzi": "尽管",
+     "traditional": "",
+     "pinyin": "jǐnguǎn",
+     "pos": "副",
+     "hanviet": "tận quản",
+     "meaning": "cứ, cứ việc (không cần e ngại)"
     }
    ]
   },
@@ -6203,7 +6643,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "记忆", "jìyì", "名", "ký ức", "ký ức", "Từ vựng"],
         ["2", "者", "zhě", "尾", "giả", "người (kết hợp với tính từ/động từ)", "Từ vựng"],
         ["3", "塞", "sāi", "动", "tắc", "nhét, bít, lấp", "Từ vựng"],
@@ -6267,7 +6717,128 @@
         ["61", "侍女", "shìnǚ", "名", "thị nữ", "thị nữ, con gái hầu", "Từ vựng"],
         ["62", "促成", "cùchéng", "动", "xúc thành", "tác thành, thúc đẩy", "Từ vựng"],
         ["63", "推荐", "tuījiàn", "动", "tiến cử", "giới thiệu, tiến cử", "Từ vựng"],
-        ["64", "传送", "chuánsòng", "动", "truyền tống", "chuyển, gửi đi", "Từ vựng"]
+        ["64", "传送", "chuánsòng", "动", "truyền tống", "chuyển, gửi đi", "Từ vựng"],
+        [
+         "65",
+         "忍不住",
+         "rěnbúzhù",
+         "动",
+         "",
+         "không nhịn được, không kìm được",
+         "Ngữ pháp",
+         "一听到音乐，罗希就忍不住要跳起舞来",
+         "Vừa nghe nhạc, La Hy đã không kìm được muốn nhảy."
+        ],
+        [
+         "66",
+         "讲究",
+         "jiǎngjiu",
+         "动",
+         "giảng cứu",
+         "chú trọng, cầu kỳ",
+         "Ngữ pháp",
+         "从来不讲究的他，今天竟讲究起来了",
+         "Anh ấy vốn chẳng cầu kỳ, hôm nay lại bỗng dưng cầu kỳ."
+        ],
+        [
+         "67",
+         "拒绝",
+         "jùjué",
+         "动",
+         "cự tuyệt",
+         "từ chối, không chấp nhận",
+         "Bài tập",
+         "他始终拒绝告诉我为什么要这样做。",
+         "Anh ấy nhất quyết không chịu cho tôi biết vì sao lại làm vậy."
+        ],
+        [
+         "68",
+         "误会",
+         "wùhuì",
+         "名",
+         "",
+         "sự hiểu lầm",
+         "Ngữ pháp",
+         "我跟他之间曾经闹过一场误会",
+         "Tôi với anh ấy từng có một phen hiểu lầm."
+        ],
+        [
+         "69",
+         "力量",
+         "lìliàng",
+         "名",
+         "",
+         "sức mạnh, sức lực",
+         "Ngữ pháp",
+         "只要我们团结，就可以形成一股力量",
+         "Chỉ cần đoàn kết, chúng ta có thể tạo thành một sức mạnh."
+        ],
+        [
+         "70",
+         "再也",
+         "zàiyě",
+         "副",
+         "",
+         "không còn… nữa, chẳng bao giờ… nữa (đi với phủ định)",
+         "Bài tập",
+         "终于有一天，我再也忍不住了，我给他写了一封信。",
+         "Cuối cùng có một ngày, tôi không nhịn được nữa và đã viết cho anh ấy một lá thư."
+        ],
+        [
+         "71",
+         "从来没有",
+         "cóngláiméiyǒu",
+         "副",
+         "",
+         "chưa từng, chưa bao giờ",
+         "Bài tập",
+         "我从来没有去过那个地方。",
+         "Tôi chưa từng đến nơi đó."
+        ],
+        [
+         "72",
+         "一股",
+         "yī gǔ",
+         "量",
+         "",
+         "một luồng, một làn, một nguồn (sức mạnh, khí, mùi)",
+         "Ngữ pháp",
+         "只要我们团结，就可以形成一股力量",
+         "Chỉ cần đoàn kết, chúng ta có thể tạo thành một sức mạnh."
+        ],
+        [
+         "73",
+         "千里",
+         "qiānlǐ",
+         "名",
+         "",
+         "nghìn dặm, khoảng cách rất xa",
+         "Bài tập",
+         "有缘千里来相会，无缘对面不相逢",
+         "Có duyên thì xa nghìn dặm cũng gặp, vô duyên đối mặt cũng chẳng tương phùng."
+        ],
+        [
+         "74",
+         "特点",
+         "tèdiǎn",
+         "名",
+         "",
+         "đặc điểm, nét riêng",
+         "Bài tập",
+         "红娘的性格特点是 聪明勇敢、天真活泼。",
+         "Nét tính cách của Hồng Nương là thông minh, dũng cảm, hồn nhiên và hoạt bát."
+        ],
+        [
+         "75",
+         "平静",
+         "píngjìng",
+         "形",
+         "",
+         "bình tĩnh, yên lặng",
+         "Bài tập",
+         "他重新平静下来了。",
+         "Anh ấy đã bình tĩnh trở lại."
+        ]
        ]
       },
       {
@@ -9313,6 +9884,105 @@
      "pos": "动",
      "hanviet": "truyền tống",
      "meaning": "chuyển, gửi đi"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-忍不住",
+     "hanzi": "忍不住",
+     "traditional": "",
+     "pinyin": "rěnbúzhù",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "không nhịn được, không kìm được"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-讲究",
+     "hanzi": "讲究",
+     "traditional": "",
+     "pinyin": "jiǎngjiu",
+     "pos": "动",
+     "hanviet": "giảng cứu",
+     "meaning": "chú trọng, cầu kỳ"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-拒绝",
+     "hanzi": "拒绝",
+     "traditional": "",
+     "pinyin": "jùjué",
+     "pos": "动",
+     "hanviet": "cự tuyệt",
+     "meaning": "từ chối, không chấp nhận"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-误会",
+     "hanzi": "误会",
+     "traditional": "",
+     "pinyin": "wùhuì",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "sự hiểu lầm"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-力量",
+     "hanzi": "力量",
+     "traditional": "",
+     "pinyin": "lìliàng",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "sức mạnh, sức lực"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-再也",
+     "hanzi": "再也",
+     "traditional": "",
+     "pinyin": "zàiyě",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "không còn… nữa, chẳng bao giờ… nữa (đi với phủ định)"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-从来没有",
+     "hanzi": "从来没有",
+     "traditional": "",
+     "pinyin": "cóngláiméiyǒu",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "chưa từng, chưa bao giờ"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-一股",
+     "hanzi": "一股",
+     "traditional": "",
+     "pinyin": "yī gǔ",
+     "pos": "量",
+     "hanviet": "",
+     "meaning": "một luồng, một làn, một nguồn (sức mạnh, khí, mùi)"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-千里",
+     "hanzi": "千里",
+     "traditional": "",
+     "pinyin": "qiānlǐ",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "nghìn dặm, khoảng cách rất xa"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-特点",
+     "hanzi": "特点",
+     "traditional": "",
+     "pinyin": "tèdiǎn",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "đặc điểm, nét riêng"
+    },
+    {
+     "id": "nhip-cau-lesson-03-vocab-bo-sung-平静",
+     "hanzi": "平静",
+     "traditional": "",
+     "pinyin": "píngjìng",
+     "pos": "形",
+     "hanviet": "",
+     "meaning": "bình tĩnh, yên lặng"
     }
    ]
   },
@@ -9419,7 +10089,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "醉", "zuì", "动", "túy", "say", "Từ vựng"],
         ["2", "昏", "hūn", "形", "hôn", "mờ, nhạt", "Từ vựng"],
         ["3", "黑黝黝", "hēiyōuyōu", "形", "hắc ám ám", "tối đen", "Từ vựng"],
@@ -9505,7 +10185,106 @@
         ["59", "痒", "yǎng", "动", "dưỡng", "ngứa", "Từ vựng"],
         ["60", "格外", "géwài", "副", "cách ngoại", "đặc biệt, vô cùng", "Từ vựng"],
         ["61", "耀眼", "yàoyǎn", "形", "diệu nhãn", "chói mắt", "Từ vựng"],
-        ["62", "醇美", "chúnměi", "形", "thuần mỹ", "ngọt ngào", "Từ vựng"]
+        ["62", "醇美", "chúnměi", "形", "thuần mỹ", "ngọt ngào", "Từ vựng"],
+        [
+         "63",
+         "稍稍",
+         "shāoshāo",
+         "副",
+         "",
+         "hơi, một chút",
+         "Ngữ pháp",
+         "你一会儿再来，他刚吃完药，得稍稍休息一下",
+         "Lát nữa bạn quay lại nhé. Anh ấy vừa uống thuốc xong, cần nghỉ một chút."
+        ],
+        [
+         "64",
+         "小伙子",
+         "xiǎohuǒzi",
+         "名",
+         "",
+         "chàng trai trẻ, cậu thanh niên",
+         "Bài tập",
+         "小伙子为什么把妹妹叫起来招呼陈静？",
+         "Vì sao chàng trai gọi em gái dậy để tiếp Trần Tĩnh?"
+        ],
+        [
+         "65",
+         "残疾",
+         "cánjí",
+         "名",
+         "tàn tật",
+         "khuyết tật (残疾人: người khuyết tật)",
+         "Bài tập",
+         "卖《北京晚报》的青年是个残疾人。",
+         "Anh thanh niên bán Báo chiều Bắc Kinh là người khuyết tật."
+        ],
+        [
+         "66",
+         "马路",
+         "mǎlù",
+         "名",
+         "",
+         "đường phố, đường xe chạy",
+         "Ngữ pháp",
+         "马路上传来孩子和妇女的哭叫声，直到天亮，才稍稍静了下来",
+         "Trên đường vọng lại tiếng khóc la của trẻ em và phụ nữ, mãi đến sáng mới yên đi đôi chút."
+        ],
+        [
+         "67",
+         "晚报",
+         "wǎnbào",
+         "名",
+         "",
+         "báo chiều",
+         "Bài tập",
+         "卖《北京晚报》的青年是个残疾人。",
+         "Anh thanh niên bán Báo chiều Bắc Kinh là người khuyết tật."
+        ],
+        [
+         "68",
+         "冲着",
+         "chòngzhe",
+         "介",
+         "",
+         "hướng thẳng về phía, nhằm vào",
+         "Ngữ pháp",
+         "那匹马高大得出奇，冲着我们直奔过来",
+         "Con ngựa ấy cao to khác thường, lao thẳng về phía chúng tôi."
+        ],
+        [
+         "69",
+         "心情",
+         "xīnqíng",
+         "名",
+         "",
+         "tâm trạng",
+         "Bài tập",
+         "骑车的小伙子回到陈静身旁时，陈静的心情怎样？",
+         "Khi chàng trai đi xe quay lại bên Trần Tĩnh, tâm trạng cô thế nào?"
+        ],
+        [
+         "70",
+         "之间",
+         "zhījiān",
+         "名",
+         "",
+         "ở giữa, giữa… với…",
+         "Ngữ pháp",
+         "你们之间有意见归有意见，可不要影响工作",
+         "Các bạn có bất đồng thì cứ là bất đồng, nhưng đừng để ảnh hưởng đến công việc."
+        ],
+        [
+         "71",
+         "词典",
+         "cídiǎn",
+         "名",
+         "",
+         "từ điển",
+         "Ngữ pháp",
+         "那本词典我去买的时候只剩一本了，买的人很多，我差点儿没买到",
+         "Lúc tôi đi mua, cuốn từ điển ấy chỉ còn một quyển. Nhiều người mua quá, suýt nữa tôi không mua được."
+        ]
        ]
       },
       {
@@ -12434,6 +13213,87 @@
      "pos": "形",
      "hanviet": "thuần mỹ",
      "meaning": "ngọt ngào"
+    },
+    {
+     "id": "nhip-cau-lesson-04-vocab-bo-sung-稍稍",
+     "hanzi": "稍稍",
+     "traditional": "",
+     "pinyin": "shāoshāo",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "hơi, một chút"
+    },
+    {
+     "id": "nhip-cau-lesson-04-vocab-bo-sung-小伙子",
+     "hanzi": "小伙子",
+     "traditional": "",
+     "pinyin": "xiǎohuǒzi",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "chàng trai trẻ, cậu thanh niên"
+    },
+    {
+     "id": "nhip-cau-lesson-04-vocab-bo-sung-残疾",
+     "hanzi": "残疾",
+     "traditional": "",
+     "pinyin": "cánjí",
+     "pos": "名",
+     "hanviet": "tàn tật",
+     "meaning": "khuyết tật (残疾人: người khuyết tật)"
+    },
+    {
+     "id": "nhip-cau-lesson-04-vocab-bo-sung-马路",
+     "hanzi": "马路",
+     "traditional": "",
+     "pinyin": "mǎlù",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "đường phố, đường xe chạy"
+    },
+    {
+     "id": "nhip-cau-lesson-04-vocab-bo-sung-晚报",
+     "hanzi": "晚报",
+     "traditional": "",
+     "pinyin": "wǎnbào",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "báo chiều"
+    },
+    {
+     "id": "nhip-cau-lesson-04-vocab-bo-sung-冲着",
+     "hanzi": "冲着",
+     "traditional": "",
+     "pinyin": "chòngzhe",
+     "pos": "介",
+     "hanviet": "",
+     "meaning": "hướng thẳng về phía, nhằm vào"
+    },
+    {
+     "id": "nhip-cau-lesson-04-vocab-bo-sung-心情",
+     "hanzi": "心情",
+     "traditional": "",
+     "pinyin": "xīnqíng",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "tâm trạng"
+    },
+    {
+     "id": "nhip-cau-lesson-04-vocab-bo-sung-之间",
+     "hanzi": "之间",
+     "traditional": "",
+     "pinyin": "zhījiān",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "ở giữa, giữa… với…"
+    },
+    {
+     "id": "nhip-cau-lesson-04-vocab-bo-sung-词典",
+     "hanzi": "词典",
+     "traditional": "",
+     "pinyin": "cídiǎn",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "từ điển"
     }
    ]
   },
@@ -12666,7 +13526,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "面的", "miàndī", "名", "diện đích", "một loại xe taxi (xe van nhỏ)", "Từ vựng"],
         ["2", "饶", "ráo", "动", "nhiêu", "tha, tha thứ", "Từ vựng"],
         ["3", "力不从心", "lì bù cóng xīn", "", "lực bất tòng tâm", "lực bất tòng tâm", "Từ vựng"],
@@ -12757,7 +13627,139 @@
         ["56", "树立", "shùlì", "动", "thụ lập", "xây dựng", "Từ vựng"],
         ["57", "怀疑", "huáiyí", "动", "hoài nghi", "nghi ngờ", "Từ vựng"],
         ["58", "稿", "gǎo", "名", "cảo", "bản thảo", "Từ vựng"],
-        ["59", "唉", "ài", "叹", "ai", "than ôi (kêu than)", "Từ vựng"]
+        ["59", "唉", "ài", "叹", "ai", "than ôi (kêu than)", "Từ vựng"],
+        [
+         "60",
+         "得慌",
+         "de huāng",
+         "动",
+         "",
+         "… quá, … đến khó chịu (bổ ngữ mức độ)",
+         "Ngữ pháp",
+         "这儿的路不平，骑车可颠得慌了",
+         "Đường ở đây gồ ghề, đi xe xóc đến khó chịu."
+        ],
+        [
+         "61",
+         "罚款",
+         "fákuǎn",
+         "动",
+         "",
+         "phạt tiền",
+         "Bài tập",
+         "怕警察是因为警察罚款",
+         "Họ sợ cảnh sát vì cảnh sát phạt tiền."
+        ],
+        [
+         "62",
+         "无论",
+         "wúlùn",
+         "连",
+         "vô luận",
+         "bất kể, dù cho",
+         "Ngữ pháp",
+         "无论在什么情况下，我们都不能失去信心",
+         "Dù trong hoàn cảnh nào, chúng ta cũng không được mất niềm tin."
+        ],
+        [
+         "63",
+         "主任",
+         "zhǔrèn",
+         "名",
+         "chủ nhiệm",
+         "trưởng bộ phận, chủ nhiệm",
+         "Bài tập",
+         "为什么小李说张主任告诉他的好办法不灵？",
+         "Vì sao Tiểu Lý nói cách hay mà chủ nhiệm Trương chỉ cho cậu ấy không hiệu nghiệm?"
+        ],
+        [
+         "64",
+         "交通",
+         "jiāotōng",
+         "名",
+         "",
+         "giao thông",
+         "Bài tập",
+         "司机常常违反交通规则，所以总躲着警察。",
+         "Các tài xế thường vi phạm quy tắc giao thông nên cứ tránh cảnh sát."
+        ],
+        [
+         "65",
+         "出租",
+         "chūzū",
+         "动",
+         "",
+         "cho thuê (出租车: xe taxi)",
+         "Bài tập",
+         "你对这儿出租车司机的印象怎么样？",
+         "Bạn có ấn tượng thế nào về các tài xế taxi ở đây?"
+        ],
+        [
+         "66",
+         "至少",
+         "zhìshǎo",
+         "副",
+         "",
+         "ít nhất, tối thiểu",
+         "Ngữ pháp",
+         "这种药至少要吃一个星期",
+         "Thuốc này phải uống ít nhất một tuần."
+        ],
+        [
+         "67",
+         "不仅仅是",
+         "bùjǐnjǐnshì",
+         "连",
+         "",
+         "không chỉ là, không đơn thuần là",
+         "Ngữ pháp",
+         "这不仅仅是为了你，也是为了我，为了大家",
+         "Việc này không chỉ vì bạn mà còn vì tôi, vì mọi người."
+        ],
+        [
+         "68",
+         "邮局",
+         "yóujú",
+         "名",
+         "",
+         "bưu điện",
+         "Bài tập",
+         "大家商量让小王的哥哥去县里的邮局查问原因。",
+         "Mọi người bàn để anh trai Tiểu Vương đến bưu điện huyện hỏi nguyên nhân."
+        ],
+        [
+         "69",
+         "辛苦",
+         "xīnkǔ",
+         "形",
+         "",
+         "vất vả, nhọc nhằn",
+         "Bài tập",
+         "我不仅觉得他们很热情，还觉得他们很辛苦",
+         "Tôi không chỉ thấy họ rất nhiệt tình mà còn thấy họ rất vất vả."
+        ],
+        [
+         "70",
+         "提高",
+         "tígāo",
+         "动",
+         "",
+         "nâng cao, tăng lên",
+         "Ngữ pháp",
+         "他们制订了检查制度，从而提高了工作效率和产品质量",
+         "Họ lập chế độ kiểm tra, qua đó nâng cao hiệu suất làm việc và chất lượng sản phẩm."
+        ],
+        [
+         "71",
+         "讨论",
+         "tǎolùn",
+         "动",
+         "thảo luận",
+         "thảo luận, bàn bạc",
+         "Ngữ pháp",
+         "大家通过讨论解决了矛盾，从而达到了新的团结",
+         "Mọi người giải quyết mâu thuẫn qua thảo luận, nhờ đó đạt được sự đoàn kết mới."
+        ]
        ]
       },
       {
@@ -15944,6 +16946,114 @@
      "pos": "叹",
      "hanviet": "ai",
      "meaning": "than ôi (kêu than)"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-得慌",
+     "hanzi": "得慌",
+     "traditional": "",
+     "pinyin": "de huāng",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "… quá, … đến khó chịu (bổ ngữ mức độ)"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-罚款",
+     "hanzi": "罚款",
+     "traditional": "",
+     "pinyin": "fákuǎn",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "phạt tiền"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-无论",
+     "hanzi": "无论",
+     "traditional": "",
+     "pinyin": "wúlùn",
+     "pos": "连",
+     "hanviet": "vô luận",
+     "meaning": "bất kể, dù cho"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-主任",
+     "hanzi": "主任",
+     "traditional": "",
+     "pinyin": "zhǔrèn",
+     "pos": "名",
+     "hanviet": "chủ nhiệm",
+     "meaning": "trưởng bộ phận, chủ nhiệm"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-交通",
+     "hanzi": "交通",
+     "traditional": "",
+     "pinyin": "jiāotōng",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "giao thông"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-出租",
+     "hanzi": "出租",
+     "traditional": "",
+     "pinyin": "chūzū",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "cho thuê (出租车: xe taxi)"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-至少",
+     "hanzi": "至少",
+     "traditional": "",
+     "pinyin": "zhìshǎo",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "ít nhất, tối thiểu"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-不仅仅是",
+     "hanzi": "不仅仅是",
+     "traditional": "",
+     "pinyin": "bùjǐnjǐnshì",
+     "pos": "连",
+     "hanviet": "",
+     "meaning": "không chỉ là, không đơn thuần là"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-邮局",
+     "hanzi": "邮局",
+     "traditional": "",
+     "pinyin": "yóujú",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "bưu điện"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-辛苦",
+     "hanzi": "辛苦",
+     "traditional": "",
+     "pinyin": "xīnkǔ",
+     "pos": "形",
+     "hanviet": "",
+     "meaning": "vất vả, nhọc nhằn"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-提高",
+     "hanzi": "提高",
+     "traditional": "",
+     "pinyin": "tígāo",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "nâng cao, tăng lên"
+    },
+    {
+     "id": "nhip-cau-lesson-05-vocab-bo-sung-讨论",
+     "hanzi": "讨论",
+     "traditional": "",
+     "pinyin": "tǎolùn",
+     "pos": "动",
+     "hanviet": "thảo luận",
+     "meaning": "thảo luận, bàn bạc"
     }
    ]
   },
@@ -16127,7 +17237,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "眼光", "yǎnguāng", "名", "nhãn quang", "con mắt, ánh mắt, nhãn quan", "Từ vựng"],
         ["2", "开幕", "kāimù", "动", "khai mạc", "khai mạc", "Từ vựng"],
         ["3", "场面", "chǎngmiàn", "名", "trường diện", "cảnh, quang cảnh", "Từ vựng"],
@@ -16193,7 +17313,128 @@
         ["55", "尖锐", "jiānruì", "形", "tiêm duệ", "sắc bén", "Từ vựng"],
         ["56", "当初", "dāngchū", "名", "đương sơ", "lúc ban đầu", "Từ vựng"],
         ["57", "枝", "zhī", "名、量", "chi", "cành, nhánh", "Từ vựng"],
-        ["58", "树干", "shùgàn", "名", "thụ can", "thân cây", "Từ vựng"]
+        ["58", "树干", "shùgàn", "名", "thụ can", "thân cây", "Từ vựng"],
+        [
+         "59",
+         "毕竟",
+         "bìjìng",
+         "副",
+         "tất cánh",
+         "xét cho cùng, dù sao thì",
+         "Bài tập",
+         "她说得算是很流利了，毕竟她学中文才两年。",
+         "Cô ấy nói được xem là khá lưu loát rồi, dù sao cô ấy mới học tiếng Trung hai năm."
+        ],
+        [
+         "60",
+         "画展",
+         "huàzhǎn",
+         "名",
+         "",
+         "triển lãm tranh",
+         "Bài tập",
+         "婷婷画的鸡参加了全国儿童画展。",
+         "Bức tranh con gà Đình Đình vẽ được trưng bày tại triển lãm tranh thiếu nhi toàn quốc."
+        ],
+        [
+         "61",
+         "前妻",
+         "qiánqī",
+         "名",
+         "",
+         "vợ cũ",
+         "Bài tập",
+         "真正爱画家、有眼光的是他的前妻。",
+         "Người thật sự yêu họa sĩ và có mắt nhìn chính là vợ cũ của ông."
+        ],
+        [
+         "62",
+         "吃得开",
+         "chīdekāi",
+         "动",
+         "",
+         "được ưa chuộng, dễ được chấp nhận, có đất dụng võ",
+         "Bài tập",
+         "就是受欢迎、行得通，那么，现在英语很受欢迎，能不能说英语很吃得开呢？",
+         "Nghĩa là được ưa chuộng, có thể dùng được. Vậy tiếng Anh hiện rất phổ biến, có thể nói tiếng Anh rất có đất dụng võ không?"
+        ],
+        [
+         "63",
+         "毛病",
+         "máobìng",
+         "名",
+         "",
+         "tật xấu, khuyết điểm",
+         "Ngữ pháp",
+         "她那些懒毛病终于改过来了",
+         "Cuối cùng cô ấy đã sửa được những tật lười biếng ấy."
+        ],
+        [
+         "64",
+         "收拾",
+         "shōushi",
+         "动",
+         "thu thập",
+         "thu dọn, sắp xếp",
+         "Bài tập",
+         "他们俩结婚的新房收拾得怎么样了？",
+         "Phòng tân hôn của hai người đã được thu dọn thế nào rồi?"
+        ],
+        [
+         "65",
+         "算是",
+         "suànshì",
+         "动",
+         "",
+         "xem như, coi như (cuối cùng cũng đạt được)",
+         "Ngữ pháp",
+         "我算是明白过来了，感情问题是不能勉强的",
+         "Cuối cùng tôi cũng hiểu ra, chuyện tình cảm không thể cưỡng ép."
+        ],
+        [
+         "66",
+         "惊动",
+         "jīngdòng",
+         "动",
+         "",
+         "làm kinh động, làm phiền đến",
+         "Bài tập",
+         "惊动记者、惊动领导",
+         "Làm kinh động đến phóng viên, làm kinh động đến lãnh đạo."
+        ],
+        [
+         "67",
+         "显得",
+         "xiǎnde",
+         "动",
+         "hiển đắc",
+         "trông có vẻ, tỏ ra",
+         "Ngữ pháp",
+         "这水果毕竟买回来两天了，已显得不那么新鲜了",
+         "Dù sao trái cây này cũng mua về được hai ngày rồi, trông không còn tươi lắm."
+        ],
+        [
+         "68",
+         "讲究",
+         "jiǎngjiu",
+         "动",
+         "giảng cứu",
+         "chú trọng, cầu kỳ",
+         "Bài tập",
+         "收拾得挺讲究的，显得很温馨。",
+         "Được sắp xếp khá tỉ mỉ, trông rất ấm cúng."
+        ],
+        [
+         "69",
+         "白话文",
+         "báihuàwén",
+         "名",
+         "",
+         "văn bạch thoại, văn viết gần với lời nói thông thường",
+         "Bài tập",
+         "白话文废话少，比文言文更省字。",
+         "Văn bạch thoại có ít lời thừa và tiết kiệm chữ hơn văn ngôn."
+        ]
        ]
       },
       {
@@ -19602,6 +20843,105 @@
      "pos": "名",
      "hanviet": "thụ can",
      "meaning": "thân cây"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-毕竟",
+     "hanzi": "毕竟",
+     "traditional": "",
+     "pinyin": "bìjìng",
+     "pos": "副",
+     "hanviet": "tất cánh",
+     "meaning": "xét cho cùng, dù sao thì"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-画展",
+     "hanzi": "画展",
+     "traditional": "",
+     "pinyin": "huàzhǎn",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "triển lãm tranh"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-前妻",
+     "hanzi": "前妻",
+     "traditional": "",
+     "pinyin": "qiánqī",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "vợ cũ"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-吃得开",
+     "hanzi": "吃得开",
+     "traditional": "",
+     "pinyin": "chīdekāi",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "được ưa chuộng, dễ được chấp nhận, có đất dụng võ"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-毛病",
+     "hanzi": "毛病",
+     "traditional": "",
+     "pinyin": "máobìng",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "tật xấu, khuyết điểm"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-收拾",
+     "hanzi": "收拾",
+     "traditional": "",
+     "pinyin": "shōushi",
+     "pos": "动",
+     "hanviet": "thu thập",
+     "meaning": "thu dọn, sắp xếp"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-算是",
+     "hanzi": "算是",
+     "traditional": "",
+     "pinyin": "suànshì",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "xem như, coi như (cuối cùng cũng đạt được)"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-惊动",
+     "hanzi": "惊动",
+     "traditional": "",
+     "pinyin": "jīngdòng",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "làm kinh động, làm phiền đến"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-显得",
+     "hanzi": "显得",
+     "traditional": "",
+     "pinyin": "xiǎnde",
+     "pos": "动",
+     "hanviet": "hiển đắc",
+     "meaning": "trông có vẻ, tỏ ra"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-讲究",
+     "hanzi": "讲究",
+     "traditional": "",
+     "pinyin": "jiǎngjiu",
+     "pos": "动",
+     "hanviet": "giảng cứu",
+     "meaning": "chú trọng, cầu kỳ"
+    },
+    {
+     "id": "nhip-cau-lesson-06-vocab-bo-sung-白话文",
+     "hanzi": "白话文",
+     "traditional": "",
+     "pinyin": "báihuàwén",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "văn bạch thoại, văn viết gần với lời nói thông thường"
     }
    ]
   },
@@ -19680,7 +21020,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "烦恼", "fánnǎo", "名、形", "phiền não", "buồn phiền, phiền não", "Từ vựng"],
         ["2", "谈论", "tánlùn", "动", "đàm luận", "bàn luận", "Từ vựng"],
         ["3", "毕竟", "bìjìng", "副", "tất cánh", "rốt cuộc, dù sao", "Từ vựng"],
@@ -19734,7 +21084,128 @@
         ["51", "怀孕", "huáiyùn", "", "hoài thai", "có thai, mang thai", "Từ vựng"],
         ["52", "癌", "ái", "名", "ung", "ung thư", "Từ vựng"],
         ["53", "酒店", "jiǔdiàn", "名", "tửu điếm", "cửa hàng rượu, quán rượu", "Từ vựng"],
-        ["54", "迷", "mí", "动", "mê", "mê mẩn, nghiện", "Từ vựng"]
+        ["54", "迷", "mí", "动", "mê", "mê mẩn, nghiện", "Từ vựng"],
+        [
+         "55",
+         "吸烟",
+         "xīyān",
+         "动",
+         "",
+         "hút thuốc lá (cách nói trang trọng)",
+         "Bài tập",
+         "你天天看报纸，不知道吸烟危害健康吗？",
+         "Ngày nào bạn cũng đọc báo, không biết hút thuốc có hại cho sức khỏe sao?"
+        ],
+        [
+         "56",
+         "既然",
+         "jìrán",
+         "连",
+         "",
+         "đã… thì…, vì đã thế",
+         "Ngữ pháp",
+         "既然孩子已经认错了，你就别再批评他了",
+         "Con đã nhận lỗi rồi thì bạn đừng phê bình nó nữa."
+        ],
+        [
+         "57",
+         "戒烟",
+         "jièyān",
+         "动",
+         "",
+         "cai thuốc lá, bỏ hút thuốc",
+         "Bài tập",
+         "唉，我昨天又想戒烟，结果又失败了。",
+         "Haiz, hôm qua tôi lại định cai thuốc, kết quả lại thất bại."
+        ],
+        [
+         "58",
+         "感受",
+         "gǎnshòu",
+         "名",
+         "cảm thụ",
+         "cảm nhận, cảm giác",
+         "Bài tập",
+         "你没有过这种感受吗？",
+         "Bạn chưa từng có cảm giác này sao?"
+        ],
+        [
+         "59",
+         "为难",
+         "wéinán",
+         "动",
+         "",
+         "làm khó, gây khó dễ",
+         "Bài tập",
+         "你不要总是故意为难别人。",
+         "Bạn đừng cứ cố tình làm khó người khác."
+        ],
+        [
+         "60",
+         "危害",
+         "wēihài",
+         "动",
+         "",
+         "gây hại, gây nguy hại",
+         "Bài tập",
+         "你天天看报纸，不知道吸烟危害健康吗？",
+         "Ngày nào bạn cũng đọc báo, không biết hút thuốc có hại cho sức khỏe sao?"
+        ],
+        [
+         "61",
+         "偷看",
+         "tōukàn",
+         "动",
+         "",
+         "nhìn trộm, lén xem",
+         "Bài tập",
+         "酒店主人讨厌人们偷看他的酒店。",
+         "Chủ khách sạn ghét việc người khác lén nhìn vào khách sạn của mình."
+        ],
+        [
+         "62",
+         "简单",
+         "jiǎndān",
+         "形",
+         "",
+         "đơn giản, dễ",
+         "Ngữ pháp",
+         "这么简单的问题，你居然不会？",
+         "Câu hỏi đơn giản thế này mà bạn lại không biết làm sao?"
+        ],
+        [
+         "63",
+         "生意",
+         "shēngyi",
+         "名",
+         "sinh ý",
+         "việc làm ăn, chuyện kinh doanh",
+         "Bài tập",
+         "谁都想自己的生意越做越好。",
+         "Ai cũng muốn việc làm ăn của mình ngày càng tốt."
+        ],
+        [
+         "64",
+         "抽烟",
+         "chōuyān",
+         "动",
+         "",
+         "hút thuốc lá (cách nói thông dụng)",
+         "Bài tập",
+         "而且不抽烟的时候，心里憋得慌，什么都不想做。",
+         "Hơn nữa, lúc không hút thuốc tôi thấy bức bối, chẳng muốn làm gì."
+        ],
+        [
+         "65",
+         "不管",
+         "bùguǎn",
+         "连",
+         "",
+         "dù, bất kể",
+         "Ngữ pháp",
+         "不管你怎么说，反正我不会答应",
+         "Dù bạn nói thế nào, đằng nào tôi cũng không đồng ý."
+        ]
        ]
       }
      ]
@@ -22535,6 +24006,105 @@
      "pos": "动",
      "hanviet": "mê",
      "meaning": "mê mẩn, nghiện"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-吸烟",
+     "hanzi": "吸烟",
+     "traditional": "",
+     "pinyin": "xīyān",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "hút thuốc lá (cách nói trang trọng)"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-既然",
+     "hanzi": "既然",
+     "traditional": "",
+     "pinyin": "jìrán",
+     "pos": "连",
+     "hanviet": "",
+     "meaning": "đã… thì…, vì đã thế"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-戒烟",
+     "hanzi": "戒烟",
+     "traditional": "",
+     "pinyin": "jièyān",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "cai thuốc lá, bỏ hút thuốc"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-感受",
+     "hanzi": "感受",
+     "traditional": "",
+     "pinyin": "gǎnshòu",
+     "pos": "名",
+     "hanviet": "cảm thụ",
+     "meaning": "cảm nhận, cảm giác"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-为难",
+     "hanzi": "为难",
+     "traditional": "",
+     "pinyin": "wéinán",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "làm khó, gây khó dễ"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-危害",
+     "hanzi": "危害",
+     "traditional": "",
+     "pinyin": "wēihài",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "gây hại, gây nguy hại"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-偷看",
+     "hanzi": "偷看",
+     "traditional": "",
+     "pinyin": "tōukàn",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "nhìn trộm, lén xem"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-简单",
+     "hanzi": "简单",
+     "traditional": "",
+     "pinyin": "jiǎndān",
+     "pos": "形",
+     "hanviet": "",
+     "meaning": "đơn giản, dễ"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-生意",
+     "hanzi": "生意",
+     "traditional": "",
+     "pinyin": "shēngyi",
+     "pos": "名",
+     "hanviet": "sinh ý",
+     "meaning": "việc làm ăn, chuyện kinh doanh"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-抽烟",
+     "hanzi": "抽烟",
+     "traditional": "",
+     "pinyin": "chōuyān",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "hút thuốc lá (cách nói thông dụng)"
+    },
+    {
+     "id": "nhip-cau-lesson-07-vocab-bo-sung-不管",
+     "hanzi": "不管",
+     "traditional": "",
+     "pinyin": "bùguǎn",
+     "pos": "连",
+     "hanviet": "",
+     "meaning": "dù, bất kể"
     }
    ]
   },
@@ -26151,7 +27721,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "求职", "qiú zhí", "", "cầu chức", "tìm việc", "Từ vựng"],
         ["2", "华侨", "huáqiáo", "名", "Hoa kiều", "Hoa kiều", "Từ vựng"],
         ["3", "公寓", "gōngyù", "名", "công ngụ", "chung cư", "Từ vựng"],
@@ -26208,7 +27788,117 @@
         ["54", "从事", "cóngshì", "动", "tòng sự", "làm, tham gia", "Từ vựng"],
         ["55", "业务", "yèwù", "名", "nghiệp vụ", "công việc chuyên môn", "Từ vựng"],
         ["56", "残疾", "cánjí", "名", "tàn tật", "tàn tật", "Từ vựng"],
-        ["57", "是否", "shìfǒu", "副", "thị phủ", "có hay không, phải chăng", "Từ vựng"]
+        ["57", "是否", "shìfǒu", "副", "thị phủ", "có hay không, phải chăng", "Từ vựng"],
+        [
+         "58",
+         "机会",
+         "jīhuì",
+         "名",
+         "",
+         "cơ hội, dịp",
+         "Ngữ pháp",
+         "我趁着放假的机会，把家里的书整理了一遍",
+         "Tôi tranh thủ dịp nghỉ để sắp xếp lại sách trong nhà."
+        ],
+        [
+         "59",
+         "打工",
+         "dǎgōng",
+         "动",
+         "đả công",
+         "đi làm thuê, đi làm thêm",
+         "Bài tập",
+         "我打工的店有各种各样的礼品，价钱也不一样，有的四五元，有的要高出六七倍。",
+         "Cửa hàng nơi tôi làm thêm có đủ loại quà tặng với giá khác nhau, có món bốn năm tệ, có món đắt gấp sáu bảy lần."
+        ],
+        [
+         "60",
+         "一番",
+         "yī fān",
+         "量",
+         "",
+         "một lượt, một phen (chỉ một quá trình)",
+         "Bài tập",
+         "师傅把机器检查了一番。",
+         "Bác thợ đã kiểm tra máy một lượt."
+        ],
+        [
+         "61",
+         "集中",
+         "jízhōng",
+         "动",
+         "tập trung",
+         "tập trung, gom lại",
+         "Ngữ pháp",
+         "快去把大家集中起来，一会儿校长要讲话",
+         "Mau đi tập hợp mọi người, lát nữa hiệu trưởng sẽ phát biểu."
+        ],
+        [
+         "62",
+         "积累",
+         "jīlěi",
+         "动",
+         "",
+         "tích lũy, góp nhặt dần",
+         "Ngữ pháp",
+         "经验都是一点儿一点儿积累起来的",
+         "Kinh nghiệm đều được tích lũy từng chút một."
+        ],
+        [
+         "63",
+         "趁早",
+         "chènzǎo",
+         "副",
+         "",
+         "tranh thủ làm sớm, càng sớm càng tốt",
+         "Ngữ pháp",
+         "如果你打算报考大学，就要趁早准备",
+         "Nếu định đăng ký thi đại học, bạn nên chuẩn bị sớm."
+        ],
+        [
+         "64",
+         "联合",
+         "liánhé",
+         "动",
+         "liên hợp",
+         "liên kết, hợp sức",
+         "Ngữ pháp",
+         "今年的春节晚会可以联合起来搞",
+         "Đêm hội Tết năm nay có thể cùng nhau tổ chức."
+        ],
+        [
+         "65",
+         "礼品",
+         "lǐpǐn",
+         "名",
+         "",
+         "quà tặng, quà biếu",
+         "Bài tập",
+         "我打工的店有各种各样的礼品，价钱也不一样，有的四五元，有的要高出六七倍。",
+         "Cửa hàng nơi tôi làm thêm có đủ loại quà tặng với giá khác nhau, có món bốn năm tệ, có món đắt gấp sáu bảy lần."
+        ],
+        [
+         "66",
+         "文件",
+         "wénjiàn",
+         "名",
+         "văn kiện",
+         "tài liệu, văn bản",
+         "Bài tập",
+         "你把这些文件收拾起来。",
+         "Bạn thu dọn các tài liệu này đi."
+        ],
+        [
+         "67",
+         "师傅",
+         "shīfu",
+         "名",
+         "",
+         "bác thợ, thầy dạy nghề (cách xưng hô kính trọng)",
+         "Bài tập",
+         "师傅把机器检查了一番。",
+         "Bác thợ đã kiểm tra máy một lượt."
+        ]
        ]
       },
       {
@@ -29811,6 +31501,96 @@
      "pos": "副",
      "hanviet": "thị phủ",
      "meaning": "có hay không, phải chăng"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-机会",
+     "hanzi": "机会",
+     "traditional": "",
+     "pinyin": "jīhuì",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "cơ hội, dịp"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-打工",
+     "hanzi": "打工",
+     "traditional": "",
+     "pinyin": "dǎgōng",
+     "pos": "动",
+     "hanviet": "đả công",
+     "meaning": "đi làm thuê, đi làm thêm"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-一番",
+     "hanzi": "一番",
+     "traditional": "",
+     "pinyin": "yī fān",
+     "pos": "量",
+     "hanviet": "",
+     "meaning": "một lượt, một phen (chỉ một quá trình)"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-集中",
+     "hanzi": "集中",
+     "traditional": "",
+     "pinyin": "jízhōng",
+     "pos": "动",
+     "hanviet": "tập trung",
+     "meaning": "tập trung, gom lại"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-积累",
+     "hanzi": "积累",
+     "traditional": "",
+     "pinyin": "jīlěi",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "tích lũy, góp nhặt dần"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-趁早",
+     "hanzi": "趁早",
+     "traditional": "",
+     "pinyin": "chènzǎo",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "tranh thủ làm sớm, càng sớm càng tốt"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-联合",
+     "hanzi": "联合",
+     "traditional": "",
+     "pinyin": "liánhé",
+     "pos": "动",
+     "hanviet": "liên hợp",
+     "meaning": "liên kết, hợp sức"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-礼品",
+     "hanzi": "礼品",
+     "traditional": "",
+     "pinyin": "lǐpǐn",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "quà tặng, quà biếu"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-文件",
+     "hanzi": "文件",
+     "traditional": "",
+     "pinyin": "wénjiàn",
+     "pos": "名",
+     "hanviet": "văn kiện",
+     "meaning": "tài liệu, văn bản"
+    },
+    {
+     "id": "nhip-cau-lesson-09-vocab-bo-sung-师傅",
+     "hanzi": "师傅",
+     "traditional": "",
+     "pinyin": "shīfu",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "bác thợ, thầy dạy nghề (cách xưng hô kính trọng)"
     }
    ]
   },
@@ -33126,7 +34906,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "据说", "jùshuō", "", "cứ thuyết", "nghe nói", "Từ vựng"],
         ["2", "观察", "guānchá", "动", "quan sát", "quan sát", "Từ vựng"],
         ["3", "从而", "cóng'ér", "连", "tùng nhi", "từ đó", "Từ vựng"],
@@ -33197,7 +34987,139 @@
         ["60", "未来", "wèilái", "名", "vị lai", "tương lai", "Từ vựng"],
         ["61", "生态", "shēngtài", "名", "sinh thái", "sinh thái", "Từ vựng"],
         ["62", "联合", "liánhé", "动", "liên hợp", "liên hợp", "Từ vựng"],
-        ["63", "口号", "kǒuhào", "名", "khẩu hiệu", "khẩu hiệu", "Từ vựng"]
+        ["63", "口号", "kǒuhào", "名", "khẩu hiệu", "khẩu hiệu", "Từ vựng"],
+        [
+         "64",
+         "即使",
+         "jíshǐ",
+         "连",
+         "",
+         "cho dù, ngay cả khi",
+         "Bài tập",
+         "即使明天天气不好，我们也要去郊游。",
+         "Dù ngày mai thời tiết xấu, chúng ta vẫn sẽ đi dã ngoại."
+        ],
+        [
+         "65",
+         "只要",
+         "zhǐyào",
+         "连",
+         "",
+         "chỉ cần, miễn là",
+         "Ngữ pháp",
+         "只要每个人都注意环保，我们的地球就会更美好",
+         "Chỉ cần mọi người đều chú ý bảo vệ môi trường, Trái Đất của chúng ta sẽ tốt đẹp hơn."
+        ],
+        [
+         "66",
+         "显然",
+         "xiǎnrán",
+         "副",
+         "",
+         "rõ ràng, hiển nhiên",
+         "Ngữ pháp",
+         "显然，保护环境是每个人的责任",
+         "Rõ ràng, bảo vệ môi trường là trách nhiệm của mỗi người."
+        ],
+        [
+         "67",
+         "看上去",
+         "kànshàngqù",
+         "动",
+         "",
+         "nhìn có vẻ, trông có vẻ",
+         "Ngữ pháp",
+         "他看上去很年轻，实际上已经40多岁了",
+         "Anh ấy trông rất trẻ, thật ra đã ngoài bốn mươi tuổi."
+        ],
+        [
+         "68",
+         "令人",
+         "lìngrén",
+         "动",
+         "",
+         "khiến người ta, làm người ta cảm thấy",
+         "Ngữ pháp",
+         "这种事情令人难以理解",
+         "Chuyện như thế này khiến người ta khó hiểu."
+        ],
+        [
+         "69",
+         "节约",
+         "jiéyuē",
+         "动",
+         "",
+         "tiết kiệm, tránh lãng phí",
+         "Bài tập",
+         "你觉得日常生活中可以怎样节约能源？",
+         "Theo bạn, có thể tiết kiệm năng lượng trong sinh hoạt hằng ngày bằng cách nào?"
+        ],
+        [
+         "70",
+         "符合",
+         "fúhé",
+         "动",
+         "",
+         "phù hợp với, đáp ứng",
+         "Bài tập",
+         "绿色产品应该符合哪些要求？",
+         "Sản phẩm xanh cần đáp ứng những yêu cầu nào?"
+        ],
+        [
+         "71",
+         "建筑",
+         "jiànzhù",
+         "名",
+         "",
+         "công trình kiến trúc, tòa nhà",
+         "Ngữ pháp",
+         "别说北京，即使在全中国，这样的建筑也不多见",
+         "Đừng nói đến Bắc Kinh, ngay cả trên khắp Trung Quốc, công trình như thế này cũng hiếm thấy."
+        ],
+        [
+         "72",
+         "钥匙",
+         "yàoshi",
+         "名",
+         "",
+         "chìa khóa",
+         "Bài tập",
+         "房东通知他们钥匙丢了。",
+         "Chủ nhà báo cho họ biết chìa khóa đã bị mất."
+        ],
+        [
+         "73",
+         "任务",
+         "rènwù",
+         "名",
+         "",
+         "nhiệm vụ, việc được giao",
+         "Bài tập",
+         "即使困难很大，我们也要完成任务。",
+         "Dù khó khăn rất lớn, chúng tôi vẫn phải hoàn thành nhiệm vụ."
+        ],
+        [
+         "74",
+         "责任",
+         "zérèn",
+         "名",
+         "",
+         "trách nhiệm, bổn phận",
+         "Ngữ pháp",
+         "显然，保护环境是每个人的责任",
+         "Rõ ràng, bảo vệ môi trường là trách nhiệm của mỗi người."
+        ],
+        [
+         "75",
+         "环保",
+         "huánbǎo",
+         "名",
+         "",
+         "sự bảo vệ môi trường (viết tắt của 环境保护)",
+         "Ngữ pháp",
+         "只要每个人都注意环保，我们的地球就会更美好",
+         "Chỉ cần mọi người đều chú ý bảo vệ môi trường, Trái Đất của chúng ta sẽ tốt đẹp hơn."
+        ]
        ]
       },
       {
@@ -35759,6 +37681,114 @@
      "pos": "名",
      "hanviet": "khẩu hiệu",
      "meaning": "khẩu hiệu"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-即使",
+     "hanzi": "即使",
+     "traditional": "",
+     "pinyin": "jíshǐ",
+     "pos": "连",
+     "hanviet": "",
+     "meaning": "cho dù, ngay cả khi"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-只要",
+     "hanzi": "只要",
+     "traditional": "",
+     "pinyin": "zhǐyào",
+     "pos": "连",
+     "hanviet": "",
+     "meaning": "chỉ cần, miễn là"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-显然",
+     "hanzi": "显然",
+     "traditional": "",
+     "pinyin": "xiǎnrán",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "rõ ràng, hiển nhiên"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-看上去",
+     "hanzi": "看上去",
+     "traditional": "",
+     "pinyin": "kànshàngqù",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "nhìn có vẻ, trông có vẻ"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-令人",
+     "hanzi": "令人",
+     "traditional": "",
+     "pinyin": "lìngrén",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "khiến người ta, làm người ta cảm thấy"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-节约",
+     "hanzi": "节约",
+     "traditional": "",
+     "pinyin": "jiéyuē",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "tiết kiệm, tránh lãng phí"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-符合",
+     "hanzi": "符合",
+     "traditional": "",
+     "pinyin": "fúhé",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "phù hợp với, đáp ứng"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-建筑",
+     "hanzi": "建筑",
+     "traditional": "",
+     "pinyin": "jiànzhù",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "công trình kiến trúc, tòa nhà"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-钥匙",
+     "hanzi": "钥匙",
+     "traditional": "",
+     "pinyin": "yàoshi",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "chìa khóa"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-任务",
+     "hanzi": "任务",
+     "traditional": "",
+     "pinyin": "rènwù",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "nhiệm vụ, việc được giao"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-责任",
+     "hanzi": "责任",
+     "traditional": "",
+     "pinyin": "zérèn",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "trách nhiệm, bổn phận"
+    },
+    {
+     "id": "nhip-cau-lesson-11-vocab-bo-sung-环保",
+     "hanzi": "环保",
+     "traditional": "",
+     "pinyin": "huánbǎo",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "sự bảo vệ môi trường (viết tắt của 环境保护)"
     }
    ]
   },
@@ -35858,7 +37888,17 @@
        "type": "table",
        "text": "",
        "rows": [
-        ["STT", "Hán tự", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa", "Nhóm"],
+        [
+         "STT",
+         "Hán tự",
+         "Pinyin",
+         "Từ loại",
+         "Hán Việt",
+         "Dịch nghĩa",
+         "Nhóm",
+         "Ví dụ",
+         "Nghĩa ví dụ"
+        ],
         ["1", "周末", "zhōumò", "名", "chu mạt", "cuối tuần", "Từ vựng"],
         ["2", "往常", "wǎngcháng", "名", "vãng thường", "như thường lệ", "Từ vựng"],
         ["3", "发行", "fāxíng", "动", "phát hành", "phát hành", "Từ vựng"],
@@ -35908,7 +37948,139 @@
         ["47", "嘱咐", "zhǔfù", "动", "chúc phó", "dặn dò", "Từ vựng"],
         ["48", "投资", "tóuzī", "名、动", "đầu tư", "đầu tư", "Từ vựng"],
         ["49", "相信", "xiāngxìn", "动", "tương tín", "tin tưởng", "Từ vựng"],
-        ["50", "嫉妒", "jídù", "动", "tật đố", "ghen tị", "Từ vựng"]
+        ["50", "嫉妒", "jídù", "动", "tật đố", "ghen tị", "Từ vựng"],
+        [
+         "51",
+         "随时",
+         "suíshí",
+         "副",
+         "tùy thời",
+         "bất cứ lúc nào",
+         "Ngữ pháp",
+         "你有什么问题随时可以问我",
+         "Có thắc mắc gì thì bạn có thể hỏi tôi bất cứ lúc nào."
+        ],
+        [
+         "52",
+         "万一",
+         "wànyī",
+         "连",
+         "",
+         "lỡ như, nhỡ đâu",
+         "Ngữ pháp",
+         "万一他不同意怎么办？",
+         "Lỡ anh ấy không đồng ý thì làm sao?"
+        ],
+        [
+         "53",
+         "照例",
+         "zhàolì",
+         "副",
+         "",
+         "như thường lệ, theo lệ",
+         "Ngữ pháp",
+         "春节期间，他照例回家看望父母",
+         "Dịp Tết, như thường lệ, anh ấy về nhà thăm cha mẹ."
+        ],
+        [
+         "54",
+         "难道",
+         "nándào",
+         "副",
+         "",
+         "chẳng lẽ, lẽ nào (dùng trong câu hỏi tu từ)",
+         "Ngữ pháp",
+         "难道你忘了我们的约定吗？",
+         "Chẳng lẽ bạn quên lời hẹn của chúng ta rồi sao?"
+        ],
+        [
+         "55",
+         "总得",
+         "zǒng děi",
+         "副",
+         "",
+         "kiểu gì cũng phải, ít nhất cũng phải",
+         "Ngữ pháp",
+         "去北京旅行，总得去长城看看",
+         "Đi du lịch Bắc Kinh thì ít nhất cũng phải ghé thăm Vạn Lý Trường Thành."
+        ],
+        [
+         "56",
+         "骗人",
+         "piànrén",
+         "动",
+         "",
+         "lừa người, nói dối để đánh lừa",
+         "Bài tập",
+         "这种广告纯粹是骗人的。",
+         "Loại quảng cáo này hoàn toàn là lừa người."
+        ],
+        [
+         "57",
+         "打算",
+         "dǎsuan",
+         "名",
+         "",
+         "dự định, ý định",
+         "Ngữ pháp",
+         "他另有一番打算",
+         "Anh ấy có một dự định khác."
+        ],
+        [
+         "58",
+         "发生",
+         "fāshēng",
+         "动",
+         "phát sinh",
+         "xảy ra, phát sinh",
+         "Ngữ pháp",
+         "情况随时会发生变化",
+         "Tình hình có thể thay đổi bất cứ lúc nào."
+        ],
+        [
+         "59",
+         "放弃",
+         "fàngqì",
+         "动",
+         "phóng khí",
+         "từ bỏ, bỏ cuộc",
+         "Ngữ pháp",
+         "哪怕只有一点希望，我们也不应该放弃",
+         "Dù chỉ có chút hy vọng, chúng ta cũng không nên bỏ cuộc."
+        ],
+        [
+         "60",
+         "举办",
+         "jǔbàn",
+         "动",
+         "cử bạn",
+         "tổ chức (sự kiện)",
+         "Bài tập",
+         "即使只有一个人来，我们也要举办晚会。",
+         "Dù chỉ có một người đến, chúng ta vẫn phải tổ chức buổi liên hoan tối."
+        ],
+        [
+         "61",
+         "另有",
+         "lìngyǒu",
+         "动",
+         "",
+         "còn có cái khác, có thêm ngoài điều đã nêu",
+         "Ngữ pháp",
+         "这件事另有原因",
+         "Việc này có một nguyên nhân khác."
+        ],
+        [
+         "62",
+         "坚持下去",
+         "jiānchíxiàqù",
+         "动",
+         "",
+         "kiên trì tiếp tục, tiếp tục đến cùng",
+         "Bài tập",
+         "哪怕再难，我也要坚持下去。",
+         "Dù khó đến đâu, tôi cũng sẽ kiên trì đến cùng."
+        ]
        ]
       },
       {
@@ -38377,6 +40549,114 @@
      "pos": "动",
      "hanviet": "tật đố",
      "meaning": "ghen tị"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-随时",
+     "hanzi": "随时",
+     "traditional": "",
+     "pinyin": "suíshí",
+     "pos": "副",
+     "hanviet": "tùy thời",
+     "meaning": "bất cứ lúc nào"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-万一",
+     "hanzi": "万一",
+     "traditional": "",
+     "pinyin": "wànyī",
+     "pos": "连",
+     "hanviet": "",
+     "meaning": "lỡ như, nhỡ đâu"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-照例",
+     "hanzi": "照例",
+     "traditional": "",
+     "pinyin": "zhàolì",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "như thường lệ, theo lệ"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-难道",
+     "hanzi": "难道",
+     "traditional": "",
+     "pinyin": "nándào",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "chẳng lẽ, lẽ nào (dùng trong câu hỏi tu từ)"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-总得",
+     "hanzi": "总得",
+     "traditional": "",
+     "pinyin": "zǒng děi",
+     "pos": "副",
+     "hanviet": "",
+     "meaning": "kiểu gì cũng phải, ít nhất cũng phải"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-骗人",
+     "hanzi": "骗人",
+     "traditional": "",
+     "pinyin": "piànrén",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "lừa người, nói dối để đánh lừa"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-打算",
+     "hanzi": "打算",
+     "traditional": "",
+     "pinyin": "dǎsuan",
+     "pos": "名",
+     "hanviet": "",
+     "meaning": "dự định, ý định"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-发生",
+     "hanzi": "发生",
+     "traditional": "",
+     "pinyin": "fāshēng",
+     "pos": "动",
+     "hanviet": "phát sinh",
+     "meaning": "xảy ra, phát sinh"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-放弃",
+     "hanzi": "放弃",
+     "traditional": "",
+     "pinyin": "fàngqì",
+     "pos": "动",
+     "hanviet": "phóng khí",
+     "meaning": "từ bỏ, bỏ cuộc"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-举办",
+     "hanzi": "举办",
+     "traditional": "",
+     "pinyin": "jǔbàn",
+     "pos": "动",
+     "hanviet": "cử bạn",
+     "meaning": "tổ chức (sự kiện)"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-另有",
+     "hanzi": "另有",
+     "traditional": "",
+     "pinyin": "lìngyǒu",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "còn có cái khác, có thêm ngoài điều đã nêu"
+    },
+    {
+     "id": "nhip-cau-lesson-12-vocab-bo-sung-坚持下去",
+     "hanzi": "坚持下去",
+     "traditional": "",
+     "pinyin": "jiānchíxiàqù",
+     "pos": "动",
+     "hanviet": "",
+     "meaning": "kiên trì tiếp tục, tiếp tục đến cùng"
     }
    ]
   },

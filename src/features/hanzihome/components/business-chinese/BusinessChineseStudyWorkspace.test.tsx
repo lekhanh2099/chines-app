@@ -1271,6 +1271,9 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    expect(markup).toContain('aria-label="Đọc tiếng Trung: 娘家"');
    expect(markup).toContain('aria-label="Đọc tiếng Trung: 西安"');
    expect(markup).toContain(`aria-label="Đọc tiếng Trung: ${firstWord.hanzi}"`);
+   expect(markup).toContain(">凡是</mark>");
+   expect(markup).toContain(">Ngữ pháp</p>");
+   expect(markup.includes("Tiểu thuyết nào của tác giả này tôi cũng đọc.")).toBe(showDetails);
   },
  );
 

@@ -142,6 +142,7 @@ export function BusinessChineseWorkspaceViews({
      statusFilter={vocabSearch.statusFilter}
      onStatusFilterChange={vocabSearch.setStatusFilter}
      filteredVocab={vocabSearch.filteredVocab}
+     reviewVocabulary={practice.reviewLesson.vocab}
      displayMode={effectiveDisplayMode}
      visibleSections={visibleSections}
      translations={pairedTranslations}

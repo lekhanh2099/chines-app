@@ -3,7 +3,7 @@
   "title": "Hán thương mại · Study Workspace",
   "version": 1,
   "lessonCount": 20,
-  "vocabCount": 393
+  "vocabCount": 465
  },
  "books": [
   {
@@ -16706,7 +16706,17 @@
          "type": "table",
          "text": "",
          "rows": [
-          ["STT", "Giản thể", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa"],
+          [
+           "STT",
+           "Giản thể",
+           "Pinyin",
+           "Từ loại",
+           "Hán Việt",
+           "Dịch nghĩa",
+           "Nhóm",
+           "Ví dụ",
+           "Nghĩa ví dụ"
+          ],
           ["1", "开户", "kāihù", "v.", "khai hộ", "mở tài khoản"],
           ["2", "汇款", "huìkuǎn", "v.", "hối khoản", "chuyển tiền"],
           ["3", "护照", "hùzhào", "n.", "hộ chiếu", "hộ chiếu"],
@@ -16723,7 +16733,139 @@
           ["14", "注册", "zhùcè", "v.", "trú sách", "đăng ký"],
           ["15", "开通", "kāitōng", "v.", "khai thông", "kích hoạt, mở"],
           ["16", "完成", "wánchéng", "v.", "hoàn thành", "hoàn thành"],
-          ["17", "咨询", "zīxún", "v.", "tư vấn", "tư vấn"]
+          ["17", "咨询", "zīxún", "v.", "tư vấn", "tư vấn"],
+          [
+           "18",
+           "信用卡",
+           "xìnyòngkǎ",
+           "n.",
+           "",
+           "thẻ tín dụng",
+           "Bài tập",
+           "信用卡可以给大学生提供良好的信用报告。",
+           "Thẻ tín dụng có thể giúp sinh viên có báo cáo tín dụng tốt."
+          ],
+          [
+           "19",
+           "填写",
+           "tiánxiě",
+           "v.",
+           "",
+           "điền (thông tin vào biểu mẫu)",
+           "Ngữ pháp",
+           "你把这张申请表填写一下。",
+           "Bạn điền vào mẫu đơn này nhé."
+          ],
+          [
+           "20",
+           "办理",
+           "bànlǐ",
+           "v.",
+           "",
+           "làm, giải quyết thủ tục",
+           "Bài tập",
+           "请携带身份证到中国工商银行办理工资卡。",
+           "Vui lòng mang giấy tờ tùy thân tới Ngân hàng Công Thương Trung Quốc để làm thẻ nhận lương."
+          ],
+          [
+           "21",
+           "询问",
+           "xúnwèn",
+           "v.",
+           "",
+           "hỏi, hỏi để biết thông tin",
+           "Bài tập",
+           "李允美还询问了如何汇款到韩国。",
+           "Lee Yun-mi còn hỏi cách chuyển tiền về Hàn Quốc."
+          ],
+          [
+           "22",
+           "金额",
+           "jīn'é",
+           "n.",
+           "",
+           "số tiền, giá trị bằng tiền",
+           "Bài tập",
+           "如果是异地跨行汇款，深圳发展银行的最高收费金额是多少？",
+           "Nếu chuyển tiền khác địa phương và khác ngân hàng, Ngân hàng Phát triển Thâm Quyến thu phí tối đa bao nhiêu?"
+          ],
+          [
+           "23",
+           "网上",
+           "wǎngshàng",
+           "n.",
+           "",
+           "trên mạng, trực tuyến",
+           "Bài tập",
+           "能用网上银行汇款。",
+           "Có thể dùng ngân hàng trực tuyến để chuyển tiền."
+          ],
+          [
+           "24",
+           "号码",
+           "hàomǎ",
+           "n.",
+           "",
+           "số, dãy số nhận dạng",
+           "Bài tập",
+           "这是我的手机号码。",
+           "Đây là số điện thoại di động của tôi."
+          ],
+          [
+           "25",
+           "输入",
+           "shūrù",
+           "v.",
+           "",
+           "nhập (dữ liệu, mật khẩu)",
+           "Bài tập",
+           "请您再次输入密码",
+           "Vui lòng nhập lại mật khẩu."
+          ],
+          [
+           "26",
+           "享受",
+           "xiǎngshòu",
+           "v.",
+           "hưởng thụ",
+           "hưởng, được hưởng, tận hưởng",
+           "Bài tập",
+           "可以根据积分享受机票优惠",
+           "Có thể hưởng ưu đãi vé máy bay dựa vào số điểm tích lũy."
+          ],
+          [
+           "27",
+           "日益",
+           "rìyì",
+           "adv.",
+           "",
+           "ngày càng, mỗi ngày một",
+           "Bài tập",
+           "信用卡的功能日益增多",
+           "Thẻ tín dụng ngày càng có nhiều tính năng."
+          ],
+          [
+           "28",
+           "优惠",
+           "yōuhuì",
+           "n.",
+           "ưu huệ",
+           "ưu đãi, mức giá hoặc điều kiện có lợi",
+           "Bài tập",
+           "可以根据积分享受机票优惠",
+           "Có thể hưởng ưu đãi vé máy bay dựa vào số điểm tích lũy."
+          ],
+          [
+           "29",
+           "提供",
+           "tígōng",
+           "v.",
+           "",
+           "cung cấp, đưa ra",
+           "Bài tập",
+           "信用卡可以给大学生提供良好的信用报告。",
+           "Thẻ tín dụng có thể giúp sinh viên có báo cáo tín dụng tốt."
+          ]
          ]
         }
        ]
@@ -18069,6 +18211,114 @@
        "pos": "v.",
        "hanviet": "tư vấn",
        "meaning": "tư vấn"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-信用卡",
+       "hanzi": "信用卡",
+       "traditional": "",
+       "pinyin": "xìnyòngkǎ",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "thẻ tín dụng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-填写",
+       "hanzi": "填写",
+       "traditional": "",
+       "pinyin": "tiánxiě",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "điền (thông tin vào biểu mẫu)"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-办理",
+       "hanzi": "办理",
+       "traditional": "",
+       "pinyin": "bànlǐ",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "làm, giải quyết thủ tục"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-询问",
+       "hanzi": "询问",
+       "traditional": "",
+       "pinyin": "xúnwèn",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "hỏi, hỏi để biết thông tin"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-金额",
+       "hanzi": "金额",
+       "traditional": "",
+       "pinyin": "jīn'é",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "số tiền, giá trị bằng tiền"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-网上",
+       "hanzi": "网上",
+       "traditional": "",
+       "pinyin": "wǎngshàng",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "trên mạng, trực tuyến"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-号码",
+       "hanzi": "号码",
+       "traditional": "",
+       "pinyin": "hàomǎ",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "số, dãy số nhận dạng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-输入",
+       "hanzi": "输入",
+       "traditional": "",
+       "pinyin": "shūrù",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "nhập (dữ liệu, mật khẩu)"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-享受",
+       "hanzi": "享受",
+       "traditional": "",
+       "pinyin": "xiǎngshòu",
+       "pos": "v.",
+       "hanviet": "hưởng thụ",
+       "meaning": "hưởng, được hưởng, tận hưởng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-日益",
+       "hanzi": "日益",
+       "traditional": "",
+       "pinyin": "rìyì",
+       "pos": "adv.",
+       "hanviet": "",
+       "meaning": "ngày càng, mỗi ngày một"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-优惠",
+       "hanzi": "优惠",
+       "traditional": "",
+       "pinyin": "yōuhuì",
+       "pos": "n.",
+       "hanviet": "ưu huệ",
+       "meaning": "ưu đãi, mức giá hoặc điều kiện có lợi"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-01-vocab-bo-sung-提供",
+       "hanzi": "提供",
+       "traditional": "",
+       "pinyin": "tígōng",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "cung cấp, đưa ra"
       }
      ]
     },
@@ -18338,7 +18588,17 @@
          "type": "table",
          "text": "",
          "rows": [
-          ["STT", "Giản thể", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa"],
+          [
+           "STT",
+           "Giản thể",
+           "Pinyin",
+           "Từ loại",
+           "Hán Việt",
+           "Dịch nghĩa",
+           "Nhóm",
+           "Ví dụ",
+           "Nghĩa ví dụ"
+          ],
           ["1", "外企", "wàiqǐ", "n.", "ngoại xí", "công ty nước ngoài"],
           ["2", "看中", "kànzhòng", "v.", "khán trúng", "xem trúng, ưng ý"],
           ["3", "套", "tào", "m.w.", "sáo", "bộ, căn (lượng từ cho nhà)"],
@@ -18376,7 +18636,150 @@
           ["28", "还贷", "huándài", "v.", "hoàn đãi", "trả nợ vay"],
           ["29", "否则", "fǒuzé", "conj.", "phủ tắc", "nếu không thì"],
           ["30", "收取", "shōuqǔ", "v.", "thu thủ", "thu (tiền)"],
-          ["31", "违约金", "wéiyuējīn", "n.", "vi ước kim", "tiền phạt vi phạm hợp đồng"]
+          ["31", "违约金", "wéiyuējīn", "n.", "vi ước kim", "tiền phạt vi phạm hợp đồng"],
+          [
+           "32",
+           "以上",
+           "yǐshàng",
+           "n.",
+           "",
+           "trở lên, từ mức đã nêu trở lên",
+           "Ngữ pháp",
+           "公司项目经理年薪在30万元以上。",
+           "Lương năm của quản lý dự án công ty từ 300.000 tệ trở lên."
+          ],
+          [
+           "33",
+           "收入",
+           "shōurù",
+           "n.",
+           "thu nhập",
+           "thu nhập",
+           "Ngữ pháp",
+           "他是公司总经理，年收入可达100万元。",
+           "Ông ấy là tổng giám đốc công ty, thu nhập hằng năm có thể đạt một triệu tệ."
+          ],
+          [
+           "34",
+           "投资",
+           "tóuzī",
+           "v.",
+           "đầu tư",
+           "đầu tư",
+           "Ngữ pháp",
+           "许多人投资买房，然后以高价卖出。",
+           "Nhiều người đầu tư mua nhà rồi bán ra với giá cao."
+          ],
+          [
+           "35",
+           "合同",
+           "hétóng",
+           "n.",
+           "hợp đồng",
+           "hợp đồng",
+           "Bài tập",
+           "身份材料、个人收入证明和购房合同。",
+           "Giấy tờ tùy thân, chứng minh thu nhập cá nhân và hợp đồng mua nhà."
+          ],
+          [
+           "36",
+           "维修",
+           "wéixiū",
+           "v.",
+           "duy tu",
+           "bảo trì, sửa chữa",
+           "Bài tập",
+           "维修电器时一定要带好发票和维修卡，否则不能保修。",
+           "Khi mang thiết bị điện đi sửa, nhất định phải đem theo hóa đơn và thẻ sửa chữa, nếu không sẽ không được bảo hành."
+          ],
+          [
+           "37",
+           "咨询",
+           "zīxún",
+           "v.",
+           "tư vấn",
+           "hỏi tư vấn, tìm hiểu thông tin",
+           "Bài tập",
+           "我想咨询一下房屋按揭的情况。",
+           "Tôi muốn được tư vấn về việc vay thế chấp mua nhà."
+          ],
+          [
+           "38",
+           "证明",
+           "zhèngmíng",
+           "n.",
+           "chứng minh",
+           "giấy xác nhận, giấy chứng minh",
+           "Bài tập",
+           "请你为她写一份收入证明信。",
+           "Xin bạn viết cho cô ấy một thư xác nhận thu nhập."
+          ],
+          [
+           "39",
+           "房屋",
+           "fángwū",
+           "n.",
+           "",
+           "nhà ở, căn nhà",
+           "Bài tập",
+           "我想咨询一下房屋按揭的情况。",
+           "Tôi muốn được tư vấn về việc vay thế chấp mua nhà."
+          ],
+          [
+           "40",
+           "平方米",
+           "píngfāngmǐ",
+           "m.",
+           "",
+           "mét vuông (m²)",
+           "Bài tập",
+           "今年房价非常高，一些地段的房价高达每平方米3万元。",
+           "Năm nay giá nhà rất cao, ở một số khu vực lên tới 30.000 tệ mỗi mét vuông."
+          ],
+          [
+           "41",
+           "外商",
+           "wàishāng",
+           "n.",
+           "",
+           "thương nhân, doanh nghiệp hoặc nhà đầu tư nước ngoài",
+           "Bài tập",
+           "近年来，外商投资规模扩大，投资额在千万美元以上的企业就有数十家。",
+           "Những năm gần đây quy mô đầu tư nước ngoài mở rộng, có tới vài chục doanh nghiệp đầu tư từ mười triệu USD trở lên."
+          ],
+          [
+           "42",
+           "提前",
+           "tíqián",
+           "adv.",
+           "",
+           "trước thời hạn, làm sớm hơn dự kiến",
+           "Bài tập",
+           "准备不行，得提前准备。",
+           "Chuẩn bị lúc đó thì không được, phải chuẩn bị trước."
+          ],
+          [
+           "43",
+           "可达",
+           "kědá",
+           "v.",
+           "",
+           "có thể đạt tới",
+           "Ngữ pháp",
+           "他是公司总经理，年收入可达100万元。",
+           "Ông ấy là tổng giám đốc công ty, thu nhập hằng năm có thể đạt một triệu tệ."
+          ],
+          [
+           "44",
+           "高达",
+           "gāodá",
+           "v.",
+           "",
+           "lên tới (nhấn mạnh mức cao)",
+           "Bài tập",
+           "这件衣服是法国进口的，价格高达两万元。",
+           "Bộ quần áo này nhập từ Pháp, giá lên tới 20.000 tệ."
+          ]
          ]
         }
        ]
@@ -19851,6 +20254,123 @@
        "pos": "n.",
        "hanviet": "vi ước kim",
        "meaning": "tiền phạt vi phạm hợp đồng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-以上",
+       "hanzi": "以上",
+       "traditional": "",
+       "pinyin": "yǐshàng",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "trở lên, từ mức đã nêu trở lên"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-收入",
+       "hanzi": "收入",
+       "traditional": "",
+       "pinyin": "shōurù",
+       "pos": "n.",
+       "hanviet": "thu nhập",
+       "meaning": "thu nhập"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-投资",
+       "hanzi": "投资",
+       "traditional": "",
+       "pinyin": "tóuzī",
+       "pos": "v.",
+       "hanviet": "đầu tư",
+       "meaning": "đầu tư"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-合同",
+       "hanzi": "合同",
+       "traditional": "",
+       "pinyin": "hétóng",
+       "pos": "n.",
+       "hanviet": "hợp đồng",
+       "meaning": "hợp đồng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-维修",
+       "hanzi": "维修",
+       "traditional": "",
+       "pinyin": "wéixiū",
+       "pos": "v.",
+       "hanviet": "duy tu",
+       "meaning": "bảo trì, sửa chữa"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-咨询",
+       "hanzi": "咨询",
+       "traditional": "",
+       "pinyin": "zīxún",
+       "pos": "v.",
+       "hanviet": "tư vấn",
+       "meaning": "hỏi tư vấn, tìm hiểu thông tin"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-证明",
+       "hanzi": "证明",
+       "traditional": "",
+       "pinyin": "zhèngmíng",
+       "pos": "n.",
+       "hanviet": "chứng minh",
+       "meaning": "giấy xác nhận, giấy chứng minh"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-房屋",
+       "hanzi": "房屋",
+       "traditional": "",
+       "pinyin": "fángwū",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "nhà ở, căn nhà"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-平方米",
+       "hanzi": "平方米",
+       "traditional": "",
+       "pinyin": "píngfāngmǐ",
+       "pos": "m.",
+       "hanviet": "",
+       "meaning": "mét vuông (m²)"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-外商",
+       "hanzi": "外商",
+       "traditional": "",
+       "pinyin": "wàishāng",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "thương nhân, doanh nghiệp hoặc nhà đầu tư nước ngoài"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-提前",
+       "hanzi": "提前",
+       "traditional": "",
+       "pinyin": "tíqián",
+       "pos": "adv.",
+       "hanviet": "",
+       "meaning": "trước thời hạn, làm sớm hơn dự kiến"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-可达",
+       "hanzi": "可达",
+       "traditional": "",
+       "pinyin": "kědá",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "có thể đạt tới"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-02-vocab-bo-sung-高达",
+       "hanzi": "高达",
+       "traditional": "",
+       "pinyin": "gāodá",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "lên tới (nhấn mạnh mức cao)"
       }
      ]
     },
@@ -20105,7 +20625,17 @@
          "type": "table",
          "text": "",
          "rows": [
-          ["STT", "Giản thể", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa"],
+          [
+           "STT",
+           "Giản thể",
+           "Pinyin",
+           "Từ loại",
+           "Hán Việt",
+           "Dịch nghĩa",
+           "Nhóm",
+           "Ví dụ",
+           "Nghĩa ví dụ"
+          ],
           ["1", "附近", "fùjìn", "n.", "phụ cận", "gần, vùng lân cận"],
           ["2", "租", "zū", "v.", "tô", "thuê"],
           ["3", "装修", "zhuāngxiū", "v./n.", "trang tu", "trang trí, sửa sang"],
@@ -20124,7 +20654,128 @@
            "hai bản giống nhau"
           ],
           ["11", "押金", "yājīn", "n.", "áp kim", "tiền đặt cọc"],
-          ["12", "条款", "tiáokuǎn", "n.", "điều khoản", "điều khoản"]
+          ["12", "条款", "tiáokuǎn", "n.", "điều khoản", "điều khoản"],
+          [
+           "13",
+           "中介",
+           "zhōngjiè",
+           "n.",
+           "",
+           "bên trung gian, môi giới",
+           "Ngữ pháp",
+           "由于中介公司最近没有什么生意，老板有点儿着急。",
+           "Do công ty môi giới gần đây ít việc làm ăn, ông chủ hơi sốt ruột."
+          ],
+          [
+           "14",
+           "设施",
+           "shèshī",
+           "n.",
+           "",
+           "cơ sở vật chất, tiện nghi",
+           "Bài tập",
+           "设施很齐全，有电视机、空调、热水器、洗衣机",
+           "Tiện nghi rất đầy đủ, có tivi, điều hòa, máy nước nóng và máy giặt."
+          ],
+          [
+           "15",
+           "符合",
+           "fúhé",
+           "v.",
+           "",
+           "phù hợp với, đáp ứng",
+           "Ngữ pháp",
+           "这里有一套房子比较符合您的要求。",
+           "Ở đây có một căn nhà khá phù hợp với yêu cầu của quý khách."
+          ],
+          [
+           "16",
+           "电梯",
+           "diàntī",
+           "n.",
+           "",
+           "thang máy",
+           "Ngữ pháp",
+           "最好在高层，带电梯，价格在2000元以内。",
+           "Tốt nhất là ở tầng cao, có thang máy, giá trong vòng 2.000 tệ."
+          ],
+          [
+           "17",
+           "贷款",
+           "dàikuǎn",
+           "v.",
+           "đãi khoản",
+           "vay tiền, vay vốn ngân hàng",
+           "Bài tập",
+           "贷款买房有什么好处和坏处？",
+           "Vay tiền mua nhà có lợi và hại gì?"
+          ],
+          [
+           "18",
+           "要不",
+           "yàobù",
+           "conj.",
+           "",
+           "nếu không thì, bằng không",
+           "Bài tập",
+           "最好把这些优惠券都用掉，要不就浪费了。",
+           "Tốt nhất nên dùng hết những phiếu ưu đãi này, nếu không sẽ lãng phí."
+          ],
+          [
+           "19",
+           "行李",
+           "xíngli",
+           "n.",
+           "",
+           "hành lý",
+           "Bài tập",
+           "行李30公斤以内不收运费。",
+           "Hành lý không quá 30 kg thì không thu phí vận chuyển."
+          ],
+          [
+           "20",
+           "房租",
+           "fángzū",
+           "n.",
+           "phòng tô",
+           "tiền thuê nhà",
+           "Bài tập",
+           "他提出租两年，希望房租便宜一些。",
+           "Anh ấy đề nghị thuê hai năm và mong tiền thuê nhà thấp hơn một chút."
+          ],
+          [
+           "21",
+           "齐全",
+           "qíquán",
+           "adj.",
+           "",
+           "đầy đủ, có đủ các thứ cần thiết",
+           "Bài tập",
+           "设施很齐全，有电视机、空调、热水器、洗衣机",
+           "Tiện nghi rất đầy đủ, có tivi, điều hòa, máy nước nóng và máy giặt."
+          ],
+          [
+           "22",
+           "小区",
+           "xiǎoqū",
+           "n.",
+           "tiểu khu",
+           "khu dân cư, khu chung cư",
+           "Ngữ pháp",
+           "小区800米以内有超市、菜场和餐馆。",
+           "Trong vòng 800 m quanh khu dân cư có siêu thị, chợ và quán ăn."
+          ],
+          [
+           "23",
+           "谈判",
+           "tánpàn",
+           "n.",
+           "",
+           "cuộc đàm phán, thương lượng",
+           "Bài tập",
+           "今天的谈判一定要成功，不能再失败了。",
+           "Cuộc đàm phán hôm nay nhất định phải thành công, không thể thất bại lần nữa."
+          ]
          ]
         }
        ]
@@ -21476,6 +22127,105 @@
        "pos": "n.",
        "hanviet": "điều khoản",
        "meaning": "điều khoản"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-中介",
+       "hanzi": "中介",
+       "traditional": "",
+       "pinyin": "zhōngjiè",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "bên trung gian, môi giới"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-设施",
+       "hanzi": "设施",
+       "traditional": "",
+       "pinyin": "shèshī",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "cơ sở vật chất, tiện nghi"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-符合",
+       "hanzi": "符合",
+       "traditional": "",
+       "pinyin": "fúhé",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "phù hợp với, đáp ứng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-电梯",
+       "hanzi": "电梯",
+       "traditional": "",
+       "pinyin": "diàntī",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "thang máy"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-贷款",
+       "hanzi": "贷款",
+       "traditional": "",
+       "pinyin": "dàikuǎn",
+       "pos": "v.",
+       "hanviet": "đãi khoản",
+       "meaning": "vay tiền, vay vốn ngân hàng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-要不",
+       "hanzi": "要不",
+       "traditional": "",
+       "pinyin": "yàobù",
+       "pos": "conj.",
+       "hanviet": "",
+       "meaning": "nếu không thì, bằng không"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-行李",
+       "hanzi": "行李",
+       "traditional": "",
+       "pinyin": "xíngli",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "hành lý"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-房租",
+       "hanzi": "房租",
+       "traditional": "",
+       "pinyin": "fángzū",
+       "pos": "n.",
+       "hanviet": "phòng tô",
+       "meaning": "tiền thuê nhà"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-齐全",
+       "hanzi": "齐全",
+       "traditional": "",
+       "pinyin": "qíquán",
+       "pos": "adj.",
+       "hanviet": "",
+       "meaning": "đầy đủ, có đủ các thứ cần thiết"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-小区",
+       "hanzi": "小区",
+       "traditional": "",
+       "pinyin": "xiǎoqū",
+       "pos": "n.",
+       "hanviet": "tiểu khu",
+       "meaning": "khu dân cư, khu chung cư"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-03-vocab-bo-sung-谈判",
+       "hanzi": "谈判",
+       "traditional": "",
+       "pinyin": "tánpàn",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "cuộc đàm phán, thương lượng"
       }
      ]
     },
@@ -21679,7 +22429,17 @@
          "type": "table",
          "text": "",
          "rows": [
-          ["STT", "Giản thể", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa"],
+          [
+           "STT",
+           "Giản thể",
+           "Pinyin",
+           "Từ loại",
+           "Hán Việt",
+           "Dịch nghĩa",
+           "Nhóm",
+           "Ví dụ",
+           "Nghĩa ví dụ"
+          ],
           ["1", "小区", "xiǎoqū", "n.", "tiểu khu", "khu dân cư"],
           ["2", "业主", "yèzhǔ", "n.", "nghiệp chủ", "chủ sở hữu, cư dân"],
           ["3", "委员会", "wěiyuánhuì", "n.", "ủy viên hội", "ban, ủy ban"],
@@ -21720,7 +22480,128 @@
           ["31", "破裂", "pòliè", "v.", "phá liệt", "vỡ, nứt"],
           ["32", "扭伤", "niǔshāng", "v.", "nữu thương", "bong gân, trẹo chân"],
           ["33", "漏水", "lòushuǐ", "v.", "lậu thủy", "dột, rò rỉ nước"],
-          ["34", "彻底", "chèdǐ", "adj./adv.", "triệt để", "triệt để"]
+          ["34", "彻底", "chèdǐ", "adj./adv.", "triệt để", "triệt để"],
+          [
+           "35",
+           "车位",
+           "chēwèi",
+           "n.",
+           "",
+           "chỗ đỗ xe",
+           "Bài tập",
+           "关于小区车位，下面哪一项没提到？",
+           "Về chỗ đỗ xe trong khu dân cư, mục nào dưới đây không được nhắc tới?"
+          ],
+          [
+           "36",
+           "烟花爆竹",
+           "yānhuābàozhú",
+           "n.",
+           "",
+           "pháo hoa và pháo nổ",
+           "Bài tập",
+           "禁止燃放烟花爆竹",
+           "Cấm đốt pháo hoa và pháo nổ."
+          ],
+          [
+           "37",
+           "健身",
+           "jiànshēn",
+           "v.",
+           "",
+           "tập thể dục để rèn luyện sức khỏe",
+           "Bài tập",
+           "我们楼下的健身设备已经坏了很久了。",
+           "Thiết bị tập thể dục dưới tầng của chúng tôi đã hỏng từ lâu."
+          ],
+          [
+           "38",
+           "燃放",
+           "ránfàng",
+           "v.",
+           "",
+           "đốt, châm cho nổ (pháo)",
+           "Bài tập",
+           "禁止燃放烟花爆竹",
+           "Cấm đốt pháo hoa và pháo nổ."
+          ],
+          [
+           "39",
+           "钱包",
+           "qiánbāo",
+           "n.",
+           "tiền bao",
+           "ví tiền",
+           "Bài tập",
+           "田女士外出购物时发现钱包丢了。",
+           "Khi ra ngoài mua sắm, bà Điền phát hiện mình bị mất ví."
+          ],
+          [
+           "40",
+           "充分",
+           "chōngfèn",
+           "adj.",
+           "",
+           "đầy đủ, thỏa đáng",
+           "Bài tập",
+           "为了谈判成功，我们一定要做好充分准备。",
+           "Để đàm phán thành công, chúng ta nhất định phải chuẩn bị đầy đủ."
+          ],
+          [
+           "41",
+           "代表",
+           "dàibiǎo",
+           "n.",
+           "đại biểu",
+           "người đại diện, đại biểu",
+           "Bài tập",
+           "邀请了职工代表。",
+           "Đã mời đại diện người lao động."
+          ],
+          [
+           "42",
+           "需求",
+           "xūqiú",
+           "n.",
+           "",
+           "nhu cầu, điều cần có",
+           "Bài tập",
+           "顾客的多样化需求。",
+           "Nhu cầu đa dạng của khách hàng."
+          ],
+          [
+           "43",
+           "反对",
+           "fǎnduì",
+           "v.",
+           "",
+           "phản đối, không tán thành",
+           "Bài tập",
+           "爱人反对他购车",
+           "Vợ ông ấy phản đối việc ông mua xe."
+          ],
+          [
+           "44",
+           "维修",
+           "wéixiū",
+           "v.",
+           "duy tu",
+           "bảo trì, sửa chữa",
+           "Ngữ pháp",
+           "我觉得光维修不行，需要更换新设备了。",
+           "Tôi thấy chỉ sửa thôi thì không được, cần thay thiết bị mới rồi."
+          ],
+          [
+           "45",
+           "差点儿",
+           "chàdiǎnr",
+           "adv.",
+           "sát điểm nhi",
+           "suýt, suýt nữa",
+           "Ngữ pháp",
+           "由于没有管理经验，我差点儿就赔本了。",
+           "Do không có kinh nghiệm quản lý, tôi suýt bị lỗ vốn."
+          ]
          ]
         }
        ]
@@ -23128,6 +24009,105 @@
        "pos": "adj./adv.",
        "hanviet": "triệt để",
        "meaning": "triệt để"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-车位",
+       "hanzi": "车位",
+       "traditional": "",
+       "pinyin": "chēwèi",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "chỗ đỗ xe"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-烟花爆竹",
+       "hanzi": "烟花爆竹",
+       "traditional": "",
+       "pinyin": "yānhuābàozhú",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "pháo hoa và pháo nổ"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-健身",
+       "hanzi": "健身",
+       "traditional": "",
+       "pinyin": "jiànshēn",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "tập thể dục để rèn luyện sức khỏe"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-燃放",
+       "hanzi": "燃放",
+       "traditional": "",
+       "pinyin": "ránfàng",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "đốt, châm cho nổ (pháo)"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-钱包",
+       "hanzi": "钱包",
+       "traditional": "",
+       "pinyin": "qiánbāo",
+       "pos": "n.",
+       "hanviet": "tiền bao",
+       "meaning": "ví tiền"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-充分",
+       "hanzi": "充分",
+       "traditional": "",
+       "pinyin": "chōngfèn",
+       "pos": "adj.",
+       "hanviet": "",
+       "meaning": "đầy đủ, thỏa đáng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-代表",
+       "hanzi": "代表",
+       "traditional": "",
+       "pinyin": "dàibiǎo",
+       "pos": "n.",
+       "hanviet": "đại biểu",
+       "meaning": "người đại diện, đại biểu"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-需求",
+       "hanzi": "需求",
+       "traditional": "",
+       "pinyin": "xūqiú",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "nhu cầu, điều cần có"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-反对",
+       "hanzi": "反对",
+       "traditional": "",
+       "pinyin": "fǎnduì",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "phản đối, không tán thành"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-维修",
+       "hanzi": "维修",
+       "traditional": "",
+       "pinyin": "wéixiū",
+       "pos": "v.",
+       "hanviet": "duy tu",
+       "meaning": "bảo trì, sửa chữa"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-04-vocab-bo-sung-差点儿",
+       "hanzi": "差点儿",
+       "traditional": "",
+       "pinyin": "chàdiǎnr",
+       "pos": "adv.",
+       "hanviet": "sát điểm nhi",
+       "meaning": "suýt, suýt nữa"
       }
      ]
     },
@@ -23325,7 +24305,17 @@
          "type": "table",
          "text": "",
          "rows": [
-          ["STT", "Giản thể", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa"],
+          [
+           "STT",
+           "Giản thể",
+           "Pinyin",
+           "Từ loại",
+           "Hán Việt",
+           "Dịch nghĩa",
+           "Nhóm",
+           "Ví dụ",
+           "Nghĩa ví dụ"
+          ],
           ["1", "关于", "guānyú", "prep.", "quan ư", "về, liên quan đến"],
           ["2", "满意度", "mǎnyìdù", "n.", "mãn ý độ", "mức độ hài lòng"],
           ["3", "反映", "fǎnyìng", "v.", "phản ánh", "phản ánh, báo cáo"],
@@ -23350,7 +24340,139 @@
           ["15", "客户群", "kèhùqún", "n.", "khách hộ quần", "nhóm khách hàng"],
           ["16", "社交", "shèjiāo", "v.", "xã giao", "giao tiếp xã hội"],
           ["17", "礼服", "lǐfú", "n.", "lễ phục", "trang phục dạ hội, lễ phục"],
-          ["18", "物有所值", "wùyǒu-suǒzhí", "idiom.", "vật hữu sở trị", "đáng đồng tiền bát gạo"]
+          ["18", "物有所值", "wùyǒu-suǒzhí", "idiom.", "vật hữu sở trị", "đáng đồng tiền bát gạo"],
+          [
+           "19",
+           "满意",
+           "mǎnyì",
+           "adj.",
+           "",
+           "hài lòng, vừa ý",
+           "Bài tập",
+           "您对我们的产品质量是否满意？",
+           "Quý khách có hài lòng với chất lượng sản phẩm của chúng tôi không?"
+          ],
+          [
+           "20",
+           "调查",
+           "diàochá",
+           "n.",
+           "",
+           "cuộc khảo sát, điều tra",
+           "Bài tập",
+           "可以通过哪些渠道进行产品市场调查？",
+           "Có thể khảo sát thị trường sản phẩm qua những kênh nào?"
+          ],
+          [
+           "21",
+           "顾客",
+           "gùkè",
+           "n.",
+           "cố khách",
+           "khách hàng, người mua hàng",
+           "Ngữ pháp",
+           "根据顾客的反映，我们还要继续提高产品的质量。",
+           "Theo phản hồi của khách hàng, chúng ta còn phải tiếp tục nâng cao chất lượng sản phẩm."
+          ],
+          [
+           "22",
+           "销售",
+           "xiāoshòu",
+           "v.",
+           "",
+           "bán hàng, tiêu thụ sản phẩm",
+           "Ngữ pháp",
+           "关于明年的销售计划，我已经写好了。",
+           "Về kế hoạch bán hàng năm sau thì tôi đã viết xong rồi."
+          ],
+          [
+           "23",
+           "方案",
+           "fāng'àn",
+           "n.",
+           "phương án",
+           "phương án, kế hoạch cụ thể",
+           "Bài tập",
+           "企业制订了下个月的促销方案。",
+           "Doanh nghiệp đã lập phương án khuyến mãi cho tháng sau."
+          ],
+          [
+           "24",
+           "平台",
+           "píngtái",
+           "n.",
+           "bình đài",
+           "nền tảng, nơi tạo điều kiện cho giao dịch",
+           "Bài tập",
+           "网络提供了一个交易平台。",
+           "Mạng Internet cung cấp một nền tảng giao dịch."
+          ],
+          [
+           "25",
+           "付款",
+           "fùkuǎn",
+           "v.",
+           "",
+           "thanh toán, trả tiền",
+           "Bài tập",
+           "国内采购商采购商品时一般的付款方式是怎么样的？",
+           "Các đơn vị thu mua trong nước thường thanh toán thế nào khi mua hàng?"
+          ],
+          [
+           "26",
+           "制定",
+           "zhìdìng",
+           "v.",
+           "",
+           "soạn ra, xây dựng (kế hoạch, quy định)",
+           "Bài tập",
+           "这份新年促销计划书由市场部负责制定。",
+           "Bộ phận thị trường chịu trách nhiệm soạn kế hoạch khuyến mãi năm mới này."
+          ],
+          [
+           "27",
+           "拜访",
+           "bàifǎng",
+           "v.",
+           "bái phỏng",
+           "đến thăm, đến gặp (lịch sự)",
+           "Bài tập",
+           "中午和经理去客户家拜访，了解营销策略。",
+           "Buổi trưa đến thăm nhà khách hàng cùng giám đốc để tìm hiểu chiến lược tiếp thị."
+          ],
+          [
+           "28",
+           "品牌",
+           "pǐnpái",
+           "n.",
+           "",
+           "thương hiệu, nhãn hiệu",
+           "Ngữ pháp",
+           "这种品牌的电视机很受消费者欢迎，几乎和那种品牌不相上下。",
+           "Tivi thương hiệu này rất được người tiêu dùng ưa chuộng, gần như ngang ngửa thương hiệu kia."
+          ],
+          [
+           "29",
+           "需求",
+           "xūqiú",
+           "n.",
+           "",
+           "nhu cầu, điều cần có",
+           "Ngữ pháp",
+           "根据客户的需求，我们修改了合同内容。",
+           "Chúng tôi đã sửa nội dung hợp đồng theo nhu cầu của khách hàng."
+          ],
+          [
+           "30",
+           "提出",
+           "tíchū",
+           "v.",
+           "",
+           "đưa ra, nêu lên (đề nghị, ý kiến)",
+           "Bài tập",
+           "做数据分析是为了提出有效的营销建议。",
+           "Phân tích dữ liệu nhằm đưa ra những đề xuất tiếp thị hiệu quả."
+          ]
          ]
         }
        ]
@@ -24776,6 +25898,114 @@
        "pos": "idiom.",
        "hanviet": "vật hữu sở trị",
        "meaning": "đáng đồng tiền bát gạo"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-满意",
+       "hanzi": "满意",
+       "traditional": "",
+       "pinyin": "mǎnyì",
+       "pos": "adj.",
+       "hanviet": "",
+       "meaning": "hài lòng, vừa ý"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-调查",
+       "hanzi": "调查",
+       "traditional": "",
+       "pinyin": "diàochá",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "cuộc khảo sát, điều tra"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-顾客",
+       "hanzi": "顾客",
+       "traditional": "",
+       "pinyin": "gùkè",
+       "pos": "n.",
+       "hanviet": "cố khách",
+       "meaning": "khách hàng, người mua hàng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-销售",
+       "hanzi": "销售",
+       "traditional": "",
+       "pinyin": "xiāoshòu",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "bán hàng, tiêu thụ sản phẩm"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-方案",
+       "hanzi": "方案",
+       "traditional": "",
+       "pinyin": "fāng'àn",
+       "pos": "n.",
+       "hanviet": "phương án",
+       "meaning": "phương án, kế hoạch cụ thể"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-平台",
+       "hanzi": "平台",
+       "traditional": "",
+       "pinyin": "píngtái",
+       "pos": "n.",
+       "hanviet": "bình đài",
+       "meaning": "nền tảng, nơi tạo điều kiện cho giao dịch"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-付款",
+       "hanzi": "付款",
+       "traditional": "",
+       "pinyin": "fùkuǎn",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "thanh toán, trả tiền"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-制定",
+       "hanzi": "制定",
+       "traditional": "",
+       "pinyin": "zhìdìng",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "soạn ra, xây dựng (kế hoạch, quy định)"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-拜访",
+       "hanzi": "拜访",
+       "traditional": "",
+       "pinyin": "bàifǎng",
+       "pos": "v.",
+       "hanviet": "bái phỏng",
+       "meaning": "đến thăm, đến gặp (lịch sự)"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-品牌",
+       "hanzi": "品牌",
+       "traditional": "",
+       "pinyin": "pǐnpái",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "thương hiệu, nhãn hiệu"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-需求",
+       "hanzi": "需求",
+       "traditional": "",
+       "pinyin": "xūqiú",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "nhu cầu, điều cần có"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-05-vocab-bo-sung-提出",
+       "hanzi": "提出",
+       "traditional": "",
+       "pinyin": "tíchū",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "đưa ra, nêu lên (đề nghị, ý kiến)"
       }
      ]
     },
@@ -25048,7 +26278,17 @@
          "type": "table",
          "text": "",
          "rows": [
-          ["STT", "Giản thể", "Pinyin", "Từ loại", "Hán Việt", "Dịch nghĩa"],
+          [
+           "STT",
+           "Giản thể",
+           "Pinyin",
+           "Từ loại",
+           "Hán Việt",
+           "Dịch nghĩa",
+           "Nhóm",
+           "Ví dụ",
+           "Nghĩa ví dụ"
+          ],
           [
            "1",
            "交易会",
@@ -25074,7 +26314,150 @@
           ["16", "纯棉", "chúnmián", "n.", "thuần miên", "cotton nguyên chất"],
           ["17", "订货", "dìnghuò", "v.", "định hóa", "đặt hàng"],
           ["18", "发货", "fāhuò", "v.", "phát hóa", "gửi hàng, xuất hàng"],
-          ["19", "交货", "jiāohuò", "v.", "giao hóa", "giao hàng"]
+          ["19", "交货", "jiāohuò", "v.", "giao hóa", "giao hàng"],
+          [
+           "20",
+           "洽谈",
+           "qiàtán",
+           "v.",
+           "",
+           "trao đổi, đàm phán công việc",
+           "Bài tập",
+           "双方洽谈非常顺利，很快就签订了合同。",
+           "Hai bên trao đổi rất thuận lợi và nhanh chóng ký hợp đồng."
+          ],
+          [
+           "21",
+           "优惠",
+           "yōuhuì",
+           "n.",
+           "ưu huệ",
+           "ưu đãi, mức giá hoặc điều kiện có lợi",
+           "Bài tập",
+           "如果星期一去那家酒吧，可享受五折优惠。",
+           "Nếu đến quán bar đó vào thứ Hai thì có thể được giảm 50%."
+          ],
+          [
+           "22",
+           "超过",
+           "chāoguò",
+           "v.",
+           "",
+           "vượt, vượt quá",
+           "Ngữ pháp",
+           "今年全国电视机的产量超过了去年。",
+           "Sản lượng tivi cả nước năm nay đã vượt năm ngoái."
+          ],
+          [
+           "23",
+           "采购",
+           "cǎigòu",
+           "v.",
+           "",
+           "thu mua, mua sắm cho tổ chức",
+           "Bài tập",
+           "去广交会是为了采购，我觉得很累。",
+           "Đi Hội chợ Quảng Châu là để thu mua hàng, tôi thấy rất mệt."
+          ],
+          [
+           "24",
+           "批量",
+           "pīliàng",
+           "n.",
+           "",
+           "theo lô, số lượng của một lô (大批量: số lượng lớn)",
+           "Bài tập",
+           "长期大批量订货可得到优惠。",
+           "Đặt hàng dài hạn với số lượng lớn có thể được ưu đãi."
+          ],
+          [
+           "25",
+           "展览会",
+           "zhǎnlǎnhuì",
+           "n.",
+           "",
+           "hội triển lãm",
+           "Bài tập",
+           "作为公司经理，面对众多的交易会、经贸洽谈会、展览会等，你会怎么选择？",
+           "Là giám đốc công ty, trước nhiều hội chợ giao dịch, hội đàm kinh tế thương mại và triển lãm, bạn sẽ lựa chọn thế nào?"
+          ],
+          [
+           "26",
+           "签订",
+           "qiāndìng",
+           "v.",
+           "thiêm định",
+           "ký kết (hợp đồng, thỏa thuận)",
+           "Bài tập",
+           "双方洽谈非常顺利，很快就签订了合同。",
+           "Hai bên trao đổi rất thuận lợi và nhanh chóng ký hợp đồng."
+          ],
+          [
+           "27",
+           "费用",
+           "fèiyòng",
+           "n.",
+           "",
+           "chi phí, khoản tiền phải trả",
+           "Bài tập",
+           "在展会期间用水和煤气要加收一定的费用。",
+           "Trong thời gian triển lãm, việc sử dụng nước và khí ga sẽ bị tính thêm phí."
+          ],
+          [
+           "28",
+           "商家",
+           "shāngjiā",
+           "n.",
+           "",
+           "người hoặc đơn vị kinh doanh",
+           "Ngữ pháp",
+           "圣诞节快到了，商家搞活动，决定给顾客6折优惠。",
+           "Giáng sinh sắp tới, các đơn vị kinh doanh tổ chức chương trình và quyết định giảm giá 40% cho khách."
+          ],
+          [
+           "29",
+           "推出",
+           "tuīchū",
+           "v.",
+           "",
+           "tung ra, giới thiệu ra thị trường",
+           "Bài tập",
+           "这是一款新车，刚上市就推出5000元的优惠活动。",
+           "Đây là mẫu xe mới, vừa ra mắt đã có chương trình ưu đãi 5.000 tệ."
+          ],
+          [
+           "30",
+           "安排",
+           "ānpái",
+           "v.",
+           "an bài",
+           "sắp xếp, bố trí",
+           "Bài tập",
+           "下个月的汽车展销会最后安排谁去？",
+           "Cuối cùng ai được bố trí đi hội chợ triển lãm ô tô tháng sau?"
+          ],
+          [
+           "31",
+           "享受",
+           "xiǎngshòu",
+           "v.",
+           "hưởng thụ",
+           "hưởng, được hưởng, tận hưởng",
+           "Bài tập",
+           "如果星期一去那家酒吧，可享受五折优惠。",
+           "Nếu đến quán bar đó vào thứ Hai thì có thể được giảm 50%."
+          ],
+          [
+           "32",
+           "业务",
+           "yèwù",
+           "n.",
+           "nghiệp vụ",
+           "nghiệp vụ, hoạt động kinh doanh",
+           "Bài tập",
+           "李先生的公司是从事哪方面业务的？",
+           "Công ty ông Lý hoạt động trong lĩnh vực nào?"
+          ]
          ]
         }
        ]
@@ -26373,6 +27756,123 @@
        "pos": "v.",
        "hanviet": "giao hóa",
        "meaning": "giao hàng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-洽谈",
+       "hanzi": "洽谈",
+       "traditional": "",
+       "pinyin": "qiàtán",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "trao đổi, đàm phán công việc"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-优惠",
+       "hanzi": "优惠",
+       "traditional": "",
+       "pinyin": "yōuhuì",
+       "pos": "n.",
+       "hanviet": "ưu huệ",
+       "meaning": "ưu đãi, mức giá hoặc điều kiện có lợi"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-超过",
+       "hanzi": "超过",
+       "traditional": "",
+       "pinyin": "chāoguò",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "vượt, vượt quá"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-采购",
+       "hanzi": "采购",
+       "traditional": "",
+       "pinyin": "cǎigòu",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "thu mua, mua sắm cho tổ chức"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-批量",
+       "hanzi": "批量",
+       "traditional": "",
+       "pinyin": "pīliàng",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "theo lô, số lượng của một lô (大批量: số lượng lớn)"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-展览会",
+       "hanzi": "展览会",
+       "traditional": "",
+       "pinyin": "zhǎnlǎnhuì",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "hội triển lãm"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-签订",
+       "hanzi": "签订",
+       "traditional": "",
+       "pinyin": "qiāndìng",
+       "pos": "v.",
+       "hanviet": "thiêm định",
+       "meaning": "ký kết (hợp đồng, thỏa thuận)"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-费用",
+       "hanzi": "费用",
+       "traditional": "",
+       "pinyin": "fèiyòng",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "chi phí, khoản tiền phải trả"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-商家",
+       "hanzi": "商家",
+       "traditional": "",
+       "pinyin": "shāngjiā",
+       "pos": "n.",
+       "hanviet": "",
+       "meaning": "người hoặc đơn vị kinh doanh"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-推出",
+       "hanzi": "推出",
+       "traditional": "",
+       "pinyin": "tuīchū",
+       "pos": "v.",
+       "hanviet": "",
+       "meaning": "tung ra, giới thiệu ra thị trường"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-安排",
+       "hanzi": "安排",
+       "traditional": "",
+       "pinyin": "ānpái",
+       "pos": "v.",
+       "hanviet": "an bài",
+       "meaning": "sắp xếp, bố trí"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-享受",
+       "hanzi": "享受",
+       "traditional": "",
+       "pinyin": "xiǎngshòu",
+       "pos": "v.",
+       "hanviet": "hưởng thụ",
+       "meaning": "hưởng, được hưởng, tận hưởng"
+      },
+      {
+       "id": "business-chinese-tm3-lesson-06-vocab-bo-sung-业务",
+       "hanzi": "业务",
+       "traditional": "",
+       "pinyin": "yèwù",
+       "pos": "n.",
+       "hanviet": "nghiệp vụ",
+       "meaning": "nghiệp vụ, hoạt động kinh doanh"
       }
      ]
     },

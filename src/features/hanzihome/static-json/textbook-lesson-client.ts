@@ -17,7 +17,10 @@ export async function fetchTextbookLesson(
  lessonNumber: number,
  signal?: AbortSignal,
 ): Promise<TextbookLesson> {
- const response = await fetch(textbookLessonUrl(bookKey, lessonNumber), { signal });
+ const response = await fetch(textbookLessonUrl(bookKey, lessonNumber), {
+  cache: "no-cache",
+  signal,
+ });
  if (!response.ok) throw new Error(`Textbook lesson failed with status ${response.status}`);
  return textbookLessonResponseSchema.parse(await response.json()).lesson;
 }

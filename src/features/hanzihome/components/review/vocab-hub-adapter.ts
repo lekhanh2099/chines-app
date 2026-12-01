@@ -8,6 +8,8 @@ import { fetchTextbookLesson } from "@/features/hanzihome/static-json/textbook-l
 import { textbookLessonToReviewLesson } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
 import { adaptAllLessonExercises } from "@/features/hanzihome/components/practice/universal-exercise-adapter";
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
+import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
+import { wordPinyinKey } from "@/features/hanzihome/vocabulary-index/word-key";
 import { adaptTextbookGrammarToPip, type PipGrammarPoint } from "./pip-grammar-adapter";
 import { buildExercisesFromVocabItems } from "./vocab-hub-custom";
 
@@ -93,7 +95,7 @@ export async function buildStudyBundleFromBookmarkedLessons(
  const vocabItems: HanziHomeVocabItem[] = [];
  const grammarItems: PipGrammarPoint[] = [];
  const practiceItems: UniversalExerciseItem[] = [];
- const seenVocabIds = new Set<string>();
+ const seenVocabKeys = new Set<string>();
 
  for (const [index, entry] of selectedLessonEntries.entries()) {
   const fullLesson = lessons[index];
@@ -101,9 +103,16 @@ export async function buildStudyBundleFromBookmarkedLessons(
 
   const reviewLesson = textbookLessonToReviewLesson(fullLesson);
   for (const word of reviewLesson.vocab) {
-   const uniqueKey = `${entry.id}:${word.id}`;
-   if (seenVocabIds.has(uniqueKey)) continue;
-   seenVocabIds.add(uniqueKey);
+   const uniqueKey =
+    entry.bookKey === "nhip-cau" || entry.bookKey === "tm3"
+     ? JSON.stringify([
+        word.hanzi,
+        wordPinyinKey(word.hanzi, word.pinyin),
+        getVocabDisplayMeaning(word).trim().normalize("NFC").toLowerCase(),
+       ])
+     : `${entry.id}:${word.id}`;
+   if (seenVocabKeys.has(uniqueKey)) continue;
+   seenVocabKeys.add(uniqueKey);
    vocabItems.push(word);
   }
 

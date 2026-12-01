@@ -493,9 +493,24 @@ function findBestVocabSentence(
 
 export function textbookLessonToReviewLesson(lesson: TextbookLesson): HanziHomeLesson {
  const sentences = extractLessonSentences(lesson);
+ const vocabularyTable = lesson.sections
+  .filter((section) => section.category === "vocab")
+  .flatMap((section) => section.blocks)
+  .find(
+   (block) => block.rows[0]?.includes("Ví dụ") && isCanonicalVocabularyTable(block, lesson.vocab),
+  );
+ const headers = vocabularyTable?.rows[0] ?? [];
+ const sourceIndex = headers.indexOf("Nhóm");
+ const exampleIndex = headers.indexOf("Ví dụ");
+ const translationIndex = headers.indexOf("Nghĩa ví dụ");
 
  const vocab: HanziHomeVocabItem[] = lesson.vocab.map((item, index) => {
-  const bestSentence = findBestVocabSentence(sentences, item);
+  const row = vocabularyTable?.rows[index + 1];
+  const source = row?.[sourceIndex];
+  const zh = row?.[exampleIndex];
+  const vi = row?.[translationIndex];
+  const hasSourceExample = (source === "Ngữ pháp" || source === "Bài tập") && zh && vi;
+  const bestSentence = hasSourceExample ? { zh, vi } : findBestVocabSentence(sentences, item);
   const examples = bestSentence
    ? [
       VocabularyExampleSchema.parse({
@@ -508,7 +523,7 @@ export function textbookLessonToReviewLesson(lesson: TextbookLesson): HanziHomeL
        highlight: [item.hanzi],
        grammar_refs: [],
        vocab_refs: [item.id],
-       source_ref: lesson.title,
+       source_ref: hasSourceExample ? source : lesson.title,
        level: "basic",
        audio_key: "",
        notes: [],
