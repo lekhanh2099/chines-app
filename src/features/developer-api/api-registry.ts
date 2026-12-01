@@ -1446,13 +1446,13 @@ export const currentApiInventory = [
  }),
  inventoryEntry({
   currentPath: "/api/shadowing/youtube-transcript",
-  methods: ["GET"],
+  methods: ["GET", "POST"],
   source: "route",
   group: "Học tập",
   exposure: "internal-only",
   v1Path: null,
   internalReason:
-   "Shadowing reads public YouTube captions for the signed-in learner; nothing is stored.",
+   "Shadowing reads public YouTube captions and generates transcripts or translations with the signed-in learner’s Gemini key.",
  }),
  inventoryEntry({
   currentPath: "/api/learning-state",

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, ClipboardPaste, RefreshCw, Search } from "lucide-react";
+import { Captions, ClipboardPaste, RefreshCw, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
 
@@ -17,15 +17,19 @@ export function ShadowingNoScriptPanel({
  errorCode = "",
  availableLanguages,
  onOpenManualDialog,
- onFocusLinkInput,
  onRetry,
+ aiPending,
+ aiError,
+ onGenerate,
 }: {
  variant: NoScriptPanelVariant;
  errorCode?: string;
  availableLanguages: string[];
  onOpenManualDialog: () => void;
- onFocusLinkInput: () => void;
  onRetry?: () => void;
+ aiPending: boolean;
+ aiError: string;
+ onGenerate?: () => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
  const isFetchError = variant === noScriptPanelVariantSchema.enum["fetch-error"];
@@ -39,15 +43,15 @@ export function ShadowingNoScriptPanel({
  return (
   <Card variant="section" padding="lg" className="grid min-w-0 gap-4">
    <div className="flex min-w-0 items-start gap-3">
-    <IconTile tone="warning" size="md">
-     <AlertTriangle aria-hidden="true" />
+    <IconTile tone="accent" size="md">
+     <Captions aria-hidden="true" />
     </IconTile>
     <div className="grid min-w-0 gap-1">
      <Typography as="h2" variant="sectionTitle">
       {isFetchError ? t("noScript.fetchErrorTitle") : t("noScript.title")}
      </Typography>
      <Typography as="p" variant="bodySmall" tone="secondary">
-      {description}
+      {onGenerate ? t("ai.description") : description}
      </Typography>
      {!isFetchError && availableLanguages.length > 0 ? (
       <Typography as="p" variant="bodySmall" tone="muted">
@@ -58,7 +62,24 @@ export function ShadowingNoScriptPanel({
    </div>
 
    <div className="flex flex-wrap items-center gap-2">
-    <Button type="button" variant="default" onClick={onOpenManualDialog}>
+    {onGenerate ? (
+     <Button
+      type="button"
+      variant="default"
+      disabled={aiPending}
+      aria-busy={aiPending}
+      onClick={onGenerate}
+     >
+      <Sparkles data-icon="inline-start" aria-hidden="true" />
+      {aiPending ? t("ai.transcribing") : t("ai.transcribe")}
+     </Button>
+    ) : null}
+    <Button
+     type="button"
+     variant={onGenerate ? "outline" : "default"}
+     disabled={aiPending}
+     onClick={onOpenManualDialog}
+    >
      <ClipboardPaste data-icon="inline-start" aria-hidden="true" />
      {t("noScript.pasteScript")}
     </Button>
@@ -68,23 +89,24 @@ export function ShadowingNoScriptPanel({
       {t("noScript.retry")}
      </Button>
     ) : null}
-    <Button type="button" variant="outline" onClick={onFocusLinkInput}>
-     <Search data-icon="inline-start" aria-hidden="true" />
-     {t("noScript.tryAnotherVideo")}
-    </Button>
    </div>
 
-   <Card variant="subtle" padding="md" className="grid gap-2">
-    <Typography as="h3" variant="label" tone="default">
-     {t("noScript.guideTitle")}
+   {aiError ? (
+    <Typography as="p" variant="bodySmall" tone="warning" role="alert">
+     {aiError}
     </Typography>
-    <Typography as="p" variant="bodySmall" tone="secondary">
+   ) : null}
+
+   <details>
+    <summary className="cursor-pointer">
+     <Typography as="span" variant="caption" tone="secondary">
+      {t("noScript.guideTitle")}
+     </Typography>
+    </summary>
+    <Typography as="p" variant="bodySmall" tone="secondary" className="py-2">
      {t("noScript.guideSteps")}
     </Typography>
-    <Typography as="p" variant="bodySmall" tone="warning">
-     {t("noScript.chatbotWarning")}
-    </Typography>
-   </Card>
+   </details>
   </Card>
  );
 }

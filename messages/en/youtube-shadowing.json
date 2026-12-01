@@ -63,6 +63,8 @@
   "dialogClose": "Close"
  },
  "changeVideoDialog": {
+  "cancel": "Hủy",
+  "submit": "Mở video",
   "title": "Switch YouTube video",
   "description": "Paste another Chinese YouTube video link (≤ 30 min).",
   "close": "Close"
@@ -73,6 +75,7 @@
   "modePinyin": "+ Pinyin",
   "modeHidden": "Hide",
   "segmentCount": "{count} lines",
+  "youtubeBadge": "Phụ đề YouTube",
   "manualBadge": "Pasted",
   "pasteAnother": "Paste another script",
   "untimedBanner": "Untimed script — use the buttons on the right to move through lines manually.",
@@ -80,6 +83,32 @@
   "nextSentence": "Next",
   "listAria": "Caption transcript lines",
   "hiddenMask": "••••••••••••"
+ },
+ "ai": {
+  "transcribe": "Tạo script bằng Gemini",
+  "description": "Dùng Gemini để chép lời kèm mốc tua, hoặc dán script có sẵn.",
+  "transcribing": "Đang chép lời…",
+  "generated": "Script Gemini",
+  "translate": "Dịch tiếng Việt",
+  "translating": "Đang dịch…",
+  "hideTranslation": "Ẩn bản dịch",
+  "missingKey": "Thêm hoặc bật key Google Gemini trong Cài đặt → AI & API để sử dụng.",
+  "unreadableKey": "Máy chủ không đọc được key Gemini đã lưu. Hãy kiểm tra cấu hình mã hóa của môi trường này.",
+  "quota": "Gemini đã hết hạn mức. Hãy thử lại khi quota được cấp lại.",
+  "tooLong": "Tạo script hỗ trợ video tối đa 30 phút.",
+  "failed": "Gemini chưa trả được kết quả đầy đủ. Hãy thử lại."
+ },
+ "progress": {
+  "title": "Tiến độ học",
+  "empty": "Các video đã lưu tiến độ sẽ hiện ở đây.",
+  "save": "Lưu tiến độ",
+  "saved": "Đã lưu trên thiết bị này",
+  "saveFailed": "Chưa lưu được trên thiết bị này",
+  "position": "Câu {current}/{total}",
+  "resume": "Tiếp tục ở {time}",
+  "sampleTitle": "CCTV · 智能时代 未来已来",
+  "sampleDescription": "AI, robot và nhà thông minh trong đời sống",
+  "openSample": "Mở bài mẫu"
  },
  "noScript": {
   "title": "No Chinese captions found",

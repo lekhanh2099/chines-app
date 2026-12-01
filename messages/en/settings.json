@@ -57,6 +57,10 @@
    "tea": {
     "label": "Green Tea",
     "description": "Low-saturation tea green with calm canvas and Card surfaces for extended study."
+   },
+   "lagoon": {
+    "label": "Lam biển",
+    "description": "Nền xanh biển dịu, nút ngọc lam và điểm nhấn xanh trời."
    }
   }
  },

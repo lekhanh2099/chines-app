@@ -55,8 +55,8 @@ function getSystemThemeSnapshot(): Theme {
  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-function getServerThemeSnapshot(): Theme {
- return "light";
+function getServerThemeSnapshot() {
+ return undefined;
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -67,9 +67,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   getSystemThemeSnapshot,
   getServerThemeSnapshot,
  );
- const theme: Theme = mode === ThemeModeSchema.enum.system ? systemTheme : mode;
+ const isHydrated = systemTheme !== undefined;
+ const theme: Theme = mode === ThemeModeSchema.enum.system ? (systemTheme ?? "light") : mode;
 
  useLayoutEffect(() => {
+  if (!isHydrated) return;
   const root = document.documentElement;
   root.setAttribute("data-theme", theme);
   root.setAttribute("data-theme-mode", mode);
@@ -84,14 +86,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, 180);
 
   return () => window.clearTimeout(timer);
- }, [mode, palette, theme]);
+ }, [isHydrated, mode, palette, theme]);
 
  const toggleTheme = () => {
   setMode(theme === "light" ? ThemeModeSchema.enum.dark : ThemeModeSchema.enum.light);
  };
 
  return (
-  <ThemeContext value={{ theme, mode, palette, setMode, setPalette, toggleTheme }}>
+  <ThemeContext
+   value={{
+    theme: isHydrated ? theme : "light",
+    mode: isHydrated ? mode : DEFAULT_THEME_MODE,
+    palette: isHydrated ? palette : DEFAULT_THEME_PALETTE,
+    setMode,
+    setPalette,
+    toggleTheme,
+   }}
+  >
    {children}
   </ThemeContext>
  );

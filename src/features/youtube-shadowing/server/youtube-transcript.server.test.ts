@@ -10,7 +10,11 @@ vi.mock("@/lib/logger", () => ({
  },
 }));
 
-import { fetchYoutubeTranscript, YoutubeTranscriptError } from "./youtube-transcript.server";
+import {
+ fetchYoutubeTranscript,
+ generateShadowingSupport,
+ YoutubeTranscriptError,
+} from "./youtube-transcript.server";
 
 function jsonResponse(body: object, status = 200) {
  return new Response(JSON.stringify(body), {
@@ -183,5 +187,73 @@ describe("fetchYoutubeTranscript", () => {
    code: "YOUTUBE_FETCH_FAILED",
   });
   expect(fetchMock).toHaveBeenCalledTimes(1);
+ });
+});
+
+describe("generateShadowingSupport", () => {
+ afterEach(() => {
+  vi.unstubAllGlobals();
+ });
+
+ it("sends the CCTV video as media and returns the timed transcript from Gemini", async () => {
+  const videoId = "8cKDQuLMGXQ";
+  const transcript = JSON.stringify([{ startMs: 5000, endMs: 8000, text: "人工智能" }]);
+  const fetchMock = vi.fn().mockResolvedValue(
+   jsonResponse({
+    candidates: [
+     {
+      finishReason: "STOP",
+      content: { parts: [{ thought: true, text: "internal thought" }, { text: transcript }] },
+     },
+    ],
+   }),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+
+  await expect(
+   generateShadowingSupport(
+    { videoId, sourceText: [] },
+    "example-key",
+    new AbortController().signal,
+   ),
+  ).resolves.toEqual({ providerStatus: 200, text: transcript });
+  expect(fetchMock).toHaveBeenCalledWith(
+   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+   expect.objectContaining({
+    method: "POST",
+    headers: expect.objectContaining({ "x-goog-api-key": "example-key" }),
+    body: expect.stringContaining(`"fileUri":"https://www.youtube.com/watch?v=${videoId}"`),
+   }),
+  );
+ });
+
+ it("requests only text for translation and rejects a truncated response", async () => {
+  const fetchMock = vi.fn().mockResolvedValue(
+   jsonResponse({
+    candidates: [
+     {
+      finishReason: "MAX_TOKENS",
+      content: { parts: [{ text: '["Trí tuệ nhân tạo' }] },
+     },
+    ],
+   }),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+
+  await expect(
+   generateShadowingSupport(
+    { videoId: "8cKDQuLMGXQ", sourceText: ["人工智能"] },
+    "example-key",
+    new AbortController().signal,
+   ),
+  ).resolves.toEqual({ providerStatus: 502, text: "" });
+  expect(fetchMock).toHaveBeenCalledWith(
+   expect.stringContaining(":generateContent"),
+   expect.objectContaining({ body: expect.stringContaining("人工智能") }),
+  );
+  expect(fetchMock).toHaveBeenCalledWith(
+   expect.stringContaining(":generateContent"),
+   expect.objectContaining({ body: expect.not.stringContaining("fileData") }),
+  );
  });
 });

@@ -4,11 +4,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
  getUser: vi.fn(),
  fetchYoutubeTranscript: vi.fn(),
+ generateShadowingSupport: vi.fn(),
+ loadUserApiKeyInventory: vi.fn(),
 }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({
  createClient: vi.fn(async () => ({ auth: { getUser: mocks.getUser } })),
+}));
+vi.mock("@/services/ai/user-api-keys.service", () => ({
+ loadUserApiKeyInventory: mocks.loadUserApiKeyInventory,
 }));
 vi.mock("@/features/youtube-shadowing/server/youtube-transcript.server", async () => {
  const actual = await vi.importActual<
@@ -17,12 +22,13 @@ vi.mock("@/features/youtube-shadowing/server/youtube-transcript.server", async (
  return {
   ...actual,
   fetchYoutubeTranscript: mocks.fetchYoutubeTranscript,
+  generateShadowingSupport: mocks.generateShadowingSupport,
  };
 });
 
 import { YoutubeTranscriptError } from "@/features/youtube-shadowing/server/youtube-transcript.server";
 
-import { GET } from "./route";
+import { GET, POST } from "./route";
 
 function createRequest(query = "") {
  return new NextRequest(`https://app.example/api/shadowing/youtube-transcript${query}`);
@@ -107,5 +113,112 @@ describe("GET /api/shadowing/youtube-transcript", () => {
   const failedResponse = await GET(createRequest("?videoId=oLHfnK9IVZs"));
   expect(failedResponse.status).toBe(502);
   await expect(failedResponse.json()).resolves.toMatchObject({ code: "YOUTUBE_FETCH_FAILED" });
+ });
+});
+
+describe("POST /api/shadowing/youtube-transcript", () => {
+ const videoId = "8cKDQuLMGXQ";
+ const segment = { startMs: 1000, endMs: 3000, text: "大家好" };
+
+ beforeEach(() => {
+  mocks.getUser.mockResolvedValue({ data: { user: { id: "user-1" } }, error: null });
+  mocks.fetchYoutubeTranscript.mockReset();
+  mocks.generateShadowingSupport.mockReset();
+  mocks.loadUserApiKeyInventory.mockReset();
+  mocks.loadUserApiKeyInventory.mockResolvedValue({
+   decryptActiveCredentials: () => [{ provider: "gemini", apiKey: "test-gemini-key" }],
+  });
+ });
+
+ function post(sourceText: string[] = []) {
+  return POST(
+   new Request("https://app.example/api/shadowing/youtube-transcript", {
+    method: "POST",
+    body: JSON.stringify({ videoId, sourceText }),
+   }),
+  );
+ }
+
+ it("reuses captions without reading credentials or calling Gemini", async () => {
+  mocks.fetchYoutubeTranscript.mockResolvedValue({ outcome: "ready", segments: [segment] });
+  const response = await post();
+  await expect(response.json()).resolves.toEqual({
+   source: "youtube",
+   segments: [segment],
+   translations: [],
+  });
+  expect(mocks.loadUserApiKeyInventory).not.toHaveBeenCalled();
+  expect(mocks.generateShadowingSupport).not.toHaveBeenCalled();
+ });
+
+ it("rejects a video over the limit before calling Gemini", async () => {
+  mocks.fetchYoutubeTranscript.mockResolvedValue({ outcome: "too-long" });
+  const response = await post();
+  expect(response.status).toBe(400);
+  await expect(response.json()).resolves.toMatchObject({ code: "YOUTUBE_TOO_LONG" });
+  expect(mocks.generateShadowingSupport).not.toHaveBeenCalled();
+ });
+
+ it("returns timed Gemini output when YouTube captions are unavailable", async () => {
+  mocks.fetchYoutubeTranscript.mockResolvedValue({ outcome: "no-captions" });
+  mocks.generateShadowingSupport.mockResolvedValue({
+   providerStatus: 200,
+   text: JSON.stringify([segment]),
+  });
+  const response = await post();
+  await expect(response.json()).resolves.toEqual({
+   source: "gemini",
+   segments: [segment],
+   translations: [],
+  });
+  expect(mocks.generateShadowingSupport).toHaveBeenCalledWith(
+   { videoId, sourceText: [] },
+   "test-gemini-key",
+   expect.any(AbortSignal),
+  );
+ });
+
+ it("preserves translation order and rejects incomplete results", async () => {
+  mocks.generateShadowingSupport.mockResolvedValueOnce({
+   providerStatus: 200,
+   text: '["Chào mọi người","Cảm ơn"]',
+  });
+  const translated = await post(["大家好", "谢谢"]);
+  await expect(translated.json()).resolves.toEqual({
+   source: "gemini",
+   segments: [],
+   translations: ["Chào mọi người", "Cảm ơn"],
+  });
+  expect(mocks.fetchYoutubeTranscript).not.toHaveBeenCalled();
+
+  mocks.generateShadowingSupport.mockResolvedValueOnce({
+   providerStatus: 200,
+   text: '["Chào mọi người"]',
+  });
+  const incomplete = await post(["大家好", "谢谢"]);
+  expect(incomplete.status).toBe(502);
+ });
+
+ it("requires an active Gemini credential and exposes quota errors", async () => {
+  mocks.loadUserApiKeyInventory.mockResolvedValueOnce({
+   keys: [],
+   decryptActiveCredentials: () => [],
+  });
+  const missing = await post(["大家好"]);
+  expect(missing.status).toBe(409);
+  await expect(missing.json()).resolves.toMatchObject({ code: "MISSING_GEMINI_KEY" });
+
+  mocks.loadUserApiKeyInventory.mockResolvedValueOnce({
+   keys: [{ provider: "gemini", isActive: true }],
+   decryptActiveCredentials: () => [],
+  });
+  await expect((await post(["大家好"])).json()).resolves.toMatchObject({
+   code: "GEMINI_KEY_UNREADABLE",
+  });
+
+  mocks.generateShadowingSupport.mockResolvedValueOnce({ providerStatus: 429, text: "" });
+  const limited = await post(["大家好"]);
+  expect(limited.status).toBe(429);
+  await expect(limited.json()).resolves.toMatchObject({ code: "AI_QUOTA" });
  });
 });

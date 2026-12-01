@@ -55,6 +55,16 @@ describe("theme palette contract", () => {
   }
  });
 
+ it("keeps Lagoon study surfaces in its palette in both modes", () => {
+  for (const theme of ["light", "dark"]) {
+   const selector = `[data-theme="${theme}"][data-palette="lagoon"] {`;
+   const definitions = paletteCss.split(selector)[1]?.split("}")[0];
+   for (const role of ["surface-muted", "surface-hover", "reading-canvas"]) {
+    expect(definitions, `${theme}:${role}`).toContain(`--theme-${role}:`);
+   }
+  }
+ });
+
  it("ports the Hanzi Studio Editorial Study Workspace foundation", () => {
   expect(globalsCss).toContain("--theme-background: oklch(0.978 0.014 255)");
   expect(globalsCss).toContain("--theme-surface: oklch(0.998 0.003 255)");
