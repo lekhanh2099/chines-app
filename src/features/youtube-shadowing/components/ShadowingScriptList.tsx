@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
-import { ChevronLeft, ChevronRight, ClipboardPaste } from "lucide-react";
+import { ChevronLeft, ChevronRight, ClipboardPaste, Languages } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
 
@@ -20,7 +20,7 @@ import {
 import { generateSmartPinyin } from "@/lib/pronunciation/pinyin-engine";
 
 import { formatTimestampMs } from "../model/time-format";
-import type { TranscriptSegment } from "../model/youtube-transcript.schemas";
+import type { ShadowingProgress, TranscriptSegment } from "../model/youtube-transcript.schemas";
 
 export const scriptDisplayModeSchema = z.enum(["hanzi", "pinyin", "hidden"]);
 export type ScriptDisplayMode = z.infer<typeof scriptDisplayModeSchema>;
@@ -33,6 +33,7 @@ const ScriptRow = memo(function ScriptRow({
  marker,
  text,
  pinyin,
+ translation,
  displayMode,
  hiddenMask,
  dictationScore,
@@ -46,6 +47,7 @@ const ScriptRow = memo(function ScriptRow({
  marker: string;
  text: string;
  pinyin: string;
+ translation: string;
  displayMode: ScriptDisplayMode;
  hiddenMask: string;
  dictationScore: number;
@@ -77,11 +79,17 @@ const ScriptRow = memo(function ScriptRow({
     className="w-full"
     onClick={() => onSelect(index)}
    >
-    <span className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
+    <span
+     className={
+      isDictationMode
+       ? "grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3"
+       : "grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3"
+     }
+    >
      <Typography as="span" variant="caption" tone="muted">
       {marker}
      </Typography>
-     <span className="grid min-w-0 gap-0.5">
+     <span className={translation ? "grid min-w-0 gap-1" : "grid min-w-0 gap-0.5"}>
       {showMasked ? (
        <Typography as="span" variant="bodySmall" tone="muted">
         {hiddenMask}
@@ -96,6 +104,11 @@ const ScriptRow = memo(function ScriptRow({
           {pinyin}
          </PinyinText>
         ) : null}
+        {!isDictationMode && translation ? (
+         <Typography as="span" variant="bodySmall" tone="secondary" lang="vi">
+          {translation}
+         </Typography>
+        ) : null}
        </>
       )}
      </span>
@@ -103,9 +116,7 @@ const ScriptRow = memo(function ScriptRow({
       <Typography as="span" variant="caption" tone={scoreTone}>
        {`${dictationScore}%`}
       </Typography>
-     ) : (
-      <span aria-hidden="true" />
-     )}
+     ) : null}
     </span>
    </Button>
   </div>
@@ -115,12 +126,17 @@ const ScriptRow = memo(function ScriptRow({
 export function ShadowingScriptList({
  segments,
  isTimed,
- language,
+ source,
  activeIndex,
  isPlaying,
  displayMode,
  isDictationMode = false,
  dictationScores = [],
+ translations,
+ translationPending,
+ translationError,
+ translationVisible,
+ onToggleTranslation,
  onDisplayModeChange,
  onSelectSegment,
  onOpenManualDialog,
@@ -128,12 +144,17 @@ export function ShadowingScriptList({
 }: {
  segments: TranscriptSegment[];
  isTimed: boolean;
- language: string;
+ source: ShadowingProgress["source"];
  activeIndex: number;
  isPlaying: boolean;
  displayMode: ScriptDisplayMode;
  isDictationMode?: boolean;
  dictationScores?: number[];
+ translations: string[];
+ translationPending: boolean;
+ translationError: string;
+ translationVisible: boolean;
+ onToggleTranslation: () => void;
  onDisplayModeChange: (mode: ScriptDisplayMode) => void;
  onSelectSegment: (index: number) => void;
  onOpenManualDialog: () => void;
@@ -213,37 +234,72 @@ export function ShadowingScriptList({
   <Card
    variant="section"
    padding="sm"
-   className="flex h-full min-h-0 min-w-0 flex-col gap-2 overflow-hidden lg:gap-3"
+   className="flex min-w-0 flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden"
   >
-   <div className="flex min-w-0 shrink-0 flex-wrap items-center justify-between gap-2">
-    {!isDictationMode ? (
-     <div className="min-w-0">
-      <SegmentedControl
-       value={displayMode}
-       items={displayItems}
-       density="toolbar"
-       layout="wrap"
-       aria-label={t("script.displayModeAria")}
-       onChange={onDisplayModeChange}
-      />
-     </div>
-    ) : null}
+   <div className="grid min-w-0 shrink-0 gap-2">
+    <div className="flex min-w-0 items-center justify-between gap-2">
+     {!isDictationMode ? (
+      <div className="min-w-0">
+       <SegmentedControl
+        value={displayMode}
+        items={displayItems}
+        density="toolbar"
+        layout="wrap"
+        aria-label={t("script.displayModeAria")}
+        onChange={onDisplayModeChange}
+       />
+      </div>
+     ) : null}
+     <Button
+      type="button"
+      variant="outline"
+      size="toolbar"
+      title={t("script.pasteAnother")}
+      disabled={translationPending}
+      onClick={onOpenManualDialog}
+     >
+      <ClipboardPaste data-icon="inline-start" aria-hidden="true" />
+      <span className="sr-only sm:not-sr-only">{t("script.pasteAnother")}</span>
+     </Button>
+    </div>
 
     <div className="flex min-w-0 flex-wrap items-center gap-2">
      <Typography as="span" variant="caption" tone="muted">
       {t("script.segmentCount", { count: segments.length })}
      </Typography>
-     {language ? (
-      <Badge variant="default" size="sm" casing="natural">
-       {language}
-      </Badge>
+     <Badge variant="default" size="sm" casing="natural">
+      {source === "manual"
+       ? t("script.manualBadge")
+       : source === "gemini"
+         ? t("ai.generated")
+         : t("script.youtubeBadge")}
+     </Badge>
+     {!isDictationMode && displayMode !== scriptDisplayModeSchema.enum.hidden ? (
+      <Button
+       type="button"
+       variant={translationVisible ? "active" : "outline"}
+       size="toolbar"
+       disabled={translationPending}
+       aria-busy={translationPending}
+       aria-pressed={translationVisible}
+       onClick={onToggleTranslation}
+      >
+       <Languages data-icon="inline-start" aria-hidden="true" />
+       {translationPending
+        ? t("ai.translating")
+        : translationVisible
+          ? t("ai.hideTranslation")
+          : t("ai.translate")}
+      </Button>
      ) : null}
-     <Button type="button" variant="outline" size="toolbar" onClick={onOpenManualDialog}>
-      <ClipboardPaste data-icon="inline-start" aria-hidden="true" />
-      {t("script.pasteAnother")}
-     </Button>
     </div>
    </div>
+
+   {translationError ? (
+    <Typography as="p" variant="caption" tone="warning" role="alert">
+     {translationError}
+    </Typography>
+   ) : null}
 
    {!isTimed ? (
     <div className="flex min-w-0 shrink-0 flex-wrap items-center justify-between gap-2">
@@ -280,7 +336,7 @@ export function ShadowingScriptList({
     tabIndex={0}
     role="list"
     aria-label={t("script.listAria")}
-    className="relative grid min-h-0 flex-1 content-start gap-1 overflow-y-auto overscroll-contain scrollbar-soft"
+    className="relative grid max-h-96 min-h-0 flex-1 content-start gap-1 overflow-y-auto scrollbar-soft lg:max-h-none lg:overscroll-contain"
    >
     {segments.map((segment, index) => (
      <ScriptRow
@@ -290,6 +346,7 @@ export function ShadowingScriptList({
       marker={isTimed ? formatTimestampMs(segment.startMs) : `${index + 1}`}
       text={segment.text}
       pinyin={pinyinList[index] ?? ""}
+      translation={translations[index] ?? ""}
       displayMode={displayMode}
       hiddenMask={hiddenMask}
       dictationScore={dictationScores[index] ?? -1}

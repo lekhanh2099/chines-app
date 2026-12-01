@@ -10,7 +10,6 @@ import {
 import {
  ExternalLink,
  Headphones,
- Link2,
  Mic,
  Play,
  Repeat,
@@ -137,7 +136,6 @@ function ShadowingStatusLine({
 
 export function ShadowingPlayerPanel({
  videoId,
- videoTitle,
  playerContainerRef,
  playerErrorCode,
  isShadowing,
@@ -161,10 +159,8 @@ export function ShadowingPlayerPanel({
  onPlaybackRateChange,
  onDeleteRecording,
  onOpenRecordingsDialog,
- onOpenChangeVideoDialog,
 }: {
  videoId: string;
- videoTitle: string;
  playerContainerRef: Ref<HTMLDivElement>;
  playerErrorCode: number;
  isShadowing: boolean;
@@ -188,7 +184,6 @@ export function ShadowingPlayerPanel({
  onPlaybackRateChange: (rate: PlaybackRateKey) => void;
  onDeleteRecording: (id: string) => void;
  onOpenRecordingsDialog: () => void;
- onOpenChangeVideoDialog: () => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
  const isDesktop = useSyncExternalStore(
@@ -233,29 +228,12 @@ export function ShadowingPlayerPanel({
      : "grid min-w-0 gap-2 lg:h-full lg:min-h-0 lg:content-start lg:gap-3 lg:overflow-y-auto lg:scrollbar-soft"
    }
   >
-   {modeSwitchSlot ? (
-    <div className="flex min-w-0 items-start justify-between gap-2">
-     <div className="min-w-0 flex-1">{modeSwitchSlot}</div>
-     <Button
-      type="button"
-      variant="outline"
-      size="icon-toolbar"
-      aria-label={t("controls.changeVideo")}
-      title={t("controls.changeVideo")}
-      className="shrink-0 lg:hidden"
-      onClick={onOpenChangeVideoDialog}
-     >
-      <Link2 aria-hidden="true" />
-     </Button>
-    </div>
-   ) : null}
-
-   <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] sm:items-start sm:gap-3 lg:grid-cols-1">
+   <div className="grid min-w-0 gap-3">
     <div
      className={
       isDictationMode
        ? "flex w-full justify-center overflow-hidden rounded-lg bg-bg-subtle"
-       : "aspect-video w-full overflow-hidden rounded-lg bg-bg-subtle"
+       : "aspect-video w-full overflow-hidden rounded-lg bg-bg-subtle sm:max-h-72 lg:max-h-none"
      }
     >
      <div
@@ -280,17 +258,12 @@ export function ShadowingPlayerPanel({
     </div>
 
     <div className="grid min-w-0 gap-2">
-     {videoTitle ? (
-      <Typography as="h2" variant="cardTitle" clamp="two" className="hidden lg:block">
-       {videoTitle}
-      </Typography>
-     ) : null}
-
+     {modeSwitchSlot}
      {isDictationMode && dictationSlot ? (
       dictationSlot
      ) : (
       <>
-       <div className="flex min-w-0 flex-col gap-2">
+       <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
          {isShadowing || isRecording ? (
           <Button
@@ -349,20 +322,6 @@ export function ShadowingPlayerPanel({
          >
           <Repeat aria-hidden="true" />
          </Button>
-
-         {!modeSwitchSlot ? (
-          <Button
-           type="button"
-           variant="outline"
-           size={iconButtonSize}
-           aria-label={t("controls.changeVideo")}
-           title={t("controls.changeVideo")}
-           className="lg:hidden"
-           onClick={onOpenChangeVideoDialog}
-          >
-           <Link2 aria-hidden="true" />
-          </Button>
-         ) : null}
         </div>
 
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">

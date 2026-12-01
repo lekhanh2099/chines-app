@@ -45,7 +45,11 @@
     "description": "画布和卡片带柔和梅紫，激活状态明显，但不染色弹窗和输入框。"
    },
    "mono": { "label": "黑白", "description": "中性高对比，几乎去除所有装饰色。" },
-   "tea": { "label": "茶绿", "description": "低饱和茶绿，画布与卡片柔和，适合长时间学习。" }
+   "tea": { "label": "茶绿", "description": "低饱和茶绿，画布与卡片柔和，适合长时间学习。" },
+   "lagoon": {
+    "label": "Lam biển",
+    "description": "Nền xanh biển dịu, nút ngọc lam và điểm nhấn xanh trời."
+   }
   }
  },
  "ai": {

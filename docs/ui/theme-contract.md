@@ -76,7 +76,7 @@ inside their dedicated tool owner.
 Persisted palette keys remain:
 
 ```text
-editorial | jade | warm | plum | mono | tea
+editorial | jade | warm | plum | mono | tea | lagoon
 ```
 
 `editorial`, `jade`, `plum` and `mono` use the Hanzi Studio palette directly. The stored

@@ -11,7 +11,7 @@ import {
  Volume2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { type ComponentProps, type ReactNode } from "react";
+import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -58,6 +58,18 @@ type SettingsPageContentProps = {
  dailyReadingSettings: ReactNode;
 };
 
+function subscribeHydration() {
+ return () => undefined;
+}
+
+function getClientHydrated() {
+ return true;
+}
+
+function getServerHydrated() {
+ return false;
+}
+
 export function SettingsPageContent({
  sectionValue,
  aiPanelValue,
@@ -69,6 +81,7 @@ export function SettingsPageContent({
  const shellT = useTranslations("Shell");
  const section = resolveSettingsSection(sectionValue, canManageContent);
  const router = useRouter();
+ const isHydrated = useSyncExternalStore(subscribeHydration, getClientHydrated, getServerHydrated);
  useSelector(dictionaryLookupStore, (state) => state.overrides);
  const globalLookupEnabled = dictionaryLookupStore.actions.isEnabled("/");
  const notesLookupEnabled = dictionaryLookupStore.actions.isEnabled("/notes");
@@ -120,7 +133,7 @@ export function SettingsPageContent({
          id="global-dictionary-lookup"
          label={t("learningBehavior.globalLookup")}
          description={t("learningBehavior.globalLookupDescription")}
-         checked={globalLookupEnabled}
+         checked={!isHydrated || globalLookupEnabled}
          onCheckedChange={(enabled) => setLookupEnabled("/", enabled)}
          tone="accent"
         />
@@ -129,7 +142,7 @@ export function SettingsPageContent({
          id="notes-dictionary-lookup"
          label={t("learningBehavior.notesLookup")}
          description={t("learningBehavior.notesLookupDescription")}
-         checked={notesLookupEnabled}
+         checked={isHydrated && notesLookupEnabled}
          onCheckedChange={(enabled) => setLookupEnabled("/notes", enabled)}
          tone="accent"
         />
@@ -138,7 +151,7 @@ export function SettingsPageContent({
          id="focus-mode"
          label={t("learningBehavior.focusMode")}
          description={t("learningBehavior.focusModeDescription")}
-         checked={focusModeEnabled}
+         checked={isHydrated && focusModeEnabled}
          onCheckedChange={(enabled) => {
           if (enabled && !focusModeEnabled) {
            toast.warning(t("learningBehavior.focusModeEnabled"), { duration: 5200 });

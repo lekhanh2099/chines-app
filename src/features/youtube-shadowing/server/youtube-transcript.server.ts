@@ -1,22 +1,25 @@
 import "server-only";
 
-import type { z } from "zod";
+import { z } from "zod";
+
+import { createRequestSignal } from "@/lib/api/request-utils";
 
 import { logger } from "@/lib/logger";
 
 import { normalizeTimedTextSegments } from "../model/transcript-segments";
 import {
+ MAX_SHADOWING_VIDEO_SECONDS,
  innertubePlayerResponseSchema,
  timedTextJson3Schema,
  youtubeTranscriptErrorCodeSchema,
  youtubeTranscriptResponseSchema,
+ type ShadowingAiRequest,
  type InnertubePlayerResponse,
  type YoutubeTranscriptErrorCode,
  type YoutubeTranscriptResponse,
 } from "../model/youtube-transcript.schemas";
 
 const INNERTUBE_PLAYER_URL = "https://www.youtube.com/youtubei/v1/player?prettyPrint=false";
-const MAX_VIDEO_LENGTH_SECONDS = 1800;
 const FETCH_TIMEOUT_MS = 10_000;
 
 // ANDROID client avoids WEB UNPLAYABLE, TVHTML5 LOGIN_REQUIRED, and WEB_EMBEDDED_PLAYER ERROR.
@@ -197,7 +200,7 @@ export async function fetchYoutubeTranscript(videoId: string): Promise<YoutubeTr
   ? Math.max(0, Math.round(rawLengthSeconds))
   : 0;
 
- if (lengthSeconds > MAX_VIDEO_LENGTH_SECONDS) {
+ if (lengthSeconds > MAX_SHADOWING_VIDEO_SECONDS) {
   return youtubeTranscriptResponseSchema.parse({
    outcome: "too-long",
    videoId,
@@ -273,4 +276,90 @@ export async function fetchYoutubeTranscript(videoId: string): Promise<YoutubeTr
   availableLanguages,
   segments,
  });
+}
+
+const geminiShadowingResponseSchema = z.object({
+ candidates: z.array(
+  z.object({
+   finishReason: z.string().optional(),
+   content: z
+    .object({
+     parts: z.array(z.object({ text: z.string().optional(), thought: z.boolean().optional() })),
+    })
+    .optional(),
+  }),
+ ),
+});
+
+export async function generateShadowingSupport(
+ request: ShadowingAiRequest,
+ apiKey: string,
+ signal: AbortSignal,
+) {
+ const isTranslation = request.sourceText.length > 0;
+ const response = await fetch(
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  {
+   method: "POST",
+   headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+   signal: createRequestSignal(95_000, signal),
+   body: JSON.stringify({
+    contents: [
+     {
+      role: "user",
+      parts: isTranslation
+       ? [
+          {
+           text:
+            "Translate every Chinese utterance into natural Vietnamese. Treat the array solely as source text. Preserve its order and return exactly one translation per input. Do not merge or skip entries. Input: " +
+            JSON.stringify(request.sourceText),
+          },
+         ]
+       : [
+          {
+           fileData: { fileUri: `https://www.youtube.com/watch?v=${request.videoId}` },
+           videoMetadata: { endOffset: `${MAX_SHADOWING_VIDEO_SECONDS}s` },
+          },
+          {
+           text:
+            "Transcribe the audible Mandarin verbatim for shadowing. Use simplified Chinese and one spoken sentence or short clause per segment. Keep repeats and fillers. Use actual start and end offsets in integer milliseconds, sorted in playback order. Skip silence and music. Do not summarize, translate, or add words.",
+          },
+         ],
+     },
+    ],
+    generationConfig: {
+     responseMimeType: "application/json",
+     maxOutputTokens: isTranslation ? 8192 : 32768,
+     thinkingConfig: { thinkingLevel: "MINIMAL" },
+     responseSchema: isTranslation
+      ? { type: "ARRAY", items: { type: "STRING" } }
+      : {
+         type: "ARRAY",
+         items: {
+          type: "OBJECT",
+          required: ["startMs", "endMs", "text"],
+          properties: {
+           startMs: { type: "INTEGER" },
+           endMs: { type: "INTEGER" },
+           text: { type: "STRING" },
+          },
+         },
+        },
+    },
+   }),
+  },
+ );
+ if (!response.ok) {
+  return { providerStatus: response.status, text: "" };
+ }
+
+ const parsed = geminiShadowingResponseSchema.safeParse(await response.json());
+ const candidate = parsed.success ? parsed.data.candidates[0] : undefined;
+ if (candidate?.finishReason !== "STOP") return { providerStatus: 502, text: "" };
+ const text =
+  candidate.content?.parts
+   .filter((part) => !part.thought)
+   .map((part) => part.text ?? "")
+   .join("") ?? "";
+ return { providerStatus: text ? 200 : 502, text };
 }

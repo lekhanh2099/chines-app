@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { practiceModeSchema } from "./practice-mode";
+
 export const youtubeVideoIdSchema = z.string().regex(/^[\w-]{11}$/);
 
 // External YouTube innertube boundary: keep only the fields we read; unknown fields are stripped.
@@ -51,6 +53,36 @@ export const transcriptSegmentSchema = z.strictObject({
  endMs: z.number().int().nonnegative(),
  text: z.string().min(1),
 });
+
+export const MAX_SHADOWING_VIDEO_SECONDS = 1800;
+export const SHADOWING_TRANSLATION_BATCH_SIZE = 50;
+
+export const shadowingAiRequestSchema = z.strictObject({
+ videoId: youtubeVideoIdSchema,
+ sourceText: z.array(z.string().trim().min(1).max(4000)).max(SHADOWING_TRANSLATION_BATCH_SIZE),
+});
+
+export const shadowingAiResponseSchema = z.strictObject({
+ source: z.enum(["youtube", "gemini"]),
+ segments: z.array(transcriptSegmentSchema).max(2000),
+ translations: z.array(z.string().trim().min(1)).max(SHADOWING_TRANSLATION_BATCH_SIZE),
+});
+
+export const shadowingProgressSchema = z.strictObject({
+ videoId: youtubeVideoIdSchema,
+ title: z.string(),
+ positionMs: z.number().int().nonnegative(),
+ sentenceIndex: z.number().int().nonnegative(),
+ mode: practiceModeSchema,
+ savedAt: z.iso.datetime(),
+ source: z.enum(["youtube", "manual", "gemini"]),
+ isTimed: z.boolean(),
+ segments: z.array(transcriptSegmentSchema).max(2000),
+ translations: z.array(z.string().trim().min(1)).max(2000),
+});
+export const shadowingHistorySchema = z.array(shadowingProgressSchema);
+export type ShadowingProgress = z.output<typeof shadowingProgressSchema>;
+export type ShadowingAiRequest = z.output<typeof shadowingAiRequestSchema>;
 
 export const youtubeTranscriptResponseSchema = z.strictObject({
  outcome: transcriptOutcomeSchema,

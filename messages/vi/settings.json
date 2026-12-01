@@ -62,6 +62,10 @@
    "tea": {
     "label": "Trà xanh",
     "description": "Xanh trà ít bão hòa; canvas và Card dịu, phù hợp học tập kéo dài."
+   },
+   "lagoon": {
+    "label": "Lam biển",
+    "description": "Nền xanh biển dịu, nút ngọc lam và điểm nhấn xanh trời."
    }
   }
  },

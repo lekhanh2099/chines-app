@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
+import { ThemeProvider } from "@/components/layout/theme/ThemeProvider";
+import { dictionaryLookupStore } from "@/stores/dictionary/dictionary-lookup-store";
 import type { AppLocale } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 
@@ -131,4 +133,30 @@ describe("resolveSettingsSection", () => {
    expect(markup).not.toContain("Shell.navigation.items.");
   },
  );
+});
+
+it("keeps the initial switch markup stable when the browser store already has preferences", async () => {
+ const messages = await loadAppMessages("vi");
+ const lookup = vi
+  .spyOn(dictionaryLookupStore.actions, "isEnabled")
+  .mockImplementation((pathname) => pathname === "/notes");
+ try {
+  const markup = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <ThemeProvider>
+     <SettingsPageContent
+      sectionValue="app"
+      canManageContent={false}
+      readingSettings={null}
+      dailyReadingSettings={null}
+     />
+    </ThemeProvider>
+   </NextIntlClientProvider>,
+  );
+
+  expect(markup).toMatch(/<button[^>]*aria-checked="true"[^>]*id="global-dictionary-lookup"/);
+  expect(markup).toMatch(/<button[^>]*aria-checked="false"[^>]*id="notes-dictionary-lookup"/);
+ } finally {
+  lookup.mockRestore();
+ }
 });
