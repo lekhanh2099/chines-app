@@ -80,6 +80,51 @@ describe("fetchYoutubeTranscript", () => {
   expect(timedTextUrl).toContain("fmt=json3");
  });
 
+ it("passes word offsets from YouTube JSON3 through the transcript response", async () => {
+  fetchMock
+   .mockResolvedValueOnce(
+    jsonResponse({
+     playabilityStatus: { status: "OK" },
+     videoDetails: { title: "Chinese Vlog", lengthSeconds: "960" },
+     captions: {
+      playerCaptionsTracklistRenderer: {
+       captionTracks: [
+        {
+         baseUrl: "https://www.youtube.com/api/timedtext?v=oLHfnK9IVZs&lang=zh",
+         languageCode: "zh",
+        },
+       ],
+      },
+     },
+    }),
+   )
+   .mockResolvedValueOnce(
+    jsonResponse({
+     events: [
+      {
+       tStartMs: 1000,
+       dDurationMs: 900,
+       segs: [{ utf8: "大家" }, { utf8: "好", tOffsetMs: 300 }],
+      },
+     ],
+    }),
+   );
+
+  const result = await fetchYoutubeTranscript("oLHfnK9IVZs");
+
+  expect(result.segments).toEqual([
+   {
+    startMs: 1000,
+    endMs: 1900,
+    text: "大家好",
+    wordTimings: [
+     { startMs: 1000, endMs: 1300, startIndex: 0, endIndex: 2 },
+     { startMs: 1300, endMs: 1900, startIndex: 2, endIndex: 3 },
+    ],
+   },
+  ]);
+ });
+
  it("returns no-captions with availableLanguages when no Chinese track exists", async () => {
   fetchMock.mockResolvedValueOnce(
    jsonResponse({

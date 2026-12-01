@@ -37,6 +37,50 @@ describe("normalizeTimedTextSegments", () => {
    { startMs: 4500, endMs: 10000, text: "我们一起去公园" },
   ]);
  });
+
+ it("keeps YouTube word offsets through cue merges without timing the added punctuation", () => {
+  const [result] = normalizeTimedTextSegments(
+   [
+    {
+     tStartMs: 1000,
+     dDurationMs: 500,
+     segs: [{ utf8: "  今天" }, { utf8: " 好", tOffsetMs: 300 }],
+    },
+    {
+     tStartMs: 1700,
+     dDurationMs: 700,
+     segs: [{ utf8: "我们" }, { utf8: "练吧", tOffsetMs: 200 }, { utf8: "。\n" }],
+    },
+   ],
+   30,
+  );
+
+  expect(result?.text).toBe("今天 好，我们练吧。");
+  expect(
+   result?.wordTimings?.map((word) => [
+    result.text.slice(word.startIndex, word.endIndex),
+    word.startMs,
+    word.endMs,
+   ]),
+  ).toEqual([
+   ["今天", 1000, 1300],
+   ["好", 1300, 1500],
+   ["我们", 1700, 1900],
+   ["练吧", 1900, 2400],
+  ]);
+ });
+
+ it.each([undefined, 0, -100, 1500])(
+  "keeps the whole sentence when the second word offset is %s",
+  (tOffsetMs) => {
+   expect(
+    normalizeTimedTextSegments(
+     [{ tStartMs: 1000, dDurationMs: 1500, segs: [{ utf8: "欢迎" }, { utf8: "回来", tOffsetMs }] }],
+     10,
+    ),
+   ).toEqual([{ startMs: 1000, endMs: 2500, text: "欢迎回来" }]);
+  },
+ );
 });
 
 describe("mergeShortSegments", () => {

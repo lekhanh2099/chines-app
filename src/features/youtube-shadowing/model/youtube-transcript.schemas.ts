@@ -38,7 +38,9 @@ export const timedTextJson3Schema = z.object({
    z.object({
     tStartMs: z.number().default(0),
     dDurationMs: z.number().default(0),
-    segs: z.array(z.object({ utf8: z.string().default("") })).default([]),
+    segs: z
+     .array(z.object({ utf8: z.string().default(""), tOffsetMs: z.number().optional() }))
+     .default([]),
    }),
   )
   .default([]),
@@ -52,6 +54,16 @@ export const transcriptSegmentSchema = z.strictObject({
  startMs: z.number().int().nonnegative(),
  endMs: z.number().int().nonnegative(),
  text: z.string().min(1),
+ wordTimings: z
+  .array(
+   z.strictObject({
+    startMs: z.number().int().nonnegative(),
+    endMs: z.number().int().positive(),
+    startIndex: z.number().int().nonnegative(),
+    endIndex: z.number().int().positive(),
+   }),
+  )
+  .optional(),
 });
 
 export const MAX_SHADOWING_VIDEO_SECONDS = 1800;

@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, ClipboardPaste, Languages } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
@@ -19,6 +19,7 @@ import {
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { generateSmartPinyin } from "@/lib/pronunciation/pinyin-engine";
 
+import type { YoutubePlayerController } from "../hooks/useYoutubePlayer";
 import { formatTimestampMs } from "../model/time-format";
 import type { ShadowingProgress, TranscriptSegment } from "../model/youtube-transcript.schemas";
 
@@ -32,6 +33,9 @@ const ScriptRow = memo(function ScriptRow({
  isActive,
  marker,
  text,
+ wordTimings,
+ getCurrentMs,
+ subscribeTime,
  pinyin,
  translation,
  displayMode,
@@ -46,6 +50,9 @@ const ScriptRow = memo(function ScriptRow({
  isActive: boolean;
  marker: string;
  text: string;
+ wordTimings: TranscriptSegment["wordTimings"];
+ getCurrentMs: YoutubePlayerController["getCurrentMs"];
+ subscribeTime: YoutubePlayerController["subscribeTime"];
  pinyin: string;
  translation: string;
  displayMode: ScriptDisplayMode;
@@ -59,6 +66,21 @@ const ScriptRow = memo(function ScriptRow({
  const showMasked = isDictationMode
   ? dictationScore < 0
   : displayMode === scriptDisplayModeSchema.enum.hidden;
+ const activeWordTimings = isActive && !showMasked ? wordTimings : undefined;
+ const subscribeWord = useCallback(
+  (listener: () => void) => (activeWordTimings ? subscribeTime(listener) : () => undefined),
+  [subscribeTime, activeWordTimings],
+ );
+ const wordIndex = useSyncExternalStore(
+  subscribeWord,
+  () => {
+   if (!activeWordTimings) return -1;
+   const time = getCurrentMs();
+   return activeWordTimings.findLastIndex((word) => word.startMs <= time && time < word.endMs);
+  },
+  () => -1,
+ );
+ const currentWord = activeWordTimings?.[wordIndex];
 
  const scoreTone = dictationScore === 100 ? "success" : dictationScore >= 60 ? "warning" : "danger";
 
@@ -97,7 +119,17 @@ const ScriptRow = memo(function ScriptRow({
       ) : (
        <>
         <HanziText as="span" size="large" wrapping="breakWords">
-         {text}
+         {currentWord ? (
+          <>
+           {text.slice(0, currentWord.startIndex)}
+           <mark className="bg-transparent text-accent-text underline decoration-2 underline-offset-4">
+            {text.slice(currentWord.startIndex, currentWord.endIndex)}
+           </mark>
+           {text.slice(currentWord.endIndex)}
+          </>
+         ) : (
+          text
+         )}
         </HanziText>
         {!isDictationMode && displayMode === scriptDisplayModeSchema.enum.pinyin && pinyin ? (
          <PinyinText as="span" variant="bodySmall" tone="secondary" wrapping="breakWords">
@@ -129,6 +161,8 @@ export function ShadowingScriptList({
  source,
  activeIndex,
  isPlaying,
+ getCurrentMs,
+ subscribeTime,
  displayMode,
  isDictationMode = false,
  dictationScores = [],
@@ -147,6 +181,8 @@ export function ShadowingScriptList({
  source: ShadowingProgress["source"];
  activeIndex: number;
  isPlaying: boolean;
+ getCurrentMs: YoutubePlayerController["getCurrentMs"];
+ subscribeTime: YoutubePlayerController["subscribeTime"];
  displayMode: ScriptDisplayMode;
  isDictationMode?: boolean;
  dictationScores?: number[];
@@ -229,6 +265,7 @@ export function ShadowingScriptList({
  }, [activeIndex, isDictationMode, isPlaying, isTimed]);
 
  const hiddenMask = t("script.hiddenMask");
+ const hasKaraokeTiming = isTimed && source === "youtube" && !isDictationMode;
 
  return (
   <Card
@@ -345,6 +382,9 @@ export function ShadowingScriptList({
       isActive={index === activeIndex}
       marker={isTimed ? formatTimestampMs(segment.startMs) : `${index + 1}`}
       text={segment.text}
+      wordTimings={hasKaraokeTiming ? segment.wordTimings : undefined}
+      getCurrentMs={getCurrentMs}
+      subscribeTime={subscribeTime}
       pinyin={pinyinList[index] ?? ""}
       translation={translations[index] ?? ""}
       displayMode={displayMode}
