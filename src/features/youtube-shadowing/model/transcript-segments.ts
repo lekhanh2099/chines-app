@@ -29,10 +29,20 @@ export function mergeShortSegments(segments: TranscriptSegment[]): TranscriptSeg
   const combinedText = joinSegmentTexts(current.text, next.text);
 
   if (isShort && gapMs <= MAX_MERGE_GAP_MS && combinedText.length <= MAX_MERGED_TEXT_LENGTH) {
+   const nextTextIndex = combinedText.length - next.text.length;
+   const wordTimings = [
+    ...(current.wordTimings ?? []),
+    ...(next.wordTimings ?? []).map((word) => ({
+     ...word,
+     startIndex: word.startIndex + nextTextIndex,
+     endIndex: word.endIndex + nextTextIndex,
+    })),
+   ];
    current = {
     startMs: current.startMs,
     endMs: Math.max(current.endMs, next.endMs),
     text: combinedText,
+    ...(wordTimings.length > 0 && { wordTimings }),
    };
    continue;
   }
@@ -52,7 +62,12 @@ export function normalizeTimedTextSegments(
  events: TimedTextJson3["events"],
  lengthSeconds: number,
 ): TranscriptSegment[] {
- const cleaned: Array<{ startMs: number; durationMs: number; text: string }> = [];
+ const cleaned: Array<{
+  startMs: number;
+  durationMs: number;
+  text: string;
+  segs: TimedTextJson3["events"][number]["segs"];
+ }> = [];
 
  for (const event of events) {
   const text = event.segs
@@ -67,6 +82,7 @@ export function normalizeTimedTextSegments(
    startMs: Math.max(0, Math.round(event.tStartMs)),
    durationMs: Math.max(0, Math.round(event.dDurationMs)),
    text,
+   segs: event.segs,
   });
  }
 
@@ -75,17 +91,40 @@ export function normalizeTimedTextSegments(
  const videoEndMs = Math.max(0, Math.round(lengthSeconds * 1000));
  const timed: TranscriptSegment[] = cleaned.map((item, index) => {
   const computedEndMs = item.startMs + item.durationMs;
-  if (computedEndMs > item.startMs) {
-   return { startMs: item.startMs, endMs: computedEndMs, text: item.text };
-  }
-
   const nextItem = cleaned[index + 1];
   const fallbackEndMs = nextItem ? nextItem.startMs : videoEndMs;
-  return {
+  const segment = {
    startMs: item.startMs,
-   endMs: Math.max(item.startMs, fallbackEndMs),
+   endMs: computedEndMs > item.startMs ? computedEndMs : Math.max(item.startMs, fallbackEndMs),
    text: item.text,
   };
+  if (!item.segs.some((part) => part.tOffsetMs !== undefined)) return segment;
+
+  const parts = item.segs.map((part) => ({ ...part, utf8: part.utf8.replace(/[\r\n]+/g, " ") }));
+  const joined = parts.map((part) => part.utf8).join("");
+  if (joined.trim() !== item.text) return segment;
+
+  let textIndex = joined.trimStart().length - joined.length;
+  const cueEndMs = videoEndMs > 0 ? Math.min(segment.endMs, videoEndMs) : segment.endMs;
+  const wordTimings: NonNullable<TranscriptSegment["wordTimings"]> = [];
+  for (const part of parts) {
+   const startIndex = textIndex + part.utf8.length - part.utf8.trimStart().length;
+   const endIndex = textIndex + part.utf8.trimEnd().length;
+   textIndex += part.utf8.length;
+   if (!/[\p{L}\p{N}]/u.test(part.utf8)) continue;
+
+   const previous = wordTimings.at(-1);
+   // JSON3 can omit the first part's zero offset. Later spoken parts need their own offset.
+   const offsetMs = part.tOffsetMs ?? (previous ? -1 : 0);
+   const startMs = item.startMs + offsetMs;
+   if (!Number.isInteger(offsetMs) || offsetMs < 0 || startMs >= cueEndMs) return segment;
+   if (previous) {
+    if (startMs <= previous.startMs) return segment;
+    previous.endMs = startMs;
+   }
+   wordTimings.push({ startMs, endMs: cueEndMs, startIndex, endIndex });
+  }
+  return wordTimings.length > 1 ? { ...segment, wordTimings } : segment;
  });
 
  return mergeShortSegments(timed).slice(0, MAX_TRANSCRIPT_SEGMENTS);

@@ -348,6 +348,8 @@ function ShadowingActiveSession({
        source={source}
        activeIndex={isDictationMode ? dictation.currentIndex : playback.activeIndex}
        isPlaying={player.isPlaying}
+       getCurrentMs={player.getCurrentMs}
+       subscribeTime={player.subscribeTime}
        displayMode={displayMode}
        isDictationMode={isDictationMode}
        dictationScores={dictation.scores}
