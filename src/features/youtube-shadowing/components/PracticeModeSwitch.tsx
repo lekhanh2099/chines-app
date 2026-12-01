@@ -2,14 +2,12 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
 
 import { Typography } from "@/components/ui/display/typography";
 import {
  SegmentedControl,
  type SegmentedControlItem,
 } from "@/components/ui/forms/segmented-control";
-import { usePathname, useRouter } from "@/i18n/navigation";
 
 import { practiceModeSchema, type PracticeMode } from "../model/practice-mode";
 
@@ -25,9 +23,6 @@ export function PracticeModeSwitch({
  onBeforeChange: (nextMode: PracticeMode) => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
- const router = useRouter();
- const pathname = usePathname();
- const searchParams = useSearchParams();
 
  const items: SegmentedControlItem<PracticeMode>[] = useMemo(
   () => [
@@ -49,14 +44,13 @@ export function PracticeModeSwitch({
   if (nextMode === practiceModeSchema.enum.dictation && !canUseDictation) return;
   onBeforeChange(nextMode);
 
-  const nextParams = new URLSearchParams(searchParams.toString());
+  const url = new URL(window.location.href);
   if (nextMode === practiceModeSchema.enum.dictation) {
-   nextParams.set("mode", practiceModeSchema.enum.dictation);
+   url.searchParams.set("mode", practiceModeSchema.enum.dictation);
   } else {
-   nextParams.delete("mode");
+   url.searchParams.delete("mode");
   }
-  const query = nextParams.toString();
-  router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  window.history.replaceState(null, "", url);
  };
 
  return (
