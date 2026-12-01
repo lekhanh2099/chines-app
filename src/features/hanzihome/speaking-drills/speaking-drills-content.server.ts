@@ -20,6 +20,7 @@ export function getSpeakingDrillsCatalog(): SpeakingDrillsCatalogBook[] {
     id: topic.id,
     no: topic.no,
     titleVi: topic.titleVi,
+    isReference: topic.isReference,
    })),
   })),
  }));

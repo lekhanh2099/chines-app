@@ -9,7 +9,7 @@ export type SpeakingDrillsCatalogBook = Pick<
  "id" | "name" | "title" | "subtitle"
 > & {
  lessons: (Pick<SpeakingDrillLesson, "id" | "no" | "title"> & {
-  topics: Pick<SpeakingDrillTopic, "id" | "no" | "titleVi">[];
+  topics: Pick<SpeakingDrillTopic, "id" | "no" | "titleVi" | "isReference">[];
  })[];
 };
 

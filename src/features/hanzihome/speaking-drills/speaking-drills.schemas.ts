@@ -15,6 +15,7 @@ const speakingDrillTopicSchema = z.object({
  id: z.string().min(1),
  no: z.number().int().positive(),
  titleVi: z.string().min(1),
+ isReference: z.boolean().default(false),
  question: z.string().min(1),
  questionPinyin: z.string(),
  outline: z.string(),
@@ -22,7 +23,7 @@ const speakingDrillTopicSchema = z.object({
   points: z.array(z.string().min(1)),
   goldenQuote: z.string(),
  }),
- v1Lines: z.array(speakingDrillLineSchema).min(1),
+ v1Lines: z.array(speakingDrillLineSchema),
  v2Lines: z.array(speakingDrillLineSchema).min(1),
  changes: z.array(z.object({ n: z.string().min(1), reason: z.string().min(1) })),
 });
