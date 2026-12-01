@@ -341,7 +341,7 @@ jobs:
      shell: bash
      run: |
       # A fresh hosted runner applies migrations and seed during start, without a second reset.
-      npx supabase start --exclude studio,imgproxy,logflare,vector,supavisor,postgres-meta,edge-runtime
+      npx supabase start --exclude studio,imgproxy,logflare,vector,supavisor,postgres-meta,edge-runtime,mailpit
    - name: Export local Supabase environment
      shell: bash
      run: |

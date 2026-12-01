@@ -73,8 +73,12 @@ Retry-recovered product tests fail CI via `failOnFlakyTests`; retained traces
 remain available for diagnosis. The list reporter records each case's duration,
 and web-server output exposes the production build. Fresh hosted runners apply
 the canonical migrations and seed during Supabase startup, without a second
-reset. CI excludes unused Studio, image proxy, analytics, pooler, metadata and
-Edge Runtime services; database, Auth, REST, Storage and Realtime remain active.
+reset. CI excludes unused Studio, image proxy, analytics, pooler, metadata,
+Edge Runtime and Mailpit services. Database, Auth, REST, Storage and Realtime
+remain active. E2E signs in with pre-confirmed password accounts, so Mailpit can
+stay off in CI and avoid binding port `54324` (the container may appear as
+`supabase_inbucket_*` in logs). If E2E adds email delivery tests such as magic
+links or password resets, enable Mailpit on a dedicated CI port for those tests.
 The E2E job uses the CLI's supported `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`
 override for both startup and SQL tests, preserving the original image names and
 versions. This avoids the ECR mirror's observed rate-limit backoffs. The explicit
