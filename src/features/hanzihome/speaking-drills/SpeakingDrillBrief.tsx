@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { Badge } from "@/components/ui/display/badge";
 import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
 import {
@@ -37,9 +38,12 @@ export function SpeakingDrillBrief({
   <Card variant="section" padding="md" className="grid gap-3">
    <section className="grid gap-1.5" aria-label={t("question")}>
     <div className="flex items-center justify-between gap-2">
-     <Typography as="h2" variant="overline" tone="accent">
-      {t("question")}
-     </Typography>
+     <div className="flex flex-wrap items-center gap-2">
+      <Typography as="h2" variant="overline" tone="accent">
+       {t("question")}
+      </Typography>
+      {topic.isReference ? <Badge casing="natural">{t("reference")}</Badge> : null}
+     </div>
      <MandarinSpeakButton text={topic.question} />
     </div>
     <HanziText as="p" size="large" className="leading-relaxed">

@@ -62,22 +62,27 @@ export function SpeakingDrillsWorkspace({
   learningState.state.settings.lessonTextDisplayMode ?? DEFAULT_LESSON_DISPLAY_MODE;
  const book = catalog.find((candidate) => candidate.id === selection.bookId) ?? catalog[0];
  const adjacent = adjacentSpeakingDrillTopics(book, topic.id);
+ const hasVersions = topic.v1Lines.length > 0;
+ const activeVersion = hasVersions ? version : "v2";
+ const activeTab = !hasVersions && tab === "compare" ? "dialogue" : tab;
  const readerDocument = useMemo(
-  () => buildSpeakingDrillReaderDocument(selection, version),
-  [selection, version],
+  () => buildSpeakingDrillReaderDocument(selection, activeVersion),
+  [selection, activeVersion],
  );
  const pronunciation = useReaderSessionPronunciation(readerDocument.segments, true);
  const doubaoText = buildDoubaoPracticeText(
   selection,
-  version === "v1" ? topic.v1Lines : topic.v2Lines,
+  activeVersion === "v1" ? topic.v1Lines : topic.v2Lines,
  );
- const versionLabel = version === "v1" ? t("versionOriginal") : t("versionOptimized");
+ const versionLabel = activeVersion === "v1" ? t("versionOriginal") : t("versionOptimized");
  const tabKeys: SpeakingDrillsTab[] = ["dialogue", "materials", "compare", "prompt"];
- const tabItems = tabKeys.map((key) => ({
-  key,
-  label: t(`tabs.${key}`, { count: topic.changes.length }),
- }));
- const { visibleTabs, overflowTabs } = splitWorkspaceTabs(tabItems, tab, tabCapacity);
+ const tabItems = tabKeys
+  .filter((key) => hasVersions || key !== "compare")
+  .map((key) => ({
+   key,
+   label: t(`tabs.${key}`, { count: topic.changes.length }),
+  }));
+ const { visibleTabs, overflowTabs } = splitWorkspaceTabs(tabItems, activeTab, tabCapacity);
 
  useEffect(() => {
   if (!copiedText) return;
@@ -121,7 +126,7 @@ export function SpeakingDrillsWorkspace({
      services={{
       speech,
       compactContent: true,
-      placeToolbarInLayout: tab === "dialogue",
+      placeToolbarInLayout: activeTab === "dialogue",
       toolbar: {
        hidePinyinToggle: true,
        hideTranslationToggle: true,
@@ -132,18 +137,18 @@ export function SpeakingDrillsWorkspace({
       pronunciationReview: pronunciation.service,
       renderReader: ({ content, toolbar }) => (
        <>
-        <StopPlaybackWhenHidden hidden={tab !== "dialogue"} />
+        <StopPlaybackWhenHidden hidden={activeTab !== "dialogue"} />
         <Tabs
-         value={tab}
+         value={activeTab}
          items={visibleTabs}
          onValueChange={setTab}
          overflow={
           <BusinessChineseWorkspaceNavMenu
            tabs={overflowTabs}
-           activeView={tab}
+           activeView={activeTab}
            onActiveViewChange={(view) => {
-            const next = tabKeys.find((key) => key === view);
-            if (next) setTab(next);
+            const next = tabItems.find((item) => item.key === view);
+            if (next) setTab(next.key);
            }}
           />
          }
@@ -172,7 +177,9 @@ export function SpeakingDrillsWorkspace({
                 </Button>
                </div>
                <StudyInstructionText variant="caption" tone="muted">
-                {t("copyForDoubaoHint", { version: versionLabel })}
+                {hasVersions
+                 ? t("copyForDoubaoHint", { version: versionLabel })
+                 : t("copySingleDialogueHint")}
                </StudyInstructionText>
               </>
              }
@@ -180,17 +187,19 @@ export function SpeakingDrillsWorkspace({
            </aside>
            <div className="grid min-w-0 gap-3">
             <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-             <div className="min-w-0">
-              <SegmentedControl
-               value={version}
-               items={[
-                { key: "v2", label: t("versionOptimized") },
-                { key: "v1", label: t("versionOriginal") },
-               ]}
-               onChange={setVersion}
-               aria-label={t("versionAria")}
-              />
-             </div>
+             {hasVersions ? (
+              <div className="min-w-0">
+               <SegmentedControl
+                value={version}
+                items={[
+                 { key: "v2", label: t("versionOptimized") },
+                 { key: "v1", label: t("versionOriginal") },
+                ]}
+                onChange={setVersion}
+                aria-label={t("versionAria")}
+               />
+              </div>
+             ) : null}
              <SpeakingDrillVoiceMenu />
             </div>
             {content}
@@ -247,9 +256,11 @@ export function SpeakingDrillsWorkspace({
           <SpeakingDrillMaterials lesson={lesson} displayMode={displayMode} />
          </TabsContent>
 
-         <TabsContent value="compare" className="pt-3">
-          <SpeakingDrillComparison topic={topic} />
-         </TabsContent>
+         {hasVersions ? (
+          <TabsContent value="compare" className="pt-3">
+           <SpeakingDrillComparison topic={topic} />
+          </TabsContent>
+         ) : null}
 
          <TabsContent value="prompt" className="pt-3">
           <Card variant="section" padding="md" className="grid gap-3">

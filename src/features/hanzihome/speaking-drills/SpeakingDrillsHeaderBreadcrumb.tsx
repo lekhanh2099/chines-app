@@ -11,6 +11,7 @@ import {
  AppHeaderBreadcrumbSeparator,
 } from "@/components/layout/header/app-header-breadcrumb";
 import { Button } from "@/components/ui/actions/button";
+import { Badge } from "@/components/ui/display/badge";
 import {
  DropdownMenu,
  DropdownMenuContent,
@@ -135,6 +136,11 @@ export function SpeakingDrillsHeaderBreadcrumb({
             <span className="truncate">
              {t("topicOption", { number: topic.no, title: topic.titleVi })}
             </span>
+            {topic.isReference ? (
+             <Badge size="sm" casing="natural" className="shrink-0">
+              {t("reference")}
+             </Badge>
+            ) : null}
            </DropdownMenuRadioItem>
           ))}
          </DropdownMenuGroup>
