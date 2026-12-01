@@ -14,6 +14,7 @@ import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import type { HanziHomeLesson } from "@/features/hanzihome/types";
 import { BusinessChineseSection } from "./BusinessChineseSection";
 import { TextbookVocabularyPreview } from "./TextbookVocabularyPreview";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
@@ -44,6 +45,7 @@ export function BusinessChineseVocabView({
  statusFilter,
  onStatusFilterChange,
  filteredVocab,
+ reviewVocabulary,
  displayMode,
  visibleSections,
  translations,
@@ -57,6 +59,7 @@ export function BusinessChineseVocabView({
  statusFilter: VocabStatusFilter;
  onStatusFilterChange: (filter: VocabStatusFilter) => void;
  filteredVocab: TextbookLesson["vocab"];
+ reviewVocabulary: HanziHomeLesson["vocab"];
  displayMode: LessonDisplayMode;
  visibleSections: TextbookLesson["sections"];
  translations: ReadonlyMap<string, string>;
@@ -67,6 +70,21 @@ export function BusinessChineseVocabView({
  const t = useTranslations("BusinessChinese");
  const tStatus = useTranslations("Vocab.cards.status");
  const { isPipOpen, isInAppFloatingOpen, pipMode, handleTogglePip } = pip;
+ const examples = new Map(
+  reviewVocabulary.flatMap((word) => {
+   const example = word.examples[0];
+   return example && (example.source_ref === "Ngữ pháp" || example.source_ref === "Bài tập")
+    ? [[word.id, example]]
+    : [];
+  }),
+ );
+ const vocabularyPreview = (
+  <TextbookVocabularyPreview
+   vocabulary={filteredVocab}
+   displayMode={displayMode}
+   examples={examples}
+  />
+ );
 
  return (
   <div data-textbook-document className="grid min-w-0 gap-3">
@@ -106,9 +124,7 @@ export function BusinessChineseVocabView({
     <VocabularyNoResults query={vocabSearchQuery} />
    ) : null}
 
-   {filteredVocab.length > 0 && canonicalVocabularyTableIds.length === 0 ? (
-    <TextbookVocabularyPreview vocabulary={filteredVocab} displayMode={displayMode} />
-   ) : null}
+   {filteredVocab.length > 0 && canonicalVocabularyTableIds.length === 0 ? vocabularyPreview : null}
 
    {visibleSections.map((section) => (
     <BusinessChineseSection
@@ -118,9 +134,9 @@ export function BusinessChineseVocabView({
      translations={translations}
      canonicalVocabularyTableIds={canonicalVocabularyTableIds}
      vocabularyPreview={
-      section.blocks.some((block) => block.id === canonicalVocabularyTableIds[0]) ? (
-       <TextbookVocabularyPreview vocabulary={filteredVocab} displayMode={displayMode} />
-      ) : undefined
+      section.blocks.some((block) => block.id === canonicalVocabularyTableIds[0])
+       ? vocabularyPreview
+       : undefined
      }
     />
    ))}

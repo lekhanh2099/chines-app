@@ -36,6 +36,7 @@ import {
  parseBulkCustomVocabInput,
 } from "./vocab-hub-custom";
 import { UnifiedVocabStudyHub } from "./UnifiedVocabStudyHub";
+import { UnifiedVocabStudyHubInlineFlow } from "./UnifiedVocabStudyHubInlineFlow";
 
 const { mockLearningState } = vi.hoisted(() => ({
  mockLearningState: {
@@ -95,6 +96,17 @@ vi.mock("@/components/providers/QueryProvider", () => ({
 
 vi.mock("@/i18n/navigation", () => ({
  Link: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
+ useRouter: () => ({ push: vi.fn() }),
+}));
+
+vi.mock("@/features/speech/MandarinTtsProvider", () => ({
+ useMandarinTtsControls: () => ({
+  isSpeaking: false,
+  isLoading: false,
+  speakingRequestText: null,
+  speakSequence: vi.fn(),
+  stop: vi.fn(),
+ }),
 }));
 
 /** Serves the lesson route from the bundled content, as the server does. */
@@ -109,6 +121,35 @@ function serveBundledLessons() {
 }
 
 describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
+ it("renders the book example and translation together in the inline vocabulary hub", async () => {
+  const fetchMock = serveBundledLessons();
+  try {
+   const groups = getBookmarkedTextbookGroups(["nhip-cau-lesson-01"]);
+   const bundle = await buildStudyBundleFromBookmarkedLessons(
+    groups.flatMap((group) => group.lessons),
+   );
+   const item = bundle.vocabItems.find((word) => word.hanzi === "坚持下去");
+   if (!item) throw new Error("Missing the sourced vocabulary fixture");
+   const messages = await loadAppMessages("vi");
+   const markup = renderToStaticMarkup(
+    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <QueryClientProvider client={new QueryClient()}>
+      <UnifiedVocabStudyHubInlineFlow
+       activeBundle={{ ...bundle, vocabItems: [item] }}
+       isExternalOpen={false}
+       onReturnFromExternal={() => undefined}
+      />
+     </QueryClientProvider>
+    </NextIntlClientProvider>,
+   );
+   expect(markup).toContain(">Ngữ pháp</p>");
+   expect(markup).toContain(">坚持下去</mark>");
+   expect(markup).toContain("Dù có khó khăn gì cũng phải kiên trì đến cùng.");
+  } finally {
+   fetchMock.mockRestore();
+  }
+ });
+
  it("loads the IT / Web communication vocabulary corpus with 10 groups and core-20 day-1 preset", () => {
   const corpus = getItWebVocabCorpus();
   expect(corpus.groups.length).toBe(10);
