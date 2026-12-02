@@ -365,7 +365,7 @@ Global settings entry points are intentionally narrow:
 - Header Gear is the single quick-settings entry on phone, tablet and desktop.
   Its non-modal Popover has three Tabs: Display, Listening and General, with
   the full Settings hub link below the panels;
-- Avatar contains identity/provider context and logout only;
+- Avatar contains identity/provider context, logout, and a return to Vietnamese when using another locale;
 - `/settings?section=app|reading|ai` remains the complete settings hub.
 
 The textbook workspace publishes Display and Listening controls through the

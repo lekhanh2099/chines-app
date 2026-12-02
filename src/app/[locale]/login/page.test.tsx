@@ -4,7 +4,7 @@ import { AuthApiError } from "@supabase/supabase-js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useAppForm } from "@/components/tanstack-form/hooks/form";
-import { appLocales } from "@/i18n/config";
+import { appLocales, defaultAppLocale } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 import { toast } from "sonner";
 import LoginPage from "./page";
@@ -19,6 +19,10 @@ vi.mock("@/components/providers/QueryProvider", () => ({
  }),
 }));
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+vi.mock("@/i18n/navigation", () => ({
+ usePathname: () => "/login",
+ useRouter: () => ({ replace: vi.fn() }),
+}));
 vi.mock("@/components/tanstack-form/hooks/form", async (importOriginal) => {
  const original = await importOriginal<typeof import("@/components/tanstack-form/hooks/form")>();
  return { ...original, useAppForm: vi.fn(original.useAppForm) };
@@ -62,13 +66,24 @@ describe("LoginPage session admission", () => {
  );
 });
 
-it.each(appLocales)("%s hides the interface language selector on login", async (locale) => {
- const messages = await loadAppMessages(locale);
- const markup = renderToStaticMarkup(
-  <NextIntlClientProvider locale={locale} messages={messages}>
-   <LoginPage />
-  </NextIntlClientProvider>,
- );
+it.each(appLocales)(
+ "%s offers only a return to Vietnamese on login when needed",
+ async (locale) => {
+  const messages = await loadAppMessages(locale);
+  const markup = renderToStaticMarkup(
+   <NextIntlClientProvider locale={locale} messages={messages}>
+    <LoginPage />
+   </NextIntlClientProvider>,
+  );
 
- expect(markup).not.toContain(`aria-label="${messages.Shell.localeSwitcher.label}"`);
-});
+  const languageButtonText = `>${messages.Common.locales.vi}</button>`;
+  if (locale === defaultAppLocale) {
+   expect(markup).not.toContain(languageButtonText);
+  } else {
+   expect(markup).toContain(languageButtonText);
+  }
+  expect(markup).not.toContain(`>${messages.Common.locales.en}</button>`);
+  expect(markup).not.toContain(`>${messages.Common.locales["zh-CN"]}</button>`);
+  expect(markup).not.toContain('role="combobox"');
+ },
+);

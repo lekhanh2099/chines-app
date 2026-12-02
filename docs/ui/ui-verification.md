@@ -157,7 +157,7 @@ space. The viewport width alone does not prove usable content width.
 - reader controls are not duplicated in global Gear;
 - `/settings?section=app|reading|ai` deep-links, preserves selected section after refresh and rejects invalid section to `app`;
 - full Reader settings show loading, sync error and retry without hiding current local preference;
-- Avatar contains identity/provider context and logout only;
+- Avatar contains identity/provider context and logout, plus a return to Vietnamese on `en` and `zh-CN`;
 - logout is visually/semantically destructive.
 
 ### HanziHome reader quick settings
