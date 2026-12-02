@@ -5,9 +5,7 @@ import { useCallback, useState } from "react";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
 import { useVocabInspector } from "@/features/dictionary/hooks/useVocabInspector";
-import { upsertLearningLoopItem } from "@/features/hanzihome/learning-loop/learning-loop-api";
 import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
-import { formatContextualPinyinRange } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
 import {
  ReaderSelectionPopoverContent,
@@ -15,7 +13,6 @@ import {
 } from "@/features/reading/components/ReaderSelectionPopoverContent";
 import type { ReaderSurfaceSelection } from "@/features/reading/model/reading-interactions";
 import {
- buildReaderSelectionLoopItem,
  removeById,
  upsertById,
  type HighlightColor,
@@ -30,7 +27,6 @@ import type { ReaderStateBootstrap } from "@/features/reading/services/reading-s
 import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import type { ReaderAnnotationRow } from "@/features/reading/model/reading-annotation.schemas";
-import { buildReaderSourceHref } from "@/features/reading/model/reading-source-target";
 import type { ReaderStore } from "@/features/reader/runtime/reader-store";
 import type { ReaderCommands } from "@/features/reader/runtime/reader-playback";
 import type {
@@ -45,18 +41,16 @@ export {
 
 export function useReaderSelectionActions({
  document: documentModel,
- vocabulary: documentVocabulary,
  stateOwner,
- analysisBySegmentId,
  setSaveError,
  selectSegment,
  stop,
  playFromCharacter,
 }: {
  document: ReaderDocumentModel;
- vocabulary: ReaderDocumentResource["vocabulary"];
+ vocabulary?: ReaderDocumentResource["vocabulary"];
  stateOwner: ReaderProgressOwner;
- analysisBySegmentId: ReadonlyMap<string, ReaderPronunciationAnalysis>;
+ analysisBySegmentId?: ReadonlyMap<string, ReaderPronunciationAnalysis>;
  setSaveError: (error: string) => void;
  selectSegment: ReaderStore["actions"]["selectSegment"];
  stop: ReaderCommands["stop"];
@@ -72,14 +66,6 @@ export function useReaderSelectionActions({
  const [noteDraft, setNoteDraft] = useState("");
  const [openedAnnotation, setOpenedAnnotation] = useState<ReaderAnnotationRow>();
  const [saving, setSaving] = useState(false);
- const analysis = selection ? analysisBySegmentId.get(selection.segment.id) : undefined;
- const vocabulary = selection
-  ? documentVocabulary.find((item) => item.word === selection.text)
-  : undefined;
- const selectedPinyin =
-  selection && analysis && selection.start !== null && selection.end !== null
-   ? formatContextualPinyinRange(analysis, selection.start, selection.end)
-   : "";
 
  const clear = useCallback(() => {
   setSelection(null);
@@ -124,21 +110,6 @@ export function useReaderSelectionActions({
   queryClient.invalidateQueries({
    queryKey: stateOwner === "reader" ? readerStateQueryKey : annotationsQueryKey,
   });
- const sourceHref = (
-  current: ReaderSurfaceSelection,
-  source: "reader-selection" | "reader-highlight",
- ) =>
-  buildReaderSourceHref(
-   {
-    source,
-    documentId: documentModel.id,
-    paragraphId: current.segment.id,
-    ...(current.start !== null && current.end !== null
-     ? { startOffset: current.start, endOffset: current.end }
-     : {}),
-   },
-   documentModel.source.href,
-  );
  const saveAnnotation = (
   annotationType: ReaderAnnotationRow["annotation_type"],
   color?: HighlightColor,
@@ -180,21 +151,6 @@ export function useReaderSelectionActions({
       ? { ...current, annotations: upsertById(current.annotations, savedAnnotation) }
       : current,
     );
-    if (annotationType === "highlight") {
-     const now = new Date().toISOString();
-     void upsertLearningLoopItem(
-      buildReaderSelectionLoopItem({
-       stableKey: `reader-bookmark:${documentModel.id}:${selection.segment.id}:${selection.start}`,
-       kind: "reading_bookmark",
-       documentModel,
-       sourceHref: sourceHref(selection, "reader-highlight"),
-       promptZh: selection.text,
-       pinyin: "",
-       meaningVi: "",
-       now,
-      }),
-     ).catch((reviewError: Error) => setSaveError(reviewError.message));
-    }
     clear();
     return invalidateAnnotations();
    })
@@ -218,25 +174,6 @@ export function useReaderSelectionActions({
    })
    .catch((annotationError: Error) => setSaveError(annotationError.message))
    .finally(() => setSaving(false));
- };
- const addToReview = () => {
-  if (!selection || selection.start === null) return;
-  const now = new Date().toISOString();
-  void upsertLearningLoopItem(
-   buildReaderSelectionLoopItem({
-    stableKey: `reader-selection:${documentModel.id}:${selection.segment.id}:${selection.start}`,
-    kind: vocabulary === undefined ? "reading_bookmark" : "vocabulary",
-    documentModel,
-    sourceHref: sourceHref(selection, "reader-selection"),
-    promptZh: selection.text,
-    pinyin: vocabulary?.pinyin || selectedPinyin,
-    meaningVi: vocabulary?.meaning || "",
-    now,
-   }),
-  )
-   .then(() => setSaveError(""))
-   .catch((reviewError: Error) => setSaveError(reviewError.message));
-  clear();
  };
  const lookup = (current: ReaderSurfaceSelection) => {
   openInspector(current.text, { anchorRect: current.rect });
@@ -271,7 +208,6 @@ export function useReaderSelectionActions({
      onClear={clear}
      onSaveAnnotation={saveAnnotation}
      onRemoveAnnotation={removeAnnotation}
-     onAddToReview={addToReview}
      onLookup={lookup}
      onListen={listen}
      onPlayFromHere={playFromHere}

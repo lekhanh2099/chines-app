@@ -26,6 +26,10 @@
   "dictation": {
    "description": "Listen and type each sentence to sharpen listening comprehension and recall.",
    "action": "Open"
+  },
+  "examHub": {
+   "description": "Ôn thi Ngữ pháp & Dịch TC2 (Nhịp cầu TC1): từ vựng đã mark, 101 câu & 21 đoạn dịch, 40 câu sửa lỗi, 90 câu sắp xếp từ và 44 câu ngữ pháp.",
+   "action": "Mở"
   }
  }
 }

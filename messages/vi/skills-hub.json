@@ -26,6 +26,10 @@
   "dictation": {
    "description": "Nghe và gõ lại từng câu để rèn phản xạ nghe hiểu và nhớ mặt chữ.",
    "action": "Mở"
+  },
+  "examHub": {
+   "description": "Ôn thi Ngữ pháp & Dịch TC2 (Nhịp cầu TC1): từ vựng đã mark, 101 câu & 21 đoạn dịch, 40 câu sửa lỗi, 90 câu sắp xếp từ và 44 câu ngữ pháp.",
+   "action": "Mở"
   }
  }
 }

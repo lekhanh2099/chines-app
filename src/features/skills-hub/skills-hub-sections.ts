@@ -1,5 +1,13 @@
 import type { ComponentProps } from "react";
-import { AudioLines, Keyboard, MessageCircle, Mic, Newspaper, type LucideIcon } from "lucide-react";
+import {
+ AudioLines,
+ ClipboardCheck,
+ Keyboard,
+ MessageCircle,
+ Mic,
+ Newspaper,
+ type LucideIcon,
+} from "lucide-react";
 import { z } from "zod";
 
 import type { IconTile } from "@/components/ui/display/icon-tile";
@@ -10,6 +18,7 @@ export const skillsHubSectionIdSchema = z.enum([
  "conversation",
  "dailyReading",
  "dictation",
+ "examHub",
 ]);
 
 export type SkillsHubSectionId = z.infer<typeof skillsHubSectionIdSchema>;
@@ -51,5 +60,11 @@ export const skillsHubSections = [
   href: "/dictation",
   icon: Keyboard,
   tone: "neutral",
+ },
+ {
+  id: "examHub",
+  href: "/exam-hub",
+  icon: ClipboardCheck,
+  tone: "accent",
  },
 ] satisfies readonly SkillsHubSectionConfig[];

@@ -49,7 +49,6 @@ export async function updateSession(request: NextRequest, initialResponse?: Next
   logicalPathname.startsWith("/humanities/") ||
   logicalPathname === "/personal-learning" ||
   logicalPathname.startsWith("/personal-learning/") ||
-  logicalPathname === "/translation" ||
   logicalPathname === "/tts";
 
  // API handlers own their authentication boundary. Running getUser here as

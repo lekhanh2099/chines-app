@@ -15,7 +15,7 @@ export async function HumanitiesPage({ documentId = "" }: { documentId?: string 
 
  return (
   <div className="hanzihome-static-page min-w-0">
-   <nav className="grid grid-cols-2 gap-2 sm:grid-cols-5" aria-label={t("navAria")}>
+   <nav className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label={t("navAria")}>
     <Button asChild variant="active" wrap="normal">
      <Link href="/humanities">{t("nav.program")}</Link>
     </Button>
@@ -24,12 +24,6 @@ export async function HumanitiesPage({ documentId = "" }: { documentId?: string 
     </Button>
     <Button asChild variant="navigation" wrap="normal">
      <Link href="/humanities/history">{t("nav.history")}</Link>
-    </Button>
-    <Button asChild variant="navigation" wrap="normal">
-     <Link href="/translation">{t("nav.translation")}</Link>
-    </Button>
-    <Button asChild variant="navigation" wrap="normal">
-     <Link href="/translation?track=interpreting">{t("nav.interpreting")}</Link>
     </Button>
    </nav>
    <ReaderCollectionWorkspace

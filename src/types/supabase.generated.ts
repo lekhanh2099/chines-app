@@ -30,6 +30,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           archived_at?: string | null
@@ -74,6 +75,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           default_character_id?: string | null
@@ -125,6 +127,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           character_id: string
@@ -193,6 +196,7 @@ export type Database = {
           user_id: string
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           character_id?: string | null
           confidence: number
@@ -260,6 +264,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -298,19 +303,20 @@ export type Database = {
           conversation_id: string
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           reply_to_message_id: string | null
           role: string
           seq: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           client_message_id?: string | null
           content: string
           conversation_id: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           reply_to_message_id?: string | null
           role: string
           seq: number
@@ -322,7 +328,7 @@ export type Database = {
           conversation_id?: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           reply_to_message_id?: string | null
           role?: string
           seq?: number
@@ -364,6 +370,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assistant_message_id: string
           attempt_count?: number
@@ -427,6 +434,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           character_id: string
           created_at?: string
@@ -458,7 +466,7 @@ export type Database = {
       dictionary_core: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           headword: string
           id: string
           lookup_count: number
@@ -466,9 +474,10 @@ export type Database = {
           pinyin: string | null
           sino_vietnamese: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           headword: string
           id?: string
           lookup_count?: number
@@ -478,7 +487,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           headword?: string
           id?: string
           lookup_count?: number
@@ -502,6 +511,7 @@ export type Database = {
           parent_entity_type: string | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           after_data?: Json | null
@@ -535,6 +545,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -552,6 +563,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role: string
@@ -581,6 +593,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           book_order?: number
           course_id: string
@@ -627,6 +640,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           course_order?: number
           created_at?: string
@@ -664,15 +678,16 @@ export type Database = {
           created_at: string
           published_date: string
           revision: number
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           published_date: string
           revision?: number
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -680,7 +695,7 @@ export type Database = {
           created_at?: string
           published_date?: string
           revision?: number
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -697,6 +712,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -740,15 +756,16 @@ export type Database = {
           created_at: string
           id: string
           owner_id: string
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artifact_id: string
           created_at?: string
           id?: string
           owner_id: string
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -756,7 +773,7 @@ export type Database = {
           created_at?: string
           id?: string
           owner_id?: string
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -788,6 +805,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           artifact_type?: string
           created_at?: string
@@ -820,78 +838,6 @@ export type Database = {
           },
         ]
       }
-      hanzihome_learning_loop_items: {
-        Row: {
-          correct_streak: number
-          created_at: string
-          due_at: string
-          error_key: string
-          id: string
-          interval_days: number
-          kind: string
-          lapse_count: number
-          meaning_vi: string
-          pinyin: string
-          prompt_zh: string
-          revision: number
-          source_href: string
-          source_id: string
-          stable_key: string
-          state: string
-          title_vi: string
-          title_zh: string
-          updated_at: string
-          user_answer: string
-          user_id: string
-        }
-        Insert: {
-          correct_streak?: number
-          created_at?: string
-          due_at: string
-          error_key?: string
-          id: string
-          interval_days?: number
-          kind: string
-          lapse_count?: number
-          meaning_vi?: string
-          pinyin?: string
-          prompt_zh: string
-          revision?: number
-          source_href: string
-          source_id: string
-          stable_key: string
-          state: string
-          title_vi?: string
-          title_zh?: string
-          updated_at?: string
-          user_answer?: string
-          user_id: string
-        }
-        Update: {
-          correct_streak?: number
-          created_at?: string
-          due_at?: string
-          error_key?: string
-          id?: string
-          interval_days?: number
-          kind?: string
-          lapse_count?: number
-          meaning_vi?: string
-          pinyin?: string
-          prompt_zh?: string
-          revision?: number
-          source_href?: string
-          source_id?: string
-          stable_key?: string
-          state?: string
-          title_vi?: string
-          title_zh?: string
-          updated_at?: string
-          user_answer?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       hanzihome_lessons: {
         Row: {
           book_id: string
@@ -913,6 +859,7 @@ export type Database = {
           title_zh: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           course_id: string
@@ -977,6 +924,7 @@ export type Database = {
           created_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           cover_url: string
@@ -991,92 +939,24 @@ export type Database = {
         }
         Relationships: []
       }
-      hanzihome_memory_tips: {
-        Row: {
-          body: string
-          created_at: string
-          example_pinyin: string | null
-          example_vi: string | null
-          example_zh: string | null
-          formula: string | null
-          id: string
-          is_archived: boolean
-          is_pinned: boolean
-          owner_id: string | null
-          scope: string
-          source_item_id: string | null
-          source_label: string | null
-          source_lesson_id: string | null
-          source_type: string
-          tags: string[]
-          tip_type: string
-          title: string
-          updated_at: string
-          weight: number
-        }
-        Insert: {
-          body: string
-          created_at?: string
-          example_pinyin?: string | null
-          example_vi?: string | null
-          example_zh?: string | null
-          formula?: string | null
-          id?: string
-          is_archived?: boolean
-          is_pinned?: boolean
-          owner_id?: string | null
-          scope?: string
-          source_item_id?: string | null
-          source_label?: string | null
-          source_lesson_id?: string | null
-          source_type?: string
-          tags?: string[]
-          tip_type?: string
-          title: string
-          updated_at?: string
-          weight?: number
-        }
-        Update: {
-          body?: string
-          created_at?: string
-          example_pinyin?: string | null
-          example_vi?: string | null
-          example_zh?: string | null
-          formula?: string | null
-          id?: string
-          is_archived?: boolean
-          is_pinned?: boolean
-          owner_id?: string | null
-          scope?: string
-          source_item_id?: string | null
-          source_label?: string | null
-          source_lesson_id?: string | null
-          source_type?: string
-          tags?: string[]
-          tip_type?: string
-          title?: string
-          updated_at?: string
-          weight?: number
-        }
-        Relationships: []
-      }
       hanzihome_pdf_annotations: {
         Row: {
           asset_id: string
           created_at: string
           id: string
           page_number: number
-          payload: Json
+          payload: NonNullable<Json>
           revision: number
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           created_at?: string
           id?: string
           page_number: number
-          payload?: Json
+          payload?: NonNullable<Json>
           revision?: number
           updated_at?: string
           user_id: string
@@ -1086,7 +966,7 @@ export type Database = {
           created_at?: string
           id?: string
           page_number?: number
-          payload?: Json
+          payload?: NonNullable<Json>
           revision?: number
           updated_at?: string
           user_id?: string
@@ -1098,15 +978,16 @@ export type Database = {
           created_at: string
           node_id: string
           revision: number
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           node_id: string
           revision?: number
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -1114,7 +995,7 @@ export type Database = {
           created_at?: string
           node_id?: string
           revision?: number
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -1122,7 +1003,7 @@ export type Database = {
       }
       hanzihome_practice_attempts: {
         Row: {
-          answer: Json
+          answer: NonNullable<Json>
           content_id: string
           created_at: string
           direction: string | null
@@ -1132,8 +1013,9 @@ export type Database = {
           surface: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answer?: Json
+          answer?: NonNullable<Json>
           content_id: string
           created_at?: string
           direction?: string | null
@@ -1144,7 +1026,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          answer?: Json
+          answer?: NonNullable<Json>
           content_id?: string
           created_at?: string
           direction?: string | null
@@ -1158,12 +1040,12 @@ export type Database = {
       }
       hanzihome_radicals: {
         Row: {
-          core_meaning: Json
+          core_meaning: NonNullable<Json>
           created_at: string
           deleted_at: string | null
           deleted_by: string | null
           distinguish: string[]
-          groups: Json
+          groups: NonNullable<Json>
           id: string
           imported_at: string | null
           name_vi: string | null
@@ -1171,19 +1053,20 @@ export type Database = {
           radical: string
           radical_index: number
           recognition: string | null
-          related_components: Json
+          related_components: NonNullable<Json>
           source: string
           strokes: number | null
           updated_at: string
-          variants: Json
+          variants: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
-          core_meaning?: Json
+          core_meaning?: NonNullable<Json>
           created_at?: string
           deleted_at?: string | null
           deleted_by?: string | null
           distinguish?: string[]
-          groups?: Json
+          groups?: NonNullable<Json>
           id: string
           imported_at?: string | null
           name_vi?: string | null
@@ -1191,19 +1074,19 @@ export type Database = {
           radical: string
           radical_index: number
           recognition?: string | null
-          related_components?: Json
+          related_components?: NonNullable<Json>
           source?: string
           strokes?: number | null
           updated_at?: string
-          variants?: Json
+          variants?: NonNullable<Json>
         }
         Update: {
-          core_meaning?: Json
+          core_meaning?: NonNullable<Json>
           created_at?: string
           deleted_at?: string | null
           deleted_by?: string | null
           distinguish?: string[]
-          groups?: Json
+          groups?: NonNullable<Json>
           id?: string
           imported_at?: string | null
           name_vi?: string | null
@@ -1211,11 +1094,11 @@ export type Database = {
           radical?: string
           radical_index?: number
           recognition?: string | null
-          related_components?: Json
+          related_components?: NonNullable<Json>
           source?: string
           strokes?: number | null
           updated_at?: string
-          variants?: Json
+          variants?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -1232,13 +1115,14 @@ export type Database = {
           note_text: string
           page_number: number | null
           paragraph_id: string | null
-          payload: Json
+          payload: NonNullable<Json>
           revision: number
           selected_text: string
           start_offset: number | null
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           annotation_type: string
           asset_id?: string | null
@@ -1251,7 +1135,7 @@ export type Database = {
           note_text?: string
           page_number?: number | null
           paragraph_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           revision?: number
           selected_text?: string
           start_offset?: number | null
@@ -1270,7 +1154,7 @@ export type Database = {
           note_text?: string
           page_number?: number | null
           paragraph_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           revision?: number
           selected_text?: string
           start_offset?: number | null
@@ -1281,7 +1165,7 @@ export type Database = {
       }
       hanzihome_reader_progress: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           completed: boolean
           created_at: string
           document_id: string
@@ -1289,8 +1173,9 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           completed?: boolean
           created_at?: string
           document_id: string
@@ -1299,7 +1184,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           completed?: boolean
           created_at?: string
           document_id?: string
@@ -1325,6 +1210,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_id: string
@@ -1371,6 +1257,7 @@ export type Database = {
           user_id: string
           voice: string
         }
+        ComputedFields: never
         Insert: {
           cache_key: string
           created_at?: string
@@ -1416,6 +1303,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1462,6 +1350,7 @@ export type Database = {
           word: string
           word_id: string | null
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           category?: string
@@ -1557,6 +1446,7 @@ export type Database = {
           updated_at: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           han_viet?: string
@@ -1588,6 +1478,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1635,6 +1526,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_offset: number
@@ -1695,6 +1587,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -1736,6 +1629,7 @@ export type Database = {
           storage_path: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           byte_size: number
           created_at?: string
@@ -1792,6 +1686,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content?: Json | null
@@ -1878,6 +1773,7 @@ export type Database = {
           task_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           api_key_id?: string | null
           created_at?: string
@@ -1935,6 +1831,7 @@ export type Database = {
           user_id: string
           word_lookup_prompt: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deepseek_api_key_encrypted?: string | null
@@ -1975,6 +1872,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           api_key_id?: string | null
           created_at?: string
@@ -2018,6 +1916,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           default_model?: string | null
@@ -2076,6 +1975,7 @@ export type Database = {
           user_id: string
           workflow_run_id: string | null
         }
+        ComputedFields: never
         Insert: {
           api_key_id?: string | null
           article_fingerprint: string
@@ -2149,26 +2049,27 @@ export type Database = {
       }
       user_learning_state: {
         Row: {
-          bookmarks: Json
-          progress: Json
-          review_history: Json
-          settings: Json
+          bookmarks: NonNullable<Json>
+          progress: NonNullable<Json>
+          review_history: NonNullable<Json>
+          settings: NonNullable<Json>
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          bookmarks?: Json
-          progress?: Json
-          review_history?: Json
-          settings?: Json
+          bookmarks?: NonNullable<Json>
+          progress?: NonNullable<Json>
+          review_history?: NonNullable<Json>
+          settings?: NonNullable<Json>
           updated_at?: string | null
           user_id: string
         }
         Update: {
-          bookmarks?: Json
-          progress?: Json
-          review_history?: Json
-          settings?: Json
+          bookmarks?: NonNullable<Json>
+          progress?: NonNullable<Json>
+          review_history?: NonNullable<Json>
+          settings?: NonNullable<Json>
           updated_at?: string | null
           user_id?: string
         }
@@ -2184,6 +2085,7 @@ export type Database = {
           role: string | null
           subscription_tier: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_credits?: number | null
           avatar_url?: string | null
@@ -2207,7 +2109,7 @@ export type Database = {
       vocabularies: {
         Row: {
           ai_analysis: Json | null
-          analysis: Json
+          analysis: NonNullable<Json>
           created_at: string | null
           hanzi: string
           id: string
@@ -2215,9 +2117,10 @@ export type Database = {
           pinyin: string | null
           sino_vietnamese: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_analysis?: Json | null
-          analysis?: Json
+          analysis?: NonNullable<Json>
           created_at?: string | null
           hanzi: string
           id?: string
@@ -2227,7 +2130,7 @@ export type Database = {
         }
         Update: {
           ai_analysis?: Json | null
-          analysis?: Json
+          analysis?: NonNullable<Json>
           created_at?: string | null
           hanzi?: string
           id?: string
@@ -2258,7 +2161,7 @@ export type Database = {
           conversation_id: string
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           reply_to_message_id: string | null
           role: string
           seq: number
@@ -2382,7 +2285,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      can_edit_hanzihome_content: { Args: never; Returns: boolean }
+      can_edit_hanzihome_content: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       create_lesson_text_annotation: {
         Args: {
           p_end_offset: number
@@ -2401,7 +2307,10 @@ export type Database = {
         Args: { p_annotation_id: string }
         Returns: boolean
       }
-      generate_note_short_id: { Args: never; Returns: string }
+      generate_note_short_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_hanzihome_aggregate_vocab: {
         Args: {
           p_book_id?: string
@@ -2482,79 +2391,6 @@ export type Database = {
         }
         Returns: Json
       }
-      hanzihome_rate_learning_loop_item: {
-        Args: {
-          p_expected_revision: number
-          p_item_id: string
-          p_rating: string
-        }
-        Returns: {
-          correct_streak: number
-          created_at: string
-          due_at: string
-          error_key: string
-          id: string
-          interval_days: number
-          kind: string
-          lapse_count: number
-          meaning_vi: string
-          pinyin: string
-          prompt_zh: string
-          revision: number
-          source_href: string
-          source_id: string
-          stable_key: string
-          state: string
-          title_vi: string
-          title_zh: string
-          updated_at: string
-          user_answer: string
-          user_id: string
-        }
-        SetofOptions: {
-          from: "*"
-          to: "hanzihome_learning_loop_items"
-          isOneToOne: true
-          isSetofReturn: false
-        }
-      }
-      hanzihome_rate_learning_loop_item_as_server: {
-        Args: {
-          p_expected_revision: number
-          p_item_id: string
-          p_rating: string
-          p_user_id: string
-        }
-        Returns: {
-          correct_streak: number
-          created_at: string
-          due_at: string
-          error_key: string
-          id: string
-          interval_days: number
-          kind: string
-          lapse_count: number
-          meaning_vi: string
-          pinyin: string
-          prompt_zh: string
-          revision: number
-          source_href: string
-          source_id: string
-          stable_key: string
-          state: string
-          title_vi: string
-          title_zh: string
-          updated_at: string
-          user_answer: string
-          user_id: string
-        }
-        SetofOptions: {
-          from: "*"
-          to: "hanzihome_learning_loop_items"
-          isOneToOne: true
-          isSetofReturn: false
-        }
-      }
       hanzihome_update_lesson_text_annotation_note_as_server: {
         Args: {
           p_annotation_id: string
@@ -2607,7 +2443,7 @@ export type Database = {
           note_text: string
           page_number: number | null
           paragraph_id: string | null
-          payload: Json
+          payload: NonNullable<Json>
           revision: number
           selected_text: string
           start_offset: number | null
@@ -2648,7 +2484,7 @@ export type Database = {
           note_text: string
           page_number: number | null
           paragraph_id: string | null
-          payload: Json
+          payload: NonNullable<Json>
           revision: number
           selected_text: string
           start_offset: number | null
@@ -2672,7 +2508,7 @@ export type Database = {
           created_at: string
           published_date: string
           revision: number
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
           user_id: string
         }
@@ -2694,7 +2530,7 @@ export type Database = {
           created_at: string
           published_date: string
           revision: number
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
           user_id: string
         }
@@ -2717,7 +2553,7 @@ export type Database = {
           created_at: string
           id: string
           page_number: number
-          payload: Json
+          payload: NonNullable<Json>
           revision: number
           updated_at: string
           user_id: string
@@ -2745,7 +2581,7 @@ export type Database = {
           created_at: string
           node_id: string
           revision: number
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
           user_id: string
         }
@@ -2767,7 +2603,7 @@ export type Database = {
           created_at: string
           node_id: string
           revision: number
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
           user_id: string
         }
@@ -2789,7 +2625,7 @@ export type Database = {
           p_summary_text: string
         }
         Returns: {
-          answers: Json
+          answers: NonNullable<Json>
           completed: boolean
           created_at: string
           document_id: string
@@ -2879,7 +2715,10 @@ export type Database = {
         Args: { p_pinyin: string; p_word: string }
         Returns: string
       }
-      is_hanzihome_content_editor: { Args: never; Returns: boolean }
+      is_hanzihome_content_editor: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       update_lesson_text_annotation_note: {
         Args: { p_annotation_id: string; p_note_text: string }
         Returns: string

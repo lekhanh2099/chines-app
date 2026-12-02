@@ -594,7 +594,7 @@ export function HumanitiesTrackWorkspace({
      {trackDescription}
     </Typography>
    </header>
-   <nav className="grid grid-cols-2 gap-2 sm:grid-cols-5" aria-label={shellT("navAria")}>
+   <nav className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label={shellT("navAria")}>
     <Button asChild variant="navigation" wrap="normal">
      <Link href="/humanities">{shellT("nav.program")}</Link>
     </Button>
@@ -603,12 +603,6 @@ export function HumanitiesTrackWorkspace({
     </Button>
     <Button asChild variant={kind === "history" ? "active" : "navigation"} wrap="normal">
      <Link href="/humanities/history">{shellT("nav.history")}</Link>
-    </Button>
-    <Button asChild variant="navigation" wrap="normal">
-     <Link href="/translation">{shellT("nav.translation")}</Link>
-    </Button>
-    <Button asChild variant="navigation" wrap="normal">
-     <Link href="/translation?track=interpreting">{shellT("nav.interpreting")}</Link>
     </Button>
    </nav>
    <Card variant="section" padding="md" className="grid gap-3">

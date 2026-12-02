@@ -81,8 +81,6 @@ silently synchronized:
   and grammar nodes;
 - `hanzihome_words` owns the canonical identity of a written form and reading;
   each `hanzihome_vocab_items` row keeps the meaning of its own lesson;
-- `hanzihome_learning_loop_items` owns the due practice queue and scheduling
-  state; it is not a second mastery record;
 - `hanzihome_practice_attempts` is immutable attempt evidence, not current
   progress state.
 

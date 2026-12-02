@@ -151,52 +151,6 @@ async function waitForDownloadedLesson(page: Page) {
   .toBe(true);
 }
 
-async function resetLearningLoopItem() {
- const admin = createAdminClient();
- const { data, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 1_000 });
- if (error) throw error;
- const user = data.users.find((candidate) => candidate.email === accountA.email);
- if (!user) throw new Error(`Fixture user ${accountA.email} is missing`);
- const { error: deleteError } = await admin
-  .from("hanzihome_learning_loop_items")
-  .delete()
-  .eq("user_id", user.id)
-  .eq("id", "e2e-learning-loop-item");
- if (deleteError) throw deleteError;
- const { error: insertError } = await admin.from("hanzihome_learning_loop_items").insert({
-  user_id: user.id,
-  id: "e2e-learning-loop-item",
-  stable_key: "e2e-learning-loop-item",
-  kind: "vocabulary",
-  source_id: "e2e-learning-loop-item",
-  source_href: "/learning-loop",
-  title_zh: "学习",
-  title_vi: "học tập",
-  prompt_zh: "学习",
-  pinyin: "xué xí",
-  meaning_vi: "học tập",
-  user_answer: "",
-  error_key: "",
-  state: "learning",
-  due_at: new Date(Date.now() - 60_000).toISOString(),
-  interval_days: 0,
-  correct_streak: 0,
-  lapse_count: 0,
-  revision: 0,
- });
- if (insertError) throw insertError;
- const { data: resetRow, error: resetError } = await admin
-  .from("hanzihome_learning_loop_items")
-  .select("revision, due_at, state")
-  .eq("user_id", user.id)
-  .eq("id", "e2e-learning-loop-item")
-  .single();
- if (resetError) throw resetError;
- expect(resetRow.revision).toBe(0);
- expect(resetRow.state).toBe("learning");
- expect(new Date(resetRow.due_at).getTime()).toBeLessThanOrEqual(Date.now());
-}
-
 async function resetReaderProgress() {
  const admin = createAdminClient();
  const { data, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 1_000 });
@@ -216,8 +170,6 @@ test("keeps account A state isolated after logout and account B login", async ({
  await logout(page);
  await login(page, accountB);
  await openProfile(page, accountB.email);
- await page.goto("/vi/learning-loop");
- await expect(page.getByText("Hôm nay chưa có mục đến hạn", { exact: true })).toBeVisible();
 });
 
 test("searches static textbooks through the authenticated global search", async ({ page }) => {
@@ -979,106 +931,6 @@ test.describe(() => {
    await page.context().setOffline(false);
   }
  });
-});
-
-test("schedules a review and preserves an offline retry", async ({ page }) => {
- const completionTitle = "Hoàn thành phiên ôn!";
- const completionDescription = "Bạn đã hoàn thành 1 lượt ôn trong phiên này.";
- await resetLearningLoopItem();
- await login(page, accountA);
- await page.goto("/vi/learning-loop");
- await expect(page.getByRole("heading", { name: "学习" })).toBeVisible();
- await page.getByRole("button", { name: /Đã nhớ/ }).click();
- await expect(page.getByRole("heading", { name: completionTitle, exact: true })).toBeVisible();
- await expect(page.getByText(completionDescription, { exact: true })).toBeVisible();
-
- const admin = createAdminClient();
- await expect
-  .poll(async () => {
-   const { data, error } = await admin
-    .from("hanzihome_learning_loop_items")
-    .select("revision")
-    .eq("id", "e2e-learning-loop-item")
-    .single();
-   if (error) throw error;
-   return data.revision;
-  })
-  .toBe(1);
- const { data, error } = await admin
-  .from("hanzihome_learning_loop_items")
-  .select("interval_days, revision, due_at")
-  .eq("id", "e2e-learning-loop-item")
-  .single();
- if (error) throw error;
- expect(data.interval_days).toBeGreaterThanOrEqual(2);
- expect(data.revision).toBe(1);
- expect(new Date(data.due_at).getTime()).toBeGreaterThan(Date.now());
-
- await resetLearningLoopItem();
- await page.goto("/vi/learning-loop");
- await expect(page.getByRole("button", { name: /Đã nhớ/ })).toBeVisible();
- await page.context().setOffline(true);
- await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(false);
- await page.getByRole("button", { name: /Đã nhớ/ }).click();
- await expect(page.getByText("Không cập nhật được Learning Loop.", { exact: true })).toBeVisible();
- await page.context().setOffline(false);
- await page.reload();
- const retriedReview = page.waitForResponse(
-  (response) =>
-   response.url().endsWith("/api/hanzihome/learning-loop") &&
-   response.request().method() === "POST",
- );
- await page.getByRole("button", { name: /Đã nhớ/ }).click();
- await expect(page.getByRole("heading", { name: completionTitle, exact: true })).toBeVisible();
- await expect(page.getByText(completionDescription, { exact: true })).toBeVisible();
- expect((await retriedReview).ok()).toBe(true);
- await expect
-  .poll(async () => {
-   const { data: retried, error: retryError } = await admin
-    .from("hanzihome_learning_loop_items")
-    .select("revision, due_at")
-    .eq("id", "e2e-learning-loop-item")
-    .single();
-   if (retryError) throw retryError;
-   return {
-    revision: retried.revision,
-    scheduled: new Date(retried.due_at).getTime() > Date.now(),
-   };
-  })
-  .toEqual({ revision: 1, scheduled: true });
-});
-
-test("surfaces a revision conflict when remote state changes", async ({ page }) => {
- test.setTimeout(60_000);
- await resetLearningLoopItem();
- await login(page, accountA);
- await page.goto("/vi/learning-loop");
- const rateButton = page.getByRole("button", { name: /Đã nhớ/ });
- await expect(rateButton).toBeVisible();
-
- const admin = createAdminClient();
- const { data, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 1_000 });
- if (error) throw error;
- const user = data.users.find((candidate) => candidate.email === accountA.email);
- if (!user) throw new Error(`Fixture user ${accountA.email} is missing`);
- const { error: rateError } = await admin.rpc("hanzihome_rate_learning_loop_item_as_server", {
-  p_user_id: user.id,
-  p_item_id: "e2e-learning-loop-item",
-  p_rating: "good",
-  p_expected_revision: 0,
- });
- if (rateError) throw rateError;
-
- const conflictingReview = page.waitForResponse(
-  (response) =>
-   response.url().endsWith("/api/hanzihome/learning-loop") &&
-   response.request().method() === "POST",
- );
- await rateButton.click();
- const conflict = await conflictingReview;
- expect(conflict.status()).toBe(409);
- await expect(conflict.json()).resolves.toMatchObject({ code: "LEARNING_LOOP_CONFLICT" });
- await expect(page.getByText("Không cập nhật được Learning Loop.", { exact: true })).toBeVisible();
 });
 
 test("keeps Reader completion explicit and exercises microphone shadowing", async ({ page }) => {

@@ -61,32 +61,6 @@ for (const userId of [userA, userB]) {
  if (state.error) throw state.error;
 }
 
-const loopItem = await admin.from("hanzihome_learning_loop_items").upsert(
- {
-  user_id: userA,
-  id: "e2e-learning-loop-item",
-  stable_key: "e2e-learning-loop-item",
-  kind: "vocabulary",
-  source_id: "e2e-learning-loop-item",
-  source_href: "/learning-loop",
-  title_zh: "学习",
-  title_vi: "học tập",
-  prompt_zh: "学习",
-  pinyin: "xué xí",
-  meaning_vi: "học tập",
-  user_answer: "",
-  error_key: "",
-  state: "learning",
-  due_at: new Date(Date.now() - 60_000).toISOString(),
-  interval_days: 0,
-  correct_streak: 0,
-  lapse_count: 0,
-  revision: 0,
- },
- { onConflict: "user_id,id" },
-);
-if (loopItem.error) throw loopItem.error;
-
 // The real Search repository requires a non-empty seed radical catalog.
 const radicals = await admin
  .from("hanzihome_radicals")
