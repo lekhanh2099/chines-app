@@ -2,12 +2,12 @@
 
 import { Suspense } from "react";
 
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { NotesWorkspace } from "@/features/notes/components/NotesWorkspace";
-import { NotesWorkspaceSkeleton } from "@/features/notes/components/NotesWorkspaceSkeleton";
 
 export default function NotesPage() {
  return (
-  <Suspense fallback={<NotesWorkspaceSkeleton />}>
+  <Suspense fallback={<AppLoading variant="page" />}>
    <NotesWorkspace />
   </Suspense>
  );

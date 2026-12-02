@@ -211,9 +211,10 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   expect(markup).toMatch(/<h3\b|role="heading" aria-level="3"/u);
   expect(markup).not.toContain('aria-label="Đọc tiếng Trung: 熟读下列词组"');
   expect(markup).not.toContain('aria-label="Đọc tiếng Trung: 六、练习"');
-  expect(markup).toContain('data-size="compact"');
-  expect(markup).toContain(">(一) 熟读下列词组</button>");
-  expect(markup).toContain(">(二) 给下列词语填上补语</button>");
+  expect(markup).toContain('aria-label="Trong trang"');
+  expect(markup).toContain('data-size="toolbar"');
+  expect(markup).not.toContain(">(一) 熟读下列词组</button>");
+  expect(markup).not.toContain(">(二) 给下列词语填上补语</button>");
  });
 
  it.each([false, true])(

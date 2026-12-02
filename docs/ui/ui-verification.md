@@ -140,7 +140,7 @@ Verify:
 - bottom navigation includes device safe-area within its compact labeled bar;
 - Home contains continuation/recent-work content and does not duplicate the global sitemap as large navigation cards;
 - Skills hub (`/skills`) stays active in Sidebar and in the phone bottom bar (`Kỹ năng`) across `/skills` and all five child routes (`/shadowing`, `/speaking-drills`, `/daily-reading`, `/conversation`, `/dictation`), including with query parameters;
-- Home loading skeleton matches current hierarchy.
+- Home loading state uses the shared `AppLoading` indicator without custom skeletons.
 
 For Home layout work, verify a narrow phone, iPad portrait, a
 Sidebar-constrained tablet/landscape width and desktop.
@@ -195,7 +195,7 @@ and iPad portrait, and verify the wide-desktop menu separately.
 
 ### Vocabulary store (Tra Hán tự)
 
-- the store shell and its skeleton appear immediately; the list streams in;
+- the store shell shows the shared `AppLoading` indicator immediately while the list streams in;
 - search by Hanzi, toneless pinyin, Hán-Việt and accent-insensitive Vietnamese meaning updates the URL (`q`, `page`) and survives Back;
 - a polyphonic written form shows one card per reading and one block per reading on its word page;
 - card hover lists the meaning per lesson; the word page is a route, never a dialog;
@@ -217,8 +217,8 @@ and iPad portrait, and verify the wide-desktop menu separately.
 
 ### Route changes
 
-- navigating to any route under the signed-in app replaces the content area with a skeleton immediately while the sidebar and header stay interactive;
-- routes with their own `loading.tsx` show their own skeleton.
+- navigating to any route under the signed-in app shows the shared `AppRouteLoading` (`AppLoading`) indicator immediately while the sidebar and header stay interactive;
+- routes do not define per-route skeleton `loading.tsx` files unless a non-skeleton shell contract is explicitly required.
 
 ### Notes
 

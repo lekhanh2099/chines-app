@@ -78,7 +78,9 @@ export function ListeningTranscriptBlock({
          casing="natural"
          className="justify-self-start"
         >
-         <HanziInlineText text={speaker?.labelZh ?? line.speakerId} />
+         <span>
+          <HanziInlineText text={speaker?.labelZh ?? line.speakerId} />
+         </span>
         </Badge>
         {speaker?.labelVi ? (
          <StudyInstructionText tone="muted" weight="semibold" className="block">

@@ -9,12 +9,12 @@ import { useClientSession } from "@/components/providers/QueryProvider";
 import { FocusModeRouteGuard } from "@/components/layout/navigation/FocusModeRouteGuard";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
 import { PageHeader } from "@/components/ui/layout/page-header";
 import { ModuleSplitWorkspace } from "./components/ModuleSplitWorkspace";
 import { BusinessChineseStudyWorkspace } from "./components/business-chinese/BusinessChineseStudyWorkspace";
 import { BusinessChineseLessonSelector } from "./components/business-chinese/BusinessChineseLessonSelector";
-import { HanziHomeWorkspaceLoading } from "./components/layout/HanziHomeWorkspaceLoading";
 import { useHanziHomeLesson } from "./hooks/useHanziHomeLesson";
 import { LearningStateSyncAgent, useLearningState } from "./hooks/useLearningState";
 import { listCachedLessonSummaries } from "./local/lesson-content-cache";
@@ -41,7 +41,7 @@ function OfflineLessonStudy({ lessonId }: { lessonId: string }) {
  const t = useTranslations("Common");
  const learning = useLearningState();
  const detail = useHanziHomeLesson(lessonId);
- if (learning.isLoading || detail.isLoading) return <HanziHomeWorkspaceLoading />;
+ if (learning.isLoading || detail.isLoading) return <AppLoading variant="page" />;
  if (detail.isError || !detail.lesson) {
   return (
    <Card padding="lg">
@@ -113,7 +113,7 @@ function OfflineLessonLibrary({ ownerId }: { ownerId: string }) {
  return (
   <>
    {summaries.isPending ? (
-    <HanziHomeWorkspaceLoading />
+    <AppLoading variant="page" />
    ) : summaries.isError ? (
     <Card padding="lg">
      <PageHeader
@@ -296,7 +296,7 @@ export function OfflineStudyWorkspace() {
     lesson ? (
      <BusinessChineseStudyWorkspace key={`${userId}:${lesson.id}`} books={books} lesson={lesson} />
     ) : textbookLesson.isPending && book ? (
-     <HanziHomeWorkspaceLoading />
+     <AppLoading variant="page" />
     ) : (
      <Card padding="lg" className="grid gap-4">
       <PageHeader

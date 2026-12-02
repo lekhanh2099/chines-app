@@ -24,6 +24,7 @@ const TYPOGRAPHY_COMPONENTS = new Set([
 ]);
 const VISUAL_PRIMITIVE_COMPONENTS = new Set([
  "ActionCard",
+ "AppLoading",
  "Button",
  "Input",
  "Textarea",
@@ -72,6 +73,9 @@ const FEATURE_LARGE_RADIUS_PATTERN = /\brounded-(?:2xl|3xl)\b/;
 const FEATURE_RING_CLASS_PATTERN = /\b(?:[a-z0-9-]+:)*(?:ring|ring-offset)-[^\s"'`}]*/i;
 const THICK_BORDER_CLASS_PATTERN = /\bborder(?:-[trblxy])?-[2-9]\b/;
 const PAGE_ROOT_MAX_WIDTH_PATTERN = /\bmax-w-(?:\[[^\]]+\]|[^\s"'`}]*)/;
+const ANIMATE_PULSE_PATTERN = /\banimate-pulse\b/;
+const SKELETON_IDENTIFIER_PATTERN = /Skeleton$/;
+const SKELETON_CONTAINER_TAGS = new Set(["div", "section", "article", "main", "ul", "li", "Card"]);
 
 function listSourceFiles(directory) {
  if (!fs.existsSync(directory)) return [];
@@ -203,6 +207,11 @@ export function inspectUiSource({ file, source, isUiOwner = file.includes(UI_BOU
   if (THICK_BORDER_CLASS_PATTERN.test(classNameSource)) {
    failures.push(`featureThickBorder: ${location(sourceFile, className)}`);
   }
+  if (SKELETON_CONTAINER_TAGS.has(tagName) && ANIMATE_PULSE_PATTERN.test(classNameSource)) {
+   failures.push(
+    `skeletonPulseProhibited: ${location(sourceFile, className)} uses animate-pulse on <${tagName}>; use AppLoading instead of custom skeletons`,
+   );
+  }
   if (TYPOGRAPHY_COMPONENTS.has(tagName) && TYPOGRAPHY_CLASS_PATTERN.test(classNameSource)) {
    failures.push(`typographyClassName: ${location(sourceFile, className)} uses typed style tokens`);
   }
@@ -221,6 +230,26 @@ export function inspectUiSource({ file, source, isUiOwner = file.includes(UI_BOU
  };
 
  const visit = (node) => {
+  if (
+   !isUiOwner &&
+   ts.isFunctionDeclaration(node) &&
+   node.name &&
+   SKELETON_IDENTIFIER_PATTERN.test(node.name.text)
+  ) {
+   failures.push(
+    `skeletonComponentProhibited: ${location(sourceFile, node)} declares ${node.name.text}; use AppLoading instead of custom skeletons`,
+   );
+  }
+  if (
+   !isUiOwner &&
+   ts.isVariableDeclaration(node) &&
+   ts.isIdentifier(node.name) &&
+   SKELETON_IDENTIFIER_PATTERN.test(node.name.text)
+  ) {
+   failures.push(
+    `skeletonComponentProhibited: ${location(sourceFile, node)} declares ${node.name.text}; use AppLoading instead of custom skeletons`,
+   );
+  }
   if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
    const moduleName = node.moduleSpecifier.text;
    if (!isUiOwner && DIRECT_PRIMITIVE_IMPORT_PATTERN.test(moduleName)) {

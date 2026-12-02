@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { cn } from "@/lib/utils";
 import { pdfPageWidthRem } from "@/features/reading/pdf/pdf-viewer-utils";
@@ -260,15 +261,14 @@ export function NotePdfViewer({
          onRemove={onRemove}
         />
        ) : (
-        // Same footprint as a page while the PDF opens, so nothing jumps.
-        <div
-         aria-busy="true"
-         aria-label={t("loading")}
+        <AppLoading
+         variant="section"
+         surface="card"
+         label={t("loading")}
          className={cn(
-          "min-w-[18.75rem] animate-pulse bg-surface shadow-lg",
+          "min-h-[18rem] min-w-[18.75rem]",
           fitToContainer ? "w-full max-w-[60rem]" : "max-w-none",
          )}
-         style={{ aspectRatio: DEFAULT_PDF_PAGE_ASPECT }}
         />
        )}
       </div>

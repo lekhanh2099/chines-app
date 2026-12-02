@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
 import { Chip } from "@/components/ui/actions/chip";
 import { Separator } from "@/components/ui/layout/separator";
@@ -105,8 +106,6 @@ export function VocabDetailDrawer() {
        <PinyinText as="p" tone="accent" weight="semibold">
         {smartData.entry.pinyin}
        </PinyinText>
-      ) : detailQuery.isLoading && mode === "word" ? (
-       <div aria-hidden="true" className="h-6 w-28 animate-pulse rounded-md bg-bg-subtle" />
       ) : null}
       {smartData?.runtimeReceipt ? (
        <div className="flex flex-wrap gap-1.5">
@@ -126,35 +125,7 @@ export function VocabDetailDrawer() {
 
     <DialogBody>
      {detailQuery.isLoading ? (
-      <div className="grid animate-pulse gap-4" aria-busy="true" aria-live="polite">
-       <Card variant="section" padding="md" className="grid gap-3">
-        <div className="h-4 w-24 rounded-md bg-bg-subtle" />
-        <div className="h-5 w-full max-w-80 rounded-md bg-bg-subtle" />
-       </Card>
-       {mode === "word" ? (
-        <Card variant="section" padding="md" className="grid gap-3">
-         <div className="h-4 w-24 rounded-md bg-bg-subtle" />
-         <div className="grid gap-4 lg:grid-cols-[180px_minmax(0,1fr)]">
-          <Card
-           variant="section"
-           padding="md"
-           className="flex w-full min-w-0 flex-col items-center gap-3"
-          >
-           <div className="aspect-square w-full max-w-40 rounded-xl bg-bg-subtle" />
-           <div className="flex flex-wrap items-center justify-center gap-2">
-            <div className="h-11 w-20 rounded-lg bg-bg-subtle" />
-            <div className="h-11 w-20 rounded-lg bg-bg-subtle" />
-           </div>
-          </Card>
-          <div className="grid content-start gap-2">
-           <div className="h-4 w-20 rounded-md bg-bg-subtle" />
-           <div className="h-4 w-full max-w-48 rounded-md bg-bg-subtle" />
-          </div>
-         </div>
-        </Card>
-       ) : null}
-       <span className="sr-only">{t("loading")}</span>
-      </div>
+      <AppLoading variant="section" label={t("loading")} />
      ) : detailQuery.isError ? (
       <Card variant="subtle" padding="md" role="alert">
        <Typography as="p" variant="bodySmall" tone="danger" weight="semibold">

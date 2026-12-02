@@ -5,9 +5,9 @@ import { BookOpen, FileEdit, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
-import { LinkedContentSkeleton } from "@/features/hanzihome/components/LinkedContentSkeleton";
 import { LessonSplitNoteEditor } from "@/features/hanzihome/components/notes/LessonSplitNoteEditor";
 import { useCreateLessonLinkedNote } from "@/features/notes/hooks/useCreateLessonLinkedNote";
 import { useLessonLinkedNote } from "@/features/notes/hooks/useLessonLinkedNote";
@@ -148,7 +148,7 @@ export function DailyReadingNoteCard({
   <Card padding="lg" className={compact ? "h-full min-h-0" : undefined}>
    <div className={compact ? "grid h-full min-h-0 gap-4" : "grid gap-4"}>
     {linkedNoteQuery.isLoading ? (
-     <LinkedContentSkeleton label="Đang kiểm tra ghi chú của bài đọc..." />
+     <AppLoading variant="section" label="Đang kiểm tra ghi chú của bài đọc..." />
     ) : note ? (
      <LessonSplitNoteEditor
       key={note.id}

@@ -36,8 +36,8 @@ import type {
  HtmlArtifactSummary,
 } from "../html-artifact.schema";
 import type { useHtmlArtifactSummariesQuery } from "../useHtmlArtifacts";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { artifactTypeLabels, type Nullable } from "./HtmlArtifactEditor";
-import { ArtifactDirectorySkeleton } from "./HtmlArtifactPreview";
 
 const folderColorClasses: Record<HtmlArtifactFolderColor, string> = {
  blue: "bg-info-subtle text-info-text border-info/20",
@@ -233,7 +233,7 @@ export function DirectoryPane({
     </Button>
    </div>
    <div className="min-h-0 flex-1 overflow-y-auto bg-bg-subtle px-3 pb-4 pt-2 scrollbar-soft">
-    {isLoading && <ArtifactDirectorySkeleton />}
+    {isLoading && <AppLoading variant="section" label="Đang tải danh sách tệp HTML" />}
     {Boolean(error) && (
      <StudyInstructionText role="alert" variant="label" tone="danger" weight="bold">
       Không tải được tệp HTML.

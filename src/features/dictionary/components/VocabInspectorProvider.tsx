@@ -10,6 +10,7 @@ import {
  BasePopoverPositioner,
 } from "@/components/ui/overlays/base-popover";
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { VocabDetailDrawer } from "@/features/dictionary/components/VocabDetailDrawer";
 import { containsChinese } from "@/lib/text/chinese-utils";
 import { useInspectorLookup } from "@/features/dictionary/hooks/useInspectorLookup";
@@ -228,7 +229,7 @@ function InspectorCard({ onClose }: InspectorCardProps) {
 
    <div className="flex-1 overflow-y-auto scrollbar-soft p-3">
     {isLoading ? (
-     <InspectorLoadingSkeleton />
+     <AppLoading variant="section" />
     ) : !vocabData ? (
      <div className="flex h-32 items-center justify-center text-center text-text-muted">
       Không tìm thấy dữ liệu từ vựng
@@ -271,16 +272,6 @@ function InspectorCard({ onClose }: InspectorCardProps) {
      </div>
     )}
    </div>
-  </div>
- );
-}
-
-function InspectorLoadingSkeleton() {
- return (
-  <div className="grid min-h-24 animate-pulse content-center gap-3" aria-hidden="true">
-   <div className="h-3 w-28 rounded bg-accent/15" />
-   <div className="h-4 w-full rounded bg-text-muted/15" />
-   <div className="h-4 w-3/4 rounded bg-text-muted/10" />
   </div>
  );
 }

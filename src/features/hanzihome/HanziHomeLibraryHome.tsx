@@ -9,9 +9,9 @@ import { PageContainer } from "@/components/layout/workspace/page-container";
 import { getAppScrollContainer } from "@/components/layout/scroll/app-scroll";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
 import { Typography } from "@/components/ui/display/typography";
-import { HanziHomeLibrarySkeleton } from "@/features/hanzihome/components/library/HanziHomeLibrarySkeleton";
 import { HanziHomeLibraryToolbar } from "@/features/hanzihome/components/library/HanziHomeLibraryToolbar";
 import { LibraryArrangeDialog } from "@/features/hanzihome/components/library/LibraryArrangeDialog";
 import { LibraryCollectionCard } from "@/features/hanzihome/components/library/LibraryCollectionCard";
@@ -267,7 +267,7 @@ export function HanziHomeLibraryHome({ textbooks }: { textbooks: TextbookBookSum
       })}
      </div>
 
-     {catalogQuery.isPending ? <HanziHomeLibrarySkeleton /> : null}
+     {catalogQuery.isPending ? <AppLoading variant="section" /> : null}
      {!catalogQuery.isPending && !catalogQuery.isError && !visibleCollectionIds.length ? (
       <EmptyState
        surface="subtle"

@@ -145,6 +145,8 @@ Primitive-library imports from `radix-ui`, `@radix-ui/*`, or `@base-ui/react*` b
 
 Application headings/body/captions use `Typography`. HanziHome learner content uses its feature-owned Hanzi/Pinyin/translation typography. Do not use learner typography as a generic badge, pill or surface wrapper.
 
+Loading states use the single shared `AppLoading` primitive (`src/components/ui/feedback/app-loading.tsx`) for route, page, section and inline loading, or `Spinner` for compact pending button icons. Do not create `*Skeleton*` components, `animate-pulse` placeholder boxes, or redundant per-route skeleton `loading.tsx` files.
+
 Component selection, visual `className` ownership and accessibility behavior
 follow `docs/ui/component-contracts.md`. Features must not repair primitive
 visuals or create a parallel component system.

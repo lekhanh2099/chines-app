@@ -21,6 +21,7 @@ override generic shadcn or vendor guidance.
 | Chip             | `src/components/ui/actions/chip.tsx`            | canonical                | interactive compact token                     |
 | Badge            | `src/components/ui/display/badge.tsx`           | canonical                | static status/category                        |
 | Typography       | `src/components/ui/display/typography.tsx`      | canonical                | application text hierarchy                    |
+| AppLoading       | `src/components/ui/feedback/app-loading.tsx`    | canonical                | unified page/section/inline loading indicator |
 | Avatar           | `src/components/ui/display/avatar.tsx`          | canonical                | profile image/fallback                        |
 | IconTile         | `src/components/ui/display/icon-tile.tsx`       | canonical                | decorative icon tile                          |
 | Popover          | `src/components/ui/overlays/base-popover.tsx`   | canonical                | contextual non-menu content                   |
@@ -105,7 +106,8 @@ Input, Select and Button consumers sharing a row use the same density family.
 - component-anatomy descendant selectors;
 - arbitrary feature z-index;
 - arbitrary raw color/gradient escape hatches;
-- legacy glass/hero/large-elevation feature escape hatches.
+- legacy glass/hero/large-elevation feature escape hatches;
+- custom `*Skeleton*` loading components and `animate-pulse` container skeletons (use `AppLoading`).
 
 The guard has no baseline. Fix debt at the semantic owner instead of allowlisting
 new consumers.
@@ -119,14 +121,15 @@ claimed from code-search inference alone.
 The following remain candidates, not approved primitives:
 
 - Alert/callout;
-- Skeleton standardization;
 - feature-neutral command/listbox composite;
 - generic SettingsMenu row anatomy;
 - form field system consolidation;
 - generic CRUD ActionMenu alias.
 
 DropdownMenu is already the action-menu primitive. Do not create an alias-only
-wrapper.
+wrapper. Custom skeletons are explicitly prohibited: use `AppLoading` (`page`,
+`section`, or `inline`) everywhere and rely on `src/app/[locale]/(app)/loading.tsx`
+(`AppRouteLoading`) for route transitions.
 
 ## Migration priorities after this refactor
 
@@ -135,9 +138,7 @@ wrapper.
    actually require it. Keep Header feature-neutral during that migration.
 2. Audit remaining `title`-only icon hints and migrate to Tooltip where the hint
    adds value beyond the accessible name.
-3. Standardize skeleton anatomy only after repeated cross-feature structure is
-   proven.
-4. Expand named-palette enforcement only together with a full repo migration and
+3. Expand named-palette enforcement only together with a full repo migration and
    executable `npm run check` evidence.
 
 ## Visual system

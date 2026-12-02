@@ -127,9 +127,9 @@ export function useHomeDashboard(textbooks: TextbookBookSummary[]): HomeDashboar
    retryRecentNotes: () => {
     void refetchRecentNotes();
    },
-   // Only data rendered above the fold gates the skeleton. learningPulse
+   // Only data rendered above the fold gates the page loading state. learningPulse
    // (overview + reviewed-today count) has no rendered consumer, so its
-   // queries must not hold the whole dashboard behind a skeleton.
+   // queries must not hold the whole dashboard behind AppLoading.
    isLoading:
     catalogQuery.isPending ||
     learning.isLoading ||

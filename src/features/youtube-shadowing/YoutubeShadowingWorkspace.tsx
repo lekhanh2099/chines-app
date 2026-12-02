@@ -18,6 +18,7 @@ import { useSearchParams } from "next/navigation";
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { useClientSession } from "@/components/providers/QueryProvider";
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Link } from "@/i18n/navigation";
 import { decodeJson, encodeJson } from "@/lib/schema/storage";
 import { IconTile } from "@/components/ui/display/icon-tile";
@@ -78,26 +79,6 @@ const RATE_VALUE_BY_KEY: Record<PlaybackRateKey, number> = {
  "0.75": 0.75,
  "1": 1,
 };
-
-function ScriptLoadingSkeleton() {
- return (
-  <Card
-   variant="section"
-   padding="md"
-   className="grid h-full min-h-0 min-w-0 content-start gap-3 overflow-y-auto"
-   aria-busy="true"
-  >
-   <div className="h-9 w-2/3 animate-pulse rounded-lg bg-bg-subtle" />
-   <div className="grid gap-2">
-    <div className="h-12 w-full animate-pulse rounded-lg bg-bg-subtle" />
-    <div className="h-12 w-full animate-pulse rounded-lg bg-bg-subtle" />
-    <div className="h-12 w-full animate-pulse rounded-lg bg-bg-subtle" />
-    <div className="h-12 w-full animate-pulse rounded-lg bg-bg-subtle" />
-    <div className="h-12 w-full animate-pulse rounded-lg bg-bg-subtle" />
-   </div>
-  </Card>
- );
-}
 
 function ShadowingActiveSession({
  videoId,
@@ -364,7 +345,7 @@ function ShadowingActiveSession({
        onStepManual={playback.stepManual}
       />
      ) : isTranscriptPending ? (
-      <ScriptLoadingSkeleton />
+      <AppLoading variant="section" surface="card" className="h-full min-h-0" />
      ) : (
       <div className="h-full min-h-0 overflow-y-auto overscroll-contain scrollbar-soft">
        <ShadowingNoScriptPanel
@@ -572,7 +553,7 @@ export function YoutubeShadowingWorkspace() {
   >
    <Dialog open={changeVideoOpen} onOpenChange={setChangeVideoOpen}>
     {isHistoryPending ? (
-     <ScriptLoadingSkeleton />
+     <AppLoading variant="section" surface="card" className="h-full min-h-0" />
     ) : (
      <ShadowingActiveSession
       key={`${storageKey}:${videoId}`}

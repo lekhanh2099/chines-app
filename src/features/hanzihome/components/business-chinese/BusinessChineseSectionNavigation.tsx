@@ -34,7 +34,7 @@ export function CompactSectionNavigation({
  onSelect,
  className,
 }: {
- readonly sections: TextbookLesson["sections"];
+ readonly sections: readonly Pick<TextbookLesson["sections"][number], "id" | "title">[];
  readonly onSelect: (sectionId: string) => void;
  readonly className?: string;
 }) {
@@ -58,18 +58,23 @@ export function CompactSectionNavigation({
      <ChevronDown className="size-3 text-muted-foreground shrink-0" />
     </Button>
    </DropdownMenuTrigger>
-   <DropdownMenuContent align="start" width="md">
+   <DropdownMenuContent align="start" width="lg">
     <DropdownMenuLabel>{t("tocLabel")}</DropdownMenuLabel>
     <DropdownMenuGroup>
-     {sections.map((section) => (
-      <DropdownMenuItem
-       key={section.id}
-       onClick={() => onSelect(section.id)}
-       className="cursor-pointer"
-      >
-       <HanziInlineText text={stripLeadingEmoji(section.title)} />
-      </DropdownMenuItem>
-     ))}
+     {sections.map((section) => {
+      const title = stripLeadingEmoji(section.title);
+      return (
+       <DropdownMenuItem
+        key={section.id}
+        onClick={() => onSelect(section.id)}
+        className="cursor-pointer"
+       >
+        <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">
+         <HanziInlineText text={title} />
+        </span>
+       </DropdownMenuItem>
+      );
+     })}
     </DropdownMenuGroup>
    </DropdownMenuContent>
   </DropdownMenu>

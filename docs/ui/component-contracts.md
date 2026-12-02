@@ -33,6 +33,7 @@ local components or product interaction contracts.
 | Compact exclusive options     | `SegmentedControl`                      | pressed single-choice group             |
 | Content tabs                  | local `Tabs`                            | only real tab/panel semantics           |
 | Empty/no-result state         | `EmptyState`                            | empty is not error                      |
+| Page/section/inline loading   | `AppLoading`                            | single shared loader; no skeletons      |
 | Page heading                  | `PageHeader`                            | typed density; no descendant repair     |
 | Search command surface        | current HanziHome search bridge         | shell owns open/query state only        |
 
@@ -60,6 +61,7 @@ src/components/ui/forms/switch.tsx
 src/components/ui/navigation/tabs.tsx
 src/components/ui/overlays/tooltip.tsx
 src/components/ui/display/typography.tsx
+src/components/ui/feedback/app-loading.tsx
 src/components/ui/overlays/base-popover.tsx
 src/components/ui/forms/segmented-control.tsx
 
@@ -573,6 +575,7 @@ After implementation:
 - no canonical primitive repaired by visual `className`;
 - no inaccessible custom interaction;
 - no blank loading/initial state;
+- no custom skeleton components or pulse-box loading placeholders (use `AppLoading` from `src/components/ui/feedback/app-loading.tsx`, or `Spinner` for compact pending button icons);
 - no hard-coded shell-height subtraction;
 - state stays with its authoritative owner;
 - rendered evidence follows the affected scope in `ui-verification.md`;
