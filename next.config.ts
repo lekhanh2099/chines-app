@@ -10,7 +10,6 @@ const legacyHanziHomeRedirects = [
  ["/hanzihome/vocab/review", "/vocab/review"],
  ["/hanzihome/vocab", "/vocab"],
  ["/hanzihome/grammar", "/grammar"],
- ["/hanzihome/memory-tips", "/memory-tips"],
  ["/hanzihome/html-artifacts", "/html-artifacts"],
 ] as const;
 

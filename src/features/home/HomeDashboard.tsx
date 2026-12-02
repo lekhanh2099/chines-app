@@ -3,7 +3,6 @@
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { PageHeader } from "@/components/ui/layout/page-header";
 import { UnifiedVocabStudyHub } from "@/features/hanzihome/components/review/UnifiedVocabStudyHub";
-import { GlobalMemoryTipCard } from "@/features/hanzihome/memory-tips/GlobalMemoryTipCard";
 import { ContinueLearningPanel } from "@/features/home/components/ContinueLearningPanel";
 import { HomeDashboardSkeleton } from "@/features/home/components/HomeDashboardSkeleton";
 import { RecentLearningActivityPanel } from "@/features/home/components/RecentLearningActivityPanel";
@@ -50,9 +49,6 @@ export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] 
      >
       <div className="order-2 min-w-0">
        <UnifiedVocabStudyHub />
-      </div>
-      <div className="order-5 min-w-0">
-       <GlobalMemoryTipCard contentOnly showEmptyState className="w-full" />
       </div>
      </div>
      <div className="order-3 min-w-0 xl:col-start-1 xl:row-start-2">

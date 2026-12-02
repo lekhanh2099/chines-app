@@ -7,7 +7,6 @@ import type { ListeningTranscriptEntry } from "@/features/hanzihome/listening/li
 import type { HanziHomeLesson } from "@/features/hanzihome/types";
 import type { DictationAttempt } from "./dictation-session";
 import type { PracticeAttemptPayload } from "@/features/hanzihome/practice/practice-attempt-api";
-import type { upsertLearningLoopItem } from "@/features/hanzihome/learning-loop/learning-loop-api";
 import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
 import type { ReaderDocumentRow } from "@/features/reading/model/reading-resource.schemas";
 
@@ -25,32 +24,6 @@ export function dictationPracticePayload(attempt: DictationAttempt): PracticeAtt
   },
   scorePercent: attempt.score,
   responseMs: attempt.responseMs,
- };
-}
-
-export function dictationMistakeItem(
- attempt: DictationAttempt,
- dueAt: string,
-): Parameters<typeof upsertLearningLoopItem>[0] {
- return {
-  id: `dictation:${attempt.entryId}`,
-  stable_key: `dictation:${attempt.entryId}`,
-  kind: "dictation_mistake",
-  source_id: attempt.entryId,
-  source_href: "/dictation",
-  title_zh: "Dictation mistake",
-  title_vi: "Ôn lại lỗi chính tả",
-  prompt_zh: attempt.expectedText,
-  pinyin: "",
-  meaning_vi: "",
-  user_answer: attempt.answer,
-  error_key: `mistakes:${attempt.mistakeCount}`,
-  state: "new",
-  due_at: dueAt,
-  interval_days: 0,
-  correct_streak: 0,
-  lapse_count: 0,
-  revision: 0,
  };
 }
 

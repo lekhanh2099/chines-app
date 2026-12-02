@@ -17,7 +17,6 @@ import {
  dictationEntryPinyin,
  dictationEntryMeaning,
  dictationLessonLabel,
- dictationMistakeItem,
  dictationPracticePayload,
  externalDictationEntry,
  READER_DICTATION_BOOK_ID,
@@ -299,7 +298,7 @@ describe("dictation source and submission policies", () => {
   expect(dictationEntryPinyin(entry)).toBe("fallback pinyin");
   expect(dictationEntryMeaning(entry)).toBe("fallback meaning");
  });
- it("builds practice and review writes from the same scored attempt", () => {
+ it("builds practice writes from a scored attempt", () => {
   const attempt: DictationAttempt = {
    entryId: "entry-1",
    expectedText: "你好。",
@@ -315,15 +314,6 @@ describe("dictation source and submission policies", () => {
    answer: { expectedText: "你好。", answer: "你。", mistakeCount: 1 },
    scorePercent: 67,
    responseMs: 1000,
-  });
-  expect(dictationMistakeItem(attempt, "2026-10-04T00:00:00Z")).toMatchObject({
-   id: "dictation:entry-1",
-   stable_key: "dictation:entry-1",
-   source_id: "entry-1",
-   user_answer: "你。",
-   error_key: "mistakes:1",
-   due_at: "2026-10-04T00:00:00Z",
-   revision: 0,
   });
  });
 

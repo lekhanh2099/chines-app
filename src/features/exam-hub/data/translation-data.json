@@ -1,0 +1,2198 @@
+{
+ "sentences": [
+  {
+   "id": "tr-b1-ch-01",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "1",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "轻易",
+   "prompt": "Đối mặt với khó khăn trong công việc, chúng ta không nên <red>dễ dàng</red> từ bỏ, chỉ có kiên trì đến cùng mới có thể đạt được thành công thực sự.",
+   "answer": "面对工作中的困难，我们不应该<kw>轻易</kw>放弃，只有坚持到底才能取得真正的成功。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Thiếu phương vị từ <err>面对工作的困难</err>: “khó khăn trong công việc” cần viết “工作中的困难” (hoặc “工作上的困难”).",
+    "Sai kết hợp từ <err>得到真正的成功</err>: danh từ “成功” đi với động từ “取得成功” hoặc “获得成功”, không dùng “得到成功”.",
+    "“不该” hơi mang sắc thái trách móc khẩu ngữ; trong câu khuyên nhủ trang trọng dùng “不应该” hoặc “不应” mượt hơn."
+   ]
+  },
+  {
+   "id": "tr-b1-ch-02",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "2",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "其实",
+   "prompt": "Bài toán này trông có vẻ phức tạp, <red>thực ra</red> chỉ cần nắm vững phương pháp giải đúng, rất dễ làm.",
+   "answer": "这道数学题看起来很复杂，<kw>其实</kw>只要掌握了正确的解题方法，做起来就很容易（就很容易做）。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Thừa “的” cuối câu (<err>就很容易做的</err>): không có cấu trúc “是……的”, đặt “的” ở cuối câu điều kiện “只要……就……” nghe gượng. Nên viết “做起来就很容易” hoặc “就很容易做”.",
+    "Thêm “了” sau “掌握” và dấu phẩy trước vế kết quả (“掌握了正确的解题方法，做起来就很容易”) giúp nhịp câu tự nhiên hơn."
+   ]
+  },
+  {
+   "id": "tr-b1-ch-03",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "3",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "因为……而……",
+   "prompt": "Anh ấy <red>vì</red> thể hiện xuất sắc trong cuộc thi khởi nghiệp lần này <red>mà</red> đã nhận được sự hỗ trợ nguồn vốn quý giá từ nhà đầu tư.",
+   "answer": "他<kw>因为</kw>在这次创业比赛中表现出色<kw>而</kw>获得了投资者宝贵的资金支持。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Thừa “的” trong danh từ ghép <err>创业的比赛</err>: cụm cố định là “创业比赛” (“在这次创业比赛中”).",
+    "Sai kết hợp từ <err>珍贵资助</err> và thiếu ý “nguồn vốn”: “quý giá” đi với hỗ trợ/nguồn vốn/cơ hội dùng “宝贵” (“宝贵的资金支持 / 资助”), không dùng “珍贵” (thường chỉ bảo vật, tư liệu quý). Đồng thời dùng “获得” trang trọng hơn “得到”.",
+    "Trong cụm nguyên nhân kẹp giữa “因为……而……”, viết gọn “表现出色” mượt hơn “表现得很出色”."
+   ]
+  },
+  {
+   "id": "tr-b1-ch-04",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "4",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "凭 / 凭着",
+   "prompt": "Anh ấy chỉ <red>dựa vào</red> trí nhớ đã vẽ hoàn chỉnh bản đồ con phố quê hương thời thơ ấu, mọi chi tiết đều không sai chút nào cả.",
+   "answer": "他仅<kw>凭</kw>（只<kw>凭着</kw>）记忆就完整地画出了小时候家乡那条街的地图，每个细节都没有一点儿差错（丝毫不差）。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Thừa “的” ở cuối câu trần thuật (<err>一点儿都没错的</err>): nên sửa thành “一点儿也没画错” hoặc trang nhã hơn là “没有一点儿差错” / “丝毫不差”.",
+    "Cấu trúc “只凭着记忆” (hoặc “仅凭记忆”) đã dùng rất đúng ngữ pháp “凭” Bài 1."
+   ]
+  },
+  {
+   "id": "tr-b1-ch-05",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "5",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "尽管……但是……",
+   "prompt": "<red>Mặc dù</red> thời tiết bên ngoài rất khắc nghiệt và gió lớn, anh ấy vẫn đến công ty đúng giờ để tham gia cuộc họp quan trọng.",
+   "answer": "<kw>尽管</kw>外面天气十分恶劣，而且还刮着大风，<kw>但是</kw>他还是准时赶到公司参加了这场重要会议。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Sai từ vựng nặng <err>天气不顺利</err>: “顺利” không dùng để miêu tả thời tiết! “Thời tiết khắc nghiệt” tiếng Trung chuẩn là “天气十分恶劣” (hoặc “非常恶劣”).",
+    "Sai phó từ <err>但是他还准时……</err>: “vẫn” trong câu nhượng bộ “尽管……但是……” phải dùng “还是” hoặc “仍然 / 依然”; dùng “还” đứng một mình dễ hiểu nhầm thành “còn… nữa”.",
+    "Nối tính từ “恶劣” với “刮大风” nên viết “而且还刮着大风” thay vì “并且刮大风”; vế cuối “准时赶到公司参加重要会议” gọn tự nhiên hơn “到公司去参加重要的会议”."
+   ]
+  },
+  {
+   "id": "tr-b1-ch-06",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "6",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "总算",
+   "prompt": "Sau khi mọi người nỗ lực trong nhiều tuần liên tiếp, dự án mới phức tạp này <red>rốt cuộc cũng đã</red> hoàn thành đúng hạn một cách thuận lợi.",
+   "answer": "经过大家连续几周的努力，这个复杂的新项目<kw>总算</kw>按时顺利完成了。",
+   "teacherModelZh": "",
+   "altAnswer": "也可用：在大家连续努力了好几周之后，这个复杂的新项目总算如期顺利完成了。",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch cũ đã chính xác và dùng “总算” rất đúng ngữ cảnh.",
+    "Gợi ý tinh chỉnh nhẹ cho mạch văn mượt hơn: thêm “经过” ở đầu câu (“经过大家连续几周的努力”) hoặc “在……之后”; sắp xếp trạng ngữ “按时顺利完成了” (hoặc “如期顺利完成了”) tránh kẹt “顺利地按时”."
+   ]
+  },
+  {
+   "id": "tr-b1-ch-07",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "7",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "对……来说、比",
+   "prompt": "<red>Đối với</red> những bạn trẻ mới bước vào chốn công sở <red>mà nói</red>, việc tích lũy kinh nghiệm làm việc quý báu thường quan trọng <red>hơn</red> mức lương trước mắt.",
+   "answer": "<kw>对</kw>刚步入（进入）职场的年轻人<kw>来说</kw>，积累宝贵的工作经验往往<kw>比</kw>眼前的薪水（目前的薪资）更重要。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Sai kết hợp từ <err>珍贵的工作经验</err>: “kinh nghiệm quý báu” luôn dùng “宝贵的工作经验”, không dùng “珍贵”.",
+    "Dùng từ chưa chuẩn <err>目前的工薪</err>: “工薪” chủ yếu dùng làm định ngữ ghép (vd “工薪阶层”), không đứng độc lập chỉ “mức lương”. Phải sửa thành “眼前的薪水” hoặc “目前的薪资 / 工资”.",
+    "Cấu trúc “对……来说” và câu so sánh “比” đã đặt đúng khung ngữ pháp."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-01",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "1",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "轻易",
+   "prompt": "Khi chưa tìm hiểu đầy đủ đầu đuôi sự việc, chúng ta không nên <red>vội tin</red> những thông tin trên mạng, càng không nên tùy tiện đưa ra ý kiến của mình.",
+   "answer": "在没有充分了解事情的来龙去脉（全部经过）之前，我们不应该<kw>轻易</kw>相信网上的消息，更不应该随便发表自己的意见。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch đã rất sát ý và dùng đúng phó từ “轻易” (không nên vội tin) trong câu phủ định.",
+    "Có thể thêm “充分” trước “了解” (“在没有充分了解事情的来龙去脉之前”) để diễn đạt tròn sắc thái “đầy đủ đầu đuôi sự việc”; “发表意见” dùng rất chuẩn sách Bài 1."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-02",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "2",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "轻易不",
+   "prompt": "Thầy Vương thường rất nghiêm khắc với sinh viên và <red>hiếm khi</red> khen ngợi ai. Tuy nhiên, chỉ cần sinh viên có tiến bộ rõ rệt, thầy nhất định sẽ ủng hộ và khích lệ.",
+   "answer": "王老师平时对学生要求非常严格，<kw>轻易不</kw>表扬任何人；但是只要学生取得了明显的进步，他一定会给予支持和鼓励（支持并鼓励他们）。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Cấu trúc “轻易不……” dùng rất chuẩn sắc thái “hiếm khi” theo mục (一).2 sách Bài 1.",
+    "Cuối câu <err>一定会支持，鼓励</err> bị cụt tân ngữ và dùng dấu phẩy giữa hai động từ đẳng lập; nên nối bằng “和 / 并” kèm tân ngữ (“一定会支持和鼓励他们” hoặc “一定会给予支持和鼓励”)."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-03",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "3",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "其实",
+   "prompt": "Khi mới bắt đầu học tiếng Trung, tôi cứ nghĩ rằng chỉ cần nhớ từ mới và các quy tắc ngữ pháp là có thể nói tốt tiếng Trung. Nhưng <red>thực ra</red>, muốn thành thạo một ngôn ngữ, chúng ta còn phải luyện tập rất nhiều.",
+   "answer": "刚开始学习汉语的时候，我以为只要记住生词和语法规则，就能说好汉语。但<kw>其实</kw>，要想真正掌握一门语言，我们还需要进行大量的练习。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Cấu trúc chuyển ý “我以为……其实……” dùng rất đúng ngữ pháp Bài 1.",
+    "Lưu ý đồng nhất danh từ “汉语” (tránh nửa đầu “汉语”, nửa sau “中文”) và bổ sung “我们还需要进行大量的练习” cho trọn vế chủ–vị."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-04",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "4",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "其实",
+   "prompt": "Mọi người đều nghĩ Tiểu Lý ít nói nên chắc hẳn là người sống nội tâm. <red>Thực ra</red>, cậu ấy chỉ hơi nhút nhát, còn khi ở bên những người bạn thân quen thì lại rất hoạt bát.",
+   "answer": "大家都觉得小李平时不爱说话，所以性格一定很内向。<kw>其实</kw>他只是有点儿害羞，跟熟悉的朋友在一起时反而特别活泼。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Thừa động từ “是” trong <err>小李平时是不爱说话</err> (chỉ cần “小李平时不爱说话”); thêm “所以” trước “性格一定很内向” để rõ quan hệ nhân quả (“nên chắc hẳn…”).",
+    "Vế “其实……” và “跟熟悉的朋友在一起时特别活泼” dịch tự nhiên, chuẩn xác."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-05",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "5",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "因为……而……",
+   "prompt": "<red>Vì</red> hoàn cảnh kinh tế gia đình khó khăn, Tiểu Vương phải tranh thủ những ngày cuối tuần đi làm thêm ở nhà hàng, nhưng cậu ấy chưa bao giờ để việc làm thêm ảnh hưởng đến chuyện học hành.",
+   "answer": "小王<kw>因为</kw>家里的经济条件不好<kw>而</kw>不得不利用周末的时间去餐厅打工，但他从来没有因此耽误过学习。",
+   "teacherModelZh": "小王因为家里的经济条件不好而不得不利用周末的时间去餐厅打工，但他从来没有因此耽误过学习。",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch cũ dùng <err>因为……</err> nhưng thiếu liên từ “而” — chưa trọn cặp ngữ pháp “因为……而……” của Bài 1 (như câu mẫu thầy Minh đặt chủ ngữ lên đầu: “小王因为……而不得不……” ).",
+    "Cụm “从来没有因此耽误过学习” của thầy Minh gọn và tự nhiên hơn “让打工影响自己的学习”."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-06",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "6",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "因为……而……",
+   "prompt": "Vị bác sĩ trẻ này được mọi người kính trọng và ca ngợi <red>vì</red> đã dành nhiều năm khám chữa bệnh miễn phí cho người dân ở những vùng xa xôi, hẻo lánh.",
+   "answer": "这位年轻的医生<kw>因为</kw>长期在偏远地区为当地居民提供免费的医疗服务<kw>而</kw>受到了大家的尊敬和赞扬。",
+   "teacherModelZh": "这位年轻的医生因为长期在偏远地区为当地居民提供免费的治疗服务而受到了大家的尊敬和赞扬。",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch cũ đẩy mệnh đề nguyên nhân ra sau bằng “因为……” (thiếu “而”). Khi vận dụng “因为……而……” của Bài 1, cần đưa nguyên nhân lên trước kết quả và nối bằng “而” giống câu mẫu của thầy Minh.",
+    "“提供免费的医疗（治疗）服务” trang trọng, sát ngữ cảnh ngành y tế hơn “免费治病”."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-07",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "7",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "凭 / 凭着",
+   "prompt": "<red>Với</red> hơn hai mươi năm kinh nghiệm giảng dạy, thầy giáo này đã nhanh chóng nhận ra những lỗi mà sinh viên thường mắc phải khi học ngữ pháp tiếng Trung.",
+   "answer": "这位教师<kw>凭着</kw>二十多年的教学经验，很快就发现了学生在学习汉语语法时经常犯的错误。",
+   "teacherModelZh": "这位教师凭着二十多年的教学经验，很快就发现了学生在学习汉语语法时经常犯的错误。",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch đã chính xác và dùng đúng giới từ “凭” của Bài 1.",
+    "Đặt chủ ngữ “这位教师/老师” lên trước “凭着……” như câu thầy Minh giúp cấu trúc câu cân đối và mạch lạc hơn."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-08",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "8",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "凭",
+   "prompt": "Sinh viên tham gia cuộc thi hùng biện tiếng Trung lần này phải <red>xuất trình</red> thẻ sinh viên và email xác nhận đăng ký mới được vào khu vực thi. Nếu không, ban tổ chức sẽ không thể xác nhận tư cách dự thi của các em.",
+   "answer": "参加这次汉语演讲比赛的学生必须<kw>凭</kw>学生证和报名确认邮件才能进入比赛现场。否则，主办方将无法确认他们的参赛资格。",
+   "teacherModelZh": "参加这次汉语演讲比赛的学生必须凭学生证和报名确认邮件进入比赛现场。否则，工作人员无法确认他们的参赛资格。",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch cũ dịch đúng nghĩa bằng <err>出示……才能进入</err> nhưng chưa dùng từ khóa bắt buộc “凭” của Bài 1 (xem mẫu sách “凭票入场” và câu thầy Minh: “必须凭学生证和报名确认邮件进入比赛现场”).",
+    "Dùng “主办方” (ban tổ chức) bám sát nghĩa gốc tiếng Việt hơn “工作人员”."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-09",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "9",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "尽管……但是……",
+   "prompt": "<red>Mặc dù</red> mỗi ngày Tiểu Trương phải mất hai tiếng đi xe buýt đến trường, nhưng cậu ấy chưa bao giờ có ý định bỏ học chỉ vì đường sá xa xôi.",
+   "answer": "<kw>尽管</kw>小张每天都要花两个小时坐公共汽车去学校上课，<kw>但是</kw>他从来没有因为路途遥远而产生过放弃学业的念头（想法）。",
+   "teacherModelZh": "尽管小张每天都要花两个小时坐公共汽车去学校上课，但是他从来没有因为路途遥远而产生放弃学业的想法。",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch cũ diễn đạt tốt nhưng dùng <err>虽然……但是……</err> thay cho từ khóa trọng điểm “尽管……但是…… / 可是……” của Bài 1.",
+    "Câu thầy Minh kết hợp đồng thời cả “尽管……但是……” và “因为……而……” rất chặt chẽ."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-10",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "10",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "尽管……可是……",
+   "prompt": "<red>Mặc dù</red> đề thi lần này khó hơn nhiều so với những bài tập chúng tôi thường làm, nhưng phần lớn sinh viên vẫn hoàn thành đầy đủ các câu hỏi một cách nghiêm túc và đạt được kết quả khá tốt.",
+   "answer": "<kw>尽管</kw>这次考试的题目比我们平时做的练习难得多，<kw>可是</kw>大部分同学还是认真完成了所有题目，并取得了不错的成绩。",
+   "teacherModelZh": "尽管这次考试的题目比我们平时做的练习难得多，可是大部分同学还是认真完成了所有题目，并取得了不错的成绩。",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Cần thay <err>虽然</err> bằng từ khóa trọng điểm “尽管” của Bài 1 (hô ứng với “可是 / 但是……还是 / 仍然……” ).",
+    "Bổ sung “的题目” (“这次考试的题目比我们平时做的练习难得多”) như câu thầy Minh giúp hai vế so sánh (“đề thi” ↔ “bài tập”) tương xứng hơn."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-11",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "11",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "总算",
+   "prompt": "Để tìm được một công việc phù hợp, Tiểu Lưu đã tham gia hơn chục cuộc phỏng vấn liên tiếp. Sau hơn ba tháng nỗ lực, <red>cuối cùng</red> cậu ấy <red>cũng</red> nhận được thông báo trúng tuyển từ một công ty.",
+   "answer": "为了找到一份合适的工作，小刘连续参加了十多场面试。经过三个多月的努力，他<kw>总算</kw>收到了一家公司的录用通知。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch diễn đạt tự nhiên nhưng dùng <err>终于</err> thay vì từ khóa trọng điểm “总算” của Bài 1 (nhấn mạnh mong muốn thành hiện thực sau thời gian dài nỗ lực, mang sắc thái mừng rỡ/nhẹ nhõm)."
+   ]
+  },
+  {
+   "id": "tr-b1-tm-12",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "sectionLabel": "Đề dịch Thầy Minh (TS Khưu Chí Minh)",
+   "numberLabel": "12",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "总算",
+   "prompt": "Chúng tôi đã phải chờ ở sân bay gần năm tiếng đồng hồ. Chiếc máy bay dự kiến cất cánh lúc ba giờ chiều mãi đến hơn tám giờ tối mới khởi hành, khiến mọi người <red>cuối cùng cũng</red> thở phào nhẹ nhõm.",
+   "answer": "我们在机场等了将近五个小时。原本预计下午三点起飞的航班，直到晚上八点多才起飞，让大家<kw>总算</kw>松了一口气。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Cần thay <err>终于</err> bằng từ khóa trọng điểm “总算” của Bài 1 (“让大家总算松了一口气”).",
+    "Dùng “原本预计下午三点起飞的航班，直到晚上八点多才起飞” gọn và tránh lặp ý giữa “延误到” với “才起飞”."
+   ]
+  },
+  {
+   "id": "tr-b2-cls-01",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "1",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "凡是……都……",
+   "prompt": "<red>Phàm là</red> những việc lớn nhỏ trong gia đình, đều do cô ấy quyết định cả.",
+   "answer": "<kw>凡是</kw>家里的大小事情，<kw>都</kw>是由她决定的。",
+   "teacherModelZh": "",
+   "altAnswer": "凡是家里的大事小事，都由她来决定。",
+   "highlightTerms": [],
+   "notes": [
+    "“凡是……都……” (Bài 2) bao quát toàn bộ phạm vi không ngoại lệ; “do ai quyết định” dùng “由……决定” hoặc khung nhấn mạnh “是由……决定的”."
+   ]
+  },
+  {
+   "id": "tr-b2-cls-02",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "2",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "凡是……都……",
+   "prompt": "<red>Phàm là</red> những việc làm không có đạo đức đều sẽ bị xã hội lên án.",
+   "answer": "<kw>凡是</kw>不道德的行为，<kw>都</kw>会受到社会的谴责。",
+   "teacherModelZh": "",
+   "altAnswer": "凡是没有道德的行为，都会遭到社会的谴责。",
+   "highlightTerms": [],
+   "notes": [
+    "“việc làm không có đạo đức” dùng “不道德的行为”; “bị xã hội lên án” dịch chuẩn trang trọng là “受到/遭到社会的谴责”."
+   ]
+  },
+  {
+   "id": "tr-b2-cls-03",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "3",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "何必……呢",
+   "prompt": "Chúng ta đã lớn rồi, chuyện nhỏ như thế này nên tự mình giải quyết, <red>cớ gì phải</red> phiền đến bố mẹ chứ.",
+   "answer": "我们已经长大了，这种小事应该自己解决，<kw>何必</kw>麻烦父母<kw>呢</kw>？",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "“何必……呢？” (Bài 2) là câu phản vấn biểu thị “không cần thiết phải…”, không dùng dấu chấm thường."
+   ]
+  },
+  {
+   "id": "tr-b2-cls-04",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "4",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "何必……呢",
+   "prompt": "Bản kế hoạch công việc này khá đơn giản, mau hoàn thành rồi nộp trong hôm nay đi, <red>hà tất</red> phải để đến tuần sau chứ?",
+   "answer": "这份工作计划比较简单，今天就赶紧完成交上去吧，<kw>何必</kw>拖到下周<kw>呢</kw>？",
+   "teacherModelZh": "",
+   "altAnswer": "这份工作计划挺简单的，今天抓紧做完交了吧，何必留到下星期呢？",
+   "highlightTerms": [],
+   "notes": [
+    "Lượng từ của kế hoạch dùng “这份工作计划”; “để/kéo dài đến tuần sau” dùng “拖到下周” (hoặc “留到下周”)."
+   ]
+  },
+  {
+   "id": "tr-b2-cls-05",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "5",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "既……又……",
+   "prompt": "Bộ phim này <red>đã</red> hay <red>lại còn</red> mang tính lịch sử nữa, chúng ta hãy dẫn bọn trẻ con đi xem nhé.",
+   "answer": "这部电影<kw>既</kw>好看<kw>又</kw>具有历史意义，我们带孩子们去看吧。",
+   "teacherModelZh": "",
+   "altAnswer": "这部电影既精彩又富有历史意义，咱们带孩子一起去看看吧。",
+   "highlightTerms": [],
+   "notes": [
+    "“既……又……” (Bài 2) nối hai đặc điểm song song cùng sắc thái; “mang tính lịch sử” dùng “具有历史意义 / 有历史性”."
+   ]
+  },
+  {
+   "id": "tr-b2-cls-06",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "6",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "既……又……",
+   "prompt": "Nơi đây chẳng có gì đẹp cả, chẳng đáng để đi du lịch, chúng ta <red>đã</red> tốn tiền <red>lại còn</red> tốn thời gian nữa, thật là uổng công đi.",
+   "answer": "这儿一点儿也不美，根本不值得来旅游，我们<kw>既</kw>花钱<kw>又</kw>费时间，真是白来一趟。",
+   "teacherModelZh": "",
+   "altAnswer": "这地方没什么好看的，不值得来旅游，我们既浪费钱又浪费时间，真是白跑一趟。",
+   "highlightTerms": [],
+   "notes": [
+    "“tốn tiền lại tốn thời gian” là “既花钱又费时间”; “uổng công đi” vận dụng phó từ “白” của Bài 2 → “白来一趟 / 白跑一趟”."
+   ]
+  },
+  {
+   "id": "tr-b2-cls-07",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "7",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "一面……一面……",
+   "prompt": "Anh ấy <red>vừa</red> đi làm <red>vừa</red> đi học, vất vả mấy anh ấy cũng không sợ. Anh ấy quyết tâm phải học xong đại học.",
+   "answer": "他<kw>一面</kw>工作，<kw>一面</kw>读书，再辛苦也不怕。他决心一定要读完大学。",
+   "teacherModelZh": "",
+   "altAnswer": "他一面打工，一面学习，再累也不怕。他下定决心要完成大学学业。",
+   "highlightTerms": [],
+   "notes": [
+    "“一面……一面……” (Bài 2) diễn tả hai hoạt động tiến hành đồng thời; “vất vả mấy cũng…” dùng “再辛苦也……”."
+   ]
+  },
+  {
+   "id": "tr-b2-cls-08",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "8",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "一面……一面……",
+   "prompt": "Cô ấy <red>vừa</red> viết báo cáo, <red>vừa</red> xem phim, mãi đến nửa đêm vẫn chưa viết xong.",
+   "answer": "她<kw>一面</kw>写报告，<kw>一面</kw>看电影，直到半夜还没写完。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": ["Cặp “直到……还没……” nhấn mạnh thời điểm rất muộn (“mãi đến nửa đêm vẫn chưa…”)."]
+  },
+  {
+   "id": "tr-b2-cls-09",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "9",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "一时",
+   "prompt": "Anh ấy chỉ <red>nhất thời</red> nóng giận nên nói như thế, bạn đừng giận anh ấy nhé, anh ấy thật ra là người rất tốt.",
+   "answer": "他只是<kw>一时</kw>生气才这么说的，你别生他的气了，其实他人很好。",
+   "teacherModelZh": "",
+   "altAnswer": "他只是一时冲动（气急了）才说出那样的话，你别怪他，其实他是个很好的人。",
+   "highlightTerms": [],
+   "notes": [
+    "“一时” (Bài 2) chỉ “nhất thời, trong chốc lát”; chú ý động từ ly hợp “生他的气” (không viết “生气他”)."
+   ]
+  },
+  {
+   "id": "tr-b2-cls-10",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "sectionLabel": "Đề dịch Bài 2 (Lớp học)",
+   "numberLabel": "10",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "从此",
+   "prompt": "Cô ấy cùng gia đình dọn đến thành phố khác sinh sống, <red>từ đó</red> chúng tôi không còn liên lạc với nhau nữa.",
+   "answer": "她和家人搬到别的城市去生活了，<kw>从此</kw>我们就不再联系了。",
+   "teacherModelZh": "",
+   "altAnswer": "她随家人搬去另一个城市生活了，从此我们再也没有联系过。",
+   "highlightTerms": [],
+   "notes": [
+    "“从此” (Bài 2) đánh dấu mốc chuyển biến kể từ thời điểm đó về sau, thường đi cùng “就不再……了” hoặc “再也没有……过”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-01",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "1",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "从来",
+   "prompt": "Cho dù thái độ của khách hàng có không tốt như thế nào đi nữa, <red>xưa nay</red> cô ấy cũng không bao giờ nổi giận.",
+   "answer": "不管顾客的态度多不好，她<kw>从来</kw>都不发脾气。",
+   "teacherModelZh": "",
+   "altAnswer": "无论客人的态度多么不好，她从来没有发过火。",
+   "highlightTerms": [],
+   "notes": [
+    "“从来” (Bài 3) dùng trong câu phủ định (“从来不 / 从来都不”) nhấn mạnh từ trước tới nay chưa từng thay đổi; “nổi giận” = “发脾气”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-02",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "2",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "从来",
+   "prompt": "Khi gặp khó khăn, <red>xưa nay</red> anh ấy luôn là người xung phong gánh vác, nên anh ấy luôn được mọi người yêu mến.",
+   "answer": "遇到困难时，他<kw>从来</kw>都是主动站出来承担，所以一直深受大家喜爱。",
+   "teacherModelZh": "",
+   "altAnswer": "每当遇到困难，他从来都是第一个挺身而出承担责任，因此很受大家欢迎。",
+   "highlightTerms": [],
+   "notes": [
+    "Khi dùng ở câu khẳng định, “从来” cần đi kèm “都 / 就” (“从来都是……”); “được mọi người yêu mến” = “深受大家喜爱”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-03",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "3",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "即将",
+   "prompt": "Đất nước này <red>sắp</red> bước vào thời kỳ phồn vinh rồi.",
+   "answer": "这个国家<kw>即将</kw>进入繁荣时期了。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “即将” (Bài 3) mang sắc thái văn viết trang trọng, đứng trước động từ song âm tiết (“即将进入”)."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-04",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "4",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "即将",
+   "prompt": "Hai vợ chồng ngồi trên sofa, đang đặt tên cho đứa con <red>sắp</red> chào đời của mình.",
+   "answer": "夫妻俩坐在沙发上，正在给<kw>即将</kw>出生的孩子起名字。",
+   "teacherModelZh": "",
+   "altAnswer": "小两口坐在沙发上，正为即将降生的宝宝取名呢。",
+   "highlightTerms": [],
+   "notes": [
+    "“即将” kết hợp động từ làm định ngữ (“即将出生的孩子”); “đặt tên cho ai” dùng “给……起/取名字”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-05",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "5",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "仍然",
+   "prompt": "Tuy xe hơi ngày càng nhiều, nhưng xe đạp <red>vẫn</red> là phương tiện giao thông truyền thống của đa số người Trung Quốc.",
+   "answer": "虽然汽车越来越多，但自行车<kw>仍然</kw>是大多数中国人的传统交通工具。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "“虽然……，但……仍然……” nhấn mạnh sự việc vẫn duy trì nguyên trạng bất chấp sự thay đổi ở vế trước."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-06",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "6",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "始终",
+   "prompt": "Từ khi hội nghị bắt đầu đến lúc kết thúc, anh ấy <red>từ đầu chí cuối</red> vẫn giữ im lặng, không nói câu nào.",
+   "answer": "从会议开始到结束，他<kw>始终</kw>保持沉默，一句话也没说。",
+   "teacherModelZh": "",
+   "altAnswer": "会议从开始到结束，他始终一言不发，保持着沉默。",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “始终” (Bài 3) nhấn mạnh trạng thái xuyên suốt từ đầu đến cuối; “giữ im lặng” = “保持沉默”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-07",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "7",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "始终",
+   "prompt": "Bởi vì người gọi điện thoại đến không để lại danh tánh, nên Tiểu Vương <red>trước sau</red> vẫn không biết rốt cuộc là ai gọi cho anh ấy.",
+   "answer": "因为打来电话的人没有留下姓名，所以小王<kw>始终</kw>不知道究竟是谁打给他的。",
+   "teacherModelZh": "",
+   "altAnswer": "由于来电的人没留姓名，小王始终不知道到底是谁给他打的电话。",
+   "highlightTerms": [],
+   "notes": [
+    "“không để lại danh tánh” = “没有留下姓名”; “rốt cuộc là ai” dùng phó từ nhấn mạnh “究竟/到底是谁”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-08",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "8",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "一下子",
+   "prompt": "Giám đốc <red>bỗng chốc</red> nhớ lại chuyện này, cho rằng sự việc này nên do Tiểu Trương chịu trách nhiệm.",
+   "answer": "经理<kw>一下子</kw>想起了这件事，认为这件事应该由小张负责。",
+   "teacherModelZh": "",
+   "altAnswer": "经理一下子记起了这件事，觉得应该由小张来承担责任。",
+   "highlightTerms": [],
+   "notes": [
+    "“一下子” (Bài 3) chỉ động tác/chuyển biến xảy ra tức thì trong chốc lát (“一下子想起了……”); “do ai chịu trách nhiệm” = “由……负责”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-09",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "9",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "竟",
+   "prompt": "Tôi cứ mong chờ được về nước, nhưng đến ngày thật sự trở về, tôi <red>lại</red> có chút lưu luyến tất cả nơi đây.",
+   "answer": "我一直盼着回国，可到了真正要回去的那一天，我<kw>竟</kw>对这里的一切有些留恋。",
+   "teacherModelZh": "",
+   "altAnswer": "我一直盼望着回国，但真到要走的那天，我竟对这里的一切有点儿依依不舍。",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “竟” (Bài 3 — dạng gọn của “竟然”) biểu thị cảm xúc/kết quả nằm ngoài dự liệu; “lưu luyến tất cả nơi đây” = “对这里的一切有些留恋”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-10",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "10",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "终于",
+   "prompt": "Đi làm công 2 năm, <red>rốt cuộc</red> cô ấy cũng mua được chiếc máy tính cho riêng mình.",
+   "answer": "打工两年后，她<kw>终于</kw>买到了一台属于自己的电脑。",
+   "teacherModelZh": "",
+   "altAnswer": "打了两年工，她终于给自己买了一台电脑。",
+   "highlightTerms": [],
+   "notes": [
+    "“终于” (Bài 3) nhấn mạnh thành quả đạt được sau quá trình lâu dài; lượng từ của máy tính dùng “一台”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-11",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "11",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "终于",
+   "prompt": "Sau nhiều năm phấn đấu, <red>rốt cuộc</red> cũng có một ngày, anh ấy cảm thấy mệt mỏi, rốt cuộc cũng ý thức được sự ấm áp và quan trọng của gia đình.",
+   "answer": "奋斗多年后，<kw>终于</kw>有一天，他感到疲惫了，<kw>终于</kw>意识到了家庭的温暖与重要。",
+   "teacherModelZh": "",
+   "altAnswer": "经过多年的奋斗，终于有一天他觉得累了，终于意识到家庭的温暖和重要性。",
+   "highlightTerms": [],
+   "notes": [
+    "Điệp từ “终于” ở hai vế giữ nguyên nhịp nhấn mạnh của câu đề; “ý thức được” = “意识到”."
+   ]
+  },
+  {
+   "id": "tr-b3-cls-12",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "sectionLabel": "Đề dịch Bài 3 (Lớp học)",
+   "numberLabel": "12",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "顿时",
+   "prompt": "Vị giáo sư già mỉm cười bước lên bục giảng, hội trường <red>lập tức</red> vang lên tiếng vỗ tay.",
+   "answer": "老教授微笑着走上讲台，会场里<kw>顿时</kw>响起了掌声。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “顿时” (Bài 3 — văn viết) diễn tả phản ứng xảy ra lập tức ngay sau sự kiện vế trước; “vang lên tiếng vỗ tay” = “响起了掌声”."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-01",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "1",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "稍稍",
+   "prompt": "Dạo gần đây tôi bận quá, hết đi làm rồi đến đi học nên báo cáo lần này tôi nộp <red>hơi</red> muộn chút nhé.",
+   "answer": "最近我太忙了，又要上班又要上课，所以这次报告我<kw>稍稍</kw>晚交一点儿吧。",
+   "teacherModelZh": "",
+   "altAnswer": "近来我忙得很，又要工作又要学习，所以这份报告我稍稍晚一点儿交吧。",
+   "highlightTerms": [],
+   "notes": [
+    "“稍稍” (Bài 4) biểu thị mức độ nhẹ/thời gian ngắn, thường đi kèm “一点儿 / 一些 / 一下儿” ở cuối vị ngữ."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-02",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "2",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "稍稍",
+   "prompt": "Hôm nay không biết xảy ra chuyện gì, ở xóm tôi, người ta hết cãi nhau rồi đến ca hát, đến bây giờ mới <red>hơi</red> yên tĩnh được một chút.",
+   "answer": "今天不知道发生了什么事，我们小区里一会儿吵架一会儿唱歌，直到现在才<kw>稍稍</kw>安静了一点儿。",
+   "teacherModelZh": "",
+   "altAnswer": "今天不知出了什么事，我住的胡同里一会儿吵架一会儿唱歌，到现在才稍稍静下来一些。",
+   "highlightTerms": [],
+   "notes": [
+    "“hết… rồi đến…” (xen kẽ liên tục) dùng “一会儿……一会儿……”; “mãi đến bây giờ mới hơi yên tĩnh” dùng “直到现在才稍稍安静了一点儿”."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-03",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "3",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "不觉",
+   "prompt": "Suốt 4 năm nay, chúng tôi ngày nào cũng đi học từ sáng đến tối, <red>bất giác</red> cũng đến ngày tốt nghiệp rồi.",
+   "answer": "这四年来，我们每天从早学到晚，<kw>不觉</kw>就到了毕业的日子了。",
+   "teacherModelZh": "",
+   "altAnswer": "四年以来，我们天天从早到晚去上课，不觉间就到了毕业的日子。",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “不觉” (Bài 4 — không hay không biết, bất giác) đặt trực tiếp trước động từ/phó từ (“不觉就到了……”)."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-04",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "4",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "不觉",
+   "prompt": "Làm việc cả ngày đã rất mệt mỏi, anh ấy nằm trên sofa đọc báo, xem một lúc thì <red>bất giác</red> ngủ thiếp đi.",
+   "answer": "工作了一整天已经很累了，他躺在沙发上看报纸，看着看着就<kw>不觉</kw>睡着了。",
+   "teacherModelZh": "",
+   "altAnswer": "忙了一天已经很疲惫了，他躺在沙发上看报纸，看了一会儿就不觉睡着了。",
+   "highlightTerms": [],
+   "notes": [
+    "“xem một lúc thì…” dùng “看着看着” (hoặc “看了一会儿”) nối rất tự nhiên với “就不觉睡着了”."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-05",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "5",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "差点儿",
+   "prompt": "Đứa bé nhỏ như vậy mà người mẹ trẻ lại để bé chơi một mình, <red>suýt chút</red> gặp nguy hiểm rồi.",
+   "answer": "这么小的孩子，年轻的妈妈竟然让孩子一个人玩儿，<kw>差点儿</kw>遇到危险了。",
+   "teacherModelZh": "",
+   "altAnswer": "孩子这么小，年轻妈妈却让他独自玩耍，差点儿出危险了。",
+   "highlightTerms": [],
+   "notes": [
+    "“差点儿” (Bài 4) đi với sự việc KHÔNG mong muốn (“遇到危险 / 出危险”) dùng dạng khẳng định (suýt nữa thì gặp nguy hiểm — thực tế may là không xảy ra)."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-06",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "6",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "差点儿",
+   "prompt": "Tôi rất mê xem bóng đá, ngày hôm qua người mua vé xem bóng đá rất đông, <red>suýt chút nữa</red> tôi không mua được vé rồi.",
+   "answer": "我非常迷足球，昨天买球票的人特别多，我<kw>差点儿</kw>没买到票。",
+   "teacherModelZh": "",
+   "altAnswer": "我特别爱看足球比赛，昨天买球票的人多极了，差点儿就没买到票。",
+   "highlightTerms": [],
+   "notes": [
+    "Đối chiếu với câu 5: với sự việc MONG MUỐN xảy ra (“买到票”), phải dùng phủ định “差点儿没买到票” (suýt nữa không mua được — thực tế đã mua được)."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-07",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "7",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "归",
+   "prompt": "Chiếc áo này <red>đẹp thì đẹp</red> đó, nhưng tôi thấy chất lượng của nó không tốt, giá cả lại mắc nữa, nên tôi không định mua.",
+   "answer": "这件衣服好看<kw>归</kw>好看，但我觉得质量不好，价格又贵，所以我不打算买。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Cấu trúc “A 归 A，但……” (Bài 4) thừa nhận mặt A rồi chuyển ngoặt sang lý do chính ở vế sau."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-08",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "8",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "归",
+   "prompt": "Thí nghiệm lần này <red>phức tạp thì có phức tạp</red> đó nhưng nếu thu hoạch được kết quả tốt thì chúng ta sẽ học được nhiều kinh nghiệm quý giá.",
+   "answer": "这次实验复杂<kw>归</kw>复杂，但如果能取得好结果，我们就能学到许多宝贵的经验。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Tính từ song âm tiết lặp nguyên hai bên “归” (“复杂归复杂”); chú ý “kinh nghiệm quý giá” luôn dùng “宝贵的经验”."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-09",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "9",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "随即",
+   "prompt": "Giám đốc dặn dò nhân viên một chút, <red>liền sau đó</red> lên xe đi gặp khách hàng.",
+   "answer": "经理叮嘱了员工几句，<kw>随即</kw>上车去见客户了。",
+   "teacherModelZh": "",
+   "altAnswer": "经理向员工交代了一下，随即坐车去见客户了。",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “随即” (Bài 4) biểu thị hành động tiếp nối ngay sát sau hành động trước; “dặn dò” = “叮嘱 / 嘱咐”."
+   ]
+  },
+  {
+   "id": "tr-b4-cls-10",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "sectionLabel": "Đề dịch Bài 4 (Lớp học)",
+   "numberLabel": "10",
+   "source": "class-set",
+   "direction": "vi-to-zh",
+   "grammarHint": "随即",
+   "prompt": "Đứa bé thức dậy nhìn xung quanh, <red>liền sau đó</red> nó leo xuống giường và đi tìm mẹ nó.",
+   "answer": "孩子醒来后向四周看了看，<kw>随即</kw>爬下床去找妈妈了。",
+   "teacherModelZh": "",
+   "altAnswer": "小宝宝醒来环顾了一下四周，随即爬下床去找妈妈了。",
+   "highlightTerms": [],
+   "notes": ["“nhìn xung quanh” = “向四周看了看”; “leo xuống giường” = “爬下床”."]
+  },
+  {
+   "id": "tr-b5-ch-01",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "1",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "……得慌",
+   "prompt": "Ở đây <red>buồn chết đi được</red>, không có chỗ nào để đi chơi, 6 giờ tối là mọi người đã về nhà đóng cửa rồi… Thôi, ngày mai tôi phải quay về thành phố.",
+   "answer": "这里<kw>闷得慌</kw>，连一个玩儿的地方都没有，晚上六点大家就都回家关上门了……算了，明天我得回城里去了。",
+   "teacherModelZh": "",
+   "altAnswer": "也可用：这里憋得慌，连一个去玩儿的地方都没有……明天我得回城去了。",
+   "highlightTerms": [],
+   "notes": [
+    "Sai ngữ pháp trọng điểm <err>无聊得慌</err>: bổ ngữ trình độ “……得慌” trong khẩu ngữ hầu như chỉ gắn sau tính từ/động từ đơn âm tiết (sách Bài 5 nêu mẫu “闷得慌、累得慌、渴得慌…”), không dùng “无聊得慌”. Nên đổi thành “闷得慌” (hoặc “憋得慌”).",
+    "“回家关门了” nghe hơi cụt (dễ hiểu nhầm về nhà đóng cửa hàng), nên viết “回家关上门了” (hoặc “关门回家了”).",
+    "“回城市去了” hơi cứng kiểu dịch sát chữ; khẩu ngữ tự nhiên theo văn phong giáo trình Nhịp cầu là “回城里去了”."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-02",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "2",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "至多",
+   "prompt": "Anh ấy đã cai thuốc nhiều lần lắm rồi. Bạn xem lần này <red>nhiều lắm</red> là 3 ngày anh ấy sẽ hút thuốc lại thôi.",
+   "answer": "他已经戒过好几次烟了。你看，这次<kw>至多</kw>三天，他就会重新吸烟的。",
+   "teacherModelZh": "",
+   "altAnswer": "口语也可用：他已经戒烟戒了很多次了。你看，这次至多不过三天，他就会重新抽烟的。",
+   "highlightTerms": [],
+   "notes": [
+    "Thiếu phó từ “就” ở vế sau (<err>至多三天他会重新吸烟的</err>): khi nhấn mạnh khoảng thời gian ngắn đã xảy ra sự việc, cần dùng “就” (“至多三天，他就会重新吸烟的”) để câu tự nhiên và đúng ngữ khí.",
+    "Nên tách dấu chấm “。” sau câu đầu; đặt dấu phẩy sau “你看，” và “至多三天，” để ngắt nhịp câu tiếng Trung rõ ràng hơn.",
+    "“戒烟戒了很多次了” đúng cấu trúc động từ ly hợp, hoặc có thể viết gọn tự nhiên hơn là “戒过好几次烟了”."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-03",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "3",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "至多",
+   "prompt": "Loại thuốc này uống lâu sẽ có hại cho sức khỏe, uống <red>tối đa</red> là 1 tuần, nếu không khỏi bệnh anh nên đi khám bác sĩ nhé.",
+   "answer": "这种药吃久了会对健康有害，<kw>至多</kw>（不过）吃一个星期。如果病还没好，你还是去看看医生吧。",
+   "teacherModelZh": "",
+   "altAnswer": "也可用：这种药长期吃对健康有害，至多吃一个星期。如果病没好，你应该去看看大夫。",
+   "highlightTerms": [],
+   "notes": [
+    "Sai trợ từ động thái <err>吃了太久</err>: đây là câu giả thiết/khái quát (chưa xảy ra), không dùng “吃了太久”; cần đổi thành “吃久了” (V + 久了 biểu thị điều kiện kéo dài) hoặc “长期吃”.",
+    "Lệch ngữ khí <err>应该……吧</err>: “应该” (nên) không đi kèm “吧” theo kiểu rủ rê mềm ở cuối câu. Nếu giữ sắc thái khuyên nhẹ “nhé” của đề, dùng “还是去看看医生吧”; nếu giữ “应该” thì bỏ “吧”.",
+    "“到大夫那儿去看病” hơi dài dòng; tiếng Trung tự nhiên nói “去看看医生” hoặc “去看看大夫”. Đối chiếu mẫu sách Bài 5: “这种药不能连续吃，至多不过一个星期。”"
+   ]
+  },
+  {
+   "id": "tr-b5-ch-04",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "4",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "一……就……",
+   "prompt": "Hôm nào anh ta cũng thức đến 2, 3 giờ sáng chơi game, <red>hễ</red> lên lớp <red>là</red> lại ngủ gật, tôi hết chịu nổi anh ta rồi.",
+   "answer": "他每天都熬夜玩游戏，一直玩到凌晨两三点，<kw>一</kw>上课<kw>就</kw>打瞌睡，我真受不了他了。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Vế 1 hơi cồng kềnh và chưa gọn trật tự từ (<err>每天他都熬夜玩游戏一直到凌晨两三点</err>): đặt chủ ngữ “他” lên đầu (“他每天都……”) tự nhiên hơn; đồng thời sau “玩游戏” nên lặp động từ “玩到……” (“熬夜玩游戏，一直玩到凌晨两三点” hoặc “玩游戏玩到凌晨两三点”) thay vì nối thẳng “一直到”.",
+    "Cấu trúc trọng điểm “一上课就打瞌睡” đã chính xác; cuối câu thêm “真” (“我真受不了他了”) tăng sắc thái “hết chịu nổi”."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-05",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "5",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "一……就……",
+   "prompt": "<red>Vừa</red> nhắc chuyến du lịch mùa hè sắp đến, mọi người <red>đã</red> bàn tán xôn xao. Xem ra, hè năm nay chắc sẽ vui lắm.",
+   "answer": "<kw>一</kw>提到即将到来的暑假旅行，大家<kw>就</kw>议论纷纷。看来，今年暑假一定会过得很开心。",
+   "teacherModelZh": "",
+   "altAnswer": "也可用：一提到即将到来的暑假旅行，大家就热热闹闹地议论起来了。看来，今年暑假大家一定会玩得很开心。",
+   "highlightTerms": [],
+   "notes": [
+    "Sai ngữ pháp <err>议论热闹了</err>: tính từ “热闹” không làm bổ ngữ kết quả đứng trực tiếp sau “议论”. “Bàn tán xôn xao” phải dịch là “议论纷纷” (hoặc “热热闹闹地议论起来” / “议论得很热闹”).",
+    "Sai kết hợp chủ–vị <err>今年暑假一定很开心</err>: “暑假” (thời gian/kỳ nghỉ) không thể làm chủ ngữ trực tiếp của “开心” (cảm xúc của người). Phải sửa thành “今年暑假一定会过得很开心” hoặc “今年暑假大家一定会玩得很开心”.",
+    "Chữ “这次” trong “即将到来的这次暑假旅行” hơi thừa so với yêu cầu đề."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-06",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "6",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "不仅……而且……",
+   "prompt": "Anh ấy <red>không chỉ</red> rất có trách nhiệm trong công việc mà còn là một người rất yêu thương gia đình.",
+   "answer": "他<kw>不仅</kw>在工作上非常有责任感，<kw>而且</kw>还是一个非常爱家（顾家）的人。",
+   "teacherModelZh": "",
+   "altAnswer": "也可用：他不仅对工作非常负责，而且还是一个非常关爱家人的人。",
+   "highlightTerms": [],
+   "notes": [
+    "Thiếu mức độ “rất” và sai kết hợp từ <err>在工作上有责任</err>: “有责任” thường mang nghĩa “có nghĩa vụ / phải chịu trách nhiệm (khi có lỗi)”; nói tính cách “rất có trách nhiệm trong công việc” dùng “非常有责任感 / 有责任心” hoặc “对工作非常负责”.",
+    "Diễn đạt dịch sát chữ <err>非常爱家庭</err>: tiếng Trung tự nhiên dùng “爱家” hoặc “顾家” / “热爱家庭” (“一个非常爱家的人” / “非常顾家的人”)."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-07",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "7",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "不仅……而且……",
+   "prompt": "Câu chuyện này <red>không chỉ</red> dạy trẻ biết sống kỷ luật mà còn dạy trẻ biết sống chan hòa, yêu thương.",
+   "answer": "这个故事<kw>不仅</kw>教孩子们学会遵守纪律，<kw>而且</kw>还教他们懂得和睦相处、关爱他人。",
+   "teacherModelZh": "",
+   "altAnswer": "也可用：这个故事不仅教会孩子遵守纪律，而且还教会他们友好相处、充满爱心。",
+   "highlightTerms": [],
+   "notes": [
+    "Sai kết hợp <err>教孩子们会遵守纪律</err>: “dạy trẻ biết…” dùng “教孩子们学会遵守纪律” hoặc “教会孩子们遵守纪律”, không ghép “教……会……”.",
+    "Lệch cấu trúc vế sau (<err>而且要……</err>): bỏ mất động từ “教” khiến chủ ngữ “这个故事” đi thẳng với “要和气……”. Phải giữ song song “而且还教他们懂得/学会……”.",
+    "Sai từ vựng nặng <err>心爱地相处</err>: “心爱” nghĩa là “được yêu quý nhất” (như “心爱的东西”), tuyệt đối không làm trạng ngữ của “相处”. “Sống chan hòa, yêu thương” dịch chuẩn là “和睦相处、关爱他人” hoặc “友好相处、彼此友爱”."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-08",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "8",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "从而",
+   "prompt": "Anh ấy yêu thích đọc tất cả các thể loại sách, <red>từ đó</red> đã tích lũy được vô vàn kiến thức ở các lĩnh vực khác nhau.",
+   "answer": "他喜欢阅读各种类型的书籍，<kw>从而</kw>积累了不同领域的丰富知识。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch cũ đã đúng ngữ pháp “从而” và tự nhiên.",
+    "Gợi ý nâng độ sát nghĩa với “tất cả các thể loại sách” và văn viết của “从而”: có thể dùng “喜欢阅读各种类型的书籍” (hoặc “各类书籍”) thay cho “读各种各样的书”."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-09",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "9",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "从而",
+   "prompt": "Cô ấy luôn chú ý đến việc vận dụng các kiến thức đã học được vào trong đời sống và công việc, <red>từ đó</red> trình độ tiếng Hoa của cô ấy ngày càng được nâng cao hơn.",
+   "answer": "她总是注意把学到的知识运用到生活和工作中去，<kw>从而</kw>使自己的汉语水平不断提高。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Bản dịch cũ bỏ mất ý <err>ngày càng … hơn</err> (“从而提高了她的汉语水平” chỉ dịch “đã nâng cao”). Cần sửa thành “从而使自己的汉语水平不断提高” (hoặc “从而让她的汉语水平越来越高”).",
+    "Thêm “去” sau “运用到生活和工作中去” giúp câu mượt hơn và tránh lặp đại từ “她的” bằng “自己的”."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-10",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "10",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "无论……都……",
+   "prompt": "<red>Cho dù</red> mọi người nói thế nào đi chăng nữa, anh ấy vẫn kiên quyết để Tiểu Trương nhận trọng trách lần này.",
+   "answer": "<kw>无论</kw>大家怎么说，他<kw>都</kw>仍然坚决让小张承担这次重任。",
+   "teacherModelZh": "",
+   "altAnswer": "也可用：无论大家怎么说，他还是坚决让小张挑起这次重任。",
+   "highlightTerms": [],
+   "notes": [
+    "Thiếu phó từ hô ứng bắt buộc với “无论” (<err>他一直坚决……</err>): sách Bài 5 quy định “无论” đi kèm “都 / 也 / 总 / 还是”. Ngoài ra “vẫn” phải là “仍然 / 还是”, không dịch thành “一直” (= luôn luôn/liên tục).",
+    "Sai kết hợp động–tân <err>负责这次重任</err>: danh từ “重任” (trọng trách) đi với “承担重任 / 担负重任 / 挑起重任”, không dùng “负责重任”."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-11",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "11",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "……过来",
+   "prompt": "Giáo viên hướng dẫn đã giúp cô ấy <red>sửa lại</red> luận văn rồi, lần này đã có thể báo cáo đúng hạn rồi.",
+   "answer": "导师已经帮她把论文（里的错误）<kw>改过来</kw>了，这次她可以按时作报告（汇报）了。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "“已” (văn viết) đi cùng “帮……改过来了” (khẩu ngữ) hơi lệch sắc thái; nên dùng “已经”.",
+    "Về nghĩa của “改过来” (sách Bài 5 ví dụ 5: “把错误的地方都改过来了”): thường chỉ sửa chỗ sai về lại trạng thái đúng, nên bổ sung rõ “把论文里的错误改过来了” (hoặc giữ ngắn “把论文改过来了” theo yêu cầu luyện ngữ pháp Bài 5).",
+    "“按时报告了” nghe hơi cụt; trong ngữ cảnh báo cáo luận văn nên dùng “按时作报告了” hoặc “按时汇报了” (nếu là bảo vệ luận văn thì dùng “答辩”)."
+   ]
+  },
+  {
+   "id": "tr-b5-ch-12",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "sectionLabel": "Đề dịch lớp Cô Hương",
+   "numberLabel": "12",
+   "source": "co-huong",
+   "direction": "vi-to-zh",
+   "grammarHint": "……下来",
+   "prompt": "Tôi đã <red>ghi địa chỉ của anh ấy lại</red> rồi, bạn không cần phải lo lắng, nhất định sẽ tìm ra anh ấy.",
+   "answer": "我已经把他的地址<kw>记下来</kw>了，你不用担心，一定能找到他（的）。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Cấu trúc trọng điểm “把他的地址记下来了” hoàn toàn chính xác.",
+    "Gợi ý chỉnh 2 chi tiết nhỏ cho chuẩn khẩu ngữ: “不需要担心” hơi cứng → đổi thành “不用担心” hoặc “不必担心”; “一定会找到他” nên đổi thành “一定能找到他（的）” để nhấn mạnh khả năng “nhất định sẽ tìm ra”."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-01",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "1",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "毕竟",
+   "prompt": "<red>Suy cho cùng</red> anh ấy cũng đã tốt nghiệp đại học rồi, suy nghĩ vấn đề gì cũng điềm tĩnh, chu toàn, chúng ta nên nghe lời anh ấy đi.",
+   "answer": "他<kw>毕竟</kw>已经大学毕业了，考虑问题既冷静又周全，我们还是听他的吧。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “毕竟” đặt ở vế trước nhấn mạnh thực tế/lý do căn bản (không dùng trong câu hỏi).",
+    "“điềm tĩnh, chu toàn” dịch chuẩn là “冷静、周全” (hoặc “沉稳、周到”); khuyên nhẹ cuối câu dùng “还是听他的吧”."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-02",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "2",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "毕竟",
+   "prompt": "Tuy chúng tôi tốn không ít thời gian, nhưng <red>suy cho cùng</red> chúng tôi cũng thành công rồi, cho nên vẫn đáng để chúc mừng.",
+   "answer": "虽然我们花了不少时间，但<kw>毕竟</kw>还是成功了，所以仍然值得庆祝。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Cấu trúc chuyển ý “虽然……，但毕竟……” bám sát mẫu sách Bài 6 (“虽然……，但毕竟开幕了”).",
+    "“đáng để chúc mừng” dùng “值得庆祝”; “tốn thời gian” dùng “花（费）了不少时间”."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-03",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "3",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "亲自",
+   "prompt": "Mỗi lần cả nhà đi đâu xa, ba tôi cũng phải <red>đích thân</red> kiểm tra một lượt cửa nẻo, điện nước.",
+   "answer": "每次全家人出远门，爸爸都要<kw>亲自</kw>把门窗和水电检查一遍。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “亲自” đặt ngay trước động từ hoặc câu chữ “把” để nhấn mạnh chủ ngữ tự mình thực hiện.",
+    "“đi đâu xa” dịch tự nhiên là “出远门”; “cửa nẻo, điện nước” là “门窗和水电”; “kiểm tra một lượt” dùng bổ ngữ “检查一遍”."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-04",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "4",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "简直",
+   "prompt": "Nơi đó <red>quả thật</red> đẹp như tranh, bạn mau đến đó tham quan đi.",
+   "answer": "那个地方<kw>简直</kw>美得像一幅画一样，你快去那儿参观（看看）吧。",
+   "teacherModelZh": "",
+   "altAnswer": "也可用：那儿简直美如画，你快去逛逛吧。",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “简直” biểu thị mức độ cao mang sắc thái phóng đại, thường kết hợp với “像……一样”."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-05",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "5",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "简直",
+   "prompt": "Đứa bé này nghịch ngợm quá, có lúc <red>quả thật</red> khiến bố mẹ nó đau đầu.",
+   "answer": "这孩子太调皮了，有时候<kw>简直</kw>让父母头疼极了（头疼得不得了）。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "“简直” đứng trước cụm vị ngữ nhấn mạnh mức độ cao (“简直让父母头疼极了”).",
+    "“nghịch ngợm” dịch là “调皮” hoặc “淘气”."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-06",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "6",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "接连",
+   "prompt": "Mới dọn về nhà mới, chúng tôi <red>liên tiếp</red> nhận được các loại tờ rơi về hàng gia dụng.",
+   "answer": "刚搬进新家，我们就<kw>接连</kw>收到了各种各样的家居用品传单。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Phó từ “接连” (từ vựng Bài 6) diễn tả sự việc xảy ra liên tiếp hết lần này đến lần khác; kết hợp cặp “刚……就……”.",
+    "“tờ rơi” là “传单 / 宣传单”; “hàng gia dụng” là “家居用品”."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-07",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "7",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "接连",
+   "prompt": "Thời gian này <red>liên tiếp</red> bị mất xe đạp ở ký túc xá, các bạn sinh viên đành phải đem xe đạp vào phòng của mình.",
+   "answer": "这段时间宿舍楼下<kw>接连</kw>丢了好几辆自行车，同学们只好把自行车搬进自己房间里。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "“liên tiếp bị mất xe đạp” trong tiếng Trung dùng câu tồn hiện với “丢” (“接连丢了好几辆自行车”) tự nhiên hơn là dịch sát chữ “被丢”.",
+    "“đành phải” dùng “只好” hoặc “不得不”; đưa vật vào nơi cụ thể dùng câu chữ “把” + “搬进/推进”."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-08",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "8",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "泄露出去",
+   "prompt": "Đây là bí mật của công ty chúng ta, mọi người không được phép <red>tiết lộ ra ngoài</red>.",
+   "answer": "这是我们公司的机密（秘密），大家绝不允许把它<kw>泄露出去</kw>。",
+   "teacherModelZh": "",
+   "altAnswer": "也可用：这是公司的商业机密，谁都不准泄露出去。",
+   "highlightTerms": [],
+   "notes": [
+    "Bổ ngữ xu hướng mở rộng “……出去” sau “泄露” (mẫu sách Bài 6) biểu thị thông tin/bí mật bị lọt ra ngoài."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-09",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "9",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "连……带……",
+   "prompt": "Lớp của chúng tôi <red>vừa</red> thầy cô giáo <red>vừa</red> sinh viên tổng cộng có hơn 40 người, không ngồi trong căn phòng nhỏ như thế được đâu.",
+   "answer": "我们班<kw>连</kw>老师<kw>带</kw>学生一共有四十多人，这么小的房间可坐不下。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "“连A带B” biểu thị nghĩa bao gồm cả hai đối tượng (“连老师带学生”), tương ứng nghĩa thứ 2 của mục (六) Bài 6.",
+    "“không ngồi hết được” dùng bổ ngữ khả năng “坐不下”."
+   ]
+  },
+  {
+   "id": "tr-b6-tm-10",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "sectionLabel": "Đề dịch Thầy Minh",
+   "numberLabel": "10",
+   "source": "thay-minh",
+   "direction": "vi-to-zh",
+   "grammarHint": "连……带……",
+   "prompt": "Chuyến du lịch lần này <red>cả</red> tiền vé máy bay <red>và</red> chỗ ở đã tiêu hết hơn 500 đô la mà chẳng đi được mấy nơi, bạn cân nhắc lại nha.",
+   "answer": "这次旅行<kw>连</kw>机票<kw>带</kw>住宿就花了五百多美元，却没去几个地方，你再考虑考虑吧。",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "“连机票带住宿” gộp hai khoản chi phí; thêm “就” trước “花了” nhấn mạnh mức chi tiêu lớn.",
+    "“chẳng đi được mấy nơi” dịch là “却没去几个地方”; “cân nhắc lại nha” dịch mềm mại là “再考虑考虑吧”."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-01",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "1",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "尽管……，但…… (mặc dù..., nhưng...) · 家境贫寒 (gia cảnh nghèo khó, bần hàn) · 不甘示弱 (khôn",
+   "prompt": "尽管家境贫寒，但在学习上他不甘示弱。",
+   "answer": "Mặc dù gia cảnh nghèo khó, nhưng trong học tập cậu ấy không chịu thua kém.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 尽管……，但…… (mặc dù..., nhưng...) · 家境贫寒 (gia cảnh nghèo khó, bần hàn) · 不甘示弱 (không chịu thua kém, không cam tỏ ra yếu thế)",
+    "Cấu trúc liên từ chuyển ngoặt 「尽管……，但……」 (Bài 1) nhấn mạnh sự tương phản giữa hoàn cảnh và ý chí. Thành ngữ 「家境贫寒」 chỉ gia cảnh túng thiếu, đối lập với 「不甘示弱」 (không chịu thua kém người khác) trong học tập."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-02",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "2",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "反复讨论 (thảo luận lặp đi lặp lại, bàn đi bàn lại) · 总算 (cuối cùng cũng) · 定下来 (chố",
+   "prompt": "这个计划经过反复讨论，总算定下来了，我心里的一块石头落了地。",
+   "answer": "Kế hoạch này sau nhiều lần thảo luận cuối cùng cũng đã được chốt lại, tôi như trút được gánh nặng trong lòng.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 反复讨论 (thảo luận lặp đi lặp lại, bàn đi bàn lại) · 总算 (cuối cùng cũng) · 定下来 (chốt lại, ấn định xong) · 心里的一块石头落了地 (trút được gánh nặng / tảng đá đè nặng trong lòng)",
+    "Phó từ 「总算」 (Bài 1) diễn tả kết quả đạt được sau quá trình bàn bạc lâu dài; bổ ngữ xu hướng mở rộng 「定下来」 (Bài 5, 「下来₂」 chỉ sự cố định) nghĩa là chốt lại chắc chắn. Quán dụng ngữ 「心里的一块石头落了地」 (tảng đá trong lòng rơi xuống đất) ví cảm giác nhẹ nhõm, trút bỏ được nỗi lo."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-03",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "3",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "老两口 (hai vợ chồng già) · 半辈子 (nửa đời người) · 总算 (cuối cùng cũng) · 苦尽甘来 (khổ t",
+   "prompt": "老两口过了半辈子苦日子，今天总算苦尽甘来了。",
+   "answer": "Hai vợ chồng già đã trải qua nửa đời cơ cực, hôm nay cuối cùng cũng đã khổ tận cam lai.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 老两口 (hai vợ chồng già) · 半辈子 (nửa đời người) · 总算 (cuối cùng cũng) · 苦尽甘来 (khổ tận cam lai — hết gian khổ đến ngày ngọt bùi)",
+    "「老两口」 là cách gọi thân mật chỉ hai vợ chồng lớn tuổi; 「过苦日子」 nghĩa là sống cuộc đời vất vả, cơ cực. Phó từ 「总算」 (Bài 1) đi cùng thành ngữ 「苦尽甘来」 (nếm hết đắng cay mới đến ngày ngọt ngào) làm nổi bật niềm mãn nguyện sau thời gian dài chịu đựng."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-04",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "4",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "了如指掌 (nắm rõ như lòng bàn tay) · 何必……呢？ (việc gì phải / hà tất phải...?) · 明知故问 ",
+   "prompt": "这件事你已经了如指掌，何必明知故问呢？",
+   "answer": "Chuyện này bạn đã nắm rõ như lòng bàn tay rồi, việc gì phải biết rõ mà còn cố hỏi nữa?",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 了如指掌 (nắm rõ như lòng bàn tay) · 何必……呢？ (việc gì phải / hà tất phải...?) · 明知故问 (biết rõ mà vẫn cố tình hỏi)",
+    "Thành ngữ 「了如指掌」 (rõ như nhìn vào lòng bàn tay) diễn tả sự am hiểu tường tận mọi chi tiết. Cấu trúc phản vấn 「何必……呢？」 (Bài 2) biểu thị sự không cần thiết, kết hợp với 「明知故问」 tạo sắc thái trách nhẹ."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-05",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "5",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "既然……，就…… (đã... thì...) · 能力有限 (năng lực có hạn) · 知难而退 (biết khó mà lui) · 何必……",
+   "prompt": "既然知道自己的能力有限，就应该及时知难而退，何必硬撑呢？",
+   "answer": "Đã biết năng lực của bản thân có hạn thì nên kịp thời biết khó mà lui, việc gì phải cố gồng lên chứ?",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 既然……，就…… (đã... thì...) · 能力有限 (năng lực có hạn) · 知难而退 (biết khó mà lui) · 何必……呢？ (việc gì phải...?) · 硬撑 (cố gồng mình, gượng chống đỡ)",
+    "Cặp liên từ 「既然……，就……」 suy luận kết luận từ thực tế đã rõ. Thành ngữ 「知难而退」 (biết khó vượt quá sức thì chủ động rút lui) đối lập trực tiếp với động từ khẩu ngữ 「硬撑」 (cố chịu đựng, gồng mình quá sức); câu phản vấn 「何必……呢？」 (Bài 2) tăng sắc thái khuyên nhủ."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-06",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "6",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "等到……的时候 (đợi đến khi...) · 勉强 (tạm đủ, vừa khít đạt mức tối thiểu) · 扎成小辫 (buộc ",
+   "prompt": "等到我的头发能勉强地扎成小辫的时候，我拉着父亲的手，让他给我梳头。",
+   "answer": "Đợi đến khi tóc tôi vừa tạm đủ để buộc thành bím nhỏ, tôi nắm tay cha, nhờ cha chải tóc cho mình.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 等到……的时候 (đợi đến khi...) · 勉强 (tạm đủ, vừa khít đạt mức tối thiểu) · 扎成小辫 (buộc thành bím tóc nhỏ) · 梳头 (chải đầu, chải tóc)",
+    "「勉强」 ở đây là phó từ mang nghĩa 'tạm đủ, vừa miễn cưỡng đạt được mức độ tối thiểu' (khác với nghĩa 'gượng ép'), miêu tả mái tóc mới dài vừa đủ buộc bím nhỏ. 「拉着」 dùng trợ từ động thái 「着」 diễn tả hành động nắm tay kéo dài trong lúc nhờ cha chải tóc."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-07",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "7",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "时间流逝 (thời gian trôi đi) · 白发苍苍 (tóc bạc phơ) · 彼此 (đôi bên, lẫn nhau) · 始终 (từ ",
+   "prompt": "时间流逝，如今两个人已白发苍苍，但彼此始终还保留着真情。",
+   "answer": "Thời gian trôi qua, đến nay cả hai người đều đã tóc bạc phơ, nhưng đôi bên từ đầu đến cuối vẫn giữ trọn tấm chân tình.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 时间流逝 (thời gian trôi đi) · 白发苍苍 (tóc bạc phơ) · 彼此 (đôi bên, lẫn nhau) · 始终 (từ đầu đến cuối, trước sau như một) · 保留着真情 (lưu giữ tấm chân tình)",
+    "「白发苍苍」 là thành ngữ dạng ABCC miêu tả mái tóc bạc trắng vì tuổi tác. Phó từ 「始终」 (Bài 3) nhấn mạnh trạng thái bền vững từ đầu đến cuối không hề thay đổi, kết hợp 「保留着」 làm nổi bật tình cảm chân thành vượt thời gian."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-08",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "8",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "劝阻 (khuyên ngăn, can ngăn) · 仍然 (vẫn, vẫn cứ) · 不知悔改 (không biết hối cải) · 无可奈何",
+   "prompt": "尽管大家苦口婆心地劝阻，他仍然不知悔改，我们也无可奈何。",
+   "answer": "Mặc dù mọi người đã hết lời khuyên ngăn, anh ta vẫn không biết hối cải, chúng tôi cũng đành bó tay hết cách.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 劝阻 (khuyên ngăn, can ngăn) · 仍然 (vẫn, vẫn cứ) · 不知悔改 (không biết hối cải) · 无可奈何 (đành bó tay, bất lực không còn cách nào)",
+    "Cấu trúc nhượng bộ 「尽管……，仍然……」 (Bài 1) đi cùng thành ngữ 「苦口婆心」 (hết lời khuyên nhủ), 「不知悔改」 (không biết hối cải) và 「无可奈何」 (bó tay hết cách)."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-09",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "9",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "心爱的姑娘 (cô gái mình yêu mến / yêu thương) · 一下子 (bỗng chốc, lập tức) · 语无伦次 (nói ",
+   "prompt": "突然遇到了自己心爱的姑娘，他一下子语无伦次。",
+   "answer": "Bất ngờ gặp cô gái mà mình yêu mến, anh ấy bỗng chốc nói năng lộn xộn, không đầu không cuối.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 心爱的姑娘 (cô gái mình yêu mến / yêu thương) · 一下子 (bỗng chốc, lập tức) · 语无伦次 (nói năng lộn xộn, không đầu không cuối, mất mạch lạc)",
+    "「一下子」 biểu thị sự thay đổi diễn ra rất đột ngột trong tích tắc. Thành ngữ 「语无伦次」 (lời nói không có thứ tự, mạch lạc) miêu tả trạng thái hồi hộp, lúng túng đến mức nói năng lộn xộn."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-10",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "10",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "向来 (từ trước đến nay, xưa nay) · 各行各业 (mọi ngành nghề, các ngành các nghề) · 互相替",
+   "prompt": "我向来不同意各行各业的技能都可以互相替换的观点。",
+   "answer": "Từ trước đến nay tôi không đồng tình với quan điểm cho rằng kỹ năng của mọi ngành nghề đều có thể thay thế cho nhau.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 向来 (từ trước đến nay, xưa nay) · 各行各业 (mọi ngành nghề, các ngành các nghề) · 互相替换 (thay thế lẫn nhau, thay thế cho nhau) · ……的观点 (quan điểm cho rằng...)",
+    "Phó từ 「向来」 nhấn mạnh lập trường nhất quán từ xưa đến nay; 「各行各业」 là thành ngữ xuất hiện ở Bài 5. Với cụm định ngữ dài 「[各行各业的技能都可以互相替换]的观点」, khi dịch sang tiếng Việt cần đưa danh từ trung tâm 'quan điểm' lên trước rồi nối bằng 'cho rằng…'."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-11",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "11",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "犯罪分子 (kẻ phạm tội, tội phạm) · 无论……也…… (dù / bất kể... cũng...) · 隐藏 (lẩn trốn, ",
+   "prompt": "犯罪分子无论隐藏在什么地方也难逃法网。",
+   "answer": "Kẻ phạm tội dù có lẩn trốn ở bất cứ nơi đâu cũng khó thoát khỏi lưới pháp luật.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 犯罪分子 (kẻ phạm tội, tội phạm) · 无论……也…… (dù / bất kể... cũng...) · 隐藏 (lẩn trốn, ẩn náu) · 难逃法网 (khó thoát khỏi lưới pháp luật)",
+    "Cấu trúc câu điều kiện 「无论 + đại từ nghi vấn (什么地方) + 也……」 (Bài 5) khẳng định kết quả không thay đổi trong mọi hoàn cảnh. Thành ngữ 「难逃法网」 mang nghĩa không thể thoát khỏi sự trừng phạt của pháp luật."
+   ]
+  },
+  {
+   "id": "tr-rev-z2v-12",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Trung → Việt",
+   "numberLabel": "12",
+   "source": "review-1-6",
+   "direction": "zh-to-vi",
+   "grammarHint": "整容 (phẫu thuật thẩm mỹ) · 简直 (quả thật, hầu như — nhấn mạnh mức độ, có sắc thái ",
+   "prompt": "整容后，她简直变了一个人，我实在认不出来。",
+   "answer": "Sau khi phẫu thuật thẩm mỹ, cô ấy quả thật như biến thành một người khác, tôi thật sự không thể nhận ra nổi.",
+   "teacherModelZh": "",
+   "altAnswer": "",
+   "highlightTerms": [],
+   "notes": [
+    "Từ khóa trọng tâm: 整容 (phẫu thuật thẩm mỹ) · 简直 (quả thật, hầu như — nhấn mạnh mức độ, có sắc thái khoa trương) · 判若两人 / 变了一个人 (như hai người khác nhau / biến thành người khác) · 实在 (thật sự) · 认不出来 (không nhận ra nổi — bổ ngữ khả năng)",
+    "Phó từ 「简直」 (Bài 6) biểu thị mức độ gần như tuyệt đối với sắc thái nhấn mạnh/khoa trương, kết hợp với bổ ngữ khả năng phủ định 「认不出来」 (không nhận ra nổi)."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-01",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "1",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "轻易",
+   "prompt": "Bạn chưa từng điều tra nghiên cứu, đừng tùy tiện đưa ra kết luận như thế.",
+   "answer": "你没做过调查研究，不要轻易下这样的结论。",
+   "teacherModelZh": "",
+   "altAnswer": "你从未调查研究过，别轻易做出这样的结论。",
+   "highlightTerms": ["轻易"],
+   "notes": [
+    "Phó từ 「轻易」 (Bài 1) thường dùng trong câu phủ định hoặc khuyên ngăn (「不要轻易……」) với nghĩa 'tùy tiện, khinh suất'. Cụm 「下结论」 là cách nói tự nhiên cho 'đưa ra kết luận', còn 「没……过」 diễn tả ý 'chưa từng'."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-02",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "2",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "凡是",
+   "prompt": "Công dân nước chúng tôi hễ cứ đủ 18 tuổi là có quyền bầu cử và ứng cử.",
+   "answer": "凡是年满18周岁的我国公民，都享有选举权和被选举权。",
+   "teacherModelZh": "",
+   "altAnswer": "我国公民凡是满18周岁的，都有选举权和被选举权。",
+   "highlightTerms": ["凡是"],
+   "notes": [
+    "「凡是」 (Bài 2) biểu thị phạm vi bao quát không có ngoại lệ, thường hô ứng với 「都」 ở vế sau. Thuật ngữ pháp lý chuẩn cho 'đủ 18 tuổi' là 「年满18周岁」 và 'quyền bầu cử và ứng cử' là 「选举权和被选举权」."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-03",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "3",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "何必",
+   "prompt": "Anh ấy không muốn nói thì chúng ta cũng không cần hỏi thêm nữa, ai cũng cần có không gian riêng của mình mà.",
+   "answer": "他不想说，我们何必再多问呢？每个人都需要有自己的私人空间。",
+   "teacherModelZh": "",
+   "altAnswer": "既然他不愿说，我们又何必继续追问呢？谁都需要有自己的私人空间嘛。",
+   "highlightTerms": ["何必"],
+   "notes": [
+    "Phó từ phản vấn 「何必……呢？」 (Bài 2) diễn tả 'việc gì phải / không cần thiết phải', chuyển hóa ý 'không cần hỏi thêm nữa' sang câu phản vấn tự nhiên. 「再多问」 là 'hỏi thêm nữa' và 「私人空间」 là 'không gian riêng'."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-04",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "4",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "何必",
+   "prompt": "Ngày nay mạng Internet rất phát triển, việc gì phải chạy ngược chạy xuôi, ở nhà chỉ cần click chuột là chốt đơn hàng.",
+   "answer": "如今网络非常发达，何必东奔西跑呢？在家里只要点一下鼠标就能下单。",
+   "teacherModelZh": "",
+   "altAnswer": "现在互联网这么发达，何必到处奔波呢？待在家里动动鼠标就能成交订单。",
+   "highlightTerms": ["何必"],
+   "notes": [
+    "「何必……呢？」 (Bài 2) kết hợp thành ngữ 「东奔西跑」 (chạy ngược chạy xuôi, chạy đông chạy tây) tạo giọng điệu phản vấn sắc nét. Cấu trúc điều kiện 「只要……就……」 đi cùng 「点一下鼠标」 (click chuột) và 「下单」 (chốt/đặt đơn hàng)."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-05",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "5",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "始终",
+   "prompt": "Dù chúng tôi có gặng hỏi thế nào, thì cô ấy vẫn không hé một lời, nhất quyết không nói ra bí mật ấy.",
+   "answer": "无论我们怎么追问，她始终一言不发，坚决不肯说出那个秘密。",
+   "teacherModelZh": "",
+   "altAnswer": "不管我们怎么盘问，她始终不发一言，死活不肯透露那个秘密。",
+   "highlightTerms": ["始终"],
+   "notes": [
+    "Phó từ 「始终」 (Bài 3) biểu thị trạng thái duy trì từ đầu đến cuối không đổi, thường kết hợp với thành phần phủ định như 「一言不发」 (không hé một lời). Động từ 「追问」 diễn tả 'gặng hỏi', ghép với cấu trúc nhượng bộ 「无论……怎么……」."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-06",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "6",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "总算",
+   "prompt": "Nói đi thì cũng nói lại, tuy điểm số lần này vớt vát qua được, nhưng cũng không thể phủ nhận rằng con đã có cố gắng so với lần thi trước.",
+   "answer": "话说回来，虽然这次的成绩总算勉强及格了，但也不能否认，比起上次考试，你确实努力了。",
+   "teacherModelZh": "",
+   "altAnswer": "话说回来，这次的分数虽然总算勉强过关了，但也不可否认，和上次考试相比，我确实付出了努力。",
+   "highlightTerms": ["总算"],
+   "notes": [
+    "「话说回来」 tương đương cụm chuyển ý 'nói đi thì cũng nói lại'. Phó từ 「总算」 (Bài 1) ở đây mang sắc thái 'cũng coi như là / tạm chấp nhận được', kết hợp 「勉强及格」 để diễn tả 'vớt vát qua được'. Đại từ 'con' dịch là 「你」 nếu cha mẹ nói với con (hoặc 「我」 nếu người con tự nói với cha mẹ như câu tham khảo)."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-07",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "7",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "勉强",
+   "prompt": "Tính cách của tôi là như thế, đã không hợp thì chẳng việc gì phải miễn cưỡng qua lại với người đó.",
+   "answer": "我的性格就是这样，既然合不来，就没必要勉强跟那个人来往。",
+   "teacherModelZh": "",
+   "altAnswer": "我就是这种性格，既然合不来，又何必勉强和那个人交往呢？",
+   "highlightTerms": ["勉强"],
+   "notes": [
+    "「勉强」 làm trạng ngữ trước động từ (「勉强跟……来往」) biểu thị việc làm trái ý muốn, gượng ép bản thân. Bổ ngữ khả năng 「合不来」 diễn tả 'không hợp tính nhau', kết hợp cặp liên từ suy luận 「既然……，就……」 rất tự nhiên."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-08",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "8",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "无论",
+   "prompt": "Có khó khăn đến đâu thì tôi cũng sẽ kiên trì đến cùng, con đường đi đến thành công không có bước chân của kẻ lười biếng.",
+   "answer": "无论多么困难，我都会坚持到底，通往成功的道路上没有懒人的足迹。",
+   "teacherModelZh": "",
+   "altAnswer": "无论遇到多大的困难，我都会坚持到底，通向成功的路上没有懒汉的脚印。",
+   "highlightTerms": ["无论"],
+   "notes": [
+    "Liên từ 「无论」 (Bài 5) bắt buộc đi kèm thành phần nghi vấn (「多么」) và hô ứng với 「都」 ở phân câu sau để khẳng định ý chí bất biến. 「坚持到底」 là 'kiên trì đến cùng', còn 「通往成功的道路上没有懒人的足迹」 dịch trọn vẹn vế châm ngôn phía sau."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-09",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "9",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "语无伦次",
+   "prompt": "Chính vì anh ta trả lời lung tung không rõ ràng nên tôi mới nghi ngờ kẻ giật dây đằng sau không ai khác chính là anh ta.",
+   "answer": "正是因为他回答得语无伦次，我才怀疑幕后黑手不是别人，就是他。",
+   "teacherModelZh": "",
+   "altAnswer": "正因为他回答时语无伦次、含糊不清，我才怀疑幕后主使不是别人，就是他。",
+   "highlightTerms": ["语无伦次"],
+   "notes": [
+    "Cặp liên từ 「正是因为……，才……」 nhấn mạnh nguyên nhân trực tiếp ('chính vì... nên mới...'). Thành ngữ 「语无伦次」 làm bổ ngữ trạng thái sau 「回答得」 diễn tả lời trả lời lộn xộn, không rõ ràng; 「幕后黑手」 là 'kẻ giật dây đằng sau' và 「不是别人，就是他」 diễn tả 'không ai khác chính là anh ta'."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-10",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "10",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "各行各业",
+   "prompt": "Tình hình kinh tế suy thoái mạnh, các ngành nghề đều gần như rơi vào hoàn cảnh khó khăn.",
+   "answer": "经济形势严重衰退，各行各业几乎都陷入了困境。",
+   "teacherModelZh": "",
+   "altAnswer": "经济大幅衰退，各行各业几乎都陷入了艰难的境地。",
+   "highlightTerms": ["各行各业"],
+   "notes": [
+    "「各行各业」 (Bài 5) chỉ tất cả các ngành nghề trong xã hội. Chú ý trật tự phó từ chuẩn trong tiếng Trung là 「几乎都」 (gần như tất cả đều), không đảo thành 「都几乎」. Cụm 「陷入困境」 là kết hợp cố định cho 'rơi vào hoàn cảnh khó khăn'."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-11",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "11",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "似A非B",
+   "prompt": "Trang Tử trong lúc nửa mơ nửa tỉnh đã thấy mình biến thành bươm bướm.",
+   "answer": "庄子在似梦非梦之间，看到自己变成了一只蝴蝶。",
+   "teacherModelZh": "",
+   "altAnswer": "庄子在似睡非睡之际，梦见自己变成了蝴蝶。",
+   "highlightTerms": ["似梦非梦"],
+   "notes": [
+    "Cấu trúc 「似……非……」 (cùng dạng với 「似懂非懂」 ở Bài 4) diễn tả trạng thái mơ hồ, nửa nọ nửa kia; tiếng Trung chuẩn thường lặp cùng một yếu tố (「似梦非梦」, 「似睡非睡」 hoặc 「似醒非醒」) để diễn tả 'nửa mơ nửa tỉnh'. 「庄子」 là Trang Tử (gắn với điển tích 庄周梦蝶 — Trang Chu mộng điệp)."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-12",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "12",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "一去不复返",
+   "prompt": "Thời gian thấm thoát thoi đưa, một đi không trở lại, thế nên chúng ta hãy tranh thủ lấy thời gian, việc của ngày hôm nay chớ để đến ngày mai.",
+   "answer": "光阴似箭，一去不复返，所以我们要抓紧时间，今天的事不要拖到明天。",
+   "teacherModelZh": "",
+   "altAnswer": "时光飞逝，一去不复返，因此我们应当珍惜时间，今日事今日毕。",
+   "highlightTerms": ["一去不复返"],
+   "notes": [
+    "Cụm cố định 「一去不复返」 diễn tả thời gian hoặc sự vật đã qua thì không bao giờ quay trở lại. Thành ngữ 「光阴似箭」 tương đương 'thời gian thấm thoát thoi đưa'; 「抓紧时间」 nghĩa là 'tranh thủ thời gian' và 「今天的事不要拖到明天」 chuyển tải sát ý vế khuyên răn cuối câu."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-13",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "13",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "起来",
+   "prompt": "Sau khi con tôi đến đây thì được mở rộng tầm mắt, tính cách cũng trở nên cởi mở hẳn ra.",
+   "answer": "我的孩子来到这里以后，开阔了眼界，性格也开朗起来了。",
+   "teacherModelZh": "",
+   "altAnswer": "我孩子来这儿以后增长了见识，性格也渐渐开朗起来了。",
+   "highlightTerms": ["起来"],
+   "notes": [
+    "Bổ ngữ xu hướng mở rộng 「……起来」 (Bài 4, 「起来₁」) gắn trực tiếp sau tính từ 「开朗」 (cởi mở, hoạt bát) để diễn tả một trạng thái bắt đầu xuất hiện và phát triển rõ rệt hơn. Cụm 「开阔眼界」 là cách nói chuẩn cho 'mở rộng tầm mắt'."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-14",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "14",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "毕竟",
+   "prompt": "Lý tưởng thì lúc nào cũng tươi đẹp cả, nhưng suy cho cùng thì chúng ta vẫn đang sống trong hiện thực, đừng vì những lý tưởng chưa thực hiện được mà bỏ lỡ những cơ hội đáng quý trước mắt.",
+   "answer": "理想总是美好的，但我们毕竟还是生活在现实中，不要因为那些尚未实现的理想而错过眼前的宝贵机会。",
+   "teacherModelZh": "",
+   "altAnswer": "理想固然美好，但毕竟我们仍活在现实里，别为了那些还没实现的理想而错失眼前珍贵的机遇。",
+   "highlightTerms": ["毕竟"],
+   "notes": [
+    "Phó từ 「毕竟」 (Bài 6) mang nghĩa 'suy cho cùng, rốt cuộc', nhấn mạnh sự thật cốt lõi không thể bỏ qua ('vẫn đang sống trong hiện thực'). Vế cuối vận dụng cấu trúc 「因为……而……」 (Bài 1) kết hợp 「错过眼前的宝贵机会」 (bỏ lỡ những cơ hội đáng quý trước mắt)."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-15",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "15",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "毕竟",
+   "prompt": "Cha mẹ dẫu sao cũng là người có kinh nghiệm, cho nên khi gặp khó khăn, chúng ta lắng nghe ý kiến của họ cũng là điều hay.",
+   "answer": "父母毕竟是有经验的人，所以遇到困难时，我们听听他们的意见也是件好事。",
+   "teacherModelZh": "",
+   "altAnswer": "父母毕竟经验丰富，因此遇到困难的时候，我们听取他们的意见也是很好的。",
+   "highlightTerms": ["毕竟"],
+   "notes": [
+    "Phó từ 「毕竟」 (Bài 6) dùng ở phân câu trước để nhấn mạnh nguyên nhân, căn cứ thực tế ('dẫu sao cũng là người có kinh nghiệm'), làm tiền đề cho kết luận sau 「所以」. 「听听他们的意见」 diễn đạt nhẹ nhàng, tự nhiên cho 'lắng nghe ý kiến của họ'."
+   ]
+  },
+  {
+   "id": "tr-rev-v2z-16",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "sectionLabel": "Ôn tập 1–6 · Dịch Việt → Trung",
+   "numberLabel": "16",
+   "source": "review-1-6",
+   "direction": "vi-to-zh",
+   "grammarHint": "场面",
+   "prompt": "Cảnh tượng ngày khai trường náo nhiệt ấy khiến tôi nhớ về tuổi thơ cắp sách đến trường của mình.",
+   "answer": "开学那天热闹的场面，让我想起了自己背着书包上学的童年时光。",
+   "teacherModelZh": "",
+   "altAnswer": "开学时那热闹的场面，勾起了我对童年上学时光的回忆。",
+   "highlightTerms": ["场面"],
+   "notes": [
+    "Danh từ 「场面」 chỉ cảnh tượng, khung cảnh cụ thể (thường gắn với sự kiện đông người, không khí náo nhiệt). Cụm 「背着书包上学」 chuyển tải tự nhiên hình ảnh 'cắp sách đến trường' của tiếng Việt; động từ 「想起」 diễn tả việc gợi nhớ lại ký ức."
+   ]
+  }
+ ],
+ "paragraphs": [
+  {
+   "id": "para-b1-01",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "lessonTitleZh": "第一课 · 我的“希望工程”",
+   "numberLabel": "1",
+   "vocabList": ["救助", "贫困", "失学", "感激", "报答"],
+   "promptVi": "Ở một số vùng nông thôn <red>nghèo khó</red>, có không ít trẻ em vì hoàn cảnh gia đình túng thiếu mà phải đối mặt với nguy cơ <red>thất học</red>. May mắn thay, nhiều tổ chức thiện nguyện và người hảo tâm đã kịp thời dang tay <red>cứu trợ</red>, giúp các em có cơ hội được quay trở lại trường học.\nTrước sự giúp đỡ vô tư ấy, các em nhỏ vô cùng <red>cảm kích</red> và thầm hạ quyết tâm sau này khi trưởng thành sẽ dùng tri thức của mình để <red>báo đáp</red> xã hội.",
+   "answerZh": "在一些<kw>贫困</kw>农村地区，有不少孩子因为家庭经济困难而面临<kw>失学</kw>的危险。幸运的是，许多公益组织和热心人士及时伸出援手<kw>救助</kw>他们，让他们有机会重新回到校园。\n面对这份无私的帮助，孩子们内心十分<kw>感激</kw>，并默默下定决心，将来要用所学知识来<kw>报答</kw>社会。",
+   "altZh": "",
+   "notes": [
+    "“救助” dùng cho hành động cứu giúp người gặp hoàn cảnh ngặt nghèo (như “救助失学儿童”), sắc thái chuyên biệt hơn “帮助”; “贫困” mang tính văn viết trang trọng hơn “穷” (“贫困地区、贫困家庭”).",
+    "“报答” kết hợp trực tiếp với tân ngữ chỉ người hoặc ân nghĩa (“报答社会、报答父母、报答大家的帮助”), không dùng cho việc trả nợ tiền bạc."
+   ]
+  },
+  {
+   "id": "para-b1-02",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "lessonTitleZh": "第一课 · 我的“希望工程”",
+   "numberLabel": "2",
+   "vocabList": ["压力", "拒绝", "反复", "不安", "控制"],
+   "promptVi": "Thời gian gần đây, <red>áp lực</red> công việc của Tiểu Minh ngày càng lớn, hầu như tối nào cậu ấy cũng phải tăng ca. Khi đồng nghiệp nhờ làm giúp thêm việc ngoài phận sự, dù đã rất mệt mỏi nhưng cậu ấy vẫn không nỡ <red>từ chối</red>.\nSau khi <red>suy đi tính lại nhiều lần</red>, cậu ấy vẫn cảm thấy trong lòng có chút <red>bất an</red>, sợ mất lòng người khác. Nhưng nghĩ kỹ lại, cậu ấy hiểu rằng muốn làm tốt công việc của bản thân thì phải học cách <red>kiểm soát</red> tốt cảm xúc, không thể việc gì cũng ôm vào người.",
+   "answerZh": "最近，小明的工作<kw>压力</kw>越来越大，几乎每天晚上都要加班。当同事请他帮忙处理额外工作时，尽管已经非常疲惫，他却还是不好意思<kw>拒绝</kw>。\n<kw>反复</kw>考虑之后，他心里仍感到有些<kw>不安</kw>，担心因此得罪别人。不过仔细一想，他明白要想做好本职工作，就必须学会<kw>控制</kw>好自己的情绪，不能什么事都往自己身上揽。",
+   "altZh": "",
+   "notes": [
+    "“反复” làm phó từ đứng trước động từ (“反复考虑、反复修改”) biểu thị lặp đi lặp lại nhiều lần; trong văn cảnh cân nhắc kỹ lưỡng, dùng “反复考虑” tự nhiên hơn “考虑很多次”.",
+    "“不安” là tính từ diễn tả nỗi bồn chồn, áy náy trong lòng (“感到不安、心里不安”); “控制” kết hợp tự nhiên với “情绪、局势、体重、节奏” (“控制好自己的情绪”)."
+   ]
+  },
+  {
+   "id": "para-b2-01",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "lessonTitleZh": "第二课 · 差不多先生传",
+   "numberLabel": "1",
+   "vocabList": ["差不多", "精细", "讲究", "记性", "未免"],
+   "promptVi": "Tiểu Lý là người làm việc gì cũng chỉ cần <red>tàm tạm</red> là xong, chưa bao giờ chịu tỉ mỉ, <red>kỹ lưỡng</red>. Trong sinh hoạt hằng ngày cậu ấy cũng không mấy <red>cầu kỳ</red>, ăn mặc hay sắp xếp đồ đạc đều qua loa đại khái.\nKhông những thế, dạo gần đây <red>trí nhớ</red> của cậu ấy ngày càng kém, thường xuyên vừa dặn xong quay lưng đã quên. Với thái độ làm việc như vậy mà vẫn để cậu ấy một mình phụ trách dự án quan trọng, <red>e rằng</red> có phần quá liều lĩnh rồi.",
+   "answerZh": "小李这个人做任何事都觉得<kw>差不多</kw>就行了，从来不够<kw>精细</kw>。在日常生活中他也不太<kw>讲究</kw>，无论是穿衣打扮还是整理物品都十分随便。\n不仅如此，他近来的<kw>记性</kw>也越来越差，经常刚交代完的事转眼就忘。带着这样的工作态度，如果还要让他独自负责重要项目，<kw>未免</kw>有些太冒险了。",
+   "altZh": "",
+   "notes": [
+    "“讲究” trong Bài 2 vừa mang nghĩa “chú trọng” (“讲究卫生、讲究质量”) vừa mang nghĩa “cầu kỳ, kỹ tính” trong sinh hoạt (“穿衣讲究、不太讲究”); còn “精细” nhấn mạnh sự cẩn thận, chính xác đến từng chi tiết (“做工精细、算账精细”).",
+    "“未免” là phó từ đánh giá mang sắc thái nhẹ nhàng, giảm nhẹ sự phê bình (“e rằng hơi / không khỏi có phần”), rất hay đi trong khung “未免（有些）太 + Adj + 了”."
+   ]
+  },
+  {
+   "id": "para-b2-02",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "lessonTitleZh": "第二课 · 差不多先生传",
+   "numberLabel": "2",
+   "vocabList": ["从容", "焦急", "部门", "赔不是", "好在"],
+   "promptVi": "Hôm qua, do một <red>bộ phận</red> nhất thời sơ suất nên tập tài liệu hội nghị bị gửi nhầm trước giờ họp. Sau khi phát hiện vấn đề, các đồng nghiệp trong văn phòng đều vô cùng <red>sốt ruột</red>, duy chỉ có trưởng nhóm vẫn giữ thái độ <red>bình tĩnh</red>, nhanh chóng phân công mọi người chia nhau liên hệ xử lý.\nSau đó, đồng nghiệp phụ trách đã đích thân sang công ty đối tác <red>xin lỗi</red> chân thành. <red>May mà</red> khách hàng rất thông cảm, vấn đề được giải quyết suôn sẻ và không ảnh hưởng đến cuộc họp buổi chiều.",
+   "answerZh": "昨天，由于某个<kw>部门</kw>一时疏忽，会议资料在开会前发错了。发现问题后，办公室里的同事都感到十分<kw>焦急</kw>，唯独组长依然态度<kw>从容</kw>，迅速安排大家分头联系处理。\n事后，相关同事亲自去对方公司诚恳地<kw>赔不是</kw>。<kw>好在</kw>客户十分理解，问题顺利得到了解决，没有影响下午的会议。",
+   "altZh": "",
+   "notes": [
+    "“从容” (ung dung, điềm tĩnh, kết hợp quen thuộc “态度从容、从容地回答”) đối lập trực tiếp về sắc thái với “焦急” (nóng ruột, lo âu, “感到焦急、焦急地等待”).",
+    "“赔不是” mang sắc thái khẩu ngữ tự nhiên khi xin lỗi, nhận sai (“向对方赔不是、连声赔不是”); “好在” đặt đầu vế câu chỉ điều may mắn giúp tránh được hậu quả xấu (“may mà…”)."
+   ]
+  },
+  {
+   "id": "para-b3-01",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "lessonTitleZh": "第三课 · 我记忆中的两个女孩",
+   "numberLabel": "1",
+   "vocabList": ["记忆", "清晰", "关心", "感情", "仍然"],
+   "promptVi": "Cho dù đã tốt nghiệp đại học nhiều năm, quãng thời gian thanh xuân ấy vẫn luôn đọng lại sâu sắc trong <red>ký ức</red> của tôi. Gương mặt thân thương của các bạn cùng phòng và những buổi tối cùng nhau ôn thi đến nay vẫn hiện lên vô cùng <red>rõ nét</red>.\nKhi ấy điều kiện sinh hoạt tuy còn thiếu thốn, nhưng mọi người luôn chân thành <red>quan tâm</red> lẫn nhau, vun đắp nên một thứ <red>tình cảm</red> thật sâu đậm. Giờ đây mỗi người một ngả, song chúng tôi <red>vẫn</red> giữ liên lạc thường xuyên và luôn động viên nhau vượt qua khó khăn.",
+   "answerZh": "虽然大学毕业已经很多年了，但那段青春岁月一直深深地留在我的<kw>记忆</kw>中。室友们亲切的面容以及大家一起备考的夜晚，至今在我脑海里还非常<kw>清晰</kw>。\n那时生活条件虽然比较艰苦，但大家总是真诚地互相<kw>关心</kw>，建立起十分深厚的<kw>感情</kw>。如今我们各奔东西，可彼此<kw>仍然</kw>经常保持联系，始终互相鼓励着克服困难。",
+   "altZh": "",
+   "notes": [
+    "“记忆” thường dùng như danh từ (“留在记忆中、美好的记忆”); “清晰” diễn tả hình ảnh, âm thanh hoặc ký ức hiện lên rành mạch (“画面清晰、记忆非常清晰”).",
+    "“感情” đi với các động từ “建立、培养、增进、表达” (“建立深厚的感情”); “仍然” là phó từ đặt sau chủ ngữ biểu thị trạng thái tiếp diễn không đổi (“vẫn”)."
+   ]
+  },
+  {
+   "id": "para-b3-02",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "lessonTitleZh": "第三课 · 我记忆中的两个女孩",
+   "numberLabel": "2",
+   "vocabList": ["接触", "书信", "恋爱", "结婚", "勉强"],
+   "promptVi": "Hồi mới vào trường, hai người họ vốn ít có cơ hội <red>tiếp xúc</red>, chỉ thỉnh thoảng trao đổi chuyện học hành. Sau khi tốt nghiệp đi làm ở hai thành phố khác nhau, họ lại trở nên gắn bó hơn nhờ những cánh <red>thư từ</red> qua lại mỗi tháng.\n<red>Yêu nhau</red> được hơn ba năm thì gia đình hai bên đều mong họ sớm <red>kết hôn</red>. Tuy nhiên, chàng trai cho rằng chuyện trọng đại cả đời tuyệt đối không nên <red>miễn cưỡng</red>, phải đợi khi cả hai thực sự sẵn sàng mới quyết định.",
+   "answerZh": "刚入学那会儿，他俩平时很少有机会<kw>接触</kw>，只是偶尔聊聊学习上的事。毕业后各自去了不同的城市工作，两人反倒靠着每月的<kw>书信</kw>往来越走越近。\n<kw>恋爱</kw>三年多以后，双方家长都盼着他们早日<kw>结婚</kw>。不过，小伙子认为婚姻是终身大事，绝不能<kw>勉强</kw>，必须等两个人都真正做好准备再做决定。",
+   "altZh": "",
+   "notes": [
+    "“结婚” và “恋爱” đều là động từ ly hợp, không mang trực tiếp tân ngữ phía sau: nói “跟他结婚 / 谈恋爱 / 恋爱三年多”, tuyệt đối không nói “结婚他”.",
+    "“书信” thiên về văn viết chỉ thư từ nói chung (“书信往来、靠书信联系”); “勉强” vừa dùng làm động/tính từ chỉ sự gượng ép (“不要勉强、勉强答应”), vừa dùng làm phó từ chỉ mức sát nút (“勉强及格”)."
+   ]
+  },
+  {
+   "id": "para-b4-01",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "lessonTitleZh": "第四课 · 醉人的春夜",
+   "numberLabel": "1",
+   "vocabList": ["镇静", "无可奈何", "帮忙", "自卫", "噩梦"],
+   "promptVi": "Tối qua tôi tăng ca rất muộn mới về nhà, đạp xe đến nửa đường thì xe đạp bỗng dưng bị hỏng, xung quanh lại chẳng tìm thấy chỗ sửa xe nào, thật sự <red>bất lực không còn cách nào</red>. Ngoài phố tối om, tôi nắm chặt chiếc ô trong tay để phòng khi <red>tự vệ</red>, không hiểu sao còn nhớ lại <red>cơn ác mộng</red> mấy hôm trước vừa mơ, càng nghĩ càng thấy căng thẳng.\nNhưng tôi nhanh chóng giúp bản thân <red>bình tĩnh</red> lại; đúng lúc định gọi điện cho người bạn ở gần đó nhờ cậu ấy sang <red>giúp đỡ</red> thì trùng hợp có một người hàng xóm tan làm đi ngang qua, đã chủ động sửa xe giúp tôi.",
+   "answerZh": "昨晚我加班很晚才回家，骑到半路时自行车突然坏了，周围又找不到修车的地方，实在令人<kw>无可奈何</kw>。街上黑漆漆的，我紧紧握住手里的雨伞以备<kw>自卫</kw>，不知怎么还想起了前几天做过的那场<kw>噩梦</kw>，越想越紧张。\n不过我很快让自己<kw>镇静</kw>下来，正准备给住得近的朋友打电话请他过来<kw>帮忙</kw>时，恰好有位邻居下班路过，主动替我修好了车。",
+   "altZh": "",
+   "notes": [
+    "Lưu ý kết hợp từ: “令人（感到）无可奈何” (khiến người ta bất lực hết cách), “以备自卫” (để phòng khi tự vệ), “做过一场噩梦” (từng nằm mơ thấy một cơn ác mộng).",
+    "Động từ ly hợp “帮忙” dùng nguyên cụm khi không chen tân ngữ vào giữa (“请他过来帮忙”); khi nói “giúp ai làm gì” dùng “替/帮我修好了车”, không nói “帮忙我修车”."
+   ]
+  },
+  {
+   "id": "para-b4-02",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "lessonTitleZh": "第四课 · 醉人的春夜",
+   "numberLabel": "2",
+   "vocabList": ["格外", "招呼", "踌躇", "掏", "似懂非懂"],
+   "promptVi": "Cuối tuần tôi một mình đi dạo ở khu phố cổ thì vô tình bị lạc đường, bước vào một con ngõ nhỏ yên tĩnh <red>khác thường</red>. Tôi nhìn thấy ông chủ một quán trà nhỏ bên đường đang đứng ngoài cửa <red>chào mời</red> khách, vốn định sang hỏi đường, nhưng lại sợ làm phiền người ta buôn bán nên cứ đứng nguyên tại chỗ <red>do dự</red> một hồi lâu.\nÔng chủ nhiệt tình ấy nhìn ra sự băn khoăn của tôi, liền chủ động bước tới bắt chuyện; tuy tiếng địa phương ông nói tôi nghe <red>lờ mờ nửa hiểu nửa không</red>, nhưng ông vẫn cười rồi <red>móc</red> từ trong túi ra một cây bút và một tờ giấy, cẩn thận vẽ cho tôi một tấm bản đồ chỉ đường.",
+   "answerZh": "周末我一个人在老城区逛街时不小心迷了路，走进了一条<kw>格外</kw>安静的小胡同。我看见路边一家小茶馆的老板正站在门口<kw>招呼</kw>客人，原本想过去问路，可又怕打扰人家做生意，站在原地<kw>踌躇</kw>了好一会儿。\n那位热心的老板看出了我的顾虑，主动走过来跟我搭话；虽然他说的当地方言我听得<kw>似懂非懂</kw>，但他还是笑着从口袋里<kw>掏</kw>出一支笔和一张纸，认真地为我画了张路线图。",
+   "altZh": "",
+   "notes": [
+    "Phó từ “格外” (đặc biệt / khác thường) bổ nghĩa cho tính từ hoặc động từ tâm lý (“格外安静 / 格外热情”). Động từ “掏” thường đi với cấu trúc “从口袋里/包里掏出……” (móc từ trong túi ra).",
+    "“听得似懂非懂” dùng bổ ngữ trạng thái “得” để miêu tả mức độ nghe hiểu lờ mờ; “踌躇了好一会儿” diễn tả sự lưỡng lự, do dự."
+   ]
+  },
+  {
+   "id": "para-b5-01",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "lessonTitleZh": "第五课 · 话说“面的”",
+   "numberLabel": "1",
+   "vocabList": ["退休", "力不从心", "勇气", "团聚", "消磨"],
+   "promptVi": "Nhiều người cao tuổi khi mới <red>nghỉ hưu</red> bỗng dưng rảnh rỗi hẳn ra, thường không biết nên <red>giết thời gian</red> thế nào. Trong lòng họ tuy vẫn muốn đi đây đi đó như hồi còn trẻ, nhưng sức khỏe lại dần cảm thấy <red>lực bất tòng tâm</red>.\nThực ra, chỉ cần lấy hết <red>dũng khí</red> thử những sở thích mới, ngày thường trò chuyện nhiều hơn với bạn bè cũ, dịp lễ tết lại <red>đoàn tụ</red> cùng con cái đi làm ăn xa, cuộc sống tuổi già vẫn có thể trôi qua thật trọn vẹn và ấm áp.",
+   "answerZh": "很多老人刚<kw>退休</kw>时，一下子闲了下来，常常不知道该怎么<kw>消磨</kw>时间。他们心里虽然还想像年轻时那样四处走走，可身体却渐渐有些<kw>力不从心</kw>了。\n其实，只要鼓起<kw>勇气</kw>去尝试新的兴趣爱好，平时多和老朋友聊聊天，节假日再和在外地工作的儿女<kw>团聚</kw>，晚年生活同样可以过得充实而温暖。",
+   "altZh": "",
+   "notes": [
+    "Cụm cố định tự nhiên: “消磨时间” (giết thời gian), “鼓起勇气” (lấy hết dũng khí / can đảm), “有些力不从心” (có phần lực bất tòng tâm).",
+    "Động từ “团聚” dùng cho người thân ở xa nhau lâu ngày mới sum họp (“和在外地工作的儿女团聚”)."
+   ]
+  },
+  {
+   "id": "para-b5-02",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "lessonTitleZh": "第五课 · 话说“面的”",
+   "numberLabel": "2",
+   "vocabList": ["各行各业", "致富", "印象", "和气", "确实"],
+   "promptVi": "Ngày nay, trong <red>mọi ngành nghề</red> đều có không ít người dân bình thường <red>làm giàu</red> nhờ lao động chăm chỉ; tuy công việc vất vả, họ vẫn luôn tràn đầy nhiệt huyết với cuộc sống. Mấy hôm trước khi đi taxi, tôi tình cờ gặp một bác tài như vậy; bác ấy đối xử với mọi người vô cùng <red>hòa nhã</red>, lúc lên xe còn chủ động giúp tôi xếp chiếc vali lớn vào cốp sau, dọc đường lại kiên nhẫn giới thiệu cảnh đẹp hai bên đường.\nBác tài ấy đã để lại cho tôi <red>ấn tượng</red> vô cùng sâu sắc; gặp được người tài xế nhiệt tình và chu đáo như vậy <red>quả thực</red> khiến người ta cảm thấy trong lòng thật ấm áp.",
+   "answerZh": "如今，<kw>各行各业</kw>都有不少靠勤劳<kw>致富</kw>的普通人，他们虽然工作辛苦，却始终对生活充满热情。前几天我坐出租车时就遇到这样一位师傅，他对人十分<kw>和气</kw>，上车时主动帮我把大箱子放进后备箱，一路上还耐心地介绍沿途的风景。\n这位师傅给我留下了非常深刻的<kw>印象</kw>，遇到这样热心又周到的司机，<kw>确实</kw>让人心里觉得很温暖。",
+   "altZh": "",
+   "notes": [
+    "Cụm cố định trong bài: “各行各业” (mọi ngành nghề), “靠勤劳致富” (làm giàu nhờ chăm chỉ), “对人十分和气” (vô cùng hòa nhã với mọi người), “给某人留下深刻的印象” (để lại ấn tượng sâu sắc cho ai).",
+    "Phó từ “确实” (quả thực / đích thực) đứng trước động từ hoặc tính từ để khẳng định sự thật khách quan."
+   ]
+  },
+  {
+   "id": "para-b6-01",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "lessonTitleZh": "第六课 · 眼光",
+   "numberLabel": "1",
+   "vocabList": ["举办", "开幕", "场面", "充满", "失望"],
+   "promptVi": "Tháng trước, câu lạc bộ mỹ thuật trường chúng tôi đã <red>tổ chức</red> một buổi triển lãm tranh ảnh sinh viên mang tên “Ký ức thanh xuân”. Trước khi triển lãm diễn ra, các thành viên trong ban tổ chức đều <red>tràn đầy</red> kỳ vọng, dành gần hai tháng trời chuẩn bị tỉ mỉ từng khu trưng bày.\nTuy nhiên, đúng sáng hôm <red>khai mạc</red>, trời bỗng đổ mưa lớn kéo dài khiến số lượng người đến tham quan ít hơn hẳn dự kiến, <red>khung cảnh</red> tại hội trường trông có phần vắng vẻ. Điều này ít nhiều khiến mọi người cảm thấy <red>thất vọng</red>, nhưng cả nhóm vẫn động viên nhau kiên trì giới thiệu thật tốt các tác phẩm cho những vị khách ghé thăm.",
+   "answerZh": "上个月，我们学校的美术社团<kw>举办</kw>了一场名为“青春记忆”的学生绘画摄影展。展览开始前，组委会的成员们都<kw>充满</kw>期待，花了将近两个月时间仔细布置每一个展区。\n然而，就在<kw>开幕</kw>那天上午，外面突然下起大雨，前来参观的观众比预想的少得多，大厅里的<kw>场面</kw>显得有些冷清。这多少让大家感到有些<kw>失望</kw>，但团队依然互相鼓励，坚持为每一位到场的观众认真介绍作品。",
+   "altZh": "",
+   "notes": [
+    "Lưu ý kết hợp từ chuẩn của bài: “举办画展/摄影展” (tổ chức triển lãm), “充满期待/信心” (tràn đầy kỳ vọng/niềm tin), “开幕那天” (ngày khai mạc).",
+    "“场面显得有些冷清” diễn đạt tự nhiên khung cảnh vắng vẻ, tương phản với “热闹的场面”."
+   ]
+  },
+  {
+   "id": "para-b6-02",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "lessonTitleZh": "第六课 · 眼光",
+   "numberLabel": "2",
+   "vocabList": ["眼光", "收藏", "后悔", "坚决", "纷纷"],
+   "promptVi": "Ông Lý là một người rất có <red>con mắt nhìn nhận</red> nghệ thuật. Mười năm trước, khi một họa sĩ trẻ còn chưa có tên tuổi, ông đã mua lại mấy bức tranh phong cảnh của anh ấy để <red>sưu tầm</red>. Lúc đó nhiều bạn bè không hiểu, thậm chí còn khuyên ông đừng lãng phí tiền bạc, nhưng ông vẫn giữ thái độ <red>kiên quyết</red> tin rằng tác phẩm của người trẻ này chắc chắn có giá trị.\nGần đây, vị họa sĩ ấy bỗng trở nên nổi tiếng sau khi đoạt giải thưởng lớn, giới yêu nghệ thuật <red>lần lượt</red> tìm đến hỏi mua những tác phẩm đầu tay của anh. Những người từng không đánh giá cao năm xưa giờ đây đều vô cùng <red>hối hận</red>, còn ông Lý chỉ mỉm cười, tiếp tục trân trọng lưu giữ những bức tranh mình yêu thích.",
+   "answerZh": "李先生是一个很有艺术<kw>眼光</kw>的人。十年前，当一位年轻画家还没有成名时，他就买下了那位画家的几幅风景画并认真<kw>收藏</kw>起来。当时许多朋友都不理解，甚至劝他别浪费钱，但他态度十分<kw>坚决</kw>，相信这位年轻人的作品一定有价值。\n最近，那位画家在赢得一项重要大奖后迅速出了名，艺术爱好者们<kw>纷纷</kw>前来打听，希望能买到他早期的作品。当年不看好这些画的人如今都十分<kw>后悔</kw>，而李先生只是微微一笑，继续珍藏着自己喜爱的画作。",
+   "altZh": "",
+   "notes": [
+    "Chú ý cụm từ đặc trưng của Bài 6: “很有艺术眼光” (rất có con mắt nghệ thuật), “收藏起来” (cất giữ/sưu tầm lại), “态度十分坚决” (thái độ rất kiên quyết).",
+    "Phó từ “纷纷” chỉ nhiều người cùng lúc hoặc nối tiếp nhau hành động (“纷纷前来打听”), luôn đi kèm chủ ngữ số nhiều."
+   ]
+  },
+  {
+   "id": "para-b7-01",
+   "lessonKey": "bai-7",
+   "lessonLabel": "Bài 7",
+   "lessonTitleZh": "第七课 · 吸烟者的烦恼",
+   "numberLabel": "1",
+   "vocabList": ["烦恼", "养成", "嗜好", "毅力", "干脆"],
+   "promptVi": "Từ khi đi làm, Tiểu Trần dần <red>hình thành</red> thói quen thức khuya và hút thuốc mỗi khi gặp áp lực công việc. Cứ kéo dài như vậy, cổ họng anh ngày càng khó chịu, khiến anh cảm thấy vô cùng <red>phiền muộn</red>. Anh từng nhiều lần muốn từ bỏ <red>thói quen xấu</red> có hại cho sức khỏe này, nhưng vì thiếu <red>nghị lực</red> nên lần nào cũng bỏ dở giữa chừng.\nCuối tuần vừa rồi, sau khi nghe lời khuyên chân thành của gia đình, anh quyết định không do dự nữa mà <red>dứt khoát</red> vứt bỏ toàn bộ thuốc lá trong nhà và lập kế hoạch tập thể dục mỗi sáng, quyết tâm bắt đầu một lối sống lành mạnh hơn.",
+   "answerZh": "工作以后，小陈逐渐<kw>养成</kw>了一有压力就熬夜、抽烟的习惯。时间长了，他的嗓子越来越不舒服，这让他感到十分<kw>烦恼</kw>。他好几次想戒掉吸烟这个不良<kw>嗜好</kw>，可由于缺乏<kw>毅力</kw>，每次都半途而废。\n上个周末，听了家人真诚的劝告后，他决定不再犹豫，<kw>干脆</kw>把家里的香烟全部扔掉，并制定了每天早起锻炼的计划，决心过上更加健康的生活。",
+   "altZh": "",
+   "notes": [
+    "Chú ý kết hợp từ chuẩn trong Bài 7: “养成……的习惯” (rèn thành thói quen — đối chiếu bài tập 连词 trong sách), “不良嗜好” (thói quen/thú nghiện xấu), “缺乏毅力” (thiếu nghị lực).",
+    "Phó từ “干脆” diễn đạt hành động dứt khoát không chần chừ (“干脆把家里的香烟全部扔掉”)."
+   ]
+  },
+  {
+   "id": "para-b7-02",
+   "lessonKey": "bai-7",
+   "lessonLabel": "Bài 7",
+   "lessonTitleZh": "第七课 · 吸烟者的烦恼",
+   "numberLabel": "2",
+   "vocabList": ["尊重", "权利", "干涉", "保障", "创造"],
+   "promptVi": "Trong xã hội hiện đại, mỗi người đều có <red>quyền</red> lựa chọn lối sống cho riêng mình; chúng ta cần <red>tôn trọng</red> sự khác biệt của nhau và không tùy tiện <red>can thiệp</red> vào chuyện riêng tư của người khác.\nTuy nhiên, tự do cá nhân cũng có giới hạn. Quy định cấm hút thuốc ở nơi công cộng là để <red>bảo đảm</red> sức khỏe và an toàn chung của cộng đồng, qua đó cùng nhau <red>tạo dựng</red> một môi trường học tập và làm việc trong lành, văn minh hơn.",
+   "answerZh": "在现代社会中，每个人都有选择自己生活方式的<kw>权利</kw>；我们应当<kw>尊重</kw>彼此的差异，不随意<kw>干涉</kw>他人的私事。\n然而，个人自由也是有限度的。在公共场所禁止吸烟，是为了<kw>保障</kw>大家共同的健康与安全，从而一起<kw>创造</kw>一个更加清新、文明的学习和工作环境。",
+   "altZh": "",
+   "notes": [
+    "Vận dụng đúng các cặp động–tân trọng điểm Bài 7: “尊重彼此的差异” (tôn trọng sự khác biệt), “干涉他人的私事” (can thiệp chuyện riêng người khác), “保障……的健康与安全” (bảo đảm sức khỏe và an toàn), “创造……环境” (tạo dựng môi trường)."
+   ]
+  },
+  {
+   "id": "para-b9-01",
+   "lessonKey": "bai-9",
+   "lessonLabel": "Bài 9",
+   "lessonTitleZh": "第九课 · 李群求职记",
+   "numberLabel": "1",
+   "vocabList": ["求职", "房租", "意味", "独立"],
+   "promptVi": "Trong xã hội ngày nay, tìm việc làm là một bước quan trọng mà hầu hết các bạn trẻ đều phải trải qua. Việc thuê nhà, chẳng hạn như chọn nơi sống và cân nhắc chi phí thuê nhà, là một trong những vấn đề phải đối mặt sau khi tìm việc, điều này đồng nghĩa với việc bắt đầu cuộc sống độc lập.",
+   "answerZh": "在当今（现代）社会中，找工作是绝大多数年轻人都要经历的重要一步。租房，比如选择住处和考虑<kw>房租</kw>，是<kw>求职</kw>后需要面对的问题之一，这也<kw>意味</kw>着开始<kw>独立</kw>生活。",
+   "altZh": "",
+   "notes": [
+    "Sai phương vị từ <err>在现代社会上</err>: tiếng Trung dùng “在现代社会中” hoặc “在当今社会”, không dùng “社会上” với “现代”.",
+    "Sai lượng từ <err>开始一个独立生活</err>: “生活” không kết hợp với lượng từ “个”. Phải viết “开始独立生活” hoặc “开启一种独立的生活”.",
+    "Tinh chỉnh từ vựng tự nhiên hơn: “hầu hết các bạn trẻ” dùng “绝大多数年轻人” (chuẩn hơn “大部分”); “một bước quan trọng” dùng “重要一步”; “nơi sống” dùng “住处” gọn hơn “住的地方”."
+   ]
+  },
+  {
+   "id": "para-b9-02",
+   "lessonKey": "bai-9",
+   "lessonLabel": "Bài 9",
+   "lessonTitleZh": "第九课 · 李群求职记",
+   "numberLabel": "2",
+   "vocabList": ["T恤衫", "牛仔裤", "玩笑", "首饰", "意味"],
+   "promptVi": "Cách ăn mặc khi đi làm cũng chứa đựng nhiều ý nghĩa. Ví dụ như sự kết hợp giữa áo phông và quần jeans thịnh hành trong giới trẻ, có người cho rằng đó là cách thể hiện cá tính, trong khi một số người khác cho rằng việc ăn mặc như vậy quá tùy tiện.\nNhững câu đùa giỡn giữa đồng nghiệp cũng phản ánh quan điểm khác nhau về trang phục nơi công sở. Trang sức không chỉ đơn thuần là phụ kiện, đôi khi còn đại diện cho quan niệm giá trị và thái độ sống.",
+   "answerZh": "上班时的穿着也包含着许多<kw>意味</kw>。比如在年轻人中流行的<kw>T恤衫</kw>和<kw>牛仔裤</kw>的搭配，有的人认为那是体现个性的一种方式，而另一些人则认为这样穿太过随便。\n同事之间的<kw>玩笑</kw>也反映出大家对职场穿着的不同观点。<kw>首饰</kw>不单纯是一种配饰，有时还代表着价值观和生活态度。",
+   "altZh": "若按课文《李群求职记》把“意味”作动词用，末句也可译为：首饰不单纯是一种配饰，有时还意味着某种价值观和生活态度。",
+   "notes": [
+    "THIẾU TỪ KHÓA BẮT BUỘC <err>意味</err>: đề yêu cầu 5 từ (T恤衫、牛仔裤、玩笑、首饰、意味) nhưng bản dịch cũ viết <err>含着很多意义</err> và không xuất hiện từ “意味” ở đâu cả! Phải dùng “包含着许多意味” (hoặc dùng động từ “意味着” ở câu cuối: “有时还意味着某种价值观和生活态度”).",
+    "Diễn đạt chưa mượt <err>年轻人流行T恤衫和牛仔裤的搭配</err>: “thịnh hành trong giới trẻ” nên chuyển thành định ngữ “在年轻人中流行的T恤衫和牛仔裤的搭配”; vế đối lập dùng “而另一些人则认为这样穿太过随便”.",
+    "Sai ngữ pháp cụm danh từ <err>工作场合的穿着的不同观点</err>: lặp “的” liền kề và thiếu giới từ “对” (“quan điểm khác nhau về…”). Sửa thành “对职场穿着的不同观点/看法”."
+   ]
+  },
+  {
+   "id": "para-b9-03",
+   "lessonKey": "bai-9",
+   "lessonLabel": "Bài 9",
+   "lessonTitleZh": "第九课 · 李群求职记",
+   "numberLabel": "3",
+   "vocabList": ["招聘", "简历"],
+   "promptVi": "Trong khoảng thời gian chuẩn bị tốt nghiệp, anh ấy bắt đầu tìm việc làm. Ngày hôm đó, anh ấy tìm thấy một vài thông báo tuyển dụng trên mạng, một số công ty đang tuyển nhân viên, có khá nhiều lựa chọn, có vài vị trí khá phù hợp.\nAnh ấy vội vàng chuẩn bị hồ sơ xin việc, trong đó nhấn mạnh về quá trình học tập và những giải thưởng anh đã giành được trong thời đại học. Anh hy vọng sẽ được mời phỏng vấn và đàm phán được mức lương tốt.",
+   "answerZh": "在准备毕业的那段时间里，他开始求职。那天，他在网上找到了几条<kw>招聘</kw>信息，一些公司正在<kw>招聘</kw>员工，选择相当多，其中有几个岗位还比较合适。\n他连忙准备求职<kw>简历</kw>，在简历中重点突出了自己大学期间的学习经历和所获得的奖项。他希望能收到面试邀请，并谈到一个不错的薪资待遇（报酬）。",
+   "altZh": "",
+   "notes": [
+    "Lỗi đại từ nghiêm trọng <err>那天她</err>: xuyên suốt đoạn là “anh ấy” (他), nhưng câu 2 lại đánh nhầm thành “她” → sửa lại thành “他”.",
+    "Sai lượng từ <err>几个招聘广告</err>: thông báo tuyển dụng trên mạng dùng lượng từ “几条” hoặc “几则” (“几条招聘信息” / “几则招聘启事”), không dùng “几个”.",
+    "Bỏ sót sắc thái “khá” và câu liệt kê hơi rời: sửa thành “选择相当多，其中有几个岗位还比较合适”.",
+    "Sai kết hợp từ nặng <err>谈成好工资</err>: “谈成” đi với hợp đồng/giao dịch, không đi với “好工资”. “Đàm phán được mức lương tốt” phải dịch là “谈到一个不错的薪资待遇” (hoặc tận dụng ngay từ vựng bài 9 là “报酬”: “谈妥一份不错的报酬”). Đồng thời “重点写他……的学习背景” sửa thành “重点突出了自己大学期间的学习经历和所获得的奖项” tự nhiên và sát “quá trình học tập” hơn."
+   ]
+  },
+  {
+   "id": "para-b11-01",
+   "lessonKey": "bai-11",
+   "lessonLabel": "Bài 11",
+   "lessonTitleZh": "第十一课 · 热爱绿色",
+   "numberLabel": "1",
+   "vocabList": ["农药", "化肥", "污染", "检验", "消费"],
+   "promptVi": "Những năm gần đây, cùng với việc mức sống được nâng cao, người dân ngày càng coi trọng vấn đề an toàn thực phẩm. Trước đây, trong quá trình trồng rau, vì muốn đạt sản lượng cao nên không ít nơi đã sử dụng quá nhiều thuốc trừ sâu và phân bón hóa học, điều này không chỉ làm hư hại kết cấu đất mà còn gây ra ô nhiễm nghiêm trọng cho nguồn nước.\nNgày nay, các địa phương bắt đầu đẩy mạnh phát triển nông nghiệp xanh. Chỉ những nông sản trải qua khâu kiểm định nghiêm ngặt và đạt tiêu chuẩn an toàn mới được đưa vào thị trường tiêu thụ. Quan niệm sống khỏe và thân thiện với môi trường này không chỉ chiếm được lòng tin của người dân mà còn thúc đẩy mức tiêu dùng thực phẩm xanh tăng trưởng nhanh chóng.",
+   "answerZh": "近年来，随着生活水平的提高，人们对食品安全越来越重视。以前在种植蔬菜的过程中，为了追求高产量，不少地方过多地使用了<kw>农药</kw>和<kw>化肥</kw>，这不仅破坏了土壤结构，也给水源带来了严重的<kw>污染</kw>。\n如今，各地开始大力推广绿色农业。只有经过严格<kw>检验</kw>、符合安全标准的农产品，才能进入市场销售。这种健康环保的理念不仅赢得了市民的信赖，也带动了绿色食品<kw>消费</kw>的快速增长。",
+   "altZh": "",
+   "notes": [
+    "Động từ đi cùng “污染” thường là “造成污染 / 带来污染 / 受到污染”; “dùng quá nhiều thuốc trừ sâu, phân hóa học” diễn đạt chuẩn là “过多地使用了农药和化肥” (hoặc “过量使用农药和化肥”).",
+    "“经过严格检验” là cụm cố định quen thuộc trong ngữ cảnh kiểm định chất lượng; danh từ “消费” kết hợp tự nhiên trong “绿色食品消费”."
+   ]
+  },
+  {
+   "id": "para-b11-02",
+   "lessonKey": "bai-11",
+   "lessonLabel": "Bài 11",
+   "lessonTitleZh": "第十一课 · 热爱绿色",
+   "numberLabel": "2",
+   "vocabList": ["自然", "上市", "信号", "投向", "幽默"],
+   "promptVi": "Sáng sớm tinh mơ, khu chợ rau đã nhộn nhịp khác thường, các loại rau tươi theo mùa vừa mới bày bán ra thị trường đã thu hút rất đông khách hàng. Mọi người đều hướng ánh mắt về phía những bó rau xanh dán nhãn “thực phẩm sạch” trên sạp hàng; tuy giá có nhỉnh hơn một chút nhưng vẫn vô cùng đắt hàng.\nMột ông cụ cố tình chọn mấy bó cải bó xôi trên lá có vài lỗ sâu ăn. Chàng thanh niên bán rau hơi ngại ngùng, nhưng ông cụ lại cười một cách hài hước và nói: “Có sâu ăn mới chứng tỏ đây là rau mọc thuận theo tự nhiên, không phun thuốc đấy chứ!” Nghe xong chàng trai chợt hiểu ra, hóa ra những chi tiết tưởng như không đáng chú ý này lại chính là tín hiệu tích cực cho thấy mọi người ngày càng yêu thích sức khỏe và quan tâm đến bảo vệ môi trường sinh thái.",
+   "answerZh": "一大早，菜市场里热闹非凡，各种新鲜的应季蔬菜刚一<kw>上市</kw>，就吸引了不少顾客。大家都把目光<kw>投向</kw>摊位上那些贴着“绿色食品”标志的青菜，虽然价格稍微贵了一点儿，却依然非常抢手。\n一位老爷爷特意挑了几把叶子上带有小虫眼的菠菜。卖菜的小伙子有些不好意思，老爷爷却<kw>幽默</kw>地笑着说：“有虫子咬过，才说明这是顺应<kw>自然</kw>长出来的菜嘛！”小伙子听后恍然大悟，原来这些不起眼的细节，正是大家越来越热爱健康、关注生态环保的积极<kw>信号</kw>。",
+   "altZh": "",
+   "notes": [
+    "Động từ “投向” (hướng về, dồn về) thường dùng trong cụm cố định “把目光投向……” hoặc “将资金投向……”.",
+    "“刚一上市” kết hợp mẫu “一……就……” diễn tả hàng hóa vừa mới ra thị trường; “信号” thường đi với định ngữ “积极信号” hoặc “重要信号”."
+   ]
+  },
+  {
+   "id": "para-b12-01",
+   "lessonKey": "bai-12",
+   "lessonLabel": "Bài 12",
+   "lessonTitleZh": "第十二课 · 买彩票",
+   "numberLabel": "1",
+   "vocabList": ["彩票", "发起", "凑", "股份", "喜事"],
+   "promptVi": "Dạo gần đây hàng xóm láng giềng rất hào hứng mua vé số, bác Trương cũng đứng ra khởi xướng một hoạt động “góp tiền mua chung”. Mọi người người hai tệ, người năm tệ gom lại được một trăm tệ, lại còn tính rõ cổ phần theo số tiền mỗi người bỏ ra và ghi chép cẩn thận vào một cuốn sổ nhỏ.\nTrong lòng ai nấy đều mong gặp được chuyện vui trúng giải lớn. Bác Trương cười bảo, nếu thực sự trúng thưởng thì mọi người cùng nhau vui vẻ chia tiền thưởng; còn dù không trúng, hàng xóm láng giềng quây quần bên nhau cho vui cửa vui nhà cũng thú vị lắm rồi.",
+   "answerZh": "最近街坊们特别热衷于买<kw>彩票</kw>，张大妈也<kw>发起</kw>了一次“合买”活动。大家你两块、我五块地<kw>凑</kw>了一百块钱，还按每人出钱的多少算好了<kw>股份</kw>，认真地记在一个小账本上。\n大伙儿心里都盼着能碰上中大奖的<kw>喜事</kw>。张大妈笑着说，要是真中了奖，大家就高高兴兴地一起分奖金；就算没中，邻里之间聚在一起热热闹闹的，也挺有意思。",
+   "altZh": "",
+   "notes": [
+    "Động từ “凑” (gom góp lại cho đủ) dùng trực tiếp với số tiền (“凑了一百块钱” hoặc “凑齐一百块钱”); “算好股份 / 记在小账本上” bám sát bối cảnh Bài 12.",
+    "“喜事” mang nghĩa chuyện vui mừng (như trúng thưởng, cưới hỏi), kết hợp tự nhiên với động từ “碰上” hoặc “遇到”."
+   ]
+  },
+  {
+   "id": "para-b12-02",
+   "lessonKey": "bai-12",
+   "lessonLabel": "Bài 12",
+   "lessonTitleZh": "第十二课 · 买彩票",
+   "numberLabel": "2",
+   "vocabList": ["整整", "代办", "算卦", "疯", "赌"],
+   "promptVi": "Để mua được tấm vé số nghe nói có thể mang lại may mắn đó, Lý Minh và mấy người bạn đã bàn bạc suốt hai ngày ròng rã. Vì bình thường mọi người bận rộn công việc không thu xếp đi được, họ đặc biệt nhờ một người bạn học cũ đáng tin cậy làm thay việc mua vé. Trước lúc đi mua vé, có một người bạn thậm chí còn chạy ra đầu phố nhờ người xem quẻ bói, nhất quyết phải chọn một phương hướng và ngày lành mới yên tâm.\nTừ sau khi mua vé số, người bạn ấy ngày nào cũng dán mắt vào tin tức mở thưởng, trong đầu toàn là chuyện phát tài, trông cứ như sắp phát điên lên vậy. Lý Minh khuyên cậu ấy rằng, mua vé số chỉ là một chút giải trí nhỏ trong cuộc sống, tuyệt đối không được quá mê muội, càng không thể mang số tiền vất vả kiếm được ra để đánh bạc, giữ một tâm thế bình thản mới là điều quan trọng nhất.",
+   "answerZh": "为了买到那张据说能带来好运的彩票，李明和几个朋友商量了<kw>整整</kw>两天。因为大家平时工作忙抽不开身，他们特意拜托一位信得过的老同学<kw>代办</kw>买票的事。临买票前，有位朋友甚至还跑去街口找人<kw>算卦</kw>，非要挑个吉利的方向和日子才放心。\n自从买了彩票，那位朋友每天都盯着开奖消息看，满脑子都是发财的事，简直快<kw>疯</kw>了。李明劝他说，买彩票只是生活中的一点小娱乐，千万不能太沉迷，更不能拿辛苦挣来的钱去<kw>赌</kw>，保持一颗平常心才是最重要的。",
+   "altZh": "",
+   "notes": [
+    "“整整” (trọn vẹn, suốt) dùng trước cụm số lượng thời gian như “整整两天 / 整整一个星期” để nhấn mạnh thời gian kéo dài.",
+    "“代办” nghĩa là làm thay, xử lý hộ việc gì (“代办买票的事 / 代办手续”); “赌” đứng làm động từ chỉ hành vi đánh bạc, đánh cược (“拿……去赌 / 赌钱”)."
+   ]
+  }
+ ]
+}

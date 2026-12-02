@@ -86,8 +86,6 @@ export const hanzihomeQueryKeys = {
   since,
  ],
  homeLearningOverview: (userId: UserScope) => ["hanzihome", "home-learning-overview", userId],
- learningLoop: ["hanzihome", "learning-loop"],
- learningLoopForUser: (userId: UserScope) => ["hanzihome", "learning-loop", userId],
  aiConversationRuntimeHealth: (runtimeKeyId: string) => [
   "hanzihome",
   "ai-conversation",

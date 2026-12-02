@@ -84,7 +84,6 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1")(
      route.fulfill({
       json: {
        overview: {
-        learningLoopDueCount: 0,
         readerCompletedCount: 0,
         readerDocumentCount: 0,
        },
@@ -395,7 +394,6 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1").each(dashboardViewportCases)(
       return route.fulfill({
        json: {
         overview: {
-         learningLoopDueCount: 0,
          readerCompletedCount: 0,
          readerDocumentCount: 0,
         },
@@ -408,7 +406,6 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1").each(dashboardViewportCases)(
          ? { count: 0 }
          : { attempts: [] },
       });
-     if (pathname === "/api/hanzihome/memory-tips") return route.fulfill({ json: { items: [] } });
      unexpected.push(pathname);
      return route.abort();
     });
@@ -637,7 +634,6 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1").each(continuationViewportCases)(
       return route.fulfill({
        json: {
         overview: {
-         learningLoopDueCount: 0,
          readerCompletedCount: 0,
          readerDocumentCount: 0,
         },
@@ -650,7 +646,6 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1").each(continuationViewportCases)(
          ? { count: 0 }
          : { attempts: [] },
       });
-     if (pathname === "/api/hanzihome/memory-tips") return route.fulfill({ json: { items: [] } });
      unexpected.push(pathname);
      return route.abort();
     });

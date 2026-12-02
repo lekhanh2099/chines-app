@@ -2,9 +2,7 @@ import { Bookmark } from "lucide-react";
 
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
-import { SaveMemoryTipButton } from "@/features/hanzihome/memory-tips/SaveMemoryTipButton";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
-import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import {
  HanziText,
@@ -15,7 +13,6 @@ import {
 export function VocabDetailHeader({
  word,
  bookmarked,
- lessonId,
  compact = false,
  onBookmark,
 }: {
@@ -68,23 +65,6 @@ export function VocabDetailHeader({
       <Bookmark className="h-4 w-4" />
       {bookmarked ? "Đã lưu" : "Lưu"}
      </Button>
-
-     <SaveMemoryTipButton
-      payload={{
-       tipType: "vocab",
-       title: `${word.hanzi} · ${word.pinyin}`,
-       body: `${word.meaning.hanviet} · ${getVocabDisplayMeaning(word)}`,
-       exampleZh: word.examples[0]?.zh,
-       examplePinyin: word.examples[0]?.pinyin,
-       exampleVi: word.examples[0]?.vi,
-       sourceType: "vocab",
-       sourceLessonId: lessonId,
-       sourceItemId: word.runtimeId,
-       sourceLabel: word.hanzi,
-       tags: ["vocab", word.category, ...word.tags].filter(Boolean),
-       weight: 2,
-      }}
-     />
     </div>
    </div>
 

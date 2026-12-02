@@ -24,9 +24,7 @@ async function loadViMessages() {
   aiLookupSettings,
   aiUsage,
   apiKeySetup,
-  learningLoop,
   home,
-  memoryTips,
   vocab,
   notebook,
   businessChinese,
@@ -37,6 +35,7 @@ async function loadViMessages() {
   speakingDrills,
   youtubeShadowing,
   skillsHub,
+  examHub,
  ] = await Promise.all([
   import("../../messages/vi/common.json"),
   import("../../messages/vi/shell.json"),
@@ -60,9 +59,7 @@ async function loadViMessages() {
   import("../../messages/vi/ai-lookup-settings.json"),
   import("../../messages/vi/ai-usage.json"),
   import("../../messages/vi/api-key-setup.json"),
-  import("../../messages/vi/learning-loop.json"),
   import("../../messages/vi/home.json"),
-  import("../../messages/vi/memory-tips.json"),
   import("../../messages/vi/vocab.json"),
   import("../../messages/vi/notebook.json"),
   import("../../messages/vi/business-chinese.json"),
@@ -73,6 +70,7 @@ async function loadViMessages() {
   import("../../messages/vi/speaking-drills.json"),
   import("../../messages/vi/youtube-shadowing.json"),
   import("../../messages/vi/skills-hub.json"),
+  import("../../messages/vi/exam-hub.json"),
  ]);
 
  return {
@@ -94,9 +92,7 @@ async function loadViMessages() {
   AiLookupSettings: aiLookupSettings.default,
   AiUsage: aiUsage.default,
   ApiKeySetup: apiKeySetup.default,
-  LearningLoop: learningLoop.default,
   Home: home.default,
-  MemoryTips: memoryTips.default,
   Vocab: vocab.default,
   Notebook: notebook.default,
   BusinessChinese: businessChinese.default,
@@ -107,6 +103,7 @@ async function loadViMessages() {
   SpeakingDrills: speakingDrills.default,
   YoutubeShadowing: youtubeShadowing.default,
   SkillsHub: skillsHub.default,
+  ExamHub: examHub.default,
  };
 }
 
@@ -136,9 +133,7 @@ async function loadEnMessages(): Promise<AppMessages> {
   aiLookupSettings,
   aiUsage,
   apiKeySetup,
-  learningLoop,
   home,
-  memoryTips,
   vocab,
   notebook,
   businessChinese,
@@ -149,6 +144,7 @@ async function loadEnMessages(): Promise<AppMessages> {
   speakingDrills,
   youtubeShadowing,
   skillsHub,
+  examHub,
  ] = await Promise.all([
   import("../../messages/en/common.json"),
   import("../../messages/en/shell.json"),
@@ -172,9 +168,7 @@ async function loadEnMessages(): Promise<AppMessages> {
   import("../../messages/en/ai-lookup-settings.json"),
   import("../../messages/en/ai-usage.json"),
   import("../../messages/en/api-key-setup.json"),
-  import("../../messages/en/learning-loop.json"),
   import("../../messages/en/home.json"),
-  import("../../messages/en/memory-tips.json"),
   import("../../messages/en/vocab.json"),
   import("../../messages/en/notebook.json"),
   import("../../messages/en/business-chinese.json"),
@@ -185,6 +179,7 @@ async function loadEnMessages(): Promise<AppMessages> {
   import("../../messages/en/speaking-drills.json"),
   import("../../messages/en/youtube-shadowing.json"),
   import("../../messages/en/skills-hub.json"),
+  import("../../messages/en/exam-hub.json"),
  ]);
 
  return {
@@ -206,9 +201,7 @@ async function loadEnMessages(): Promise<AppMessages> {
   AiLookupSettings: aiLookupSettings.default,
   AiUsage: aiUsage.default,
   ApiKeySetup: apiKeySetup.default,
-  LearningLoop: learningLoop.default,
   Home: home.default,
-  MemoryTips: memoryTips.default,
   Vocab: vocab.default,
   Notebook: notebook.default,
   BusinessChinese: businessChinese.default,
@@ -219,6 +212,7 @@ async function loadEnMessages(): Promise<AppMessages> {
   SpeakingDrills: speakingDrills.default,
   YoutubeShadowing: youtubeShadowing.default,
   SkillsHub: skillsHub.default,
+  ExamHub: examHub.default,
  };
 }
 
@@ -246,9 +240,7 @@ async function loadZhCnMessages(): Promise<AppMessages> {
   aiLookupSettings,
   aiUsage,
   apiKeySetup,
-  learningLoop,
   home,
-  memoryTips,
   vocab,
   notebook,
   businessChinese,
@@ -259,6 +251,7 @@ async function loadZhCnMessages(): Promise<AppMessages> {
   speakingDrills,
   youtubeShadowing,
   skillsHub,
+  examHub,
  ] = await Promise.all([
   import("../../messages/zh-CN/common.json"),
   import("../../messages/zh-CN/shell.json"),
@@ -282,9 +275,7 @@ async function loadZhCnMessages(): Promise<AppMessages> {
   import("../../messages/zh-CN/ai-lookup-settings.json"),
   import("../../messages/zh-CN/ai-usage.json"),
   import("../../messages/zh-CN/api-key-setup.json"),
-  import("../../messages/zh-CN/learning-loop.json"),
   import("../../messages/zh-CN/home.json"),
-  import("../../messages/zh-CN/memory-tips.json"),
   import("../../messages/zh-CN/vocab.json"),
   import("../../messages/zh-CN/notebook.json"),
   import("../../messages/zh-CN/business-chinese.json"),
@@ -295,6 +286,7 @@ async function loadZhCnMessages(): Promise<AppMessages> {
   import("../../messages/zh-CN/speaking-drills.json"),
   import("../../messages/zh-CN/youtube-shadowing.json"),
   import("../../messages/zh-CN/skills-hub.json"),
+  import("../../messages/zh-CN/exam-hub.json"),
  ]);
 
  return {
@@ -316,9 +308,7 @@ async function loadZhCnMessages(): Promise<AppMessages> {
   AiLookupSettings: aiLookupSettings.default,
   AiUsage: aiUsage.default,
   ApiKeySetup: apiKeySetup.default,
-  LearningLoop: learningLoop.default,
   Home: home.default,
-  MemoryTips: memoryTips.default,
   Vocab: vocab.default,
   Notebook: notebook.default,
   BusinessChinese: businessChinese.default,
@@ -329,6 +319,7 @@ async function loadZhCnMessages(): Promise<AppMessages> {
   SpeakingDrills: speakingDrills.default,
   YoutubeShadowing: youtubeShadowing.default,
   SkillsHub: skillsHub.default,
+  ExamHub: examHub.default,
  };
 }
 

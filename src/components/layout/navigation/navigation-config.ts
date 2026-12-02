@@ -8,11 +8,9 @@ import {
  Headphones,
  Home,
  Landmark,
- Languages,
  Layers3,
  LayoutGrid,
  LibraryBig,
- Lightbulb,
  ListTree,
  NotebookPen,
  NotebookTabs,
@@ -20,7 +18,6 @@ import {
  SearchCheck,
  Settings,
  Target,
- Workflow,
 } from "lucide-react";
 import type { AppMessages } from "@/i18n/messages";
 
@@ -50,7 +47,14 @@ export const navigationItems = {
   messageKey: "navigation.items.skillsHub",
   icon: Headphones,
   href: "/skills",
-  aliases: ["/shadowing", "/speaking-drills", "/daily-reading", "/conversation", "/dictation"],
+  aliases: [
+   "/shadowing",
+   "/speaking-drills",
+   "/daily-reading",
+   "/conversation",
+   "/dictation",
+   "/exam-hub",
+  ],
  },
  reader: { messageKey: "navigation.items.reader", icon: BookOpenText, href: "/reader" },
  readerCourse: {
@@ -119,21 +123,6 @@ export const navigationItems = {
   href: "/notes",
   match: "prefix",
  },
- translationStudio: {
-  messageKey: "navigation.items.translationStudio",
-  icon: Languages,
-  href: "/translation",
- },
- memoryTips: {
-  messageKey: "navigation.items.memoryTips",
-  icon: Lightbulb,
-  href: "/memory-tips",
- },
- learningLoop: {
-  messageKey: "navigation.items.learningLoop",
-  icon: Workflow,
-  href: "/learning-loop",
- },
  radicals: {
   messageKey: "navigation.items.radicals",
   icon: Layers3,
@@ -175,9 +164,6 @@ export const navigationItems = {
  personalLearning: NavigationItemConfig;
  notebook: NavigationItemConfig;
  notes: NavigationItemConfig;
- translationStudio: NavigationItemConfig;
- memoryTips: NavigationItemConfig;
- learningLoop: NavigationItemConfig;
  radicals: NavigationItemConfig;
  inspector: NavigationItemConfig;
  htmlArtifacts: NavigationItemConfig;
@@ -252,29 +238,6 @@ export const navigationGroups = [
     collapsible: true,
     labelled: false,
     itemIds: ["humanities", "htmlArtifacts"],
-   },
-  ],
- },
- {
-  id: "practice",
-  messageKey: "navigation.groups.practice",
-  icon: Target,
-  sections: [
-   {
-    id: "practice-main",
-    messageKey: "navigation.sections.practiceListeningSpeaking",
-    icon: Target,
-    collapsible: false,
-    labelled: false,
-    itemIds: ["translationStudio"],
-   },
-   {
-    id: "practice-review",
-    messageKey: "navigation.sections.practiceReview",
-    icon: RefreshCcw,
-    collapsible: false,
-    labelled: true,
-    itemIds: ["memoryTips", "learningLoop"],
    },
   ],
  },

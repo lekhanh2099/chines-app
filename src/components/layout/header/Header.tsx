@@ -47,7 +47,6 @@ type BreadcrumbMessageKey =
  | "breadcrumbs.settings"
  | "breadcrumbs.radicals"
  | "breadcrumbs.hanzihome"
- | "breadcrumbs.memoryTips"
  | "breadcrumbs.htmlArtifacts"
  | "breadcrumbs.apiDocs"
  | "breadcrumbs.notes"
@@ -224,7 +223,6 @@ function getSimpleHeaderBreadcrumb(pathname: string): SimpleHeaderBreadcrumb | n
  if (pathname === "/settings") return { labelKey: "breadcrumbs.settings" };
  if (pathname === "/radicals") return { labelKey: "breadcrumbs.radicals" };
  if (pathname === "/hanzihome") return { labelKey: "breadcrumbs.hanzihome" };
- if (pathname === "/memory-tips") return { labelKey: "breadcrumbs.memoryTips" };
  if (pathname === "/html-artifacts") return { labelKey: "breadcrumbs.htmlArtifacts" };
  if (pathname === "/api-docs") return { labelKey: "breadcrumbs.apiDocs" };
  if (pathname.startsWith("/note/")) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookmarkPlus, ChevronLeft, Info, Play, Trash2, X } from "lucide-react";
+import { ChevronLeft, Info, Play, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -14,7 +14,6 @@ export function ReaderSelectionMoreActions({
  onModeChange,
  onClear,
  onRemoveAnnotation,
- onAddToReview,
  onLookup,
  onPlayFromHere,
 }: ReaderSelectionPopoverContentProps) {
@@ -63,11 +62,6 @@ export function ReaderSelectionMoreActions({
       {t("playFromHere")}
      </Button>
     ) : null}
-
-    <Button type="button" size="compact" variant="ghost" align="start" onClick={onAddToReview}>
-     <BookmarkPlus className="size-3.5" />
-     {t("review")}
-    </Button>
 
     <Button
      type="button"

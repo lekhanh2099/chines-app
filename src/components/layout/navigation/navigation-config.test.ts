@@ -22,7 +22,7 @@ describe("navigation configuration", () => {
  });
 
  it("keeps the approved top-level information architecture", () => {
-  expect(navigationGroups.map((group) => group.id)).toEqual(["learning", "practice", "personal"]);
+  expect(navigationGroups.map((group) => group.id)).toEqual(["learning", "personal"]);
   expect(
    navigationGroups.every((group) => group.sections.every((section) => section.itemIds.length > 0)),
   ).toBe(true);
@@ -32,7 +32,7 @@ describe("navigation configuration", () => {
   expect(
    navigationGroups[0]?.sections.find((section) => section.id === "learning-more")?.itemIds,
   ).toEqual(["humanities", "htmlArtifacts"]);
-  expect(navigationGroups[2]?.sections.flatMap((section) => section.itemIds)).not.toContain(
+  expect(navigationGroups[1]?.sections.flatMap((section) => section.itemIds)).not.toContain(
    "htmlArtifacts",
   );
  });
@@ -52,7 +52,7 @@ describe("navigation configuration", () => {
   });
  });
 
- it("groups all five skills destinations under the skills hub aliases", () => {
+ it("groups all skills destinations under the skills hub aliases", () => {
   expect(navigationItems.skillsHub.href).toBe("/skills");
   expect(navigationItems.skillsHub.aliases).toEqual([
    "/shadowing",
@@ -60,11 +60,13 @@ describe("navigation configuration", () => {
    "/daily-reading",
    "/conversation",
    "/dictation",
+   "/exam-hub",
   ]);
   expect(Object.hasOwn(navigationItems, "dailyReading")).toBe(false);
   expect(Object.hasOwn(navigationItems, "speakingDrills")).toBe(false);
   expect(Object.hasOwn(navigationItems, "dictation")).toBe(false);
   expect(Object.hasOwn(navigationItems, "conversation")).toBe(false);
+  expect(Object.hasOwn(navigationItems, "examHub")).toBe(false);
  });
 
  it("keeps reading and HSK destinations inside the learning journey", () => {
@@ -89,16 +91,19 @@ describe("navigation configuration", () => {
  });
 
  it("keeps personal destinations together without a separate system group", () => {
-  expect(navigationGroups[2]?.sections[0]?.itemIds).toEqual(["personalLearning", "notebook"]);
-  expect(navigationGroups[2]?.sections).toHaveLength(1);
+  expect(navigationGroups[1]?.sections[0]?.itemIds).toEqual(["personalLearning", "notebook"]);
+  expect(navigationGroups[1]?.sections).toHaveLength(1);
   expect(navigationGroups.some((group) => group.id === "system")).toBe(false);
+  expect(navigationGroups.some((group) => group.id === "practice")).toBe(false);
  });
 
  it("keeps Settings-owned destinations out of global navigation", () => {
   expect(Object.hasOwn(navigationItems, "dataQuality")).toBe(false);
   expect(Object.hasOwn(navigationItems, "apiDocs")).toBe(false);
   expect(Object.hasOwn(navigationItems, "tts")).toBe(false);
-  expect(navigationGroups[1]?.sections[0]?.itemIds).toEqual(["translationStudio"]);
+  expect(Object.hasOwn(navigationItems, "translationStudio")).toBe(false);
+  expect(Object.hasOwn(navigationItems, "memoryTips")).toBe(false);
+  expect(Object.hasOwn(navigationItems, "learningLoop")).toBe(false);
   expect(navigationItems.settings.aliases).toEqual(["/tts", "/data-quality", "/api-docs"]);
  });
 

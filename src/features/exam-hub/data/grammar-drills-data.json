@@ -1,0 +1,834 @@
+{
+ "positionChoices": [
+  {
+   "id": "pos-rev-01",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "source": "review-1-6",
+   "sentence": "他A是B老师傅，C技术水平真到家，一会儿的功夫D就修好了。",
+   "word": "毕竟",
+   "answer": "A",
+   "completedSentence": "他毕竟是老师傅，技术水平真到家，一会儿的功夫就修好了。",
+   "viMeaning": "Ông ấy dẫu sao cũng là thợ lành nghề lâu năm, trình độ kỹ thuật thật điêu luyện, chỉ trong chốc lát đã sửa xong rồi.",
+   "explanation": "“毕竟” (Bài 6 — dẫu sao cũng, suy cho cùng) là phó từ, đứng sau chủ ngữ “他” và trước động từ vị ngữ “是老师傅” (vị trí A) để nhấn mạnh sự thật cốt lõi làm nguyên nhân cho vế sau. Không thể đặt giữa “是” và tân ngữ “老师傅” (B), không hợp nghĩa ở C hay D."
+  },
+  {
+   "id": "pos-rev-02",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "source": "review-1-6",
+   "sentence": "我A越急于B想知道这件事的结果，他就越C慢吞吞地，D不告诉我，故意气我。",
+   "word": "偏偏",
+   "answer": "D",
+   "completedSentence": "我越急于想知道这件事的结果，他就越慢吞吞地，偏偏不告诉我，故意气我。",
+   "viMeaning": "Tôi càng nóng lòng muốn biết kết quả chuyện này thì anh ta lại càng chậm rì rì, cố tình không nói cho tôi biết, cố ý chọc tức tôi.",
+   "explanation": "“偏偏” (cố tình, lại cứ, trái ngược với mong muốn) là phó từ, đặt ở vị trí D trước cụm phủ định “不告诉我” để nhấn mạnh hành động cố ý đi ngược lại sự nóng lòng của người nói. Không đặt sau “越” (C) vì “越” bổ nghĩa trực tiếp cho “慢吞吞地”; A và B sai đối tượng thực hiện hành động."
+  },
+  {
+   "id": "pos-rev-03",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "source": "review-1-6",
+   "sentence": "他A做事B顽强，绝C不是D认输的人。",
+   "word": "轻易",
+   "answer": "D",
+   "completedSentence": "他做事顽强，绝不是轻易认输的人。",
+   "viMeaning": "Anh ấy làm việc rất kiên cường, tuyệt đối không phải là người dễ dàng chịu thua.",
+   "explanation": "“轻易” (Bài 1 — dễ dàng, tùy tiện, thường dùng trong ngữ cảnh phủ định) là phó từ làm trạng ngữ bổ nghĩa trực tiếp cho động từ “认输” ở vị trí D, tạo thành định ngữ “轻易认输的人” (người dễ dàng chịu thua). Không thể tách cụm cố định “绝不是” bằng cách đặt ở C, và không kết hợp với “做事/顽强” ở A, B."
+  },
+  {
+   "id": "pos-rev-04",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "source": "review-1-6",
+   "sentence": "A我B就赶上C参加他们的婚礼了，真D可惜！",
+   "word": "差点儿",
+   "answer": "B",
+   "completedSentence": "我差点儿就赶上参加他们的婚礼了，真可惜！",
+   "viMeaning": "Tôi suýt chút nữa là kịp tham dự đám cưới của họ rồi, thật đáng tiếc!",
+   "explanation": "“差点儿” (Bài 4 — suýt nữa thì) là phó từ, theo trật tự chuẩn đứng sau chủ ngữ “我” và trước “就 + động từ” (vị trí B), tạo khung cố định “主语 + 差点儿就 + V + 了”. Vì dự đám cưới là việc người nói mong muốn xảy ra, dạng khẳng định “差点儿就赶上……了” biểu thị sự tiếc nuối rằng việc đó đã không thực hiện được (không kịp dự)."
+  },
+  {
+   "id": "pos-rev-05",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "source": "review-1-6",
+   "sentence": "这件事A做得很机密B，但C没有不透风的墙，D后来还是慢慢传了出去。",
+   "word": "本来",
+   "answer": "A",
+   "completedSentence": "这件事本来做得很机密，但没有不透风的墙，后来还是慢慢传了出去。",
+   "viMeaning": "Chuyện này ban đầu được làm rất bí mật, nhưng không có bức tường nào không lọt gió, sau cùng vẫn từ từ lan truyền ra ngoài.",
+   "explanation": "“本来” (vốn dĩ, ban đầu) là phó từ đặt ở vị trí A (sau chủ ngữ “这件事”, trước vị ngữ “做得很机密”), tạo cặp tương phản điển hình “本来……，但……，后来还是……” để đối chiếu trạng thái ban đầu với kết quả biến đổi về sau. Không đứng cuối vế câu (B), không hợp với câu tục ngữ khái quát ở C và mâu thuẫn thời gian với “后来” ở D."
+  },
+  {
+   "id": "pos-rev-06",
+   "lessonKey": "on-tap-1-6",
+   "lessonLabel": "Ôn tập 1–6",
+   "source": "review-1-6",
+   "sentence": "A做了B母亲的人，C都能真正体会到D母亲的辛苦。",
+   "word": "凡是",
+   "answer": "A",
+   "completedSentence": "凡是做了母亲的人，都能真正体会到母亲的辛苦。",
+   "viMeaning": "Phàm là những người đã làm mẹ thì đều có thể thực sự thấu hiểu nỗi vất vả của người mẹ.",
+   "explanation": "“凡是” (Bài 2 — phàm là, hễ là, không ngoại lệ) là phó từ bao quát phạm vi, bắt buộc đứng trước toàn bộ cụm chủ ngữ mà nó khái quát (“做了母亲的人”, vị trí A) và hô ứng với “都” ở vế sau theo khung “凡是……，都……”. Không được chen vào giữa cụm chủ ngữ (B) hoặc đặt sau chủ ngữ (C, D)."
+  },
+  {
+   "id": "pos-b1-01",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "source": "class-set",
+   "sentence": "A她表面上B很冷静，C心里已经D紧张得不得了。",
+   "word": "其实",
+   "answer": "C",
+   "completedSentence": "她表面上很冷静，其实心里已经紧张得不得了。",
+   "viMeaning": "Bề ngoài cô ấy trông rất bình tĩnh, nhưng thật ra trong lòng đã hồi hộp vô cùng rồi.",
+   "explanation": "Phó từ 「其实」 (Bài 1) đặt ở đầu vế sau (vị trí C) để mở ra sự thật trái ngược với biểu hiện bên ngoài ở vế trước."
+  },
+  {
+   "id": "pos-b1-02",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "source": "class-set",
+   "sentence": "经过A三个月的努力，这个B项目C按期D完成了。",
+   "word": "总算",
+   "answer": "C",
+   "completedSentence": "经过三个月的努力，这个项目总算按期完成了。",
+   "viMeaning": "Trải qua ba tháng nỗ lực, dự án này rốt cuộc cũng hoàn thành đúng hạn.",
+   "explanation": "Phó từ 「总算」 (Bài 1) đứng sau chủ ngữ 「这个项目」 và trước trạng ngữ 「按期」 (vị trí C) để nhấn mạnh kết quả đạt được sau quá trình cố gắng."
+  },
+  {
+   "id": "pos-b1-03",
+   "lessonKey": "bai-1",
+   "lessonLabel": "Bài 1",
+   "source": "class-set",
+   "sentence": "A天气B很冷，C他还是坚持D每天早上出去跑步。",
+   "word": "尽管",
+   "answer": "A",
+   "completedSentence": "尽管天气很冷，他还是坚持每天早上出去跑步。",
+   "viMeaning": "Mặc dù thời tiết rất lạnh, anh ấy vẫn kiên trì ra ngoài chạy bộ mỗi sáng.",
+   "explanation": "Liên từ nhượng bộ 「尽管」 (Bài 1) đặt ở đầu phân câu 1 (vị trí A), hô ứng với 「还是」 ở phân câu 2."
+  },
+  {
+   "id": "pos-b2-01",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "source": "class-set",
+   "sentence": "事情A已经过去了，你B为了这点儿小事C一直D生气呢？",
+   "word": "何必",
+   "answer": "B",
+   "completedSentence": "事情已经过去了，你何必为了这点儿小事一直生气呢？",
+   "viMeaning": "Chuyện đã qua rồi, cậu hà tất phải vì chút việc nhỏ này mà cứ giận mãi thế?",
+   "explanation": "Phó từ phản vấn 「何必」 (Bài 2) đứng sau chủ ngữ 「你」 và trước cụm giới từ 「为了这点儿小事」 (vị trí B), đi kèm ngữ khí 「呢？」."
+  },
+  {
+   "id": "pos-b2-02",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "source": "class-set",
+   "sentence": "我没想到A平时最安静的小李B在台上C讲得D那么精彩。",
+   "word": "竟然",
+   "answer": "B",
+   "completedSentence": "我没想到平时最安静的小李竟然在台上讲得那么精彩。",
+   "viMeaning": "Tôi không ngờ Tiểu Lý bình thường ít nói nhất mà lại phát biểu trên sân khấu xuất sắc đến thế.",
+   "explanation": "Phó từ 「竟然」 (Bài 2) đứng sau chủ ngữ 「平时最安静的小李」 và trước cụm giới từ nơi chốn 「在台上」 (vị trí B)."
+  },
+  {
+   "id": "pos-b2-03",
+   "lessonKey": "bai-2",
+   "lessonLabel": "Bài 2",
+   "source": "class-set",
+   "sentence": "外面A突然下起了倾盆大雨，B我们只好取消了C郊游D计划。",
+   "word": "于是",
+   "answer": "B",
+   "completedSentence": "外面突然下起了倾盆大雨，于是我们只好取消了郊游计划。",
+   "viMeaning": "Bên ngoài đột nhiên đổ mưa như trút nước, thế là chúng tôi đành hủy kế hoạch dã ngoại.",
+   "explanation": "Liên từ thuận tiếp 「于是」 (Bài 2) đứng đầu phân câu 2 (vị trí B) để dẫn ra hành động tiếp theo phát sinh trực tiếp từ tình huống ở vế 1."
+  },
+  {
+   "id": "pos-b3-01",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "source": "class-set",
+   "sentence": "A听了大家的劝告，他B没有冷静下来，C更加D生气了。",
+   "word": "反而",
+   "answer": "C",
+   "completedSentence": "听了大家的劝告，他没有冷静下来，反而更加生气了。",
+   "viMeaning": "Nghe lời khuyên của mọi người xong, anh ta không hề bình tĩnh lại, trái lại còn tức giận hơn.",
+   "explanation": "Phó từ 「反而」 (Bài 3) đặt ở đầu vế đối nghịch (vị trí C) ngay trước 「更加生气了」, hô ứng với vế phủ định 「没有冷静下来」."
+  },
+  {
+   "id": "pos-b3-02",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "source": "class-set",
+   "sentence": "从这里A坐地铁去机场B不堵车，C也需要D四十分钟。",
+   "word": "至少",
+   "answer": "C",
+   "completedSentence": "从这里坐地铁去机场不堵车，至少也需要四十分钟。",
+   "viMeaning": "Từ đây đi tàu điện ngầm ra sân bay không tắc đường, ít nhất cũng cần bốn mươi phút.",
+   "explanation": "Phó từ 「至少」 (Bài 3) đặt trước 「也需要四十分钟」 (vị trí C) để nêu giới hạn tối thiểu về thời gian."
+  },
+  {
+   "id": "pos-b3-03",
+   "lessonKey": "bai-3",
+   "lessonLabel": "Bài 3",
+   "source": "class-set",
+   "sentence": "A及时赶到B车站，不然我们C就要错过D最后一班火车了。",
+   "word": "幸亏",
+   "answer": "A",
+   "completedSentence": "幸亏及时赶到车站，不然我们就要错过最后一班火车了。",
+   "viMeaning": "May mà kịp chạy tới nhà ga, nếu không chúng ta đã lỡ mất chuyến tàu cuối cùng rồi.",
+   "explanation": "Phó từ 「幸亏」 (Bài 3) đặt ở đầu câu (vị trí A) để nêu điều kiện may mắn giúp tránh được hậu quả xấu ở vế 「不然……」."
+  },
+  {
+   "id": "pos-b4-01",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "source": "class-set",
+   "sentence": "A我以为这部电影B很无聊，看完以后才发现C拍得D非常感人。",
+   "word": "原来",
+   "answer": "A",
+   "completedSentence": "原来我以为这部电影很无聊，看完以后才发现拍得非常感人。",
+   "viMeaning": "Ban đầu tôi tưởng bộ phim này rất nhạt nhẽo, xem xong mới phát hiện phim quay vô cùng cảm động.",
+   "explanation": "「原来」 (Bài 4: ban đầu, trước kia) đặt ở đầu câu (vị trí A) trước 「我以为……」 để đối chiếu nhận định cũ với thực tế sau khi xem."
+  },
+  {
+   "id": "pos-b4-02",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "source": "class-set",
+   "sentence": "他A那次失败以后，B振作精神，C戒掉了D拖延的坏习惯。",
+   "word": "从此",
+   "answer": "B",
+   "completedSentence": "他那次失败以后，从此振作精神，戒掉了拖延的坏习惯。",
+   "viMeaning": "Sau lần thất bại đó, từ ấy trở đi anh ấy đã xốc lại tinh thần và bỏ được thói quen trì hoãn.",
+   "explanation": "Phó từ thời gian 「从此」 (Bài 4: từ đó về sau) đứng ngay đầu vế tiếp theo sau mốc sự kiện (vị trí B)."
+  },
+  {
+   "id": "pos-b4-03",
+   "lessonKey": "bai-4",
+   "lessonLabel": "Bài 4",
+   "source": "class-set",
+   "sentence": "请你A把会议时间B再确认一下，C大家D记错了。",
+   "word": "免得",
+   "answer": "C",
+   "completedSentence": "请你把会议时间再确认一下，免得大家记错了。",
+   "viMeaning": "Phiền bạn xác nhận lại thời gian họp một lần nữa, kẻo mọi người nhớ nhầm.",
+   "explanation": "Liên từ 「免得」 (Bài 4: kẻo, để tránh) đứng đầu phân câu chỉ hậu quả cần phòng tránh (vị trí C), trước chủ ngữ 「大家」."
+  },
+  {
+   "id": "pos-b5-01",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "source": "class-set",
+   "sentence": "这办法A听起来不错，B但在实际操作中C能D行得通。",
+   "word": "未必",
+   "answer": "C",
+   "completedSentence": "这办法听起来不错，但在实际操作中未必能行得通。",
+   "viMeaning": "Cách này nghe có vẻ hay đấy, nhưng trong thực tế vận hành chưa chắc đã khả thi.",
+   "explanation": "Phó từ 「未必」 (Bài 5: chưa chắc đã) đứng ngay trước động từ năng nguyện 「能」 (vị trí C)."
+  },
+  {
+   "id": "pos-b5-02",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "source": "class-set",
+   "sentence": "为了A表示诚意，总经理B到机场C迎接D各位来宾。",
+   "word": "亲自",
+   "answer": "B",
+   "completedSentence": "为了表示诚意，总经理亲自到机场迎接各位来宾。",
+   "viMeaning": "Để tỏ rõ thành ý, tổng giám đốc đã đích thân ra sân bay đón tiếp các vị khách quý.",
+   "explanation": "Phó từ 「亲自」 (Bài 5: đích thân) đứng ngay sau chủ ngữ chỉ người 「总经理」 và trước cụm động từ 「到机场迎接」 (vị trí B)."
+  },
+  {
+   "id": "pos-b5-03",
+   "lessonKey": "bai-5",
+   "lessonLabel": "Bài 5",
+   "source": "class-set",
+   "sentence": "原来A他昨晚B通宵加班了，C今天上班D一直打瞌睡。",
+   "word": "怪不得",
+   "answer": "C",
+   "completedSentence": "原来他昨晚通宵加班了，怪不得今天上班一直打瞌睡。",
+   "viMeaning": "Hóa ra tối qua anh ấy tăng ca thâu đêm, bảo sao hôm nay đi làm cứ gà gật mãi.",
+   "explanation": "「怪不得」 (Bài 5: bảo sao, thảo nào) đặt ở đầu vế nêu hiện tượng (vị trí C), hô ứng với 「原来」 nêu nguyên nhân ở vế trước."
+  },
+  {
+   "id": "pos-b6-01",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "source": "class-set",
+   "sentence": "这片草原A风景如画，B美得C像一幅D油画一样。",
+   "word": "简直",
+   "answer": "C",
+   "completedSentence": "这片草原风景如画，美得简直像一幅油画一样。",
+   "viMeaning": "Thảo nguyên này phong cảnh như tranh vẽ, đẹp đến mức quả thực hệt như một bức tranh sơn dầu.",
+   "explanation": "Phó từ 「简直」 (Bài 6) đứng trong bổ ngữ mức độ ngay trước 「像一幅油画一样」 (vị trí C) để nhấn mạnh sắc thái khoa trương."
+  },
+  {
+   "id": "pos-b6-02",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "source": "class-set",
+   "sentence": "A错过B这次报名机会，你C就得再等D整整一年。",
+   "word": "一旦",
+   "answer": "A",
+   "completedSentence": "一旦错过这次报名机会，你就得再等整整一年。",
+   "viMeaning": "Một khi bỏ lỡ cơ hội đăng ký lần này, bạn sẽ phải đợi thêm trọn một năm nữa.",
+   "explanation": "Phó từ/liên từ giả thiết 「一旦」 (Bài 6: một khi) đứng đầu vế điều kiện (vị trí A), hô ứng với 「就」 ở vế kết quả."
+  },
+  {
+   "id": "pos-b6-03",
+   "lessonKey": "bai-6",
+   "lessonLabel": "Bài 6",
+   "source": "class-set",
+   "sentence": "他A每天都坚持B听新闻、写日记，C中文水平D进步得特别快。",
+   "word": "因此",
+   "answer": "C",
+   "completedSentence": "他每天都坚持听新闻、写日记，因此中文水平进步得特别快。",
+   "viMeaning": "Anh ấy ngày nào cũng kiên trì nghe tin tức và viết nhật ký, vì vậy trình độ tiếng Trung tiến bộ đặc biệt nhanh.",
+   "explanation": "Liên từ 「因此」 (Bài 6: vì vậy, do đó) đặt ở đầu vế kết quả (vị trí C), nối liền nguyên nhân ở phân câu 1 với kết quả ở phân câu 2."
+  }
+ ],
+ "posChoices": [
+  {
+   "id": "pos-word-01",
+   "sentence": "我认为他的话很有道理。",
+   "targetWord": "有道理",
+   "options": [
+    {
+     "letter": "A",
+     "label": "名词"
+    },
+    {
+     "letter": "B",
+     "label": "动词"
+    },
+    {
+     "letter": "C",
+     "label": "副词"
+    },
+    {
+     "letter": "D",
+     "label": "形容词"
+    }
+   ],
+   "answer": "D",
+   "answerLabel": "形容词",
+   "viMeaning": "Tôi cho rằng lời nói của anh ấy rất có lý.",
+   "explanation": "“有道理” (có lý, hợp lý) là tổ hợp động-tân đã tính từ hóa (形容词性短语), chịu sự bổ nghĩa trực tiếp của phó từ chỉ mức độ “很” (“很有道理”) và làm vị ngữ miêu tả tính chất của “他的话”, nên đáp án là D (形容词). Lưu ý: nếu tách riêng thì “道理” là danh từ (名词) và “有” là động từ, nhưng cả cụm “有道理” trong câu hành chức như tính từ."
+  },
+  {
+   "id": "pos-word-02",
+   "sentence": "他一直努力工作，从来不抱怨。",
+   "targetWord": "从来",
+   "options": [
+    {
+     "letter": "A",
+     "label": "副词"
+    },
+    {
+     "letter": "B",
+     "label": "动词"
+    },
+    {
+     "letter": "C",
+     "label": "形容词"
+    },
+    {
+     "letter": "D",
+     "label": "量词"
+    }
+   ],
+   "answer": "A",
+   "answerLabel": "副词",
+   "viMeaning": "Anh ấy luôn làm việc chăm chỉ, từ trước đến nay chưa bao giờ phàn nàn.",
+   "explanation": "“从来” (Bài 3 — từ trước đến nay, xưa nay) là phó từ chỉ thời gian, đứng trước cụm phủ định “不抱怨” làm trạng ngữ biểu thị trạng thái duy trì từ quá khứ đến hiện tại. (Lưu ý: “一直” ở vế đầu cũng là phó từ chỉ sự liên tục.)"
+  },
+  {
+   "id": "pos-word-03",
+   "sentence": "这本书比那本更有意思。",
+   "targetWord": "比",
+   "options": [
+    {
+     "letter": "A",
+     "label": "动词"
+    },
+    {
+     "letter": "B",
+     "label": "副词"
+    },
+    {
+     "letter": "C",
+     "label": "名词"
+    },
+    {
+     "letter": "D",
+     "label": "介词"
+    }
+   ],
+   "answer": "D",
+   "answerLabel": "介词",
+   "viMeaning": "Cuốn sách này thú vị hơn cuốn kia.",
+   "explanation": "“比” (so với, hơn) là giới từ so sánh (比较介词), kết hợp với tân ngữ “那本” tạo thành cụm giới-tân “比那本” làm trạng ngữ đứng trước vị ngữ “更有意思” để biểu thị câu so sánh hơn."
+  },
+  {
+   "id": "pos-word-04",
+   "sentence": "我希望明天能跟你见面。",
+   "targetWord": "希望",
+   "options": [
+    {
+     "letter": "A",
+     "label": "动词"
+    },
+    {
+     "letter": "B",
+     "label": "副词"
+    },
+    {
+     "letter": "C",
+     "label": "名词"
+    },
+    {
+     "letter": "D",
+     "label": "数词"
+    }
+   ],
+   "answer": "A",
+   "answerLabel": "动词",
+   "viMeaning": "Tôi hy vọng ngày mai có thể gặp mặt bạn.",
+   "explanation": "“希望” là từ kiêm loại (vừa là động từ “hy vọng”, vừa là danh từ “niềm hy vọng”). Trong câu này, “希望” đứng sau chủ ngữ “我” và mang tân ngữ mệnh đề “明天能跟你见面”, giữ vai trò vị ngữ chính nên là động từ tâm lý (心理动词). (Động từ ly hợp “见面” ở cuối câu cũng là động từ.)"
+  },
+  {
+   "id": "pos-word-05",
+   "sentence": "这个项目需要大量时间来完成。",
+   "targetWord": "需要",
+   "options": [
+    {
+     "letter": "A",
+     "label": "副词"
+    },
+    {
+     "letter": "B",
+     "label": "动词"
+    },
+    {
+     "letter": "C",
+     "label": "量词"
+    },
+    {
+     "letter": "D",
+     "label": "名词"
+    }
+   ],
+   "answer": "B",
+   "answerLabel": "动词",
+   "viMeaning": "Dự án này cần một lượng thời gian lớn để hoàn thành.",
+   "explanation": "“需要” cũng là từ kiêm loại (động từ “cần” / danh từ “nhu cầu”). Ở đây “需要” đứng sau chủ ngữ “这个项目” và trực tiếp mang tân ngữ “大量时间”, giữ chức năng vị ngữ chính nên là động từ. (“完成” ở cuối câu cũng là động từ.)"
+  },
+  {
+   "id": "pos-word-06",
+   "sentence": "他看起来不太高兴，可能有什么事。",
+   "targetWord": "太",
+   "options": [
+    {
+     "letter": "A",
+     "label": "连词"
+    },
+    {
+     "letter": "B",
+     "label": "名词"
+    },
+    {
+     "letter": "C",
+     "label": "动词"
+    },
+    {
+     "letter": "D",
+     "label": "副词"
+    }
+   ],
+   "answer": "D",
+   "answerLabel": "副词",
+   "viMeaning": "Trông anh ấy không được vui lắm, có lẽ có chuyện gì đó.",
+   "explanation": "“太” (quá, lắm) là phó từ chỉ mức độ (程度副词), kết hợp với phó từ phủ định “不” tạo thành “不太 + tính từ” (“不太高兴” = không vui lắm) làm trạng ngữ bổ nghĩa cho “高兴”. (Lưu ý: “可能” ở vế sau khi biểu thị sự phỏng đoán tương đương “也许” cũng có thể được xếp vào phó từ như ở câu 12.)"
+  },
+  {
+   "id": "pos-word-07",
+   "sentence": "不管他怎么解释，我还是不相信。",
+   "targetWord": "不管",
+   "options": [
+    {
+     "letter": "A",
+     "label": "动词"
+    },
+    {
+     "letter": "B",
+     "label": "副词"
+    },
+    {
+     "letter": "C",
+     "label": "连词"
+    },
+    {
+     "letter": "D",
+     "label": "名词"
+    }
+   ],
+   "answer": "C",
+   "answerLabel": "连词",
+   "viMeaning": "Bất kể anh ấy giải thích thế nào, tôi vẫn không tin.",
+   "explanation": "“不管” (bất kể, dù cho) là liên từ biểu thị quan hệ điều kiện không ràng buộc (无条件连词), đứng đầu vế điều kiện và thường hô ứng với “都 / 也 / 还是” ở vế kết quả."
+  },
+  {
+   "id": "pos-word-08",
+   "sentence": "我们的产品已经进入国际市场。",
+   "targetWord": "已经",
+   "options": [
+    {
+     "letter": "A",
+     "label": "名词"
+    },
+    {
+     "letter": "B",
+     "label": "动词"
+    },
+    {
+     "letter": "C",
+     "label": "形容词"
+    },
+    {
+     "letter": "D",
+     "label": "副词"
+    }
+   ],
+   "answer": "D",
+   "answerLabel": "副词",
+   "viMeaning": "Sản phẩm của chúng tôi đã bước vào thị trường quốc tế.",
+   "explanation": "“已经” (đã) là phó từ chỉ thời gian (时间副词), đứng trước động từ “进入” làm trạng ngữ biểu thị hành động đã xảy ra hoặc đã đạt được trạng thái hoàn thành."
+  },
+  {
+   "id": "pos-word-09",
+   "sentence": "他最近在学习一门新的外语。",
+   "targetWord": "外语",
+   "options": [
+    {
+     "letter": "A",
+     "label": "数词"
+    },
+    {
+     "letter": "B",
+     "label": "动词"
+    },
+    {
+     "letter": "C",
+     "label": "名词"
+    },
+    {
+     "letter": "D",
+     "label": "量词"
+    }
+   ],
+   "answer": "C",
+   "answerLabel": "名词",
+   "viMeaning": "Gần đây anh ấy đang học một môn ngoại ngữ mới.",
+   "explanation": "“外语” (ngoại ngữ) là danh từ, đứng sau cụm số lượng từ “一门” (lượng từ Bài 3) và định ngữ “新的”, giữ chức năng trung tâm ngữ của tân ngữ sau động từ “学习”. (Lưu ý: “最近” là danh từ chỉ thời gian.)"
+  },
+  {
+   "id": "pos-word-10",
+   "sentence": "她说话的时候总是面带微笑。",
+   "targetWord": "总是",
+   "options": [
+    {
+     "letter": "A",
+     "label": "副词"
+    },
+    {
+     "letter": "B",
+     "label": "动词"
+    },
+    {
+     "letter": "C",
+     "label": "名词"
+    },
+    {
+     "letter": "D",
+     "label": "形容词"
+    }
+   ],
+   "answer": "A",
+   "answerLabel": "副词",
+   "viMeaning": "Khi nói chuyện cô ấy luôn nở nụ cười trên môi.",
+   "explanation": "“总是” (luôn luôn, lúc nào cũng) là phó từ chỉ tần suất (频率副词), đứng trước cụm vị ngữ “面带微笑” làm trạng ngữ biểu thị hành vi diễn ra thường xuyên, nhất quán."
+  },
+  {
+   "id": "pos-word-11",
+   "sentence": "如果有时间，我们可以去看一场电影。",
+   "targetWord": "如果",
+   "options": [
+    {
+     "letter": "A",
+     "label": "动词"
+    },
+    {
+     "letter": "B",
+     "label": "副词"
+    },
+    {
+     "letter": "C",
+     "label": "连词"
+    },
+    {
+     "letter": "D",
+     "label": "名词"
+    }
+   ],
+   "answer": "C",
+   "answerLabel": "连词",
+   "viMeaning": "Nếu có thời gian, chúng ta có thể đi xem một bộ phim.",
+   "explanation": "“如果” (nếu, nếu như) là liên từ giả thiết (假设连词), nối vế điều kiện giả định “有时间” với vế kết quả “我们可以去看一场电影”."
+  },
+  {
+   "id": "pos-word-12",
+   "sentence": "天气预报说明天可能会下雨。",
+   "targetWord": "可能",
+   "options": [
+    {
+     "letter": "A",
+     "label": "动词"
+    },
+    {
+     "letter": "B",
+     "label": "副词"
+    },
+    {
+     "letter": "C",
+     "label": "名词"
+    },
+    {
+     "letter": "D",
+     "label": "数词"
+    }
+   ],
+   "answer": "B",
+   "answerLabel": "副词",
+   "viMeaning": "Dự báo thời tiết nói ngày mai có thể sẽ mưa.",
+   "explanation": "“可能” là từ kiêm loại (có thể làm trợ động từ, tính từ hoặc phó từ). Trong câu này, “可能” đứng trước động từ năng nguyện “会” (“可能会下雨”) để biểu thị sự phỏng đoán, ước lượng (tương đương “也许 / 大概”), nên hành chức là phó từ ngữ khí (语气副词)."
+  },
+  {
+   "id": "pos-word-13",
+   "sentence": "这个问题比我们想象的要复杂。",
+   "targetWord": "复杂",
+   "options": [
+    {
+     "letter": "A",
+     "label": "动词"
+    },
+    {
+     "letter": "B",
+     "label": "副词"
+    },
+    {
+     "letter": "C",
+     "label": "名词"
+    },
+    {
+     "letter": "D",
+     "label": "形容词"
+    }
+   ],
+   "answer": "D",
+   "answerLabel": "形容词",
+   "viMeaning": "Vấn đề này phức tạp hơn so với chúng tôi tưởng tượng.",
+   "explanation": "“复杂” (phức tạp) là tính từ, làm trung tâm vị ngữ miêu tả tính chất của chủ ngữ “这个问题” trong câu so sánh dùng “比……要……”."
+  },
+  {
+   "id": "pos-word-14",
+   "sentence": "他非常细心，总能发现别人忽略的小细节。",
+   "targetWord": "非常",
+   "options": [
+    {
+     "letter": "A",
+     "label": "副词"
+    },
+    {
+     "letter": "B",
+     "label": "动词"
+    },
+    {
+     "letter": "C",
+     "label": "名词"
+    },
+    {
+     "letter": "D",
+     "label": "形容词"
+    }
+   ],
+   "answer": "A",
+   "answerLabel": "副词",
+   "viMeaning": "Anh ấy vô cùng cẩn thận, luôn có thể phát hiện ra những chi tiết nhỏ mà người khác bỏ qua.",
+   "explanation": "“非常” (vô cùng, rất) là phó từ chỉ mức độ (程度副词), đứng trước tính từ “细心” làm trạng ngữ nhấn mạnh mức độ cao. (Lưu ý: “总” ở vế sau cũng là phó từ chỉ tần suất.)"
+  },
+  {
+   "id": "pos-word-15",
+   "sentence": "通过这次比赛，他学到了很多经验。",
+   "targetWord": "通过",
+   "options": [
+    {
+     "letter": "A",
+     "label": "动词"
+    },
+    {
+     "letter": "B",
+     "label": "副词"
+    },
+    {
+     "letter": "C",
+     "label": "介词"
+    },
+    {
+     "letter": "D",
+     "label": "连词"
+    }
+   ],
+   "answer": "C",
+   "answerLabel": "介词",
+   "viMeaning": "Thông qua cuộc thi lần này, anh ấy đã học hỏi được rất nhiều kinh nghiệm.",
+   "explanation": "“通过” là từ kiêm loại (động từ “đi qua / thông qua dự luật” và giới từ “thông qua, nhờ vào”). Ở đây “通过” kết hợp với “这次比赛” tạo thành cụm giới-tân đặt đầu câu làm trạng ngữ chỉ phương tiện/cách thức, nên là giới từ."
+  },
+  {
+   "id": "pos-word-16",
+   "sentence": "这个计划暂时还没有得到批准。",
+   "targetWord": "计划",
+   "options": [
+    {
+     "letter": "A",
+     "label": "名词"
+    },
+    {
+     "letter": "B",
+     "label": "动词"
+    },
+    {
+     "letter": "C",
+     "label": "副词"
+    },
+    {
+     "letter": "D",
+     "label": "形容词"
+    }
+   ],
+   "answer": "A",
+   "answerLabel": "名词",
+   "viMeaning": "Kế hoạch này tạm thời vẫn chưa được phê duyệt.",
+   "explanation": "“计划” là từ kiêm loại (vừa là danh từ “kế hoạch”, vừa là động từ “lên kế hoạch”). Trong câu này có cụm chỉ định-lượng từ “这个” đứng trước (“这个计划”) và làm chủ ngữ nên chắc chắn là danh từ."
+  },
+  {
+   "id": "pos-word-17",
+   "sentence": "你是否对这份工作感兴趣？",
+   "targetWord": "是否",
+   "options": [
+    {
+     "letter": "A",
+     "label": "名词"
+    },
+    {
+     "letter": "B",
+     "label": "副词"
+    },
+    {
+     "letter": "C",
+     "label": "动词"
+    },
+    {
+     "letter": "D",
+     "label": "形容词"
+    }
+   ],
+   "answer": "B",
+   "answerLabel": "副词",
+   "viMeaning": "Bạn có hứng thú với công việc này không?",
+   "explanation": "“是否” (có phải... không, liệu có... không — tương đương “是不是”) là phó từ nghi vấn mang sắc thái văn viết (书面语副词), đứng sau chủ ngữ “你” và trước cụm vị ngữ “对这份工作感兴趣” làm trạng ngữ."
+  },
+  {
+   "id": "pos-word-18",
+   "sentence": "不论天气如何，我们都要按时完成任务。",
+   "targetWord": "不论",
+   "options": [
+    {
+     "letter": "A",
+     "label": "副词"
+    },
+    {
+     "letter": "B",
+     "label": "名词"
+    },
+    {
+     "letter": "C",
+     "label": "动词"
+    },
+    {
+     "letter": "D",
+     "label": "连词"
+    }
+   ],
+   "answer": "D",
+   "answerLabel": "连词",
+   "viMeaning": "Bất luận thời tiết thế nào, chúng tôi đều phải hoàn thành nhiệm vụ đúng hạn.",
+   "explanation": "“不论” (bất luận, bất kể — đồng nghĩa với “无论” ở Bài 5 và “不管”) là liên từ điều kiện (条件连词), đi cùng đại từ nghi vấn “如何” và hô ứng với phó từ “都” ở vế sau."
+  },
+  {
+   "id": "pos-word-19",
+   "sentence": "这台电脑运行得非常快，节省了不少时间。",
+   "targetWord": "运行",
+   "options": [
+    {
+     "letter": "A",
+     "label": "副词"
+    },
+    {
+     "letter": "B",
+     "label": "动词"
+    },
+    {
+     "letter": "C",
+     "label": "名词"
+    },
+    {
+     "letter": "D",
+     "label": "形容词"
+    }
+   ],
+   "answer": "B",
+   "answerLabel": "动词",
+   "viMeaning": "Chiếc máy tính này vận hành rất nhanh, tiết kiệm được không ít thời gian.",
+   "explanation": "“运行” (vận hành, chạy) là động từ, giữ vai trò vị ngữ của chủ ngữ “这台电脑” và mang bổ ngữ trạng thái “得非常快”. (Động từ “节省” ở vế sau cũng là động từ.)"
+  },
+  {
+   "id": "pos-word-20",
+   "sentence": "他在会上提出了一个非常有创意的想法。",
+   "targetWord": "有创意",
+   "options": [
+    {
+     "letter": "A",
+     "label": "动词"
+    },
+    {
+     "letter": "B",
+     "label": "名词"
+    },
+    {
+     "letter": "C",
+     "label": "形容词"
+    },
+    {
+     "letter": "D",
+     "label": "副词"
+    }
+   ],
+   "answer": "C",
+   "answerLabel": "形容词",
+   "viMeaning": "Trong cuộc họp anh ấy đã đưa ra một ý tưởng vô cùng sáng tạo.",
+   "explanation": "“有创意” (có tính sáng tạo, sáng tạo) là cụm động-tân mang chức năng tính từ (形容词性短语), chịu sự bổ nghĩa của phó từ mức độ “非常” và kết hợp với “的” làm định ngữ miêu tả tính chất cho danh từ “想法”, nên đáp án là C (形容词). Lưu ý: nếu tách riêng thì “创意” là danh từ (ý tưởng sáng tạo), còn “有创意” cả cụm hành chức như tính từ."
+  }
+ ]
+}

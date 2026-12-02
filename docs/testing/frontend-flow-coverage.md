@@ -150,7 +150,6 @@ Các test opt-in dùng Chromium harness hiện hữu. Normal `test:run` có th�
 | Recording                 | [ShadowingRecorder](../../src/features/reading/hooks/ShadowingRecorder.browser.test.ts)                                                        | `RECORDER_BROWSER_TEST=1`           |
 | Reading sources           | [Reading](../../src/features/reading/workspaces/Reading.browser.test.ts)                                                                       | `READER_BROWSER_TEST=1`             |
 | Reader runtime            | [Reader](../../src/features/reader/runtime/Reader.browser.test.ts)                                                                             | `READER_BROWSER_TEST=1`             |
-| Translation               | [Workspace](../../src/features/translation/TranslationWorkspace.browser.test.ts)                                                               | `TRANSLATION_BROWSER_TEST=1`        |
 | Home/Search/font          | [Dashboard](../../src/features/home/HomeDashboard.browser.test.ts)                                                                             | `HOME_BROWSER_TEST=1`               |
 | Lesson/linked annotations | [Annotations](../../src/features/hanzihome/annotations/LessonAnnotations.browser.test.ts)                                                      | `LESSON_ANNOTATIONS_BROWSER_TEST=1` |
 | AI streaming              | [Conversation](../../src/features/hanzihome/ai-conversation/AiConversation.browser.test.ts)                                                    | `AI_CONVERSATION_BROWSER_TEST=1`    |

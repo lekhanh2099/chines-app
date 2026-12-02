@@ -7,12 +7,10 @@ import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { Input } from "@/components/ui/forms/input";
 import { Typography } from "@/components/ui/display/typography";
-import { upsertLearningLoopItem } from "@/features/hanzihome/learning-loop/learning-loop-api";
 import { savePracticeAttempt } from "@/features/hanzihome/practice/practice-attempt-api";
 import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
-import { buildReaderSourceHref } from "@/features/reading/model/reading-source-target";
 
-/** Shadowing delay slider plus the "mark difficult" review action for one paragraph. */
+/** Shadowing delay slider plus the "mark difficult" practice action for one paragraph. */
 export function ShadowingDelayControls({
  paragraph,
  delayMs,
@@ -59,31 +57,6 @@ export function ShadowingDelayControls({
       answer: { expectedText: paragraph.zh, pinyin: paragraph.pinyin },
       scorePercent: null,
       responseMs: null,
-     }).catch(() => undefined);
-     const now = new Date().toISOString();
-     void upsertLearningLoopItem({
-      id: `shadowing:${paragraph.id}`,
-      stable_key: `shadowing:${paragraph.id}`,
-      kind: "shadowing",
-      source_id: paragraph.id,
-      source_href: buildReaderSourceHref({
-       source: "shadowing",
-       documentId: paragraph.document_id,
-       paragraphId: paragraph.id,
-      }),
-      title_zh: "Shadowing",
-      title_vi: "Ôn nói theo mẫu",
-      prompt_zh: paragraph.zh,
-      pinyin: paragraph.pinyin,
-      meaning_vi: "",
-      user_answer: "",
-      error_key: "marked-difficult",
-      state: "new",
-      due_at: now,
-      interval_days: 0,
-      correct_streak: 0,
-      lapse_count: 0,
-      revision: 0,
      }).catch(() => undefined);
     }}
    >

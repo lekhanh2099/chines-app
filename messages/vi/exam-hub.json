@@ -1,0 +1,124 @@
+{
+ "metadata": {
+  "title": "Ôn thi tổng hợp — Nhịp cầu Hán ngữ TC1",
+  "description": "Trung tâm ôn thi Ngữ pháp & Dịch Trung cấp 2 với từ vựng bài đã đánh dấu, dịch câu và đoạn, sửa câu sai, sắp xếp từ, chọn vị trí và phân biệt từ loại."
+ },
+ "header": {
+  "breadcrumb": "Ôn thi tổng hợp",
+  "eyebrow": "Nhịp cầu Hán ngữ TC1 · Ngữ pháp & Dịch TC2",
+  "title": "Trung tâm Ôn thi Tổng hợp",
+  "description": "Gom trọn từ vựng bài đã đánh dấu, 101 câu & 21 đoạn dịch của Cô Hương & Thầy Minh, 40 câu sửa lỗi sai, 90 câu sắp xếp từ, 24 câu chọn vị trí và 20 câu từ loại trong một không gian ôn tập thống nhất."
+ },
+ "tabs": {
+  "ariaLabel": "Các chuyên đề ôn thi",
+  "markedVocab": "Từ vựng đã mark",
+  "translation": "Dịch câu & đoạn",
+  "errorCorrection": "Sửa câu sai",
+  "wordOrder": "Sắp xếp từ",
+  "grammarDrills": "Vị trí & Từ loại"
+ },
+ "modes": {
+  "ariaLabel": "Chế độ học",
+  "practice": "Tự luyện",
+  "quickReview": "Ôn nhanh",
+  "showExplanations": "Hiện giải thích"
+ },
+ "filters": {
+  "lessonLabel": "Bài học",
+  "lessonAll": "Tất cả các bài",
+  "sourceLabel": "Nguồn đề",
+  "sourceAll": "Tất cả nguồn",
+  "searchLabel": "Tìm kiếm",
+  "searchPlaceholder": "Tìm từ khóa Hán tự, ngữ pháp hoặc nghĩa tiếng Việt...",
+  "resetFilters": "Xóa lọc",
+  "resultCount": "Hiển thị {shown} / {total} mục"
+ },
+ "sources": {
+  "co-huong": "Lớp Cô Hương",
+  "thay-minh": "Đề Thầy Minh",
+  "class-set": "Bài luyện lớp",
+  "review-1-6": "Ôn tập 1–6",
+  "textbook-practice": "Sách Thực hành"
+ },
+ "actions": {
+  "showAnswer": "Xem đáp án",
+  "hideAnswer": "Ẩn đáp án",
+  "showHint": "Gợi ý lỗi",
+  "hideHint": "Ẩn gợi ý",
+  "checkAnswer": "Kiểm tra",
+  "resetItem": "Làm lại",
+  "expandAll": "Mở hết đáp án",
+  "collapseAll": "Thu gọn đáp án",
+  "speakChinese": "Nghe phát âm tiếng Trung"
+ },
+ "markedVocab": {
+  "title": "Kho từ vựng & bài tập từ các bài đã đánh dấu",
+  "description": "Đồng bộ trực tiếp với danh sách Bài đã mark của bạn để ôn từ vựng, nghe phát âm và mở cửa sổ học PiP ngay trong lúc luyện ngữ pháp và dịch."
+ },
+ "translation": {
+  "subtabsAria": "Phạm vi bài dịch",
+  "sentencesTab": "Dịch câu ({count})",
+  "paragraphsTab": "Dịch đoạn văn ({count})",
+  "directionViToZh": "Việt → Trung",
+  "directionZhToVi": "Trung → Việt",
+  "grammarHintPrefix": "Trọng tâm",
+  "answerLabel": "Đáp án chuẩn",
+  "teacherModelLabel": "Câu mẫu Thầy Minh",
+  "altAnswerLabel": "Cách diễn đạt tương đương",
+  "explanationLabel": "Giải thích & Lưu ý",
+  "requiredVocabLabel": "Từ vựng chỉ định",
+  "promptPlaceholder": "Nhấn “Xem đáp án” để đối chiếu bản dịch chuẩn và từ khóa tô màu.",
+  "sentenceInputLabel": "Bản dịch của bạn",
+  "sentenceInputPlaceholder": "Nhập câu dịch của bạn rồi nhấn Enter để đối chiếu...",
+  "paragraphInputPlaceholder": "Viết thử đoạn dịch của bạn trước khi đối chiếu đáp án...",
+  "matchedFeedback": "Khớp chính xác với đáp án chuẩn!",
+  "compareFeedback": "Đã đối chiếu với đáp án chuẩn bên dưới.",
+  "paragraphLabel": "Đoạn {number}",
+  "sentenceLabel": "Câu {number}"
+ },
+ "errorCorrection": {
+  "itemLabel": "Câu {number}",
+  "originalLabel": "Câu cần sửa",
+  "inputLabel": "Tự viết lại câu đúng (tùy chọn)",
+  "inputPlaceholder": "Gõ thử câu đã sửa của bạn để tự đối chiếu...",
+  "hintLabel": "Gợi ý vùng lỗi",
+  "correctedLabel": "Câu sửa chuẩn",
+  "meaningLabel": "Nghĩa tiếng Việt",
+  "explanationLabel": "Giải thích lỗi sai",
+  "matchedFeedback": "Chính xác! Câu bạn viết khớp hoàn toàn với đáp án chuẩn.",
+  "compareFeedback": "Đã đối chiếu — xem phần tô xanh bên dưới để kiểm tra chi tiết."
+ },
+ "wordOrder": {
+  "itemLabel": "Câu {number}",
+  "chunksPromptLabel": "Bấm từng mảnh từ theo đúng trật tự câu",
+  "answerZoneLabel": "Câu bạn đang ghép",
+  "answerZoneEmpty": "Chọn các mảnh từ bên dưới để ghép thành câu hoàn chỉnh...",
+  "removeChunkAria": "Bỏ mảnh từ {chunk}",
+  "addChunkAria": "Chọn mảnh từ {chunk}",
+  "standardAnswerLabel": "Đáp án chuẩn",
+  "altAnswersLabel": "Đáp án chấp nhận khác",
+  "meaningLabel": "Nghĩa tiếng Việt",
+  "structureTipLabel": "Mẹo cấu trúc",
+  "correctFeedback": "Chính xác! Bạn đã sắp xếp đúng trật tự câu.",
+  "incorrectFeedback": "Chưa khớp trật tự chuẩn — thử điều chỉnh hoặc xem đáp án."
+ },
+ "grammarDrills": {
+  "subtabsAria": "Dạng bài ngữ pháp",
+  "positionTab": "Chọn vị trí A/B/C/D ({count})",
+  "posTab": "Phân biệt từ loại ({count})",
+  "scoreSummary": "Đã đúng {correct} / {answered} câu đã làm",
+  "targetWordLabel": "Từ cần chèn",
+  "posTargetLabel": "Từ cần xác định",
+  "chooseOptionAria": "Chọn phương án {letter}",
+  "correctBadge": "Chính xác ({answer})",
+  "incorrectBadge": "Chưa đúng · Đáp án {answer}",
+  "answerBadge": "Đáp án {answer}",
+  "completedSentenceLabel": "Câu hoàn chỉnh",
+  "meaningLabel": "Nghĩa tiếng Việt",
+  "explanationLabel": "Giải thích"
+ },
+ "empty": {
+  "title": "Không tìm thấy câu hỏi phù hợp",
+  "description": "Hãy thử đổi bài học, nguồn đề hoặc xóa bớt từ khóa tìm kiếm."
+ }
+}
