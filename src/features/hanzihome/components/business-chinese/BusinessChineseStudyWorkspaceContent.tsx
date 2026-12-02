@@ -92,11 +92,11 @@ export function BusinessChineseStudyWorkspaceContent({
  displayMode: LessonDisplayMode;
 }) {
  const t = useTranslations("BusinessChinese");
- const isReviewView = activeView === "review";
  const pip = useBusinessChinesePip();
  const { isPipOpen, isInAppFloatingOpen, pipMode, handleTogglePip } = pip;
  const [reviewMode, setReviewMode] = useState<BusinessChineseReviewMode>("flashcard");
  const [isInteractivePracticeOpen, setIsInteractivePracticeOpen] = useState(false);
+ const [revealedSectionIds, setRevealedSectionIds] = useState<ReadonlySet<string>>(() => new Set());
  const {
   isOpen: isGrammarNavigationOpen,
   setIsOpen: setIsGrammarNavigationOpen,
@@ -135,16 +135,28 @@ export function BusinessChineseStudyWorkspaceContent({
  );
  const practice = useBusinessChinesePracticeMaterials({
   lesson,
-  isReviewView,
-  needsPracticeItems: activeView === "practice" || isReviewView || isPipOpen || isInAppFloatingOpen,
+  activeView,
+  isPipActive: isPipOpen || isInAppFloatingOpen,
  });
- const selectSection = useCallback((sectionId: string) => {
-  scrollAppContentToElement(findSectionElement(sectionId), {
-   behavior: "smooth",
-   block: "start",
-   allowViewport: true,
+ const revealSection = useCallback((sectionId: string) => {
+  setRevealedSectionIds((prev) => {
+   if (prev.has(sectionId)) return prev;
+   const next = new Set(prev);
+   next.add(sectionId);
+   return next;
   });
  }, []);
+ const selectSection = useCallback(
+  (sectionId: string) => {
+   revealSection(sectionId);
+   scrollAppContentToElement(findSectionElement(sectionId), {
+    behavior: "smooth",
+    block: "start",
+    allowViewport: true,
+   });
+  },
+  [revealSection],
+ );
 
  // A section picked from another tab's hover menu: switch tab, then scroll once
  // the navigation has landed and the section is in the DOM. The workspace
@@ -291,6 +303,8 @@ export function BusinessChineseStudyWorkspaceContent({
            reviewMode={reviewMode}
            onReviewModeChange={setReviewMode}
            onSelectSection={selectSection}
+           revealedSectionIds={revealedSectionIds}
+           onRevealSection={revealSection}
            showDesktopSectionNavigation={showDesktopSectionNavigation}
            showGrammarNavigation={showGrammarNavigation}
            focusMode={focusMode}

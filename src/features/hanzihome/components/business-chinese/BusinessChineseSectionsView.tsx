@@ -1,19 +1,24 @@
 "use client";
 
-import { Fragment, type Dispatch, type SetStateAction } from "react";
+import {
+ Fragment,
+ useEffect,
+ useRef,
+ type Dispatch,
+ type ReactNode,
+ type SetStateAction,
+} from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { PictureInPicture2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
+import { Typography } from "@/components/ui/display/typography";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import type {
- DictationSource,
- TranslationSegment,
-} from "@/features/hanzihome/practice/translation-practice";
+import type { TranslationSegment } from "@/features/hanzihome/practice/translation-practice";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
@@ -25,10 +30,7 @@ import {
  DesktopSectionNavigation,
 } from "./BusinessChineseSectionNavigation";
 import { TextbookVocabularyPreview } from "./TextbookVocabularyPreview";
-import {
- businessChineseDictationCount,
- businessChineseVisibleBlocks,
-} from "./business-chinese-study-utils";
+import { businessChineseVisibleBlocks } from "./business-chinese-study-utils";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
 
 const UniversalExerciseRunner = dynamic(
@@ -41,18 +43,68 @@ const UniversalExerciseRunner = dynamic(
 
 type PracticeMaterials = {
  translationSegments: readonly TranslationSegment[];
- dictationSources: readonly DictationSource[];
+ dictationEntryCount: number;
  practiceItems: readonly UniversalExerciseItem[];
 };
 
 type PracticeJumpTarget = Pick<TextbookLesson["sections"][number], "id" | "title">;
+
+/**
+ * Defers heavy below-the-fold sections in All-view so SSR stays compact, while
+ * keeping the exact section `id` anchor and auto-mounting near the viewport.
+ */
+function DeferredLessonSection({
+ section,
+ revealed,
+ onReveal,
+ children,
+}: {
+ section: TextbookLesson["sections"][number];
+ revealed: boolean;
+ onReveal: (sectionId: string) => void;
+ children: ReactNode;
+}) {
+ const placeholderRef = useRef<HTMLElement>(null);
+
+ useEffect(() => {
+  if (revealed) return;
+  const element = placeholderRef.current;
+  if (!element || typeof IntersectionObserver === "undefined") return;
+  const observer = new IntersectionObserver(
+   (entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+     onReveal(section.id);
+     observer.disconnect();
+    }
+   },
+   { rootMargin: "900px 0px" },
+  );
+  observer.observe(element);
+  return () => observer.disconnect();
+ }, [onReveal, revealed, section.id]);
+
+ if (revealed) return <>{children}</>;
+
+ return (
+  <section ref={placeholderRef} id={section.id} className="grid min-w-0 scroll-mt-24 gap-2 py-2">
+   <div className="flex flex-wrap items-center justify-between gap-2">
+    <Typography as="h2" variant="sectionTitle" weight="black">
+     {section.title}
+    </Typography>
+    <Button type="button" size="compact" variant="outline" onClick={() => onReveal(section.id)}>
+     Mở phần này
+    </Button>
+   </div>
+  </section>
+ );
+}
 
 /** Launchers shown above the practice tab sections: in-page jumps, step-by-step runner, PiP, translation, dictation. */
 function BusinessChinesePracticeToolbar({
  practiceSubheadings,
  onSelectSection,
  translationSegments,
- dictationSources,
+ dictationEntryCount,
  practiceItems,
  isInteractivePracticeOpen,
  onInteractivePracticeOpenChange,
@@ -114,7 +166,7 @@ function BusinessChinesePracticeToolbar({
      {t("practice.translation.open", { count: translationSegments.length })}
     </Button>
    ) : null}
-   {dictationSources.length > 0 ? (
+   {dictationEntryCount > 0 ? (
     <Button
      type="button"
      size="toolbar"
@@ -123,7 +175,7 @@ function BusinessChinesePracticeToolbar({
      onClick={() => onActiveViewChange("dictation")}
     >
      {t("practice.dictation.open", {
-      count: businessChineseDictationCount(dictationSources),
+      count: dictationEntryCount,
      })}
     </Button>
    ) : null}
@@ -143,6 +195,8 @@ export function BusinessChineseSectionsView({
  displayMode,
  visibleSections,
  onSelectSection,
+ revealedSectionIds,
+ onRevealSection,
  showDesktopSectionNavigation,
  showGrammarNavigation,
  translations,
@@ -153,7 +207,7 @@ export function BusinessChineseSectionsView({
  firstSectionServices,
  otherSectionServices,
  translationSegments,
- dictationSources,
+ dictationEntryCount,
  practiceItems,
  isInteractivePracticeOpen,
  onInteractivePracticeOpenChange,
@@ -165,6 +219,8 @@ export function BusinessChineseSectionsView({
  displayMode: LessonDisplayMode;
  visibleSections: TextbookLesson["sections"];
  onSelectSection: (sectionId: string) => void;
+ revealedSectionIds: ReadonlySet<string>;
+ onRevealSection: (sectionId: string) => void;
  showDesktopSectionNavigation: boolean;
  showGrammarNavigation: boolean;
  translations: ReadonlyMap<string, string>;
@@ -188,6 +244,8 @@ export function BusinessChineseSectionsView({
        : [],
      )
    : [];
+
+ const deferBelowFoldSections = activeView === "all" && visibleSections.length >= 4;
 
  return (
   <div
@@ -213,13 +271,13 @@ export function BusinessChineseSectionsView({
      {activeView === "practice" &&
      (practiceSubheadings.length > 1 ||
       translationSegments.length > 0 ||
-      dictationSources.length > 0 ||
+      dictationEntryCount > 0 ||
       practiceItems.length > 0) ? (
       <BusinessChinesePracticeToolbar
        practiceSubheadings={practiceSubheadings}
        onSelectSection={onSelectSection}
        translationSegments={translationSegments}
-       dictationSources={dictationSources}
+       dictationEntryCount={dictationEntryCount}
        practiceItems={practiceItems}
        isInteractivePracticeOpen={isInteractivePracticeOpen}
        onInteractivePracticeOpenChange={onInteractivePracticeOpenChange}
@@ -235,8 +293,18 @@ export function BusinessChineseSectionsView({
       />
      ) : null}
      {visibleSections.map((section, index) => {
-      // Grammar jumps need the measured height of the preceding sections.
-      const content = (
+      const hasCanonicalVocabTable = section.blocks.some(
+       (block) => block.id === canonicalVocabularyTableIds[0],
+      );
+      const shouldDeferSection =
+       deferBelowFoldSections &&
+       index >= 2 &&
+       section.category !== "text" &&
+       !hasCanonicalVocabTable &&
+       section.blocks.length >= 40;
+      const isSectionRevealed = !shouldDeferSection || revealedSectionIds.has(section.id);
+
+      const renderSectionBody = () => (
        <BusinessChineseSection
         section={section}
         displayMode={displayMode}
@@ -244,7 +312,7 @@ export function BusinessChineseSectionsView({
         canonicalVocabularyTableIds={canonicalVocabularyTableIds}
         deferLayout={!showGrammarNavigation}
         vocabularyPreview={
-         section.blocks.some((block) => block.id === canonicalVocabularyTableIds[0]) ? (
+         hasCanonicalVocabTable ? (
           <TextbookVocabularyPreview
            vocabulary={lesson.vocab}
            displayMode={displayMode}
@@ -265,8 +333,16 @@ export function BusinessChineseSectionsView({
            services={index === 0 ? firstSectionServices : otherSectionServices}
           />
          </div>
+        ) : shouldDeferSection ? (
+         <DeferredLessonSection
+          section={section}
+          revealed={isSectionRevealed}
+          onReveal={onRevealSection}
+         >
+          {isSectionRevealed ? renderSectionBody() : null}
+         </DeferredLessonSection>
         ) : (
-         content
+         renderSectionBody()
         )}
         {index < visibleSections.length - 1 ? <Separator /> : null}
        </Fragment>

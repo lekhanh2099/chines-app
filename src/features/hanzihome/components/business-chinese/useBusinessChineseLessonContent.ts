@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { adaptAllLessonExercises } from "@/features/hanzihome/components/practice/universal-exercise-adapter";
 import { adaptTextbookGrammarToPip } from "@/features/hanzihome/components/review/pip-grammar-adapter";
+import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import {
  dictationSourcesFromTextbook,
  translationSegmentsFromTextbook,
@@ -44,38 +45,65 @@ export function useBusinessChineseLessonSections(lesson: TextbookLesson, activeV
 }
 
 /**
- * Derives the lesson's review/practice material. Interactive exercises and
- * contextual drills are only built while a surface that needs them is open.
+ * Derives the lesson's review/practice material lazily for the active tab/PiP
+ * so initial lesson open does not run pronunciation analysis for inactive tabs.
  */
 export function useBusinessChinesePracticeMaterials({
  lesson,
- isReviewView,
- needsPracticeItems,
+ activeView,
+ isPipActive,
 }: {
  lesson: TextbookLesson;
- isReviewView: boolean;
- needsPracticeItems: boolean;
+ activeView: string;
+ isPipActive: boolean;
 }) {
- const reviewLesson = useMemo(() => textbookLessonToReviewLesson(lesson), [lesson]);
+ const isReviewView = activeView === "review";
+ const needsReviewVocab = activeView === "vocab" || isReviewView || isPipActive;
+ const needsTranslation = activeView === "translation" || activeView === "practice";
+ const needsDictationSources = activeView === "dictation";
+ const needsDictationCount = activeView === "practice";
+ const needsPracticeItems = activeView === "practice" || isReviewView || isPipActive;
+ const needsGrammarPoints = activeView === "grammar" || isReviewView || isPipActive;
+
+ const reviewLesson = useMemo(
+  () => (needsReviewVocab ? textbookLessonToReviewLesson(lesson) : { vocab: [] }),
+  [lesson, needsReviewVocab],
+ );
  const contextualDrills = useMemo(
   () => (isReviewView ? generateContextualVocabDrills(lesson) : []),
   [isReviewView, lesson],
  );
- const translationSegments = useMemo(() => translationSegmentsFromTextbook(lesson), [lesson]);
- const dictationSources = useMemo(() => dictationSourcesFromTextbook(lesson), [lesson]);
+ const translationSegments = useMemo(
+  () => (needsTranslation ? translationSegmentsFromTextbook(lesson) : []),
+  [lesson, needsTranslation],
+ );
+ const dictationSources = useMemo(
+  () => (needsDictationSources ? dictationSourcesFromTextbook(lesson) : []),
+  [lesson, needsDictationSources],
+ );
+ const dictationEntryCount = useMemo(() => {
+  if (!needsDictationCount) return 0;
+  return (
+   extractTextbookDictationSections(lesson).reduce(
+    (sum, section) => sum + section.entries.length,
+    0,
+   ) + lesson.vocab.length
+  );
+ }, [lesson, needsDictationCount]);
  const universalTextbookPracticeItems = useMemo(
   () => (needsPracticeItems ? adaptAllLessonExercises(lesson) : []),
   [lesson, needsPracticeItems],
  );
  const textbookGrammarPoints = useMemo(
-  () => adaptTextbookGrammarToPip(lesson.sections),
-  [lesson.sections],
+  () => (needsGrammarPoints ? adaptTextbookGrammarToPip(lesson.sections) : []),
+  [lesson.sections, needsGrammarPoints],
  );
  return {
   reviewLesson,
   contextualDrills,
   translationSegments,
   dictationSources,
+  dictationEntryCount,
   universalTextbookPracticeItems,
   textbookGrammarPoints,
  };

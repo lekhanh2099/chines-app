@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import { Square, Volume2 } from "lucide-react";
+import { Square } from "lucide-react";
 
 import { Button } from "@/components/ui/actions/button";
 import { useCoarsePointer } from "@/hooks/useCoarsePointer";
@@ -55,7 +55,7 @@ export function MandarinSpeakButton({
    size={actionLabel ? "toolbar" : touchTarget || isCoarsePointer ? "icon" : "icon-xs"}
    className={cn("shrink-0", className)}
    disabled={disabled || (!active && unavailable)}
-   title={disabled ? t("disabledReading") : unavailable ? t("noReadingContent") : accessibleLabel}
+   title={disabled ? t("disabledReading") : unavailable ? t("noReadingContent") : undefined}
    aria-label={accessibleLabel}
    aria-pressed={active}
    onClick={() => {
@@ -69,7 +69,13 @@ export function MandarinSpeakButton({
     tts.speakSequence(normalizedSegments, onFinish);
    }}
   >
-   {active ? <Square /> : <Volume2 />}
+   {active ? (
+    <Square />
+   ) : (
+    <svg aria-hidden="true" className="lucide lucide-volume-2">
+     <use href="#hz-icon-volume2" />
+    </svg>
+   )}
    {actionLabel ? (
     <span className="hidden sm:inline">{active ? t("stop") : actionLabel}</span>
    ) : null}
