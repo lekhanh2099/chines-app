@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenCheck, RotateCcw, Search, Zap } from "lucide-react";
+import { BookOpenCheck, Play, RotateCcw, Search, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -30,6 +30,7 @@ export function ExamStudyToolbar({
  shownCount,
  totalCount,
  onResetFilters,
+ onStartPractice,
 }: {
  mode: ExamStudyMode;
  onModeChange: (nextMode: ExamStudyMode) => void;
@@ -46,6 +47,7 @@ export function ExamStudyToolbar({
  shownCount: number;
  totalCount: number;
  onResetFilters: () => void;
+ onStartPractice?: () => void;
 }) {
  const t = useTranslations("ExamHub");
  const hasActiveFilter =
@@ -57,6 +59,19 @@ export function ExamStudyToolbar({
   <Card variant="subtle" padding="sm" className="grid min-w-0 gap-2.5">
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2.5">
     <div className="flex min-w-0 flex-wrap items-center gap-3">
+     {onStartPractice ? (
+      <Button
+       type="button"
+       variant="default"
+       size="compact"
+       disabled={shownCount === 0}
+       onClick={onStartPractice}
+      >
+       <Play aria-hidden="true" />
+       <span>{t("session.startButton", { count: shownCount })}</span>
+      </Button>
+     ) : null}
+
      <div className="min-w-0">
       <SegmentedControl
        aria-label={t("modes.ariaLabel")}

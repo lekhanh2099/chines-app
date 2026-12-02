@@ -7,7 +7,6 @@ import { z } from "zod";
 
 import { Button } from "@/components/ui/actions/button";
 import { Chip } from "@/components/ui/actions/chip";
-import { Badge } from "@/components/ui/display/badge";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
@@ -19,7 +18,9 @@ import {
  type WordOrderDataset,
  type WordOrderItem,
 } from "../model/exam-hub.schema";
+import { SessionItemOutcomeSchema, useExamPracticeSession } from "../model/useExamPracticeSession";
 import { ExamTermHighlightText } from "./ExamHighlightedText";
+import { ExamPracticeSessionShell } from "./ExamPracticeSessionShell";
 import { ExamEmptyResult, ExamSourceLabel } from "./ExamSourceBadge";
 import { ExamStudyToolbar } from "./ExamStudyToolbar";
 
@@ -34,6 +35,7 @@ function WordOrderCard({
  selectedIndices,
  checkStatus,
  isRevealed,
+ focusSession = false,
  onSelectChunk,
  onRemoveChunk,
  onResetItem,
@@ -46,6 +48,7 @@ function WordOrderCard({
  selectedIndices: readonly number[];
  checkStatus: WordOrderCheckStatus;
  isRevealed: boolean;
+ focusSession?: boolean;
  onSelectChunk: (item: WordOrderItem, chunkIndex: number) => void;
  onRemoveChunk: (itemId: string, chunkIndex: number) => void;
  onResetItem: (itemId: string) => void;
@@ -56,7 +59,7 @@ function WordOrderCard({
  const isIncorrect = checkStatus === WordOrderCheckStatusSchema.enum.incorrect;
 
  return (
-  <Card variant="default" padding="md" className="grid min-w-0 gap-2.5">
+  <Card variant="default" padding={focusSession ? "lg" : "md"} className="grid min-w-0 gap-3">
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
     <div className="flex min-w-0 flex-wrap items-center gap-2">
      <Typography as="span" variant="caption" tone="muted" weight="semibold">
@@ -66,9 +69,12 @@ function WordOrderCard({
       ·
      </Typography>
      <ExamSourceLabel source={item.source} />
-     <Badge variant="default" size="sm" casing="natural">
+     <span
+      lang="zh-CN"
+      className="rounded-md bg-bg-subtle px-2 py-0.5 font-hanzi text-base font-medium text-text-secondary"
+     >
       {item.tag}
-     </Badge>
+     </span>
     </div>
 
     <div className="flex items-center gap-1">
@@ -82,21 +88,27 @@ function WordOrderCard({
      {!isQuickReview ? (
       <Button type="button" variant="ghost" size="compact" onClick={() => onToggleReveal(item.id)}>
        {isRevealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
-       <span>{isRevealed ? t("actions.hideAnswer") : t("actions.showAnswer")}</span>
+       <span>
+        {isRevealed
+         ? t("actions.hideAnswer")
+         : focusSession
+           ? t("session.revealFix")
+           : t("actions.showAnswer")}
+       </span>
       </Button>
      ) : null}
     </div>
    </div>
 
    {!isQuickReview ? (
-    <div className="grid min-w-0 gap-2.5">
-     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/40 p-3">
+    <div className="grid min-w-0 gap-3">
+     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/40 p-3.5">
       {selectedIndices.length === 0 ? (
        <Typography as="p" variant="bodySmall" tone="muted">
         {t("wordOrder.answerZoneEmpty")}
        </Typography>
       ) : (
-       <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+       <div className="flex min-w-0 flex-wrap items-center gap-2">
         {selectedIndices.map((chunkIdx) => {
          const chunk = item.scrambledChunks[chunkIdx];
          if (chunk === undefined) {
@@ -107,11 +119,11 @@ function WordOrderCard({
           <Chip
            key={`${item.id}-sel-${chunkIdx}`}
            variant={placedVariant}
-           size="md"
+           size="lg"
            aria-label={t("wordOrder.removeChunkAria", { chunk })}
            onClick={() => onRemoveChunk(item.id, chunkIdx)}
           >
-           <span lang="zh-CN" className="font-hanzi text-base font-medium">
+           <span lang="zh-CN" className="font-hanzi text-lg font-normal">
             {chunk}
            </span>
           </Chip>
@@ -121,19 +133,19 @@ function WordOrderCard({
       )}
      </div>
 
-     <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+     <div className="flex min-w-0 flex-wrap items-center gap-2">
       {item.scrambledChunks.map((chunk, chunkIdx) => {
        const isUsed = selectedIndices.includes(chunkIdx);
        return (
         <Chip
          key={`${item.id}-pool-${chunkIdx}`}
          variant="default"
-         size="md"
+         size="lg"
          disabled={isUsed}
          aria-label={t("wordOrder.addChunkAria", { chunk })}
          onClick={() => onSelectChunk(item, chunkIdx)}
         >
-         <span lang="zh-CN" className="font-hanzi text-base font-medium text-text-primary">
+         <span lang="zh-CN" className="font-hanzi text-lg font-normal text-text-primary">
           {chunk}
          </span>
         </Chip>
@@ -142,8 +154,8 @@ function WordOrderCard({
      </div>
 
      {isCorrect ? (
-      <div className="flex items-center gap-2 rounded-lg border border-success/25 bg-success-subtle/35 px-3 py-1.5 text-success-text">
-       <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
+      <div className="flex items-center gap-2 rounded-lg border border-success/25 bg-success-subtle/35 px-3 py-2 text-success-text">
+       <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
        <Typography as="span" variant="caption" tone="inherit">
         {t("wordOrder.correctFeedback")}
        </Typography>
@@ -151,8 +163,8 @@ function WordOrderCard({
      ) : null}
 
      {isIncorrect ? (
-      <div className="flex items-center gap-2 rounded-lg border border-danger/25 bg-danger-subtle/35 px-3 py-1.5 text-danger-text">
-       <XCircle className="size-3.5 shrink-0" aria-hidden="true" />
+      <div className="flex items-center gap-2 rounded-lg border border-danger/25 bg-danger-subtle/35 px-3 py-2 text-danger-text">
+       <XCircle className="size-4 shrink-0" aria-hidden="true" />
        <Typography as="span" variant="caption" tone="inherit">
         {t("wordOrder.incorrectFeedback")}
        </Typography>
@@ -160,12 +172,12 @@ function WordOrderCard({
      ) : null}
     </div>
    ) : (
-    <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+    <div className="flex min-w-0 flex-wrap items-center gap-2">
      {item.scrambledChunks.map((chunk, chunkIdx) => (
       <span
        key={`${item.id}-preview-${chunkIdx}`}
        lang="zh-CN"
-       className="rounded-md border border-border-default bg-surface-muted/50 px-2 py-0.5 font-hanzi text-sm text-text-secondary"
+       className="rounded-md border border-border-default bg-surface-muted/50 px-2.5 py-1 font-hanzi text-lg text-text-secondary"
       >
        {chunk}
       </span>
@@ -174,12 +186,17 @@ function WordOrderCard({
    )}
 
    {isRevealed || isCorrect ? (
-    <div className="grid min-w-0 gap-2">
-     <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/60 p-3">
+    <div className="grid min-w-0 gap-2.5">
+     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/60 p-3">
       <Typography as="div" variant="caption" tone="success" weight="semibold">
        {t("wordOrder.standardAnswerLabel")}
       </Typography>
-      <ExamTermHighlightText text={item.answer} terms={item.highlightTerms} hanzi />
+      <ExamTermHighlightText
+       text={item.answer}
+       terms={item.highlightTerms}
+       hanzi
+       focus={focusSession}
+      />
      </div>
 
      {item.altAnswers.length > 0 ? (
@@ -240,6 +257,7 @@ export function WordOrderPanel({
  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
 
  const isQuickReview = mode === ExamStudyModeSchema.enum["quick-review"];
+ const session = useExamPracticeSession(data.items);
 
  const lessonOptions = useMemo<IOption[]>(() => {
   const seen = new Map<string, string>();
@@ -287,6 +305,10 @@ export function WordOrderPanel({
      ? WordOrderCheckStatusSchema.enum.correct
      : WordOrderCheckStatusSchema.enum.incorrect,
    }));
+   session.markOutcome(
+    item.id,
+    ok ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
+   );
   } else {
    setStatusMap((prev) => ({ ...prev, [item.id]: WordOrderCheckStatusSchema.enum.idle }));
   }
@@ -306,8 +328,74 @@ export function WordOrderPanel({
  };
 
  const handleToggleReveal = (itemId: string) => {
-  setRevealedIds((prev) => ({ ...prev, [itemId]: !prev[itemId] }));
+  setRevealedIds((prev) => {
+   const nextVal = !prev[itemId];
+   if (nextVal && session.outcomes[itemId] === undefined) {
+    session.markOutcome(itemId, SessionItemOutcomeSchema.enum.reviewed);
+   }
+   return { ...prev, [itemId]: nextVal };
+  });
  };
+
+ const resetSessionLocalState = () => {
+  setSelectedIndexMap({});
+  setStatusMap({});
+  setRevealedIds({});
+ };
+
+ if (session.isActive) {
+  const current = session.currentItem;
+  const status =
+   current !== undefined
+    ? (statusMap[current.id] ?? WordOrderCheckStatusSchema.enum.idle)
+    : WordOrderCheckStatusSchema.enum.idle;
+  const isRevealed = current !== undefined && revealedIds[current.id] === true;
+  const canAdvance = status === WordOrderCheckStatusSchema.enum.correct || isRevealed;
+
+  return (
+   <ExamPracticeSessionShell
+    currentIndex={session.currentIndex}
+    total={session.stats.total}
+    answeredCount={session.stats.answeredCount}
+    correctCount={session.stats.correctCount}
+    retryCount={session.stats.retryIds.length}
+    isCompleted={session.isCompleted}
+    canAdvance={canAdvance}
+    smartHint={canAdvance ? t("session.hintPressNext") : t("session.hintWordOrderAuto")}
+    showExplanations={showExplanations}
+    onShowExplanationsChange={onShowExplanationsChange}
+    onPrev={session.prev}
+    onNext={session.next}
+    onShuffle={session.shuffle}
+    onRestart={() => {
+     resetSessionLocalState();
+     session.restart();
+    }}
+    onRetryNeedsReview={() => {
+     resetSessionLocalState();
+     session.retryNeedsReview();
+    }}
+    onExit={session.exit}
+   >
+    {current ? (
+     <WordOrderCard
+      item={current}
+      index={session.currentIndex}
+      isQuickReview={false}
+      showExplanations={showExplanations}
+      selectedIndices={selectedIndexMap[current.id] ?? []}
+      checkStatus={status}
+      isRevealed={isRevealed}
+      focusSession
+      onSelectChunk={handleSelectChunk}
+      onRemoveChunk={handleRemoveChunk}
+      onResetItem={handleResetItem}
+      onToggleReveal={handleToggleReveal}
+     />
+    ) : null}
+   </ExamPracticeSessionShell>
+  );
+ }
 
  return (
   <div className="grid min-w-0 gap-3.5">
@@ -330,6 +418,10 @@ export function WordOrderPanel({
      setLessonKey("all");
      setSource("all");
      setQuery("");
+    }}
+    onStartPractice={() => {
+     resetSessionLocalState();
+     session.start(filteredItems);
     }}
    />
 

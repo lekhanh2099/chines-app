@@ -3,7 +3,6 @@
 import { Fragment } from "react";
 import { z } from "zod";
 
-import { LearnerHanziText } from "@/components/patterns/learner-text";
 import { Typography } from "@/components/ui/display/typography";
 import type { ChoiceLetter } from "../model/exam-hub.schema";
 
@@ -37,7 +36,7 @@ function renderTaggedParts(text: string) {
    return (
     <span
      key={key}
-     className="rounded-md bg-success-subtle/45 px-1 py-0.5 font-semibold text-success-text"
+     className="rounded-md bg-success-subtle/45 px-1.5 py-0.5 font-semibold text-success-text"
     >
      {part.slice(4, -5)}
     </span>
@@ -47,7 +46,7 @@ function renderTaggedParts(text: string) {
    return (
     <span
      key={key}
-     className="rounded-md bg-danger-subtle/45 px-1 py-0.5 font-medium text-danger-text line-through"
+     className="rounded-md bg-danger-subtle/45 px-1.5 py-0.5 font-medium text-danger-text line-through"
     >
      {part.slice(5, -6)}
     </span>
@@ -57,13 +56,28 @@ function renderTaggedParts(text: string) {
  });
 }
 
-export function ExamHighlightedText({ text, hanzi = false }: { text: string; hanzi?: boolean }) {
+export function ExamHighlightedText({
+ text,
+ hanzi = false,
+ focus = false,
+}: {
+ text: string;
+ hanzi?: boolean;
+ focus?: boolean;
+}) {
  const content = renderTaggedParts(text);
  if (hanzi) {
   return (
-   <LearnerHanziText as="span" variant="body" weight="normal" leading="spacious">
+   <span
+    lang="zh-CN"
+    className={
+     focus
+      ? "block font-hanzi text-2xl font-normal leading-10 text-text-primary"
+      : "block font-hanzi text-xl font-normal leading-9 text-text-primary"
+    }
+   >
     {content}
-   </LearnerHanziText>
+   </span>
   );
  }
  return (
@@ -78,11 +92,13 @@ export function ExamTermHighlightText({
  terms,
  tone = HighlightToneSchema.enum.keyword,
  hanzi = true,
+ focus = false,
 }: {
  text: string;
  terms: readonly string[];
  tone?: HighlightTone;
  hanzi?: boolean;
+ focus?: boolean;
 }) {
  const uniqueTerms = Array.from(new Set(terms.filter((term) => term.trim().length > 0))).sort(
   (a, b) => b.length - a.length,
@@ -90,8 +106,8 @@ export function ExamTermHighlightText({
 
  const highlightClass =
   tone === HighlightToneSchema.enum["target-red"]
-   ? "rounded-md bg-danger-subtle/45 px-1 py-0.5 font-semibold text-danger-text"
-   : "rounded-md bg-success-subtle/45 px-1 py-0.5 font-semibold text-success-text";
+   ? "rounded-md bg-danger-subtle/45 px-1.5 py-0.5 font-semibold text-danger-text"
+   : "rounded-md bg-success-subtle/45 px-1.5 py-0.5 font-semibold text-success-text";
 
  const content =
   uniqueTerms.length === 0
@@ -115,9 +131,16 @@ export function ExamTermHighlightText({
 
  if (hanzi) {
   return (
-   <LearnerHanziText as="span" variant="body" weight="normal" leading="spacious">
+   <span
+    lang="zh-CN"
+    className={
+     focus
+      ? "block font-hanzi text-2xl font-normal leading-10 text-text-primary"
+      : "block font-hanzi text-xl font-normal leading-9 text-text-primary"
+    }
+   >
     {content}
-   </LearnerHanziText>
+   </span>
   );
  }
 
@@ -134,14 +157,23 @@ export function ExamPositionSentence({
  sentence,
  revealedAnswer,
  selectedAnswer,
+ focus = false,
 }: {
  sentence: string;
  revealedAnswer?: ChoiceLetter;
  selectedAnswer?: ChoiceLetter;
+ focus?: boolean;
 }) {
  const parts = sentence.split(POSITION_MARKER_REGEX);
  return (
-  <LearnerHanziText as="span" variant="body" weight="normal" leading="spacious">
+  <span
+   lang="zh-CN"
+   className={
+    focus
+     ? "block font-hanzi text-2xl font-normal leading-10 text-text-primary"
+     : "block font-hanzi text-xl font-normal leading-9 text-text-primary"
+   }
+  >
    {parts.map((part, index) => {
     if (part.length === 0) {
      return null;
@@ -151,10 +183,10 @@ export function ExamPositionSentence({
      const isWrongSelected =
       selectedAnswer === part && revealedAnswer !== undefined && revealedAnswer !== part;
      const markerClass = isCorrectMarker
-      ? "inline-flex items-center justify-center rounded-md border border-success/35 bg-success-subtle/50 px-1.5 py-0.5 text-xs font-bold text-success-text"
+      ? "inline-flex items-center justify-center rounded-md border border-success/35 bg-success-subtle/50 px-2 py-0.5 font-sans text-sm font-bold text-success-text"
       : isWrongSelected
-        ? "inline-flex items-center justify-center rounded-md border border-danger/35 bg-danger-subtle/50 px-1.5 py-0.5 text-xs font-bold text-danger-text"
-        : "inline-flex items-center justify-center rounded-md border border-border-default bg-bg-subtle px-1.5 py-0.5 text-xs font-bold text-text-secondary";
+        ? "inline-flex items-center justify-center rounded-md border border-danger/35 bg-danger-subtle/50 px-2 py-0.5 font-sans text-sm font-bold text-danger-text"
+        : "inline-flex items-center justify-center rounded-md border border-border-default bg-bg-subtle px-2 py-0.5 font-sans text-sm font-bold text-text-secondary";
      return (
       <span key={`${index}-${part}`} className={markerClass}>
        {part}
@@ -163,6 +195,6 @@ export function ExamPositionSentence({
     }
     return <Fragment key={`${index}-${part.slice(0, 8)}`}>{part}</Fragment>;
    })}
-  </LearnerHanziText>
+  </span>
  );
 }

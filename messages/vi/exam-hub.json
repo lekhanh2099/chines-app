@@ -120,5 +120,33 @@
  "empty": {
   "title": "Không tìm thấy câu hỏi phù hợp",
   "description": "Hãy thử đổi bài học, nguồn đề hoặc xóa bớt từ khóa tìm kiếm."
+ },
+ "session": {
+  "startButton": "Làm bài ({count})",
+  "progressLabel": "Câu {current} / {total}",
+  "liveStats": "Đã làm {answered} · Đúng {correct}",
+  "shuffle": "Xáo trộn",
+  "exit": "Thoát",
+  "previous": "Câu trước",
+  "next": "Câu tiếp",
+  "finish": "Hoàn thành",
+  "checkAndReview": "Chấm & Sửa",
+  "recheck": "Kiểm tra lại",
+  "pasteOriginal": "Dán câu gốc để sửa",
+  "revealFix": "Xem sửa",
+  "completedTitle": "Hoàn thành phiên luyện tập!",
+  "completedSummary": "Bạn đã làm {answered} / {total} câu và đạt đúng {correct} câu.",
+  "retryWrong": "Ôn lại {count} câu chưa đúng",
+  "restart": "Làm lại từ đầu",
+  "backToList": "Về danh sách",
+  "hintEnterCheck": "Nhập bài rồi nhấn Enter để chấm & sửa",
+  "hintEnterNext": "Sửa lại nếu cần, hoặc nhấn Enter để sang câu tiếp",
+  "hintCtrlEnterParagraph": "Nhấn Ctrl/⌘ + Enter để chấm & sửa hoặc sang đoạn tiếp",
+  "hintWordOrderAuto": "Bấm mảnh từ — ghép xong mảnh cuối sẽ tự chấm",
+  "hintGrammarKeys": "Bấm hoặc nhấn phím A / B / C / D để chọn nhanh",
+  "hintPressNext": "Nhấn Enter hoặc → để sang câu tiếp",
+  "keywordsMatched": "Đúng từ khóa: {words}",
+  "keywordsMissing": "Cần lưu ý từ khóa: {words}",
+  "vocabMatchedCount": "Đã dùng {matched} / {total} từ chỉ định"
  }
 }
