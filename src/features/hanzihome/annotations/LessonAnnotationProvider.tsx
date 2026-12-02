@@ -218,17 +218,19 @@ export function LessonAnnotationProvider({
     onNote={openNewNote}
    />
 
-   <LessonAnnotationNoteDialog
-    noteDialog={noteDialog}
-    noteText={noteText}
-    noteConflict={noteConflict}
-    isMutating={annotationState.isMutating}
-    onNoteTextChange={setNoteText}
-    onDismiss={() => setNoteDialog(null)}
-    onDelete={deleteAnnotation}
-    onSave={saveNote}
-    onUseServer={keepServerVersion}
-   />
+   {noteDialog ? (
+    <LessonAnnotationNoteDialog
+     noteDialog={noteDialog}
+     noteText={noteText}
+     noteConflict={noteConflict}
+     isMutating={annotationState.isMutating}
+     onNoteTextChange={setNoteText}
+     onDismiss={() => setNoteDialog(null)}
+     onDelete={deleteAnnotation}
+     onSave={saveNote}
+     onUseServer={keepServerVersion}
+    />
+   ) : null}
   </AnnotationContext.Provider>
  );
 }

@@ -62,6 +62,19 @@
  @apply cursor-pointer rounded-sm outline-none focus-visible:border-ring/60 focus-visible:ring-2 focus-visible:ring-ring/20;
 }
 
+/* Short utility classes for thousands of per-lesson ruby <rt> elements so SSR HTML stays compact. */
+@utility reader-ruby-rt {
+ @apply text-[0.45em] font-medium text-text-secondary;
+}
+
+@utility mixed-ruby-rt {
+ @apply font-pinyin text-sm font-medium leading-6 text-text-secondary;
+}
+
+@utility mixed-ruby-rt-cloze {
+ @apply font-pinyin text-[0.62em] font-medium leading-6 text-text-secondary;
+}
+
 @custom-variant dark (&:is(.dark *));
 @plugin "@tailwindcss/typography";
 

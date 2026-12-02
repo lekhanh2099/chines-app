@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/actions/button";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -11,8 +12,12 @@ import { useHanziHomeRuntime } from "@/features/hanzihome/context/runtime";
 import { useCreateLessonLinkedNote } from "@/features/notes/hooks/useCreateLessonLinkedNote";
 import { useLessonLinkedNote } from "@/features/notes/hooks/useLessonLinkedNote";
 
-import { LessonSplitNoteEditor } from "./LessonSplitNoteEditor";
 import { createLessonReadingContent, createPersonalNoteContent } from "./lessonNoteContent";
+
+const LessonSplitNoteEditor = dynamic(
+ () => import("./LessonSplitNoteEditor").then((module) => module.LessonSplitNoteEditor),
+ { loading: () => <AppLoading variant="section" /> },
+);
 
 export function LessonNoteAccessCard({ compact = false }: { compact?: boolean }) {
  const { lesson } = useHanziHomeRuntime();

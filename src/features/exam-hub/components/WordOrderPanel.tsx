@@ -24,6 +24,9 @@ import { ExamPracticeSessionShell } from "./ExamPracticeSessionShell";
 import { ExamEmptyResult, ExamSourceLabel } from "./ExamSourceBadge";
 import { ExamStudyToolbar } from "./ExamStudyToolbar";
 
+const INITIAL_VISIBLE_ITEMS = 25;
+const ITEM_PAGE_STEP = 25;
+
 const WordOrderCheckStatusSchema = z.enum(["idle", "correct", "incorrect"]);
 type WordOrderCheckStatus = z.infer<typeof WordOrderCheckStatusSchema>;
 
@@ -252,6 +255,7 @@ export function WordOrderPanel({
  const [lessonKey, setLessonKey] = useState("all");
  const [source, setSource] = useState("all");
  const [query, setQuery] = useState("");
+ const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_ITEMS);
  const [selectedIndexMap, setSelectedIndexMap] = useState<Record<string, number[]>>({});
  const [statusMap, setStatusMap] = useState<Record<string, WordOrderCheckStatus>>({});
  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
@@ -406,18 +410,28 @@ export function WordOrderPanel({
     onShowExplanationsChange={onShowExplanationsChange}
     lessonOptions={lessonOptions}
     lessonKey={lessonKey}
-    onLessonChange={setLessonKey}
+    onLessonChange={(next) => {
+     setLessonKey(next);
+     setVisibleCount(INITIAL_VISIBLE_ITEMS);
+    }}
     sourceOptions={sourceOptions}
     source={source}
-    onSourceChange={setSource}
+    onSourceChange={(next) => {
+     setSource(next);
+     setVisibleCount(INITIAL_VISIBLE_ITEMS);
+    }}
     query={query}
-    onQueryChange={setQuery}
+    onQueryChange={(next) => {
+     setQuery(next);
+     setVisibleCount(INITIAL_VISIBLE_ITEMS);
+    }}
     shownCount={filteredItems.length}
     totalCount={data.items.length}
     onResetFilters={() => {
      setLessonKey("all");
      setSource("all");
      setQuery("");
+     setVisibleCount(INITIAL_VISIBLE_ITEMS);
     }}
     onStartPractice={() => {
      resetSessionLocalState();
@@ -429,7 +443,7 @@ export function WordOrderPanel({
     <ExamEmptyResult />
    ) : (
     <div className="grid min-w-0 gap-3">
-     {filteredItems.map((item, idx) => (
+     {filteredItems.slice(0, visibleCount).map((item, idx) => (
       <WordOrderCard
        key={item.id}
        item={item}
@@ -445,6 +459,28 @@ export function WordOrderPanel({
        onToggleReveal={handleToggleReveal}
       />
      ))}
+     {filteredItems.length > visibleCount ? (
+      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+       <Button
+        type="button"
+        variant="outline"
+        size="compact"
+        onClick={() => setVisibleCount((prev) => prev + ITEM_PAGE_STEP)}
+       >
+        {t("actions.showMore", {
+         count: Math.min(ITEM_PAGE_STEP, filteredItems.length - visibleCount),
+        })}
+       </Button>
+       <Button
+        type="button"
+        variant="ghost"
+        size="compact"
+        onClick={() => setVisibleCount(filteredItems.length)}
+       >
+        {t("actions.showAll", { count: filteredItems.length })}
+       </Button>
+      </div>
+     ) : null}
     </div>
    )}
   </div>

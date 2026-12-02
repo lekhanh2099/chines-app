@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { generateSmartPinyin } from "@/lib/pronunciation/pinyin-engine";
 import { z } from "zod";
 
 import { createClient } from "@/lib/supabase/client";
@@ -42,6 +41,7 @@ function parseLookupResponse(payload: z.output<typeof basicLookupResponseSchema>
 }
 
 async function fetchInspectorVocab(selectedText: string, lessonId: string, signal: AbortSignal) {
+ const { generateSmartPinyin } = await import("@/lib/pronunciation/pinyin-engine");
  const pinyin = generateSmartPinyin(selectedText).pinyin;
  try {
   const response = await fetch("/api/lookup/basic", {

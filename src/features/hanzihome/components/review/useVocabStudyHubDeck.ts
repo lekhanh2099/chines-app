@@ -26,7 +26,13 @@ const EMPTY_BOOKMARKED_BUNDLE: StudyBundle = {
 };
 
 /** Owns the hub's deck: source selection, bookmarked/IT/any-lesson scope and the active bundle. */
-export function useVocabStudyHubDeck({ defaultSource }: { defaultSource: HubSourceMode }) {
+export function useVocabStudyHubDeck({
+ defaultSource,
+ shouldLoadBundle = true,
+}: {
+ defaultSource: HubSourceMode;
+ shouldLoadBundle?: boolean;
+}) {
  const learning = useLearningState();
  const bookmarkedLessonIds = useMemo(
   () => learning.state.bookmarks.lessons ?? [],
@@ -84,13 +90,26 @@ export function useVocabStudyHubDeck({ defaultSource }: { defaultSource: HubSour
   ),
   queryFn: async () =>
    (await loadTextbookStudy()).buildStudyBundleFromBookmarkedLessons(selectedBookmarkedLessons),
-  enabled: sourceMode === "bookmarked-lessons" && selectedBookmarkedLessons.length > 0,
+  enabled:
+   shouldLoadBundle && sourceMode === "bookmarked-lessons" && selectedBookmarkedLessons.length > 0,
   staleTime: Number.POSITIVE_INFINITY,
   // Keep the previous deck while a new selection loads instead of flashing empty.
   placeholderData: keepPreviousData,
  });
  const bookmarkedBundle =
   selectedBookmarkedLessons.length > 0 ? bookmarkedBundleQuery.data : EMPTY_BOOKMARKED_BUNDLE;
+ const selectedBookmarkedVocabCount = useMemo(
+  () => selectedBookmarkedLessons.reduce((sum, lesson) => sum + lesson.vocabCount, 0),
+  [selectedBookmarkedLessons],
+ );
+ const selectedBookmarkedTitle = useMemo(() => {
+  if (selectedBookmarkedLessons.length === 0) return EMPTY_BOOKMARKED_BUNDLE.title;
+  if (selectedBookmarkedLessons.length === 1) {
+   const only = selectedBookmarkedLessons[0];
+   return only ? `${only.bookLabel} · ${only.title}` : EMPTY_BOOKMARKED_BUNDLE.title;
+  }
+  return `Ôn tập ${selectedBookmarkedLessons.length} bài đã đánh dấu`;
+ }, [selectedBookmarkedLessons]);
  const allBookmarkedVocabCount =
   bookmarkedSelection === "all" && bookmarkedBundle && !bookmarkedBundleQuery.isPlaceholderData
    ? bookmarkedBundle.vocabItems.length
@@ -121,6 +140,11 @@ export function useVocabStudyHubDeck({ defaultSource }: { defaultSource: HubSour
   bookmarkedGroups,
   totalBookmarkedLessons,
   allBookmarkedVocabCount,
+  selectedBookmarkedLessons,
+  selectedBookmarkedVocabCount,
+  selectedBookmarkedTitle,
+  isBookmarkedBundleLoaded: bookmarkedBundle !== undefined,
+  isBookmarkedBundlePending: bookmarkedBundleQuery.isPending,
   sourceMode,
   setUserSelectedSource,
   itCorpus,

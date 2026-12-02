@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import {
  ArrowUpDown,
  BookmarkCheck,
@@ -14,13 +15,10 @@ import { useTranslations } from "next-intl";
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { Badge } from "@/components/ui/display/badge";
 import { IconTile } from "@/components/ui/display/icon-tile";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { PageHeader } from "@/components/ui/layout/page-header";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
-import { UnifiedVocabStudyHub } from "@/features/hanzihome/components/review/UnifiedVocabStudyHub";
-import { ErrorCorrectionPanel } from "./components/ErrorCorrectionPanel";
-import { GrammarDrillPanel } from "./components/GrammarDrillPanel";
 import { TranslationReviewPanel } from "./components/TranslationReviewPanel";
-import { WordOrderPanel } from "./components/WordOrderPanel";
 import {
  type ExamHubDataset,
  type ExamStudyMode,
@@ -28,6 +26,29 @@ import {
  type ExamTabId,
  ExamTabIdSchema,
 } from "./model/exam-hub.schema";
+
+const UnifiedVocabStudyHub = dynamic(
+ () =>
+  import("@/features/hanzihome/components/review/UnifiedVocabStudyHub").then(
+   (module) => module.UnifiedVocabStudyHub,
+  ),
+ { loading: () => <AppLoading variant="section" /> },
+);
+
+const ErrorCorrectionPanel = dynamic(
+ () => import("./components/ErrorCorrectionPanel").then((module) => module.ErrorCorrectionPanel),
+ { loading: () => <AppLoading variant="section" /> },
+);
+
+const WordOrderPanel = dynamic(
+ () => import("./components/WordOrderPanel").then((module) => module.WordOrderPanel),
+ { loading: () => <AppLoading variant="section" /> },
+);
+
+const GrammarDrillPanel = dynamic(
+ () => import("./components/GrammarDrillPanel").then((module) => module.GrammarDrillPanel),
+ { loading: () => <AppLoading variant="section" /> },
+);
 
 export function ExamHubPage({ dataset }: { dataset: ExamHubDataset }) {
  const t = useTranslations("ExamHub");
@@ -113,47 +134,57 @@ export function ExamHubPage({ dataset }: { dataset: ExamHubDataset }) {
      ]}
     >
      <TabsContent value={ExamTabIdSchema.enum["marked-vocab"]}>
-      <UnifiedVocabStudyHub defaultSource="bookmarked-lessons" defaultOpenInline />
+      {activeTab === ExamTabIdSchema.enum["marked-vocab"] ? (
+       <UnifiedVocabStudyHub defaultSource="bookmarked-lessons" defaultOpenInline />
+      ) : null}
      </TabsContent>
 
      <TabsContent value={ExamTabIdSchema.enum.translation}>
-      <TranslationReviewPanel
-       data={dataset.translation}
-       mode={studyMode}
-       onModeChange={setStudyMode}
-       showExplanations={showExplanations}
-       onShowExplanationsChange={setShowExplanations}
-      />
+      {activeTab === ExamTabIdSchema.enum.translation ? (
+       <TranslationReviewPanel
+        data={dataset.translation}
+        mode={studyMode}
+        onModeChange={setStudyMode}
+        showExplanations={showExplanations}
+        onShowExplanationsChange={setShowExplanations}
+       />
+      ) : null}
      </TabsContent>
 
      <TabsContent value={ExamTabIdSchema.enum["error-correction"]}>
-      <ErrorCorrectionPanel
-       data={dataset.errorCorrection}
-       mode={studyMode}
-       onModeChange={setStudyMode}
-       showExplanations={showExplanations}
-       onShowExplanationsChange={setShowExplanations}
-      />
+      {activeTab === ExamTabIdSchema.enum["error-correction"] ? (
+       <ErrorCorrectionPanel
+        data={dataset.errorCorrection}
+        mode={studyMode}
+        onModeChange={setStudyMode}
+        showExplanations={showExplanations}
+        onShowExplanationsChange={setShowExplanations}
+       />
+      ) : null}
      </TabsContent>
 
      <TabsContent value={ExamTabIdSchema.enum["word-order"]}>
-      <WordOrderPanel
-       data={dataset.wordOrder}
-       mode={studyMode}
-       onModeChange={setStudyMode}
-       showExplanations={showExplanations}
-       onShowExplanationsChange={setShowExplanations}
-      />
+      {activeTab === ExamTabIdSchema.enum["word-order"] ? (
+       <WordOrderPanel
+        data={dataset.wordOrder}
+        mode={studyMode}
+        onModeChange={setStudyMode}
+        showExplanations={showExplanations}
+        onShowExplanationsChange={setShowExplanations}
+       />
+      ) : null}
      </TabsContent>
 
      <TabsContent value={ExamTabIdSchema.enum["grammar-drills"]}>
-      <GrammarDrillPanel
-       data={dataset.grammarDrills}
-       mode={studyMode}
-       onModeChange={setStudyMode}
-       showExplanations={showExplanations}
-       onShowExplanationsChange={setShowExplanations}
-      />
+      {activeTab === ExamTabIdSchema.enum["grammar-drills"] ? (
+       <GrammarDrillPanel
+        data={dataset.grammarDrills}
+        mode={studyMode}
+        onModeChange={setStudyMode}
+        showExplanations={showExplanations}
+        onShowExplanationsChange={setShowExplanations}
+       />
+      ) : null}
      </TabsContent>
     </Tabs>
    </div>

@@ -1,10 +1,10 @@
 "use client";
 
 import type { Dispatch, ReactNode, SetStateAction } from "react";
+import dynamic from "next/dynamic";
 import { Typography } from "@/components/ui/display/typography";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import { LessonDictationWorkspace } from "@/features/hanzihome/practice/LessonDictationWorkspace";
-import { LessonTranslationWorkspace } from "@/features/hanzihome/practice/LessonTranslationWorkspace";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import { cn } from "@/lib/utils";
@@ -26,6 +26,22 @@ import type {
 } from "./useBusinessChineseLessonContent";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
 import type { useBusinessChineseSectionReaderServices } from "./useBusinessChineseSectionReaderServices";
+
+const LessonDictationWorkspace = dynamic(
+ () =>
+  import("@/features/hanzihome/practice/LessonDictationWorkspace").then(
+   (module) => module.LessonDictationWorkspace,
+  ),
+ { loading: () => <AppLoading variant="section" /> },
+);
+
+const LessonTranslationWorkspace = dynamic(
+ () =>
+  import("@/features/hanzihome/practice/LessonTranslationWorkspace").then(
+   (module) => module.LessonTranslationWorkspace,
+  ),
+ { loading: () => <AppLoading variant="section" /> },
+);
 
 type AnnotationServices = ReturnType<typeof useBusinessChineseAnnotationServices>;
 

@@ -12,6 +12,7 @@ import {
  type ComponentProps,
  type KeyboardEvent,
  type MouseEvent,
+ type ReactNode,
  type SyntheticEvent,
 } from "react";
 import { useTranslations } from "next-intl";
@@ -19,8 +20,7 @@ import { glyphActionClassName } from "@/components/ui/focus-ring";
 import { Typography, type TypographyProps } from "@/components/ui/display/typography";
 import {
  containsHanziText,
- PinyinText,
- ReaderHanziText,
+ getHanziTypographyStyle,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import { getActiveCharacterIndex } from "@/features/hanzihome/components/lesson-overview/progressive-study-text-utils";
@@ -301,6 +301,168 @@ function BusinessChineseMixedText({
   () => (learnerContent ? [...analysis.normalizedText.matchAll(/[_＿]{3,}/gu)] : []),
   [analysis.normalizedText, learnerContent],
  );
+ const hanziStyle = useMemo(
+  () => getHanziTypographyStyle(displayMode, { size: learnerContent ? undefined : "inherit" }),
+  [displayMode, learnerContent],
+ );
+ const rtClassName = learnerContent ? "mixed-ruby-rt" : "mixed-ruby-rt-cloze";
+
+ const nodes: ReactNode[] = [];
+ let plainBuffer = "";
+ let hanziBuffer: ReactNode[] = [];
+ let hanziRunStart = -1;
+ let blankCursor = 0;
+
+ const flushPlain = () => {
+  if (plainBuffer.length === 0) return;
+  nodes.push(plainBuffer);
+  plainBuffer = "";
+ };
+
+ const flushHanzi = () => {
+  if (hanziBuffer.length === 0) return;
+  nodes.push(
+   <span key={`hanzi:${hanziRunStart}`} lang="zh-CN" style={hanziStyle}>
+    {hanziBuffer}
+   </span>,
+  );
+  hanziBuffer = [];
+  hanziRunStart = -1;
+ };
+
+ for (let index = 0; index < graphemes.length; index += 1) {
+  const grapheme = graphemes[index];
+  if (grapheme === undefined) continue;
+  while (
+   blankCursor < blanks.length &&
+   blanks[blankCursor] !== undefined &&
+   grapheme.index >= blanks[blankCursor].index + blanks[blankCursor][0].length
+  ) {
+   blankCursor += 1;
+  }
+  const currentBlank = blanks[blankCursor];
+  if (
+   currentBlank !== undefined &&
+   grapheme.index >= currentBlank.index &&
+   grapheme.index < currentBlank.index + currentBlank[0].length
+  ) {
+   if (grapheme.index === currentBlank.index) {
+    flushHanzi();
+    flushPlain();
+    nodes.push(
+     <span
+      key={`${grapheme.index}:blank`}
+      data-practice-blank="true"
+      className="inline-block min-w-14 rounded-md border border-dashed border-border-default bg-surface-muted px-2 py-0.5 text-center text-text-muted align-baseline"
+     >
+      ___
+     </span>,
+    );
+   }
+   continue;
+  }
+
+  const glyph = glyphByStart.get(grapheme.index);
+  const active = index === activeCharacterIndex;
+  if (glyph === undefined) {
+   flushHanzi();
+   if (active) {
+    flushPlain();
+    nodes.push(
+     <span
+      key={`${grapheme.index}:${grapheme.segment}`}
+      className="reading-progress-highlight"
+      aria-current="true"
+     >
+      {grapheme.segment}
+     </span>,
+    );
+   } else {
+    plainBuffer += grapheme.segment;
+   }
+   continue;
+  }
+
+  flushPlain();
+  if (hanziRunStart === -1) hanziRunStart = grapheme.index;
+  const needsPronunciationReview =
+   glyph.isPolyphonic && !glyph.evidence.includes("manual-override");
+  const activateHanzi = (event: SyntheticEvent<HTMLElement>) => {
+   event.stopPropagation();
+   if (window.getSelection()?.isCollapsed === false) return;
+   onGlyphClick?.(glyph.start, glyph.end);
+  };
+  const hanziNode: ReactNode =
+   onGlyphClick || active ? (
+    <span
+     key={`${grapheme.index}:${grapheme.segment}`}
+     className={cn(
+      onGlyphClick && glyphActionClassName,
+      onGlyphClick && "select-text",
+      active && "reading-progress-highlight",
+     )}
+     onClick={onGlyphClick ? activateHanzi : undefined}
+     onKeyDown={
+      onGlyphClick
+       ? (event: KeyboardEvent<HTMLElement>) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          activateHanzi(event);
+         }
+       : undefined
+     }
+     role={onGlyphClick ? "button" : undefined}
+     tabIndex={onGlyphClick ? 0 : undefined}
+     aria-label={onGlyphClick ? t("playFromCharacter", { character: grapheme.segment }) : undefined}
+     aria-current={active ? "true" : undefined}
+    >
+     {grapheme.segment}
+    </span>
+   ) : (
+    grapheme.segment
+   );
+
+  if (!showPinyin || glyph.spokenPinyin === null) {
+   hanziBuffer.push(hanziNode);
+   continue;
+  }
+
+  hanziBuffer.push(
+   <ruby key={`${grapheme.index}:${grapheme.segment}`}>
+    {hanziNode}
+    <rt className={rtClassName} {...selectablePinyinAttribute}>
+     <span
+      className={cn(glyphActionClassName, needsPronunciationReview && "text-warning")}
+      role="button"
+      tabIndex={0}
+      aria-label={
+       needsPronunciationReview
+        ? t("inspectUnconfirmedPinyin", {
+           character: grapheme.segment,
+          })
+        : t("inspectPinyin", { character: grapheme.segment })
+      }
+      title={glyph.alternatives.length > 1 ? glyph.alternatives.join(", ") : undefined}
+      onClick={(event: MouseEvent<HTMLElement>) => {
+       event.stopPropagation();
+       if (isPinyinSelectionActive() && window.getSelection()?.isCollapsed === false) return;
+       onGlyphInspect(glyph, event.currentTarget.getBoundingClientRect());
+      }}
+      onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
+       if (event.key !== "Enter" && event.key !== " ") return;
+       event.preventDefault();
+       onGlyphInspect(glyph, event.currentTarget.getBoundingClientRect());
+      }}
+     >
+      {glyph.spokenPinyin}
+     </span>
+    </rt>
+   </ruby>,
+  );
+ }
+
+ flushHanzi();
+ flushPlain();
 
  return (
   <Typography
@@ -316,114 +478,7 @@ function BusinessChineseMixedText({
      : undefined
    }
   >
-   {graphemes.map((grapheme, index) => {
-    // Keep original offsets so pinyin after a collapsed blank still belongs to its glyph.
-    const blank = blanks.find(
-     (match) => grapheme.index >= match.index && grapheme.index < match.index + match[0].length,
-    );
-    if (blank) {
-     return grapheme.index === blank.index ? (
-      <span
-       key={`${grapheme.index}:blank`}
-       data-practice-blank="true"
-       className="inline-block min-w-14 rounded-md border border-dashed border-border-default bg-surface-muted px-2 py-0.5 text-center text-text-muted align-baseline"
-      >
-       ___
-      </span>
-     ) : null;
-    }
-    const glyph = glyphByStart.get(grapheme.index);
-    if (glyph === undefined) {
-     return (
-      <span
-       key={`${grapheme.index}:${grapheme.segment}`}
-       className={cn(index === activeCharacterIndex && "reading-progress-highlight")}
-       aria-current={index === activeCharacterIndex ? "true" : undefined}
-      >
-       {grapheme.segment}
-      </span>
-     );
-    }
-    const needsPronunciationReview =
-     glyph.isPolyphonic && !glyph.evidence.includes("manual-override");
-    const active = index === activeCharacterIndex;
-    const activateHanzi = (event: SyntheticEvent<HTMLElement>) => {
-     event.stopPropagation();
-     if (window.getSelection()?.isCollapsed === false) return;
-     onGlyphClick?.(glyph.start, glyph.end);
-    };
-    const hanzi = (
-     <ReaderHanziText
-      key={`${grapheme.index}:${grapheme.segment}`}
-      displayMode={displayMode}
-      size={learnerContent ? undefined : "inherit"}
-      className={cn(
-       onGlyphClick && glyphActionClassName,
-       onGlyphClick && "select-text",
-       active && "reading-progress-highlight",
-      )}
-      onClick={onGlyphClick ? activateHanzi : undefined}
-      onKeyDown={
-       onGlyphClick
-        ? (event: KeyboardEvent<HTMLElement>) => {
-           if (event.key !== "Enter" && event.key !== " ") return;
-           event.preventDefault();
-           activateHanzi(event);
-          }
-        : undefined
-      }
-      role={onGlyphClick ? "button" : undefined}
-      tabIndex={onGlyphClick ? 0 : undefined}
-      aria-label={
-       onGlyphClick ? t("playFromCharacter", { character: grapheme.segment }) : undefined
-      }
-      aria-current={active ? "true" : undefined}
-     >
-      {grapheme.segment}
-     </ReaderHanziText>
-    );
-
-    if (!showPinyin || glyph.spokenPinyin === null) {
-     return hanzi;
-    }
-
-    return (
-     <ruby key={`${grapheme.index}:${grapheme.segment}`}>
-      {hanzi}
-      <rt {...selectablePinyinAttribute}>
-       <PinyinText
-        as="span"
-        tone="secondary"
-        weight="medium"
-        scale={learnerContent ? "inherit" : "cloze"}
-        className={cn(glyphActionClassName, needsPronunciationReview && "text-warning")}
-        role="button"
-        tabIndex={0}
-        aria-label={
-         needsPronunciationReview
-          ? t("inspectUnconfirmedPinyin", {
-             character: grapheme.segment,
-            })
-          : t("inspectPinyin", { character: grapheme.segment })
-        }
-        title={glyph.alternatives.length > 1 ? glyph.alternatives.join(", ") : undefined}
-        onClick={(event: MouseEvent<HTMLElement>) => {
-         event.stopPropagation();
-         if (isPinyinSelectionActive() && window.getSelection()?.isCollapsed === false) return;
-         onGlyphInspect(glyph, event.currentTarget.getBoundingClientRect());
-        }}
-        onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
-         if (event.key !== "Enter" && event.key !== " ") return;
-         event.preventDefault();
-         onGlyphInspect(glyph, event.currentTarget.getBoundingClientRect());
-        }}
-       >
-        {glyph.spokenPinyin}
-       </PinyinText>
-      </rt>
-     </ruby>
-    );
-   })}
+   {nodes}
   </Typography>
  );
 }

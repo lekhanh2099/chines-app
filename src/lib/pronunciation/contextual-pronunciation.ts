@@ -48,6 +48,10 @@ export {
 
 ensurePinyinEngineInitialized();
 
+const graphemeSegmenter = new Intl.Segmenter("zh-CN", { granularity: "grapheme" });
+const MAX_ANALYSIS_CACHE_ENTRIES = 4000;
+const analysisCache = new Map<string, ContextualPronunciationAnalysis>();
+
 const engineEntries: PronunciationDictionaryEntry[] = Object.entries(POLYPHONIC_DICTIONARY).map(
  ([text, pinyin], index) => ({
   id: `polyphonic-engine-${index}`,
@@ -68,6 +72,62 @@ const contextualPhraseDictionary: PronunciationDictionaryEntry[] = [
  { id: "modal-must-go", text: "我得去", pinyin: "wǒ děi qù", priority: 100 },
  ...engineEntries,
 ];
+
+function buildDictionaryIndex(
+ entries: readonly PronunciationDictionaryEntry[],
+): ReadonlyMap<string, PronunciationDictionaryEntry[]> {
+ const index = new Map<string, PronunciationDictionaryEntry[]>();
+ for (const entry of entries) {
+  const firstChar = entry.text[0];
+  if (firstChar === undefined) continue;
+  const bucket = index.get(firstChar);
+  if (bucket === undefined) {
+   index.set(firstChar, [entry]);
+  } else {
+   bucket.push(entry);
+  }
+ }
+ for (const bucket of index.values()) {
+  bucket.sort(
+   (left, right) => right.text.length - left.text.length || right.priority - left.priority,
+  );
+ }
+ return index;
+}
+
+const contextualPhraseIndex = buildDictionaryIndex(contextualPhraseDictionary);
+
+function lookupIndexedToken(
+ text: string,
+ start: number,
+ index: ReadonlyMap<string, readonly PronunciationDictionaryEntry[]>,
+): PronunciationDictionaryEntry | null {
+ const firstChar = text[start];
+ if (firstChar === undefined) return null;
+ const bucket = index.get(firstChar);
+ if (bucket === undefined) return null;
+ for (const entry of bucket) {
+  if (text.startsWith(entry.text, start)) return entry;
+ }
+ return null;
+}
+
+function dictionaryTokenFromIndexes(
+ text: string,
+ start: number,
+ providedIndex: ReadonlyMap<string, readonly PronunciationDictionaryEntry[]> | null,
+ defaultIndex: ReadonlyMap<string, readonly PronunciationDictionaryEntry[]> | null,
+): PronunciationDictionaryEntry | null {
+ const providedMatch =
+  providedIndex === null ? null : lookupIndexedToken(text, start, providedIndex);
+ const defaultMatch = defaultIndex === null ? null : lookupIndexedToken(text, start, defaultIndex);
+ if (providedMatch === null) return defaultMatch;
+ if (defaultMatch === null) return providedMatch;
+ if (providedMatch.text.length !== defaultMatch.text.length) {
+  return providedMatch.text.length > defaultMatch.text.length ? providedMatch : defaultMatch;
+ }
+ return providedMatch.priority >= defaultMatch.priority ? providedMatch : defaultMatch;
+}
 
 function overrideReadingForGlyph(
  overrides: readonly PronunciationOverride[],
@@ -95,9 +155,7 @@ function overrideReadingForGlyph(
   for (const start of starts) {
    if (!sentenceText.startsWith(override.text, start)) continue;
    if (grapheme.index < start || grapheme.index >= start + override.text.length) continue;
-   const phraseGraphemes = [
-    ...new Intl.Segmenter("zh-CN", { granularity: "grapheme" }).segment(override.text),
-   ];
+   const phraseGraphemes = [...graphemeSegmenter.segment(override.text)];
    const offset = phraseGraphemes.findIndex((item) => item.index + start === grapheme.index);
    const key = offset >= 0 ? override.readings[offset] : undefined;
    if (key !== undefined) candidates.push({ key, override });
@@ -110,17 +168,6 @@ function overrideReadingForGlyph(
  );
  const selected = candidates[0];
  return selected === undefined ? null : { key: selected.key };
-}
-
-function dictionaryToken(
- text: string,
- start: number,
- dictionary: PronunciationDictionaryEntry[],
-): PronunciationDictionaryEntry | null {
- const candidates = dictionary
-  .filter((entry) => text.startsWith(entry.text, start))
-  .sort((left, right) => right.text.length - left.text.length || right.priority - left.priority);
- return candidates[0] ?? null;
 }
 
 function alignSourceKeys(
@@ -187,10 +234,11 @@ function dictionaryReadingsByGlyphStart(
  lexicalValues: string[],
  spokenValues: string[],
  alternatives: string[][],
- dictionary: PronunciationDictionaryEntry[],
+ providedIndex: ReadonlyMap<string, readonly PronunciationDictionaryEntry[]> | null,
+ defaultIndex: ReadonlyMap<string, readonly PronunciationDictionaryEntry[]> | null,
  spellingsByStart: Map<number, string>,
  lexicalErStarts: ReadonlySet<number>,
- providedDictionary: PronunciationDictionaryEntry[],
+ providedDictionarySet: ReadonlySet<PronunciationDictionaryEntry>,
 ): ReadonlyMap<number, string> {
  const hanziIndexByStart = new Map<number, number>();
  let hanziIndex = 0;
@@ -202,19 +250,20 @@ function dictionaryReadingsByGlyphStart(
 
  const readingsByStart = new Map<number, string>();
  for (const grapheme of graphemes) {
-  const entry = dictionaryToken(text, grapheme.index, dictionary);
+  const firstHanziIndex = hanziIndexByStart.get(grapheme.index);
+  if (firstHanziIndex === undefined) continue;
+  const entry = dictionaryTokenFromIndexes(text, grapheme.index, providedIndex, defaultIndex);
   if (entry === null) continue;
   if (
    /^儿[子女童歌科戏媳孙郎化音时]/u.test(entry.text) &&
    !lexicalErStarts.has(grapheme.index) &&
-   !providedDictionary.includes(entry)
+   !providedDictionarySet.has(entry)
   )
    continue;
-  const phraseGraphemes = [
-   ...new Intl.Segmenter("zh-CN", { granularity: "grapheme" }).segment(entry.text),
-  ].filter((item) => classify(item.segment) === "hanzi");
-  const firstHanziIndex = hanziIndexByStart.get(grapheme.index);
-  if (firstHanziIndex === undefined || phraseGraphemes.length === 0) continue;
+  const phraseGraphemes = [...graphemeSegmenter.segment(entry.text)].filter(
+   (item) => classify(item.segment) === "hanzi",
+  );
+  if (phraseGraphemes.length === 0) continue;
   const spellings = new Map<number, string>();
   const matchedReadings = alignSourceKeys(
    entry.pinyin,
@@ -244,58 +293,77 @@ export function analyzeContextualPronunciation(
  dictionary: PronunciationDictionaryEntry[] = [],
 ): ContextualPronunciationAnalysis {
  const request = requestSchema.parse(input);
- const pronunciationDictionary = [...dictionary, ...contextualPhraseDictionary];
+ const cacheKey =
+  dictionary.length === 0 && request.overrides.length === 0
+   ? `${request.text}\0${request.sourcePinyin === null ? "\u0001" : request.sourcePinyin}`
+   : null;
+ if (cacheKey !== null) {
+  const cached = analysisCache.get(cacheKey);
+  if (cached !== undefined) return cached;
+ }
+
+ const providedIndex = dictionary.length > 0 ? buildDictionaryIndex(dictionary) : null;
+ const providedDictionarySet = new Set(dictionary);
  const originalText = request.text;
  const normalizedText = originalText.normalize("NFC");
- const graphemes = [
-  ...new Intl.Segmenter("zh-CN", { granularity: "grapheme" }).segment(normalizedText),
- ];
- const chineseChars = graphemes.map((item) => item.segment);
- const lexicalErStarts = new Set(
-  [...wordSegmenter.segment(normalizedText)].flatMap((item) =>
-   /^儿[子女童歌科戏媳孙郎化音时]/u.test(item.segment) ? [item.index] : [],
-  ),
- );
- const hanziGraphemes = graphemes.filter((item) => classify(item.segment) === "hanzi");
+ const graphemes = [...graphemeSegmenter.segment(normalizedText)];
+ const graphemeByStart = new Map<number, Intl.SegmentData>();
+ const chineseChars: string[] = [];
+ const hanziGraphemes: Intl.SegmentData[] = [];
+ for (const item of graphemes) {
+  graphemeByStart.set(item.index, item);
+  chineseChars.push(item.segment);
+  if (classify(item.segment) === "hanzi") hanziGraphemes.push(item);
+ }
  const hanziCount = hanziGraphemes.length;
+ const lexicalErStarts =
+  hanziCount > 0 && normalizedText.includes("儿")
+   ? new Set(
+      [...wordSegmenter.segment(normalizedText)].flatMap((item) =>
+       /^儿[子女童歌科戏媳孙郎化音时]/u.test(item.segment) ? [item.index] : [],
+      ),
+     )
+   : new Set<number>();
  let lexicalValues: string[] = [];
  let spokenValues: string[] = [];
  let alternatives: string[][] = [];
- try {
-  const lexical = pinyin(normalizedText, {
-   type: "array",
-   toneType: "num",
-   toneSandhi: false,
-   nonZh: "removed",
-   nonZhScope: /\P{Script=Han}/u,
-   v: true,
-  });
-  const spoken = pinyin(normalizedText, {
-   type: "array",
-   toneType: "num",
-   toneSandhi: true,
-   nonZh: "removed",
-   nonZhScope: /\P{Script=Han}/u,
-   v: true,
-  });
-  const polyphonicValues = polyphonic(normalizedText, {
-   type: "array",
-   toneType: "num",
-   nonZh: "removed",
-   nonZhScope: /\P{Script=Han}/u,
-   v: true,
-  });
-  if (!Array.isArray(lexical) || !Array.isArray(spoken) || !Array.isArray(polyphonicValues)) {
-   throw new Error("pinyin-pro returned a non-array result");
+ if (hanziCount > 0) {
+  try {
+   const lexical = pinyin(normalizedText, {
+    type: "array",
+    toneType: "num",
+    toneSandhi: false,
+    nonZh: "removed",
+    nonZhScope: /\P{Script=Han}/u,
+    v: true,
+   });
+   const spoken = pinyin(normalizedText, {
+    type: "array",
+    toneType: "num",
+    toneSandhi: true,
+    nonZh: "removed",
+    nonZhScope: /\P{Script=Han}/u,
+    v: true,
+   });
+   const polyphonicValues = polyphonic(normalizedText, {
+    type: "array",
+    toneType: "num",
+    nonZh: "removed",
+    nonZhScope: /\P{Script=Han}/u,
+    v: true,
+   });
+   if (!Array.isArray(lexical) || !Array.isArray(spoken) || !Array.isArray(polyphonicValues)) {
+    throw new Error("pinyin-pro returned a non-array result");
+   }
+   // Unsupported Han must keep its position without inventing a reading.
+   lexicalValues = lexical.map((item) => normalizeReading(item) ?? "");
+   spokenValues = spoken.map((item) => normalizeReading(item) ?? "");
+   alternatives = polyphonicValues.map((item) => readingKeys(item));
+  } catch {
+   lexicalValues = [];
+   spokenValues = [];
+   alternatives = [];
   }
-  // Unsupported Han must keep its position without inventing a reading.
-  lexicalValues = lexical.map((item) => normalizeReading(item) ?? "");
-  spokenValues = spoken.map((item) => normalizeReading(item) ?? "");
-  alternatives = polyphonicValues.map((item) => readingKeys(item));
- } catch {
-  lexicalValues = [];
-  spokenValues = [];
-  alternatives = [];
  }
 
  const readingsAligned =
@@ -317,31 +385,34 @@ export function analyzeContextualPronunciation(
       sourceSpellings,
      );
  const sourceAligned = request.sourcePinyin === null || sourceAlignment !== null;
- const dictionaryReadings = readingsAligned
-  ? dictionaryReadingsByGlyphStart(
-     normalizedText,
-     graphemes,
-     lexicalValues,
-     spokenValues,
-     alternatives,
-     pronunciationDictionary,
-     dictionarySpellings,
-     lexicalErStarts,
-     dictionary,
-    )
-  : new Map<number, string>();
- const providedDictionaryReadings =
-  readingsAligned && dictionary.length > 0
+ const dictionaryReadings =
+  readingsAligned && hanziCount > 0
    ? dictionaryReadingsByGlyphStart(
       normalizedText,
       graphemes,
       lexicalValues,
       spokenValues,
       alternatives,
-      dictionary,
+      providedIndex,
+      contextualPhraseIndex,
+      dictionarySpellings,
+      lexicalErStarts,
+      providedDictionarySet,
+     )
+   : new Map<number, string>();
+ const providedDictionaryReadings =
+  readingsAligned && hanziCount > 0 && providedIndex !== null
+   ? dictionaryReadingsByGlyphStart(
+      normalizedText,
+      graphemes,
+      lexicalValues,
+      spokenValues,
+      alternatives,
+      providedIndex,
+      null,
       providedDictionarySpellings,
       lexicalErStarts,
-      dictionary,
+      providedDictionarySet,
      )
    : new Map<number, string>();
  const glyphs: ContextualPronunciationGlyph[] = [];
@@ -353,7 +424,10 @@ export function analyzeContextualPronunciation(
   const spokenKey = readingsAligned ? spokenValues[hanziIndex] || null : null;
   const readingAvailable = lexicalKey !== null && spokenKey !== null;
   const keys = readingsAligned ? (alternatives[hanziIndex] ?? []) : [];
-  const overrideMatch = overrideReadingForGlyph(request.overrides, item, originalText);
+  const overrideMatch =
+   request.overrides.length > 0
+    ? overrideReadingForGlyph(request.overrides, item, originalText)
+    : null;
   const overrideKey = overrideMatch?.key ?? null;
   const sourceKey =
    sourceAligned && sourceAlignment !== null ? (sourceAlignment[hanziIndex] ?? null) : null;
@@ -437,7 +511,12 @@ export function analyzeContextualPronunciation(
  const tokens: ContextualPronunciationToken[] = [];
  let index = 0;
  while (index < normalizedText.length) {
-  const entry = dictionaryToken(normalizedText, index, pronunciationDictionary);
+  const entry = dictionaryTokenFromIndexes(
+   normalizedText,
+   index,
+   providedIndex,
+   contextualPhraseIndex,
+  );
   if (entry !== null) {
    tokens.push({
     id: `token:${index}:${index + entry.text.length}`,
@@ -451,7 +530,7 @@ export function analyzeContextualPronunciation(
    index += entry.text.length;
    continue;
   }
-  const segment = graphemes.find((item) => item.index === index);
+  const segment = graphemeByStart.get(index);
   if (segment === undefined) break;
   tokens.push({
    id: `token:${segment.index}:${segment.index + segment.segment.length}`,
@@ -467,7 +546,7 @@ export function analyzeContextualPronunciation(
 
  const unresolvedReason: ContextualPronunciationAnalysis["unresolved"][number]["reason"] =
   "pronunciation-unavailable";
- return {
+ const result: ContextualPronunciationAnalysis = {
   originalText,
   normalizedText,
   tokens,
@@ -483,4 +562,12 @@ export function analyzeContextualPronunciation(
   sourcePinyinStatus:
    request.sourcePinyin === null ? "not-provided" : sourceAligned ? "aligned" : "rejected",
  };
+ if (cacheKey !== null) {
+  if (analysisCache.size >= MAX_ANALYSIS_CACHE_ENTRIES) {
+   const oldestKey = analysisCache.keys().next().value;
+   if (oldestKey !== undefined) analysisCache.delete(oldestKey);
+  }
+  analysisCache.set(cacheKey, result);
+ }
+ return result;
 }

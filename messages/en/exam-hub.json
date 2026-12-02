@@ -49,7 +49,9 @@
   "resetItem": "Làm lại",
   "expandAll": "Mở hết đáp án",
   "collapseAll": "Thu gọn đáp án",
-  "speakChinese": "Nghe phát âm tiếng Trung"
+  "speakChinese": "Nghe phát âm tiếng Trung",
+  "showMore": "Xem thêm {count} câu",
+  "showAll": "Hiện tất cả ({count})"
  },
  "markedVocab": {
   "title": "Kho từ vựng & bài tập từ các bài đã đánh dấu",

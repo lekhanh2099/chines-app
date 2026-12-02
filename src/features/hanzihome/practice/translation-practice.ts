@@ -21,6 +21,7 @@ import {
  formatContextualReadingPinyin,
 } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
 import { calculateChineseAccuracy, calculateTranslationSimilarity } from "./text-comparison";
+import { extractTextbookDictationSections } from "./textbook-dictation-texts";
 
 const lessonPracticeReadingTextSchema = ReadingTextItemSchema.pick({
  id: true,
@@ -402,22 +403,6 @@ export type DictationSource = {
  entries: Array<{ id: string; zh: string; pinyin: string; vi: string }>;
 };
 
-function splitChineseSentences(text: string): string[] {
- const sentences: string[] = [];
- let current = "";
- for (const char of text) {
-  current += char;
-  if (char === "。" || char === "！" || char === "？" || char === "\n") {
-   const trimmed = current.trim();
-   if (trimmed) sentences.push(trimmed);
-   current = "";
-  }
- }
- const remaining = current.trim();
- if (remaining) sentences.push(remaining);
- return sentences.length > 0 ? sentences : [text.trim()];
-}
-
 export function dictationSourcesFromLesson(
  sourceLesson: HanyuLesson | undefined,
 ): DictationSource[] {
@@ -445,92 +430,16 @@ export function dictationSourcesFromTextbook(
  lesson: TextbookLesson | null | undefined,
 ): DictationSource[] {
  if (!lesson) return [];
- const sources: DictationSource[] = [];
-
- const pairedTranslations = new Map<string, string>();
- const translationIndex = lesson.sections.findIndex((s) => s.title.includes("DỊCH BÀI KHÓA"));
- const sourceSection = translationIndex > 0 ? lesson.sections[translationIndex - 1] : undefined;
- const translationSection = translationIndex >= 0 ? lesson.sections[translationIndex] : undefined;
- if (sourceSection && translationSection) {
-  sourceSection.blocks.forEach((block, index) => {
-   const trans = translationSection.blocks[index];
-   if (trans?.text) pairedTranslations.set(block.id, trans.text);
-  });
- }
-
- for (const section of lesson.sections) {
-  if (section.title.includes("DỊCH BÀI KHÓA")) continue;
-  if (section.category === "vocab") continue;
-  const label = stripLeadingEmoji(section.title) || section.title || "Bài khóa";
-  const entries: Array<{ id: string; zh: string; pinyin: string; vi: string }> = [];
-
-  for (const block of section.blocks) {
-   if (block.type === "table") continue;
-   const blockText = block.text?.trim() ?? "";
-   if (!blockText) continue;
-
-   let rawZh = blockText;
-   let rawVi = "";
-
-   if (block.translation !== undefined) {
-    rawVi = block.translation.trim();
-   } else {
-    rawVi = (pairedTranslations.get(block.id) ?? "").trim();
-    if (!rawVi) {
-     const inline = splitTrailingTranslation(blockText);
-     if (inline.translation) {
-      rawZh = inline.source;
-      rawVi = inline.translation;
-     }
-    }
-   }
-
-   const zhTurn =
-    block.translation !== undefined
-     ? { speaker: block.speaker ?? "", content: rawZh }
-     : splitDialogueTurn(rawZh);
-   const cleanZh = (zhTurn.content || rawZh).trim();
-   if (!cleanZh || !containsHanziText(cleanZh)) continue;
-
-   const viTurn = splitDialogueTurn(rawVi);
-   const cleanVi = (viTurn.content || rawVi).trim();
-
-   const sentences = splitChineseSentences(cleanZh);
-   if (sentences.length <= 1) {
-    const pinyin = formatContextualReadingPinyin(
-     analyzeContextualPronunciation({ text: cleanZh, sourcePinyin: null }),
-    );
-    entries.push({
-     id: block.id,
-     zh: cleanZh,
-     pinyin,
-     vi: cleanVi,
-    });
-   } else {
-    for (const [index, sentence] of sentences.entries()) {
-     const trimmed = sentence.trim();
-     if (!trimmed) continue;
-     const pinyin = formatContextualReadingPinyin(
-      analyzeContextualPronunciation({ text: trimmed, sourcePinyin: null }),
-     );
-     entries.push({
-      id: `${block.id}:sentence-${index + 1}`,
-      zh: trimmed,
-      pinyin,
-      vi: index === 0 ? cleanVi : "",
-     });
-    }
-   }
-  }
-
-  if (entries.length > 0) {
-   sources.push({
-    id: section.id,
-    label,
-    entries,
-   });
-  }
- }
+ const sources: DictationSource[] = extractTextbookDictationSections(lesson).map((section) => ({
+  id: section.id,
+  label: section.label,
+  entries: section.entries.map((entry) => ({
+   ...entry,
+   pinyin: formatContextualReadingPinyin(
+    analyzeContextualPronunciation({ text: entry.zh, sourcePinyin: null }),
+   ),
+  })),
+ }));
 
  if (lesson.vocab && lesson.vocab.length > 0) {
   sources.push({
