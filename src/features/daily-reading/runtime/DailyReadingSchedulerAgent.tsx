@@ -42,6 +42,14 @@ export function DailyReadingSchedulerAgent() {
 
  useEffect(() => {
   if (!isResolved || !user || document.visibilityState === "hidden") return;
+  if (tick === 0) {
+   // Defer initial reconciliation so background work does not compete with first load.
+   const timer = window.setTimeout(() => {
+    if (document.visibilityState === "hidden") return;
+    void reconcilePendingDailyReadingEnrichmentJobs().catch(() => undefined);
+   }, 3_000);
+   return () => window.clearTimeout(timer);
+  }
   void reconcilePendingDailyReadingEnrichmentJobs().catch(() => undefined);
  }, [isResolved, tick, user]);
 

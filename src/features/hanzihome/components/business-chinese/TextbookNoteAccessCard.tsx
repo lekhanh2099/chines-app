@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
+import dynamic from "next/dynamic";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/actions/button";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
-import { LessonSplitNoteEditor } from "@/features/hanzihome/components/notes/LessonSplitNoteEditor";
 import {
  createTextbookPersonalNoteContent,
  createTextbookReadingContent,
@@ -15,6 +15,14 @@ import {
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import { useCreateLessonLinkedNote } from "@/features/notes/hooks/useCreateLessonLinkedNote";
 import { useLessonLinkedNote } from "@/features/notes/hooks/useLessonLinkedNote";
+
+const LessonSplitNoteEditor = dynamic(
+ () =>
+  import("@/features/hanzihome/components/notes/LessonSplitNoteEditor").then(
+   (module) => module.LessonSplitNoteEditor,
+  ),
+ { loading: () => <AppLoading variant="section" /> },
+);
 
 export function TextbookNoteAccessCard({
  lesson,

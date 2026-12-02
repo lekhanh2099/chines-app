@@ -1,11 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Label } from "@/components/ui/forms/label";
 import { Textarea } from "@/components/ui/forms/textarea";
 import { Bookmark, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import {
  Dialog,
  DialogBody,
@@ -16,11 +18,14 @@ import {
  DialogHeader,
  DialogTitle,
 } from "@/components/ui/overlays/dialog";
-import { Editor } from "@/components/editor/Editor";
 import { Typography } from "@/components/ui/display/typography";
 
 import type { NoteDialogState, Nullable } from "./annotation-note-dialog-model";
 import type { LessonTextAnnotation } from "./types";
+
+const Editor = dynamic(() => import("@/components/editor/Editor").then((module) => module.Editor), {
+ loading: () => <AppLoading variant="section" />,
+});
 
 export function LessonAnnotationNoteDialog({
  noteDialog,

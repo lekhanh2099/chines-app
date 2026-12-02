@@ -29,9 +29,11 @@ export function useHomeDashboard(textbooks: TextbookBookSummary[]): HomeDashboar
  const recentNotes = useRecentNotes(3);
  const refetchRecentNotes = recentNotes.refetch;
  const todayStart = startOfToday().toISOString();
+ // learningPulse (overview + reviewed-today count) has no rendered consumer on Home;
+ // keep both queries disabled on mount so they do not fire redundant requests on every visit.
  const learningOverviewQuery = useQuery({
   queryKey: hanzihomeQueryKeys.homeLearningOverview(userId),
-  enabled: isResolved && userId !== null,
+  enabled: false,
   queryFn: fetchHomeLearningOverview,
   staleTime: 30_000,
  });
@@ -44,7 +46,7 @@ export function useHomeDashboard(textbooks: TextbookBookSummary[]): HomeDashboar
  });
  const reviewTodayCountQuery = useQuery({
   queryKey: hanzihomeQueryKeys.practiceAttemptsCount(userId, "review", todayStart),
-  enabled: isResolved && userId !== null,
+  enabled: false,
   queryFn: () =>
    userId
     ? fetchPracticeAttemptCount({

@@ -1,12 +1,13 @@
 "use client";
 
 import { Fragment, type Dispatch, type SetStateAction } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { PictureInPicture2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
-import { UniversalExerciseRunner } from "@/features/hanzihome/components/practice/UniversalExerciseRunner";
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type {
@@ -29,6 +30,14 @@ import {
  businessChineseVisibleBlocks,
 } from "./business-chinese-study-utils";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
+
+const UniversalExerciseRunner = dynamic(
+ () =>
+  import("@/features/hanzihome/components/practice/UniversalExerciseRunner").then(
+   (module) => module.UniversalExerciseRunner,
+  ),
+ { loading: () => <AppLoading variant="section" /> },
+);
 
 type PracticeMaterials = {
  translationSegments: readonly TranslationSegment[];

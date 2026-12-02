@@ -1,21 +1,28 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { PictureInPicture2 } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
-import {
- UniversalAmbientPip,
- type UniversalAmbientPipProps,
-} from "@/features/hanzihome/components/review/UniversalAmbientPip";
+import type { UniversalAmbientPipProps } from "@/features/hanzihome/components/review/UniversalAmbientPip";
 import { FastSpeechSuspendedContext } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import { BusinessChineseContextualDrills } from "./BusinessChineseContextualDrills";
 import type { ContextualVocabDrillItem } from "./business-chinese-study-utils";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
+
+const UniversalAmbientPip = dynamic(
+ () =>
+  import("@/features/hanzihome/components/review/UniversalAmbientPip").then(
+   (module) => module.UniversalAmbientPip,
+  ),
+ { loading: () => <AppLoading variant="section" /> },
+);
 
 export type BusinessChineseReviewMode = "flashcard" | "dictation" | "drills";
 

@@ -1,10 +1,17 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { HanziHomeLibraryHome } from "@/features/hanzihome/HanziHomeLibraryHome";
-import { HanziHomeWorkspace } from "@/features/hanzihome/HanziHomeWorkspace";
 import type { TextbookBookSummary } from "@/features/hanzihome/static-json/textbook-catalog";
+
+const HanziHomeWorkspace = dynamic(
+ () =>
+  import("@/features/hanzihome/HanziHomeWorkspace").then((module) => module.HanziHomeWorkspace),
+ { loading: () => <AppLoading variant="page" /> },
+);
 
 export function HanziHomePage({ textbooks }: { textbooks: TextbookBookSummary[] }) {
  const searchParams = useSearchParams();

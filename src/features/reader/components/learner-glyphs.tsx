@@ -44,7 +44,22 @@ export type LearnerGlyphModel = {
  labels: ReturnType<typeof useTranslations<"Reader.document.text">>;
 };
 
-const rubyTextClassName = "font-pinyin text-[0.45em] font-medium text-text-secondary";
+const rubyTextClassName = "font-pinyin reader-ruby-rt";
+
+function findFirstGraphemeIndexAtOrAfter(
+ graphemes: readonly Intl.SegmentData[],
+ start: number,
+): number {
+ let low = 0;
+ let high = graphemes.length;
+ while (low < high) {
+  const mid = (low + high) >> 1;
+  const item = graphemes[mid];
+  if (item !== undefined && item.index < start) low = mid + 1;
+  else high = mid;
+ }
+ return low;
+}
 
 function activateFromClick(
  event: MouseEvent<HTMLElement>,
@@ -159,17 +174,22 @@ export function renderLearnerReadingUnit(
  analysis: ContextualPronunciationAnalysis,
  unit: ContextualReadingUnit,
 ) {
- const unitGraphemes = model.graphemes.filter(
-  (grapheme) => grapheme.index >= unit.start && grapheme.index < unit.end,
- );
+ const unitEntries: Array<{ grapheme: Intl.SegmentData; index: number }> = [];
+ for (
+  let index = findFirstGraphemeIndexAtOrAfter(model.graphemes, unit.start);
+  index < model.graphemes.length;
+  index += 1
+ ) {
+  const grapheme = model.graphemes[index];
+  if (grapheme === undefined || grapheme.index >= unit.end) break;
+  unitEntries.push({ grapheme, index });
+ }
  const unitPinyin =
   model.rubyPinyin && unit.type === "hanzi"
    ? formatContextualReadingUnitPinyin(analysis, unit)
    : null;
  if (unitPinyin === null) {
-  return unitGraphemes.map((grapheme) =>
-   renderLearnerGrapheme(model, grapheme, model.graphemes.indexOf(grapheme)),
-  );
+  return unitEntries.map(({ grapheme, index }) => renderLearnerGrapheme(model, grapheme, index));
  }
 
  let previousPinyin = "";
@@ -177,11 +197,9 @@ export function renderLearnerReadingUnit(
   <Fragment key={unit.id}>
    <wbr />
    <ruby className="whitespace-nowrap">
-    {unitGraphemes.map((grapheme) =>
-     renderLearnerGrapheme(model, grapheme, model.graphemes.indexOf(grapheme), false),
-    )}
+    {unitEntries.map(({ grapheme, index }) => renderLearnerGrapheme(model, grapheme, index, false))}
     <rt className={rubyTextClassName} {...selectablePinyinAttribute}>
-     {unitGraphemes.map((grapheme) => {
+     {unitEntries.map(({ grapheme }) => {
       const glyph = model.glyphByStart.get(grapheme.index);
       if (glyph === undefined) return null;
       const pinyin = formatContextualPinyinRange(analysis, glyph.start, glyph.end);

@@ -1,7 +1,5 @@
 import "server-only";
 
-import { z } from "zod";
-
 import boyaAdvancedOne from "./courses/boya-9e-advanced-1.json";
 import boyaAdvancedTwo from "./courses/boya-9e-advanced-2.json";
 import hanyuTwoShang from "./courses/hanyu-q2-shang.json";
@@ -12,30 +10,50 @@ import {
  courseBookKeySchema,
  getTextbookLesson,
  textbookBookSchema,
+ type CourseBookKey,
  type TextbookBook,
  type TextbookLesson,
 } from "./business-chinese-static-content";
 
-const _courseBooks: TextbookBook[][] = [];
+const courseBookKeys: readonly CourseBookKey[] = [
+ "hanyu-q2-shang",
+ "hanyu-q2-xia",
+ "hanyu-q3-shang",
+ "hanyu-q3-xia",
+ "boya-9e-advanced-1",
+ "boya-9e-advanced-2",
+];
 
-/** The converted course books with full lesson content; validated once per server instance. */
-export function getCourseTextbookBooks(): readonly TextbookBook[] {
- if (_courseBooks.length === 0) {
-  _courseBooks.push(
-   z
-    .array(textbookBookSchema)
-    .parse([
-     hanyuTwoShang,
-     hanyuTwoXia,
-     hanyuThreeShang,
-     hanyuThreeXia,
-     boyaAdvancedOne,
-     boyaAdvancedTwo,
-    ]),
-  );
+const _courseBooksByKey = new Map<CourseBookKey, TextbookBook>();
+
+function getRawCourseBook(bookKey: CourseBookKey) {
+ switch (bookKey) {
+  case "hanyu-q2-shang":
+   return hanyuTwoShang;
+  case "hanyu-q2-xia":
+   return hanyuTwoXia;
+  case "hanyu-q3-shang":
+   return hanyuThreeShang;
+  case "hanyu-q3-xia":
+   return hanyuThreeXia;
+  case "boya-9e-advanced-1":
+   return boyaAdvancedOne;
+  case "boya-9e-advanced-2":
+   return boyaAdvancedTwo;
  }
- const [books = []] = _courseBooks;
- return books;
+}
+
+function getCourseTextbookBook(bookKey: CourseBookKey): TextbookBook {
+ const cached = _courseBooksByKey.get(bookKey);
+ if (cached !== undefined) return cached;
+ const parsed = textbookBookSchema.parse(getRawCourseBook(bookKey));
+ _courseBooksByKey.set(bookKey, parsed);
+ return parsed;
+}
+
+/** The converted course books with full lesson content; validated lazily per book. */
+export function getCourseTextbookBooks(): readonly TextbookBook[] {
+ return courseBookKeys.map((key) => getCourseTextbookBook(key));
 }
 
 /** A lesson of any book: bundled textbooks and converted course books. */
@@ -43,9 +61,10 @@ export function getTextbookLessonOnServer(
  bookKey: TextbookLesson["bookKey"],
  lessonNumber: number,
 ): TextbookLesson | null {
- if (!courseBookKeySchema.safeParse(bookKey).success) {
+ const parsedKey = courseBookKeySchema.safeParse(bookKey);
+ if (!parsedKey.success) {
   return getTextbookLesson(bookKey, lessonNumber);
  }
- const book = getCourseTextbookBooks().find((item) => item.key === bookKey);
- return book?.lessons.find((lesson) => lesson.number === lessonNumber) ?? null;
+ const book = getCourseTextbookBook(parsedKey.data);
+ return book.lessons.find((lesson) => lesson.number === lessonNumber) ?? null;
 }

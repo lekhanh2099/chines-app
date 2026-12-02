@@ -189,31 +189,200 @@ const staticListeningItemSchema = z.object({
  imported_at: z.iso.datetime({ offset: true }),
 });
 
-const staticStudioSeedSchema = z.object({
- canonical: z.object({
-  courses: z.array(staticCourseSchema),
-  books: z.array(staticBookSchema),
-  lessons: z.array(staticLessonSchema),
-  lessonSections: z.array(staticLessonSectionSchema),
-  vocabItems: z.array(staticVocabSchema),
-  vocabDetailSections: z.array(staticVocabDetailSchema),
-  grammarPoints: z.array(staticGrammarSchema),
-  grammarExamples: z.array(staticGrammarExampleSchema),
-  grammarDetailSections: z.array(staticGrammarDetailSchema),
-  listeningItems: z.array(staticListeningItemSchema),
- }),
+const staticCountRefSchema = z.object({
+ lesson_id: z.string().min(1),
+ course_id: z.string().min(1),
 });
 
-const staticStudioSeed = staticStudioSeedSchema.parse(studioSeed);
+type StaticCourseRow = z.infer<typeof staticCourseSchema>;
+type StaticBookRow = z.infer<typeof staticBookSchema>;
+type StaticLessonRow = z.infer<typeof staticLessonSchema>;
+type StaticVocabRow = z.infer<typeof staticVocabSchema>;
+type StaticVocabDetailRow = z.infer<typeof staticVocabDetailSchema>;
+type StaticGrammarRow = z.infer<typeof staticGrammarSchema>;
+type StaticGrammarExampleRow = z.infer<typeof staticGrammarExampleSchema>;
+type StaticGrammarDetailRow = z.infer<typeof staticGrammarDetailSchema>;
+type StaticLessonSectionRow = z.infer<typeof staticLessonSectionSchema>;
+type StaticListeningItemRow = z.infer<typeof staticListeningItemSchema>;
 
-const courseTitles = new Map(
- staticStudioSeed.canonical.courses.map((course) => [course.id, course.title]),
-);
-const bookById = new Map(staticStudioSeed.canonical.books.map((book) => [book.id, book]));
-const lessonById = new Map(staticStudioSeed.canonical.lessons.map((lesson) => [lesson.id, lesson]));
+function groupByKey<T>(items: readonly T[], getKey: (item: T) => string): ReadonlyMap<string, T[]> {
+ const map = new Map<string, T[]>();
+ for (const item of items) {
+  const key = getKey(item);
+  const bucket = map.get(key);
+  if (bucket === undefined) map.set(key, [item]);
+  else bucket.push(item);
+ }
+ return map;
+}
 
-function lessonToSummary(lesson: z.infer<typeof staticLessonSchema>): HanziHomeLesson {
- const book = bookById.get(lesson.book_id);
+type CountIndex = {
+ byLesson: ReadonlyMap<string, number>;
+ byCourse: ReadonlyMap<string, number>;
+};
+
+function buildCountIndex(rows: readonly z.infer<typeof staticCountRefSchema>[]): CountIndex {
+ const byLesson = new Map<string, number>();
+ const byCourse = new Map<string, number>();
+ for (const row of rows) {
+  byLesson.set(row.lesson_id, (byLesson.get(row.lesson_id) ?? 0) + 1);
+  byCourse.set(row.course_id, (byCourse.get(row.course_id) ?? 0) + 1);
+ }
+ return { byLesson, byCourse };
+}
+
+// Validate each section of studio-seed.json (14 MB) lazily on first demand so
+// catalog endpoints never Zod-parse thousands of examples, details, and listening items.
+let _courses: StaticCourseRow[] | null = null;
+let _courseTitles: Map<string, string> | null = null;
+let _books: StaticBookRow[] | null = null;
+let _bookById: Map<string, StaticBookRow> | null = null;
+let _lessons: StaticLessonRow[] | null = null;
+let _lessonById: Map<string, StaticLessonRow> | null = null;
+let _vocabCounts: CountIndex | null = null;
+let _grammarCounts: CountIndex | null = null;
+let _vocabItems: StaticVocabRow[] | null = null;
+let _vocabItemsByLesson: ReadonlyMap<string, StaticVocabRow[]> | null = null;
+let _vocabDetailsByVocabId: ReadonlyMap<string, StaticVocabDetailRow[]> | null = null;
+let _grammarPoints: StaticGrammarRow[] | null = null;
+let _grammarPointsByLesson: ReadonlyMap<string, StaticGrammarRow[]> | null = null;
+let _grammarExamplesByPointId: ReadonlyMap<string, StaticGrammarExampleRow[]> | null = null;
+let _grammarDetailsByPointId: ReadonlyMap<string, StaticGrammarDetailRow[]> | null = null;
+let _lessonSectionsByLesson: ReadonlyMap<string, StaticLessonSectionRow[]> | null = null;
+let _listeningItemsByLesson: ReadonlyMap<string, StaticListeningItemRow[]> | null = null;
+
+function getCourses(): readonly StaticCourseRow[] {
+ if (!_courses) {
+  _courses = z.array(staticCourseSchema).parse(studioSeed.canonical.courses);
+ }
+ return _courses;
+}
+
+function getCourseTitles(): ReadonlyMap<string, string> {
+ if (!_courseTitles) {
+  _courseTitles = new Map(getCourses().map((course) => [course.id, course.title]));
+ }
+ return _courseTitles;
+}
+
+function getBooks(): readonly StaticBookRow[] {
+ if (!_books) {
+  _books = z.array(staticBookSchema).parse(studioSeed.canonical.books);
+ }
+ return _books;
+}
+
+function getBookById(): ReadonlyMap<string, StaticBookRow> {
+ if (!_bookById) {
+  _bookById = new Map(getBooks().map((book) => [book.id, book]));
+ }
+ return _bookById;
+}
+
+function getLessons(): readonly StaticLessonRow[] {
+ if (!_lessons) {
+  _lessons = z.array(staticLessonSchema).parse(studioSeed.canonical.lessons);
+ }
+ return _lessons;
+}
+
+function getLessonById(): ReadonlyMap<string, StaticLessonRow> {
+ if (!_lessonById) {
+  _lessonById = new Map(getLessons().map((lesson) => [lesson.id, lesson]));
+ }
+ return _lessonById;
+}
+
+function getVocabCounts(): CountIndex {
+ if (!_vocabCounts) {
+  _vocabCounts = buildCountIndex(
+   z.array(staticCountRefSchema).parse(studioSeed.canonical.vocabItems),
+  );
+ }
+ return _vocabCounts;
+}
+
+function getGrammarCounts(): CountIndex {
+ if (!_grammarCounts) {
+  _grammarCounts = buildCountIndex(
+   z.array(staticCountRefSchema).parse(studioSeed.canonical.grammarPoints),
+  );
+ }
+ return _grammarCounts;
+}
+
+function getVocabItems(): readonly StaticVocabRow[] {
+ if (!_vocabItems) {
+  _vocabItems = z.array(staticVocabSchema).parse(studioSeed.canonical.vocabItems);
+ }
+ return _vocabItems;
+}
+
+function getVocabItemsByLesson(): ReadonlyMap<string, StaticVocabRow[]> {
+ if (!_vocabItemsByLesson) {
+  _vocabItemsByLesson = groupByKey(getVocabItems(), (item) => item.lesson_id);
+ }
+ return _vocabItemsByLesson;
+}
+
+function getVocabDetailsByVocabId(): ReadonlyMap<string, StaticVocabDetailRow[]> {
+ if (!_vocabDetailsByVocabId) {
+  const details = z.array(staticVocabDetailSchema).parse(studioSeed.canonical.vocabDetailSections);
+  _vocabDetailsByVocabId = groupByKey(details, (detail) => detail.vocab_item_id);
+ }
+ return _vocabDetailsByVocabId;
+}
+
+function getGrammarPoints(): readonly StaticGrammarRow[] {
+ if (!_grammarPoints) {
+  _grammarPoints = z.array(staticGrammarSchema).parse(studioSeed.canonical.grammarPoints);
+ }
+ return _grammarPoints;
+}
+
+function getGrammarPointsByLesson(): ReadonlyMap<string, StaticGrammarRow[]> {
+ if (!_grammarPointsByLesson) {
+  _grammarPointsByLesson = groupByKey(getGrammarPoints(), (point) => point.lesson_id);
+ }
+ return _grammarPointsByLesson;
+}
+
+function getGrammarExamplesByPointId(): ReadonlyMap<string, StaticGrammarExampleRow[]> {
+ if (!_grammarExamplesByPointId) {
+  const examples = z.array(staticGrammarExampleSchema).parse(studioSeed.canonical.grammarExamples);
+  _grammarExamplesByPointId = groupByKey(examples, (example) => example.grammar_point_id);
+ }
+ return _grammarExamplesByPointId;
+}
+
+function getGrammarDetailsByPointId(): ReadonlyMap<string, StaticGrammarDetailRow[]> {
+ if (!_grammarDetailsByPointId) {
+  const details = z
+   .array(staticGrammarDetailSchema)
+   .parse(studioSeed.canonical.grammarDetailSections);
+  _grammarDetailsByPointId = groupByKey(details, (detail) => detail.grammar_point_id);
+ }
+ return _grammarDetailsByPointId;
+}
+
+function getLessonSectionsByLesson(): ReadonlyMap<string, StaticLessonSectionRow[]> {
+ if (!_lessonSectionsByLesson) {
+  const sections = z.array(staticLessonSectionSchema).parse(studioSeed.canonical.lessonSections);
+  _lessonSectionsByLesson = groupByKey(sections, (section) => section.lesson_id);
+ }
+ return _lessonSectionsByLesson;
+}
+
+function getListeningItemsByLesson(): ReadonlyMap<string, StaticListeningItemRow[]> {
+ if (!_listeningItemsByLesson) {
+  const items = z.array(staticListeningItemSchema).parse(studioSeed.canonical.listeningItems);
+  _listeningItemsByLesson = groupByKey(items, (item) => item.lesson_id);
+ }
+ return _listeningItemsByLesson;
+}
+
+function lessonToSummary(lesson: StaticLessonRow): HanziHomeLesson {
+ const book = getBookById().get(lesson.book_id);
  return {
   id: lesson.id,
   lessonNumber: lesson.lesson_number,
@@ -224,7 +393,7 @@ function lessonToSummary(lesson: z.infer<typeof staticLessonSchema>): HanziHomeL
   tags: lesson.tags,
   sourceFile: lesson.source_file,
   courseId: lesson.course_id,
-  courseTitle: courseTitles.get(lesson.course_id),
+  courseTitle: getCourseTitles().get(lesson.course_id),
   bookId: lesson.book_id,
   bookTitle: book?.title,
   bookOrder: book?.book_order,
@@ -255,13 +424,10 @@ function staticPos(value: string | null) {
  return parsed.success ? parsed.data : "unknown";
 }
 
-function staticVocabItemToViewModel(
- row: z.infer<typeof staticVocabSchema>,
- lessonId: string,
-): HanziHomeVocabItem {
- const details = staticStudioSeed.canonical.vocabDetailSections
-  .filter((detail) => detail.vocab_item_id === row.id)
-  .toSorted((left, right) => left.section_order - right.section_order);
+function staticVocabItemToViewModel(row: StaticVocabRow, lessonId: string): HanziHomeVocabItem {
+ const details = (getVocabDetailsByVocabId().get(row.id) ?? []).toSorted(
+  (left, right) => left.section_order - right.section_order,
+ );
  const meaningLines = details
   .filter((detail) => detail.section_key === "meaning")
   .flatMap((detail) => detail.lines);
@@ -349,12 +515,8 @@ function staticVocabItemToViewModel(
  };
 }
 
-function staticGrammarToViewModel(
- row: z.infer<typeof staticGrammarSchema>,
- lessonId: string,
-): GrammarViewModel {
- const examplesParsed = staticStudioSeed.canonical.grammarExamples
-  .filter((example) => example.grammar_point_id === row.id)
+function staticGrammarToViewModel(row: StaticGrammarRow, lessonId: string): GrammarViewModel {
+ const examplesParsed = (getGrammarExamplesByPointId().get(row.id) ?? [])
   .toSorted((left, right) => left.example_order - right.example_order)
   .map((example) => ({
    id: example.id,
@@ -363,9 +525,9 @@ function staticGrammarToViewModel(
    vi: example.vi ?? "",
    note: example.note,
   }));
- const details = staticStudioSeed.canonical.grammarDetailSections
-  .filter((detail) => detail.grammar_point_id === row.id)
-  .toSorted((left, right) => left.section_order - right.section_order);
+ const details = (getGrammarDetailsByPointId().get(row.id) ?? []).toSorted(
+  (left, right) => left.section_order - right.section_order,
+ );
 
  return {
   id: `${lessonId}__${row.id}`,
@@ -398,9 +560,8 @@ function staticGrammarToViewModel(
  };
 }
 
-function staticSourceLesson(lesson: z.infer<typeof staticLessonSchema>) {
- const sections = staticStudioSeed.canonical.lessonSections
-  .filter((section) => section.lesson_id === lesson.id)
+function staticSourceLesson(lesson: StaticLessonRow) {
+ const sections = (getLessonSectionsByLesson().get(lesson.id) ?? [])
   .toSorted((left, right) => left.section_order - right.section_order)
   .flatMap((section) => {
    const payload = JsonObjectSchema.safeParse(section.payload);
@@ -447,14 +608,12 @@ function staticSourceLesson(lesson: z.infer<typeof staticLessonSchema>) {
 }
 
 export function getStaticStudioLessonDetail(lessonId: string): HanziHomeLesson | null {
- const lesson = lessonById.get(lessonId);
+ const lesson = getLessonById().get(lessonId);
  if (!lesson) return null;
- const vocab = staticStudioSeed.canonical.vocabItems
-  .filter((item) => item.lesson_id === lessonId)
+ const vocab = (getVocabItemsByLesson().get(lessonId) ?? [])
   .toSorted((left, right) => left.item_order - right.item_order)
   .map((item) => staticVocabItemToViewModel(item, lessonId));
- const grammar = staticStudioSeed.canonical.grammarPoints
-  .filter((item) => item.lesson_id === lessonId)
+ const grammar = (getGrammarPointsByLesson().get(lessonId) ?? [])
   .toSorted((left, right) => left.point_order - right.point_order)
   .map((item) => staticGrammarToViewModel(item, lessonId));
  const summary = lessonToSummary(lesson);
@@ -489,8 +648,9 @@ export function getStaticStudioAggregateItems({
  kind: "vocab" | "grammar";
  filters: AggregateFilters;
 }): AggregateResourceItem[] {
+ const lessonsById = getLessonById();
  if (kind === "vocab") {
-  return staticStudioSeed.canonical.vocabItems
+  return getVocabItems()
    .filter(
     (item) =>
      (!filters.courseId || item.course_id === filters.courseId) &&
@@ -498,7 +658,7 @@ export function getStaticStudioAggregateItems({
      (!filters.lessonId || item.lesson_id === filters.lessonId),
    )
    .map((item): AggregateVocabItem => {
-    const lesson = lessonById.get(item.lesson_id);
+    const lesson = lessonsById.get(item.lesson_id);
     return {
      id: `${item.lesson_id}__${item.id}`,
      wordId: null,
@@ -525,7 +685,7 @@ export function getStaticStudioAggregateItems({
    );
  }
 
- return staticStudioSeed.canonical.grammarPoints
+ return getGrammarPoints()
   .filter(
    (item) =>
     (!filters.courseId || item.course_id === filters.courseId) &&
@@ -533,7 +693,7 @@ export function getStaticStudioAggregateItems({
     (!filters.lessonId || item.lesson_id === filters.lessonId),
   )
   .map((item): AggregateGrammarItem => {
-   const lesson = lessonById.get(item.lesson_id);
+   const lesson = lessonsById.get(item.lesson_id);
    return {
     id: `${item.lesson_id}__${item.id}`,
     courseId: item.course_id,
@@ -567,21 +727,33 @@ function normalizeTranscript(transcript: z.infer<typeof staticTranscriptSchema>)
 }
 
 export function listStaticStudioCourseLessons(courseId: string): HanziHomeLesson[] {
- return staticStudioSeed.canonical.lessons
+ return getLessons()
   .filter((lesson) => lesson.course_id === courseId)
   .toSorted((left, right) => left.lesson_order - right.lesson_order)
   .map(lessonToSummary);
 }
 
-export function getStaticStudioCourseCatalog(courseId: string): {
+type StaticStudioCourseCatalog = {
  course: HanziHomeCatalogCourse;
  books: HanziHomeCourseBook[];
  lessons: HanziHomeLesson[];
-} | null {
- const staticCourse = staticStudioSeed.canonical.courses.find((course) => course.id === courseId);
- if (!staticCourse) return null;
+};
 
- const books = staticStudioSeed.canonical.books
+const _courseCatalogCache = new Map<string, StaticStudioCourseCatalog | null>();
+
+export function getStaticStudioCourseCatalog(courseId: string): StaticStudioCourseCatalog | null {
+ const cached = _courseCatalogCache.get(courseId);
+ if (cached !== undefined) return cached;
+
+ const staticCourse = getCourses().find((course) => course.id === courseId);
+ if (!staticCourse) {
+  _courseCatalogCache.set(courseId, null);
+  return null;
+ }
+
+ const vocabCounts = getVocabCounts();
+ const grammarCounts = getGrammarCounts();
+ const books = getBooks()
   .filter((book) => book.course_id === courseId)
   .toSorted((left, right) => left.book_order - right.book_order)
   .map((book): HanziHomeCourseBook => ({
@@ -594,20 +766,13 @@ export function getStaticStudioCourseCatalog(courseId: string): {
   }));
  const lessons = listStaticStudioCourseLessons(courseId).map((lesson) => ({
   ...lesson,
-  vocabCount: staticStudioSeed.canonical.vocabItems.filter((item) => item.lesson_id === lesson.id)
-   .length,
-  grammarCount: staticStudioSeed.canonical.grammarPoints.filter(
-   (point) => point.lesson_id === lesson.id,
-  ).length,
+  vocabCount: vocabCounts.byLesson.get(lesson.id) ?? 0,
+  grammarCount: grammarCounts.byLesson.get(lesson.id) ?? 0,
  }));
- const grammarCount = staticStudioSeed.canonical.grammarPoints.filter(
-  (point) => point.course_id === courseId,
- ).length;
- const vocabCount = staticStudioSeed.canonical.vocabItems.filter(
-  (item) => item.course_id === courseId,
- ).length;
+ const grammarCount = grammarCounts.byCourse.get(courseId) ?? 0;
+ const vocabCount = vocabCounts.byCourse.get(courseId) ?? 0;
 
- return {
+ const result: StaticStudioCourseCatalog = {
   course: {
    id: staticCourse.id,
    slug: staticCourse.slug,
@@ -628,17 +793,19 @@ export function getStaticStudioCourseCatalog(courseId: string): {
   books,
   lessons,
  };
+ _courseCatalogCache.set(courseId, result);
+ return result;
 }
 
 export function getStaticStudioListeningLessonBundle(
  lessonId: string,
 ): ListeningLessonBundle | null {
- const lesson = staticStudioSeed.canonical.lessons.find((candidate) => candidate.id === lessonId);
+ const lesson = getLessonById().get(lessonId);
  if (!lesson || lesson.course_id !== "hanzihome-studio-dictation") return null;
 
- const items = staticStudioSeed.canonical.listeningItems
-  .filter((item) => item.lesson_id === lessonId)
-  .toSorted((left, right) => left.item_order - right.item_order);
+ const items = (getListeningItemsByLesson().get(lessonId) ?? []).toSorted(
+  (left, right) => left.item_order - right.item_order,
+ );
  if (items.length === 0) return null;
 
  const sections = new Map<string, (typeof items)[number]>();

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "@tanstack/react-store";
 import { useTranslations } from "next-intl";
@@ -25,7 +26,6 @@ import {
 } from "./BusinessChineseGrammarNavigation";
 import { BusinessChineseHeaderContextBridge } from "./BusinessChineseHeaderContextBridge";
 import { BusinessChineseLessonHeading } from "./BusinessChineseOverviewCard";
-import { BusinessChinesePipWindows } from "./BusinessChinesePipWindows";
 import { type BusinessChineseReviewMode } from "./BusinessChineseReviewView";
 import { useBusinessChineseVocabSearch } from "./BusinessChineseVocabView";
 import { BusinessChineseDesktopTabActions } from "./BusinessChineseWorkspaceToolbar";
@@ -46,6 +46,11 @@ import { useBusinessChinesePip } from "./useBusinessChinesePip";
 
 // Tabs whose hover menu lists their sections (texts and extra readings, grammar points, exercises).
 const SECTION_MENU_TABS = new Set(["text", "grammar", "practice"]);
+
+const BusinessChinesePipWindows = dynamic(
+ () => import("./BusinessChinesePipWindows").then((module) => module.BusinessChinesePipWindows),
+ { ssr: false },
+);
 
 const NO_PENDING_SECTION = { tab: "", sectionId: "" };
 // Written only in the browser while switching tabs from a hover menu.
@@ -307,13 +312,15 @@ export function BusinessChineseStudyWorkspaceContent({
         />
        ) : null}
        {selectionPopover}
-       <BusinessChinesePipWindows
-        pip={pip}
-        lessonTitle={lesson.title}
-        vocabItems={practice.reviewLesson.vocab}
-        grammarItems={practice.textbookGrammarPoints}
-        practiceItems={practice.universalTextbookPracticeItems}
-       />
+       {isPipOpen || isInAppFloatingOpen ? (
+        <BusinessChinesePipWindows
+         pip={pip}
+         lessonTitle={lesson.title}
+         vocabItems={practice.reviewLesson.vocab}
+         grammarItems={practice.textbookGrammarPoints}
+         practiceItems={practice.universalTextbookPracticeItems}
+        />
+       ) : null}
       </div>
      </div>
     </ReaderServicesContext.Provider>

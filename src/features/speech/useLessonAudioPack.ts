@@ -8,7 +8,7 @@ import {
  normalizeSpeechRate,
  sanitizeSpeechTextForVoice,
 } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
-import { dictationSourcesFromTextbook } from "@/features/hanzihome/practice/translation-practice";
+import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 
 type LessonAudioPackStatus = "idle" | "checking" | "downloading" | "ready" | "error";
@@ -29,7 +29,7 @@ export function extractLessonMandarinTexts(
  }
 
  // 2. Dictation sentences from textbook sections
- const sources = dictationSourcesFromTextbook(lesson);
+ const sources = extractTextbookDictationSections(lesson);
  for (const source of sources) {
   for (const entry of source.entries) {
    const clean = entry.zh.trim();
