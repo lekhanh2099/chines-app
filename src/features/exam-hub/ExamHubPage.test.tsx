@@ -6,6 +6,7 @@ import { appLocales } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 import { ExamHubPage } from "./ExamHubPage";
 import { ErrorCorrectionPanel } from "./components/ErrorCorrectionPanel";
+import { ExamPracticeSessionShell } from "./components/ExamPracticeSessionShell";
 import { GrammarDrillPanel } from "./components/GrammarDrillPanel";
 import { TranslationReviewPanel } from "./components/TranslationReviewPanel";
 import { WordOrderPanel } from "./components/WordOrderPanel";
@@ -183,5 +184,67 @@ describe("ExamHubPage and panels", () => {
 
   expect(grammarHtml).toContain(messages.ExamHub.grammarDrills.completedSentenceLabel);
   expect(grammarHtml).toContain("毕竟");
+  expect(grammarHtml).toContain("text-xl");
+  expect(grammarHtml).toContain("Làm bài (24)");
+ });
+
+ it("renders ExamPracticeSessionShell in active and completed states", async () => {
+  const messages = await loadAppMessages("vi");
+  const activeHtml = decodeHtmlEntities(
+   renderToStaticMarkup(
+    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <ExamPracticeSessionShell
+      currentIndex={0}
+      total={10}
+      answeredCount={1}
+      correctCount={1}
+      retryCount={0}
+      isCompleted={false}
+      canAdvance
+      smartHint={messages.ExamHub.session.hintEnterNext}
+      showExplanations
+      onShowExplanationsChange={vi.fn()}
+      onPrev={vi.fn()}
+      onNext={vi.fn()}
+      onShuffle={vi.fn()}
+      onRestart={vi.fn()}
+      onRetryNeedsReview={vi.fn()}
+      onExit={vi.fn()}
+     >
+      <div>Active question</div>
+     </ExamPracticeSessionShell>
+    </NextIntlClientProvider>,
+   ),
+  );
+  expect(activeHtml).toContain("Câu 1 / 10");
+  expect(activeHtml).toContain("Active question");
+
+  const doneHtml = decodeHtmlEntities(
+   renderToStaticMarkup(
+    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <ExamPracticeSessionShell
+      currentIndex={9}
+      total={10}
+      answeredCount={10}
+      correctCount={7}
+      retryCount={3}
+      isCompleted
+      canAdvance={false}
+      showExplanations
+      onShowExplanationsChange={vi.fn()}
+      onPrev={vi.fn()}
+      onNext={vi.fn()}
+      onShuffle={vi.fn()}
+      onRestart={vi.fn()}
+      onRetryNeedsReview={vi.fn()}
+      onExit={vi.fn()}
+     >
+      <div />
+     </ExamPracticeSessionShell>
+    </NextIntlClientProvider>,
+   ),
+  );
+  expect(doneHtml).toContain(messages.ExamHub.session.completedTitle);
+  expect(doneHtml).toContain("Ôn lại 3 câu chưa đúng");
  });
 });

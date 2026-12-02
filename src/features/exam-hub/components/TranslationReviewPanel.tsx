@@ -1,12 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { CheckCircle2, Eye, EyeOff, FileText, Languages, RotateCcw, Sparkles } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+ Check,
+ CheckCircle2,
+ Eye,
+ EyeOff,
+ FileText,
+ Languages,
+ RotateCcw,
+ Sparkles,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/actions/button";
-import { Badge } from "@/components/ui/display/badge";
 import { Typography } from "@/components/ui/display/typography";
 import { Input } from "@/components/ui/forms/input";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
@@ -17,7 +25,6 @@ import type { IOption } from "@/types/option";
 import {
  filterTranslationParagraphs,
  filterTranslationSentences,
- normalizeMandarinAnswer,
  stripInlineExamTags,
 } from "../model/exam-hub-data";
 import {
@@ -28,22 +35,40 @@ import {
  type TranslationParagraph,
  type TranslationSentence,
 } from "../model/exam-hub.schema";
+import {
+ evaluateRequiredVocabDraft,
+ evaluateTranslationSentenceDraft,
+ SessionItemOutcomeSchema,
+ useExamPracticeSession,
+} from "../model/useExamPracticeSession";
 import { ExamHighlightedText, ExamTermHighlightText } from "./ExamHighlightedText";
+import { ExamPracticeSessionShell } from "./ExamPracticeSessionShell";
 import { ExamEmptyResult, ExamSourceLabel } from "./ExamSourceBadge";
 import { ExamStudyToolbar } from "./ExamStudyToolbar";
+
+function buildRevealAllMap(ids: readonly { id: string }[]): Record<string, boolean> {
+ const next: Record<string, boolean> = {};
+ for (const item of ids) next[item.id] = true;
+ return next;
+}
 
 const TranslationSubTabSchema = z.enum(["sentences", "paragraphs"]);
 type TranslationSubTab = z.infer<typeof TranslationSubTabSchema>;
 
-function isTranslationDraftExactMatch(draft: string, item: TranslationSentence): boolean {
- const normalizedDraft = normalizeMandarinAnswer(draft);
- if (normalizedDraft.length === 0) {
-  return false;
+function buildLessonFilterOptions(
+ items: readonly { lessonKey: string; lessonLabel: string }[],
+ allLabel: string,
+): IOption[] {
+ const seen = new Map<string, string>();
+ for (const item of items) {
+  if (!seen.has(item.lessonKey)) {
+   seen.set(item.lessonKey, item.lessonLabel);
+  }
  }
- const candidates = [item.answer, item.teacherModelZh, item.altAnswer].filter(
-  (candidate) => candidate.trim().length > 0,
- );
- return candidates.some((candidate) => normalizeMandarinAnswer(candidate) === normalizedDraft);
+ return [
+  { value: "all", label: allLabel },
+  ...Array.from(seen.entries()).map(([value, label]) => ({ value, label })),
+ ];
 }
 
 function TranslationSentenceCard({
@@ -52,8 +77,10 @@ function TranslationSentenceCard({
  isQuickReview,
  isRevealed,
  showExplanations,
+ focusSession = false,
+ needsRecheck = false,
  onDraftChange,
- onReveal,
+ onCheckOrAdvance,
  onToggleReveal,
 }: {
  item: TranslationSentence;
@@ -61,18 +88,30 @@ function TranslationSentenceCard({
  isQuickReview: boolean;
  isRevealed: boolean;
  showExplanations: boolean;
+ focusSession?: boolean;
+ needsRecheck?: boolean;
  onDraftChange: (id: string, value: string) => void;
- onReveal: (id: string) => void;
+ onCheckOrAdvance: (item: TranslationSentence) => void;
  onToggleReveal: (id: string) => void;
 }) {
  const t = useTranslations("ExamHub");
+ const inputRef = useRef<HTMLInputElement>(null);
  const isViToZh = item.direction === TranslationDirectionSchema.enum["vi-to-zh"];
  const speakableZh = isViToZh ? stripInlineExamTags(item.answer) : stripInlineExamTags(item.prompt);
  const hasDraft = draft.trim().length > 0;
- const isExactMatch = hasDraft && isTranslationDraftExactMatch(draft, item);
+ const check = useMemo(
+  () => (hasDraft && isRevealed ? evaluateTranslationSentenceDraft(draft, item) : null),
+  [draft, hasDraft, isRevealed, item],
+ );
+
+ useEffect(() => {
+  if (focusSession) {
+   inputRef.current?.focus();
+  }
+ }, [focusSession, item.id]);
 
  return (
-  <Card variant="default" padding="md" className="grid min-w-0 gap-2.5">
+  <Card variant="default" padding={focusSession ? "lg" : "md"} className="grid min-w-0 gap-3">
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
     <div className="flex min-w-0 flex-wrap items-center gap-2">
      <Typography as="span" variant="caption" tone="muted" weight="semibold">
@@ -86,15 +125,18 @@ function TranslationSentenceCard({
       · {isViToZh ? t("translation.directionViToZh") : t("translation.directionZhToVi")}
      </Typography>
      {item.grammarHint.length > 0 ? (
-      <Badge variant="default" size="sm" casing="natural">
+      <span
+       lang="zh-CN"
+       className="rounded-md bg-bg-subtle px-2 py-0.5 font-hanzi text-base font-medium text-text-secondary"
+      >
        {item.grammarHint}
-      </Badge>
+      </span>
      ) : null}
     </div>
 
     <div className="flex items-center gap-1">
      {!isViToZh || isRevealed ? <MandarinSpeakButton text={speakableZh} /> : null}
-     {!isQuickReview ? (
+     {!isQuickReview && !focusSession ? (
       <Button type="button" variant="ghost" size="compact" onClick={() => onToggleReveal(item.id)}>
        {isRevealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
        <span>{isRevealed ? t("actions.hideAnswer") : t("actions.showAnswer")}</span>
@@ -104,12 +146,13 @@ function TranslationSentenceCard({
    </div>
 
    <div className="min-w-0">
-    <ExamHighlightedText text={item.prompt} hanzi={!isViToZh} />
+    <ExamHighlightedText text={item.prompt} hanzi={!isViToZh} focus={focusSession} />
    </div>
 
    {!isQuickReview ? (
-    <div className="flex min-w-0 items-center gap-1.5">
+    <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:flex-nowrap">
      <Input
+      ref={inputRef}
       density="compact"
       surface="card"
       aria-label={t("translation.sentenceInputLabel")}
@@ -117,12 +160,29 @@ function TranslationSentenceCard({
       value={draft}
       onChange={(event) => onDraftChange(item.id, event.target.value)}
       onKeyDown={(event) => {
-       if (event.key === "Enter" && hasDraft) {
+       if (event.key === "Enter") {
         event.preventDefault();
-        onReveal(item.id);
+        onCheckOrAdvance(item);
        }
       }}
      />
+     {focusSession ? (
+      <Button
+       type="button"
+       variant={!isRevealed || needsRecheck ? "default" : "outline"}
+       size="compact"
+       onClick={() => onCheckOrAdvance(item)}
+      >
+       <Check aria-hidden="true" />
+       <span>
+        {!isRevealed
+         ? t("session.checkAndReview")
+         : needsRecheck
+           ? t("session.recheck")
+           : t("session.next")}
+       </span>
+      </Button>
+     ) : null}
      {hasDraft ? (
       <Button
        type="button"
@@ -138,35 +198,47 @@ function TranslationSentenceCard({
    ) : null}
 
    {isRevealed ? (
-    <div className="grid min-w-0 gap-2">
-     {hasDraft && !isQuickReview ? (
+    <div className="grid min-w-0 gap-2.5">
+     {check !== null && !isQuickReview ? (
       <div
        className={
-        isExactMatch
-         ? "flex items-center gap-2 rounded-lg border border-success/25 bg-success-subtle/35 px-3 py-1.5 text-success-text"
-         : "flex items-center gap-2 rounded-lg border border-border-default bg-surface-muted/60 px-3 py-1.5 text-text-secondary"
+        check.isExactMatch ||
+        (check.matchedKeywords.length > 0 && check.missingKeywords.length === 0)
+         ? "flex flex-wrap items-center gap-2 rounded-lg border border-success/25 bg-success-subtle/35 px-3 py-2 text-success-text"
+         : "flex flex-wrap items-center gap-2 rounded-lg border border-border-default bg-surface-muted/60 px-3 py-2 text-text-secondary"
        }
       >
-       <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
+       <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
        <Typography as="span" variant="caption" tone="inherit">
-        {isExactMatch ? t("translation.matchedFeedback") : t("translation.compareFeedback")}
+        {check.isExactMatch
+         ? t("translation.matchedFeedback")
+         : check.matchedKeywords.length > 0 && check.missingKeywords.length === 0
+           ? t("session.keywordsMatched", { words: check.matchedKeywords.join(" · ") })
+           : check.missingKeywords.length > 0
+             ? t("session.keywordsMissing", { words: check.missingKeywords.join(" · ") })
+             : t("translation.compareFeedback")}
        </Typography>
       </div>
      ) : null}
 
-     <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/60 p-3">
+     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/60 p-3">
       <Typography as="div" variant="caption" tone="success" weight="semibold">
        {t("translation.answerLabel")}
       </Typography>
       {item.highlightTerms.length > 0 && !item.answer.includes("<kw>") ? (
-       <ExamTermHighlightText text={item.answer} terms={item.highlightTerms} hanzi={isViToZh} />
+       <ExamTermHighlightText
+        text={item.answer}
+        terms={item.highlightTerms}
+        hanzi={isViToZh}
+        focus={focusSession}
+       />
       ) : (
-       <ExamHighlightedText text={item.answer} hanzi={isViToZh} />
+       <ExamHighlightedText text={item.answer} hanzi={isViToZh} focus={focusSession} />
       )}
      </div>
 
      {item.teacherModelZh.length > 0 ? (
-      <div className="grid min-w-0 gap-1 rounded-lg border border-purple/20 bg-purple-subtle/35 p-3">
+      <div className="grid min-w-0 gap-1.5 rounded-lg border border-purple/20 bg-purple-subtle/35 p-3">
        <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-purple-text">
          <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
@@ -176,7 +248,7 @@ function TranslationSentenceCard({
         </div>
         <MandarinSpeakButton text={stripInlineExamTags(item.teacherModelZh)} />
        </div>
-       <ExamHighlightedText text={item.teacherModelZh} hanzi />
+       <ExamHighlightedText text={item.teacherModelZh} hanzi focus={focusSession} />
       </div>
      ) : null}
 
@@ -215,7 +287,9 @@ function TranslationParagraphCard({
  isQuickReview,
  isRevealed,
  showExplanations,
+ focusSession = false,
  onDraftChange,
+ onCheckOrAdvance,
  onToggleReveal,
 }: {
  para: TranslationParagraph;
@@ -223,27 +297,40 @@ function TranslationParagraphCard({
  isQuickReview: boolean;
  isRevealed: boolean;
  showExplanations: boolean;
+ focusSession?: boolean;
  onDraftChange: (id: string, value: string) => void;
+ onCheckOrAdvance: (para: TranslationParagraph) => void;
  onToggleReveal: (id: string) => void;
 }) {
  const t = useTranslations("ExamHub");
+ const textareaRef = useRef<HTMLTextAreaElement>(null);
  const plainAnswer = stripInlineExamTags(para.answerZh);
+ const vocabStatus = useMemo(
+  () => evaluateRequiredVocabDraft(draft, para.vocabList),
+  [draft, para.vocabList],
+ );
+
+ useEffect(() => {
+  if (focusSession) {
+   textareaRef.current?.focus();
+  }
+ }, [focusSession, para.id]);
 
  return (
-  <Card variant="default" padding="md" className="grid min-w-0 gap-3">
+  <Card variant="default" padding={focusSession ? "lg" : "md"} className="grid min-w-0 gap-3">
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
     <div className="flex min-w-0 flex-wrap items-center gap-2">
      <Typography as="span" variant="caption" tone="muted" weight="semibold">
       {para.lessonLabel} · {t("translation.paragraphLabel", { number: para.numberLabel })}
      </Typography>
-     <Typography as="span" variant="caption" tone="muted">
+     <span lang="zh-CN" className="font-hanzi text-base text-text-muted">
       · {para.lessonTitleZh}
-     </Typography>
+     </span>
     </div>
 
     <div className="flex items-center gap-1">
      {isRevealed ? <MandarinSpeakButton text={plainAnswer} /> : null}
-     {!isQuickReview ? (
+     {!isQuickReview && !focusSession ? (
       <Button type="button" variant="ghost" size="compact" onClick={() => onToggleReveal(para.id)}>
        {isRevealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
        <span>{isRevealed ? t("actions.hideAnswer") : t("actions.showAnswer")}</span>
@@ -257,11 +344,32 @@ function TranslationParagraphCard({
      <Typography as="span" variant="caption" tone="muted">
       {t("translation.requiredVocabLabel")}:
      </Typography>
-     {para.vocabList.map((word) => (
-      <Badge key={`${para.id}-${word}`} variant="default" size="sm" casing="natural">
-       {word}
-      </Badge>
-     ))}
+     {para.vocabList.map((word) => {
+      const used = vocabStatus.matched.includes(word);
+      return (
+       <span
+        key={`${para.id}-${word}`}
+        lang="zh-CN"
+        className={
+         used
+          ? "rounded-md border border-success/30 bg-success-subtle/45 px-2 py-0.5 font-hanzi text-base font-semibold text-success-text"
+          : "rounded-md border border-border-default bg-bg-subtle px-2 py-0.5 font-hanzi text-base font-medium text-text-primary"
+        }
+       >
+        {word}
+       </span>
+      );
+     })}
+     {draft.trim().length > 0 ? (
+      <Typography as="span" variant="caption" tone="muted">
+       (
+       {t("session.vocabMatchedCount", {
+        matched: vocabStatus.matched.length,
+        total: para.vocabList.length,
+       })}
+       )
+      </Typography>
+     ) : null}
     </div>
    ) : null}
 
@@ -270,22 +378,44 @@ function TranslationParagraphCard({
    </div>
 
    {!isQuickReview ? (
-    <Textarea
-     density="compact"
-     aria-label={t("translation.sentenceInputLabel")}
-     placeholder={t("translation.paragraphInputPlaceholder")}
-     value={draft}
-     onChange={(event) => onDraftChange(para.id, event.target.value)}
-    />
+    <div className="grid min-w-0 gap-2">
+     <Textarea
+      ref={textareaRef}
+      density="compact"
+      aria-label={t("translation.sentenceInputLabel")}
+      placeholder={t("translation.paragraphInputPlaceholder")}
+      value={draft}
+      onChange={(event) => onDraftChange(para.id, event.target.value)}
+      onKeyDown={(event) => {
+       if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+        event.preventDefault();
+        onCheckOrAdvance(para);
+       }
+      }}
+     />
+     {focusSession ? (
+      <div className="flex items-center justify-end gap-1.5">
+       <Button
+        type="button"
+        variant={!isRevealed ? "default" : "outline"}
+        size="compact"
+        onClick={() => onCheckOrAdvance(para)}
+       >
+        <Check aria-hidden="true" />
+        <span>{!isRevealed ? t("session.checkAndReview") : t("session.next")}</span>
+       </Button>
+      </div>
+     ) : null}
+    </div>
    ) : null}
 
    {isRevealed ? (
-    <div className="grid min-w-0 gap-2">
-     <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/60 p-3">
+    <div className="grid min-w-0 gap-2.5">
+     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/60 p-3">
       <Typography as="div" variant="caption" tone="success" weight="semibold">
        {t("translation.answerLabel")}
       </Typography>
-      <ExamHighlightedText text={para.answerZh} hanzi />
+      <ExamHighlightedText text={para.answerZh} hanzi focus={focusSession} />
      </div>
 
      {showExplanations && para.notes.length > 0 ? (
@@ -308,6 +438,73 @@ function TranslationParagraphCard({
  );
 }
 
+function TranslationParagraphSessionView({
+ session,
+ drafts,
+ revealedIds,
+ showExplanations,
+ onShowExplanationsChange,
+ onDraftChange,
+ onCheckOrAdvance,
+ onToggleReveal,
+ onResetReveals,
+}: {
+ session: ReturnType<typeof useExamPracticeSession<TranslationParagraph>>;
+ drafts: Readonly<Record<string, string>>;
+ revealedIds: Readonly<Record<string, boolean>>;
+ showExplanations: boolean;
+ onShowExplanationsChange: (checked: boolean) => void;
+ onDraftChange: (id: string, value: string) => void;
+ onCheckOrAdvance: (para: TranslationParagraph) => void;
+ onToggleReveal: (id: string) => void;
+ onResetReveals: () => void;
+}) {
+ const t = useTranslations("ExamHub");
+ const current = session.currentItem;
+ const isRevealed = current !== undefined && revealedIds[current.id] === true;
+
+ return (
+  <ExamPracticeSessionShell
+   currentIndex={session.currentIndex}
+   total={session.stats.total}
+   answeredCount={session.stats.answeredCount}
+   correctCount={session.stats.correctCount}
+   retryCount={session.stats.retryIds.length}
+   isCompleted={session.isCompleted}
+   canAdvance={isRevealed}
+   smartHint={t("session.hintCtrlEnterParagraph")}
+   showExplanations={showExplanations}
+   onShowExplanationsChange={onShowExplanationsChange}
+   onPrev={session.prev}
+   onNext={session.next}
+   onShuffle={session.shuffle}
+   onRestart={() => {
+    onResetReveals();
+    session.restart();
+   }}
+   onRetryNeedsReview={() => {
+    onResetReveals();
+    session.retryNeedsReview();
+   }}
+   onExit={session.exit}
+  >
+   {current ? (
+    <TranslationParagraphCard
+     para={current}
+     draft={drafts[current.id] ?? ""}
+     isQuickReview={false}
+     isRevealed={isRevealed}
+     showExplanations={showExplanations}
+     focusSession
+     onDraftChange={onDraftChange}
+     onCheckOrAdvance={onCheckOrAdvance}
+     onToggleReveal={onToggleReveal}
+    />
+   ) : null}
+  </ExamPracticeSessionShell>
+ );
+}
+
 export function TranslationReviewPanel({
  data,
  mode,
@@ -327,35 +524,24 @@ export function TranslationReviewPanel({
  const [source, setSource] = useState("all");
  const [query, setQuery] = useState("");
  const [drafts, setDrafts] = useState<Record<string, string>>({});
+ const [checkedDrafts, setCheckedDrafts] = useState<Record<string, string>>({});
  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
 
  const isQuickReview = mode === ExamStudyModeSchema.enum["quick-review"];
+ const isSentencesTab = subTab === TranslationSubTabSchema.enum.sentences;
 
- const sentenceLessonOptions = useMemo<IOption[]>(() => {
-  const seen = new Map<string, string>();
-  for (const item of data.sentences) {
-   if (!seen.has(item.lessonKey)) {
-    seen.set(item.lessonKey, item.lessonLabel);
-   }
-  }
-  return [
-   { value: "all", label: t("filters.lessonAll") },
-   ...Array.from(seen.entries()).map(([value, label]) => ({ value, label })),
-  ];
- }, [data.sentences, t]);
+ const sentenceSession = useExamPracticeSession(data.sentences);
+ const paragraphSession = useExamPracticeSession(data.paragraphs);
 
- const paragraphLessonOptions = useMemo<IOption[]>(() => {
-  const seen = new Map<string, string>();
-  for (const item of data.paragraphs) {
-   if (!seen.has(item.lessonKey)) {
-    seen.set(item.lessonKey, item.lessonLabel);
-   }
-  }
-  return [
-   { value: "all", label: t("filters.lessonAll") },
-   ...Array.from(seen.entries()).map(([value, label]) => ({ value, label })),
-  ];
- }, [data.paragraphs, t]);
+ const sentenceLessonOptions = useMemo(
+  () => buildLessonFilterOptions(data.sentences, t("filters.lessonAll")),
+  [data.sentences, t],
+ );
+
+ const paragraphLessonOptions = useMemo(
+  () => buildLessonFilterOptions(data.paragraphs, t("filters.lessonAll")),
+  [data.paragraphs, t],
+ );
 
  const sourceOptions = useMemo<IOption[]>(
   () => [
@@ -378,19 +564,117 @@ export function TranslationReviewPanel({
   [data.paragraphs, lessonKey, query],
  );
 
- const handleDraftChange = (id: string, value: string) => {
-  setDrafts((prev) => ({ ...prev, [id]: value }));
+ const handleSentenceCheckOrAdvance = (item: TranslationSentence) => {
+  const draft = drafts[item.id] ?? "";
+  const alreadyRevealed = revealedIds[item.id] === true;
+  const editedSinceCheck = alreadyRevealed && checkedDrafts[item.id] !== draft;
+
+  if (!alreadyRevealed || editedSinceCheck) {
+   setRevealedIds((prev) => ({ ...prev, [item.id]: true }));
+   setCheckedDrafts((prev) => ({ ...prev, [item.id]: draft }));
+   const result = evaluateTranslationSentenceDraft(draft, item);
+   const passed =
+    result.isExactMatch ||
+    (result.matchedKeywords.length > 0 && result.missingKeywords.length === 0);
+   sentenceSession.markOutcome(
+    item.id,
+    passed ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
+   );
+   return;
+  }
+
+  if (sentenceSession.isActive) {
+   sentenceSession.next();
+  }
  };
 
- const handleReveal = (id: string) => {
-  setRevealedIds((prev) => ({ ...prev, [id]: true }));
+ const handleParagraphCheckOrAdvance = (para: TranslationParagraph) => {
+  const draft = drafts[para.id] ?? "";
+  if (revealedIds[para.id] !== true) {
+   setRevealedIds((prev) => ({ ...prev, [para.id]: true }));
+   const vocab = evaluateRequiredVocabDraft(draft, para.vocabList);
+   const allMatched = para.vocabList.length > 0 && vocab.missing.length === 0;
+   paragraphSession.markOutcome(
+    para.id,
+    allMatched ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
+   );
+   return;
+  }
+  if (paragraphSession.isActive) {
+   paragraphSession.next();
+  }
  };
 
- const toggleReveal = (id: string) => {
-  setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+ const resetSessionReveal = () => {
+  setRevealedIds({});
+  setCheckedDrafts({});
  };
 
- const isSentencesTab = subTab === TranslationSubTabSchema.enum.sentences;
+ if (isSentencesTab && sentenceSession.isActive) {
+  const current = sentenceSession.currentItem;
+  const isRevealed = current !== undefined && revealedIds[current.id] === true;
+  const needsRecheck =
+   current !== undefined && isRevealed && checkedDrafts[current.id] !== (drafts[current.id] ?? "");
+
+  return (
+   <ExamPracticeSessionShell
+    currentIndex={sentenceSession.currentIndex}
+    total={sentenceSession.stats.total}
+    answeredCount={sentenceSession.stats.answeredCount}
+    correctCount={sentenceSession.stats.correctCount}
+    retryCount={sentenceSession.stats.retryIds.length}
+    isCompleted={sentenceSession.isCompleted}
+    canAdvance={isRevealed && !needsRecheck}
+    smartHint={isRevealed ? t("session.hintEnterNext") : t("session.hintEnterCheck")}
+    showExplanations={showExplanations}
+    onShowExplanationsChange={onShowExplanationsChange}
+    onPrev={sentenceSession.prev}
+    onNext={sentenceSession.next}
+    onShuffle={sentenceSession.shuffle}
+    onRestart={() => {
+     resetSessionReveal();
+     sentenceSession.restart();
+    }}
+    onRetryNeedsReview={() => {
+     resetSessionReveal();
+     sentenceSession.retryNeedsReview();
+    }}
+    onExit={sentenceSession.exit}
+   >
+    {current ? (
+     <TranslationSentenceCard
+      item={current}
+      draft={drafts[current.id] ?? ""}
+      isQuickReview={false}
+      isRevealed={isRevealed}
+      showExplanations={showExplanations}
+      focusSession
+      needsRecheck={needsRecheck}
+      onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
+      onCheckOrAdvance={handleSentenceCheckOrAdvance}
+      onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
+     />
+    ) : null}
+   </ExamPracticeSessionShell>
+  );
+ }
+
+ if (!isSentencesTab && paragraphSession.isActive) {
+  return (
+   <TranslationParagraphSessionView
+    session={paragraphSession}
+    drafts={drafts}
+    revealedIds={revealedIds}
+    showExplanations={showExplanations}
+    onShowExplanationsChange={onShowExplanationsChange}
+    onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
+    onCheckOrAdvance={handleParagraphCheckOrAdvance}
+    onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
+    onResetReveals={() => setRevealedIds({})}
+   />
+  );
+ }
+
  const activeCount = isSentencesTab ? filteredSentences.length : filteredParagraphs.length;
  const totalCount = isSentencesTab ? data.sentences.length : data.paragraphs.length;
 
@@ -427,19 +711,12 @@ export function TranslationReviewPanel({
        type="button"
        variant="ghost"
        size="compact"
-       onClick={() => {
-        const next: Record<string, boolean> = {};
-        if (isSentencesTab) {
-         for (const item of filteredSentences) {
-          next[item.id] = true;
-         }
-        } else {
-         for (const item of filteredParagraphs) {
-          next[item.id] = true;
-         }
-        }
-        setRevealedIds((prev) => ({ ...prev, ...next }));
-       }}
+       onClick={() =>
+        setRevealedIds((prev) => ({
+         ...prev,
+         ...buildRevealAllMap(isSentencesTab ? filteredSentences : filteredParagraphs),
+        }))
+       }
       >
        <Eye aria-hidden="true" />
        <span>{t("actions.expandAll")}</span>
@@ -472,6 +749,11 @@ export function TranslationReviewPanel({
      setSource("all");
      setQuery("");
     }}
+    onStartPractice={() => {
+     resetSessionReveal();
+     if (isSentencesTab) sentenceSession.start(filteredSentences);
+     else paragraphSession.start(filteredParagraphs);
+    }}
    />
 
    {isSentencesTab ? (
@@ -487,9 +769,9 @@ export function TranslationReviewPanel({
         isQuickReview={isQuickReview}
         isRevealed={isQuickReview || revealedIds[item.id] === true}
         showExplanations={showExplanations}
-        onDraftChange={handleDraftChange}
-        onReveal={handleReveal}
-        onToggleReveal={toggleReveal}
+        onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
+        onCheckOrAdvance={handleSentenceCheckOrAdvance}
+        onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
        />
       ))}
      </div>
@@ -506,8 +788,9 @@ export function TranslationReviewPanel({
        isQuickReview={isQuickReview}
        isRevealed={isQuickReview || revealedIds[para.id] === true}
        showExplanations={showExplanations}
-       onDraftChange={handleDraftChange}
-       onToggleReveal={toggleReveal}
+       onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
+       onCheckOrAdvance={handleParagraphCheckOrAdvance}
+       onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
       />
      ))}
     </div>

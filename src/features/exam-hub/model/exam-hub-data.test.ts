@@ -12,6 +12,11 @@ import {
  normalizeMandarinAnswer,
  stripInlineExamTags,
 } from "./exam-hub-data";
+import {
+ evaluateRequiredVocabDraft,
+ evaluateTranslationSentenceDraft,
+ extractExpectedKeywords,
+} from "./useExamPracticeSession";
 
 function hasBalancedExamTags(text: string): boolean {
  const stack: string[] = [];
@@ -206,5 +211,33 @@ describe("exam-hub static datasets and helpers", () => {
   const firstPosTarget = dataset.grammarDrills.posChoices[0]?.targetWord ?? "";
   const posQuery = filterPosChoiceItems(dataset.grammarDrills.posChoices, firstPosTarget);
   expect(posQuery.length).toBeGreaterThan(0);
+ });
+
+ it("evaluates translation drafts and required vocabulary hits accurately", () => {
+  const firstSentence = dataset.translation.sentences[0];
+  expect(firstSentence).toBeDefined();
+  if (!firstSentence) return;
+
+  const keywords = extractExpectedKeywords(firstSentence.answer, firstSentence.highlightTerms);
+  expect(keywords).toContain("轻易");
+
+  const exact = evaluateTranslationSentenceDraft(
+   stripInlineExamTags(firstSentence.answer),
+   firstSentence,
+  );
+  expect(exact.isExactMatch).toBe(true);
+  expect(exact.missingKeywords).toEqual([]);
+
+  const keywordOnly = evaluateTranslationSentenceDraft("我们不要轻易放弃。", firstSentence);
+  expect(keywordOnly.isExactMatch).toBe(false);
+  expect(keywordOnly.matchedKeywords).toContain("轻易");
+
+  const vocabEval = evaluateRequiredVocabDraft("我们救助了贫困地区的孩子。", [
+   "救助",
+   "贫困",
+   "报答",
+  ]);
+  expect(vocabEval.matched).toEqual(["救助", "贫困"]);
+  expect(vocabEval.missing).toEqual(["报答"]);
  });
 });
