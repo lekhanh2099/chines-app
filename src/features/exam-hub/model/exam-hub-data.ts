@@ -8,12 +8,24 @@ import {
  ExamHubDatasetSchema,
  type PositionChoiceItem,
  type PosChoiceItem,
+ type TranslationDataset,
+ TranslationDatasetSchema,
  type TranslationParagraph,
  type TranslationSentence,
  type WordOrderItem,
 } from "./exam-hub.schema";
 
+export type ExamHubInitialPayload = {
+ translation: TranslationDataset;
+ counts: {
+  errorCorrection: number;
+  wordOrder: number;
+  grammarDrills: number;
+ };
+};
+
 let cachedDataset: ExamHubDataset | undefined;
+let cachedInitialPayload: ExamHubInitialPayload | undefined;
 
 export function getExamHubDataset(): ExamHubDataset {
  if (!cachedDataset) {
@@ -25,6 +37,21 @@ export function getExamHubDataset(): ExamHubDataset {
   });
  }
  return cachedDataset;
+}
+
+export function getExamHubInitialPayload(): ExamHubInitialPayload {
+ if (!cachedInitialPayload) {
+  const translation = TranslationDatasetSchema.parse(translationRaw);
+  cachedInitialPayload = {
+   translation,
+   counts: {
+    errorCorrection: errorCorrectionRaw.items.length,
+    wordOrder: wordOrderRaw.items.length,
+    grammarDrills: grammarDrillsRaw.positionChoices.length + grammarDrillsRaw.posChoices.length,
+   },
+  };
+ }
+ return cachedInitialPayload;
 }
 
 export function stripInlineExamTags(text: string): string {

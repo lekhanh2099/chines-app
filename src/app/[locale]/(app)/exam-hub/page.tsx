@@ -1,14 +1,14 @@
 import { ExamHubPage } from "@/features/exam-hub/ExamHubPage";
-import { getExamHubDataset } from "@/features/exam-hub/model/exam-hub-data";
+import { getExamHubInitialPayload } from "@/features/exam-hub/model/exam-hub-data";
 import { SkillsHubHeaderContext } from "@/features/skills-hub/SkillsHubHeaderContext";
 
 export default function ExamHubRoutePage() {
- const dataset = getExamHubDataset();
+ const initialPayload = getExamHubInitialPayload();
 
  return (
   <>
    <SkillsHubHeaderContext sectionId="examHub" />
-   <ExamHubPage dataset={dataset} />
+   <ExamHubPage initialPayload={initialPayload} />
   </>
  );
 }

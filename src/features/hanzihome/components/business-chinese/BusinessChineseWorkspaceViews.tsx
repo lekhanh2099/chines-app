@@ -65,6 +65,8 @@ export function BusinessChineseWorkspaceViews({
  reviewMode,
  onReviewModeChange,
  onSelectSection,
+ revealedSectionIds,
+ onRevealSection,
  showDesktopSectionNavigation,
  showGrammarNavigation,
  focusMode,
@@ -89,6 +91,8 @@ export function BusinessChineseWorkspaceViews({
  reviewMode: BusinessChineseReviewMode;
  onReviewModeChange: (mode: BusinessChineseReviewMode) => void;
  onSelectSection: (sectionId: string) => void;
+ revealedSectionIds: ReadonlySet<string>;
+ onRevealSection: (sectionId: string) => void;
  showDesktopSectionNavigation: boolean;
  showGrammarNavigation: boolean;
  focusMode: boolean;
@@ -181,6 +185,8 @@ export function BusinessChineseWorkspaceViews({
      displayMode={displayMode}
      visibleSections={visibleSections}
      onSelectSection={onSelectSection}
+     revealedSectionIds={revealedSectionIds}
+     onRevealSection={onRevealSection}
      showDesktopSectionNavigation={showDesktopSectionNavigation}
      showGrammarNavigation={showGrammarNavigation}
      translations={pairedTranslations}
@@ -191,7 +197,7 @@ export function BusinessChineseWorkspaceViews({
      firstSectionServices={sectionReaders.firstSectionServices}
      otherSectionServices={sectionReaders.otherSectionServices}
      translationSegments={practice.translationSegments}
-     dictationSources={practice.dictationSources}
+     dictationEntryCount={practice.dictationEntryCount}
      practiceItems={practice.universalTextbookPracticeItems}
      isInteractivePracticeOpen={isInteractivePracticeOpen}
      onInteractivePracticeOpenChange={onInteractivePracticeOpenChange}

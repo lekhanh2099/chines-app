@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import {
  ArrowUpDown,
@@ -19,12 +19,21 @@ import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { PageHeader } from "@/components/ui/layout/page-header";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { TranslationReviewPanel } from "./components/TranslationReviewPanel";
+import type { ExamHubInitialPayload } from "./model/exam-hub-data";
 import {
+ loadErrorCorrectionDataset,
+ loadGrammarDrillsDataset,
+ loadWordOrderDataset,
+} from "./model/exam-hub-lazy-datasets";
+import {
+ type ErrorCorrectionDataset,
  type ExamHubDataset,
  type ExamStudyMode,
  ExamStudyModeSchema,
  type ExamTabId,
  ExamTabIdSchema,
+ type GrammarDrillsDataset,
+ type WordOrderDataset,
 } from "./model/exam-hub.schema";
 
 const UnifiedVocabStudyHub = dynamic(
@@ -50,18 +59,57 @@ const GrammarDrillPanel = dynamic(
  { loading: () => <AppLoading variant="section" /> },
 );
 
-export function ExamHubPage({ dataset }: { dataset: ExamHubDataset }) {
+export function ExamHubPage({
+ dataset,
+ initialPayload,
+}: {
+ dataset?: ExamHubDataset;
+ initialPayload?: ExamHubInitialPayload;
+}) {
  const t = useTranslations("ExamHub");
  const [activeTab, setActiveTab] = useState<ExamTabId>(ExamTabIdSchema.enum.translation);
  const [studyMode, setStudyMode] = useState<ExamStudyMode>(ExamStudyModeSchema.enum.practice);
  const [showExplanations, setShowExplanations] = useState(true);
+ const [errorCorrectionData, setErrorCorrectionData] = useState<ErrorCorrectionDataset | undefined>(
+  dataset?.errorCorrection,
+ );
+ const [wordOrderData, setWordOrderData] = useState<WordOrderDataset | undefined>(
+  dataset?.wordOrder,
+ );
+ const [grammarDrillsData, setGrammarDrillsData] = useState<GrammarDrillsDataset | undefined>(
+  dataset?.grammarDrills,
+ );
 
- const translationTotal =
-  dataset.translation.sentences.length + dataset.translation.paragraphs.length;
- const errorCorrectionTotal = dataset.errorCorrection.items.length;
- const wordOrderTotal = dataset.wordOrder.items.length;
- const grammarDrillsTotal =
-  dataset.grammarDrills.positionChoices.length + dataset.grammarDrills.posChoices.length;
+ useEffect(() => {
+  let active = true;
+  if (activeTab === ExamTabIdSchema.enum["error-correction"] && !errorCorrectionData) {
+   void loadErrorCorrectionDataset().then((loaded) => {
+    if (active) setErrorCorrectionData(loaded);
+   });
+  } else if (activeTab === ExamTabIdSchema.enum["word-order"] && !wordOrderData) {
+   void loadWordOrderDataset().then((loaded) => {
+    if (active) setWordOrderData(loaded);
+   });
+  } else if (activeTab === ExamTabIdSchema.enum["grammar-drills"] && !grammarDrillsData) {
+   void loadGrammarDrillsDataset().then((loaded) => {
+    if (active) setGrammarDrillsData(loaded);
+   });
+  }
+  return () => {
+   active = false;
+  };
+ }, [activeTab, errorCorrectionData, grammarDrillsData, wordOrderData]);
+
+ const translationData = dataset?.translation ?? initialPayload?.translation;
+ const translationTotal = translationData
+  ? translationData.sentences.length + translationData.paragraphs.length
+  : 0;
+ const errorCorrectionTotal =
+  errorCorrectionData?.items.length ?? initialPayload?.counts.errorCorrection ?? 0;
+ const wordOrderTotal = wordOrderData?.items.length ?? initialPayload?.counts.wordOrder ?? 0;
+ const grammarDrillsTotal = grammarDrillsData
+  ? grammarDrillsData.positionChoices.length + grammarDrillsData.posChoices.length
+  : (initialPayload?.counts.grammarDrills ?? 0);
 
  return (
   <PageContainer>
@@ -140,9 +188,9 @@ export function ExamHubPage({ dataset }: { dataset: ExamHubDataset }) {
      </TabsContent>
 
      <TabsContent value={ExamTabIdSchema.enum.translation}>
-      {activeTab === ExamTabIdSchema.enum.translation ? (
+      {activeTab === ExamTabIdSchema.enum.translation && translationData ? (
        <TranslationReviewPanel
-        data={dataset.translation}
+        data={translationData}
         mode={studyMode}
         onModeChange={setStudyMode}
         showExplanations={showExplanations}
@@ -153,37 +201,49 @@ export function ExamHubPage({ dataset }: { dataset: ExamHubDataset }) {
 
      <TabsContent value={ExamTabIdSchema.enum["error-correction"]}>
       {activeTab === ExamTabIdSchema.enum["error-correction"] ? (
-       <ErrorCorrectionPanel
-        data={dataset.errorCorrection}
-        mode={studyMode}
-        onModeChange={setStudyMode}
-        showExplanations={showExplanations}
-        onShowExplanationsChange={setShowExplanations}
-       />
+       errorCorrectionData ? (
+        <ErrorCorrectionPanel
+         data={errorCorrectionData}
+         mode={studyMode}
+         onModeChange={setStudyMode}
+         showExplanations={showExplanations}
+         onShowExplanationsChange={setShowExplanations}
+        />
+       ) : (
+        <AppLoading variant="section" />
+       )
       ) : null}
      </TabsContent>
 
      <TabsContent value={ExamTabIdSchema.enum["word-order"]}>
       {activeTab === ExamTabIdSchema.enum["word-order"] ? (
-       <WordOrderPanel
-        data={dataset.wordOrder}
-        mode={studyMode}
-        onModeChange={setStudyMode}
-        showExplanations={showExplanations}
-        onShowExplanationsChange={setShowExplanations}
-       />
+       wordOrderData ? (
+        <WordOrderPanel
+         data={wordOrderData}
+         mode={studyMode}
+         onModeChange={setStudyMode}
+         showExplanations={showExplanations}
+         onShowExplanationsChange={setShowExplanations}
+        />
+       ) : (
+        <AppLoading variant="section" />
+       )
       ) : null}
      </TabsContent>
 
      <TabsContent value={ExamTabIdSchema.enum["grammar-drills"]}>
       {activeTab === ExamTabIdSchema.enum["grammar-drills"] ? (
-       <GrammarDrillPanel
-        data={dataset.grammarDrills}
-        mode={studyMode}
-        onModeChange={setStudyMode}
-        showExplanations={showExplanations}
-        onShowExplanationsChange={setShowExplanations}
-       />
+       grammarDrillsData ? (
+        <GrammarDrillPanel
+         data={grammarDrillsData}
+         mode={studyMode}
+         onModeChange={setStudyMode}
+         showExplanations={showExplanations}
+         onShowExplanationsChange={setShowExplanations}
+        />
+       ) : (
+        <AppLoading variant="section" />
+       )
       ) : null}
      </TabsContent>
     </Tabs>

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { type SegmentedControlItem } from "@/components/ui/forms/segmented-control";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
-import { dictationSourcesFromTextbook } from "@/features/hanzihome/practice/translation-practice";
+import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { buildTextbookHref } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type {
  TextbookBookSummary,
@@ -83,7 +83,10 @@ export function useBusinessChineseLessonView({
   [lesson.sections],
  );
 
- const dictationSources = useMemo(() => dictationSourcesFromTextbook(lesson), [lesson]);
+ const dictationSourceCount = useMemo(
+  () => extractTextbookDictationSections(lesson).length + (lesson.vocab.length > 0 ? 1 : 0),
+  [lesson],
+ );
 
  const tabs = useMemo<SegmentedControlItem<string>[]>(
   () =>
@@ -103,11 +106,11 @@ export function useBusinessChineseLessonView({
     businessChineseTabAvailable(
      tab.key,
      contentSections,
-     dictationSources.length,
+     dictationSourceCount,
      lesson.vocab.length,
     ),
    ),
-  [contentSections, dictationSources.length, lesson.vocab.length, t],
+  [contentSections, dictationSourceCount, lesson.vocab.length, t],
  );
 
  const [optimisticTab, setOptimisticTab] = useState<string | null>(null);
