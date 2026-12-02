@@ -9,11 +9,10 @@ import {
  mostRecentStudiedBookKey,
 } from "@/features/hanzihome/utils/learning-state";
 import { Typography } from "@/components/ui/display/typography";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { ModuleSplitWorkspace } from "@/features/hanzihome/components/ModuleSplitWorkspace";
-import { RadicalWorkspaceSkeleton } from "@/features/hanzihome/components/RadicalWorkspaceSkeleton";
 import { RadicalWorkspace } from "@/features/hanzihome/components/RadicalWorkspace";
 import { HanziHomeHeaderContextBridge } from "@/features/hanzihome/components/layout/HanziHomeHeaderContextBridge";
-import { HanziHomeWorkspaceLoading } from "@/features/hanzihome/components/layout/HanziHomeWorkspaceLoading";
 import { HanziHomeWorkspaceMessage } from "@/features/hanzihome/components/layout/HanziHomeWorkspaceMessage";
 import { useHanziHomeCatalogQuery } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
 import { useHanziHomeCourseLessons } from "@/features/hanzihome/hooks/useHanziHomeCourseLessons";
@@ -291,8 +290,9 @@ export function HanziHomeWorkspace({ forcedModule }: { forcedModule?: HanziHomeM
   );
  }
 
- if (learning.isLoading || isLessonWorkspaceLoading) return <HanziHomeWorkspaceLoading />;
- if (isRadicalsLoading) return <RadicalWorkspaceSkeleton />;
+ if (learning.isLoading || isLessonWorkspaceLoading || isRadicalsLoading) {
+  return <AppLoading variant="page" />;
+ }
 
  if (!lesson && resolvedActiveModule !== "radicals") {
   return (

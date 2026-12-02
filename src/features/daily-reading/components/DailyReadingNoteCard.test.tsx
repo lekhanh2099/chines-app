@@ -125,10 +125,6 @@ vi.mock("@/features/hanzihome/components/notes/LessonSplitNoteEditor", () => ({
  ),
 }));
 
-vi.mock("@/features/hanzihome/components/LinkedContentSkeleton", () => ({
- LinkedContentSkeleton: ({ label }: { label: string }) => <div>{label}</div>,
-}));
-
 import {
  DailyReadingNoteCard,
  createDailyReadingReadingContent,
@@ -163,7 +159,7 @@ describe("DailyReadingNoteCard", () => {
   expect(markup).toContain("Editor for note test-note-id-123");
  });
 
- it("renders skeleton when loading", () => {
+ it("renders loading indicator when loading", () => {
   mockNoteData = null;
   mockIsLoading = true;
 

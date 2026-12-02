@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Code2, FileCode2, Maximize2, Minimize2, PanelRightClose } from "lucide-react";
 
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { Typography } from "@/components/ui/display/typography";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
@@ -142,7 +143,7 @@ export function PreviewPane({
       onDelete={onDelete}
      />
     ) : isFetching ? (
-     <HtmlArtifactPreviewSkeleton />
+     <AppLoading variant="section" label="Đang tải bản xem trước HTML" className="h-full" />
     ) : selectedArtifact ? (
      <StableHtmlArtifactIframe
       key={getHtmlArtifactFrameKey(selectedArtifact.id, selectedArtifact.html)}
@@ -159,45 +160,6 @@ export function PreviewPane({
     )}
    </div>
   </section>
- );
-}
-
-export function ArtifactDirectorySkeleton() {
- return (
-  <div className="grid animate-pulse gap-2" aria-busy="true" aria-live="polite">
-   {Array.from({ length: 5 }, (_, index) => (
-    <div
-     key={index}
-     className="flex min-h-14 items-center gap-3 rounded-lg border border-border-default bg-bg-card p-3"
-    >
-     <div className="size-8 shrink-0 rounded-lg bg-bg-subtle" />
-     <div className="grid min-w-0 flex-1 gap-2">
-      <div className="h-4 w-3/4 rounded-md bg-bg-subtle" />
-      <div className="h-3 w-1/2 rounded-full bg-bg-subtle" />
-     </div>
-    </div>
-   ))}
-   <span className="sr-only">Đang tải danh sách tệp HTML</span>
-  </div>
- );
-}
-
-function HtmlArtifactPreviewSkeleton() {
- return (
-  <div
-   className="grid h-full animate-pulse content-start gap-4 bg-bg-primary p-5"
-   aria-busy="true"
-   aria-live="polite"
-  >
-   <div className="h-8 w-full max-w-64 rounded-lg bg-bg-subtle" />
-   <div className="h-4 w-full max-w-96 rounded-md bg-bg-subtle" />
-   <div className="grid gap-3 sm:grid-cols-2">
-    <div className="h-40 rounded-xl bg-bg-subtle" />
-    <div className="h-40 rounded-xl bg-bg-subtle" />
-   </div>
-   <div className="h-56 rounded-xl bg-bg-subtle" />
-   <span className="sr-only">Đang tải bản xem trước HTML</span>
-  </div>
  );
 }
 

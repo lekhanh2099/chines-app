@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { HanziInspectorWorkspace } from "@/features/hanzihome/inspector/HanziInspectorWorkspace";
-import { VocabularyStoreLoading } from "@/features/hanzihome/vocabulary-index/VocabularyStoreLoading";
 import { VocabularyStoreWorkspace } from "@/features/hanzihome/vocabulary-index/VocabularyStoreWorkspace";
 import { getVocabularyPage } from "@/features/hanzihome/vocabulary-index/vocabulary-index.server";
 import { requireAuthenticatedRoute } from "@/lib/api/authenticated-route";
@@ -37,7 +37,7 @@ export default function InspectorPage({
  return (
   <div className="hanzihome-static-page hanzihome-workspace-page min-w-0">
    <div className="hanzihome-workspace-shell flex w-full max-w-full flex-col">
-    <Suspense fallback={<VocabularyStoreLoading />}>
+    <Suspense fallback={<AppLoading variant="page" />}>
      <VocabularyStore searchParams={searchParams} />
     </Suspense>
    </div>

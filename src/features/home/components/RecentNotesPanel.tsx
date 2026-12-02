@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/patterns/empty-state";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { IconTile } from "@/components/ui/display/icon-tile";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
 import { HomeArrowIcon, HomeSectionHeader } from "@/features/home/components/HomePrimitives";
 import type { HomeDashboardModel } from "@/features/home/types";
@@ -41,19 +42,7 @@ export function RecentNotesPanel({
      }
     />
 
-    {loading ? (
-     <div aria-busy="true" aria-label={t("notes.loading")} className="grid animate-pulse gap-3">
-      {Array.from({ length: 3 }, (_, index) => (
-       <div key={index} className="flex items-center gap-3">
-        <div className="size-8 rounded-lg bg-bg-subtle" />
-        <div className="grid min-w-0 flex-1 gap-1">
-         <div className="h-4 w-48 max-w-full rounded-md bg-bg-subtle" />
-         <div className="h-3 w-28 rounded-full bg-bg-subtle" />
-        </div>
-       </div>
-      ))}
-     </div>
-    ) : null}
+    {loading ? <AppLoading variant="section" label={t("notes.loading")} /> : null}
     {unavailable ? (
      <QueryErrorCard
       title={t("notes.loadErrorTitle")}

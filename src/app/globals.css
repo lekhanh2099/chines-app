@@ -2559,3 +2559,153 @@ html[data-pinyin-selection="true"] [contenteditable="true"] * {
 html[data-pinyin-selection="true"] rt[data-pinyin-selectable] {
  cursor: text;
 }
+
+/* Unified AppLoading — Tianzigé (田字格) brush-writing animation for 文 */
+@keyframes app-loading-stroke-1 {
+ 0%,
+ 6% {
+  stroke-dashoffset: 24;
+  opacity: 0.24;
+ }
+ 18%,
+ 74% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+ 90%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 0.18;
+ }
+}
+
+@keyframes app-loading-stroke-2 {
+ 0%,
+ 18% {
+  stroke-dashoffset: 56;
+  opacity: 0.2;
+ }
+ 34%,
+ 74% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+ 90%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 0.18;
+ }
+}
+
+@keyframes app-loading-stroke-3 {
+ 0%,
+ 34% {
+  stroke-dashoffset: 68;
+  opacity: 0.2;
+ }
+ 52%,
+ 74% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+ 90%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 0.18;
+ }
+}
+
+@keyframes app-loading-stroke-4 {
+ 0%,
+ 50% {
+  stroke-dashoffset: 68;
+  opacity: 0.2;
+ }
+ 68%,
+ 74% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+ 90%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 0.18;
+ }
+}
+
+@keyframes app-loading-seal {
+ 0%,
+ 62% {
+  transform: scale(0.4);
+  opacity: 0;
+ }
+ 74%,
+ 84% {
+  transform: scale(1);
+  opacity: 1;
+ }
+ 96%,
+ 100% {
+  transform: scale(0.6);
+  opacity: 0;
+ }
+}
+
+@keyframes app-loading-bar {
+ 0% {
+  transform: translateX(-100%);
+ }
+ 50% {
+  transform: translateX(65%);
+ }
+ 100% {
+  transform: translateX(210%);
+ }
+}
+
+.app-loading-s1 {
+ stroke-dasharray: 24;
+ stroke-dashoffset: 24;
+ animation: app-loading-stroke-1 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+}
+
+.app-loading-s2 {
+ stroke-dasharray: 56;
+ stroke-dashoffset: 56;
+ animation: app-loading-stroke-2 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+}
+
+.app-loading-s3 {
+ stroke-dasharray: 68;
+ stroke-dashoffset: 68;
+ animation: app-loading-stroke-3 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+}
+
+.app-loading-s4 {
+ stroke-dasharray: 68;
+ stroke-dashoffset: 68;
+ animation: app-loading-stroke-4 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+}
+
+.app-loading-seal {
+ transform-origin: 52px 52px;
+ animation: app-loading-seal 2.4s ease-in-out infinite;
+}
+
+.app-loading-bar {
+ animation: app-loading-bar 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .app-loading-s1,
+ .app-loading-s2,
+ .app-loading-s3,
+ .app-loading-s4,
+ .app-loading-seal,
+ .app-loading-bar {
+  animation: none;
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transform: none;
+ }
+}

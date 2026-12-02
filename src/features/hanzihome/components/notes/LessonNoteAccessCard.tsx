@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/actions/button";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
-import { LinkedContentSkeleton } from "@/features/hanzihome/components/LinkedContentSkeleton";
 import { useHanziHomeRuntime } from "@/features/hanzihome/context/runtime";
 import { useCreateLessonLinkedNote } from "@/features/notes/hooks/useCreateLessonLinkedNote";
 import { useLessonLinkedNote } from "@/features/notes/hooks/useLessonLinkedNote";
@@ -48,7 +48,7 @@ export function LessonNoteAccessCard({ compact = false }: { compact?: boolean })
   <Card padding="lg" className={compact ? "h-full min-h-0" : undefined}>
    <div className={compact ? "grid h-full min-h-0 gap-4" : "grid gap-4"}>
     {linkedNoteQuery.isLoading ? (
-     <LinkedContentSkeleton label="Đang kiểm tra ghi chú của bài" />
+     <AppLoading variant="section" label="Đang kiểm tra ghi chú của bài" />
     ) : note ? (
      <LessonSplitNoteEditor
       key={note.id}

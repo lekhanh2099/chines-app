@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { HanziHomeWorkspaceLoading } from "@/features/hanzihome/components/layout/HanziHomeWorkspaceLoading";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { buildBusinessChineseReaderDocument } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
 import type {
@@ -107,7 +107,7 @@ export function BusinessChineseStudyWorkspace({
   ],
  );
 
- if (shouldRestoreLesson || isLeavingLesson) return <HanziHomeWorkspaceLoading />;
+ if (shouldRestoreLesson || isLeavingLesson) return <AppLoading variant="page" />;
 
  return (
   <MandarinTtsProvider>

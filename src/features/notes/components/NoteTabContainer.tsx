@@ -14,8 +14,8 @@ import {
  AppHeaderBreadcrumbSeparator,
 } from "@/components/layout/header/app-header-breadcrumb";
 import { NoteEditorPanel } from "@/features/notes/components/NoteEditorPanel";
-import { NoteEditorSkeleton } from "@/components/notes/NoteEditorSkeleton";
 import { NoteTabBar } from "@/components/notes/NoteTabBar";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import {
  Select,
  SelectContent,
@@ -152,7 +152,7 @@ export function NoteTabContainer({ initialNoteId, initialTitle }: NoteTabContain
  }, [tabs.length, router]);
 
  if (!hasHydrated || (initialNoteId && tabs.length === 0)) {
-  return <NoteEditorSkeleton showTabBar className="h-full" />;
+  return <AppLoading variant="page" className="h-full" />;
  }
 
  if (tabs.length === 0) {

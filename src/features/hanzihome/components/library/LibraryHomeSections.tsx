@@ -7,10 +7,10 @@ import { useTranslations } from "next-intl";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { Chip } from "@/components/ui/actions/chip";
 import { Typography } from "@/components/ui/display/typography";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
 import { Input } from "@/components/ui/forms/input";
 import { CourseCollectionSection } from "@/features/hanzihome/components/library/CourseCollectionSection";
-import { HanziHomeLibrarySkeleton } from "@/features/hanzihome/components/library/HanziHomeLibrarySkeleton";
 import { LibraryTextbookCollection } from "@/features/hanzihome/components/library/LibraryTextbookCollection";
 import type { LibraryCourseGroup } from "@/features/hanzihome/components/library/library-course-groups";
 import type { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
@@ -85,7 +85,7 @@ export function LibrarySelectedCollection({
    ) : selectedTextbook ? (
     <LibraryTextbookCollection textbook={selectedTextbook} />
    ) : isCatalogPending ? (
-    <HanziHomeLibrarySkeleton />
+    <AppLoading variant="section" />
    ) : !isCatalogError ? (
     <EmptyState
      surface="subtle"

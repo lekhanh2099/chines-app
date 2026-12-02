@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
 import {
  DropdownMenu,
@@ -79,7 +80,13 @@ export function LessonSplitNoteEditor({
  } = useNoteEditor(noteId);
 
  if (isLoading) {
-  return <LessonSplitNoteEditorSkeleton fillHeight={fillHeight} />;
+  return (
+   <AppLoading
+    variant="section"
+    label="Đang tải ghi chú của bài"
+    className={fillHeight ? "h-full min-h-0 flex-1" : undefined}
+   />
+  );
  }
 
  if (error) {
@@ -324,64 +331,6 @@ export function LessonSplitNoteEditor({
      />
     </div>
    )}
-  </div>
- );
-}
-
-function LessonSplitNoteEditorSkeleton({ fillHeight }: { fillHeight: boolean }) {
- return (
-  <div
-   className={
-    fillHeight ? "flex h-full min-h-0 animate-pulse flex-col gap-3" : "grid animate-pulse gap-3"
-   }
-   aria-busy="true"
-   aria-live="polite"
-  >
-   <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-3">
-    <div className="h-4 w-20 rounded bg-bg-subtle" />
-    <div className="ml-auto flex min-w-0 items-center gap-2">
-     <div className="hidden flex-wrap justify-end gap-2 sm:flex sm:gap-3">
-      <div className="h-9 w-28 rounded-lg bg-bg-subtle" />
-      <div className="h-9 w-24 rounded-lg bg-bg-subtle" />
-      <div className="h-9 w-24 rounded-lg bg-bg-subtle" />
-      <div className="h-9 w-24 rounded-lg bg-bg-subtle" />
-     </div>
-     <div className="flex items-center gap-2 sm:hidden">
-      <div className="h-9 w-28 rounded-lg bg-bg-subtle" />
-      <div className="size-9 rounded-lg bg-bg-subtle" />
-     </div>
-    </div>
-   </div>
-   <div
-    className={
-     fillHeight
-      ? "grid min-h-0 flex-1 overflow-hidden rounded-xl border border-border-default bg-bg-primary lg:grid-cols-2"
-      : "grid h-[calc(100dvh-17rem)] min-h-[36rem] max-h-[58rem] overflow-hidden rounded-xl border border-border-default bg-bg-primary lg:grid-cols-2"
-    }
-   >
-    {Array.from({ length: 2 }, (_, paneIndex) => (
-     <div
-      key={paneIndex}
-      className={
-       paneIndex === 0
-        ? "grid content-start gap-4 border-border-default p-5 lg:first:border-r"
-        : "hidden content-start gap-4 border-border-default p-5 lg:grid"
-      }
-     >
-      <div className="h-5 w-28 rounded-md bg-bg-subtle" />
-      <div className="h-8 w-56 max-w-full rounded-lg bg-bg-subtle" />
-      {Array.from({ length: 7 }, (_, lineIndex) => (
-       <div
-        key={lineIndex}
-        className={
-         lineIndex % 3 === 2 ? "h-4 w-3/4 rounded bg-bg-subtle" : "h-4 rounded bg-bg-subtle"
-        }
-       />
-      ))}
-     </div>
-    ))}
-   </div>
-   <span className="sr-only">Đang tải ghi chú của bài</span>
   </div>
  );
 }

@@ -42,12 +42,12 @@ import {
 import type { NoteFolder, NoteListItem } from "@/services/notes/notes.service";
 import { NoteCategorySchema, type NoteCategory } from "@/types/database";
 
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { NewNoteStarter } from "./NewNoteStarter";
 import { NoteCreateDialog } from "./NoteCreateDialog";
 import { NoteImportButton } from "./NoteImportButton";
 import { NoteList } from "./NoteList";
 import { NotesLibraryNavigator } from "./NotesLibraryNavigator";
-import { NotesWorkspaceSkeleton } from "./NotesWorkspaceSkeleton";
 import { buildLessonLookup } from "./noteContext";
 import { useNoteContextLabels } from "./useNoteContextLabels";
 
@@ -130,7 +130,7 @@ export function NotesWorkspace() {
  if (isNewAction) return <NewNoteStarter />;
 
  if (notesQuery.isPending || foldersQuery.isPending) {
-  return <NotesWorkspaceSkeleton />;
+  return <AppLoading variant="page" />;
  }
 
  const libraryError =

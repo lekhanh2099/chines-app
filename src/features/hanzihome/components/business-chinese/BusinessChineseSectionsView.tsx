@@ -19,9 +19,15 @@ import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import { cn } from "@/lib/utils";
 import { BusinessChineseReader } from "./BusinessChineseReader";
 import { BusinessChineseSection } from "./BusinessChineseSection";
-import { DesktopSectionNavigation } from "./BusinessChineseSectionNavigation";
+import {
+ CompactSectionNavigation,
+ DesktopSectionNavigation,
+} from "./BusinessChineseSectionNavigation";
 import { TextbookVocabularyPreview } from "./TextbookVocabularyPreview";
-import { businessChineseDictationCount } from "./business-chinese-study-utils";
+import {
+ businessChineseDictationCount,
+ businessChineseVisibleBlocks,
+} from "./business-chinese-study-utils";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
 
 type PracticeMaterials = {
@@ -30,8 +36,12 @@ type PracticeMaterials = {
  practiceItems: readonly UniversalExerciseItem[];
 };
 
-/** Launchers shown above the practice tab sections: step-by-step runner, PiP, translation, dictation. */
+type PracticeJumpTarget = Pick<TextbookLesson["sections"][number], "id" | "title">;
+
+/** Launchers shown above the practice tab sections: in-page jumps, step-by-step runner, PiP, translation, dictation. */
 function BusinessChinesePracticeToolbar({
+ practiceSubheadings,
+ onSelectSection,
  translationSegments,
  dictationSources,
  practiceItems,
@@ -40,6 +50,8 @@ function BusinessChinesePracticeToolbar({
  pip,
  onActiveViewChange,
 }: PracticeMaterials & {
+ practiceSubheadings: readonly PracticeJumpTarget[];
+ onSelectSection: (sectionId: string) => void;
  isInteractivePracticeOpen: boolean;
  onInteractivePracticeOpenChange: Dispatch<SetStateAction<boolean>>;
  pip: BusinessChinesePipControls;
@@ -50,10 +62,11 @@ function BusinessChinesePracticeToolbar({
 
  return (
   <Card variant="subtle" padding="sm" className="flex min-w-0 flex-wrap items-center gap-2">
+   <CompactSectionNavigation sections={practiceSubheadings} onSelect={onSelectSection} />
    {practiceItems.length > 0 ? (
     <Button
      type="button"
-     size="compact"
+     size="toolbar"
      variant={isInteractivePracticeOpen ? "outline" : "default"}
      onClick={() => onInteractivePracticeOpenChange((prev) => !prev)}
     >
@@ -68,7 +81,7 @@ function BusinessChinesePracticeToolbar({
    {practiceItems.length > 0 ? (
     <Button
      type="button"
-     size="compact"
+     size="toolbar"
      variant={(isPipOpen || isInAppFloatingOpen) && pipMode === "practice" ? "active" : "outline"}
      onClick={() => handleTogglePip("practice")}
      title="Mở cửa sổ nổi PiP để luyện tập bài tập"
@@ -84,7 +97,7 @@ function BusinessChinesePracticeToolbar({
    {translationSegments.length > 0 ? (
     <Button
      type="button"
-     size="compact"
+     size="toolbar"
      variant="outline"
      title={t("practice.translation.description")}
      onClick={() => onActiveViewChange("translation")}
@@ -95,7 +108,7 @@ function BusinessChinesePracticeToolbar({
    {dictationSources.length > 0 ? (
     <Button
      type="button"
-     size="compact"
+     size="toolbar"
      variant="outline"
      title={t("practice.dictation.description")}
      onClick={() => onActiveViewChange("dictation")}
@@ -156,6 +169,17 @@ export function BusinessChineseSectionsView({
  onInteractivePracticeOpenChange: Dispatch<SetStateAction<boolean>>;
  pip: BusinessChinesePipControls;
 }) {
+ const practiceSubheadings: PracticeJumpTarget[] =
+  activeView === "practice"
+   ? visibleSections.flatMap((section) =>
+      section.category === "practice"
+       ? businessChineseVisibleBlocks(section, canonicalVocabularyTableIds)
+          .filter((block) => block.type === "subheading")
+          .map((block) => ({ id: block.id, title: block.text }))
+       : [],
+     )
+   : [];
+
  return (
   <div
    className={cn(
@@ -178,8 +202,13 @@ export function BusinessChineseSectionsView({
       />
      ) : null}
      {activeView === "practice" &&
-     (translationSegments.length > 0 || dictationSources.length > 0 || practiceItems.length > 0) ? (
+     (practiceSubheadings.length > 1 ||
+      translationSegments.length > 0 ||
+      dictationSources.length > 0 ||
+      practiceItems.length > 0) ? (
       <BusinessChinesePracticeToolbar
+       practiceSubheadings={practiceSubheadings}
+       onSelectSection={onSelectSection}
        translationSegments={translationSegments}
        dictationSources={dictationSources}
        practiceItems={practiceItems}

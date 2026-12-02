@@ -1,10 +1,10 @@
 "use client";
 
 import { PageContainer } from "@/components/layout/workspace/page-container";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { PageHeader } from "@/components/ui/layout/page-header";
 import { UnifiedVocabStudyHub } from "@/features/hanzihome/components/review/UnifiedVocabStudyHub";
 import { ContinueLearningPanel } from "@/features/home/components/ContinueLearningPanel";
-import { HomeDashboardSkeleton } from "@/features/home/components/HomeDashboardSkeleton";
 import { RecentLearningActivityPanel } from "@/features/home/components/RecentLearningActivityPanel";
 import { RecentNotesPanel } from "@/features/home/components/RecentNotesPanel";
 import { useHomeDashboard } from "@/features/home/hooks/useHomeDashboard";
@@ -22,7 +22,13 @@ export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] 
  const t = useTranslations("Home");
  const dashboard = useHomeDashboard(textbooks);
 
- if (dashboard.isLoading) return <HomeDashboardSkeleton />;
+ if (dashboard.isLoading) {
+  return (
+   <PageContainer>
+    <AppLoading variant="page" />
+   </PageContainer>
+  );
+ }
 
  return (
   <PageContainer>

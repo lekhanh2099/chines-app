@@ -5,6 +5,7 @@ import { useHanziHomeRuntime } from "@/features/hanzihome/context/runtime";
 import { VocabReviewPanel } from "./VocabReviewPanel";
 import { useHanziHomeLessonVocabulary } from "@/features/hanzihome/hooks/useHanziHomeLessonResources";
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
 
 export function LessonVocabReviewPanel() {
@@ -12,9 +13,7 @@ export function LessonVocabReviewPanel() {
  const vocabularyQuery = useHanziHomeLessonVocabulary(runtime.lesson.id);
 
  if (vocabularyQuery.isPending) {
-  return (
-   <div className="h-72 animate-pulse rounded-xl bg-bg-subtle" aria-label="Đang tải bộ ôn tập" />
-  );
+  return <AppLoading variant="section" surface="card" label="Đang tải bộ ôn tập" />;
  }
 
  if (vocabularyQuery.isError) {

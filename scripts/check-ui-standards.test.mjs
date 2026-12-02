@@ -263,4 +263,23 @@ describe("UI standards guard", () => {
    }),
   ).toEqual([]);
  });
+
+ it("rejects custom skeleton components and pulse-box loading containers outside UI owners", () => {
+  const failures = inspect(
+   'export function LessonSkeleton() { return <div className="grid animate-pulse gap-2" />; }',
+  );
+
+  expect(failures).toEqual([
+   expect.stringContaining("skeletonComponentProhibited"),
+   expect.stringContaining("skeletonPulseProhibited"),
+  ]);
+ });
+
+ it("allows live recording pulse dots and pulsing status icons", () => {
+  expect(
+   inspect(
+    'export function Recorder() { return <><Mic className="animate-pulse text-danger" /><span className="size-2 animate-pulse rounded-full bg-danger" /></>; }',
+   ),
+  ).toEqual([]);
+ });
 });

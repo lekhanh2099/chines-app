@@ -122,7 +122,7 @@ Group primitives by their interaction or presentation responsibility:
 | `overlays/`   | Dialog, Sheet, DropdownMenu, Popover, Tooltip and FloatingLayer. |
 | `display/`    | Typography, Badge, Avatar, IconTile and DataTable.               |
 | `layout/`     | Card, PageHeader, Separator and Resizable.                       |
-| `feedback/`   | Spinner and QueryErrorCard.                                      |
+| `feedback/`   | AppLoading, Spinner and QueryErrorCard.                          |
 
 The shared `focus-ring.ts` recipe stays at the UI root because controls across
 groups use it. Import the concrete module directly; do not add root forwarding

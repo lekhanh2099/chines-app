@@ -9,8 +9,8 @@ import { toast } from "sonner";
 
 import { Editor } from "@/components/editor/Editor";
 import { SplitViewEditor } from "@/components/editor/SplitViewEditor";
-import { NoteEditorSkeleton } from "@/components/notes/NoteEditorSkeleton";
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Input } from "@/components/ui/forms/input";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
 import { Typography } from "@/components/ui/display/typography";
@@ -164,7 +164,7 @@ export function NoteEditorPanel({
   >
    {/* Wait for the PDF lookup too: a note with a PDF opens on it, not on the text first. */}
    {isLoading || notePdf.isLoading ? (
-    <NoteEditorSkeleton splitView={isSplitView} />
+    <AppLoading variant="page" />
    ) : error ? (
     <QueryErrorCard
      title={notesLabels("loadError.title")}

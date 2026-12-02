@@ -8,6 +8,7 @@ import {
  BusinessChineseWorkspaceNavMenu,
  type BusinessChineseNavTab,
 } from "./BusinessChineseWorkspaceNavMenu";
+import { CompactSectionNavigation } from "./BusinessChineseSectionNavigation";
 import { BusinessChineseLessonActions } from "./BusinessChineseWorkspaceToolbar";
 
 vi.mock("@/components/ui/overlays/dropdown-menu", () => {
@@ -16,8 +17,11 @@ vi.mock("@/components/ui/overlays/dropdown-menu", () => {
   DropdownMenu: content,
   DropdownMenuTrigger: content,
   DropdownMenuContent: content,
+  DropdownMenuGroup: content,
   DropdownMenuLabel: content,
-  DropdownMenuItem: content,
+  DropdownMenuItem: ({ children }: { children?: ReactNode }) => (
+   <div data-testid="dropdown-item">{children}</div>
+  ),
  };
 });
 const mockTabs: ReadonlyArray<BusinessChineseNavTab<string>> = [
@@ -90,4 +94,25 @@ describe("BusinessChineseWorkspaceNavMenu", () => {
    }
   },
  );
+
+ it("wraps mixed Hanzi and punctuation inside a single span in Trong trang menu items", async () => {
+  const messages = await loadAppMessages("vi");
+  const markup = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <CompactSectionNavigation
+     sections={[
+      { id: "s1", title: "一、课文 (Bài khóa)" },
+      { id: "s2", title: '(一) "整天足不出户，也憋得慌" - "……得慌" (……dehuāng)' },
+     ]}
+     onSelect={vi.fn()}
+    />
+   </NextIntlClientProvider>,
+  );
+
+  expect(markup).toContain(
+   '<div data-testid="dropdown-item"><span class="min-w-0 flex-1 whitespace-normal break-words leading-snug">',
+  );
+  expect(markup).toContain("整天足不出户");
+  expect(markup).toContain("dehuāng");
+ });
 });

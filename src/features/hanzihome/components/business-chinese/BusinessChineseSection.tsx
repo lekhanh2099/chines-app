@@ -3,8 +3,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll";
-import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { Separator } from "@/components/ui/layout/separator";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
@@ -46,10 +44,6 @@ export function BusinessChineseSection({
  const sectionDisplayMode: LessonDisplayMode =
   section.category === "vocab" ? { ...displayMode, revealMode: "always" } : displayMode;
  const learnerContent = section.category === "grammar" || section.category === "practice";
- const practiceSubheadings =
-  section.category === "practice"
-   ? visibleBlocks.filter((block) => block.type === "subheading")
-   : [];
  const { pairedAnswers, consumedAnswerBlockIds } = pairPracticeBlankAnswers(
   section.category === "practice" ? visibleBlocks : [],
  );
@@ -95,27 +89,6 @@ export function BusinessChineseSection({
       speakable={section.category !== "practice"}
      />
     </header>
-   ) : null}
-   {practiceSubheadings.length > 1 ? (
-    <div className="flex min-w-0 flex-wrap gap-2">
-     {practiceSubheadings.map((sub) => (
-      <Button
-       key={sub.id}
-       type="button"
-       size="compact"
-       variant="outline"
-       wrap="normal"
-       onClick={() =>
-        scrollAppContentToElement(document.getElementById(sub.id), {
-         behavior: "smooth",
-         block: "start",
-        })
-       }
-      >
-       {sub.text}
-      </Button>
-     ))}
-    </div>
    ) : null}
    <div className="grid min-w-0 gap-4">
     {vocabularyPreview}

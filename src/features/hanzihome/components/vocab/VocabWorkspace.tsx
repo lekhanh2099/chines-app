@@ -10,6 +10,7 @@ import { useHanziHomeFeatureSelector } from "@/features/hanzihome/context/select
 import { getVocabItemKey, getVocabSearchText } from "@/features/hanzihome/utils/vocab-item";
 import { useHanziHomeLessonVocabulary } from "@/features/hanzihome/hooks/useHanziHomeLessonResources";
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
 
 type VocabWorkspaceProps = {
@@ -95,9 +96,7 @@ export function VocabWorkspace({ compact = false }: VocabWorkspaceProps) {
  }, [selectRelativeWord]);
 
  if (vocabularyQuery.isPending) {
-  return (
-   <div className="h-72 animate-pulse rounded-xl bg-bg-subtle" aria-label="Đang tải từ vựng" />
-  );
+  return <AppLoading variant="section" surface="card" label="Đang tải từ vựng" />;
  }
 
  if (vocabularyQuery.isError) {

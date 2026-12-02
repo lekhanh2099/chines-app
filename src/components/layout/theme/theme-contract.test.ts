@@ -59,7 +59,7 @@ describe("theme palette contract", () => {
   for (const theme of ["light", "dark"]) {
    const selector = `[data-theme="${theme}"][data-palette="lagoon"] {`;
    const definitions = paletteCss.split(selector)[1]?.split("}")[0];
-   for (const role of ["surface-muted", "surface-hover", "reading-canvas"]) {
+   for (const role of ["surface-raised", "surface-muted", "surface-hover", "reading-canvas"]) {
     expect(definitions, `${theme}:${role}`).toContain(`--theme-${role}:`);
    }
   }

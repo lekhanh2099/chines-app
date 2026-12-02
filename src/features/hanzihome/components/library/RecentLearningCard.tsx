@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, ArrowUp, BookOpenCheck, Ellipsis } from "lucide-
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
@@ -60,7 +61,9 @@ export function RecentLearningCard({
  const [draggedResume, setDraggedResume] = useState("");
  const settings = learning.state.settings;
 
- if (learning.isLoading) return <RecentLearningSkeleton />;
+ if (learning.isLoading) {
+  return <AppLoading variant="section" surface="card" label={t("loadingRecent")} />;
+ }
 
  const courseGroups = groupLibraryCourses(courses, books);
  const {
@@ -262,25 +265,6 @@ export function RecentLearningCard({
      })}
     </div>
    </section>
-  </Card>
- );
-}
-
-function RecentLearningSkeleton() {
- const t = useTranslations("Common.library");
- return (
-  <Card
-   variant="section"
-   padding="md"
-   className="flex animate-pulse items-center gap-3"
-   aria-label={t("loadingRecent")}
-  >
-   <span className="size-11 shrink-0 rounded-lg bg-bg-subtle" />
-   <span className="grid flex-1 gap-2">
-    <span className="h-4 w-20 rounded-md bg-bg-subtle" />
-    <span className="h-5 w-full max-w-64 rounded-md bg-bg-subtle" />
-   </span>
-   <span className="hidden h-9 w-24 rounded-lg bg-bg-subtle sm:block" />
   </Card>
  );
 }
