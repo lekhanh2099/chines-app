@@ -19,6 +19,7 @@ import {
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { defaultAppLocale, isAppLocale, localizePathname } from "@/i18n/config";
+import { LocaleSwitcher } from "./LocaleSwitcher";
 
 type ProfileSettingsMenuProps = {
  user?: User | null;
@@ -165,6 +166,7 @@ export function ProfileSettingsMenu({ user, focusModeEnabled }: ProfileSettingsM
       </div>
 
       <div className="grid gap-1 p-2">
+       <LocaleSwitcher inProfileMenu />
        <Button
         type="button"
         variant="menu"
