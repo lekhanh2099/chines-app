@@ -156,7 +156,7 @@ test.describe("retired offline study", () => {
  test("retires the legacy worker on the same origin without deleting Notes PDFs", async ({
   page,
  }) => {
-  const retirementScript = await readFile(new URL("../public/sw.js", import.meta.url));
+  const retirementScript = await readFile("public/sw.js");
   let retiring = false;
   const server = createServer((request, response) => {
    if (request.url === "/sw.js") {
