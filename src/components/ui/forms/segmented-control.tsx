@@ -18,7 +18,6 @@ export type SegmentedControlGroup<T extends string = string> = {
  items: SegmentedControlItem<T>[];
 };
 
-export type SegmentedControlSurface = "subtle" | "transparent";
 type SegmentedControlDensity = "toolbar" | "touch";
 type SegmentedControlLayout = "scroll" | "wrap";
 
@@ -46,9 +45,10 @@ export function SegmentedControl<T extends string>({
  onChange,
  className,
  itemClassName,
- surface = "subtle",
  density = "toolbar",
  layout = "scroll",
+ iconOnlyOnMobile = false,
+ unframed = false,
  "aria-label": ariaLabel,
 }: {
  value: T;
@@ -57,9 +57,10 @@ export function SegmentedControl<T extends string>({
  onChange: (key: T) => void;
  className?: string;
  itemClassName?: string;
- surface?: SegmentedControlSurface;
  density?: SegmentedControlDensity;
  layout?: SegmentedControlLayout;
+ iconOnlyOnMobile?: boolean;
+ unframed?: boolean;
  "aria-label"?: string;
 }) {
  const resolvedGroups = getSegmentedControlGroups({ items, groups });
@@ -72,7 +73,7 @@ export function SegmentedControl<T extends string>({
    className={cn(
     "no-scrollbar flex w-full max-w-full min-w-0 items-center gap-1",
     wraps ? "flex-wrap overflow-visible" : "overflow-x-auto overflow-y-hidden overscroll-x-contain",
-    surface === "subtle" ? "rounded-lg bg-bg-subtle/70 p-0.5" : "bg-transparent p-0",
+    !unframed && "rounded-lg border border-border-subtle bg-surface-muted/80 p-0.5",
     className,
    )}
   >
@@ -82,7 +83,7 @@ export function SegmentedControl<T extends string>({
      className={cn("flex items-center gap-1", wraps ? "min-w-0 flex-wrap" : "shrink-0")}
     >
      {groupIndex > 0 ? (
-      <span aria-hidden="true" className="h-6 w-px shrink-0 rounded-full bg-border-default" />
+      <span aria-hidden="true" className="h-6 w-px shrink-0 rounded-full bg-border-subtle" />
      ) : null}
 
      <div className={cn("flex items-center gap-1", wraps && "min-w-0 flex-wrap")}>
@@ -95,14 +96,16 @@ export function SegmentedControl<T extends string>({
          key={item.key}
          type="button"
          size={density === "touch" ? "touch" : "toolbar"}
-         variant={active ? "active" : "navigation"}
+         variant={active ? "segmentedActive" : "navigation"}
          disabled={item.disabled}
          aria-pressed={active}
          onClick={() => onChange(item.key)}
          className={cn("shrink-0", itemClassName)}
         >
          {Icon ? <Icon data-icon="inline-start" /> : null}
-         {item.compactLabel ? (
+         {Icon && iconOnlyOnMobile ? (
+          <span className="sr-only sm:not-sr-only">{item.label}</span>
+         ) : item.compactLabel ? (
           <>
            <span className="sm:hidden">{item.compactLabel}</span>
            <span className="hidden sm:inline">{item.label}</span>

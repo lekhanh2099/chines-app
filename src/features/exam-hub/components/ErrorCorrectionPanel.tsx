@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { Input } from "@/components/ui/forms/input";
 import { Card } from "@/components/ui/layout/card";
+import { Separator } from "@/components/ui/layout/separator";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import type { IOption } from "@/types/option";
 import { filterErrorCorrectionItems, normalizeMandarinAnswer } from "../model/exam-hub-data";
@@ -117,7 +118,7 @@ function ErrorCorrectionCard({
     </div>
    </div>
 
-   <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/40 p-3">
+   <div className="grid min-w-0 gap-1.5">
     <div className="flex items-center justify-between gap-2">
      <Typography as="div" variant="caption" tone="muted" weight="semibold">
       {t("errorCorrection.originalLabel")}
@@ -214,6 +215,7 @@ function ErrorCorrectionCard({
 
    {isRevealed ? (
     <div className="grid min-w-0 gap-2.5">
+     <Separator />
      {hasDraft && !isQuickReview ? (
       <div
        className={
@@ -229,7 +231,7 @@ function ErrorCorrectionCard({
       </div>
      ) : null}
 
-     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/60 p-3">
+     <div className="grid min-w-0 gap-1.5">
       <Typography as="div" variant="caption" tone="success" weight="semibold">
        {t("errorCorrection.correctedLabel")}
       </Typography>
@@ -241,7 +243,7 @@ function ErrorCorrectionCard({
      </Typography>
 
      {showExplanations ? (
-      <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/40 p-3">
+      <div className="grid min-w-0 gap-1">
        <Typography as="div" variant="caption" tone="muted" weight="semibold">
         {t("errorCorrection.explanationLabel")}
        </Typography>

@@ -1,7 +1,6 @@
 import { BookOpenCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { ActionCard } from "@/components/ui/actions/action-card";
 import { Button } from "@/components/ui/actions/button";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
@@ -60,37 +59,39 @@ export function ContinueLearningPanel({
      <Typography as="h3" variant="caption" tone="muted" weight="bold">
       {t("continueLearning.otherBooks")}
      </Typography>
-     <div className="grid min-w-0 gap-3" data-home-other-books>
+     <div className="min-w-0 divide-y divide-border-default/70" data-home-other-books>
       {otherBooks.map((book) => {
        const lesson = book.lesson;
        if (!lesson) return null;
        return (
-        <ActionCard key={book.id} padding="md" asChild>
-         <Link
-          href={lesson.href}
-          data-home-resume-row={book.id}
-          className="flex min-w-0 items-center gap-3"
-         >
-          <IconTile size="md">
-           <BookOpenCheck />
-          </IconTile>
-          <span className="grid min-w-0 flex-1 gap-1">
-           <Typography as="span" variant="caption" tone="muted">
-            {lesson.courseTitle === book.title
-             ? book.title
-             : `${lesson.courseTitle} · ${book.title}`}{" "}
-            · {moduleLabel(lesson.module)}
-           </Typography>
-           <Typography as="span" variant="bodySmall" weight="bold" wrapping="breakWords">
-            {lessonTitle(lesson)}
-           </Typography>
-           <Typography as="span" variant="caption" tone="muted">
-            {t("continueLearning.resume")}
-           </Typography>
-          </span>
-          <HomeArrowIcon />
-         </Link>
-        </ActionCard>
+        <Link
+         key={book.id}
+         href={lesson.href}
+         data-home-resume-row={book.id}
+         className="group flex min-h-11 min-w-0 items-center gap-3 py-2"
+        >
+         <IconTile size="sm" tone="neutral">
+          <BookOpenCheck />
+         </IconTile>
+         <span className="grid min-w-0 flex-1 gap-0.5">
+          <Typography as="span" variant="caption" tone="muted">
+           {lesson.courseTitle === book.title
+            ? book.title
+            : `${lesson.courseTitle} · ${book.title}`}{" "}
+           · {moduleLabel(lesson.module)}
+          </Typography>
+          <Typography
+           as="span"
+           variant="bodySmall"
+           weight="bold"
+           wrapping="breakWords"
+           stateTone="groupAccent"
+          >
+           {lessonTitle(lesson)}
+          </Typography>
+         </span>
+         <HomeArrowIcon />
+        </Link>
        );
       })}
      </div>

@@ -74,6 +74,7 @@
    "focus": "Tập trung",
    "shadowing": "Shadowing",
    "autoPinyin": "Tự nhận diện pinyin",
+   "revealMode": "Cách mở nội dung",
    "autoPinyinDescription": "Ưu tiên pinyin có sẵn nếu căn được; phần còn thiếu sẽ được ứng dụng phân tích theo ngữ cảnh."
   },
   "outline": {

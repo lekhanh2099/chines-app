@@ -125,8 +125,7 @@ export function StudioDictationPracticePanel({
     <div
      className={cn(
       "grid grid-cols-5 items-start gap-1.5 sm:grid-cols-8 md:grid-cols-10",
-      entries.length > 15 &&
-       "max-h-28 overflow-y-auto rounded-xl border border-border-default/50 bg-bg-subtle/30 p-2 scrollbar-thin",
+      entries.length > 15 && "max-h-28 overflow-y-auto scrollbar-thin",
      )}
      aria-label={t("segmentAria")}
     >
@@ -162,18 +161,14 @@ export function StudioDictationPracticePanel({
     ) : null}
 
     {scriptMode === "pinyin" ? (
-     <Card variant="subtle" padding="sm">
-      <Typography variant="bodySmall" tone="accent" wrapping="preWrap">
-       {entry.transcript.full.pinyin || t("noPinyin")}
-      </Typography>
-     </Card>
+     <Typography as="p" variant="bodySmall" tone="accent" wrapping="preWrap">
+      {entry.transcript.full.pinyin || t("noPinyin")}
+     </Typography>
     ) : null}
     {scriptMode === "hanzi" ? (
-     <Card variant="subtle" padding="sm">
-      <Typography variant="body" lang="zh-CN" wrapping="preWrap">
-       {text}
-      </Typography>
-     </Card>
+     <Typography as="p" variant="body" lang="zh-CN" wrapping="preWrap">
+      {text}
+     </Typography>
     ) : null}
 
     <StudioDictationEditor

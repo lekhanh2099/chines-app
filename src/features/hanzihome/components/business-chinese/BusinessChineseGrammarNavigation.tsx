@@ -6,7 +6,6 @@ import { PictureInPicture2 } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { Typography } from "@/components/ui/display/typography";
-import { Card } from "@/components/ui/layout/card";
 import {
  Dialog,
  DialogBody,
@@ -79,22 +78,20 @@ export function BusinessChineseGrammarNavigationPanel({
 }) {
  const t = useTranslations("BusinessChinese");
  return (
-  <Card
-   asChild
-   variant="section"
-   padding="sm"
-   className="max-h-full min-w-0 self-start overflow-y-auto scrollbar-soft"
+  <aside
+   ref={panelRef}
+   tabIndex={-1}
+   aria-label={t("tocLabel")}
+   className="max-h-full min-w-0 self-start overflow-y-auto border-r border-border-subtle pr-3 scrollbar-soft"
   >
-   <aside ref={panelRef} tabIndex={-1} aria-label={t("tocLabel")}>
-    <div className="grid min-w-0 gap-2">
-     <Typography variant="overline" tone="muted">
-      {t("tocLabel")}
-     </Typography>
-     {summary}
-     <GrammarSectionNavigation sections={sections} onSelect={onSelect} />
-    </div>
-   </aside>
-  </Card>
+   <div className="grid min-w-0 gap-2">
+    <Typography variant="overline" tone="muted">
+     {t("tocLabel")}
+    </Typography>
+    {summary}
+    <GrammarSectionNavigation sections={sections} onSelect={onSelect} />
+   </div>
+  </aside>
  );
 }
 

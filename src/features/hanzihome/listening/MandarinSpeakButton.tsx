@@ -72,7 +72,7 @@ export function MandarinSpeakButton({
    {active ? (
     <Square />
    ) : (
-    <svg aria-hidden="true" className="lucide lucide-volume-2">
+    <svg aria-hidden="true" className="lucide lucide-volume-2" viewBox="0 0 24 24">
      <use href="#hz-icon-volume2" />
     </svg>
    )}

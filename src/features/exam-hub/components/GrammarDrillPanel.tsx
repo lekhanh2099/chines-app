@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { Card } from "@/components/ui/layout/card";
+import { Separator } from "@/components/ui/layout/separator";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import type { IOption } from "@/types/option";
 import { filterPosChoiceItems, filterPositionChoiceItems } from "../model/exam-hub-data";
@@ -139,7 +140,7 @@ function PositionChoiceCard({
     </div>
    </div>
 
-   <div className="min-w-0 rounded-lg border border-border-default bg-surface-muted/40 p-3.5">
+   <div className="min-w-0">
     <ExamPositionSentence
      sentence={item.sentence}
      revealedAnswer={isRevealed ? item.answer : undefined}
@@ -173,7 +174,8 @@ function PositionChoiceCard({
 
    {isRevealed ? (
     <div className="grid min-w-0 gap-2.5">
-     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/60 p-3">
+     <Separator />
+     <div className="grid min-w-0 gap-1.5">
       <Typography as="div" variant="caption" tone="success" weight="semibold">
        {t("grammarDrills.completedSentenceLabel")}
       </Typography>
@@ -190,7 +192,7 @@ function PositionChoiceCard({
      </Typography>
 
      {showExplanations ? (
-      <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/40 p-3">
+      <div className="grid min-w-0 gap-1">
        <Typography as="div" variant="caption" tone="muted" weight="semibold">
         {t("grammarDrills.explanationLabel")}
        </Typography>
@@ -264,7 +266,7 @@ function PosChoiceCard({
     </div>
    </div>
 
-   <div className="min-w-0 rounded-lg border border-border-default bg-surface-muted/40 p-3.5">
+   <div className="min-w-0">
     <ExamTermHighlightText
      text={item.sentence}
      terms={[item.targetWord]}
@@ -301,12 +303,13 @@ function PosChoiceCard({
 
    {isRevealed ? (
     <div className="grid min-w-0 gap-2">
+     <Separator />
      <Typography as="p" variant="bodySmall" tone="secondary">
       {item.viMeaning}
      </Typography>
 
      {showExplanations ? (
-      <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/40 p-3">
+      <div className="grid min-w-0 gap-1">
        <Typography as="div" variant="caption" tone="muted" weight="semibold">
         {t("grammarDrills.explanationLabel")}
        </Typography>

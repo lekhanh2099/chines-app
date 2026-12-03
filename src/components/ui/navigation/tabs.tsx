@@ -14,6 +14,12 @@ import type {
 } from "@/components/ui/forms/segmented-control";
 import { cn } from "@/lib/utils";
 
+const tabListLayouts = {
+ scroll: "no-scrollbar overflow-x-auto overflow-y-hidden overscroll-x-contain",
+ wrap: "flex-wrap",
+ fill: "",
+};
+
 type TabsContextValue = {
  baseId: string;
  value: string;
@@ -45,7 +51,8 @@ export function Tabs<T extends string>({
  children,
  className,
  listClassName,
- underline = false,
+ underline = true,
+ layout = "scroll",
  actions,
  overflow,
  itemMenu,
@@ -59,6 +66,7 @@ export function Tabs<T extends string>({
  className?: string;
  listClassName?: string;
  underline?: boolean;
+ layout?: keyof typeof tabListLayouts;
  actions?: React.ReactNode;
  overflow?: React.ReactNode;
  /**
@@ -88,191 +96,91 @@ export function Tabs<T extends string>({
   }
  };
 
+ const tabList = (
+  <div
+   role="tablist"
+   aria-label={ariaLabel}
+   aria-orientation="horizontal"
+   className={cn("flex w-full min-w-0 flex-1 items-center gap-1", tabListLayouts[layout])}
+  >
+   {resolvedGroups.map((group, groupIndex) => (
+    <React.Fragment key={group.key}>
+     {groupIndex > 0 ? (
+      <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border-subtle" />
+     ) : null}
+     {group.items.map((item) => {
+      const flatIndex = flatItems.findIndex((candidate) => candidate.key === item.key);
+      const Icon = item.icon;
+      const selected = value === item.key;
+      const tab = (
+       <Button
+        key={item.key}
+        id={`${baseId}-tab-${flatIndex}`}
+        type="button"
+        role="tab"
+        aria-selected={selected}
+        aria-controls={`${baseId}-panel-${flatIndex}`}
+        tabIndex={selected ? 0 : -1}
+        size={underline ? "tabRail" : "toolbar"}
+        variant={underline ? "tabUnderline" : selected ? "segmentedActive" : "navigation"}
+        disabled={item.disabled}
+        className={layout === "fill" ? "min-w-0 flex-1" : undefined}
+        onClick={() => onValueChange(item.key)}
+        onKeyDown={(event) => {
+         if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          moveFocus(flatIndex, event.key === "ArrowRight" ? 1 : -1);
+         } else if (event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          const index =
+           event.key === "Home"
+            ? flatItems.findIndex((candidate) => !candidate.disabled)
+            : flatItems.findLastIndex((candidate) => !candidate.disabled);
+          const target = flatItems[index];
+          if (target) {
+           onValueChange(target.key);
+           document.getElementById(`${baseId}-tab-${index}`)?.focus();
+          }
+         }
+        }}
+       >
+        {Icon ? <Icon data-icon="inline-start" /> : null}
+        {item.compactLabel ? (
+         <>
+          <span className="sm:hidden">{item.compactLabel}</span>
+          <span className="hidden sm:inline">{item.label}</span>
+         </>
+        ) : (
+         item.label
+        )}
+        {item.suffix}
+       </Button>
+      );
+      const menu = itemMenu?.(item.key);
+      return menu ? <TabWithHoverMenu key={item.key} tab={tab} menu={menu} /> : tab;
+     })}
+    </React.Fragment>
+   ))}
+  </div>
+ );
+
  return (
   <TabsContext.Provider value={{ baseId, value, itemKeys }}>
    <div className={cn("min-w-0", className)}>
     {flatItems.length > 0 ? (
-     actions || overflow ? (
-      <div
-       className={cn(
-        "flex w-full max-w-full min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl p-1",
-        underline && "rounded-none border-b border-border-default bg-transparent p-0",
-        listClassName,
-       )}
-      >
-       <div className="flex min-w-0 flex-1 items-center gap-1">
-        <div
-         role="tablist"
-         aria-label={ariaLabel}
-         aria-orientation="horizontal"
-         className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain"
-        >
-         {resolvedGroups.map((group, groupIndex) => (
-          <React.Fragment key={group.key}>
-           {groupIndex > 0 ? (
-            <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border-default" />
-           ) : null}
-           {group.items.map((item) => {
-            const flatIndex = flatItems.findIndex((candidate) => candidate.key === item.key);
-            const Icon = item.icon;
-            const selected = value === item.key;
-
-            const tab = (
-             <Button
-              key={item.key}
-              id={`${baseId}-tab-${flatIndex}`}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              aria-controls={`${baseId}-panel-${flatIndex}`}
-              tabIndex={selected ? 0 : -1}
-              size="toolbar"
-              variant={selected && !underline ? "active" : "navigation"}
-              disabled={item.disabled}
-              className={cn(
-               "shrink-0",
-               underline && "h-11 min-h-11 flex-1 rounded-none border-b-2 border-transparent",
-               underline && selected && "border-b-primary text-text-primary",
-              )}
-              onClick={() => onValueChange(item.key)}
-              onKeyDown={(event) => {
-               if (event.key === "ArrowRight") {
-                event.preventDefault();
-                moveFocus(flatIndex, 1);
-               } else if (event.key === "ArrowLeft") {
-                event.preventDefault();
-                moveFocus(flatIndex, -1);
-               } else if (event.key === "Home") {
-                event.preventDefault();
-                const firstIndex = flatItems.findIndex((candidate) => !candidate.disabled);
-                const firstItem = flatItems[firstIndex];
-                if (firstItem) {
-                 onValueChange(firstItem.key);
-                 document.getElementById(`${baseId}-tab-${firstIndex}`)?.focus();
-                }
-               } else if (event.key === "End") {
-                event.preventDefault();
-                const reversedIndex = flatItems
-                 .toReversed()
-                 .findIndex((candidate) => !candidate.disabled);
-                const lastIndex = reversedIndex < 0 ? -1 : flatItems.length - 1 - reversedIndex;
-                const lastItem = flatItems[lastIndex];
-                if (lastItem) {
-                 onValueChange(lastItem.key);
-                 document.getElementById(`${baseId}-tab-${lastIndex}`)?.focus();
-                }
-               }
-              }}
-             >
-              {Icon ? <Icon data-icon="inline-start" /> : null}
-              {item.compactLabel ? (
-               <>
-                <span className="sm:hidden">{item.compactLabel}</span>
-                <span className="hidden sm:inline">{item.label}</span>
-               </>
-              ) : (
-               item.label
-              )}
-              {item.suffix}
-             </Button>
-            );
-            const menu = itemMenu?.(item.key);
-            return menu ? <TabWithHoverMenu key={item.key} tab={tab} menu={menu} /> : tab;
-           })}
-          </React.Fragment>
-         ))}
-        </div>
-        {overflow}
-       </div>
-       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">{actions}</div>
-      </div>
-     ) : (
-      <div
-       role="tablist"
-       aria-label={ariaLabel}
-       aria-orientation="horizontal"
-       className={cn(
-        "no-scrollbar flex w-full max-w-full min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-lg bg-bg-subtle/70 p-0.5",
-        underline && "rounded-none border-b border-border-default bg-transparent p-0",
-        listClassName,
-       )}
-      >
-       {resolvedGroups.map((group, groupIndex) => (
-        <React.Fragment key={group.key}>
-         {groupIndex > 0 ? (
-          <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border-default" />
-         ) : null}
-         {group.items.map((item) => {
-          const flatIndex = flatItems.findIndex((candidate) => candidate.key === item.key);
-          const Icon = item.icon;
-          const selected = value === item.key;
-
-          const tab = (
-           <Button
-            key={item.key}
-            id={`${baseId}-tab-${flatIndex}`}
-            type="button"
-            role="tab"
-            aria-selected={selected}
-            aria-controls={`${baseId}-panel-${flatIndex}`}
-            tabIndex={selected ? 0 : -1}
-            size="toolbar"
-            variant={selected && !underline ? "active" : "navigation"}
-            disabled={item.disabled}
-            className={cn(
-             "shrink-0",
-             underline && "h-11 min-h-11 flex-1 rounded-none border-b-2 border-transparent",
-             underline && selected && "border-b-primary text-text-primary",
-            )}
-            onClick={() => onValueChange(item.key)}
-            onKeyDown={(event) => {
-             if (event.key === "ArrowRight") {
-              event.preventDefault();
-              moveFocus(flatIndex, 1);
-             } else if (event.key === "ArrowLeft") {
-              event.preventDefault();
-              moveFocus(flatIndex, -1);
-             } else if (event.key === "Home") {
-              event.preventDefault();
-              const firstIndex = flatItems.findIndex((candidate) => !candidate.disabled);
-              const firstItem = flatItems[firstIndex];
-              if (firstItem) {
-               onValueChange(firstItem.key);
-               document.getElementById(`${baseId}-tab-${firstIndex}`)?.focus();
-              }
-             } else if (event.key === "End") {
-              event.preventDefault();
-              const reversedIndex = flatItems
-               .toReversed()
-               .findIndex((candidate) => !candidate.disabled);
-              const lastIndex = reversedIndex < 0 ? -1 : flatItems.length - 1 - reversedIndex;
-              const lastItem = flatItems[lastIndex];
-              if (lastItem) {
-               onValueChange(lastItem.key);
-               document.getElementById(`${baseId}-tab-${lastIndex}`)?.focus();
-              }
-             }
-            }}
-           >
-            {Icon ? <Icon data-icon="inline-start" /> : null}
-            {item.compactLabel ? (
-             <>
-              <span className="sm:hidden">{item.compactLabel}</span>
-              <span className="hidden sm:inline">{item.label}</span>
-             </>
-            ) : (
-             item.label
-            )}
-            {item.suffix}
-           </Button>
-          );
-          const menu = itemMenu?.(item.key);
-          return menu ? <TabWithHoverMenu key={item.key} tab={tab} menu={menu} /> : tab;
-         })}
-        </React.Fragment>
-       ))}
-      </div>
-     )
+     <div
+      className={cn(
+       "flex w-full max-w-full min-w-0 items-center justify-between gap-2",
+       underline
+        ? "min-h-10 border-b border-border-subtle [@media(pointer:coarse)]:min-h-11"
+        : "rounded-lg border border-border-subtle bg-surface-muted/80 p-0.5",
+       listClassName,
+      )}
+     >
+      {tabList}
+      {overflow}
+      {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
+     </div>
     ) : null}
     {children}
    </div>

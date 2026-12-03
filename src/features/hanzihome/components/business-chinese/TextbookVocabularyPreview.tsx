@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { Tags } from "lucide-react";
-import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
 import {
  HanziText,
@@ -52,7 +51,7 @@ function TextbookVocabularyCards({
     }
    >
     {example ? (
-     <Card variant="default" padding="sm" className="grid min-w-0 gap-1">
+     <div className="grid min-w-0 gap-1 border-t border-border-subtle pt-2">
       <div className="flex items-center justify-between gap-2">
        <Typography variant="bodySmall" tone="muted">
         {example.source_ref}
@@ -65,7 +64,7 @@ function TextbookVocabularyCards({
       {displayMode.showMeaning && example.vi ? (
        <TranslationText variant="body">{example.vi}</TranslationText>
       ) : null}
-     </Card>
+     </div>
     ) : null}
     <VocabStatusControl progressId={word.id} hanzi={word.hanzi} />
    </VocabPreviewRow>

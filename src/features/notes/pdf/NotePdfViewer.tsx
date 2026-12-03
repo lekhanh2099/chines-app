@@ -82,7 +82,7 @@ function NotePdfPageSlot({
    ref={slotRef}
    data-pdf-page={pageNumber}
    className={cn(
-    "relative min-w-[18.75rem] bg-surface shadow-lg",
+    "relative min-w-[18.75rem] bg-surface shadow-xs",
     fitToContainer ? "w-full max-w-[60rem]" : "max-w-none",
    )}
    style={{
@@ -196,13 +196,13 @@ export function NotePdfViewer({
    ref={viewerRef}
    aria-label={attachment.file_name}
    className={cn(
-    "flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-bg-subtle",
+    "flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-surface",
     // Expanded: cover the app header and toolbars inside the browser window.
     isFullscreen && "fixed inset-0 z-120 h-dvh w-dvw",
    )}
    onKeyDown={handleKeyDown}
   >
-   <div ref={toolbarSlotRef} className="min-h-[49px] shrink-0 bg-surface" />
+   <div ref={toolbarSlotRef} className="min-h-12 shrink-0 bg-background" />
 
    {failed ? (
     <div className="grid flex-1 place-content-center p-4">
@@ -234,12 +234,12 @@ export function NotePdfViewer({
      ) : null}
      <div
       ref={scrollRef}
-      className="relative min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain px-2 py-4 sm:px-6"
+      className="relative min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain px-2 py-3 sm:px-4"
       data-pdf-scroll
      >
       <div
        className={cn(
-        "grid justify-items-center gap-4",
+        "grid justify-items-center gap-3",
         fitToContainer ? "w-full" : "mx-auto w-max min-w-full",
        )}
       >

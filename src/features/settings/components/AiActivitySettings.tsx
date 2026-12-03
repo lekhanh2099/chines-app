@@ -78,13 +78,15 @@ export function AiActivitySettings() {
  const loadError = activityQuery.isError || clearMutation.isError;
 
  return (
-  <Card variant="section" padding="lg" className="grid gap-4">
+  <section className="grid min-w-0 gap-4">
    <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
     <div className="grid gap-1">
      <Typography as="h2" variant="sectionTitle" weight="bold">
       {t("title")}
      </Typography>
-     <Typography tone="muted">{t("description")}</Typography>
+     <Typography as="p" variant="bodySmall" tone="muted">
+      {t("description")}
+     </Typography>
     </div>
     <Button
      type="button"
@@ -205,12 +207,9 @@ export function AiActivitySettings() {
      ))}
     </div>
    ) : null}
-   <div className="grid gap-2">
+   <div className="grid divide-y divide-border-subtle">
     {events.map((event) => (
-     <div
-      key={event.id}
-      className="grid gap-2 rounded-lg border border-border-default px-3 py-2 md:grid-cols-[minmax(0,1fr)_auto]"
-     >
+     <div key={event.id} className="grid min-w-0 gap-2 py-3 md:grid-cols-[minmax(0,1fr)_auto]">
       <div className="min-w-0">
        <Typography variant="bodySmall" weight="semibold">
         {taskT(`${getAiTaskCopyKey(event.taskId)}.title`)}
@@ -271,6 +270,6 @@ export function AiActivitySettings() {
      {t("loadMore")}
     </Button>
    ) : null}
-  </Card>
+  </section>
  );
 }

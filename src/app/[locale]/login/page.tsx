@@ -9,8 +9,10 @@ import { useAppForm } from "@/components/tanstack-form/hooks/form";
 import { TextField } from "@/components/tanstack-form/field/TextField";
 import { PasswordField } from "@/components/tanstack-form/field/PasswordField";
 import { Button } from "@/components/ui/actions/button";
+import { IconTile } from "@/components/ui/display/icon-tile";
 import { FieldGroup } from "@/components/ui/forms/field";
 import { Spinner } from "@/components/ui/feedback/spinner";
+import { Card } from "@/components/ui/layout/card";
 import { LocaleSwitcher } from "@/components/layout/header/LocaleSwitcher";
 import {
  defaultAppLocale,
@@ -194,9 +196,9 @@ export default function LoginPage() {
  return (
   <main className="flex min-h-dvh flex-col justify-center gap-4 bg-bg-primary px-4 py-[max(1.5rem,env(safe-area-inset-top))] sm:px-6 lg:px-8">
    <div className="grid justify-items-center gap-3 sm:mx-auto sm:w-full sm:max-w-md">
-    <div className="app-brand-gradient grid size-12 place-items-center rounded-xl shadow-theme-sm">
-     <BookOpen className="size-6" aria-hidden="true" />
-    </div>
+    <IconTile tone="inverse" size="lg">
+     <BookOpen />
+    </IconTile>
     <Typography
      as="h1"
      variant="sectionTitle"
@@ -214,7 +216,7 @@ export default function LoginPage() {
    </div>
 
    <div className="sm:mx-auto sm:w-full sm:max-w-md">
-    <div className="grid gap-5 border border-border-default bg-bg-card px-4 py-6 sm:rounded-xl sm:px-8">
+    <Card variant="section" padding="lg" className="grid gap-4">
      <Button
       type="button"
       variant="outline"
@@ -233,7 +235,7 @@ export default function LoginPage() {
      </div>
 
      <form
-      className="flex flex-col gap-5"
+      className="flex flex-col gap-4"
       onSubmit={(e) => {
        e.preventDefault();
        e.stopPropagation();
@@ -298,7 +300,7 @@ export default function LoginPage() {
        )}
       </form.Subscribe>
 
-      <div className="flex flex-col gap-2 border-t border-border-default pt-5 text-center text-text-muted">
+      <div className="flex flex-col gap-2 border-t border-border-default pt-3 text-center text-text-muted">
        <Typography as="p">
         {isLogin ? t("switchMode.needAccount") : t("switchMode.haveAccount")}{" "}
         <Button
@@ -314,7 +316,7 @@ export default function LoginPage() {
        </Typography>
       </div>
      </form>
-    </div>
+    </Card>
    </div>
   </main>
  );

@@ -31,6 +31,10 @@ export function BusinessChineseTable({
  const answerVisible = displayMode.showAnswers || revealed;
  const { headers, pinyinColumnIndex, hanziColumnIndex, isVocabularyTable, visibleColumnIndexes } =
   businessChineseTableColumns(block, displayMode, answerVisible);
+ const isBilingualTable =
+  headers.length === 2 &&
+  /^tiếng trung$/iu.test(headers[0].trim()) &&
+  /^tiếng việt$/iu.test(headers[1].trim());
  const trueFalseColumnIndex = headers.findIndex(
   (header, index) => /^đ\/s$/iu.test(header.trim()) && block.answerColumnIndexes?.includes(index),
  );
@@ -123,17 +127,28 @@ export function BusinessChineseTable({
       ))}
      </div>
     ) : (
-     <div className="max-w-full overflow-x-auto rounded-xl border border-border-default">
-      <table className="w-full min-w-2xl border-collapse text-left">
-       <thead className="bg-surface-muted">
-        <tr>
+     <div className="min-w-0 max-w-full overflow-x-auto">
+      <table
+       role={isBilingualTable ? "table" : undefined}
+       className={cn(
+        "w-full border-collapse text-left",
+        isBilingualTable ? "table-fixed max-sm:block" : "min-w-2xl",
+       )}
+      >
+       <thead
+        role={isBilingualTable ? "rowgroup" : undefined}
+        className={isBilingualTable ? "max-sm:sr-only" : undefined}
+       >
+        <tr role={isBilingualTable ? "row" : undefined}>
          {visibleColumnIndexes.map((cellIndex) => (
           <th
            key={`${block.id}-header-${cellIndex}`}
+           role={isBilingualTable ? "columnheader" : undefined}
            scope="col"
            className={cn(
-            "border-b border-border-default align-top",
-            isVocabularyTable ? "px-4 py-3" : "px-3 py-2",
+            "border-b border-border-subtle align-top",
+            isVocabularyTable ? "px-3 py-2" : "px-2 py-1.5",
+            isBilingualTable && visibleColumnIndexes.length === 2 && cellIndex === 0 && "w-2/3",
            )}
           >
            <BusinessChineseText
@@ -149,16 +164,28 @@ export function BusinessChineseTable({
          ))}
         </tr>
        </thead>
-       <tbody>
+       <tbody
+        role={isBilingualTable ? "rowgroup" : undefined}
+        className={isBilingualTable ? "max-sm:block" : undefined}
+       >
         {block.rows.slice(1).map((row, rowIndex) => (
          <tr
           key={`${block.id}-row-${rowIndex}`}
-          className="border-b border-border-default last:border-b-0"
+          role={isBilingualTable ? "row" : undefined}
+          className={cn(
+           "border-b border-border-subtle last:border-b-0",
+           isBilingualTable && "max-sm:block max-sm:py-2",
+          )}
          >
           {visibleColumnIndexes.map((cellIndex) => (
            <td
             key={`${block.id}-row-${rowIndex}-cell-${cellIndex}`}
-            className={cn("align-top", isVocabularyTable ? "px-4 py-3" : "px-3 py-2")}
+            role={isBilingualTable ? "cell" : undefined}
+            className={cn(
+             "align-top wrap-anywhere",
+             isVocabularyTable ? "px-3 py-2" : "px-2 py-1.5",
+             isBilingualTable && "max-sm:block max-sm:px-0 max-sm:py-1",
+            )}
            >
             {cellIndex === pinyinColumnIndex ? (
              <PinyinText

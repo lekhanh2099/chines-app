@@ -229,13 +229,14 @@ describe("DailyReadingLibrary UI enhancements", () => {
    </QueryClientProvider>,
   );
 
-  expect(markup).toContain("hanzihome-liquid-toolbar");
+  expect(markup).toContain('role="tablist"');
+  expect(markup).not.toContain("hanzihome-liquid-toolbar");
   expect(markup).toContain("Tìm bài đọc...");
   expect(markup).toContain("1 bài");
   expect(markup).toContain("中越经贸合作迎来新发展");
  });
 
- it("renders DailyReadingView with liquid toolbar and only the compact header back action", async () => {
+ it("renders DailyReadingView with a flat tab bar and only the compact header back action", async () => {
   const messages = await loadAppMessages(locale);
   const markup = renderToStaticMarkup(
    <QueryClientProvider client={queryClient}>
@@ -245,7 +246,8 @@ describe("DailyReadingLibrary UI enhancements", () => {
    </QueryClientProvider>,
   );
 
-  expect(markup).toContain("hanzihome-liquid-toolbar");
+  expect(markup).toContain('role="tablist"');
+  expect(markup).not.toContain("hanzihome-liquid-toolbar");
   // The compact article header keeps the back action without duplicating it in the tabs.
   expect(markup.split(messages.DailyReading.document.back)).toHaveLength(2);
   // Before the viewport is measured only the active tab is shown; the rest are in the overflow menu.

@@ -159,7 +159,6 @@ export function DailyReadingLibrary() {
      { key: "activity", label: t("library.tabs.activity"), icon: History },
     ]}
     onValueChange={setView}
-    listClassName="hanzihome-liquid-toolbar flex"
     aria-label={t("library.tabs.aria")}
    >
     <TabsContent value="articles" className="pt-3">

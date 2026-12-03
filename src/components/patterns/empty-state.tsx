@@ -2,6 +2,7 @@ import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { Typography } from "@/components/ui/display/typography";
+import { IconTile } from "@/components/ui/display/icon-tile";
 import { cn } from "@/lib/utils";
 
 const emptyStateVariants = cva("grid w-full justify-items-center text-center", {
@@ -9,13 +10,13 @@ const emptyStateVariants = cva("grid w-full justify-items-center text-center", {
   size: {
    compact: "gap-2 p-4",
    default: "gap-3 p-6",
-   spacious: "gap-4 p-10",
+   spacious: "gap-4 p-6 sm:p-8",
   },
   surface: {
    plain: "",
-   card: "rounded-2xl border border-border-default bg-bg-card shadow-theme-sm",
-   subtle: "rounded-2xl border border-border-default bg-bg-subtle",
-   accent: "rounded-2xl border border-accent/25 bg-accent-subtle",
+   card: "rounded-xl border border-border-default bg-surface",
+   subtle: "rounded-xl border border-border-default bg-surface-muted",
+   accent: "rounded-xl border border-accent/25 bg-accent-subtle",
   },
   align: {
    center: "justify-items-center text-center",
@@ -54,14 +55,7 @@ function EmptyState({
    className={cn(emptyStateVariants({ size, surface, align }), className)}
    {...props}
   >
-   {icon ? (
-    <div
-     data-slot="empty-state-icon"
-     className="flex size-10 items-center justify-center rounded-xl bg-bg-card text-accent-text shadow-theme-sm [&_svg]:size-5"
-    >
-     {icon}
-    </div>
-   ) : null}
+   {icon ? <IconTile data-slot="empty-state-icon">{icon}</IconTile> : null}
 
    <div className="grid max-w-lg gap-1">
     <Typography as="h3" variant="cardTitle">

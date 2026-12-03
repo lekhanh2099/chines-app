@@ -6,6 +6,7 @@ import { Check, ChevronLeft, ChevronRight, Copy } from "lucide-react";
 
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
+import { Separator } from "@/components/ui/layout/separator";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
@@ -153,7 +154,7 @@ export function SpeakingDrillsWorkspace({
           />
          }
          actions={toolbar}
-         listClassName="hanzihome-liquid-toolbar flex sticky top-0 z-30 bg-background/95 backdrop-blur-md"
+         listClassName="sticky top-0 z-30 bg-background"
          aria-label={t("tabsAria")}
         >
          <TabsContent value="dialogue" className="pt-3">
@@ -278,16 +279,15 @@ export function SpeakingDrillsWorkspace({
              {copyButton(doubaoText, t("copyForDoubao"), "default")}
             </div>
            </div>
-           <Card variant="subtle" padding="md">
-            <StudyInstructionText
-             lang="zh-CN"
-             variant="bodySmall"
-             tone="default"
-             className="whitespace-pre-line"
-            >
-             {selection.generalPrompt}
-            </StudyInstructionText>
-           </Card>
+           <Separator />
+           <StudyInstructionText
+            lang="zh-CN"
+            variant="bodySmall"
+            tone="default"
+            className="whitespace-pre-line"
+           >
+            {selection.generalPrompt}
+           </StudyInstructionText>
           </Card>
          </TabsContent>
         </Tabs>

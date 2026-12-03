@@ -49,18 +49,22 @@ export function LessonNoteAccessCard({ compact = false }: { compact?: boolean })
   );
  };
 
+ if (note && !linkedNoteQuery.isLoading) {
+  return (
+   <LessonSplitNoteEditor
+    key={note.id}
+    noteId={note.id}
+    fillHeight={compact}
+    defaultReadingContent={defaultReadingContent}
+   />
+  );
+ }
+
  return (
   <Card padding="lg" className={compact ? "h-full min-h-0" : undefined}>
    <div className={compact ? "grid h-full min-h-0 gap-4" : "grid gap-4"}>
     {linkedNoteQuery.isLoading ? (
      <AppLoading variant="section" label="Đang kiểm tra ghi chú của bài" />
-    ) : note ? (
-     <LessonSplitNoteEditor
-      key={note.id}
-      noteId={note.id}
-      fillHeight={compact}
-      defaultReadingContent={defaultReadingContent}
-     />
     ) : (
      <Button
       type="button"

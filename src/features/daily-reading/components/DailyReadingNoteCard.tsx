@@ -144,18 +144,22 @@ export function DailyReadingNoteCard({
   );
  };
 
+ if (note && !linkedNoteQuery.isLoading) {
+  return (
+   <LessonSplitNoteEditor
+    key={note.id}
+    noteId={note.id}
+    fillHeight={compact}
+    defaultReadingContent={defaultReadingContent}
+   />
+  );
+ }
+
  return (
   <Card padding="lg" className={compact ? "h-full min-h-0" : undefined}>
    <div className={compact ? "grid h-full min-h-0 gap-4" : "grid gap-4"}>
     {linkedNoteQuery.isLoading ? (
      <AppLoading variant="section" label="Đang kiểm tra ghi chú của bài đọc..." />
-    ) : note ? (
-     <LessonSplitNoteEditor
-      key={note.id}
-      noteId={note.id}
-      fillHeight={compact}
-      defaultReadingContent={defaultReadingContent}
-     />
     ) : (
      <div className="flex flex-col items-center justify-center gap-4 py-10 text-center">
       <div className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">

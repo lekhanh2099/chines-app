@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Check, Cpu, KeyRound, MoreHorizontal, Pause, Play, Trash2 } from "lucide-react";
+import { ArrowUp, Check, KeyRound, MoreHorizontal, Pause, Play, Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -99,20 +99,15 @@ export default function ApiKeyManagerSection() {
  }
 
  return (
-  <Card variant="section" padding="lg" className="grid gap-4">
+  <section className="grid min-w-0 gap-4">
    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-    <div className="flex max-w-3xl items-start gap-3">
-     <IconTile tone="accent" size="sm">
-      <Cpu aria-hidden="true" />
-     </IconTile>
-     <div className="grid gap-1">
-      <Typography as="h2" variant="sectionTitle" tone="default" weight="bold">
-       {t("apiKeys.title")}
-      </Typography>
-      <Typography as="p" variant="bodySmall" tone="secondary" leading="standard">
-       {t("apiKeys.description")}
-      </Typography>
-     </div>
+    <div className="grid min-w-0 max-w-3xl gap-1">
+     <Typography as="h2" variant="sectionTitle" tone="default" weight="bold">
+      {t("apiKeys.title")}
+     </Typography>
+     <Typography as="p" variant="bodySmall" tone="muted" leading="standard">
+      {t("apiKeys.description")}
+     </Typography>
     </div>
 
     <AddApiKeyDialog />
@@ -158,7 +153,7 @@ export default function ApiKeyManagerSection() {
      </div>
     </div>
    ) : (
-    <div className="divide-y divide-border-default border-y border-border-default">
+    <div className="divide-y divide-border-subtle border-y border-border-subtle">
      {keys.map((key, index) => {
       const isBusy = busyKeyId === key.id;
       const providerOption = API_KEY_PROVIDER_OPTIONS.find(
@@ -314,6 +309,6 @@ export default function ApiKeyManagerSection() {
      </DialogFooter>
     </DialogContent>
    </Dialog>
-  </Card>
+  </section>
  );
 }

@@ -14,6 +14,7 @@ type PanelToggleButtonProps = {
  label: string;
  className?: string;
  size?: z.infer<typeof PanelToggleSizeSchema>;
+ quiet?: boolean;
 };
 
 export function PanelToggleButton({
@@ -22,6 +23,7 @@ export function PanelToggleButton({
  label,
  className,
  size = PanelToggleSizeSchema.enum.sm,
+ quiet = false,
 }: PanelToggleButtonProps) {
  const nextOpen = !open;
  const actionLabel = `${nextOpen ? "Mở" : "Thu gọn"} ${label.toLowerCase()}`;
@@ -30,7 +32,7 @@ export function PanelToggleButton({
  return (
   <Button
    type="button"
-   variant="surfaceCard"
+   variant={quiet ? "ghost" : "surfaceCard"}
    size={size === "sm" ? "icon-xs" : "icon-sm"}
    className={cn("shrink-0", className)}
    aria-label={actionLabel}

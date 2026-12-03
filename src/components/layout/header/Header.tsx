@@ -110,7 +110,7 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
  return (
   <>
    <FocusModeRouteGuard />
-   <header className="nova-shell-header sticky top-0 z-50 flex h-12 w-full max-w-full min-w-0 shrink-0 items-center overflow-hidden border-b border-border-default px-2 sm:h-14 sm:px-5 lg:px-7">
+   <header className="nova-shell-header sticky top-0 z-50 flex h-12 w-full max-w-full min-w-0 shrink-0 items-center overflow-hidden border-b border-border-subtle px-2 sm:h-14 sm:px-5 lg:px-7">
     {isNavPending ? (
      <div
       role="progressbar"
@@ -368,6 +368,7 @@ function HeaderUtilityArea({
         ]}
         aria-label={t("header.quickSettings")}
         className="grid gap-2"
+        layout="fill"
        >
         <TabsContent value="reading" className="grid gap-2">
          {readingSettings ?? quickSettingsExtras}
@@ -376,8 +377,8 @@ function HeaderUtilityArea({
          {listeningSettings}
          {listeningSettings ? null : quickListeningExtras}
         </TabsContent>
-        <TabsContent value="general" className="grid divide-y divide-border-default">
-         <label className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+        <TabsContent value="general" className="grid">
+         <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
           <Typography as="span" variant="bodySmall" className="flex items-center gap-2">
            {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
            {t("header.darkTheme")}
@@ -388,7 +389,7 @@ function HeaderUtilityArea({
            aria-label={t("header.darkTheme")}
           />
          </label>
-         <label className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+         <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
           <Typography as="span" variant="bodySmall" className="flex items-center gap-2">
            <Languages className="size-4" />
            {t("header.pageLookup")}
@@ -399,7 +400,7 @@ function HeaderUtilityArea({
            aria-label={t("header.pageLookup")}
           />
          </label>
-         <label className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+         <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
           <Typography as="span" variant="bodySmall" className="flex items-center gap-2">
            <LockKeyhole className="size-4" />
            {t("header.focusMode")}
@@ -419,7 +420,9 @@ function HeaderUtilityArea({
        <Separator />
        <BasePopover.Close
         nativeButton={false}
-        render={<Button asChild variant="menu" size="menu" align="start" className="w-full" />}
+        render={
+         <Button asChild variant="menu" size="quickSettings" align="start" className="w-full" />
+        }
        >
         <Link href="/settings?section=app">
          <Settings />

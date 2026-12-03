@@ -20,8 +20,6 @@ import { Button } from "@/components/ui/actions/button";
 import { NoteLibraryMetadataDialog } from "@/features/notes/components/NoteLibraryMetadataDialog";
 import { SaveStatusBadge } from "./NoteEditorSaveStatusBadge";
 
-const noteEditorActionButtonClassName = "shrink-0 rounded-full";
-
 /** Inline note editor actions rendered into the desktop header slot. */
 export function NoteEditorDesktopActions({
  note,
@@ -64,31 +62,31 @@ export function NoteEditorDesktopActions({
  const pdfLabel = isPdfView ? t("pdf.close") : t("pdf.open");
 
  return (
-  <div className="hidden min-w-max items-center gap-2 xl:flex">
+  <div className="hidden min-w-max items-center gap-1 xl:flex">
    <SaveStatusBadge status={displaySaveStatus} onRetry={handleRetrySave} />
    {/* The text editor is hidden behind a PDF-only view, so are its controls. */}
    {isPdfView && !isSplitView ? null : (
     <>
      <Button
       type="button"
-      variant={!isReadOnlyMode ? "active" : "outline"}
-      size="icon-sm"
+      variant="navigationRail"
+      size="icon-toolbar"
+      aria-pressed={!isReadOnlyMode}
       onClick={() => setReadOnlyOverride(!isReadOnlyMode)}
       title={editModeLabel}
       aria-label={editModeLabel}
-      className={noteEditorActionButtonClassName}
      >
       {isReadOnlyMode ? <Eye /> : <Pencil />}
      </Button>
      {!isReadOnlyMode ? (
       <Button
        type="button"
-       variant={isToolbarVisible ? "active" : "outline"}
-       size="icon-sm"
+       variant="navigationRail"
+       size="icon-toolbar"
+       aria-pressed={isToolbarVisible}
        onClick={() => setIsToolbarVisible((current) => !current)}
        title={toolbarLabel}
        aria-label={toolbarLabel}
-       className={noteEditorActionButtonClassName}
       >
        {isToolbarVisible ? <PanelTopClose /> : <PanelTopOpen />}
       </Button>
@@ -97,32 +95,31 @@ export function NoteEditorDesktopActions({
    )}
    <Button
     type="button"
-    variant={isPdfView ? "active" : "outline"}
-    size="icon-sm"
+    variant="navigationRail"
+    size="icon-toolbar"
     aria-pressed={isPdfView}
     onClick={handleTogglePdfView}
     title={pdfLabel}
     aria-label={pdfLabel}
-    className={noteEditorActionButtonClassName}
    >
     <FileText />
    </Button>
    <Button
     type="button"
-    variant={isSplitView ? "active" : "outline"}
-    size="icon-sm"
+    variant="navigationRail"
+    size="icon-toolbar"
+    aria-pressed={isSplitView}
     disabled={isImporting}
     onClick={handleToggleSplitView}
     title={splitTitle}
     aria-label={splitLabel}
-    className={noteEditorActionButtonClassName}
    >
     {isSplitView ? <PanelLeftClose /> : <PanelLeft />}
    </Button>
    <Button
     type="button"
-    variant="outline"
-    size="icon-sm"
+    variant="ghost"
+    size="icon-toolbar"
     disabled={isImporting}
     onClick={() => importInputRef.current?.click()}
     title={t("import")}
@@ -133,8 +130,8 @@ export function NoteEditorDesktopActions({
    </Button>
    <Button
     type="button"
-    variant="outline"
-    size="icon-sm"
+    variant="ghost"
+    size="icon-toolbar"
     onClick={handleExport}
     title={t("export")}
     aria-label={t("export")}
@@ -145,8 +142,8 @@ export function NoteEditorDesktopActions({
    <NoteLibraryMetadataDialog note={note} />
    <Button
     type="button"
-    variant="outline"
-    size="icon-sm"
+    variant="ghost"
+    size="icon-toolbar"
     title={t("delete")}
     aria-label={t("delete")}
     className="shrink-0"

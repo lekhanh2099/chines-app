@@ -1,7 +1,6 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { Eye, Type, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
 
@@ -90,15 +89,17 @@ export function LessonReadingSettings({
     className,
    )}
   >
-   <Card variant="section" padding="lg" className="grid gap-5">
-    <SettingsGroup icon={Type} label="Kiểu chữ">
-     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+   <div className="grid min-w-0 gap-4">
+    <SettingsGroup label="Kiểu chữ">
+     <div className="grid grid-cols-2 gap-1.5">
       {fontOptions.map((option) => {
        const active = displayMode.hanziFont === option.value;
        return (
         <Button
          key={option.value}
-         variant={active ? "active" : "surfaceCard"}
+         variant={active ? "segmentedActive" : "ghost"}
+         align="start"
+         wrap="normal"
          size="touch"
          aria-pressed={active}
          onClick={() => onChange({ hanziFont: option.value })}
@@ -106,7 +107,7 @@ export function LessonReadingSettings({
          <HanziFontPreview as="span" font={option.value} leading="none">
           文
          </HanziFontPreview>
-         <StudyInstructionText as="span" clamp="one">
+         <StudyInstructionText as="span" variant="bodySmall">
           {option.label}
          </StudyInstructionText>
         </Button>
@@ -117,7 +118,7 @@ export function LessonReadingSettings({
 
     <Separator />
 
-    <SettingsGroup icon={Type} label="Cỡ chữ">
+    <SettingsGroup label="Cỡ chữ">
      <SegmentedControl<HanziReaderSize>
       value={displayMode.hanziSize}
       items={sizeOptions.map((option) => ({
@@ -126,13 +127,14 @@ export function LessonReadingSettings({
       }))}
       onChange={(hanziSize) => onChange({ hanziSize })}
       density="touch"
+      layout="wrap"
       aria-label="Cỡ chữ Hán"
      />
     </SettingsGroup>
 
     <Separator />
 
-    <SettingsGroup icon={Eye} label="Cách mở nội dung">
+    <SettingsGroup label={t("revealMode")}>
      <SegmentedControl<LessonDisplayMode["revealMode"]>
       value={displayMode.revealMode}
       items={revealOptions.map((option) => ({
@@ -141,7 +143,8 @@ export function LessonReadingSettings({
       }))}
       onChange={(revealMode) => onChange({ revealMode })}
       density="touch"
-      aria-label="Cách mở nội dung"
+      layout="wrap"
+      aria-label={t("revealMode")}
      />
      {displayMode.revealMode === "tap" ? (
       <StudyInstructionText variant="caption" tone="muted" weight="medium" leading="relaxed">
@@ -153,8 +156,8 @@ export function LessonReadingSettings({
 
     <Separator />
 
-    <SettingsGroup icon={Eye} label="Hiển thị">
-     <div className="divide-y divide-border-default">
+    <SettingsGroup label="Hiển thị">
+     <div className="divide-y divide-border-subtle">
       {visibilityOptions.map((option) => {
        const active = displayMode[option.key];
        const disabled =
@@ -162,12 +165,15 @@ export function LessonReadingSettings({
         (option.key === "showPinyin" || option.key === "showMeaning");
 
        return (
-        <div key={option.key} className="flex min-h-14 items-center justify-between gap-4 py-2.5">
+        <div
+         key={option.key}
+         className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-2.5"
+        >
          <div className="grid min-w-0 gap-0.5">
           <Typography as="p" variant="label" tone="default" weight="bold">
            {option.label}
           </Typography>
-          <Typography as="p" variant="caption" tone="muted">
+          <Typography as="p" variant="bodySmall" tone="muted">
            {disabled ? "Được điều khiển bằng chế độ Bấm để mở." : option.description}
           </Typography>
          </div>
@@ -180,12 +186,12 @@ export function LessonReadingSettings({
         </div>
        );
       })}
-      <div className="flex min-h-14 items-center justify-between gap-4 py-2.5">
+      <div className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-2.5">
        <div className="grid min-w-0 gap-0.5">
         <Typography as="p" variant="label" tone="default" weight="bold">
          {t("autoPinyin")}
         </Typography>
-        <Typography as="p" variant="caption" tone="muted">
+        <Typography as="p" variant="bodySmall" tone="muted">
          {t("autoPinyinDescription")}
         </Typography>
        </div>
@@ -197,7 +203,7 @@ export function LessonReadingSettings({
       </div>
      </div>
     </SettingsGroup>
-   </Card>
+   </div>
 
    <ReadingSettingsPreview displayMode={displayMode} />
   </div>
@@ -206,10 +212,10 @@ export function LessonReadingSettings({
 
 function ReadingSettingsPreview({ displayMode }: { displayMode: LessonDisplayMode }) {
  return (
-  <Card variant="section" padding="lg" className="grid gap-5 md:sticky md:top-4">
+  <Card variant="default" padding="md" className="grid min-w-0 gap-4 md:sticky md:top-4">
    <div className="flex items-start justify-between gap-3">
     <div className="grid gap-1">
-     <Typography as="h3" variant="sectionTitle" tone="default" weight="black">
+     <Typography as="h3" variant="sectionTitle" tone="default" weight="bold">
       Xem trước
      </Typography>
      <Typography as="p" variant="bodySmall" tone="muted">
@@ -274,23 +280,12 @@ function ReadingSettingsPreview({ displayMode }: { displayMode: LessonDisplayMod
  );
 }
 
-function SettingsGroup({
- icon: Icon,
- label,
- children,
-}: {
- icon: LucideIcon;
- label: string;
- children: ReactNode;
-}) {
+function SettingsGroup({ label, children }: { label: string; children: ReactNode }) {
  return (
   <section className="grid gap-3">
-   <div className="flex items-center gap-2">
-    <Icon aria-hidden="true" className="size-4 text-text-muted" />
-    <Typography as="h3" variant="cardTitle" tone="muted" weight="black" transform="uppercase">
-     {label}
-    </Typography>
-   </div>
+   <Typography as="h3" variant="label" weight="semibold">
+    {label}
+   </Typography>
    {children}
   </section>
  );

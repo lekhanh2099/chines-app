@@ -80,6 +80,7 @@
    "focus": "Focus",
    "shadowing": "Shadowing",
    "autoPinyin": "Auto-detect pinyin",
+   "revealMode": "Content reveal",
    "autoPinyinDescription": "Use aligned source pinyin first; the app analyzes any remaining text in context."
   },
   "outline": {

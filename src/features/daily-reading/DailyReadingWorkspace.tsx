@@ -411,7 +411,7 @@ export function DailyReadingWorkspace({
       value={activeTab}
       items={dailyTabs.map((tab) => ({ key: tab.id, label: tab.label }))}
       onValueChange={(tab) => setQuery({ document: resource.document.id, tab })}
-      listClassName="hanzihome-liquid-toolbar flex sticky top-0 z-30"
+      listClassName="sticky top-0 z-30 bg-background"
       aria-label={t("tabs.aria")}
      >
       <TabsContent value={activeTab} className="grid gap-3 pt-3">

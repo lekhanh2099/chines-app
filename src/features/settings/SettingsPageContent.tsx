@@ -1,15 +1,7 @@
 "use client";
 
 import { useSelector } from "@tanstack/react-store";
-import {
- Bot,
- Languages,
- PlugZap,
- Settings2,
- ShieldCheck,
- SlidersHorizontal,
- Volume2,
-} from "lucide-react";
+import { PlugZap, ShieldCheck, Volume2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -17,7 +9,6 @@ import { z } from "zod";
 
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { ActionCard } from "@/components/ui/actions/action-card";
-import { Card } from "@/components/ui/layout/card";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Label } from "@/components/ui/forms/label";
 import { PageHeader } from "@/components/ui/layout/page-header";
@@ -91,22 +82,22 @@ export function SettingsPageContent({
 
  return (
   <PageContainer>
-   <div className="grid w-full min-w-0 gap-4">
-    <PageHeader title={t("title")} description={t("description")} />
+   <div className="grid w-full min-w-0 gap-3">
+    <PageHeader title={t("title")} density="compact" />
 
     <Tabs<z.infer<typeof SettingsSectionSchema>>
-     className="min-w-0"
+     className="w-full min-w-0"
+     layout="wrap"
      value={section}
      items={[
-      { key: SettingsSectionSchema.enum.app, label: t("tabs.app"), icon: Settings2 },
-      { key: SettingsSectionSchema.enum.reading, label: t("tabs.reading"), icon: Languages },
-      { key: SettingsSectionSchema.enum.ai, label: t("tabs.ai"), icon: Bot },
+      { key: SettingsSectionSchema.enum.app, label: t("tabs.app") },
+      { key: SettingsSectionSchema.enum.reading, label: t("tabs.reading") },
+      { key: SettingsSectionSchema.enum.ai, label: t("tabs.ai") },
       ...(canManageContent
        ? [
           {
            key: SettingsSectionSchema.enum.management,
            label: t("tabs.management"),
-           icon: SlidersHorizontal,
           },
          ]
        : []),
@@ -119,10 +110,11 @@ export function SettingsPageContent({
       router.push(href, { scroll: false });
      }}
     >
-     <TabsContent active={section === SettingsSectionSchema.enum.app} className="grid gap-4 pt-3">
+     <TabsContent active={section === SettingsSectionSchema.enum.app} className="grid gap-6 pt-5">
       <AppearanceSettingsSection />
+      <Separator />
 
-      <Card variant="section" padding="lg" className="grid gap-3">
+      <section className="grid gap-2">
        <SectionHeading
         title={t("learningBehavior.title")}
         description={t("learningBehavior.description")}
@@ -161,16 +153,17 @@ export function SettingsPageContent({
          tone="warning"
         />
        </div>
-      </Card>
+      </section>
      </TabsContent>
 
      <TabsContent
       active={section === SettingsSectionSchema.enum.reading}
-      className="grid gap-4 pt-4"
+      className="grid gap-6 pt-5"
      >
       {readingSettings}
+      <Separator />
 
-      <ActionCard padding="lg" asChild className="grid gap-3">
+      <ActionCard padding="md" asChild className="grid gap-3">
        <Link
         href="/tts"
         prefetch={false}
@@ -200,13 +193,16 @@ export function SettingsPageContent({
       </ActionCard>
      </TabsContent>
 
-     <TabsContent active={section === SettingsSectionSchema.enum.ai} className="pt-3">
+     <TabsContent active={section === SettingsSectionSchema.enum.ai} className="grid gap-6 pt-5">
       <AiSettingsWorkspace panelValue={aiPanelValue} dailyReadingSettings={dailyReadingSettings} />
      </TabsContent>
 
      {canManageContent ? (
-      <TabsContent active={section === SettingsSectionSchema.enum.management} className="pt-3">
-       <Card variant="section" padding="lg" className="grid gap-4">
+      <TabsContent
+       active={section === SettingsSectionSchema.enum.management}
+       className="grid gap-6 pt-5"
+      >
+       <section className="grid gap-3">
         <SectionHeading title={t("management.title")} description={t("management.description")} />
 
         <div className="grid gap-3 lg:grid-cols-2">
@@ -252,7 +248,7 @@ export function SettingsPageContent({
           </Link>
          </ActionCard>
         </div>
-       </Card>
+       </section>
       </TabsContent>
      ) : null}
     </Tabs>
@@ -267,7 +263,7 @@ function SectionHeading({ title, description }: { title: string; description: st
    <Typography as="h2" variant="sectionTitle" tone="default" weight="bold">
     {title}
    </Typography>
-   <Typography as="p" tone="secondary" leading="standard">
+   <Typography as="p" variant="bodySmall" tone="muted" leading="standard">
     {description}
    </Typography>
   </div>
@@ -292,7 +288,7 @@ function SettingsToggleRow({
  const descriptionId = `${id}-description`;
 
  return (
-  <div className="flex min-w-0 items-center justify-between gap-4 py-3">
+  <div className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-2.5">
    <div className="grid min-w-0 gap-1">
     <Label htmlFor={id} variant="label" tone="default" weight="bold">
      {label}

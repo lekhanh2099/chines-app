@@ -281,9 +281,9 @@ function ReaderDocumentStudyContent({
 
  if (focusMode) {
   return (
-   <div className="mx-auto grid min-w-0 max-w-5xl gap-3">
+   <div className="grid min-w-0 gap-3">
     {readerSurface}
-    {completionControl}
+    <div className="mx-auto w-full max-w-5xl">{completionControl}</div>
     {selection.popover}
     {pronunciation.popover}
    </div>

@@ -444,7 +444,7 @@ export function YoutubeShadowingWorkspace() {
  if (!videoId) {
   return (
    <PageContainer>
-    <div className="grid min-w-0 gap-5">
+    <div className="grid min-w-0 gap-4">
      <div className="flex min-w-0 items-start gap-3 border-b border-border-default pb-4">
       <IconTile tone="accent" size="md">
        <AudioLines aria-hidden="true" />
@@ -492,7 +492,7 @@ export function YoutubeShadowingWorkspace() {
        </li>
       </ul>
      </Card>
-     <Card variant="section" padding="md" className="grid gap-2">
+     <section className="grid gap-2">
       <Typography as="h2" variant="sectionTitle">
        {t("progress.title")}
       </Typography>
@@ -515,7 +515,7 @@ export function YoutubeShadowingWorkspace() {
         {t("progress.empty")}
        </Typography>
       )}
-     </Card>
+     </section>
     </div>
    </PageContainer>
   );

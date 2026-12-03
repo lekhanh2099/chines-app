@@ -137,8 +137,8 @@ export function NoteLibraryMetadataDialog({
    {!hideTrigger ? (
     <DialogTrigger asChild>
      <Button
-      variant={compact ? "menu" : "outline"}
-      size={compact ? "menu" : "icon-sm"}
+      variant={compact ? "menu" : "ghost"}
+      size={compact ? "menu" : "icon-toolbar"}
       aria-label={t("metadata.trigger")}
       title={t("metadata.trigger")}
       onClick={() => resetFields(note)}

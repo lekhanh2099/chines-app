@@ -15,9 +15,9 @@ export function ComparisonGroup({ title, rows }: { title: string; rows: Comparis
    >
     {title}
    </Typography>
-   <div className="grid gap-2">
+   <div className="grid divide-y divide-border-default/70">
     {rows.map((row) => (
-     <div key={row.key} className="rounded-xl border border-border-default bg-bg-primary p-3">
+     <div key={row.key} className="grid gap-1 py-2 first:pt-0 last:pb-0">
       <StudyInstructionText tone="default" weight="black">
        {row.title}
       </StudyInstructionText>

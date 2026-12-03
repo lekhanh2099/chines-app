@@ -9,6 +9,7 @@ import { Typography } from "@/components/ui/display/typography";
 import { Input } from "@/components/ui/forms/input";
 import { Textarea } from "@/components/ui/forms/textarea";
 import { Card } from "@/components/ui/layout/card";
+import { Separator } from "@/components/ui/layout/separator";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import { stripInlineExamTags } from "../model/exam-hub-data";
 import {
@@ -151,6 +152,7 @@ export function TranslationSentenceCard({
 
    {isRevealed ? (
     <div className="grid min-w-0 gap-2.5">
+     <Separator />
      {check !== null && !isQuickReview ? (
       <div
        className={
@@ -173,7 +175,7 @@ export function TranslationSentenceCard({
       </div>
      ) : null}
 
-     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/60 p-3">
+     <div className="grid min-w-0 gap-1.5">
       <Typography as="div" variant="caption" tone="success" weight="semibold">
        {t("translation.answerLabel")}
       </Typography>
@@ -190,7 +192,7 @@ export function TranslationSentenceCard({
      </div>
 
      {item.teacherModelZh.length > 0 ? (
-      <div className="grid min-w-0 gap-1.5 rounded-lg border border-purple/20 bg-purple-subtle/35 p-3">
+      <div className="grid min-w-0 gap-1.5">
        <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-purple-text">
          <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
@@ -205,7 +207,7 @@ export function TranslationSentenceCard({
      ) : null}
 
      {item.altAnswer.length > 0 ? (
-      <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/40 p-2.5">
+      <div className="grid min-w-0 gap-1">
        <Typography as="div" variant="caption" tone="muted" weight="semibold">
         {t("translation.altAnswerLabel")}
        </Typography>
@@ -214,7 +216,7 @@ export function TranslationSentenceCard({
      ) : null}
 
      {showExplanations && item.notes.length > 0 ? (
-      <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/40 p-3">
+      <div className="grid min-w-0 gap-1">
        <Typography as="div" variant="caption" tone="muted" weight="semibold">
         {t("translation.explanationLabel")}
        </Typography>
@@ -325,7 +327,7 @@ export function TranslationParagraphCard({
     </div>
    ) : null}
 
-   <div className="min-w-0 rounded-lg border border-border-default bg-surface-muted/40 p-3">
+   <div className="min-w-0">
     <ExamHighlightedText text={para.promptVi} />
    </div>
 
@@ -363,7 +365,8 @@ export function TranslationParagraphCard({
 
    {isRevealed ? (
     <div className="grid min-w-0 gap-2.5">
-     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/60 p-3">
+     <Separator />
+     <div className="grid min-w-0 gap-1.5">
       <Typography as="div" variant="caption" tone="success" weight="semibold">
        {t("translation.answerLabel")}
       </Typography>
@@ -371,7 +374,7 @@ export function TranslationParagraphCard({
      </div>
 
      {showExplanations && para.notes.length > 0 ? (
-      <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/40 p-3">
+      <div className="grid min-w-0 gap-1">
        <Typography as="div" variant="caption" tone="muted" weight="semibold">
         {t("translation.explanationLabel")}
        </Typography>

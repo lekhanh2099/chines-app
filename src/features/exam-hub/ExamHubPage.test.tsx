@@ -89,7 +89,8 @@ describe("ExamHubPage and panels", () => {
 
   expect(withExplanations).toContain(messages.ExamHub.translation.teacherModelLabel);
   expect(withExplanations).toContain(messages.ExamHub.translation.explanationLabel);
-  expect(withExplanations).toContain("bg-purple-subtle");
+  expect(withExplanations).toContain("text-purple-text");
+  expect(withExplanations).not.toContain("bg-purple-subtle");
   expect(withExplanations).toContain("bg-success-subtle");
 
   const withoutExplanations = decodeHtmlEntities(

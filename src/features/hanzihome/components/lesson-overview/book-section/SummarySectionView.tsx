@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/layout/card";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { Section } from "@/features/hanzihome/schemas/hanyu-lesson.types";
 
@@ -43,10 +44,7 @@ export function SummarySectionView({
  return (
   <div className="grid gap-3">
    {groups.map((group) => (
-    <div
-     key={group.id}
-     className="grid gap-2 rounded-xl border border-border-default bg-bg-card p-3"
-    >
+    <Card key={group.id} variant="section" padding="md" className="grid gap-2">
      <StudyInstructionText
       variant="overline"
       tone="muted"
@@ -56,12 +54,9 @@ export function SummarySectionView({
      >
       {group.title}
      </StudyInstructionText>
-     <div className="grid gap-2">
+     <div className="grid divide-y divide-border-default/70">
       {group.items.map((item) => (
-       <div
-        key={item.id}
-        className="rounded-lg border border-border-default bg-bg-subtle px-3 py-2 grid gap-1"
-       >
+       <div key={item.id} className="grid gap-1 py-2 first:pt-0 last:pb-0">
         <StudyInstructionText tone="default" weight="black">
          {item.label}
         </StudyInstructionText>
@@ -73,7 +68,7 @@ export function SummarySectionView({
        </div>
       ))}
      </div>
-    </div>
+    </Card>
    ))}
 
    {comparisonItems.map((item, index) => (

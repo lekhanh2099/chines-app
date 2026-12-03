@@ -10,7 +10,6 @@ import { Label } from "@/components/ui/forms/label";
 import { OptionSelect } from "@/components/ui/forms/option-select";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { Switch } from "@/components/ui/forms/switch";
-import { Card } from "@/components/ui/layout/card";
 import type { IOption } from "@/types/option";
 import { type ExamStudyMode, ExamStudyModeSchema } from "../model/exam-hub.schema";
 
@@ -56,14 +55,14 @@ export function ExamStudyToolbar({
   (source !== undefined && source !== "all");
 
  return (
-  <Card variant="subtle" padding="sm" className="grid min-w-0 gap-2.5">
+  <div className="grid min-w-0 gap-2">
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2.5">
     <div className="flex min-w-0 flex-wrap items-center gap-3">
      {onStartPractice ? (
       <Button
        type="button"
        variant="default"
-       size="compact"
+       size="toolbar"
        disabled={shownCount === 0}
        onClick={onStartPractice}
       >
@@ -75,6 +74,7 @@ export function ExamStudyToolbar({
      <div className="min-w-0">
       <SegmentedControl
        aria-label={t("modes.ariaLabel")}
+       density="toolbar"
        value={mode}
        onChange={onModeChange}
        items={[
@@ -111,7 +111,7 @@ export function ExamStudyToolbar({
       {t("filters.resultCount", { shown: shownCount, total: totalCount })}
      </Typography>
      {hasActiveFilter ? (
-      <Button type="button" variant="ghost" size="compact" onClick={onResetFilters}>
+      <Button type="button" variant="ghost" size="toolbar" onClick={onResetFilters}>
        <RotateCcw aria-hidden="true" />
        <span>{t("filters.resetFilters")}</span>
       </Button>
@@ -149,8 +149,6 @@ export function ExamStudyToolbar({
      />
      <Input
       type="search"
-      density="compact"
-      surface="card"
       adornment="start"
       aria-label={t("filters.searchLabel")}
       placeholder={t("filters.searchPlaceholder")}
@@ -159,6 +157,6 @@ export function ExamStudyToolbar({
      />
     </div>
    </div>
-  </Card>
+  </div>
  );
 }

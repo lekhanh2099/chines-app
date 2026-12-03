@@ -23,7 +23,7 @@ export function SkillsHubPage() {
 
  return (
   <PageContainer>
-   <div className="grid min-w-0 gap-5 sm:gap-7">
+   <div className="grid min-w-0 gap-4">
     <div className="flex min-w-0 items-start gap-3 border-b border-border-default pb-4">
      <IconTile tone="accent" size="md">
       <Headphones aria-hidden="true" />
@@ -58,27 +58,20 @@ export function SkillsHubPage() {
       {otherSections.map((section) => {
        const SectionIcon = section.icon;
        return (
-        <Card key={section.id} variant="interactive" padding="lg" asChild>
-         <Link href={section.href} prefetch={false} className="grid min-w-0 gap-3">
-          <div className="flex min-w-0 items-start gap-3">
-           <IconTile tone={section.tone} size="md">
-            <SectionIcon aria-hidden="true" />
-           </IconTile>
-           <div className="grid min-w-0 flex-1 gap-1">
-            <Typography as="h2" variant="cardTitle">
-             {tShell(`navigation.items.${section.id}`)}
-            </Typography>
-            <Typography as="p" variant="bodySmall" tone="secondary" clamp="two">
-             {t(`sections.${section.id}.description`)}
-            </Typography>
-           </div>
-          </div>
-          <div className="flex items-center justify-end gap-1">
-           <Typography as="span" variant="label" tone="accent">
-            {t(`sections.${section.id}.action`)}
+        <Card key={section.id} variant="interactive" padding="md" asChild>
+         <Link href={section.href} prefetch={false} className="flex min-w-0 items-center gap-3">
+          <IconTile tone={section.tone} size="md">
+           <SectionIcon aria-hidden="true" />
+          </IconTile>
+          <div className="grid min-w-0 flex-1 gap-1">
+           <Typography as="h2" variant="cardTitle">
+            {tShell(`navigation.items.${section.id}`)}
            </Typography>
-           <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-accent-text" />
+           <Typography as="p" variant="bodySmall" tone="secondary" clamp="two">
+            {t(`sections.${section.id}.description`)}
+           </Typography>
           </div>
+          <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-accent-text" />
          </Link>
         </Card>
        );

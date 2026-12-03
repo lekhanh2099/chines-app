@@ -9,9 +9,8 @@ import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
 import { usePrefetchNote } from "@/features/notes/hooks/useNotesList";
-import { useNotePdfCoverUrl } from "@/features/notes/pdf/useNotePdfLibrary";
+import { useNotePdfCoverImage } from "@/features/notes/pdf/useNotePdfLibrary";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import type { NotePdfAttachment } from "@/services/notes/note-pdf.service";
 import type { NoteFolder, NoteListItem } from "@/services/notes/notes.service";
 
@@ -49,7 +48,7 @@ export function NoteGridCard({
     asChild
     variant="interactive"
     padding="none"
-    className="relative block aspect-[3/4] overflow-hidden"
+    className="relative block aspect-[4/3] overflow-hidden"
    >
     <Link
      href={`/notes/${note.id}`}
@@ -85,56 +84,37 @@ export function NoteGridCard({
 /** Page 1 of the note's PDF, or a PDF placeholder until this device has drawn it. */
 export function NotePdfCover({ attachment }: { attachment: NotePdfAttachment }) {
  const t = useTranslations("Notes.grid");
- const url = useNotePdfCoverUrl(attachment);
+ const { hasCover, imageRef } = useNotePdfCoverImage(attachment);
 
  return (
   <>
-   {url ? (
+   {hasCover ? (
     // oxlint-disable-next-line next/no-img-element -- local object URL of a cover drawn on this device
     <img
-     src={url}
+     ref={imageRef}
      alt=""
      className="size-full bg-surface object-cover object-top"
      draggable={false}
     />
    ) : (
-    <div className="grid size-full place-content-center justify-items-center gap-2 bg-bg-subtle p-4 text-center">
-     <IconTile tone="neutral" size="lg">
-      <FileText />
-     </IconTile>
-     <Typography as="span" variant="caption" tone="muted" clamp="three">
-      {attachment.file_name}
-     </Typography>
+    <div className="grid size-full place-items-center bg-surface-muted">
+     <FileText aria-hidden="true" className="size-7 text-foreground-muted" />
     </div>
    )}
-   <Badge variant="danger" size="sm" casing="natural" className="absolute bottom-2 left-2">
+   <Badge size="sm" casing="natural" className="absolute bottom-2 left-2">
     {t("pdfPages", { count: attachment.page_count })}
    </Badge>
   </>
  );
 }
 
-/** A notebook cover for a text note, coloured by its kind: lesson green, quick amber, regular blue. */
+/** Text notes share a neutral cover and use the icon to distinguish their kind. */
 export function NoteNotebookCover({ context }: { context: NoteContext }) {
  const tile: ComponentProps<typeof IconTile>["tone"] =
   context.kind === "lesson" ? "success" : context.kind === "quick" ? "warning" : "accent";
- const surface =
-  context.kind === "lesson"
-   ? "bg-success-subtle"
-   : context.kind === "quick"
-     ? "bg-warning-subtle"
-     : "bg-accent-subtle";
- const spine =
-  context.kind === "lesson"
-   ? "bg-info/40"
-   : context.kind === "quick"
-     ? "bg-warning/50"
-     : "bg-accent/40";
-
  return (
-  <div className={cn("relative grid size-full content-between p-4 ps-6", surface)}>
-   <span aria-hidden="true" className={cn("absolute inset-y-0 start-0 w-2.5", spine)} />
-   <IconTile tone={tile} size="md">
+  <div className="grid size-full content-between gap-2 p-3">
+   <IconTile tone={tile} size="sm">
     {context.kind === "lesson" ? (
      <BookOpen />
     ) : context.kind === "quick" ? (
@@ -143,14 +123,9 @@ export function NoteNotebookCover({ context }: { context: NoteContext }) {
      <NotebookPen />
     )}
    </IconTile>
-   <div className="grid gap-0.5">
-    <Typography as="span" variant="label" weight="bold" clamp="one">
-     {context.title}
-    </Typography>
-    <Typography as="span" variant="caption" tone="muted" clamp="two">
-     {context.subtitle}
-    </Typography>
-   </div>
+   <Typography as="span" variant="caption" tone="muted" clamp="one">
+    {context.title}
+   </Typography>
   </div>
  );
 }

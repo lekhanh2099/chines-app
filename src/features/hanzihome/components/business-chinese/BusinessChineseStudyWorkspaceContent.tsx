@@ -262,7 +262,6 @@ export function BusinessChineseStudyWorkspaceContent({
         itemMenu={tabSectionMenu}
         aria-label={t("tabsLabel")}
         className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-2 overflow-hidden"
-        listClassName="hanzihome-liquid-toolbar flex"
        >
         <TabsContent
          value={activeView}

@@ -145,12 +145,12 @@ export function NotePdfToolbar({
  return (
   <div
    ref={barRef}
-   className="@container flex min-h-12 min-w-0 items-center gap-1 border-b border-border bg-surface px-1.5 py-1 sm:px-2"
+   className="@container flex min-h-12 min-w-0 items-center gap-1 border-b border-border-subtle bg-background px-1.5 py-1 sm:px-2"
   >
    <div className="flex shrink-0 items-center gap-1">
     <Button
      type="button"
-     variant={sidebarOpen ? "active" : "ghost"}
+     variant="navigationRail"
      size="icon-toolbar"
      aria-label={t("pages")}
      aria-pressed={sidebarOpen}
@@ -182,7 +182,8 @@ export function NotePdfToolbar({
       aria-label={t("goToPage")}
       inputMode="numeric"
       enterKeyHint="go"
-      className="min-w-11 text-center"
+      density="compact"
+      className="min-w-9 text-center"
       // Wide enough for the largest page number (e.g. "297").
       style={{ inlineSize: `calc(${String(pageCount).length}ch + 1.5rem + 2px)` }}
       value={pageDraft}
@@ -212,7 +213,7 @@ export function NotePdfToolbar({
      <Button
       type="button"
       size="icon-toolbar"
-      variant={drawingTool === null ? "active" : "ghost"}
+      variant="navigationRail"
       aria-label={reader("pan")}
       aria-pressed={drawingTool === null}
       onClick={() => chooseTool(null)}
@@ -223,7 +224,7 @@ export function NotePdfToolbar({
       ref={penRef}
       type="button"
       size="icon-toolbar"
-      variant={drawingTool === "pen" ? "active" : "ghost"}
+      variant="navigationRail"
       aria-label={reader("pen")}
       aria-pressed={drawingTool === "pen"}
       disabled={!canEdit}
@@ -235,7 +236,7 @@ export function NotePdfToolbar({
       ref={highlighterRef}
       type="button"
       size="icon-toolbar"
-      variant={drawingTool === "highlighter" ? "active" : "ghost"}
+      variant="navigationRail"
       aria-label={reader("highlighter")}
       aria-pressed={drawingTool === "highlighter"}
       disabled={!canEdit}
@@ -247,7 +248,7 @@ export function NotePdfToolbar({
       ref={brushRef}
       type="button"
       size="icon-toolbar"
-      variant={drawingTool === "brush" ? "active" : "ghost"}
+      variant="navigationRail"
       aria-label={reader("brush")}
       aria-pressed={drawingTool === "brush"}
       disabled={!canEdit}
@@ -259,7 +260,7 @@ export function NotePdfToolbar({
       ref={eraserRef}
       type="button"
       size="icon-toolbar"
-      variant={drawingTool === "eraser" ? "active" : "ghost"}
+      variant="navigationRail"
       aria-label={reader("eraser")}
       aria-pressed={drawingTool === "eraser"}
       disabled={!canEdit}
@@ -289,7 +290,7 @@ export function NotePdfToolbar({
       </>
      ) : null}
 
-     <span className="h-6 w-px bg-border" aria-hidden="true" />
+     <span className="h-6 w-px bg-border-subtle" aria-hidden="true" />
      <Button
       type="button"
       size="icon-toolbar"

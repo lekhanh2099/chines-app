@@ -5,10 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/display/badge";
-import {
- SegmentedControl,
- type SegmentedControlSurface,
-} from "@/components/ui/forms/segmented-control";
+import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 
 export type HanziHomeStudyTab<T extends string> = {
  key: T;
@@ -24,7 +21,6 @@ type HanziHomeStudyTabsProps<T extends string> = {
  items: readonly HanziHomeStudyTab<T>[];
  onChange: (value: T) => void;
  compact?: boolean;
- surface?: SegmentedControlSurface;
  className?: string;
 };
 
@@ -33,7 +29,6 @@ export function HanziHomeStudyTabs<T extends string>({
  items,
  onChange,
  compact = false,
- surface = "subtle",
  className,
 }: HanziHomeStudyTabsProps<T>) {
  const tModules = useTranslations("Shell.studyModules");
@@ -50,7 +45,6 @@ export function HanziHomeStudyTabs<T extends string>({
    }))}
    onChange={onChange}
    density={compact ? "toolbar" : "touch"}
-   surface={surface}
    aria-label={tModules("aria")}
    className={className}
   />

@@ -97,7 +97,7 @@
 }
 
 @utility ui-btn-outline {
- @apply border-border-default bg-surface text-foreground hover:border-border-strong hover:bg-surface-muted aria-expanded:bg-surface-muted aria-expanded:text-foreground;
+ @apply border-border-default bg-transparent text-foreground hover:border-border-strong hover:bg-surface-muted aria-expanded:bg-surface-muted aria-expanded:text-foreground;
 }
 
 @utility ui-btn-compact {
@@ -227,6 +227,7 @@
  --theme-foreground-muted: oklch(0.46 0.038 263);
  --theme-foreground-subtle: oklch(0.59 0.035 261);
  --theme-border: oklch(0.875 0.029 258);
+ --theme-border-subtle: oklch(0.922 0.015 258);
  --theme-border-strong: oklch(0.73 0.055 258);
  --theme-primary: oklch(0.565 0.205 258);
  --theme-primary-hover: oklch(0.505 0.225 258);
@@ -361,18 +362,19 @@
 .dark {
  color-scheme: dark;
  --theme-background: oklch(0.17 0.035 264);
- --theme-surface: oklch(0.215 0.04 264);
- --theme-surface-raised: oklch(0.245 0.044 264);
- --theme-surface-muted: oklch(0.275 0.047 264);
- --theme-surface-hover: oklch(0.315 0.055 264);
+ --theme-surface: oklch(0.198 0.032 264);
+ --theme-surface-raised: oklch(0.222 0.035 264);
+ --theme-surface-muted: oklch(0.242 0.038 264);
+ --theme-surface-hover: oklch(0.278 0.042 264);
  --theme-reading-canvas: oklch(0.205 0.034 264);
  --theme-reading-foreground: oklch(0.97 0.009 255);
  --theme-reading-muted: oklch(0.75 0.03 255);
  --theme-foreground: oklch(0.95 0.012 255);
  --theme-foreground-muted: oklch(0.77 0.03 255);
  --theme-foreground-subtle: oklch(0.66 0.035 255);
- --theme-border: oklch(0.36 0.055 264);
- --theme-border-strong: oklch(0.49 0.075 260);
+ --theme-border: oklch(0.305 0.04 264);
+ --theme-border-subtle: oklch(0.255 0.032 264);
+ --theme-border-strong: oklch(0.42 0.055 260);
  --theme-primary: oklch(0.72 0.17 258);
  --theme-primary-hover: oklch(0.78 0.145 258);
  --theme-primary-foreground: oklch(0.17 0.045 264);
@@ -414,6 +416,7 @@
  --color-foreground-muted: var(--theme-foreground-muted);
  --color-foreground-subtle: var(--theme-foreground-subtle);
  --color-border-strong: var(--theme-border-strong);
+ --color-border-subtle: var(--theme-border-subtle);
  --color-primary-hover: var(--theme-primary-hover);
  --color-primary-soft: var(--theme-primary-soft);
 
@@ -594,7 +597,7 @@ body {
 
 .nova-shell-header,
 .nova-shell-sidebar {
- border-color: var(--border);
+ border-color: var(--theme-border-subtle);
  background: var(--bg-card);
  box-shadow: none;
 }
@@ -695,13 +698,6 @@ body {
 
 .dark .app-active-item {
  color: var(--primary);
- box-shadow: none;
-}
-
-.dark .nova-shell-header,
-.dark .nova-shell-sidebar {
- border-color: var(--border);
- background: var(--bg-card);
  box-shadow: none;
 }
 
@@ -1355,15 +1351,13 @@ hr.editor-hr.selected {
  display: flex;
  flex-wrap: wrap;
  align-items: center;
- gap: 2px;
- padding: 5px 7px;
- border: 1px solid var(--border);
+ gap: 0.25rem;
+ padding: 0.25rem 0.5rem;
+ border-bottom: 1px solid var(--border);
  background: var(--bg-card);
  position: sticky;
  top: 0;
  z-index: 40;
- border-radius: var(--radius-xl);
- box-shadow: none;
 }
 
 .note-editor-scroll {
@@ -1381,19 +1375,32 @@ hr.editor-hr.selected {
  min-height: 100%;
 }
 
-.note-editor-scroll .toolbar {
- top: 0;
- margin: 0.75rem 0.75rem 0;
+.note-editor-scroll[data-flat] {
+ border: 0;
+ border-radius: 0;
+}
+
+.note-editor-scroll[data-flat] .toolbar {
+ border-bottom-color: var(--theme-border-subtle);
 }
 
 .note-editor-scroll .editor-container {
  overflow-y: visible;
 }
 
+:where(.note-editor-scroll > .editor-shell) .editor-container {
+ padding: 1.25rem 1.5rem 1.5rem 3rem;
+}
+
+:where(.note-editor-scroll > .editor-shell) .editor-placeholder {
+ top: 1.25rem;
+ left: 3rem;
+}
+
 .note-editor-actionbar,
 .note-editor-split-panel {
  border: 1px solid var(--border);
- border-radius: 1rem;
+ border-radius: var(--radius-xl);
  background: var(--bg-card);
  box-shadow: var(--shadow-sm);
 }
@@ -1416,18 +1423,6 @@ hr.editor-hr.selected {
 
  .toolbar > * {
   flex-shrink: 0;
- }
-
- .note-editor-scroll .toolbar {
-  margin: 0.5rem 0.5rem 0;
- }
-
- .note-editor-scroll .editor-container {
-  padding: 1.25rem 1.5rem 1.5rem 2.75rem;
- }
-
- .note-editor-scroll .editor-placeholder {
-  left: 2.75rem;
  }
 }
 
@@ -1552,15 +1547,6 @@ hr.editor-hr.selected {
 }
 
 /* ── Font Size Control ── */
-.toolbar-font-size {
- display: flex;
- align-items: center;
- border: 1px solid var(--border);
- border-radius: 0.375rem;
- overflow: hidden;
- flex-shrink: 0;
-}
-
 .toolbar-font-size-btn {
  display: flex;
  align-items: center;
@@ -1997,7 +1983,7 @@ hr.editor-hr.selected {
 
 .split-view-pane-left {
  width: var(--split-pane-leading-size, 50%);
- border-right: 1px solid var(--border);
+ border-right: 1px solid var(--theme-border-subtle);
 }
 
 .split-view-pane-right {
@@ -2062,7 +2048,7 @@ hr.editor-hr.selected {
  margin: 0;
  border-inline: 0;
  border-top: 0;
- border-bottom: 1px solid var(--border);
+ border-bottom: 1px solid var(--theme-border-subtle);
  border-radius: 0;
  background: var(--bg-card);
  box-shadow: none;
