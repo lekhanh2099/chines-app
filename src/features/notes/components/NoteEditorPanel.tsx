@@ -208,7 +208,7 @@ export function NoteEditorPanel({
           <SaveStatusBadge status={displaySaveStatus} onRetry={handleRetrySave} />
           <Button
            type="button"
-           variant={isPdfView ? "active" : "ghost"}
+           variant="navigationRail"
            size="icon"
            className="shrink-0 xl:hidden"
            aria-pressed={isPdfView}
@@ -295,11 +295,11 @@ export function NoteEditorPanel({
      />
 
      {isPdfView && !isSplitView ? (
-      <div className="note-editor-split-panel min-h-0 flex-1 overflow-hidden">
+      <div className="min-h-0 flex-1 overflow-hidden">
        <NotePdfPanel notePdf={notePdf} />
       </div>
      ) : isSplitView ? (
-      <div className="note-editor-split-panel min-h-0 flex-1 overflow-hidden p-0 sm:p-2 lg:p-4">
+      <div className="min-h-0 flex-1 overflow-hidden">
        <SplitViewEditor
         key={`split-${importVersion}`}
         leadingPane={isPdfView ? <NotePdfPanel notePdf={notePdf} /> : undefined}
@@ -313,7 +313,7 @@ export function NoteEditorPanel({
        />
       </div>
      ) : (
-      <div className="note-editor-scroll p-0 sm:p-2 lg:p-4">
+      <div className="note-editor-scroll" data-flat="">
        <Editor
         key={`note-${importVersion}`}
         initialContent={noteContent}

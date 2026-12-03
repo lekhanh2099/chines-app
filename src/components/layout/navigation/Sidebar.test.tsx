@@ -191,6 +191,10 @@ describe("Sidebar translations", () => {
   expect(markup).toContain(
    `aria-label="Mở ${messages.Shell.navigation.sidebarLabel.toLowerCase()}"`,
   );
+  expect(markup).toMatch(/<button(?=[^>]*data-variant="ghost")(?=[^>]*aria-label="Mở )/);
+  expect(markup).toMatch(
+   /<button(?=[^>]*data-variant="navigationRail")(?=[^>]*data-active="true")/,
+  );
  });
 
  it.each(["/hsk/han-thuong-mai", "/hsk/nhip-cau-han-ngu", "/hsk/doc-hieu", "/hsk/khau-ngu-tc1"])(
@@ -266,6 +270,8 @@ describe("Sidebar translations", () => {
   expect(markup).toContain("h-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))]");
   expect(markup.match(/data-size="icon"/g)).toHaveLength(5);
   expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
+  expect(markup.match(/data-variant="navigationRail"/g)).toHaveLength(5);
+  expect(markup).not.toContain("app-active-item");
  });
 
  it("keeps the lesson library active inside a catalog lesson workspace", async () => {
@@ -367,7 +373,26 @@ describe("Sidebar translations", () => {
   currentPathname = "/reader";
  });
 
- it("shows a floating active leaf and unfilled group triggers without a profile dock", async () => {
+ it.each([
+  { pathname: "/notes", expanded: false, iconTone: "text-foreground-muted" },
+  { pathname: "/hsk/han-thuong-mai", expanded: true, iconTone: "text-primary" },
+ ])("marks the textbook disclosure icon for its route on $pathname", async (testCase) => {
+  currentPathname = testCase.pathname;
+  const messages = await loadAppMessages("vi");
+  const markup = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <Sidebar canManageContent={false} />
+   </NextIntlClientProvider>,
+  );
+  const disclosure = markup.match(
+   /<button(?=[^>]*aria-controls="sidebar-section-textbooks")[^>]*>.*?<\/button>/,
+  )?.[0];
+
+  expect(disclosure).toContain(`aria-expanded="${testCase.expanded}"`);
+  expect(disclosure?.match(/<svg[^>]*>/)?.[0]).toContain(testCase.iconTone);
+ });
+
+ it("shows a flat active leaf and unfilled group triggers without a profile dock", async () => {
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
@@ -377,17 +402,19 @@ describe("Sidebar translations", () => {
   const activeLink = markup.match(/<a(?=[^>]*aria-current="page")[^>]*>.*?<\/a>/)?.[0] ?? "";
 
   expect(markup).not.toMatch(
-   /<button(?=[^>]*data-variant="navigation")(?=[^>]*aria-controls="sidebar-group-learning")/,
+   /<button(?=[^>]*data-variant="navigationRail")(?=[^>]*aria-controls="sidebar-group-learning")/,
   );
   expect(markup).toContain('id="sidebar-section-hsk-reading"');
   expect(activeLink).toContain('href="/reader"');
   expect(activeLink).toContain("h-9");
   expect(activeLink).toContain("min-h-9");
   expect(activeLink).not.toContain("min-h-12");
-  expect(activeLink).toContain("bg-surface");
-  expect(activeLink).toContain("border-border-default");
-  expect(activeLink).toContain("shadow-xs");
-  expect(activeLink).toMatch(/class="[^"]*size-1\.5 rounded-full bg-primary/);
+  expect(activeLink).toContain('data-variant="navigationRail"');
+  expect(activeLink).toContain("aria-[current=page]:bg-surface-muted");
+  expect(activeLink).toContain("aria-[current=page]:not-data-[size=icon]:before:w-0.5");
+  expect(activeLink).toContain("border-transparent");
+  expect(activeLink).not.toContain("shadow-xs");
+  expect(activeLink).not.toMatch(/class="[^"]*size-1\.5 rounded-full bg-primary/);
   expect(markup).not.toContain("Lê Khánh");
   expect(markup).not.toContain("HSK 4");
   expect(markup).not.toContain("5 ngày");

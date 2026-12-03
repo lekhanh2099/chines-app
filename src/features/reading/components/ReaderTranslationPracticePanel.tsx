@@ -70,7 +70,7 @@ export function ReaderTranslationPracticePanel({
  const referenceText = translationReferenceText(segment, direction);
 
  return (
-  <Card variant="section" padding="md" className="grid min-w-0 gap-4">
+  <section className="grid min-w-0 gap-3">
    <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
     <div className="grid min-w-0 gap-2">
      <Badge variant="warning" className="justify-self-start" casing="natural">
@@ -116,7 +116,7 @@ export function ReaderTranslationPracticePanel({
     ))}
    </div>
 
-   <Card variant="default" padding="md" className="grid min-w-0 gap-3">
+   <Card variant="subtle" padding="sm" className="grid min-w-0 gap-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
      <Typography variant="caption" weight="black">
       {t("segment", { order: segment.order })}
@@ -137,24 +137,16 @@ export function ReaderTranslationPracticePanel({
     )}
 
     {direction === "zh-vi" && segment.pinyin ? (
-     <Card asChild variant="subtle" padding="none">
-      <details className="grid gap-2">
-       <summary className="cursor-pointer list-none px-3 py-2.5 [&::-webkit-details-marker]:hidden">
-        <Typography as="span" variant="bodySmall" tone="muted" weight="black">
-         {t("showPinyin")}
-        </Typography>
-       </summary>
-       <PinyinText
-        variant="bodySmall"
-        tone="accent"
-        weight="semibold"
-        wrapping="preWrap"
-        className="border-t border-border-default px-3 pb-3"
-       >
-        {segment.pinyin}
-       </PinyinText>
-      </details>
-     </Card>
+     <details className="min-w-0">
+      <summary className="cursor-pointer py-1">
+       <Typography as="span" variant="bodySmall" tone="muted" weight="black">
+        {t("showPinyin")}
+       </Typography>
+      </summary>
+      <PinyinText variant="bodySmall" tone="accent" weight="semibold" wrapping="preWrap">
+       {segment.pinyin}
+      </PinyinText>
+     </details>
     ) : null}
    </Card>
 
@@ -227,6 +219,6 @@ export function ReaderTranslationPracticePanel({
      </div>
     </Card>
    ) : null}
-  </Card>
+  </section>
  );
 }

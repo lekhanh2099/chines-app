@@ -73,7 +73,7 @@ export function BusinessChineseSection({
  return (
   <section
    id={section.id}
-   className={cn("grid min-w-0 scroll-mt-3 gap-4", deferLayout && "content-auto")}
+   className={cn("grid min-w-0 scroll-mt-3 gap-3", deferLayout && "content-auto")}
   >
    {visibleBlocks.length > 0 &&
    !(section.category === "grammar" && visibleBlocks[0]?.type === "subheading") ? (
@@ -90,7 +90,7 @@ export function BusinessChineseSection({
      />
     </header>
    ) : null}
-   <div className="grid min-w-0 gap-4">
+   <div className="grid min-w-0 gap-3">
     {vocabularyPreview}
     {blockGroups.map((blocks, groupIndex) => {
      const first = blocks[0];
@@ -185,7 +185,7 @@ export function BusinessChineseSection({
          {phrases.map((phrase, index) => (
           <div
            key={`${index}:${phrase}`}
-           className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-border-default bg-surface-muted/40 px-3 py-2"
+           className="flex min-w-0 items-center justify-between gap-2 border-b border-border-subtle py-1"
           >
            <BusinessChineseText
             pronunciationId={`${block.id}:phrase:${index}`}

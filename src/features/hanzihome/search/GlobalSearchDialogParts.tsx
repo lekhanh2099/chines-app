@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
+import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 
 import { HANZIHOME_SEARCH_CATEGORIES } from "./search-results";
 import type {
@@ -62,28 +63,20 @@ export function SearchCategoryTabs({
  const t = useTranslations("Shell.search");
 
  return (
-  <div className="flex items-center gap-1 overflow-x-auto overflow-y-hidden border-b border-border-default bg-bg-subtle/40 px-3 py-1.5 scrollbar-none">
-   {CATEGORIES.map((cat) => {
-    const isSelected = selectedCategory === cat;
-    const count = categoryCounts[cat];
-
-    return (
-     <Button
-      key={cat}
-      type="button"
-      variant={isSelected ? "active" : "ghost"}
-      size="compact"
-      onClick={() => onSelectCategory(cat)}
-     >
-      <span>{t(`categories.${cat}`)}</span>
-      {isSearching && count > 0 ? (
-       <Badge size="sm" variant={isSelected ? "default" : "default"}>
-        {count}
-       </Badge>
-      ) : null}
-     </Button>
-    );
-   })}
+  <div className="border-b border-border-subtle px-3 py-1">
+   <SegmentedControl<HanziHomeSearchCategory>
+    aria-label={t("changeCategory")}
+    value={selectedCategory}
+    onChange={onSelectCategory}
+    items={CATEGORIES.map((category) => ({
+     key: category,
+     label: t(`categories.${category}`),
+     suffix:
+      isSearching && categoryCounts[category] > 0 ? (
+       <Badge size="sm">{categoryCounts[category]}</Badge>
+      ) : null,
+    }))}
+   />
   </div>
  );
 }

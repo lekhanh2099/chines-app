@@ -226,7 +226,7 @@ function PdfPageViewer({ asset }: { asset: ReaderPdfAsset }) {
   <section
    ref={viewerRef}
    className={cn(
-    "relative flex min-h-[36rem] min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-bg-subtle shadow-lg",
+    "relative flex min-h-[36rem] min-w-0 flex-col overflow-hidden rounded-xl border border-border-default bg-bg-subtle",
     isFullscreen && "fixed inset-0 z-120 h-dvh w-dvw rounded-none",
    )}
    data-pdf-viewer
@@ -281,13 +281,13 @@ function PdfPageViewer({ asset }: { asset: ReaderPdfAsset }) {
    ) : null}
 
    <div
-    className="relative grid min-h-0 flex-1 gap-2 overflow-auto overscroll-contain bg-bg-subtle px-3 py-4 sm:px-6"
+    className="relative grid min-h-0 flex-1 gap-3 overflow-auto overscroll-contain bg-bg-subtle p-3 sm:px-4"
     data-pdf-scroll
     ref={scrollAreaRef}
    >
     <PdfInkToolbar ink={ink} canEdit={canEdit} strokeCount={strokes.length} />
 
-    <div className="grid justify-items-center gap-3 pt-4">
+    <div className="grid justify-items-center gap-3">
      <div
       ref={pageRef}
       className={cn(
@@ -297,7 +297,7 @@ function PdfPageViewer({ asset }: { asset: ReaderPdfAsset }) {
       style={fitToContainer ? undefined : { inlineSize: `${pdfPageWidthRem(zoom)}rem` }}
      >
       {imageFailed ? (
-       <div className="grid min-h-[60dvh] place-content-center gap-3 p-8 text-center">
+       <div className="grid min-h-[60dvh] place-content-center gap-3 p-4 text-center">
         <Typography variant="bodySmall" tone="muted">
          {t("previewError")}
         </Typography>

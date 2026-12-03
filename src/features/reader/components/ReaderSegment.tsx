@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 
 import { LearnerHanziText } from "@/components/patterns/learner-text";
 import { Button } from "@/components/ui/actions/button";
-import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
+import { cn } from "@/lib/utils";
 import {
  formatContextualReadingPinyin,
  formatContextualSpokenPinyin,
@@ -38,6 +38,7 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
  const active = useReaderSegmentIsActive(segmentId);
  const progress = useReaderPlaybackProgress(segmentId);
  const status = useReaderPlaybackStatus(segmentId);
+ const isPlayingSegment = status !== "idle";
  const startOffset = useReaderPlaybackStartOffset(segmentId);
  const graphemes = useMemo(
   () => [...new Intl.Segmenter("zh-CN", { granularity: "grapheme" }).segment(segment?.zh ?? "")],
@@ -119,85 +120,84 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
   </LearnerHanziText>
  );
  const content = (
-  <Card
-   asChild
-   variant={active ? "subtle" : "section"}
-   padding={services.compactContent ? "sm" : "md"}
+  <article
+   ref={register}
+   data-reader-segment={segmentId}
+   data-active={active}
+   data-playback-status={status}
+   aria-current={active ? "true" : undefined}
+   data-no-inspector="true"
+   className={cn(
+    "grid min-w-0 rounded-lg px-2 py-2.5 transition-colors sm:px-3 sm:py-3",
+    services.compactContent ? "gap-1.5" : "gap-2",
+    isPlayingSegment ? "bg-surface" : "hover:bg-surface/60",
+   )}
+   onMouseUp={(event) => captureSelection(event.currentTarget)}
+   onTouchEnd={(event) => captureSelection(event.currentTarget)}
+   onKeyUp={(event) => captureSelection(event.currentTarget)}
   >
-   <article
-    ref={register}
-    data-reader-segment={segmentId}
-    data-active={active}
-    aria-current={active ? "true" : undefined}
-    data-no-inspector="true"
-    className="grid min-w-0 gap-2"
-    onMouseUp={(event) => captureSelection(event.currentTarget)}
-    onTouchEnd={(event) => captureSelection(event.currentTarget)}
-    onKeyUp={(event) => captureSelection(event.currentTarget)}
-   >
-    {segment.speaker?.label || segment.role ? (
-     <div className="flex min-w-0 flex-wrap items-center gap-2">
-      {segment.speaker?.label ? (
-       <Typography variant="caption" tone="muted" weight="semibold">
-        {segment.speaker.label}
-       </Typography>
-      ) : null}
-      {segment.role ? (
-       <Typography variant="caption" tone="muted">
-        {segment.role}
-       </Typography>
-      ) : null}
-     </div>
-    ) : null}
-    <div className="flex min-w-0 items-end gap-2">
-     <div className="min-w-0 flex-1">
-      {services.renderHanzi ? (
-       <div hidden={tapMode && stage !== 0} aria-hidden={tapMode && stage !== 0}>
-        {services.renderHanzi({ segment, content: hanziContent })}
-       </div>
-      ) : (
-       hanziContent
-      )}
-      {(tapMode ? stage === 1 : display.showPinyin && !inlinePinyin) && segment.pinyin ? (
-       <Typography lang="zh-Latn-pinyin" tone="muted" wrapping="preWrap">
-        {segment.pinyin}
-       </Typography>
-      ) : null}
-      {(tapMode ? stage === 2 : display.showMeaning) && segment.vi ? (
-       <Typography wrapping="preWrap">{segment.vi}</Typography>
-      ) : null}
-      {tapMode ? (
-       <Button
-        variant="ghost"
-        size="touch"
-        disabled={nextStage === stage}
-        onClick={() => setStage(nextStage)}
-       >
-        {toolsLabels("revealNext")}
-       </Button>
-      ) : null}
-     </div>
-     {services.speech ? (
+   {segment.speaker?.label || segment.role ? (
+    <div className="flex min-w-0 flex-wrap items-center gap-2">
+     {segment.speaker?.label ? (
+      <Typography variant="caption" tone="muted" weight="semibold">
+       {segment.speaker.label}
+      </Typography>
+     ) : null}
+     {segment.role ? (
+      <Typography variant="caption" tone="muted">
+       {segment.role}
+      </Typography>
+     ) : null}
+    </div>
+   ) : null}
+   <div className="flex min-w-0 items-start gap-2">
+    <div className="min-w-0 flex-1">
+     {services.renderHanzi ? (
+      <div hidden={tapMode && stage !== 0} aria-hidden={tapMode && stage !== 0}>
+       {services.renderHanzi({ segment, content: hanziContent })}
+      </div>
+     ) : (
+      hanziContent
+     )}
+     {(tapMode ? stage === 1 : display.showPinyin && !inlinePinyin) && segment.pinyin ? (
+      <Typography lang="zh-Latn-pinyin" tone="muted" wrapping="preWrap">
+       {segment.pinyin}
+      </Typography>
+     ) : null}
+     {(tapMode ? stage === 2 : display.showMeaning) && segment.vi ? (
+      <Typography wrapping="preWrap">{segment.vi}</Typography>
+     ) : null}
+     {tapMode ? (
       <Button
-       type="button"
-       variant={active ? "active" : "ghost"}
-       size="icon"
-       data-reader-segment-playback
-       className="shrink-0 self-end"
-       aria-label={commandLabels("listen")}
-       onClick={() => commands.playFromCharacter(segmentId, 0)}
+       variant="ghost"
+       size="touch"
+       disabled={nextStage === stage}
+       onClick={() => setStage(nextStage)}
       >
-       <Volume2 />
+       {toolsLabels("revealNext")}
       </Button>
      ) : null}
     </div>
-    {status !== "idle" ? (
-     <Typography variant="caption" tone="muted" aria-live="off">
-      {Math.round(progress * 100)}%
-     </Typography>
+    {services.speech ? (
+     <Button
+      type="button"
+      variant={isPlayingSegment ? "secondary" : "navigation"}
+      size="icon-toolbar"
+      data-reader-segment-playback
+      className="shrink-0 self-start"
+      aria-label={commandLabels("listen")}
+      onClick={() => commands.playFromCharacter(segmentId, 0)}
+     >
+      <Volume2 />
+     </Button>
     ) : null}
-   </article>
-  </Card>
+   </div>
+   {isPlayingSegment ? (
+    <Typography variant="caption" tone="muted" aria-live="off">
+     {Math.round(progress * 100)}%
+    </Typography>
+   ) : null}
+  </article>
  );
  return services.renderSegment ? services.renderSegment({ segment, content }) : content;
 });

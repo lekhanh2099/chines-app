@@ -28,11 +28,7 @@ export function VocabularyListToolbar({
  const t = useTranslations("Vocab.cards");
 
  return (
-  <Card
-   variant="subtle"
-   padding="sm"
-   className="flex min-w-0 flex-wrap items-center justify-between gap-2"
-  >
+  <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
    <div className="flex min-w-0 flex-wrap items-center gap-2">
     <Badge casing="natural">{t("count", { count: totalCount })}</Badge>
     <label className="relative min-w-40 flex-1 sm:w-64 sm:flex-none">
@@ -55,7 +51,7 @@ export function VocabularyListToolbar({
     ) : null}
    </div>
    <div className="flex flex-wrap items-center gap-1.5">{actions}</div>
-  </Card>
+  </div>
  );
 }
 

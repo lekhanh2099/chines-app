@@ -129,7 +129,7 @@ export function HskWorkspace({
        </Typography>
       </div>
      </div>
-     <Card variant="section" padding="md" className="grid gap-3">
+     <div className="grid min-w-0 gap-3">
       <Typography variant="caption" tone="muted">
        {t("readingCount", { count: documents.length })}
       </Typography>
@@ -176,7 +176,7 @@ export function HskWorkspace({
         ))}
        </>
       )}
-     </Card>
+     </div>
     </>
    ) : null}
    {!showDocumentCatalog && resource === null && !invalidInitialSlug ? (

@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 
 import { LearnerHanziText } from "@/components/patterns/learner-text";
 import { Typography } from "@/components/ui/display/typography";
-import { cn } from "@/lib/utils";
 import { useReaderDisplay, useReaderSelector, useReaderServices } from "../runtime/reader-context";
 import { ReaderSegment } from "./ReaderSegment";
 import { getReaderTypographyStyle } from "./reader-typography";
@@ -15,17 +14,15 @@ export const ReaderContent = memo(function ReaderContent() {
  const t = useTranslations("Reader.study.chrome.surface");
  const content = useReaderSelector((state) => state.content);
  const { value: display } = useReaderDisplay();
- const { renderSection, compactContent } = useReaderServices();
+ const { renderSection } = useReaderServices();
  useReaderContentPositionSync();
  const grouped = new Set(
   content.sectionIds.flatMap((id) => content.sectionsById[id]?.segmentIds ?? []),
  );
  return (
-  <div className={cn("grid min-w-0", compactContent ? "gap-2" : "gap-4")} data-reader-content>
+  <div className="grid min-w-0 gap-6" data-reader-content>
    {content.title ? (
-    <header
-     className={cn("grid min-w-0", compactContent ? "sr-only gap-1 sm:not-sr-only" : "gap-2")}
-    >
+    <header className="grid min-w-0 gap-1 border-b border-border-subtle pb-3">
      {content.title.zh ? (
       <LearnerHanziText
        as="h2"
@@ -51,16 +48,8 @@ export const ReaderContent = memo(function ReaderContent() {
     const section = content.sectionsById[id];
     if (!section) return null;
     const sectionContent = (
-     <section
-      className={cn("grid min-w-0", compactContent ? "gap-2" : "gap-3")}
-      data-reader-section={id}
-     >
-      <Typography
-       as="h3"
-       variant="sectionTitle"
-       wrapping="breakWords"
-       className={compactContent ? "sr-only sm:not-sr-only" : undefined}
-      >
+     <section className="grid min-w-0 gap-3" data-reader-section={id}>
+      <Typography as="h3" variant="sectionTitle" wrapping="breakWords">
        {section.title}
       </Typography>
       {section.segmentIds.map((segmentId) => (

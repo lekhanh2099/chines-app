@@ -13,7 +13,7 @@ const inputVariants = cva(
  {
   variants: {
    density: {
-    compact: "min-h-9 px-2.5 py-1.5 text-sm",
+    compact: "min-h-9 px-2.5 py-1 text-sm",
     default: "min-h-11 px-3 py-2",
     comfortable: "min-h-12 px-4 py-3",
     search: "h-10 px-3 py-2 xl:h-11",
@@ -22,7 +22,8 @@ const inputVariants = cva(
     default: "border-input bg-bg-input",
     field: "border-input bg-bg-input",
     card: "border-border-default bg-bg-card",
-    transparent: "border-transparent bg-transparent",
+    transparent:
+     "rounded-none border-transparent bg-transparent focus-visible:border-transparent focus-visible:border-b-ring/60 focus-visible:ring-0",
    },
    adornment: {
     none: "",

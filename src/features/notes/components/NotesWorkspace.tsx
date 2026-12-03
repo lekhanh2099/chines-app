@@ -1,16 +1,16 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
-import { Filter, Library } from "lucide-react";
+import { useDeferredValue, useMemo, useState, useSyncExternalStore } from "react";
+import { Filter, LayoutGrid, Library, List, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 
 import { WorkspaceCommandHeader } from "@/components/layout/workspace/workspace-command-header";
 import { QuickNoteButton } from "@/components/notes/QuickNoteButton";
-import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { Input } from "@/components/ui/forms/input";
+import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
 import {
  Select,
@@ -32,6 +32,13 @@ import { useNoteFolders } from "@/features/notes/hooks/useNoteLibrary";
 import { useNotesList } from "@/features/notes/hooks/useNotesList";
 import { useCreateQuickNote } from "@/features/notes/hooks/useCreateNote";
 import { formatQuickNoteDate } from "@/features/notes/note-editor-utils";
+import {
+ noteLibraryViewSchema,
+ readNoteLibraryView,
+ setNoteLibraryView,
+ subscribeNoteLibraryView,
+ type NoteLibraryView,
+} from "@/features/notes/local/note-library-view";
 import { useRouter } from "@/i18n/navigation";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import {
@@ -53,6 +60,7 @@ import { useNoteContextLabels } from "./useNoteContextLabels";
 
 const emptyNotes: NoteListItem[] = [];
 const emptyFolders: NoteFolder[] = [];
+const serverView = (): NoteLibraryView => noteLibraryViewSchema.enum.grid;
 type NoteCategoryFilter = NoteCategory | "all";
 
 export function NotesWorkspace() {
@@ -85,6 +93,7 @@ export function NotesWorkspace() {
  const [category, setCategory] = useState<NoteCategoryFilter>("all");
  const [sourceHost, setSourceHost] = useState("all");
  const [navigatorOpen, setNavigatorOpen] = useState(false);
+ const view = useSyncExternalStore(subscribeNoteLibraryView, readNoteLibraryView, serverView);
  const deferredSearchQuery = useDeferredValue(searchQuery);
  const searchParams = useSearchParams();
  const isNewAction = searchParams.get("action") === "new";
@@ -168,16 +177,36 @@ export function NotesWorkspace() {
    {libraryError}
    <WorkspaceCommandHeader
     title={t("title")}
-    badge={
-     <Badge variant="purple" size="sm">
+    meta={
+     <Typography as="span" variant="caption" tone="muted">
       {t("count", { count: notes.length })}
-     </Badge>
+     </Typography>
     }
     description={t("description")}
+    search={
+     <div className="relative min-w-0">
+      <Search
+       aria-hidden="true"
+       className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-text-muted"
+      />
+      <Input
+       value={searchQuery}
+       onChange={(event) => {
+        setSearchQuery(event.target.value);
+        setNavigation((current) => ({ ...current, page: 1 }));
+       }}
+       aria-label={t("searchLabel")}
+       placeholder={t("searchPlaceholder")}
+       density="compact"
+       surface="card"
+       adornment="start"
+      />
+     </div>
+    }
     controls={
      <>
       <Button
-       variant="outline"
+       variant="ghost"
        size="icon-toolbar"
        className="xl:hidden"
        aria-label={t("openLibrary")}
@@ -185,20 +214,8 @@ export function NotesWorkspace() {
       >
        <Library />
       </Button>
-      <div className="min-w-0 flex-1 md:max-w-sm">
-       <Input
-        value={searchQuery}
-        onChange={(event) => {
-         setSearchQuery(event.target.value);
-         setNavigation((current) => ({ ...current, page: 1 }));
-        }}
-        aria-label={t("searchLabel")}
-        placeholder={t("searchPlaceholder")}
-        density="compact"
-       />
-      </div>
       <QuickNoteButton
-       variant="outline"
+       variant="ghost"
        compactOnTablet
        isCreating={quickNote.isPending}
        onCreate={() => void createQuickNote()}
@@ -208,10 +225,17 @@ export function NotesWorkspace() {
      </>
     }
    >
-    <div className="flex min-w-0 flex-wrap items-center gap-2">
-     <Typography variant="label" tone="secondary" weight="bold" className="flex items-center gap-2">
-      <Filter className="size-4" /> {t("filters.title")}
-     </Typography>
+    <div
+     role="group"
+     aria-label={t("filters.title")}
+     className="grid min-w-0 grid-cols-[minmax(0,1.17fr)_minmax(0,1fr)_auto] items-center gap-1.5 sm:flex sm:gap-2"
+    >
+     <span className="hidden items-center gap-1.5 text-foreground-muted sm:flex">
+      <Filter aria-hidden="true" className="size-4" />
+      <Typography as="span" variant="caption" tone="muted">
+       {t("filters.title")}
+      </Typography>
+     </span>
      <Select
       value={category}
       onValueChange={(value) => {
@@ -227,7 +251,7 @@ export function NotesWorkspace() {
        }
       }}
      >
-      <SelectTrigger size="sm">
+      <SelectTrigger size="sm" variant="outline" className="w-full min-w-0 sm:w-auto">
        <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -245,7 +269,7 @@ export function NotesWorkspace() {
        setNavigation((current) => ({ ...current, page: 1 }));
       }}
      >
-      <SelectTrigger size="sm">
+      <SelectTrigger size="sm" variant="outline" className="w-full min-w-0 sm:w-auto">
        <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -257,15 +281,29 @@ export function NotesWorkspace() {
        ))}
       </SelectContent>
      </Select>
+     <SegmentedControl<NoteLibraryView>
+      className="w-auto justify-self-end sm:ml-auto"
+      aria-label={t("grid.viewLabel")}
+      value={view}
+      onChange={setNoteLibraryView}
+      layout="wrap"
+      iconOnlyOnMobile
+      unframed
+      items={[
+       { key: "grid", label: t("grid.grid"), icon: LayoutGrid },
+       { key: "list", label: t("grid.list"), icon: List },
+      ]}
+     />
     </div>
    </WorkspaceCommandHeader>
 
-   <div className="grid min-h-0 flex-1 xl:grid-cols-[17rem_minmax(0,1fr)]">
-    <aside className="hidden min-h-0 overflow-y-auto border-r border-border-default bg-bg-card p-3 scrollbar-soft xl:block">
+   <div className="grid min-h-0 flex-1 xl:grid-cols-[13rem_minmax(0,1fr)] 2xl:grid-cols-[15rem_minmax(0,1fr)]">
+    <aside className="hidden min-h-0 overflow-y-auto border-r border-border-subtle px-2.5 py-3 scrollbar-soft xl:block">
      {navigator}
     </aside>
     <NoteList
      notes={filteredNotes}
+     view={view}
      folders={folders}
      lessonLookup={lessonLookup}
      page={page}

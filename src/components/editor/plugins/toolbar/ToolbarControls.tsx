@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/actions/button";
+import { Typography } from "@/components/ui/display/typography";
 import {
  DropdownMenu,
  DropdownMenuContent,
@@ -130,7 +131,7 @@ export function FontSizeControl({
  };
 
  return (
-  <div className="toolbar-font-size">
+  <div className="flex shrink-0 items-center gap-1">
    <Button
     type="button"
     disabled={disabled || parseInt(inputVal) <= MIN_FONT_SIZE}
@@ -143,24 +144,9 @@ export function FontSizeControl({
    >
     <Minus />
    </Button>
-   {inputVal}
-   {/* <Input
-    type="text"
-    value={inputVal}
-    disabled={disabled}
-    density="compact"
-    className="toolbar-font-size-input w-14! h-auto! text-center! text-sm! font-medium!"
-    onMouseDown={pf}
-    onChange={(e) => setInputVal(e.target.value.replace(/\D/g, ""))}
-    onBlur={() => applySize(inputVal)}
-    onKeyDown={(e) => {
-     if (e.key === "Enter") {
-      e.preventDefault();
-      applySize(inputVal);
-      if (e.target instanceof HTMLInputElement) e.target.blur();
-     }
-    }}
-   /> */}
+   <Typography as="span" variant="bodySmall" align="center" className="min-w-4">
+    {inputVal}
+   </Typography>
    <Button
     type="button"
     disabled={disabled || parseInt(inputVal) >= MAX_FONT_SIZE}

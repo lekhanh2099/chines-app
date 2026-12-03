@@ -136,7 +136,7 @@ export function SearchResultItem({
    tabIndex={-1}
    onMouseEnter={onSelect}
    onClick={onOpen}
-   variant={selected ? "active" : "ghost"}
+   variant={selected ? "secondary" : "ghost"}
    size="menu"
    align="start"
    wrap="normal"

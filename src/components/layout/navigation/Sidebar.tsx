@@ -160,11 +160,13 @@ function NavRow({
  itemId,
  active,
  collapsed,
+ nested = false,
  onNavigate,
 }: {
  itemId: NavigationItemId;
  active: boolean;
  collapsed: boolean;
+ nested?: boolean;
  onNavigate?: () => void;
 }) {
  const t = useTranslations("Shell");
@@ -178,8 +180,8 @@ function NavRow({
 
  return (
   <Button
-   variant={active ? "navigationActive" : "navigation"}
-   size={collapsed ? "icon-sm" : onNavigate ? "menu" : "toolbar"}
+   variant={onNavigate ? (active ? "navigationActive" : "navigation") : "navigationRail"}
+   size={collapsed ? "icon-sm" : onNavigate ? "menu" : nested ? "compact" : "toolbar"}
    align={collapsed ? "center" : "between"}
    asChild
    aria-current={active ? "page" : undefined}
@@ -210,11 +212,17 @@ function NavRow({
      onNavigate?.();
     }}
    >
-    <div className="flex items-center gap-2.5 min-w-0">
-     <Icon className={cn("size-4 shrink-0", active ? "text-primary" : "text-foreground-muted")} />
+    <div className={cn("flex min-w-0 items-center", nested ? "gap-2" : "gap-2.5")}>
+     <Icon
+      className={cn(
+       "shrink-0",
+       nested ? "size-3.5" : "size-4",
+       active ? "text-primary" : "text-foreground-muted",
+      )}
+     />
      {!collapsed ? <span className="truncate">{label}</span> : null}
     </div>
-    {active && !collapsed ? (
+    {active && !collapsed && onNavigate ? (
      <span aria-hidden="true" className="size-1.5 rounded-full bg-primary shrink-0" />
     ) : null}
    </Link>
@@ -228,6 +236,7 @@ function NavDisclosure({
  label,
  icon: Icon,
  open,
+ hasActiveRoute,
  onToggle,
  children,
 }: {
@@ -235,6 +244,7 @@ function NavDisclosure({
  label: string;
  icon: NavigationItemConfig["icon"];
  open: boolean;
+ hasActiveRoute: boolean;
  onToggle: () => void;
  children: ReactNode;
 }) {
@@ -242,7 +252,7 @@ function NavDisclosure({
   <div className="grid content-start">
    <Button
     type="button"
-    variant="navigation"
+    variant="navigationRail"
     size="toolbar"
     align="between"
     className="w-full min-w-0"
@@ -251,12 +261,14 @@ function NavDisclosure({
     onClick={onToggle}
    >
     <span className="flex min-w-0 flex-1 items-center gap-2.5">
-     <Icon className={cn("size-4 shrink-0", open ? "text-primary" : "text-foreground-muted")} />
+     <Icon
+      className={cn("size-4 shrink-0", hasActiveRoute ? "text-primary" : "text-foreground-muted")}
+     />
      <Typography
       as="span"
       variant="bodySmall"
-      tone={open ? "default" : "inherit"}
-      weight={open ? "bold" : "medium"}
+      tone={open || hasActiveRoute ? "default" : "inherit"}
+      weight={hasActiveRoute ? "semibold" : "medium"}
       clamp="one"
       className="min-w-0 flex-1 text-start"
      >
@@ -272,8 +284,8 @@ function NavDisclosure({
     />
    </Button>
    {/* Stays mounted so every destination remains in the document while folded. */}
-   <div hidden={!open} className="pl-4 pt-0.5 pb-1.5">
-    <div id={id} className="grid gap-0.5 border-l border-border-default pl-2">
+   <div hidden={!open} className="pl-4.5 pt-0.5 pb-1">
+    <div id={id} className="grid gap-0.5 border-l border-border-subtle pl-2.5">
      {children}
     </div>
    </div>
@@ -301,10 +313,10 @@ function CollapsedGroupMenu({
    <DropdownMenuTrigger asChild>
     <Button
      type="button"
-     variant="navigation"
-     size="menu"
+     variant="navigationRail"
+     size="icon-sm"
      align="center"
-     className="w-10"
+     data-active={active || undefined}
      aria-label={groupLabel}
      title={groupLabel}
     >
@@ -418,13 +430,13 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
  return (
   <aside
    className={cn(
-    "nova-shell-sidebar sticky top-0 hidden h-dvh min-h-0 shrink-0 flex-col overflow-hidden border-r border-border-default transition-all duration-200 lg:flex",
-    isCollapsed ? "w-16" : "w-64",
+    "nova-shell-sidebar sticky top-0 hidden h-dvh min-h-0 shrink-0 flex-col overflow-hidden border-r border-border-subtle transition-all duration-200 lg:flex",
+    isCollapsed ? "w-16" : "w-60",
    )}
   >
    <div
     className={cn(
-     "flex items-center border-b border-border-default shrink-0",
+     "flex items-center border-b border-border-subtle shrink-0",
      isCollapsed ? "flex-col gap-2 px-2 py-2" : "h-14 justify-between gap-2 px-4",
     )}
    >
@@ -464,18 +476,19 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
      onOpenChange={toggleSidebar}
      label={t("navigation.sidebarLabel")}
      size="md"
+     quiet
     />
    </div>
 
    <nav
     aria-label={t("navigation.aria.main")}
     className={cn(
-     "min-h-0 flex-1 overflow-y-auto py-3 scrollbar-soft",
-     isCollapsed ? "grid content-start gap-2 px-1" : "px-3",
+     "min-h-0 flex-1 overflow-y-auto py-2.5 scrollbar-soft",
+     isCollapsed ? "grid content-start px-1" : "px-3",
     )}
    >
     {isCollapsed ? (
-     <div className="grid content-start justify-items-center gap-1.5">
+     <div className="grid content-start justify-items-center gap-1">
       {visibleNavigationGroups.map((group) => (
        <CollapsedGroupMenu
         key={group.id}
@@ -486,20 +499,21 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
       ))}
      </div>
     ) : (
-     <div className="grid content-start gap-1">
+     <div className="grid content-start gap-0.5">
       {visibleNavigationGroups.map((group) => {
        const groupLabel = t(group.messageKey);
-       const rows = (itemIds: readonly NavigationItemId[]) =>
+       const rows = (itemIds: readonly NavigationItemId[], nested = false) =>
         itemIds.map((itemId) => (
          <NavRow
           key={itemId}
           itemId={itemId}
           active={isActive(pathname, searchParams, itemId)}
           collapsed={false}
+          nested={nested}
          />
         ));
        const heading = (label: string) => (
-        <Typography as="h3" variant="overline" tone="muted" className="px-2.5 pt-3 pb-1">
+        <Typography as="h3" variant="overline" tone="muted" className="px-2.5 pt-4 pb-1">
          {label}
         </Typography>
        );
@@ -512,12 +526,13 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
            label={groupLabel}
            icon={group.icon}
            open={isExpanded(group.id)}
+           hasActiveRoute={activeDisclosureIds.includes(group.id)}
            onToggle={() => toggleExpanded(group.id)}
           >
            {group.sections.map((section) => (
             <div key={section.id} id={`sidebar-section-${section.id}`} className="grid gap-0.5">
              {section.labelled ? heading(t(section.messageKey)) : null}
-             {rows(section.itemIds)}
+             {rows(section.itemIds, true)}
             </div>
            ))}
           </NavDisclosure>
@@ -533,7 +548,7 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
          key={group.id}
          id={`sidebar-group-${group.id}`}
          aria-label={groupLabel}
-         className="grid content-start gap-1"
+         className="grid content-start gap-0.5"
         >
          {group.sections.map((section) => (
           <Fragment key={section.id}>
@@ -548,9 +563,10 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
              label={t(section.messageKey)}
              icon={section.icon}
              open={isExpanded(section.id)}
+             hasActiveRoute={activeDisclosureIds.includes(section.id)}
              onToggle={() => toggleExpanded(section.id)}
             >
-             {rows(section.itemIds)}
+             {rows(section.itemIds, true)}
             </NavDisclosure>
            ) : (
             <div id={`sidebar-section-${section.id}`} className="grid gap-0.5">
@@ -594,7 +610,7 @@ export function MobileBottomNavigation({ canManageContent }: { canManageContent:
   <>
    <nav
     aria-label={t("navigation.aria.quick")}
-    className="nova-shell-header z-40 h-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] shrink-0 border-t border-border-default px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
+    className="nova-shell-header z-40 h-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] shrink-0 border-t border-border-subtle px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
    >
     <div className="mx-auto grid h-full w-full max-w-md grid-cols-5 items-center gap-0.5">
      {mobileNavigationItemIds.map((itemId) => {
@@ -608,7 +624,7 @@ export function MobileBottomNavigation({ canManageContent }: { canManageContent:
       return (
        <Button
         key={itemId}
-        variant={active ? "active" : "navigation"}
+        variant="navigationRail"
         size="icon"
         asChild
         aria-current={active ? "page" : undefined}
@@ -648,7 +664,8 @@ export function MobileBottomNavigation({ canManageContent }: { canManageContent:
 
      <Button
       type="button"
-      variant={moreActive ? "active" : "navigation"}
+      variant="navigationRail"
+      data-active={moreActive || undefined}
       size="icon"
       aria-expanded={moreOpen}
       aria-haspopup="dialog"
@@ -673,7 +690,7 @@ export function MobileBottomNavigation({ canManageContent }: { canManageContent:
       <DialogTitle>{t("navigation.sheetTitle")}</DialogTitle>
      </DialogHeader>
      <DialogBody>
-      <div className="grid gap-2 border-b border-border-default pb-4 sm:grid-cols-2">
+      <div className="grid gap-2 border-b border-border-subtle pb-4 sm:grid-cols-2">
        <Typography as="h2" variant="overline" tone="muted" className="sm:col-span-2">
         {t("header.quickSettings")}
        </Typography>

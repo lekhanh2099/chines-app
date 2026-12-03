@@ -95,7 +95,7 @@ export function NotePdfThumbnails({
   <nav
    ref={rootRef}
    aria-label={t("pages")}
-   className="relative grid min-h-0 content-start gap-3 overflow-y-auto overscroll-contain border-e border-border bg-surface p-3 scrollbar-soft"
+   className="relative grid min-h-0 content-start gap-2 overflow-y-auto overscroll-contain border-e border-border-subtle bg-surface p-2.5 scrollbar-soft"
   >
    {root
     ? Array.from({ length: document.numPages }, (_, index) => (

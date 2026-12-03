@@ -65,8 +65,8 @@ export function AiTaskSettingsTaskCard({
  return (
   <Card
    id={task.id === "lookup.deep" ? "lookup-deep" : task.id}
-   variant="section"
-   padding="lg"
+   variant="default"
+   padding="md"
    className="grid gap-4"
   >
    <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">

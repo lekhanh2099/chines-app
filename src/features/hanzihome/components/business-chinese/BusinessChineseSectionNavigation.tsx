@@ -6,7 +6,6 @@ import { BookOpen, ChevronDown } from "lucide-react";
 
 import { getScrollContainerForTarget } from "@/components/layout/scroll/app-scroll";
 import { Button } from "@/components/ui/actions/button";
-import { Card } from "@/components/ui/layout/card";
 import {
  DropdownMenu,
  DropdownMenuContent,
@@ -141,7 +140,7 @@ export function GrammarSectionNavigation({
       key={section.id}
       type="button"
       size="menu"
-      variant={active ? "active" : "navigation"}
+      variant={active ? "navigationActive" : "navigation"}
       align="start"
       wrap="normal"
       className="min-w-0"
@@ -172,11 +171,7 @@ export function DesktopSectionNavigation({
  if (sections.length <= 1) return null;
 
  return (
-  <Card
-   variant="section"
-   padding="sm"
-   className="hidden min-w-0 self-start 2xl:sticky 2xl:top-0 2xl:block"
-  >
+  <div className="hidden min-w-0 self-start border-r border-border-subtle pr-3 2xl:sticky 2xl:top-0 2xl:block">
    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2">
     <Typography variant="overline" tone="muted">
      {t("tocLabel")}
@@ -201,7 +196,7 @@ export function DesktopSectionNavigation({
      ))}
     </div>
    </div>
-  </Card>
+  </div>
  );
 }
 

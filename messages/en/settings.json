@@ -25,7 +25,7 @@
  },
  "appearance": {
   "title": "Appearance",
-  "description": "Light and dark mode define the base surfaces. Palettes add stronger canvas accents, lighter Card accents, and a consistent color for primary, focus, and selected states while popovers, inputs, and borders remain neutral for readability.",
+  "description": "Choose the light mode, dark mode, and color palette you find easiest to read.",
   "modeTitle": "Light and dark mode",
   "modeDescription": "System automatically follows the operating system appearance.",
   "modeAria": "Choose light or dark mode",

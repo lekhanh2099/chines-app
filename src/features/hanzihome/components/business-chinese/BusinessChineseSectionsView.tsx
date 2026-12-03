@@ -14,7 +14,6 @@ import { PictureInPicture2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
-import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
@@ -122,13 +121,13 @@ function BusinessChinesePracticeToolbar({
  const { isPipOpen, isInAppFloatingOpen, pipMode, handleTogglePip } = pip;
 
  return (
-  <Card variant="subtle" padding="sm" className="flex min-w-0 flex-wrap items-center gap-2">
-   <CompactSectionNavigation sections={practiceSubheadings} onSelect={onSelectSection} />
+  <div className="flex min-w-0 flex-wrap items-center gap-1.5 border-b border-border-subtle pb-2">
    {practiceItems.length > 0 ? (
     <Button
      type="button"
      size="toolbar"
-     variant={isInteractivePracticeOpen ? "outline" : "default"}
+     variant={isInteractivePracticeOpen ? "secondary" : "default"}
+     wrap="normal"
      onClick={() => onInteractivePracticeOpenChange((prev) => !prev)}
     >
      <Sparkles className="size-3.5" />
@@ -139,11 +138,12 @@ function BusinessChinesePracticeToolbar({
      </span>
     </Button>
    ) : null}
+   <CompactSectionNavigation sections={practiceSubheadings} onSelect={onSelectSection} />
    {practiceItems.length > 0 ? (
     <Button
      type="button"
      size="toolbar"
-     variant={(isPipOpen || isInAppFloatingOpen) && pipMode === "practice" ? "active" : "outline"}
+     variant={(isPipOpen || isInAppFloatingOpen) && pipMode === "practice" ? "secondary" : "ghost"}
      onClick={() => handleTogglePip("practice")}
      title="Mở cửa sổ nổi PiP để luyện tập bài tập"
     >
@@ -159,27 +159,31 @@ function BusinessChinesePracticeToolbar({
     <Button
      type="button"
      size="toolbar"
-     variant="outline"
+     variant="ghost"
      title={t("practice.translation.description")}
      onClick={() => onActiveViewChange("translation")}
     >
-     {t("practice.translation.open", { count: translationSegments.length })}
+     <span className="sm:hidden">{t("tabs.translation")}</span>
+     <span className="hidden sm:inline">
+      {t("practice.translation.open", { count: translationSegments.length })}
+     </span>
     </Button>
    ) : null}
    {dictationEntryCount > 0 ? (
     <Button
      type="button"
      size="toolbar"
-     variant="outline"
+     variant="ghost"
      title={t("practice.dictation.description")}
      onClick={() => onActiveViewChange("dictation")}
     >
-     {t("practice.dictation.open", {
-      count: dictationEntryCount,
-     })}
+     <span className="sm:hidden">{t("tabs.dictation")}</span>
+     <span className="hidden sm:inline">
+      {t("practice.dictation.open", { count: dictationEntryCount })}
+     </span>
     </Button>
    ) : null}
-  </Card>
+  </div>
  );
 }
 
@@ -257,97 +261,93 @@ export function BusinessChineseSectionsView({
    {showDesktopSectionNavigation ? (
     <DesktopSectionNavigation sections={visibleSections} onSelect={onSelectSection} />
    ) : null}
-   <div className="grid min-w-0 gap-3">
-    <Card variant="section" padding="sm" data-textbook-document className="grid min-w-0 gap-3">
-     {lesson.vocab.length > 0 &&
-     canonicalVocabularyTableIds.length === 0 &&
-     activeView === "all" ? (
-      <TextbookVocabularyPreview
-       vocabulary={lesson.vocab}
-       displayMode={displayMode}
-       onOpenVocabulary={() => onActiveViewChange("vocab")}
-      />
-     ) : null}
-     {activeView === "practice" &&
-     (practiceSubheadings.length > 1 ||
-      translationSegments.length > 0 ||
-      dictationEntryCount > 0 ||
-      practiceItems.length > 0) ? (
-      <BusinessChinesePracticeToolbar
-       practiceSubheadings={practiceSubheadings}
-       onSelectSection={onSelectSection}
-       translationSegments={translationSegments}
-       dictationEntryCount={dictationEntryCount}
-       practiceItems={practiceItems}
-       isInteractivePracticeOpen={isInteractivePracticeOpen}
-       onInteractivePracticeOpenChange={onInteractivePracticeOpenChange}
-       pip={pip}
-       onActiveViewChange={onActiveViewChange}
-      />
-     ) : null}
-     {activeView === "practice" && isInteractivePracticeOpen && practiceItems.length > 0 ? (
-      <UniversalExerciseRunner
-       items={practiceItems}
-       title={`Luyện tập bài học: ${lesson.title}`}
-       onClose={() => onInteractivePracticeOpenChange(false)}
-      />
-     ) : null}
-     {visibleSections.map((section, index) => {
-      const hasCanonicalVocabTable = section.blocks.some(
-       (block) => block.id === canonicalVocabularyTableIds[0],
-      );
-      const shouldDeferSection =
-       deferBelowFoldSections &&
-       index >= 2 &&
-       section.category !== "text" &&
-       !hasCanonicalVocabTable &&
-       section.blocks.length >= 40;
-      const isSectionRevealed = !shouldDeferSection || revealedSectionIds.has(section.id);
+   <div data-textbook-document className="grid min-w-0 gap-3">
+    {lesson.vocab.length > 0 && canonicalVocabularyTableIds.length === 0 && activeView === "all" ? (
+     <TextbookVocabularyPreview
+      vocabulary={lesson.vocab}
+      displayMode={displayMode}
+      onOpenVocabulary={() => onActiveViewChange("vocab")}
+     />
+    ) : null}
+    {activeView === "practice" &&
+    (practiceSubheadings.length > 1 ||
+     translationSegments.length > 0 ||
+     dictationEntryCount > 0 ||
+     practiceItems.length > 0) ? (
+     <BusinessChinesePracticeToolbar
+      practiceSubheadings={practiceSubheadings}
+      onSelectSection={onSelectSection}
+      translationSegments={translationSegments}
+      dictationEntryCount={dictationEntryCount}
+      practiceItems={practiceItems}
+      isInteractivePracticeOpen={isInteractivePracticeOpen}
+      onInteractivePracticeOpenChange={onInteractivePracticeOpenChange}
+      pip={pip}
+      onActiveViewChange={onActiveViewChange}
+     />
+    ) : null}
+    {activeView === "practice" && isInteractivePracticeOpen && practiceItems.length > 0 ? (
+     <UniversalExerciseRunner
+      items={practiceItems}
+      title={`Luyện tập bài học: ${lesson.title}`}
+      onClose={() => onInteractivePracticeOpenChange(false)}
+     />
+    ) : null}
+    {visibleSections.map((section, index) => {
+     const hasCanonicalVocabTable = section.blocks.some(
+      (block) => block.id === canonicalVocabularyTableIds[0],
+     );
+     const shouldDeferSection =
+      deferBelowFoldSections &&
+      index >= 2 &&
+      section.category !== "text" &&
+      !hasCanonicalVocabTable &&
+      section.blocks.length >= 40;
+     const isSectionRevealed = !shouldDeferSection || revealedSectionIds.has(section.id);
 
-      const renderSectionBody = () => (
-       <BusinessChineseSection
-        section={section}
-        displayMode={displayMode}
-        translations={translations}
-        canonicalVocabularyTableIds={canonicalVocabularyTableIds}
-        deferLayout={!showGrammarNavigation}
-        vocabularyPreview={
-         hasCanonicalVocabTable ? (
-          <TextbookVocabularyPreview
-           vocabulary={lesson.vocab}
-           displayMode={displayMode}
-           onOpenVocabulary={activeView === "all" ? () => onActiveViewChange("vocab") : undefined}
-          />
-         ) : undefined
-        }
-       />
-      );
-      return (
-       <Fragment key={section.id}>
-        {section.category === "text" ? (
-         <div className="min-w-0 content-auto">
-          <BusinessChineseReader
-           bookKey={bookKey}
-           document={sectionDocuments.get(section.id) ?? textReaderDocument}
-           services={index === 0 ? firstSectionServices : otherSectionServices}
-          />
-         </div>
-        ) : shouldDeferSection ? (
-         <DeferredLessonSection
-          section={section}
-          revealed={isSectionRevealed}
-          onReveal={onRevealSection}
-         >
-          {isSectionRevealed ? renderSectionBody() : null}
-         </DeferredLessonSection>
-        ) : (
-         renderSectionBody()
-        )}
-        {index < visibleSections.length - 1 ? <Separator /> : null}
-       </Fragment>
-      );
-     })}
-    </Card>
+     const renderSectionBody = () => (
+      <BusinessChineseSection
+       section={section}
+       displayMode={displayMode}
+       translations={translations}
+       canonicalVocabularyTableIds={canonicalVocabularyTableIds}
+       deferLayout={!showGrammarNavigation}
+       vocabularyPreview={
+        hasCanonicalVocabTable ? (
+         <TextbookVocabularyPreview
+          vocabulary={lesson.vocab}
+          displayMode={displayMode}
+          onOpenVocabulary={activeView === "all" ? () => onActiveViewChange("vocab") : undefined}
+         />
+        ) : undefined
+       }
+      />
+     );
+     return (
+      <Fragment key={section.id}>
+       {section.category === "text" ? (
+        <div className="min-w-0 content-auto">
+         <BusinessChineseReader
+          bookKey={bookKey}
+          document={sectionDocuments.get(section.id) ?? textReaderDocument}
+          services={index === 0 ? firstSectionServices : otherSectionServices}
+         />
+        </div>
+       ) : shouldDeferSection ? (
+        <DeferredLessonSection
+         section={section}
+         revealed={isSectionRevealed}
+         onReveal={onRevealSection}
+        >
+         {isSectionRevealed ? renderSectionBody() : null}
+        </DeferredLessonSection>
+       ) : (
+        renderSectionBody()
+       )}
+       {index < visibleSections.length - 1 ? <Separator /> : null}
+      </Fragment>
+     );
+    })}
    </div>
   </div>
  );

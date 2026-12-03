@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BrainCircuit, RefreshCcw } from "lucide-react";
+import { RefreshCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -121,23 +121,22 @@ export function AiTaskSettingsSection({ onCustomizeLookup }: { onCustomizeLookup
 
  return (
   <div className="grid gap-5">
-   <Card variant="section" padding="lg" className="grid gap-2">
-    <div className="flex items-center gap-2">
-     <BrainCircuit className="size-5" aria-hidden="true" />
-     <Typography as="h2" variant="sectionTitle" weight="bold">
-      {t("title")}
-     </Typography>
-    </div>
-    <Typography tone="muted">{t("description")}</Typography>
+   <header className="grid gap-1">
+    <Typography as="h2" variant="sectionTitle" weight="bold">
+     {t("title")}
+    </Typography>
+    <Typography as="p" variant="bodySmall" tone="muted">
+     {t("description")}
+    </Typography>
     {saveMutation.isError ? (
      <Typography role="alert" tone="danger">
       {t("saveError")}
      </Typography>
     ) : null}
-   </Card>
+   </header>
    {taskGroups.map((group) => (
     <section key={group} className="grid gap-3" aria-labelledby={`ai-task-group-${group}`}>
-     <Typography as="h2" id={`ai-task-group-${group}`} variant="cardTitle" weight="bold">
+     <Typography as="h3" id={`ai-task-group-${group}`} variant="cardTitle" weight="bold">
       {t(`groups.${group}`)}
      </Typography>
      {data.tasks

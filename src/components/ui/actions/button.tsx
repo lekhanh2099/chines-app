@@ -16,6 +16,13 @@ const buttonVariants = cva("group/button ui-btn", {
    navigation:
     "border-transparent text-foreground-muted hover:bg-surface-muted hover:text-foreground",
    navigationActive: "border-border-default/80 bg-surface text-primary font-semibold shadow-xs",
+   navigationRail:
+    "border-transparent font-medium text-foreground-muted hover:bg-surface-muted hover:text-foreground aria-[current=page]:bg-surface-muted/90 aria-[current=page]:font-semibold aria-[current=page]:text-primary aria-pressed:bg-surface-muted aria-pressed:font-semibold aria-pressed:text-primary data-[active=true]:bg-surface-muted data-[active=true]:text-primary [@media(pointer:coarse)]:min-h-11 " +
+    "aria-[current=page]:not-data-[size=icon]:relative aria-[current=page]:not-data-[size=icon]:before:pointer-events-none aria-[current=page]:not-data-[size=icon]:before:absolute aria-[current=page]:not-data-[size=icon]:before:inset-y-1.5 aria-[current=page]:not-data-[size=icon]:before:left-0 aria-[current=page]:not-data-[size=icon]:before:w-0.5 aria-[current=page]:not-data-[size=icon]:before:rounded-full aria-[current=page]:not-data-[size=icon]:before:bg-primary",
+   segmentedActive:
+    "border-border-subtle bg-surface text-primary font-semibold [&_[data-slot=typography]]:text-inherit",
+   tabUnderline:
+    "relative rounded-none border-0 bg-transparent font-medium text-foreground-muted hover:bg-transparent hover:text-foreground aria-selected:font-semibold aria-selected:text-primary aria-selected:after:absolute aria-selected:after:inset-x-1 aria-selected:after:bottom-0 aria-selected:after:h-0.5 aria-selected:after:rounded-full aria-selected:after:bg-primary",
    active: "app-active-item [&_[data-slot=typography]]:text-inherit",
    surface:
     "border-border-default bg-bg-subtle text-text-secondary hover:bg-bg-elevated hover:text-text-primary",
@@ -58,6 +65,9 @@ const buttonVariants = cva("group/button ui-btn", {
    inline:
     "min-h-0 min-w-[1.25em] h-auto gap-0 rounded-md px-0.5 py-0.5 align-baseline font-inherit leading-[inherit] select-text",
    tab: "h-9 min-h-9 gap-1.5 rounded-lg px-2 sm:h-11 sm:min-h-11 sm:gap-2 sm:px-3",
+   tabRail:
+    "h-10 min-h-10 gap-1.5 px-2.5 text-sm [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-h-11",
+   quickSettings: "min-h-10 gap-2 px-2 text-sm [@media(pointer:coarse)]:min-h-11",
   },
   align: {
    center: "justify-center text-center",

@@ -25,7 +25,7 @@
  },
  "appearance": {
   "title": "Giao diện",
-  "description": "Chế độ sáng tối quyết định nền tảng surface. Bảng màu thêm sắc rõ hơn cho canvas, sắc nhẹ cho Card và dùng cùng màu cho primary, focus, trạng thái chọn; popover, input và border vẫn giữ hệ trung tính để nội dung dễ đọc.",
+  "description": "Chọn chế độ sáng tối và bảng màu bạn thấy dễ đọc.",
   "modeTitle": "Chế độ sáng tối",
   "modeDescription": "“Theo thiết bị” tự đổi khi hệ điều hành đổi giao diện.",
   "modeAria": "Chọn chế độ sáng tối",

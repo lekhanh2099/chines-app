@@ -119,7 +119,7 @@ export function BusinessChineseWorkspaceViews({
    ) : null}
 
    {activeView === "text" ? (
-    <div data-textbook-document className="min-w-0">
+    <div data-textbook-document className="w-full min-w-0 pt-3">
      {readerContent}
     </div>
    ) : null}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo } from "react";
+import { type RefCallback, useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
@@ -46,10 +46,10 @@ export function useNotePdfLibrary() {
 }
 
 /**
- * Object URL of a PDF's library cover. Uses the cached cover, or draws one when
- * this device already holds the PDF; never downloads a PDF just for a cover.
+ * Binds the local cover to its image. Draws a cover only when this device
+ * already holds the PDF.
  */
-export function useNotePdfCoverUrl(attachment: NotePdfAttachment) {
+export function useNotePdfCoverImage(attachment: NotePdfAttachment) {
  const { userId } = useClientSession();
  const { data: cover } = useQuery({
   queryKey: [...noteQueryKeys.pdfAttachments(userId), "cover", attachment.id],
@@ -72,12 +72,14 @@ export function useNotePdfCoverUrl(attachment: NotePdfAttachment) {
   staleTime: Number.POSITIVE_INFINITY,
   retry: false,
  });
- const url = useMemo(() => (cover && cover.size > 0 ? URL.createObjectURL(cover) : ""), [cover]);
- useEffect(
-  () => () => {
-   if (url) URL.revokeObjectURL(url);
+ const imageRef: RefCallback<HTMLImageElement> = useCallback(
+  (image) => {
+   if (!image || !cover || cover.size === 0) return;
+   const url = URL.createObjectURL(cover);
+   image.src = url;
+   return () => URL.revokeObjectURL(url);
   },
-  [url],
+  [cover],
  );
- return url;
+ return { hasCover: Boolean(cover?.size), imageRef };
 }

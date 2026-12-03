@@ -14,7 +14,6 @@ import {
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
-import { Card } from "@/components/ui/layout/card";
 import {
  DropdownMenu,
  DropdownMenuContent,
@@ -23,6 +22,7 @@ import {
  DropdownMenuTrigger,
 } from "@/components/ui/overlays/dropdown-menu";
 import { Typography } from "@/components/ui/display/typography";
+import { cn } from "@/lib/utils";
 import {
  useReaderCommands,
  useReaderDisplay,
@@ -265,18 +265,14 @@ export function ReaderToolbar({ inline = false }: { inline?: boolean }) {
  return inline ? (
   <div className="min-w-0">{controls}</div>
  ) : (
-  <Card
-   padding="sm"
-   variant={toolbar?.stickyOffset ? "elevated" : "default"}
-   className={
-    toolbar?.stickyOffset === "tabs"
-     ? "min-w-0 sticky top-12 z-20"
-     : toolbar?.stickyOffset === "page"
-       ? "min-w-0 sticky top-0 z-20"
-       : "min-w-0"
-   }
+  <div
+   className={cn(
+    "min-w-0 border-y border-border-subtle bg-background/95 py-1.5",
+    toolbar?.stickyOffset === "tabs" && "sticky top-12 z-20",
+    toolbar?.stickyOffset === "page" && "sticky top-0 z-20",
+   )}
   >
    {controls}
-  </Card>
+  </div>
  );
 }

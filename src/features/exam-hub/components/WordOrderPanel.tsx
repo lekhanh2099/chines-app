@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/actions/button";
 import { Chip } from "@/components/ui/actions/chip";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
+import { Separator } from "@/components/ui/layout/separator";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import type { IOption } from "@/types/option";
 import { filterWordOrderItems, isWordOrderAnswerCorrect } from "../model/exam-hub-data";
@@ -190,7 +191,8 @@ function WordOrderCard({
 
    {isRevealed || isCorrect ? (
     <div className="grid min-w-0 gap-2.5">
-     <div className="grid min-w-0 gap-1.5 rounded-lg border border-border-default bg-surface-muted/60 p-3">
+     <Separator />
+     <div className="grid min-w-0 gap-1.5">
       <Typography as="div" variant="caption" tone="success" weight="semibold">
        {t("wordOrder.standardAnswerLabel")}
       </Typography>
@@ -203,7 +205,7 @@ function WordOrderCard({
      </div>
 
      {item.altAnswers.length > 0 ? (
-      <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/40 p-2.5">
+      <div className="grid min-w-0 gap-1">
        <Typography as="div" variant="caption" tone="muted" weight="semibold">
         {t("wordOrder.altAnswersLabel")}
        </Typography>
@@ -223,7 +225,7 @@ function WordOrderCard({
      </Typography>
 
      {showExplanations ? (
-      <div className="grid min-w-0 gap-1 rounded-lg border border-border-default bg-surface-muted/40 p-3">
+      <div className="grid min-w-0 gap-1">
        <Typography as="div" variant="caption" tone="muted" weight="semibold">
         {t("wordOrder.structureTipLabel")}
        </Typography>

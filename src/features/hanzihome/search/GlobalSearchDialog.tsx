@@ -136,7 +136,7 @@ export function GlobalSearchDialog({
     </DialogHeader>
 
     {/* Search Input Bar */}
-    <div className="relative border-b border-border-default">
+    <div className="relative">
      <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-text-muted" />
      <Input
       autoFocus

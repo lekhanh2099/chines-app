@@ -3,7 +3,6 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/actions/button";
-import { Card } from "@/components/ui/layout/card";
 import { IconTile } from "@/components/ui/display/icon-tile";
 
 export function LessonPreviewCard({
@@ -22,38 +21,36 @@ export function LessonPreviewCard({
  children: ReactNode;
 }) {
  return (
-  <Card variant="section" padding="lg">
-   <div className="grid gap-3">
-    <div className="flex items-start justify-between gap-3">
-     <div className="flex min-w-0 items-start gap-3">
-      <IconTile>
-       <Icon />
-      </IconTile>
-      <div className="min-w-0">
-       <Typography
-        variant="overline"
-        tone="muted"
-        weight="black"
-        tracking="wide"
-        transform="uppercase"
-       >
-        {eyebrow}
-       </Typography>
-       <Typography as="h2" variant="sectionTitle" tone="default" weight="black">
-        {title}
-       </Typography>
-      </div>
+  <section className="grid min-w-0 gap-2">
+   <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="flex min-w-0 items-start gap-3">
+     <IconTile>
+      <Icon />
+     </IconTile>
+     <div className="min-w-0">
+      <Typography
+       variant="overline"
+       tone="muted"
+       weight="black"
+       tracking="wide"
+       transform="uppercase"
+      >
+       {eyebrow}
+      </Typography>
+      <Typography as="h2" variant="sectionTitle" tone="default" weight="black">
+       {title}
+      </Typography>
      </div>
-
-     {actionLabel && onAction ? (
-      <Button type="button" variant="outline" size="toolbar" onClick={onAction}>
-       {actionLabel}
-      </Button>
-     ) : null}
     </div>
 
-    {children}
+    {actionLabel && onAction ? (
+     <Button type="button" variant="ghost" size="toolbar" onClick={onAction}>
+      {actionLabel}
+     </Button>
+    ) : null}
    </div>
-  </Card>
+
+   {children}
+  </section>
  );
 }

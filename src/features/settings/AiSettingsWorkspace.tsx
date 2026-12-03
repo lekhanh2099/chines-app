@@ -221,29 +221,30 @@ export function AiSettingsWorkspace({
   <Tabs<AiSettingsPanel>
    value={panel}
    items={tabItems}
-   listClassName="flex-wrap"
+   layout="wrap"
+   underline={false}
    aria-label={navigationT("tabs.aria")}
    onValueChange={(nextPanel) => {
     router.push(`/settings?section=ai&panel=${nextPanel}`, { scroll: false });
    }}
   >
-   <TabsContent value={AiSettingsPanelSchema.enum.tasks} className="pt-3">
+   <TabsContent value={AiSettingsPanelSchema.enum.tasks} className="grid gap-6 pt-5">
     <AiTaskSettingsSection onCustomizeLookup={() => setLookupPromptOpen(true)} />
    </TabsContent>
 
-   <TabsContent value={AiSettingsPanelSchema.enum.conversation} className="pt-3">
+   <TabsContent value={AiSettingsPanelSchema.enum.conversation} className="grid gap-6 pt-5">
     <AiConversationSettingsSection />
    </TabsContent>
 
-   <TabsContent value={AiSettingsPanelSchema.enum["daily-reading"]} className="pt-3">
+   <TabsContent value={AiSettingsPanelSchema.enum["daily-reading"]} className="grid gap-6 pt-5">
     {dailyReadingSettings}
    </TabsContent>
 
-   <TabsContent value={AiSettingsPanelSchema.enum.providers} className="grid gap-5 pt-3">
+   <TabsContent value={AiSettingsPanelSchema.enum.providers} className="grid gap-6 pt-5">
     <ApiKeyManagerSection />
    </TabsContent>
 
-   <TabsContent value={AiSettingsPanelSchema.enum.usage} className="pt-3">
+   <TabsContent value={AiSettingsPanelSchema.enum.usage} className="grid gap-6 pt-5">
     <AiActivitySettings />
    </TabsContent>
 
@@ -257,11 +258,11 @@ export function AiSettingsWorkspace({
       <Typography variant="bodySmall" tone="secondary">
        {navigationT("taskRouting.lookupPromptScope")}
       </Typography>
-      <details className="rounded-lg border border-border-default bg-bg-subtle p-4">
+      <details className="border-t border-border-default pt-3">
        <summary className="cursor-pointer font-bold">
         {navigationT("taskRouting.technicalPrompt")}
        </summary>
-       <div className="grid gap-6 pt-4 xl:grid-cols-2">
+       <div className="grid gap-3 pt-3 xl:grid-cols-2">
         <PromptPanel
          title={t("prompts.wordTitle")}
          description={t("prompts.wordDescription", { token: WORD_PLACEHOLDER })}

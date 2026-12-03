@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Monitor, Moon, Palette, Sun, type LucideIcon } from "lucide-react";
+import { Check, Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -10,10 +10,7 @@ import {
 } from "@/components/layout/theme/theme-contract";
 import { useTheme } from "@/components/layout/theme/ThemeProvider";
 import { Button } from "@/components/ui/actions/button";
-import { Card } from "@/components/ui/layout/card";
-import { IconTile } from "@/components/ui/display/icon-tile";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
-import { Separator } from "@/components/ui/layout/separator";
 import { Typography } from "@/components/ui/display/typography";
 
 export function AppearanceSettingsSection() {
@@ -52,22 +49,17 @@ export function AppearanceSettingsSection() {
  const selectedPalette = paletteOptions.find((option) => option.value === palette);
 
  return (
-  <Card variant="section" padding="lg" className="grid gap-5">
-   <div className="flex min-w-0 items-start gap-3">
-    <IconTile tone="accent" size="md">
-     <Palette />
-    </IconTile>
-    <div className="grid min-w-0 gap-1">
-     <Typography as="h2" variant="sectionTitle" weight="bold">
-      {t("title")}
-     </Typography>
-     <Typography as="p" variant="bodySmall" tone="muted" leading="standard">
-      {t("description")}
-     </Typography>
-    </div>
-   </div>
+  <section className="grid gap-3">
+   <header className="grid gap-1">
+    <Typography as="h2" variant="sectionTitle" weight="bold">
+     {t("title")}
+    </Typography>
+    <Typography as="p" variant="bodySmall" tone="muted">
+     {t("description")}
+    </Typography>
+   </header>
 
-   <div className="grid gap-3">
+   <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
     <div className="grid gap-1">
      <Typography as="h3" variant="label" weight="bold">
       {t("modeTitle")}
@@ -81,26 +73,21 @@ export function AppearanceSettingsSection() {
      items={themeModeItems}
      onChange={setMode}
      density="touch"
+     layout="wrap"
+     className="w-auto"
      aria-label={t("modeAria")}
     />
    </div>
 
-   <Separator />
-
-   <div className="grid gap-3">
-    <div className="grid gap-1">
-     <Typography as="h3" variant="label" weight="bold">
-      {t("paletteTitle")}
-     </Typography>
-     <Typography as="p" variant="caption" tone="muted">
-      {t("paletteDescription")}
-     </Typography>
-    </div>
+   <div className="grid gap-2">
+    <Typography as="h3" variant="label" weight="bold">
+     {t("paletteTitle")}
+    </Typography>
 
     <div
      role="group"
      aria-label={t("paletteAria")}
-     className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3"
+     className="grid grid-cols-2 gap-1.5 sm:grid-cols-3"
     >
      {paletteOptions.map((option) => {
       const selected = palette === option.value;
@@ -109,9 +96,10 @@ export function AppearanceSettingsSection() {
        <Button
         key={option.value}
         type="button"
-        variant={selected ? "active" : "outline"}
+        variant={selected ? "segmentedActive" : "ghost"}
         size="touch"
         align="between"
+        wrap="normal"
         aria-pressed={selected}
         onClick={() => setPalette(option.value)}
         className="w-full"
@@ -122,18 +110,19 @@ export function AppearanceSettingsSection() {
           data-theme-swatch={option.value}
           aria-hidden="true"
          />
-         <span className="truncate">{option.label}</span>
+         <span className="min-w-0 text-left">{option.label}</span>
         </span>
         {selected ? <Check data-icon="inline-end" /> : null}
        </Button>
       );
      })}
     </div>
-
-    <Typography as="p" variant="caption" tone="muted" leading="standard">
-     {selectedPalette?.description}
-    </Typography>
+    {selectedPalette ? (
+     <Typography as="p" variant="bodySmall" tone="muted">
+      {selectedPalette.description}
+     </Typography>
+    ) : null}
    </div>
-  </Card>
+  </section>
  );
 }

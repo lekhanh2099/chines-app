@@ -162,17 +162,9 @@ export function NotesLibraryNavigator({
 
  return (
   <>
-   <nav aria-label={t("library")} className="grid content-start gap-5">
+   <nav aria-label={t("library")} className="grid content-start gap-3">
     <section className="grid gap-1">
-     <Typography
-      as="h2"
-      variant="sectionTitle"
-      tone="muted"
-      weight="black"
-      tracking="wide"
-      transform="uppercase"
-      className="px-2"
-     >
+     <Typography as="h2" variant="overline" tone="muted" className="px-2">
       {t("views.library")}
      </Typography>
      {smartViewDefinitions.map((view) => {
@@ -181,8 +173,9 @@ export function NotesLibraryNavigator({
       return (
        <Button
         key={view.value}
-        variant={activeView === view.value ? "menuActive" : "menu"}
-        size="menu"
+        variant="navigationRail"
+        size="toolbar"
+        align="start"
         aria-pressed={activeView === view.value}
         onClick={() => chooseView(view.value)}
        >
@@ -198,14 +191,7 @@ export function NotesLibraryNavigator({
 
     <section className="grid gap-1">
      <div className="flex items-center justify-between gap-2 px-2">
-      <Typography
-       as="h2"
-       variant="sectionTitle"
-       tone="muted"
-       weight="black"
-       tracking="wide"
-       transform="uppercase"
-      >
+      <Typography as="h2" variant="overline" tone="muted">
        {t("folders.title")}
       </Typography>
       <Button
@@ -340,14 +326,15 @@ function FolderNavigationRow({
   <div className="grid gap-1">
    <div className="flex min-w-0 items-center gap-1">
     <Button
-     variant={activeView === view ? "menuActive" : "menu"}
-     size="menu"
+     variant="navigationRail"
+     size="toolbar"
+     align="start"
      aria-pressed={activeView === view}
      className="min-w-0 flex-1"
      onClick={() => onChoose(view)}
     >
      <Folder />
-     <Typography as="span" clamp="one">
+     <Typography as="span" tone="inherit" clamp="one">
       {folder.name}
      </Typography>
      <Typography variant="caption" tone="muted" className="ml-auto">
@@ -383,7 +370,7 @@ function FolderNavigationRow({
     </DropdownMenu>
    </div>
    {folder.children.length > 0 ? (
-    <div className="relative grid gap-1 pl-7 before:absolute before:inset-y-0 before:left-5 before:w-px before:bg-border-default">
+    <div className="relative grid gap-1 pl-6 before:absolute before:inset-y-0 before:left-3 before:w-px before:bg-border-subtle">
      {folder.children.map((child) => (
       <FolderNavigationRow
        key={child.id}

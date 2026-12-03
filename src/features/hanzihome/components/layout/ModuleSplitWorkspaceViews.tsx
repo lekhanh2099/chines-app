@@ -77,13 +77,7 @@ export function ModuleSelectorControls({
     </Select>
    </div>
    <div className="hidden xl:block">
-    <HanziHomeStudyTabs
-     value={activeModule}
-     items={lessonTabs}
-     onChange={onSelectModule}
-     compact
-     surface="transparent"
-    />
+    <HanziHomeStudyTabs value={activeModule} items={lessonTabs} onChange={onSelectModule} compact />
    </div>
   </div>
  );

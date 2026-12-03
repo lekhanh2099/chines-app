@@ -6,6 +6,7 @@ import {
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { Typography } from "@/components/ui/display/typography";
+import { IconTile } from "@/components/ui/display/icon-tile";
 import { focusRingClassName } from "@/components/ui/focus-ring";
 import { Card } from "@/components/ui/layout/card";
 import { Lightbulb, Sigma } from "lucide-react";
@@ -37,15 +38,11 @@ export function StructuredGrammarContent({ point, exampleLimit }: StructuredGram
  return (
   <div className="grid gap-4">
    {point.core && (
-    <section className="grid gap-3 rounded-xl border border-primary/20 bg-primary/8 p-4">
+    <section className="grid gap-2">
      <div className="flex items-center gap-2">
-      <StudyInstructionText
-       as="span"
-       tone="primary"
-       className="flex h-8 w-8 items-center justify-center rounded-lg bg-bg-primary"
-      >
-       <Lightbulb className="h-4 w-4" />
-      </StudyInstructionText>
+      <IconTile size="sm">
+       <Lightbulb />
+      </IconTile>
       <StudyInstructionText
        variant="overline"
        tone="primary"
@@ -68,13 +65,9 @@ export function StructuredGrammarContent({ point, exampleLimit }: StructuredGram
    {point.structuresView.length > 0 && (
     <section className="grid gap-3 border-t border-border-default pt-4">
      <div className="flex items-center gap-2">
-      <StudyInstructionText
-       as="span"
-       tone="info"
-       className="flex h-8 w-8 items-center justify-center rounded-lg bg-bg-primary"
-      >
-       <Sigma className="h-4 w-4" />
-      </StudyInstructionText>
+      <IconTile size="sm" tone="info">
+       <Sigma />
+      </IconTile>
       <div>
        <StudyInstructionText
         variant="overline"
@@ -114,7 +107,7 @@ export function StructuredGrammarContent({ point, exampleLimit }: StructuredGram
      {examples.map((example, index) => (
       <div
        key={example.id || index}
-       className="rounded-xl border border-border-subtle bg-bg-subtle p-3 sm:p-4"
+       className="grid min-w-0 gap-1 border-t border-border-default pt-2"
       >
        <div className="flex min-w-0 items-start gap-2">
         <HanziText

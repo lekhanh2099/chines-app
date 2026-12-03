@@ -47,14 +47,14 @@ export function NoteTabBar({
  const createNoteLabel = focusLocked ? t("focusBlocksNew") : t("openMore");
 
  return (
-  <div className="hidden shrink-0 flex-col border-b border-border-default bg-bg-card md:flex">
+  <div className="hidden shrink-0 flex-col border-b border-border-subtle bg-background md:flex">
    {hasTopRow ? (
-    <div className="flex min-h-14 min-w-0 items-center gap-2 border-b border-border-default/70 px-4 py-2">
+    <div className="flex min-h-14 min-w-0 items-center gap-2 border-b border-border-subtle px-4 py-2">
      {leading ? <div className="flex min-w-0 flex-1 items-center gap-2">{leading}</div> : null}
      {trailing ? <div className="shrink-0">{trailing}</div> : null}
     </div>
    ) : null}
-   <div className="flex min-h-12 min-w-0 flex-nowrap items-center gap-2 overflow-hidden px-3 py-2 sm:px-4">
+   <div className="flex min-h-12 min-w-0 flex-nowrap items-center gap-1.5 overflow-hidden px-3 py-1 sm:px-4">
     <Tabs
      value={currentTabId}
      items={tabItems}
@@ -121,7 +121,7 @@ export function NoteTabBar({
     ) : null}
     <Button
      type="button"
-     variant="outline"
+     variant="ghost"
      size="icon-toolbar"
      className="shrink-0"
      onClick={onCreateNote}

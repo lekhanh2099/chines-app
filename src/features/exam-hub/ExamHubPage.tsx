@@ -132,7 +132,7 @@ export function ExamHubPage({
      onValueChange={setActiveTab}
      underline
      className="grid min-w-0 gap-4"
-     listClassName="sticky top-0 z-30 bg-background/95 backdrop-blur-md"
+     listClassName="sticky top-0 z-30 bg-background"
      items={[
       {
        key: ExamTabIdSchema.enum["marked-vocab"],

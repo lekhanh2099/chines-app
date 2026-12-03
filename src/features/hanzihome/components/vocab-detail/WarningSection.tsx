@@ -5,12 +5,9 @@ import { VocabReadingSection } from "./VocabReadingSection";
 export function WarningSection({ warnings }: { warnings: Warning[] }) {
  return (
   <VocabReadingSection id="vocab-notes" title="Lưu ý lỗi sai">
-   <div className="grid gap-3">
+   <div className="grid divide-y divide-border-default/70">
     {warnings.map((warning) => (
-     <div
-      key={warning.id}
-      className="grid gap-2 rounded-xl border border-border-default bg-bg-card p-3"
-     >
+     <div key={warning.id} className="grid gap-1 py-2 first:pt-0 last:pb-0">
       {warning.rule_vi && (
        <StudyInstructionText tone="default" weight="black">
         {warning.rule_vi}

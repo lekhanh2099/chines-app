@@ -75,6 +75,36 @@ describe("theme palette contract", () => {
   expect(globalsCss).toContain("--theme-primary: oklch(0.72 0.17 258)");
  });
 
+ it("keeps the dark Editorial surface steps soft and outline controls transparent at rest", () => {
+  expect(globalsCss).toContain("--theme-surface: oklch(0.198 0.032 264);");
+  expect(globalsCss).toContain("--theme-surface-raised: oklch(0.222 0.035 264);");
+  expect(globalsCss).toContain("--theme-surface-muted: oklch(0.242 0.038 264);");
+  expect(globalsCss).toContain("--theme-surface-hover: oklch(0.278 0.042 264);");
+  expect(globalsCss).toMatch(
+   /@utility ui-btn-outline \{\s+@apply border-border-default bg-transparent /,
+  );
+ });
+
+ it("registers a quieter border token in both modes and every palette override", () => {
+  expect(globalsCss).toContain("--color-border-subtle: var(--theme-border-subtle);");
+  expect(globalsCss).toContain("--theme-border-subtle: oklch(0.922 0.015 258);");
+  expect(globalsCss).toContain("--theme-border-subtle: oklch(0.255 0.032 264);");
+
+  for (const css of [globalsCss, paletteCss]) {
+   for (const block of css.split("}").filter((block) => block.includes("--theme-border:"))) {
+    const channels = /--theme-border: oklch\(([\d.]+) [\d.]+ [\d.]+\);/.exec(block);
+    const subtleChannels = /--theme-border-subtle: oklch\(([\d.]+) [\d.]+ [\d.]+\);/.exec(block);
+    expect(channels?.[1]).toBeDefined();
+    expect(subtleChannels?.[1]).toBeDefined();
+    if (block.includes('[data-theme="dark"]')) {
+     expect(Number(subtleChannels?.[1])).toBeLessThan(Number(channels?.[1]));
+    } else {
+     expect(Number(subtleChannels?.[1])).toBeGreaterThan(Number(channels?.[1]));
+    }
+   }
+  }
+ });
+
  it("keeps palettes on source semantic theme roles instead of redefining app foundations", () => {
   expect(paletteCss).toContain("--theme-background:");
   expect(paletteCss).toContain("--theme-primary:");

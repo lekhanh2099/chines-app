@@ -48,7 +48,7 @@ export function HanziHomeReadingSettingsSection() {
      <Typography as="h2" variant="sectionTitle" tone="default" weight="bold">
       Thiết lập đọc
      </Typography>
-     <Typography as="p" tone="secondary" leading="standard" className="max-w-3xl">
+     <Typography as="p" variant="bodySmall" tone="muted" leading="standard" className="max-w-3xl">
       Điều chỉnh font, cỡ chữ, cách mở nội dung, pinyin, nghĩa và đáp án. Khung xem trước cập nhật
       theo cùng thiết lập đang dùng trong bài học.
      </Typography>

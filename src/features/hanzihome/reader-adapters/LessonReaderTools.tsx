@@ -240,11 +240,11 @@ export function LessonReaderHeaderSettings({
  const panels = useMemo(
   () => ({
    reading: (
-    <div className="grid divide-y divide-border-default">
+    <div className="grid">
      {visibilityOptions.map((option) => (
       <label
        key={option.key}
-       className="flex min-h-12 items-center justify-between gap-3 px-3 py-2"
+       className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11"
       >
        <Typography as="span" variant="bodySmall">
         {option.label}
@@ -261,7 +261,7 @@ export function LessonReaderHeaderSettings({
        />
       </label>
      ))}
-     <label className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+     <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
       <Typography as="span" variant="bodySmall">
        {t("autoPinyin")}
       </Typography>
@@ -272,7 +272,8 @@ export function LessonReaderHeaderSettings({
        onCheckedChange={(checked) => onDisplayModeChange({ autoDetectPinyin: checked })}
       />
      </label>
-     <div className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+     <Separator />
+     <div className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
       <Typography as="span" variant="bodySmall">
        {t("font")}
       </Typography>
@@ -284,7 +285,7 @@ export function LessonReaderHeaderSettings({
         if (option) onDisplayModeChange({ hanziFont: option.value });
        }}
       >
-       <SelectTrigger aria-label={t("font")}>
+       <SelectTrigger aria-label={t("font")} size="sm" className="w-36 min-w-0">
         <SelectValue />
        </SelectTrigger>
        <SelectContent>
@@ -299,7 +300,7 @@ export function LessonReaderHeaderSettings({
        </SelectContent>
       </Select>
      </div>
-     <div className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+     <div className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
       <Typography as="span" variant="bodySmall">
        {t("size")}
       </Typography>
@@ -311,7 +312,7 @@ export function LessonReaderHeaderSettings({
         if (option) onDisplayModeChange({ hanziSize: option.value });
        }}
       >
-       <SelectTrigger aria-label={t("size")}>
+       <SelectTrigger aria-label={t("size")} size="sm" className="w-36 min-w-0">
         <SelectValue />
        </SelectTrigger>
        <SelectContent>
@@ -323,9 +324,9 @@ export function LessonReaderHeaderSettings({
        </SelectContent>
       </Select>
      </div>
-     <div className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+     <div className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
       <Typography as="span" variant="bodySmall">
-       Cách mở nội dung
+       {t("revealMode")}
       </Typography>
       <Select
        value={displayMode.revealMode}
@@ -335,7 +336,7 @@ export function LessonReaderHeaderSettings({
         if (option) onDisplayModeChange({ revealMode: option.value });
        }}
       >
-       <SelectTrigger aria-label="Cách mở nội dung">
+       <SelectTrigger aria-label={t("revealMode")} size="sm" className="w-36 min-w-0">
         <SelectValue />
        </SelectTrigger>
        <SelectContent>
@@ -347,7 +348,8 @@ export function LessonReaderHeaderSettings({
        </SelectContent>
       </Select>
      </div>
-     <label className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+     <Separator />
+     <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
       <Typography as="span" variant="bodySmall">
        {t("focus")}
       </Typography>
@@ -360,10 +362,10 @@ export function LessonReaderHeaderSettings({
     </div>
    ),
    listening: (
-    <div className="grid gap-1">
+    <div className="grid">
      <Button
       variant="menu"
-      size="menu"
+      size="quickSettings"
       align="start"
       disabled={segmentCount === 0}
       onClick={() => commands.playAll()}
@@ -373,7 +375,7 @@ export function LessonReaderHeaderSettings({
      </Button>
      <Button
       variant="menu"
-      size="menu"
+      size="quickSettings"
       align="start"
       disabled={segmentCount === 0}
       onClick={commands.restartCurrent}
@@ -383,7 +385,7 @@ export function LessonReaderHeaderSettings({
      </Button>
      <Button
       variant="menu"
-      size="menu"
+      size="quickSettings"
       align="start"
       disabled={playbackStatus === "idle"}
       onClick={commands.stop}
@@ -392,7 +394,7 @@ export function LessonReaderHeaderSettings({
       {commandLabels("stopReading")}
      </Button>
      <Separator />
-     <div className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+     <div className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
       <Typography as="span" variant="bodySmall">
        {commandLabels("rate")}
       </Typography>
@@ -403,7 +405,7 @@ export function LessonReaderHeaderSettings({
         if (option !== undefined) commands.setRate(option);
        }}
       >
-       <SelectTrigger aria-label={commandLabels("rate")}>
+       <SelectTrigger aria-label={commandLabels("rate")} size="sm" className="w-36 min-w-0">
         <SelectValue />
        </SelectTrigger>
        <SelectContent>
@@ -415,7 +417,7 @@ export function LessonReaderHeaderSettings({
        </SelectContent>
       </Select>
      </div>
-     <label className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+     <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
       <Typography as="span" variant="bodySmall">
        {t("loop")}
       </Typography>
@@ -425,7 +427,7 @@ export function LessonReaderHeaderSettings({
        onCheckedChange={() => actions.toggleLoop()}
       />
      </label>
-     <label className="flex min-h-12 items-center justify-between gap-3 px-3 py-2">
+     <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
       <Typography as="span" variant="bodySmall">
        {t("autoAdvance")}
       </Typography>
@@ -437,7 +439,7 @@ export function LessonReaderHeaderSettings({
      </label>
      <Separator />
      <BasePopover.Close
-      render={<Button variant="menu" size="menu" align="start" />}
+      render={<Button variant="menu" size="quickSettings" align="start" />}
       onClick={() => setAudioSettingsOpen(true)}
      >
       <Volume2 />

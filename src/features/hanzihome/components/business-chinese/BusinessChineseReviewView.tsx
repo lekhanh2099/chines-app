@@ -50,7 +50,7 @@ export function BusinessChineseReviewView({
  const { isPipOpen, closePip, isInAppFloatingOpen, setIsInAppFloatingOpen, handleTogglePip } = pip;
 
  return (
-  <div data-textbook-document className="mx-auto grid w-full max-w-4xl min-w-0 gap-4">
+  <div data-textbook-document className="grid w-full min-w-0 gap-4">
    <Card
     variant="subtle"
     padding="sm"
@@ -116,7 +116,7 @@ export function BusinessChineseReviewView({
     <BusinessChineseContextualDrills drills={contextualDrills} />
    ) : (
     <>
-     <div hidden={isPipOpen || isInAppFloatingOpen}>
+     <div className="mx-auto w-full max-w-4xl" hidden={isPipOpen || isInAppFloatingOpen}>
       {/* Kept mounted to preserve progress, but muted while the same deck
           runs in the PiP/floating window so the two never read at once. */}
       <FastSpeechSuspendedContext.Provider value={isPipOpen || isInAppFloatingOpen}>

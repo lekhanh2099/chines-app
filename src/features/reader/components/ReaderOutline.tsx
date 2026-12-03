@@ -55,6 +55,7 @@ export function ReaderOutline({ compact = false }: { compact?: boolean }) {
   >
    <SelectTrigger
     size="sm"
+    variant="outline"
     hideIcon
     aria-label={commandLabels("openOutline")}
     title={t("aria")}

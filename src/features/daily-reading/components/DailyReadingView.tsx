@@ -203,7 +203,7 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
         />
        }
        actions={toolbar}
-       listClassName="hanzihome-liquid-toolbar flex sticky top-0 z-30 bg-background/95 backdrop-blur-md"
+       listClassName="sticky top-0 z-30 bg-background"
        aria-label={t("tabs.aria")}
       >
        <TabsContent value="reader" className="grid gap-3 pt-3">

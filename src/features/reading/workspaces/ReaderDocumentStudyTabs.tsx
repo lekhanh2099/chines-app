@@ -73,7 +73,7 @@ export function ReaderDocumentStudyTabs({
      requestNavigation(() => onWorkspaceTabChange(nextTab.id));
     }
    }}
-   listClassName="sticky top-0 z-30 border border-border-default bg-bg-subtle/95 backdrop-blur"
+   listClassName="sticky top-0 z-30 bg-background"
    aria-label={t("chrome.tabsAria")}
   >
    <TabsContent value={activeGroup} className="grid gap-3 pt-3">

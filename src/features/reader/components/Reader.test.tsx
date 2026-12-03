@@ -9,8 +9,10 @@ import {
  getContextualReadingUnits,
 } from "@/lib/pronunciation/contextual-pronunciation";
 import { Reader } from "./Reader";
+import { cookReaderData } from "../model/cook-reader-data";
 import { defaultReaderDisplay } from "../model/reader-display";
-import { useReaderSelector } from "../runtime/reader-context";
+import { ReaderStoreContext, useReaderSelector } from "../runtime/reader-context";
+import { createReaderStore } from "../runtime/reader-store";
 import type { ReactNode } from "react";
 
 const locales = ["vi", "en", "zh-CN"] satisfies readonly AppLocale[];
@@ -111,7 +113,7 @@ describe("standalone Reader facade", () => {
   expect(html).toContain('data-reader-segment="speaker-turn"');
   expect(html).toContain('data-reader-segment="quote"');
  });
- it("keeps each source paragraph in its own card and marks only the current segment", async () => {
+ it("keeps source paragraphs distinct without styling the idle navigation target as playback", async () => {
   const messages = await loadAppMessages("vi");
   const html = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages}>
@@ -132,14 +134,15 @@ describe("standalone Reader facade", () => {
   const articles = html.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
   const firstArticle = articles[0];
   const secondArticle = articles[1];
-  if (!firstArticle || !secondArticle) throw new Error("Expected both source paragraph cards.");
+  if (!firstArticle || !secondArticle) throw new Error("Expected both source paragraphs.");
 
   expect(articles).toHaveLength(2);
   expect(html.match(/data-reader-toolbar/g)).toHaveLength(1);
   expect(firstArticle).toContain('data-reader-segment="first"');
   expect(firstArticle).toContain('data-active="true"');
   expect(firstArticle).toContain('aria-current="true"');
-  expect(firstArticle.slice(0, firstArticle.indexOf(">"))).toContain("bg-surface-muted");
+  expect(firstArticle).toContain('data-playback-status="idle"');
+  expect(firstArticle).toContain('data-variant="navigation"');
   expect(firstArticle).toContain("Xin chào.");
   expect(firstArticle).not.toContain("Tạm biệt.");
   const firstText = Array.from(firstArticle.matchAll(/>([^<>]*)</g), (match) => match[1]).join("");
@@ -147,8 +150,6 @@ describe("standalone Reader facade", () => {
   expect(secondArticle).toContain('data-reader-segment="second"');
   expect(secondArticle).toContain('data-active="false"');
   expect(secondArticle).not.toContain('aria-current="true"');
-  expect(secondArticle.slice(0, secondArticle.indexOf(">"))).toContain("bg-surface");
-  expect(secondArticle.slice(0, secondArticle.indexOf(">"))).not.toContain("bg-surface-muted");
   expect(secondArticle).toContain("Tạm biệt.");
   expect(secondArticle).not.toContain("Xin chào.");
   const secondText = Array.from(secondArticle.matchAll(/>([^<>]*)</g), (match) => match[1]).join(
@@ -156,11 +157,42 @@ describe("standalone Reader facade", () => {
   );
   expect(secondText).toContain("再见。");
   for (const article of articles) {
-   expect(article.match(/data-slot="card"/g)).toHaveLength(1);
+   const openingTag = article.slice(0, article.indexOf(">"));
+   expect(openingTag).not.toContain("border");
+   expect(openingTag).not.toMatch(/\sbg-surface/);
    expect(
     article.split(`aria-label="${messages.Reader.study.chrome.commands.listen}"`),
    ).toHaveLength(2);
   }
+ });
+ it("highlights the playback segment independently of the navigation target", async () => {
+  const messages = await loadAppMessages("vi");
+  const data = [
+   { id: "first", zh: "你好。" },
+   { id: "second", zh: "再见。" },
+  ];
+  const store = createReaderStore(cookReaderData(data));
+  store.actions.syncPlayback({ ...store.state.playback, segmentId: "second", status: "playing" });
+
+  const html = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages}>
+    <Reader
+     data={data}
+     services={{
+      speech: { speak: async () => ({ completed: true, cancelled: false }), stop: () => {} },
+      renderReader: ({ content }) => (
+       <ReaderStoreContext.Provider value={store}>{content}</ReaderStoreContext.Provider>
+      ),
+     }}
+    />
+   </NextIntlClientProvider>,
+  );
+  const first = html.match(/<article\b[^>]*data-reader-segment="first"[^>]*>/)?.[0];
+  const second = html.match(/<article\b[^>]*data-reader-segment="second"[^>]*>/)?.[0];
+  expect(first).toContain('aria-current="true"');
+  expect(first).not.toMatch(/\sbg-surface/);
+  expect(second).toContain('data-playback-status="playing"');
+  expect(second).toMatch(/\sbg-surface"/);
  });
  it.each(locales)(
   "renders source content and translated controls in %s without product providers",

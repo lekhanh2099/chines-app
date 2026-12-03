@@ -1,15 +1,14 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Brain, MessageCircleMore } from "lucide-react";
+import { Brain } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
-import { IconTile } from "@/components/ui/display/icon-tile";
 import { Label } from "@/components/ui/forms/label";
 import {
  Select,
@@ -130,12 +129,8 @@ export function AiConversationSettingsSection() {
 
  return (
   <>
-   <Card variant="section" padding="lg" className="grid gap-5">
-    <SectionHeading
-     icon={<MessageCircleMore aria-hidden="true" />}
-     title={t("title")}
-     description={t("description")}
-    />
+   <section className="grid min-w-0 gap-5">
+    <SectionHeading title={t("title")} description={t("description")} />
 
     <section className="grid gap-3" aria-labelledby="ai-conversation-overview-heading">
      <Typography id="ai-conversation-overview-heading" as="h3" variant="cardTitle" weight="bold">
@@ -269,7 +264,7 @@ export function AiConversationSettingsSection() {
       </Typography>
      </div>
 
-     <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+     <div className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-2.5">
       <div className="grid min-w-0 gap-1">
        <Label htmlFor="ai-account-memory" variant="label" tone="default" weight="bold">
         {t("memory.enabledLabel")}
@@ -294,6 +289,8 @@ export function AiConversationSettingsSection() {
       />
      </div>
 
+     <Separator />
+
      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="grid min-w-0 gap-1">
        <Typography weight="semibold">
@@ -309,7 +306,7 @@ export function AiConversationSettingsSection() {
       </Button>
      </div>
     </section>
-   </Card>
+   </section>
 
    <AiConversationMemoryManagerDialog
     open={memoryManagerOpen}
@@ -321,29 +318,16 @@ export function AiConversationSettingsSection() {
  );
 }
 
-function SectionHeading({
- icon,
- title,
- description,
-}: {
- icon: ReactNode;
- title: string;
- description: string;
-}) {
+function SectionHeading({ title, description }: { title: string; description: string }) {
  return (
-  <div className="flex min-w-0 items-start gap-3">
-   <IconTile tone="accent" size="sm">
-    {icon}
-   </IconTile>
-   <div className="grid min-w-0 gap-1">
-    <Typography as="h2" variant="sectionTitle" weight="bold">
-     {title}
-    </Typography>
-    <Typography as="p" tone="secondary" leading="standard">
-     {description}
-    </Typography>
-   </div>
-  </div>
+  <header className="grid min-w-0 gap-1">
+   <Typography as="h2" variant="sectionTitle" weight="bold">
+    {title}
+   </Typography>
+   <Typography as="p" variant="bodySmall" tone="muted" leading="standard">
+    {description}
+   </Typography>
+  </header>
  );
 }
 

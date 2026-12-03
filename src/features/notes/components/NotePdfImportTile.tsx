@@ -48,18 +48,15 @@ export function NotePdfImportTile() {
    <ActionCard
     disabled={pdfImport.isPending}
     onClick={() => inputRef.current?.click()}
-    className="grid aspect-[3/4] place-content-center justify-items-center gap-3"
+    className="grid aspect-[4/3] place-content-center justify-items-center gap-2"
    >
-    <IconTile tone="accent" size="lg">
+    <IconTile tone="accent" size="sm">
      {pdfImport.isPending ? <Loader2 className="animate-spin" /> : <FilePlus2 />}
     </IconTile>
     <Typography as="span" variant="bodySmall" weight="bold" tone="accent">
      {pdfImport.isPending ? t("import.pdfImporting") : t("grid.addPdf")}
     </Typography>
    </ActionCard>
-   <Typography as="p" variant="caption" tone="muted" className="px-0.5">
-    {t("grid.addPdfHint")}
-   </Typography>
   </div>
  );
 }
