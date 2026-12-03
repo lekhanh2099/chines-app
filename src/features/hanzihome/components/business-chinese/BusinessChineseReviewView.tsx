@@ -61,7 +61,7 @@ export function BusinessChineseReviewView({
       {t("vocabReview.eyebrow")}
      </Typography>
      <Badge variant="accent" size="sm" casing="natural">
-      {t("vocabReview.title", { count: lesson.vocab.length })}
+      {t("vocabReview.title", { count: vocabItems?.length ?? lesson.vocab.length })}
      </Badge>
     </div>
 
