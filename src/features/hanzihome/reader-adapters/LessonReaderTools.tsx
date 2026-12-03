@@ -29,8 +29,7 @@ import {
 } from "@/components/ui/overlays/dropdown-menu";
 import { HanziFontPreview } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { BasePopover } from "@/components/ui/overlays/base-popover";
-import { OfflineAudioSettingsDialog } from "@/features/speech/OfflineAudioSettingsDialog";
-import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import { VoiceSettingsDialog } from "@/features/speech/VoiceSettingsDialog";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 import { readingFocusStore } from "@/stores/shell/reading-focus-store";
 import { Switch } from "@/components/ui/forms/switch";
@@ -218,11 +217,9 @@ export function LessonReaderTools({
 
 /** Publishes the active workspace Reader's controls, without moving its state into the shell. */
 export function LessonReaderHeaderSettings({
- lesson,
  displayMode,
  onDisplayModeChange,
 }: {
- lesson: TextbookLesson;
  displayMode: LessonDisplayMode;
  onDisplayModeChange: (updates: Partial<LessonDisplayMode>) => void;
 }) {
@@ -444,7 +441,7 @@ export function LessonReaderHeaderSettings({
       onClick={() => setAudioSettingsOpen(true)}
      >
       <Volume2 />
-      {lessonLabels("voiceAndOffline")}
+      {lessonLabels("voiceSettings")}
      </BasePopover.Close>
     </div>
    ),
@@ -471,8 +468,7 @@ export function LessonReaderHeaderSettings({
  }, [ownerId, panels]);
  useEffect(() => () => headerToolbarStore.actions.clearOwnedSettings(ownerId), [ownerId]);
  return (
-  <OfflineAudioSettingsDialog
-   lesson={lesson}
+  <VoiceSettingsDialog
    trigger={null}
    open={audioSettingsOpen}
    onOpenChange={setAudioSettingsOpen}

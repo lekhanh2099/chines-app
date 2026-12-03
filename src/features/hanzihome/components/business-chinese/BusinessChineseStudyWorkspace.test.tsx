@@ -1635,7 +1635,7 @@ describe("textbook persisted settings and view", fullLessonRenderTimeout, () => 
   },
  );
 
- it("renders lesson immediately even when learning state is loading (offline readiness)", () => {
+ it("renders lesson immediately even when learning state is loading", () => {
   const books = getTextbookCatalog();
   const lesson = getTextbookLesson("nhip-cau", 2);
   if (!lesson) throw new Error("Missing textbook fixture");

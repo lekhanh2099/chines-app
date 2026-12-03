@@ -207,10 +207,6 @@ vi.mock("@/features/reader/components/Reader", () => ({
  },
 }));
 
-vi.mock("@/features/speech/OfflineAudioSettingsDialog", () => ({
- OfflineAudioSettingsDialog: () => <div data-testid="offline-dialog-mock">Offline Audio Mock</div>,
-}));
-
 vi.mock("@/features/daily-reading/components/DailyReadingNoteCard", () => ({
  DailyReadingNoteCard: () => <div data-testid="note-card-mock">Note Card Mock</div>,
 }));

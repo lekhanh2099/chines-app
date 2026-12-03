@@ -8,8 +8,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { GlobalHeaderStudyDialogs, GlobalHeaderStudySettingsItems } from "./GlobalHeaderControls";
 import { speechSettingsDialogStore } from "@/stores/speech/speech-dialog-store";
 
-vi.mock("@/features/speech/OfflineAudioSettingsDialog", () => ({
- OfflineAudioSettingsDialog: () => <div data-testid="offline-dialog-mock" />,
+vi.mock("@/features/speech/VoiceSettingsDialog", () => ({
+ VoiceSettingsDialog: () => <div data-testid="voice-dialog-mock" />,
 }));
 
 vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
@@ -77,7 +77,7 @@ describe("GlobalHeaderControls", () => {
 
  it("keeps the voice settings dialog mounted outside the menu", () => {
   expect(renderWithProviders(createElement(GlobalHeaderStudyDialogs))).toContain(
-   "offline-dialog-mock",
+   "voice-dialog-mock",
   );
  });
 

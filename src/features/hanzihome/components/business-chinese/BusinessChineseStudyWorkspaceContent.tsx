@@ -9,7 +9,6 @@ import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll
 import { type SegmentedControlItem } from "@/components/ui/forms/segmented-control";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import { useIsLessonCached } from "@/features/hanzihome/hooks/useHanziHomeLessonResources";
 import type {
  TextbookBookSummary,
  TextbookLesson,
@@ -105,7 +104,6 @@ export function BusinessChineseStudyWorkspaceContent({
  } = useBusinessChineseGrammarNavigation();
  const vocabSearch = useBusinessChineseVocabSearch(lesson.vocab);
 
- const isLessonOfflineReady = useIsLessonCached(lesson.id);
  const {
   textReaderDocument,
   annotationError,
@@ -237,7 +235,6 @@ export function BusinessChineseStudyWorkspaceContent({
       lesson={lesson}
       isLessonBookmarked={isLessonBookmarked}
       onToggleLessonBookmark={onToggleLessonBookmark}
-      isLessonOfflineReady={isLessonOfflineReady}
      />
      <div className="hanzihome-static-page hanzihome-workspace-page min-w-0">
       <div className="hanzihome-workspace-shell flex w-full max-w-full flex-col gap-2">

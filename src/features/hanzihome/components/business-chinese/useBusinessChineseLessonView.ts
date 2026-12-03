@@ -18,7 +18,7 @@ import {
  mostRecentStudiedBookKey,
 } from "@/features/hanzihome/utils/learning-state";
 import { parseReaderSourceTarget } from "@/features/reading/model/reading-source-target";
-import { usePathname, useRouter as useLocalizedRouter } from "@/i18n/navigation";
+import { useRouter as useLocalizedRouter } from "@/i18n/navigation";
 import {
  businessChineseContentSections,
  businessChineseTabAvailable,
@@ -43,9 +43,7 @@ export function useBusinessChineseLessonView({
  const learningState = learning.state;
  const { toggleBookmark } = learning;
 
- const currentPath = usePathname();
- // Lesson content is not bundled with the client: the route (or the offline
- // workspace) passes the lesson to render, and a lesson change is a navigation.
+ // The server route passes the selected lesson to render.
  const lesson = initialLesson;
  const books = initialBooks;
 
@@ -129,22 +127,17 @@ export function useBusinessChineseLessonView({
    const params = new URLSearchParams(searchParams.toString());
    params.set("lesson", String(lesson.number));
    params.set("tab", value);
-   if (currentPath.endsWith("/offline")) {
-    window.history.pushState(null, "", `?${params.toString()}`);
-    return;
-   }
    router.push(`${buildTextbookHref(lesson.bookKey, lesson.number).split("?")[0]}?${params}`, {
     scroll: false,
    });
   },
-  [currentPath, lesson.bookKey, lesson.number, router, searchParams],
+  [lesson.bookKey, lesson.number, router, searchParams],
  );
 
  return {
   searchParams,
   router,
   learning,
-  currentPath,
   lesson,
   books,
   bookKey,
@@ -186,18 +179,10 @@ export function useBusinessChineseLessonResume({
  activeView,
  bookKey,
  searchParams,
- currentPath,
 }: BusinessChineseLessonView) {
  useEffect(() => {
   if (learning.isLoading) return;
   if (shouldRestoreLesson && resumeLesson) {
-   if (currentPath.endsWith("/offline")) {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("lesson", String(resumeLesson.number));
-    params.set("tab", searchParams.get("tab") ?? resume?.module ?? "all");
-    window.history.replaceState(null, "", `?${params.toString()}`);
-    return;
-   }
    router.replace(
     `${buildTextbookHref(lesson.bookKey, resumeLesson.number)}&tab=${encodeURIComponent(searchParams.get("tab") ?? resume?.module ?? "all")}`,
    );
@@ -226,6 +211,5 @@ export function useBusinessChineseLessonResume({
   activeView,
   bookKey,
   searchParams,
-  currentPath,
  ]);
 }

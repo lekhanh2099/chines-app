@@ -85,7 +85,8 @@ jobs:
       const fullSuite = full || paths.some((file) => pipelinePath.test(file)) || (ready && deleted.some((file) => !guidancePath.test(file)));
       const productPatterns = {
        search: "loads the authenticated Search index",
-       offline: "serves a public offline shell|reopens the downloaded Reader|restarts Chromium offline|keeps cached lessons|reopens static textbook|keeps offline textbook|ignores a late offline library read|preserves downloaded lessons|keeps private page responses",
+       study: "opens Studio and textbooks online",
+       worker: "retires the legacy worker on the same origin",
        learning: "schedules a review|surfaces a revision conflict",
        reading: "keeps Reader completion explicit|keeps guest Daily Reading",
        pdf: "retains failed PDF strokes|serializes two PDF first creators",
@@ -108,9 +109,9 @@ jobs:
        { match: /^src[/]features[/]hanzihome[/]ai-conversation[/]|^src[/]app[/]api[/]ai[/]conversation[/]/, product: [] },
        { match: /^src[/]components[/]layout[/]navigation[/]UnsavedDraftNavigationGuard[.]/, product: [] },
        { match: /^src[/]features[/]hanzihome[/]search[/]|^src[/]app[/]api[/]hanzihome[/]search-index[/]/, product: ["search"] },
-       { match: /^src[/]features[/]hanzihome[/](?:local|offline)[/]|^public[/]sw[.]js$|^src[/]components[/]layout[/]runtime[/]PwaServiceWorkerRegister[.]tsx$/, product: ["offline"], fullOnReady: true },
+       { match: /^src[/]features[/]hanzihome[/]local[/]|^public[/]sw[.]js$|^src[/]components[/]layout[/]runtime[/]PwaServiceWorkerRetirement[.]tsx$/, product: ["worker"], fullOnReady: true },
        { match: /^src[/]features[/]daily-reading[/]|^src[/]app[/]api[/]daily-reading[/]/, product: ["reading"] },
-       { match: /^src[/]features[/](?:hanzihome|hsk)[/]|^src[/]app[/].*[/](?:hanzihome|hsk|offline)[/]|^src[/]app[/]api[/]hanzihome[/]/, product: ["offline", "search"], fullOnReady: true },
+       { match: /^src[/]features[/](?:hanzihome|hsk)[/]|^src[/]app[/].*[/](?:hanzihome|hsk|textbooks)[/]|^src[/]app[/]api[/]hanzihome[/]/, product: ["study", "search"], fullOnReady: true },
       ];
       let code = fullSuite;
       let unitFull = fullSuite || deleted.some((file) => !guidancePath.test(file));

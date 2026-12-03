@@ -7,7 +7,7 @@
  "tabsLabel": "Nội dung bài học",
  "moreSectionsLabel": "Các phần khác của bài học",
  "lessonOptions": "Tùy chọn bài học",
- "voiceAndOffline": "Giọng đọc & Offline",
+ "voiceSettings": "Cài đặt giọng đọc & Âm thanh",
  "lessonPosition": "Bài {lesson}/{count}",
  "lessonMeta": "{sections} mục nội dung · {vocab} từ mới",
  "sectionCount": "{count} mục",
@@ -43,8 +43,6 @@
   "revealPinyin": "Hiện pinyin",
   "revealMeaning": "Hiện nghĩa"
  },
- "offlineReady": "Đã sẵn sàng offline",
- "offlineDescription": "Giáo trình này đã được tích hợp sẵn trong ứng dụng, có thể học ngoại tuyến mọi lúc.",
  "semesterBookmarks": "Bài học kỳ này",
  "semesterBookmarksCount": "Bài học kỳ này ({count})",
  "bookmarkLesson": "Đánh dấu bài học kỳ này",

@@ -13,7 +13,6 @@ function scopedResourceKey(root: readonly string[], ownerOrResource: UserScope, 
 export const hanzihomeQueryKeys = {
  root: ["hanzihome"],
  learningState: (userId: UserScope) => ["hanzihome", "learning-state", userId],
- offlineLessons: (userId: UserScope) => ["hanzihome", "offline-lessons", userId],
  catalogRoot: ["hanzihome", "catalog"],
  radicalCharacters: ["hanzihome", "radical-characters"],
  libraryCovers: ["hanzihome", "library-covers"],

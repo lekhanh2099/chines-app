@@ -1,7 +1,7 @@
-import { chromium, expect, test, type Page } from "@playwright/test";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+import { once } from "node:events";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "../src/types/supabase.generated";
@@ -41,13 +41,6 @@ const accountB = {
  password: fixturePassword,
 };
 const baseURL = process.env.E2E_BASE_URL ?? "http://127.0.0.1:3001";
-// A bundled Studio lesson exercises the lesson API, IndexedDB cache and offline workspace.
-const offlineLessonId = "hanzihome-studio-grammar:lesson:HSK1";
-const offlineLessonPath = `/vi/hanzihome?courseId=hanzihome-studio-grammar&lessonId=${encodeURIComponent(offlineLessonId)}&module=grammar`;
-const offlineCachedLessonPath = `/vi/offline?lessonId=${encodeURIComponent(offlineLessonId)}&module=grammar`;
-const offlineLessonTitle = "Ngữ pháp HSK1";
-const offlineLessonText = 'PHỦ ĐỊNH CỦA "有" VỚI "没"';
-
 function createAdminClient(): SupabaseClient<Database> {
  if (!supabaseUrl || !serviceRoleKey) {
   throw new Error("E2E requires NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY");
@@ -55,27 +48,6 @@ function createAdminClient(): SupabaseClient<Database> {
  return createClient<Database>(supabaseUrl, serviceRoleKey, {
   auth: { autoRefreshToken: false, persistSession: false },
  });
-}
-
-/** Opens textbook lessons online so they are kept for offline reading. */
-async function openTextbookLessonsOnline(
- page: Page,
- lessons: readonly { path: string; key: string; number: number }[],
-) {
- for (const lesson of lessons) {
-  await page.goto(`/vi/hsk/${lesson.path}?lesson=${lesson.number}`);
-  await expect
-   .poll(() =>
-    page.evaluate(
-     async (url) => Boolean(await (await caches.open("hanzihome-textbook-lessons")).match(url)),
-     `/api/hanzihome/textbooks/${lesson.key}/lessons/${lesson.number}`,
-    ),
-   )
-   .toBe(true);
- }
- // Leave from the offline page with its link prefetches settled, as before the warm-up.
- await page.goto("/vi/offline");
- await page.waitForLoadState("networkidle");
 }
 
 async function login(page: Page, account: typeof accountA) {
@@ -103,52 +75,6 @@ async function openFirstCoreReading(page: Page) {
  await expect(firstReading).toBeVisible();
  await firstReading.click();
  await expect(page.getByRole("button", { name: "Đánh dấu đã học xong" })).toBeVisible();
-}
-
-async function waitForDownloadedLesson(page: Page) {
- const { data, error } = await createAdminClient().auth.admin.listUsers({
-  page: 1,
-  perPage: 1_000,
- });
- if (error) throw error;
- const user = data.users.find((candidate) => candidate.email === accountA.email);
- if (!user) throw new Error(`Fixture user ${accountA.email} is missing`);
- // Rendering the API response precedes the background IndexedDB commit.
- await expect
-  .poll(() =>
-   page.evaluate(
-    ({ ownerId, lessonId }) =>
-     new Promise<boolean>((resolve, reject) => {
-      const request = indexedDB.open("hanzihome-local-db");
-      request.onerror = () => reject(request.error);
-      request.onsuccess = () => {
-       const db = request.result;
-       const tx = db.transaction("content_cache", "readonly");
-       const keys = tx.objectStore("content_cache").getAllKeys();
-       let ready = false;
-       keys.onsuccess = () => {
-        ready =
-         keys.result.includes(`${ownerId}:lesson_detail:${lessonId}`) &&
-         keys.result.includes(`${ownerId}:lesson_vocab:${lessonId}`);
-       };
-       tx.oncomplete = () => {
-        db.close();
-        resolve(ready);
-       };
-       tx.onerror = () => {
-        db.close();
-        reject(tx.error);
-       };
-       tx.onabort = () => {
-        db.close();
-        reject(tx.error);
-       };
-      };
-     }),
-    { ownerId: user.id, lessonId: offlineLessonId },
-   ),
-  )
-  .toBe(true);
 }
 
 async function resetReaderProgress() {
@@ -184,751 +110,145 @@ test("searches static textbooks through the authenticated global search", async 
  expect(search.counts.all).toBeGreaterThanOrEqual(search.results.length);
 });
 
-test("serves a public offline shell without server account or lesson content", async ({ page }) => {
- for (const locale of ["vi", "en", "zh-CN"]) {
-  const response = await page.request.get(`/${locale}/offline`, { maxRedirects: 0 });
-  expect(response.status()).toBe(200);
-  const html = await response.text();
-  expect(html).not.toContain(accountA.email);
-  expect(html).not.toContain(offlineLessonId);
-  expect(response.headers()["set-cookie"] ?? "").toMatch(
-   /^(NEXT_LOCALE=(vi|en|zh-CN); Path=\/; SameSite=lax)?$/u,
-  );
- }
- await login(page, accountA);
- for (const locale of ["vi", "en", "zh-CN"]) {
-  const response = await page.request.get(`/${locale}/offline`, { maxRedirects: 0 });
-  expect(response.status()).toBe(200);
-  const html = await response.text();
-  expect(html).not.toContain(accountA.email);
-  expect(html).not.toContain(offlineLessonText);
-  expect(html).not.toContain(offlineLessonTitle);
-  expect(response.headers()["set-cookie"] ?? "").toMatch(
-   /^(NEXT_LOCALE=(vi|en|zh-CN); Path=\/; SameSite=lax)?$/u,
-  );
- }
-});
-
-test.describe(() => {
+test.describe("retired offline study", () => {
  test.use({ serviceWorkers: "allow" });
 
- test("reopens the downloaded Reader offline and isolates its lessons after account change and logout", async ({
-  page,
-  context,
- }) => {
-  test.setTimeout(60_000);
+ test("opens Studio and textbooks online after retiring offline study", async ({ page }) => {
+  for (const locale of ["vi", "en", "zh-CN"]) {
+   const guest = await page.request.get(`/${locale}/offline`, { maxRedirects: 0 });
+   expect(guest.status()).toBe(307);
+   expect(new URL(guest.headers()["location"], baseURL).pathname).toBe(`/${locale}/login`);
+  }
+
   await login(page, accountA);
-  await page.goto(offlineLessonPath);
-  await expect(
-   page.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-  ).toBeVisible();
-  await waitForDownloadedLesson(page);
-  await page.evaluate(async () => {
-   await navigator.serviceWorker.ready;
-  });
-  await expect
-   .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
-   .toBe(true);
-  await expect
-   .poll(() =>
-    page.evaluate(async () => {
-     const cache = await caches.open("hanzihome-static-v13");
-     return Boolean(await cache.match("/vi/offline"));
-    }),
-   )
-   .toBe(true);
-  await page.goto("/vi/offline");
-  await expect(page.getByRole("heading", { name: offlineLessonTitle, exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Mở bài đã tải", exact: true }).click();
-  await expect(
-   page.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-  ).toBeVisible();
-  let reopened = page;
-  try {
-   await context.setOffline(true);
-   await page.reload();
-   await expect(
-    page.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-   ).toBeVisible();
-   await page.close();
-   reopened = await context.newPage();
-   await reopened.goto(offlineCachedLessonPath);
-   await expect(
-    reopened.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-   ).toBeVisible();
-   for (const viewport of [
-    { width: 820, height: 1180 },
-    { width: 412, height: 915 },
-   ]) {
-    await reopened.setViewportSize(viewport);
-    await expect(
-     reopened.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-    ).toBeVisible();
-    expect(
-     await reopened.evaluate(
-      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-     ),
-    ).toBe(true);
-   }
-   await reopened.getByRole("button", { name: "Bài trên máy", exact: true }).click();
-   await expect(
-    reopened.getByRole("heading", { name: offlineLessonTitle, exact: true }),
-   ).toBeVisible();
-   await reopened.goto("/vi/offline?lessonId=missing-lesson");
-   await expect(
-    reopened.getByRole("heading", { name: "Chưa có sẵn offline", exact: true }),
-   ).toBeVisible();
-  } finally {
-   await context.setOffline(false);
+  for (const locale of ["vi", "en", "zh-CN"]) {
+   const response = await page.request.get(`/${locale}/offline`, { maxRedirects: 0 });
+   expect(response.status()).toBe(404);
   }
-  await reopened.goto("/vi");
-  await openProfile(reopened, accountA.email);
-  await logout(reopened);
-  await login(reopened, accountB);
-  await reopened.goto("/vi/offline");
+
+  const lessonId = "hanzihome-studio-grammar:lesson:HSK1";
+  await page.goto(
+   `/vi/hanzihome?courseId=hanzihome-studio-grammar&lessonId=${encodeURIComponent(lessonId)}&module=grammar`,
+  );
   await expect(
-   reopened.getByRole("heading", { name: "Chưa có bài sẵn sàng offline", exact: true }),
+   page.getByText('PHỦ ĐỊNH CỦA "有" VỚI "没"', { exact: true }).filter({ visible: true }).first(),
   ).toBeVisible();
-  await expect(reopened.getByText(offlineLessonTitle, { exact: true })).toHaveCount(0);
-  try {
-   await context.setOffline(true);
-   await reopened.goto(offlineCachedLessonPath);
-   await expect(
-    reopened.getByRole("heading", { name: "Chưa có sẵn offline", exact: true }),
-   ).toBeVisible();
-   await expect(reopened.getByText(offlineLessonText, { exact: true }).first()).toHaveCount(0);
-  } finally {
-   await context.setOffline(false);
+
+  for (const book of [
+   { path: "han-thuong-mai", key: "tm3" },
+   { path: "nhip-cau-han-ngu", key: "nhip-cau" },
+   { path: "doc-hieu", key: "doc-hieu" },
+   { path: "khau-ngu-tc1", key: "khau-ngu" },
+  ]) {
+   const pageResponse = await page.goto(`/vi/hsk/${book.path}?lesson=1&tab=text`);
+   expect(pageResponse?.status()).toBe(200);
+   await expect(page.getByRole("tab", { selected: true }).first()).toBeVisible();
+   const lessonResponse = await page.request.get(`/api/hanzihome/textbooks/${book.key}/lessons/1`);
+   expect(lessonResponse.status()).toBe(200);
   }
-  await reopened.goto("/vi");
-  await openProfile(reopened, accountB.email);
-  await logout(reopened);
-  try {
-   await context.setOffline(true);
-   await reopened.goto(offlineCachedLessonPath);
-   await expect(
-    reopened.getByText(
-     "Chưa xác định được tài khoản. Kết nối mạng và đăng nhập lại để mở đúng bài đã tải.",
-     { exact: true },
-    ),
-   ).toBeVisible();
-   await expect(reopened.getByText(offlineLessonText, { exact: true }).first()).toHaveCount(0);
-  } finally {
-   await context.setOffline(false);
-   await reopened.close();
-  }
+
+  expect(
+   await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
+  ).toBe(0);
+  expect(await page.evaluate(() => caches.keys())).not.toContain("hanzihome-textbook-lessons");
  });
 
- test("restarts Chromium offline with the committed lesson and session in an isolated profile", async () => {
-  test.setTimeout(60_000);
-  const profile = await mkdtemp(join(tmpdir(), "hanzihome-e2e-offline-"));
-  let browserContext = await chromium.launchPersistentContext(profile, { baseURL, headless: true });
-  try {
-   const page = browserContext.pages()[0] ?? (await browserContext.newPage());
-   await login(page, accountA);
-   await page.goto(offlineLessonPath);
-   await expect(
-    page.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-   ).toBeVisible();
-   await waitForDownloadedLesson(page);
-   await page.goto("/vi/offline");
-   await expect(page.getByRole("heading", { name: offlineLessonTitle, exact: true })).toBeVisible();
-   await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-   });
-   await expect
-    .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
-    .toBe(true);
-   await expect
-    .poll(() =>
-     page.evaluate(async () =>
-      Boolean(await (await caches.open("hanzihome-static-v13")).match("/vi/offline")),
-     ),
-    )
-    .toBe(true);
-   await browserContext.close();
-   browserContext = await chromium.launchPersistentContext(profile, {
-    baseURL,
-    headless: true,
-    offline: true,
-   });
-   const restarted = browserContext.pages()[0] ?? (await browserContext.newPage());
-   await restarted.goto(offlineLessonPath);
-   await expect(restarted).toHaveURL(/\/vi\/offline\?/);
-   await expect(
-    restarted.getByRole("heading", { name: "Học ngoại tuyến", exact: true }),
-   ).toBeVisible();
-   await expect(
-    restarted.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-   ).toBeVisible();
-   expect(await restarted.evaluate(() => navigator.onLine)).toBe(false);
-  } finally {
-   try {
-    await browserContext.close();
-   } finally {
-    await rm(profile, { recursive: true, force: true });
-   }
-  }
- });
-
- test("keeps cached lessons after a storage read failure and reports an evicted vocabulary resource", async ({
+ test("retires the legacy worker on the same origin without deleting Notes PDFs", async ({
   page,
-  context,
  }) => {
-  await login(page, accountA);
-  const resources = Promise.all([
-   page.waitForResponse(
-    (response) =>
-     response.url().endsWith(`/api/hanzihome/lessons/${encodeURIComponent(offlineLessonId)}`) &&
-     response.status() === 200,
-   ),
-   page.waitForResponse(
-    (response) =>
-     response
-      .url()
-      .endsWith(`/api/hanzihome/lessons/${encodeURIComponent(offlineLessonId)}/vocabulary`) &&
-     response.status() === 200,
-   ),
-  ]);
-  await page.goto(offlineLessonPath);
-  expect((await resources).every((response) => response.ok())).toBe(true);
-  await expect(
-   page.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-  ).toBeVisible();
-  await waitForDownloadedLesson(page);
-  await page.goto("/vi/offline");
-  await expect(page.getByRole("heading", { name: offlineLessonTitle, exact: true })).toBeVisible();
-  await page.addInitScript(() => {
-   IDBFactory.prototype.open = () => {
-    throw new DOMException("Controlled storage read failure", "InvalidStateError");
-   };
-  });
-  await page.reload();
-  await expect(
-   page.getByRole("heading", { name: "Không đọc được bộ nhớ offline", exact: true }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Thử lại", exact: true }).click();
-  await expect(
-   page.getByRole("heading", { name: "Không đọc được bộ nhớ offline", exact: true }),
-  ).toBeVisible();
-  const recovered = await context.newPage();
-  try {
-   await recovered.goto("/vi/offline");
-   await expect(
-    recovered.getByRole("heading", { name: offlineLessonTitle, exact: true }),
-   ).toBeVisible();
-   await recovered.evaluate(
-    (lessonId) =>
-     new Promise<void>((resolve, reject) => {
-      const request = indexedDB.open("hanzihome-local-db");
-      request.onerror = () => reject(request.error);
-      request.onsuccess = () => {
-       const db = request.result;
-       const tx = db.transaction("content_cache", "readwrite");
-       const store = tx.objectStore("content_cache");
-       const keys = store.getAllKeys();
-       keys.onsuccess = () => {
-        for (const key of keys.result) {
-         if (typeof key === "string" && key.endsWith(`:lesson_vocab:${lessonId}`))
-          store.delete(key);
-        }
-       };
-       tx.oncomplete = () => {
-        db.close();
-        resolve();
-       };
-       tx.onerror = () => {
-        db.close();
-        reject(tx.error);
-       };
-       tx.onabort = () => {
-        db.close();
-        reject(tx.error);
-       };
-      };
-     }),
-    offlineLessonId,
-   );
-   await recovered.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-   });
-   await expect
-    .poll(() => recovered.evaluate(() => navigator.serviceWorker.controller !== null))
-    .toBe(true);
-   await expect
-    .poll(() =>
-     recovered.evaluate(async () =>
-      Boolean(await (await caches.open("hanzihome-static-v13")).match("/vi/offline")),
-     ),
-    )
-    .toBe(true);
-   await context.setOffline(true);
-   await recovered.goto(offlineCachedLessonPath);
-   await expect(
-    recovered.getByRole("heading", { name: "Chưa có sẵn offline", exact: true }),
-   ).toBeVisible();
-   await expect(recovered.getByText(offlineLessonText, { exact: true }).first()).toHaveCount(0);
-  } finally {
-   await context.setOffline(false);
-   await recovered.close();
-  }
- });
-
- for (const book of [
-  { key: "tm3", path: "han-thuong-mai", first: "BÀI 1: 开户汇款", second: "BÀI 2: 按揭买房" },
-  {
-   key: "nhip-cau",
-   path: "nhip-cau-han-ngu",
-   first: 'BÀI 1: 我的"希望工程"',
-   second: "BÀI 2: 差不多先生传",
-  },
-  {
-   key: "doc-hieu",
-   path: "doc-hieu",
-   first: "UNIT 1 – TOÀN BỘ 5 BÀI",
-   second: "UNIT 2 – GIA ĐÌNH VÀ LỄ TẾT",
-  },
-  {
-   key: "khau-ngu",
-   path: "khau-ngu-tc1",
-   first: "BÀI 1: 让我们认识一下，好吗？",
-   second: "BÀI 2: 健康第一",
-  },
- ]) {
-  test(`reopens static textbook ${book.key} offline with local lesson, tab and resume`, async ({
-   page,
-   context,
-  }) => {
-   test.setTimeout(60_000);
-   await login(page, accountA);
-   await page.setViewportSize({ width: 1440, height: 900 });
-   await page.goto("/vi/offline");
-   await expect(page.getByRole("list", { name: "Giáo trình có sẵn", exact: true })).toBeVisible();
-   await expect(page.getByRole("button", { name: "Mở giáo trình", exact: true })).toHaveCount(4);
-   await expect(page.getByText("Hán thương mại 2", { exact: true })).toHaveCount(0);
-   await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-   });
-   await expect
-    .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
-    .toBe(true);
-   await expect
-    .poll(() =>
-     page.evaluate(async () => {
-      const cache = await caches.open("hanzihome-static-v13");
-      return (
-       await Promise.all(
-        ["/vi/offline", "/en/offline", "/zh-CN/offline"].map(async (path) =>
-         Boolean(await cache.match(path)),
-        ),
-       )
-      ).every(Boolean);
-     }),
-    )
-    .toBe(true);
-   const navigationRequests: string[] = [];
-   page.on("request", (request) => {
-    if (request.url().includes("_rsc=")) navigationRequests.push(request.url());
-   });
-   await openTextbookLessonsOnline(
-    page,
-    [1, 2, ...(book.key === "khau-ngu" ? [5] : [])].map((number) => ({
-     path: book.path,
-     key: book.key,
-     number,
-    })),
-   );
-   // Only requests made while offline are asserted below.
-   navigationRequests.length = 0;
-   try {
-    await context.setOffline(true);
-    await page.goto(`/vi/hsk/${book.path}?lesson=1&tab=text`);
-    await expect(page).toHaveURL(new RegExp(`/vi/offline\\?.*book=${book.key}`));
-    const selector = page.getByRole("button", { name: "Chọn bài học", exact: true });
-    await expect(selector).toContainText(book.first);
-    await expect(page.locator("[data-reader-segment]").first()).toBeVisible();
-    await page.reload();
-    await expect(selector).toContainText(book.first);
-    await selector.click();
-    await page.getByRole("menuitem").filter({ hasText: book.second }).click();
-    await expect(selector).toContainText(book.second);
-    await expect(page).toHaveURL(new RegExp(`book=${book.key}&lesson=2`));
-    await page.getByRole("tab", { name: "Từ vựng", exact: true }).click();
-    await expect(page).toHaveURL(/tab=vocab/);
-    await page.reload();
-    await expect(selector).toContainText(book.second);
-    await expect(page.getByRole("tab", { name: "Từ vựng", exact: true })).toHaveAttribute(
-     "aria-selected",
-     "true",
+  const retirementScript = await readFile(new URL("../public/sw.js", import.meta.url));
+  let retiring = false;
+  const server = createServer((request, response) => {
+   if (request.url === "/sw.js") {
+    response.setHeader("Content-Type", "application/javascript");
+    response.setHeader("Cache-Control", "no-store");
+    response.end(
+     retiring
+      ? retirementScript
+      : `self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+         self.addEventListener("fetch", (event) => {
+          if (new URL(event.request.url).pathname === "/vi/offline") {
+           event.respondWith(new Response("Old offline shell", { headers: { "Content-Type": "text/html" } }));
+          }
+         });`,
     );
-    await page.goto(`/vi/offline?book=${book.key}`);
-    await expect(selector).toContainText(book.second);
-    await expect(page.getByRole("tab", { name: "Từ vựng", exact: true })).toHaveAttribute(
-     "aria-selected",
-     "true",
+    return;
+   }
+   if (request.url === "/vi/offline") {
+    response.statusCode = 404;
+    response.end("Route removed");
+    return;
+   }
+   response.end("Online app");
+  });
+  server.listen(0, "127.0.0.1");
+  try {
+   await once(server, "listening");
+   const address = server.address();
+   if (!address || typeof address === "string") throw new Error("Missing worker fixture port");
+   const origin = `http://127.0.0.1:${address.port}`;
+   await page.goto(origin);
+   await page.evaluate(async () => {
+    await navigator.serviceWorker.register("/sw.js");
+    await Promise.all(
+     [
+      "hanzihome-static-v13",
+      "hanzihome-offline-owner",
+      "hanzihome-textbook-lessons",
+      "hanzihome-note-pdfs-v1",
+      "unrelated-cache",
+     ].map(async (name) => {
+      const cache = await caches.open(name);
+      await cache.put("/fixture", new Response(name));
+     }),
     );
-    if (book.key === "khau-ngu") {
-     await page.goto("/vi/offline?book=khau-ngu&lesson=5&tab=practice");
-     const advertisement = page.locator(
-      'img[src="/textbooks/khau-ngu/lesson-05-advertisements.png"]',
-     );
-     await advertisement.scrollIntoViewIfNeeded();
-     await expect(advertisement).toBeVisible();
-     await expect(advertisement).toHaveJSProperty("naturalWidth", 1190);
-    }
-    expect(navigationRequests).toEqual([]);
-   } finally {
-    await context.setOffline(false);
-   }
-  });
- }
+    localStorage.setItem("learning-state-fixture", "pending");
+   });
+   await expect
+    .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
+    .toBe(true);
 
- test("keeps offline textbook focus, locale, mobile and unavailable-book controls", async ({
-  page,
-  context,
- }) => {
-  test.setTimeout(60_000);
-  await login(page, accountA);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/vi/offline");
-  await expect(page.getByRole("list", { name: "Giáo trình có sẵn", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Mở giáo trình", exact: true })).toHaveCount(4);
-  await expect(page.getByText("Hán thương mại 2", { exact: true })).toHaveCount(0);
-  await page.evaluate(async () => {
-   await navigator.serviceWorker.ready;
-  });
-  await expect
-   .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
-   .toBe(true);
-  await expect
-   .poll(() =>
-    page.evaluate(async () => {
-     const cache = await caches.open("hanzihome-static-v13");
-     return (
-      await Promise.all(
-       ["/vi/offline", "/en/offline", "/zh-CN/offline"].map(async (path) =>
-        Boolean(await cache.match(path)),
-       ),
-      )
-     ).every(Boolean);
-    }),
-   )
-   .toBe(true);
-  const navigationRequests: string[] = [];
-  page.on("request", (request) => {
-   if (request.url().includes("_rsc=")) navigationRequests.push(request.url());
-  });
-  await openTextbookLessonsOnline(page, [
-   { path: "doc-hieu", key: "doc-hieu", number: 2 },
-   { path: "nhip-cau-han-ngu", key: "nhip-cau", number: 1 },
-  ]);
-  // Only requests made while offline are asserted below.
-  navigationRequests.length = 0;
-  try {
-   await context.setOffline(true);
-   await page.goto("/vi/offline?book=doc-hieu&lesson=2&tab=vocab");
-   await expect(page.getByRole("button", { name: "Chọn bài học", exact: true })).toContainText(
-    "UNIT 2 – GIA ĐÌNH VÀ LỄ TẾT",
-   );
-   const focus = page.getByRole("button", { name: "Chế độ tập trung", exact: true });
-   await focus.click();
-   await expect(page.getByRole("button", { name: "Chọn bài học", exact: true })).toBeDisabled();
-   await expect(page.getByRole("button", { name: "Bài trên máy", exact: true })).toBeDisabled();
-   await page.reload();
-   await expect(focus).toHaveAttribute("aria-pressed", "true");
-   await expect(page.getByRole("button", { name: "Chọn bài học", exact: true })).toBeDisabled();
-   await focus.click();
-   await page.getByRole("button", { name: "Bài trên máy", exact: true }).click();
-   await expect(page.getByRole("button", { name: "Mở giáo trình", exact: true })).toHaveCount(4);
-   for (const localized of [
-    { locale: "en", title: "Offline study", label: "Open textbook" },
-    { locale: "zh-CN", title: "离线学习", label: "打开教材" },
-   ]) {
-    await page.goto(`/${localized.locale}/offline`);
-    await expect(page.getByRole("heading", { name: localized.title, exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: localized.label, exact: true })).toHaveCount(4);
-   }
-   await page.setViewportSize({ width: 412, height: 915 });
-   await page.goto("/vi/offline?book=nhip-cau&lesson=1&tab=text");
-   await expect(page.locator("[data-reader-segment]").first()).toBeVisible();
-   expect(
-    await page.evaluate(
-     () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-    ),
-   ).toBe(true);
-   await page.goto("/vi/offline?book=nhip-cau&lesson=7");
-   await expect(
-    page.getByRole("heading", { name: "Bài này chưa có trên máy", exact: true }),
-   ).toBeVisible();
-   await page.getByRole("button", { name: /^BÀI 1:/ }).click();
-   await expect(page.locator("[data-reader-segment]").first()).toBeVisible();
-   await page.goto("/vi/offline?book=tm2");
-   await expect(
-    page.getByRole("heading", { name: "Giáo trình không khả dụng", exact: true }),
-   ).toBeVisible();
-   expect(navigationRequests).toEqual([]);
-  } finally {
-   await context.setOffline(false);
-  }
- });
-
- test("ignores a late offline library read after another tab changes the account", async ({
-  page,
-  context,
- }) => {
-  test.setTimeout(60_000);
-  await login(page, accountA);
-  await page.goto(offlineLessonPath);
-  await expect(
-   page.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-  ).toBeVisible();
-  await waitForDownloadedLesson(page);
-  await page.goto("/vi/offline");
-  await expect(page.getByRole("heading", { name: offlineLessonTitle, exact: true })).toBeVisible();
-  await page.evaluate(async () => {
-   await navigator.serviceWorker.ready;
-  });
-  await expect
-   .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
-   .toBe(true);
-  await expect
-   .poll(() =>
-    page.evaluate(async () =>
-     Boolean(await (await caches.open("hanzihome-static-v13")).match("/vi/offline")),
-    ),
-   )
-   .toBe(true);
-  await page.addInitScript(() => {
-   const original = IDBObjectStore.prototype.getAll;
-   let held = sessionStorage.getItem("e2e-offline-read-held") === "1";
-   IDBObjectStore.prototype.getAll = function (...args: Parameters<IDBObjectStore["getAll"]>) {
-    const request = original.apply(this, args);
-    if (this.name === "content_cache" && !held) {
-     held = true;
-     sessionStorage.setItem("e2e-offline-read-held", "1");
-     request.addEventListener(
-      "success",
-      (event) => {
-       event.stopImmediatePropagation();
-       document.documentElement.setAttribute("data-offline-read-pending", "true");
-       document.addEventListener(
-        "release-offline-read",
-        () => {
-         request.dispatchEvent(new Event("success"));
-        },
-        { once: true },
-       );
-      },
-      { once: true },
-     );
-    }
-    return request;
-   };
-  });
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-offline-read-pending", "true");
-  const accountTab = await context.newPage();
-  try {
-   await accountTab.goto("/vi");
-   await openProfile(accountTab, accountA.email);
-   await logout(accountTab);
-   await login(accountTab, accountB);
-   await expect(
-    page.getByRole("heading", { name: "Chưa có bài sẵn sàng offline", exact: true }),
-   ).toBeVisible();
-   await page.evaluate(() => document.dispatchEvent(new Event("release-offline-read")));
-   await expect(
-    page.getByRole("heading", { name: "Chưa có bài sẵn sàng offline", exact: true }),
-   ).toBeVisible();
-   await expect(page.getByText(offlineLessonTitle, { exact: true })).toHaveCount(0);
-   await context.setOffline(true);
-   await page.goto(offlineCachedLessonPath);
-   await expect(
-    page.getByRole("heading", { name: "Chưa có sẵn offline", exact: true }),
-   ).toBeVisible();
-   await expect(page.getByText(offlineLessonText, { exact: true }).first()).toHaveCount(0);
-  } finally {
-   await context.setOffline(false);
-   await accountTab.close();
-  }
- });
-
- test("preserves downloaded lessons when refreshing their cache exceeds storage quota", async ({
-  page,
-  context,
- }) => {
-  await login(page, accountA);
-  await page.goto(offlineLessonPath);
-  await expect(
-   page.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-  ).toBeVisible();
-  await waitForDownloadedLesson(page);
-  await page.goto("/vi/offline");
-  await expect(page.getByRole("heading", { name: offlineLessonTitle, exact: true })).toBeVisible();
-  await page.evaluate(async () => {
-   await navigator.serviceWorker.ready;
-  });
-  await expect
-   .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
-   .toBe(true);
-  await expect
-   .poll(() =>
-    page.evaluate(async () =>
-     Boolean(await (await caches.open("hanzihome-static-v13")).match("/vi/offline")),
-    ),
-   )
-   .toBe(true);
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.addInitScript(() => {
-   const original = IDBObjectStore.prototype.put;
-   IDBObjectStore.prototype.put = function (...args: Parameters<IDBObjectStore["put"]>) {
-    if (this.name === "content_cache") {
-     document.documentElement.setAttribute("data-cache-quota-failed", "true");
-     throw new DOMException("Controlled cache quota failure", "QuotaExceededError");
-    }
-    return original.apply(this, args);
-   };
-  });
-  const resources = Promise.all([
-   page.waitForResponse(
-    (response) =>
-     response.url().endsWith(`/api/hanzihome/lessons/${encodeURIComponent(offlineLessonId)}`) &&
-     response.status() === 200,
-   ),
-   page.waitForResponse(
-    (response) =>
-     response
-      .url()
-      .endsWith(`/api/hanzihome/lessons/${encodeURIComponent(offlineLessonId)}/vocabulary`) &&
-     response.status() === 200,
-   ),
-  ]);
-  await page.goto(offlineLessonPath);
-  expect((await resources).every((response) => response.ok())).toBe(true);
-  await expect(
-   page.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-  ).toBeVisible();
-  await expect(page.locator("html")).toHaveAttribute("data-cache-quota-failed", "true");
-  try {
-   await context.setOffline(true);
-   await page.goto(offlineCachedLessonPath);
-   await expect(
-    page.getByText(offlineLessonText, { exact: true }).filter({ visible: true }).first(),
-   ).toBeVisible();
-   expect(errors).toEqual([]);
-  } finally {
-   await context.setOffline(false);
-  }
- });
-
- test("keeps private page responses out of shared offline caches and preserves public assets", async ({
-  page,
- }) => {
-  await page.goto("/favicon.svg");
-  await page.evaluate(async () => {
-   const legacy = await caches.open("hanzihome-static-audit-legacy");
-   await legacy.put(
-    "/vi/notes",
-    new Response("private-fixture-A", { headers: { "Content-Type": "text/html" } }),
-   );
-   await legacy.put(
-    new Request("/vi/notes?_rsc=legacy", { headers: { RSC: "1" } }),
-    new Response("private-rsc-A", { headers: { "Content-Type": "text/x-component" } }),
-   );
-   await legacy.put(
-    "/__cache-fixture.css",
-    new Response(".fixture { color: red; }", { headers: { "Content-Type": "text/css" } }),
-   );
-  });
-  await login(page, accountA);
-  await page.evaluate(async () => {
-   await navigator.serviceWorker.ready;
-  });
-  await expect
-   .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
-   .toBe(true);
-  await expect
-   .poll(() =>
-    page.evaluate(async () => {
-     const cache = await caches.open("hanzihome-static-v13");
-     return (
-      await Promise.all(
-       ["/vi/offline", "/en/offline", "/zh-CN/offline"].map(async (path) =>
-        Boolean(await cache.match(path)),
-       ),
-      )
-     ).every(Boolean);
-    }),
-   )
-   .toBe(true);
-  await page.goto("/vi/notes");
-  const rscStatus = await page.evaluate(async () => {
-   const response = await fetch("/vi/notes?_rsc=audit", { headers: { RSC: "1" } });
-   await response.arrayBuffer();
-   return response.status;
-  });
-  expect(rscStatus).toBe(200);
-  const privateCopies = await page.evaluate(async () => {
-   const copies: string[] = [];
-   for (const key of await caches.keys()) {
-    if (!key.startsWith("hanzihome-static-")) continue;
-    const cache = await caches.open(key);
-    for (const request of await cache.keys()) {
-     const response = await cache.match(request);
-     const contentType = response?.headers.get("content-type") ?? "";
-     if (
-      (contentType.includes("text/html") &&
-       !["/vi/offline", "/en/offline", "/zh-CN/offline"].includes(new URL(request.url).pathname)) ||
-      contentType.includes("text/x-component")
+   const oldTab = await page.context().newPage();
+   try {
+    await oldTab.goto(origin + "/vi/offline");
+    await expect(oldTab.getByText("Old offline shell")).toBeVisible();
+    retiring = true;
+    await page.evaluate(async () => {
+     const registration = await navigator.serviceWorker.getRegistration("/");
+     if (!registration) throw new Error("Missing legacy worker");
+     await registration.update();
+    });
+    await expect
+     .poll(() =>
+      page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
      )
-      copies.push(new URL(request.url).pathname);
-    }
+     .toBe(0);
+
+    expect((await oldTab.reload())?.status()).toBe(404);
+    await expect(oldTab.getByText("Route removed")).toBeVisible();
+    await page.reload();
+    await expect(page.getByText("Online app")).toBeVisible();
+    expect(await page.evaluate(() => navigator.serviceWorker.controller)).toBeNull();
+    expect((await page.evaluate(() => caches.keys())).sort()).toEqual([
+     "hanzihome-note-pdfs-v1",
+     "unrelated-cache",
+    ]);
+    expect(
+     await page.evaluate(async () => {
+      const cache = await caches.open("hanzihome-note-pdfs-v1");
+      return (await cache.match("/fixture"))?.text();
+     }),
+    ).toBe("hanzihome-note-pdfs-v1");
+    expect(await page.evaluate(() => localStorage.getItem("learning-state-fixture"))).toBe(
+     "pending",
+    );
+   } finally {
+    await oldTab.close();
    }
-   return copies;
-  });
-  expect(privateCopies).toEqual([]);
-  await expect(
-   page.evaluate(async () => {
-    const legacy = await caches.open("hanzihome-static-audit-legacy");
-    const asset = await legacy.match("/__cache-fixture.css");
-    return asset?.text();
-   }),
-  ).resolves.toBe(".fixture { color: red; }");
-  try {
-   await page.context().setOffline(true);
-   await page.reload();
-   await expect(page.getByRole("heading", { name: "Học ngoại tuyến", exact: true })).toBeVisible();
-   await expect(page.getByText(accountA.email, { exact: true })).toHaveCount(0);
-   const offlineRscStatus = await page.evaluate(async () => {
-    const response = await fetch("/vi/notes?_rsc=offline", { headers: { RSC: "1" } });
-    return response.status;
-   });
-   expect(offlineRscStatus).toBe(503);
-   await page.evaluate(async () => {
-    const cache = await caches.open("hanzihome-static-v13");
-    const shell = await cache.match("/vi/offline");
-    if (!shell) throw new Error("Public offline shell is missing");
-    const asset = Array.from(
-     (await shell.text()).matchAll(/src="(\/_next\/static\/[^"]+\.js)"/gu),
-     (match) => match[1],
-    ).at(0);
-    if (!asset) throw new Error("Public offline script is missing");
-    for (const key of await caches.keys()) {
-     if (key.startsWith("hanzihome-static-")) await (await caches.open(key)).delete(asset);
-    }
-   });
-   await page.reload();
-   await expect(page.locator("#offlineTitle")).toBeVisible();
-   await page.evaluate(async () => {
-    const cache = await caches.open("hanzihome-static-v13");
-    for (const path of ["/vi/offline", "/en/offline", "/zh-CN/offline"]) await cache.delete(path);
-   });
-   await page.reload();
-   await expect(page.locator("#offlineTitle")).toBeVisible();
-   await expect(page.locator("#offlineLessonList")).toHaveCount(0);
   } finally {
-   await page.context().setOffline(false);
+   await new Promise<void>((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()));
+   });
   }
  });
 });

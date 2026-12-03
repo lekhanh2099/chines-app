@@ -67,7 +67,6 @@ function useCatalogBookResumePersistence({
 }
 
 export function HanziHomeWorkspace({ forcedModule }: { forcedModule?: HanziHomeModule }) {
- const tSync = useTranslations("Common.syncStatus");
  const tWorkspace = useTranslations("Shell.workspace");
  const router = useRouter();
  const searchParams = useSearchParams();
@@ -270,14 +269,11 @@ export function HanziHomeWorkspace({ forcedModule }: { forcedModule?: HanziHomeM
    (!isCourseLessonsLoading && !selectedCourse));
 
  if (catalogQuery.isError || hasLessonWorkspaceError) {
-  const isOffline = !learning.isOnline;
   return (
    <HanziHomeWorkspaceMessage
     eyebrow={selectedCourse?.title || "HanziHome"}
-    title={isOffline ? tSync("offlineUnavailableTitle") : tWorkspace("loadErrorTitle")}
-    description={
-     isOffline ? tSync("offlineUnavailableDescription") : tWorkspace("loadErrorDescription")
-    }
+    title={tWorkspace("loadErrorTitle")}
+    description={tWorkspace("loadErrorDescription")}
     showLibraryLink
     onRetry={() => {
      void Promise.all([
