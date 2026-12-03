@@ -31,8 +31,14 @@ export function SpeakingDrillBrief({
  footer: ReactNode;
 }) {
  const t = useTranslations("SpeakingDrills");
- const { outline, takeaways } = topic;
- const hasNotes = outline !== "" || takeaways.points.length > 0 || takeaways.goldenQuote !== "";
+ const { context, coveredQuestions, outline, roles, takeaways } = topic;
+ const hasNotes =
+  context !== "" ||
+  roles.length > 0 ||
+  coveredQuestions.length > 0 ||
+  outline !== "" ||
+  takeaways.points.length > 0 ||
+  takeaways.goldenQuote !== "";
 
  return (
   <Card variant="section" padding="md" className="grid gap-3">
@@ -66,6 +72,50 @@ export function SpeakingDrillBrief({
       <ChevronDown className="size-4 shrink-0 text-text-muted transition-transform group-open:rotate-180" />
      </summary>
      <div className="grid gap-4 pt-3">
+      {context ? (
+       <section className="grid gap-1.5" aria-label={t("context")}>
+        <Typography as="h3" variant="overline" tone="muted">
+         {t("context")}
+        </Typography>
+        <HanziAwareText text={context} variant="bodySmall" tone="secondary" />
+       </section>
+      ) : null}
+      {roles.length > 0 ? (
+       <section className="grid gap-1.5" aria-label={t("roles")}>
+        <Typography as="h3" variant="overline" tone="muted">
+         {t("roles")}
+        </Typography>
+        <ul className="grid gap-1.5">
+         {roles.map((entry) => (
+          <li key={entry.role} className="text-sm leading-relaxed text-text-secondary">
+           <Typography as="span" variant="label" tone="default">
+            {entry.role}
+           </Typography>{" "}
+           <HanziAwareText
+            text={`(${entry.description})`}
+            as="span"
+            variant="bodySmall"
+            tone="secondary"
+           />
+          </li>
+         ))}
+        </ul>
+       </section>
+      ) : null}
+      {coveredQuestions.length > 0 ? (
+       <section className="grid gap-1.5" aria-label={t("coveredQuestions")}>
+        <Typography as="h3" variant="overline" tone="muted">
+         {t("coveredQuestions")}
+        </Typography>
+        <ul className="grid list-disc gap-1.5 pl-5">
+         {coveredQuestions.map((item) => (
+          <li key={item}>
+           <HanziAwareText text={item} as="span" variant="bodySmall" tone="secondary" />
+          </li>
+         ))}
+        </ul>
+       </section>
+      ) : null}
       {outline ? (
        <section className="grid gap-1.5" aria-label={t("outline")}>
         <Typography as="h3" variant="overline" tone="muted">
