@@ -23,7 +23,7 @@ import {
  ThemePaletteSchema,
 } from "@/components/layout/theme/theme-contract";
 
-import { PwaServiceWorkerRegister } from "@/components/layout/runtime/PwaServiceWorkerRegister";
+import { PwaServiceWorkerRetirement } from "@/components/layout/runtime/PwaServiceWorkerRetirement";
 import { AutoSyncReconnectBridge } from "@/features/hanzihome/components/layout/AutoSyncReconnectBridge";
 import { PinyinSelectionBridge } from "@/features/reader/components/PinyinSelectionBridge";
 
@@ -93,7 +93,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
      <ThemeProvider>
       <TooltipProvider>
        <QueryProvider>
-        <PwaServiceWorkerRegister />
+        <PwaServiceWorkerRetirement />
         <AutoSyncReconnectBridge />
         <PinyinSelectionBridge />
         <MandarinTtsProvider>

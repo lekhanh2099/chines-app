@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Bookmark, BookOpen, CloudCheck, MoreHorizontal } from "lucide-react";
+import { Bookmark, BookOpen, MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import {
  DropdownMenu,
@@ -17,11 +17,9 @@ import type { BusinessChineseGrammarNavigationControls } from "./BusinessChinese
 export function BusinessChineseLessonActions({
  isLessonBookmarked,
  onToggleLessonBookmark,
- isLessonOfflineReady,
 }: {
  isLessonBookmarked: boolean;
  onToggleLessonBookmark: () => void;
- isLessonOfflineReady: boolean;
 }) {
  const t = useTranslations("BusinessChinese");
  const bookmarkLabel = isLessonBookmarked ? t("unbookmarkLesson") : t("bookmarkLesson");
@@ -39,12 +37,6 @@ export function BusinessChineseLessonActions({
      <Bookmark />
      {bookmarkLabel}
     </DropdownMenuItem>
-    {isLessonOfflineReady ? (
-     <DropdownMenuItem disabled>
-      <CloudCheck />
-      {t("offlineReady")}
-     </DropdownMenuItem>
-    ) : null}
    </DropdownMenuContent>
   </DropdownMenu>
  );

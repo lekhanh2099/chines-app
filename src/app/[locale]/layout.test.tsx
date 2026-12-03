@@ -6,8 +6,8 @@ import { appLocales } from "@/i18n/config";
 import { generateStaticParams, metadata } from "./layout";
 
 vi.mock("@/components/layout/runtime/AppToaster", () => ({ AppToaster: vi.fn() }));
-vi.mock("@/components/layout/runtime/PwaServiceWorkerRegister", () => ({
- PwaServiceWorkerRegister: vi.fn(),
+vi.mock("@/components/layout/runtime/PwaServiceWorkerRetirement", () => ({
+ PwaServiceWorkerRetirement: vi.fn(),
 }));
 vi.mock("@/components/layout/theme/ThemeProvider", () => ({ ThemeProvider: vi.fn() }));
 vi.mock("@/components/providers/QueryProvider", () => ({ QueryProvider: vi.fn() }));

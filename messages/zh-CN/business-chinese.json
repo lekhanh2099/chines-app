@@ -7,7 +7,7 @@
  "tabsLabel": "课文内容",
  "moreSectionsLabel": "其他课程内容",
  "lessonOptions": "课程选项",
- "voiceAndOffline": "朗读声音与离线音频",
+ "voiceSettings": "Cài đặt giọng đọc & Âm thanh",
  "lessonPosition": "第 {lesson}/{count} 课",
  "lessonMeta": "{sections} 个内容部分 · {vocab} 个生词",
  "sectionCount": "{count} 个部分",
@@ -43,8 +43,6 @@
   "revealPinyin": "显示拼音",
   "revealMeaning": "显示释义"
  },
- "offlineReady": "已离线就绪",
- "offlineDescription": "此教材已内置于应用程序中，可随时离线学习。",
  "semesterBookmarks": "本学期书签",
  "semesterBookmarksCount": "本学期书签 ({count})",
  "bookmarkLesson": "标记为本学期课程",

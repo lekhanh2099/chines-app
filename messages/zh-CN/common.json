@@ -31,23 +31,15 @@
   "zh-CN": "简体中文"
  },
  "syncStatus": {
+  "reconnectSyncSuccess": "已重新连接。已同步 {count} 条学习记录。",
   "localSavePending": "正在保存到本地...",
   "durablySavedOffline": "已离线保存",
   "syncing": "正在同步...",
   "syncError": "未同步",
   "localStorageFailed": "本地存储失败",
-  "cachedSnapshot": "离线快照",
-  "offlineUnavailableTitle": "离线不可用",
-  "offlineUnavailableDescription": "该课程尚未下载到本地。请连接网络以加载。",
   "retry": "重试",
   "offline": "离线",
   "synced": "已同步"
- },
- "offlinePack": {
-  "reconnectSyncSuccess": "已重新连接。已同步 {count} 条学习记录。",
-  "storagePersisted": "离线存储已受保护",
-  "storageQuota": "离线空间: {usedMB} MB / {quotaMB} MB",
-  "staticCourseReady": "此教材已内置于应用程序中，可随时离线学习。"
  },
  "library": {
   "title": "教材",
@@ -172,23 +164,5 @@
    "reloadTitle": "重新加载已保存封面？",
    "reloadDescription": "将用最新保存的封面替换当前未保存的图片链接。"
   }
- },
- "offlineStudy": {
-  "title": "离线学习",
-  "loading": "正在确认账户和本地数据。如果页面无法打开，请联网后重新加载。",
-  "description": "打开当前账户已下载的课程。AI、未下载的内容和在线语音需要网络连接。",
-  "library": "已下载课程",
-  "open": "打开已下载课程",
-  "textbooks": "可用教材",
-  "openTextbook": "打开教材",
-  "textbookUnavailable": "教材不可用",
-  "lessonNotSaved": "本机还没有这一课",
-  "lessonNotSavedDescription": "联网时打开一次这一课，之后即可离线阅读。",
-  "savedLessons": "本机已有的课",
-  "sessionUnavailable": "无法确认账户。请联网并重新登录，以打开该账户已下载的课程。",
-  "empty": "暂无可离线学习的课程",
-  "emptyDescription": "请在联网时下载教材，将完整课程和生词保存到此设备。",
-  "storageError": "无法读取离线存储",
-  "storageErrorDescription": "本地数据暂不可用。请重试；若仍失败，请联网后打开课程。"
  }
 }

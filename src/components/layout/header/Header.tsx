@@ -335,7 +335,7 @@ function HeaderUtilityArea({
    ) : null}
 
    {focusModeEnabled ? <FocusModePill /> : null}
-   <OfflinePill />
+   <ConnectionStatus />
 
    {actions}
 
@@ -467,7 +467,8 @@ function getServerOnlineSnapshot() {
  return true;
 }
 
-function OfflinePill() {
+function ConnectionStatus() {
+ const t = useTranslations("Shell.header");
  const isOnline = useSyncExternalStore(
   subscribeOnlineStatus,
   getOnlineSnapshot,
@@ -481,10 +482,10 @@ function OfflinePill() {
    variant="warning"
    size="sm"
    className="gap-1 animate-in fade-in duration-300"
-   title="Đang dùng dữ liệu ngoại tuyến"
+   title={t("connectionLost")}
   >
    <WifiOff />
-   <span className="hidden md:inline">Ngoại tuyến</span>
+   <span className="hidden md:inline">{t("connectionLost")}</span>
   </Badge>
  );
 }

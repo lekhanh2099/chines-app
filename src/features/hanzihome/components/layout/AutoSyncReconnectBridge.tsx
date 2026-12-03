@@ -40,7 +40,7 @@ export function AutoSyncReconnectBridge(): null {
        void queryClient.invalidateQueries({
         queryKey: hanzihomeQueryKeys.catalogRoot,
        });
-       toast.success(t("offlinePack.reconnectSyncSuccess", { count: result.syncedCount }));
+       toast.success(t("syncStatus.reconnectSyncSuccess", { count: result.syncedCount }));
       }
 
       const annotationResult = await syncPendingReaderAnnotations(userId);
@@ -58,19 +58,6 @@ export function AutoSyncReconnectBridge(): null {
         queryKey: hanzihomeQueryKeys.readerPdfAnnotations(userId),
        });
       }
-
-      // Revalidate active on-screen lesson resources that may have hydrated from an offline snapshot
-      void queryClient.invalidateQueries({
-       predicate: (query) => {
-        const key = query.queryKey;
-        return (
-         Array.isArray(key) &&
-         key[0] === "hanzihome" &&
-         (key[1] === "lesson-detail" || key[1] === "lesson-resource")
-        );
-       },
-       refetchType: "active",
-      });
      }
     } catch {
      // Non-fatal background sync

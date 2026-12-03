@@ -33,7 +33,7 @@ Notes cases cover requests to the lesson annotations API. Any product run also
 checks the local database contracts. Shared Notes hooks select fixtures for
 their actual Home, Notes and Reader consumers.
 
-Authentication, shared learning state, offline owners, shared UI components
+Authentication, shared learning state, local persistence owners, shared UI components
 and contracts, API routes without mapped product cases, pipeline changes,
 dependency changes, deleted code and unmapped owners retain full coverage
 before merge. The broad HanziHome/HSK map is a fallback for draft and push
@@ -84,10 +84,9 @@ override for both startup and SQL tests, preserving the original image names and
 versions. This avoids the ECR mirror's observed rate-limit backoffs. The explicit
 override uses one registry instead of the CLI's default fallback chain; a pull
 failure must remain visible. See the [version-matched CLI resolver](https://github.com/supabase/cli/blob/v2.119.0/apps/cli/src/command-internal/docker-registry.ts).
-The eleven service-worker cases opt into a real worker; other cases block worker
-installation and precaching. All cases keep isolated contexts and the single
-authenticated fixture lane. The explicit persistent Chromium restart keeps its
-real-worker behavior.
+The worker retirement cases allow service workers to verify a fresh profile and
+an upgrade from the legacy worker on the same origin. Other product cases block
+worker registration and keep isolated contexts in the same fixture lane.
 
 Product assertions exercise the actual owner: the guest Daily Reading case
 opens the published static document, waits for resolved guest UI and marks it
@@ -165,11 +164,15 @@ Mounted browser fixtures chỉ chạy local, theo yêu cầu, bằng cách bật
 
 ## Product/DB proof và boundary
 
-[Product suite](../../e2e/hanzihome.spec.ts) đi qua production app, local auth/API/DB và browser, gồm Search, learning/review conflicts, Notes two-tab/linked owner, Reader explicit completion, guest Daily Reading, PDF regressions và offline shell/cache/privacy/relaunch. [Seed](../../scripts/e2e/seed-fixtures.mjs) chỉ dùng isolated test accounts/database đã xác định.
+[Product suite](../../e2e/hanzihome.spec.ts) đi qua production app, local auth/API/DB và browser, gồm Search, learning/review conflicts, Notes two-tab/linked owner, Reader explicit completion, guest Daily Reading, PDF regressions, đường học online và thu hồi service worker. [Seed](../../scripts/e2e/seed-fixtures.mjs) chỉ dùng isolated test accounts/database đã xác định.
 
 [SQL fixtures](../../supabase/tests) kiểm chứng Notes/linked annotation/PDF CAS, expand compatibility, AI routing RLS và auth session constraints. Local enforce pass không cho phép tự apply production enforce; PDF-specific remaining work deferred, existing regressions vẫn giữ.
 
-D05 offline proof dùng public offline entry, actual lesson/cache/Reader và session-before-selection; các case dùng fixture DB lesson `e2e-offline-lesson` cần chuyển sang một Studio lesson vì lesson API chỉ còn phục vụ nội dung Studio. Có full Chromium close/relaunch offline, reload/reopen, A→B/logout/late IndexedDB reads, storage failure/retry, quota/evicted asset failures và exact private HTML/RSC non-cache assertions. Three real visible textbooks có offline lesson/tab/resume/focus/locale proof. Không gọi whole product suite là chỉ offline tests; Safari/physical devices vẫn thiếu.
+Học ngoại tuyến đã được gỡ khỏi source. Test product kiểm tra các URL cũ, bài
+Studio và giáo trình khi có mạng, hồ sơ mới và hồ sơ có worker cũ đang giữ tab
+trên cùng origin. Ca nâng cấp kiểm tra cache PDF còn đọc được sau khi worker
+ngừng phục vụ trang cũ. Production và trình duyệt trên thiết bị thật cần bằng
+chứng rollout riêng.
 
 ## Flow matrix — proof cần ở đúng owner
 

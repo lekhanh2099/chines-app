@@ -31,23 +31,15 @@
   "zh-CN": "Simplified Chinese"
  },
  "syncStatus": {
+  "reconnectSyncSuccess": "Reconnected. Synced {count} learning records.",
   "localSavePending": "Saving locally...",
   "durablySavedOffline": "Saved offline",
   "syncing": "Syncing...",
   "syncError": "Not synced",
   "localStorageFailed": "Local storage failed",
-  "cachedSnapshot": "Offline snapshot",
-  "offlineUnavailableTitle": "Unavailable offline",
-  "offlineUnavailableDescription": "This lesson has not been downloaded yet. Please connect to the internet to load it.",
   "retry": "Retry",
   "offline": "Offline",
   "synced": "Synced"
- },
- "offlinePack": {
-  "reconnectSyncSuccess": "Reconnected. Synced {count} learning records.",
-  "storagePersisted": "Offline storage protected",
-  "storageQuota": "Offline storage: {usedMB} MB / {quotaMB} MB",
-  "staticCourseReady": "This textbook is built into the application and is always available offline."
  },
  "library": {
   "title": "Curricula",
@@ -172,23 +164,5 @@
    "reloadTitle": "Reload the saved cover?",
    "reloadDescription": "Your draft URL will be replaced with the latest saved cover."
   }
- },
- "offlineStudy": {
-  "title": "Offline study",
-  "loading": "Resolving your account and local data. If this page cannot open, reconnect and reload.",
-  "description": "Open downloaded lessons for your current account. AI, content not downloaded and provider audio require a connection.",
-  "library": "Downloaded lessons",
-  "open": "Open downloaded lesson",
-  "textbooks": "Available textbooks",
-  "openTextbook": "Open textbook",
-  "textbookUnavailable": "Textbook unavailable",
-  "lessonNotSaved": "This lesson is not on this device yet",
-  "lessonNotSavedDescription": "Open the lesson once while online; after that it can be read offline.",
-  "savedLessons": "Lessons on this device",
-  "sessionUnavailable": "Your account could not be resolved. Reconnect and sign in again to open your downloaded lessons.",
-  "empty": "No lessons ready offline",
-  "emptyDescription": "While online, download a course to save complete lessons and vocabulary on this device.",
-  "storageError": "Offline storage could not be read",
-  "storageErrorDescription": "Local data is unavailable. Retry; if it still fails, reconnect to open the lesson."
  }
 }

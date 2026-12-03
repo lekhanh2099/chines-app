@@ -5,17 +5,14 @@ import { useLessonReader } from "@/features/hanzihome/reader-adapters/useLessonR
 import { LessonReaderHeaderSettings } from "@/features/hanzihome/reader-adapters/LessonReaderTools";
 import { Reader } from "@/features/reader/components/Reader";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
-import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 
 export function BusinessChineseReader({
  document,
- lesson,
  bookKey,
  services,
 }: {
  document: ReaderDocumentModel;
- lesson: TextbookLesson;
  bookKey: string;
  services?: ReaderServices;
 }) {
@@ -41,7 +38,6 @@ export function BusinessChineseReader({
     const workspace = services?.renderReader ? (
      <>
       <LessonReaderHeaderSettings
-       lesson={lesson}
        displayMode={integration.displayMode}
        onDisplayModeChange={integration.updateDisplay}
       />
@@ -55,7 +51,7 @@ export function BusinessChineseReader({
      : workspace;
    },
   }),
-  [integration.services, integration.displayMode, integration.updateDisplay, services, lesson],
+  [integration.services, integration.displayMode, integration.updateDisplay, services],
  );
 
  return (

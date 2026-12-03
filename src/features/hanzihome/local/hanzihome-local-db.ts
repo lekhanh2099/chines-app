@@ -29,6 +29,7 @@ function createStores(db: IDBDatabase) {
   store.createIndex("createdAt", "createdAt");
  }
 
+ // Keep the existing IndexedDB schema for upgrades and rollback. Lesson snapshots are retired.
  if (!db.objectStoreNames.contains(HANZIHOME_LOCAL_STORES.contentCache)) {
   const store = db.createObjectStore(HANZIHOME_LOCAL_STORES.contentCache, { keyPath: "key" });
   store.createIndex("ownerId", "ownerId");

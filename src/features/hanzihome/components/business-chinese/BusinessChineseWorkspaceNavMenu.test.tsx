@@ -78,13 +78,12 @@ describe("BusinessChineseWorkspaceNavMenu", () => {
       <BusinessChineseLessonActions
        isLessonBookmarked={isLessonBookmarked}
        onToggleLessonBookmark={vi.fn()}
-       isLessonOfflineReady
       />
      </NextIntlClientProvider>,
     );
     expect(markup).toContain(messages.BusinessChinese.moreSectionsLabel);
     expect(markup).toContain(messages.BusinessChinese.lessonOptions);
-    expect(markup).not.toContain(messages.BusinessChinese.voiceAndOffline.replaceAll("&", "&amp;"));
+    expect(markup).not.toContain(messages.BusinessChinese.voiceSettings.replaceAll("&", "&amp;"));
     expect(markup).toContain(
      isLessonBookmarked
       ? messages.BusinessChinese.unbookmarkLesson

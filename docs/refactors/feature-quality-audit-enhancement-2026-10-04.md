@@ -91,7 +91,7 @@ Approval không bị mất khi dọn receipt. Không hỏi lại cùng quyết �
 | Pending folder delete    | `onFolderDeleted` và current parent view/page state cùng một owner; utils quyết định preserve/fallback, không late response kéo về navigation cũ.                                                                         |
 | Notes tabs persistence   | Owner-scoped key, 20-tab limit/schema v1; legacy ownerless key giữ nguyên, không tự gán tài khoản; initial-route effect chạy lại khi owner resolve.                                                                       |
 | Home source errors       | Nine existing app owners + existing tests; loading/error/availability/retry từng nguồn, retained cache và valid zero/empty khác unavailable.                                                                              |
-| D05 offline bootstrap    | Public offline entry reuse Reader/cache; xác định account trước đọc private cached data; không cache private HTML/RSC.                                                                                                    |
+| D05 offline bootstrap    | Thay bằng yêu cầu thu hồi service worker Học ngoại tuyến và giữ nguyên cache PDF, tiến độ và hàng đợi ghi cục bộ.                                                                                                         |
 
 Production schema snapshot **đã kiểm chứng ngày 10/10/2026**, không phải live audit mới trong lượt dọn docs: cloud `pdrzkirlhbkmfpbcsujp` có expand versions `20261008105051`, `20261008105101`, `20261008105112`; enforce `20261008113000` chưa apply. Legacy Notes writer còn được phép trong expand, nên không claim production đạt đầy đủ CAS. Current migration files là source cho SQL/history; apply/enforce/deploy thủ công cần review riêng.
 

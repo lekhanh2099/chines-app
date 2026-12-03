@@ -26,13 +26,11 @@ export function BusinessChineseHeaderContextBridge({
  lesson,
  isLessonBookmarked,
  onToggleLessonBookmark,
- isLessonOfflineReady,
 }: {
  books: TextbookBookSummary[];
  lesson: TextbookLesson;
  isLessonBookmarked: boolean;
  onToggleLessonBookmark: () => void;
- isLessonOfflineReady: boolean;
 }) {
  const t = useTranslations("BusinessChinese");
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
@@ -78,20 +76,10 @@ export function BusinessChineseHeaderContextBridge({
     <BusinessChineseLessonActions
      isLessonBookmarked={isLessonBookmarked}
      onToggleLessonBookmark={onToggleLessonBookmark}
-     isLessonOfflineReady={isLessonOfflineReady}
     />
    </>
   ),
-  [
-   books,
-   focusModeEnabled,
-   lesson,
-   selectedBook,
-   t,
-   isLessonBookmarked,
-   onToggleLessonBookmark,
-   isLessonOfflineReady,
-  ],
+  [books, focusModeEnabled, lesson, selectedBook, t, isLessonBookmarked, onToggleLessonBookmark],
  );
 
  useEffect(() => {

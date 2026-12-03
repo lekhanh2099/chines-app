@@ -14,7 +14,7 @@ import {
  defaultTextbookDisplaySettings,
 } from "@/features/hanzihome/utils/learning-state";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
-import { OfflineAudioSettingsDialog } from "@/features/speech/OfflineAudioSettingsDialog";
+import { VoiceSettingsDialog } from "@/features/speech/VoiceSettingsDialog";
 import { speechSettingsDialogStore } from "@/stores/speech/speech-dialog-store";
 
 const KNOWN_TEXTBOOK_KEYS: readonly string[] = [
@@ -137,7 +137,7 @@ export function GlobalHeaderStudySettingsItems({
 export function GlobalHeaderStudyDialogs() {
  const isAudioSettingsOpen = useSelector(speechSettingsDialogStore, (state) => state.open);
  return (
-  <OfflineAudioSettingsDialog
+  <VoiceSettingsDialog
    trigger={null}
    open={isAudioSettingsOpen}
    onOpenChange={speechSettingsDialogStore.actions.setOpen}

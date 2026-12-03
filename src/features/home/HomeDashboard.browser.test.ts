@@ -445,28 +445,6 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1").each(dashboardViewportCases)(
     expect(await page.locator("main").innerText()).not.toMatch(/Home\.(pulse|activity|focus)/);
 
     await page.evaluate(() => window.homeDashboardHarness.close());
-    let releaseAudio = () => {};
-    let audioRequested = false;
-    let audioReleased = false;
-    await page.route("**/api/tts", async (route) => {
-     audioRequested = true;
-     await new Promise<void>((resolve) => {
-      releaseAudio = resolve;
-     });
-     await route.fulfill({ contentType: "audio/mpeg", body: "fixture audio" });
-     audioReleased = true;
-    });
-    await page.goto(url + "home-audit?audio");
-    await browserExpect(page.locator("[data-audio-pack]")).toHaveText("idle:0/1");
-    await page.getByRole("button", { name: "Download audio fixture", exact: true }).click();
-    await browserExpect.poll(() => audioRequested).toBe(true);
-    await page.getByRole("button", { name: "Switch to cached voice fixture", exact: true }).click();
-    await browserExpect(page.locator("[data-audio-pack]")).toHaveText("ready:1/1");
-    releaseAudio();
-    await browserExpect.poll(() => audioReleased).toBe(true);
-    await browserExpect(page.locator("[data-audio-download-finished]")).toHaveText("true");
-    await browserExpect(page.locator("[data-audio-pack]")).toHaveText("ready:1/1");
-    await page.evaluate(() => window.homeDashboardHarness.close());
     expect(errors).toEqual([]);
     expect(unexpected).toEqual([]);
    } finally {

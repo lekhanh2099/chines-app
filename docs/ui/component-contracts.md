@@ -377,7 +377,7 @@ Leaving the workspace clears its controls without letting stale owner cleanup
 clear a newer workspace. The lesson toolbar retains playback and section
 navigation; it has no second settings trigger. Display contains font, size,
 reveal and visibility controls; Listening contains playback, rate, repeat and
-voice/offline settings for the current lesson. General contains theme, lookup
+voice settings for the current lesson. General contains theme, lookup
 and global focus mode. Font choices preview the actual Hanzi font.
 
 Display also owns textbook reading focus. It applies to every lesson tab, stays
@@ -397,7 +397,7 @@ narrow screens it follows in document flow.
 
 Textbook module overflow uses the same DropdownMenu on phone, iPad and desktop.
 The unified Header settings uses one viewport-constrained non-modal Popover
-with Tabs and flat choices on all three sizes. Voice/offline details keep their
+with Tabs and flat choices on all three sizes. Voice settings keep their
 existing Dialog and return focus to Header Gear when closed.
 
 Other wide pointer layouts may use shallow DropdownMenu submenus. Other phone

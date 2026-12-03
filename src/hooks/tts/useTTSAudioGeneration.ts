@@ -10,7 +10,7 @@ import type { useTTSVoices } from "./useTTSVoices";
 
 type TTSVoices = ReturnType<typeof useTTSVoices>;
 
-/** Synthesizes (or reads cached) audio for download/offline use without playing it. */
+/** Synthesizes (or reads cached) audio for preview or saving without playing it. */
 export function useTTSAudioGeneration({
  loadVoices,
  selectedVoiceName,

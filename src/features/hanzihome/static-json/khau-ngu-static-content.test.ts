@@ -264,7 +264,6 @@ describe("Khẩu ngữ static content", () => {
    .flatMap((lesson) => lesson.sections.flatMap((section) => section.blocks))
    .filter((block) => block.image);
   expect(imageBlocks).toHaveLength(8);
-  const serviceWorker = readFileSync(new URL("../../../../public/sw.js", import.meta.url), "utf8");
   for (const block of imageBlocks) {
    if (!block.image) throw new Error(`Missing source image for ${block.id}.`);
    expect(block.type).toBe("paragraph");
@@ -274,7 +273,6 @@ describe("Khẩu ngữ static content", () => {
    expect(file.readUInt32BE(16)).toBe(block.image.width);
    expect(file.readUInt32BE(20)).toBe(block.image.height);
    expect(block.image.alt.length).toBeGreaterThan(0);
-   expect(serviceWorker).toContain(`"${block.image.src}"`);
   }
  });
 

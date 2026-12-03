@@ -132,7 +132,6 @@ export function BusinessChineseWorkspaceViews({
 
    {activeView === "dictation" ? (
     <LessonDictationWorkspace
-     lesson={lesson}
      sources={practice.dictationSources}
      titleVi={lesson.title}
      titleZh={lesson.bookLabel}

@@ -7,7 +7,7 @@
  "tabsLabel": "Lesson content",
  "moreSectionsLabel": "More lesson sections",
  "lessonOptions": "Lesson options",
- "voiceAndOffline": "Voice & offline audio",
+ "voiceSettings": "Cài đặt giọng đọc & Âm thanh",
  "lessonPosition": "Lesson {lesson}/{count}",
  "lessonMeta": "{sections} content sections · {vocab} new words",
  "sectionCount": "{count} sections",
@@ -43,8 +43,6 @@
   "revealPinyin": "Show pinyin",
   "revealMeaning": "Show meaning"
  },
- "offlineReady": "Offline ready",
- "offlineDescription": "This textbook is built into the application and is always available offline.",
  "semesterBookmarks": "Semester Bookmarks",
  "semesterBookmarksCount": "Semester Bookmarks ({count})",
  "bookmarkLesson": "Bookmark for this semester",

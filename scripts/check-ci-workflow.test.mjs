@@ -195,6 +195,19 @@ describe("CI affected selection with actual Git history", () => {
   expect(result).toMatchObject({ code: "true", unit_full: "true", e2e_grep: "." });
  });
 
+ it("selects the online study and worker retirement cases by their current titles", () => {
+  const result = select({
+   earlier: ["public/sw.js"],
+   latest: ["src/features/hanzihome/hooks/useHanziHomeLessonResources.ts"],
+  });
+  expect(result.e2e_grep).toContain("opens Studio and textbooks online");
+  const workflowSource = inlineSource("changes");
+  const productTests = readFileSync(new URL("../e2e/hanzihome.spec.ts", import.meta.url), "utf8");
+  const workerPattern = workflowSource.match(/worker: "([^"]+)"/)?.[1];
+  expect(workerPattern).toBe("retires the legacy worker on the same origin");
+  expect(productTests).toContain(`test("${workerPattern}`);
+ });
+
  it("uses the product cases covering a mapped annotations API", () => {
   const result = select({
    earlier: [],
