@@ -430,36 +430,17 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
  return (
   <aside
    className={cn(
-    "nova-shell-sidebar sticky top-0 hidden h-dvh min-h-0 shrink-0 flex-col overflow-hidden border-r border-border-subtle transition-all duration-200 lg:flex",
+    "nova-shell-sidebar sticky top-0 hidden h-dvh min-h-0 shrink-0 flex-col overflow-hidden border-r border-border-subtle lg:flex",
     isCollapsed ? "w-16" : "w-60",
    )}
   >
    <div
     className={cn(
-     "flex items-center border-b border-border-subtle shrink-0",
-     isCollapsed ? "flex-col gap-2 px-2 py-2" : "h-14 justify-between gap-2 px-4",
+     "flex h-14 shrink-0 items-center border-b border-border-subtle",
+     isCollapsed ? "justify-center px-2" : "justify-between gap-2 px-4",
     )}
    >
-    {isCollapsed ? (
-     <Link
-      href="/"
-      aria-label="HanziHome"
-      className={cn(
-       "group/brand flex size-11 min-h-11 shrink-0 items-center justify-center rounded-lg text-text-primary",
-       focusRingClassName,
-       pendingHref === "/" && "pointer-events-none opacity-80",
-      )}
-      onClick={(event) => {
-       if (pathname === "/" || pendingHref === "/") {
-        event.preventDefault();
-        return;
-       }
-       navigationPendingStore.actions.startNavigation("/");
-      }}
-     >
-      <AppLogoMark />
-     </Link>
-    ) : (
+    {!isCollapsed ? (
      <BrandWordmark
       className={cn("min-h-11 min-w-0", pendingHref === "/" && "pointer-events-none opacity-80")}
       onClick={(event) => {
@@ -470,7 +451,7 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
        navigationPendingStore.actions.startNavigation("/");
       }}
      />
-    )}
+    ) : null}
     <PanelToggleButton
      open={!isCollapsed}
      onOpenChange={toggleSidebar}
@@ -488,7 +469,26 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
     )}
    >
     {isCollapsed ? (
-     <div className="grid content-start justify-items-center gap-1">
+     <div className="grid content-start justify-items-center gap-1.5">
+      <Link
+       href="/"
+       aria-label="HanziHome"
+       className={cn(
+        "group/brand flex size-11 min-h-11 shrink-0 items-center justify-center rounded-lg text-text-primary",
+        focusRingClassName,
+        pendingHref === "/" && "pointer-events-none opacity-80",
+       )}
+       onClick={(event) => {
+        if (pathname === "/" || pendingHref === "/") {
+         event.preventDefault();
+         return;
+        }
+        navigationPendingStore.actions.startNavigation("/");
+       }}
+      >
+       <AppLogoMark />
+      </Link>
+      <Separator className="w-6" />
       {visibleNavigationGroups.map((group) => (
        <CollapsedGroupMenu
         key={group.id}
