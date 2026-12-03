@@ -42,7 +42,7 @@ export function StudyReviewCard({
 
  if (!revealed) {
   return (
-   <div className="relative grid min-h-[420px] w-full touch-pan-y select-none place-items-center text-center transition-all duration-200 ease-out sm:min-h-[450px]">
+   <div className="relative grid min-h-[420px] w-full touch-pan-y select-none place-items-center text-center transition-colors duration-200 ease-out sm:min-h-[450px]">
     <ActionCard
      padding="md"
      onClick={onReveal}
@@ -67,7 +67,7 @@ export function StudyReviewCard({
   <Card
    variant="section"
    padding="md"
-   className="grid min-h-[420px] w-full touch-pan-y select-none place-items-center text-center transition-all duration-200 ease-out sm:min-h-[450px]"
+   className="grid min-h-[420px] w-full touch-pan-y select-none place-items-center text-center transition-colors duration-200 ease-out sm:min-h-[450px]"
    onTouchStart={touchHandlers.onTouchStart}
    onTouchEnd={touchHandlers.onTouchEnd}
   >

@@ -195,6 +195,10 @@ describe("Sidebar translations", () => {
   expect(markup).toMatch(
    /<button(?=[^>]*data-variant="navigationRail")(?=[^>]*data-active="true")/,
   );
+  // Prevent layout-thrashing width transitions and header height jumps on collapse.
+  const asideTag = markup.match(/<aside[^>]*>/)?.[0] ?? "";
+  expect(asideTag).not.toContain("transition-all");
+  expect(markup).toContain("flex h-14 shrink-0 items-center border-b border-border-subtle");
  });
 
  it.each(["/hsk/han-thuong-mai", "/hsk/nhip-cau-han-ngu", "/hsk/doc-hieu", "/hsk/khau-ngu-tc1"])(

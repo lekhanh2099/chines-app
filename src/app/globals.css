@@ -78,7 +78,10 @@
 /* Compact design-system primitives rendered hundreds of times per textbook lesson.
    Keeps SSR HTML small while remaining identical to Button/Chip Tailwind utilities. */
 @utility ui-btn {
- @apply inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding font-semibold whitespace-nowrap transition-all select-none disabled:cursor-not-allowed disabled:opacity-50 outline-none focus-visible:border-ring/60 focus-visible:ring-2 focus-visible:ring-ring/20 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+ @apply inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding font-semibold whitespace-nowrap select-none disabled:cursor-not-allowed disabled:opacity-50 outline-none focus-visible:border-ring/60 focus-visible:ring-2 focus-visible:ring-ring/20 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+ transition-property: color, background-color, border-color, opacity, transform;
+ transition-duration: 150ms;
+ transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
  &:active:not([aria-haspopup]) {
   transform: translateY(1px);
  }
@@ -602,11 +605,6 @@ body {
  box-shadow: none;
 }
 
-.nova-shell-sidebar {
- box-shadow: none;
- transition: width 200ms ease;
-}
-
 .nova-page {
  min-block-size: 100%;
  background: var(--bg-primary);
@@ -657,10 +655,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
- .nova-shell-sidebar {
-  transition: none;
- }
-
  .brand-roof,
  .brand-bar {
   animation: none !important;
