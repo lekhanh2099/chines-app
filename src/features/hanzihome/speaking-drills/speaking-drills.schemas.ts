@@ -11,6 +11,11 @@ const speakingDrillLineSchema = speakingDrillTextSchema.extend({
  role: z.string().min(1),
 });
 
+const speakingDrillRoleNoteSchema = z.object({
+ role: z.string().min(1),
+ description: z.string().min(1),
+});
+
 const speakingDrillTopicSchema = z.object({
  id: z.string().min(1),
  no: z.number().int().positive(),
@@ -19,6 +24,9 @@ const speakingDrillTopicSchema = z.object({
  question: z.string().min(1),
  questionPinyin: z.string(),
  outline: z.string(),
+ context: z.string().default(""),
+ roles: z.array(speakingDrillRoleNoteSchema).default([]),
+ coveredQuestions: z.array(z.string().min(1)).default([]),
  takeaways: z.object({
   points: z.array(z.string().min(1)),
   goldenQuote: z.string(),
