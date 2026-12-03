@@ -491,7 +491,70 @@ function findBestVocabSentence(
  return sorted[0] ?? null;
 }
 
+const multiLessonSummaryTitlePattern = /nhóm\s+\d+\s*:|theo bài|tổng hợp từ vựng/iu;
+const extraReadingTitlePattern = /bài đọc thêm|副课文/iu;
+
+function isLessonSupplementalVocabSection(section: TextbookLesson["sections"][number]) {
+ if (multiLessonSummaryTitlePattern.test(section.title)) return false;
+ return section.category === "vocab" || extraReadingTitlePattern.test(section.title);
+}
+
+/**
+ * Returns every vocabulary item belonging to a textbook lesson: canonical
+ * `lesson.vocab` followed by supplemental lesson vocabulary tables (extra
+ * readings, proper nouns, secondary 生词 tables), deduplicated by Hanzi +
+ * Pinyin while excluding multi-lesson book-summary appendices.
+ */
+export function collectTextbookLessonVocabulary(lesson: TextbookLesson): TextbookLesson["vocab"] {
+ const items: TextbookLesson["vocab"] = [...lesson.vocab];
+ const seen = new Set(
+  lesson.vocab.map((item) => `${item.hanzi.trim()}::${item.pinyin.trim().toLowerCase()}`),
+ );
+
+ for (const section of lesson.sections) {
+  if (!isLessonSupplementalVocabSection(section)) continue;
+  for (const block of section.blocks) {
+   if (block.type !== "table" || block.rows.length < 2) continue;
+   if (isCanonicalVocabularyTable(block, lesson.vocab)) continue;
+
+   const { headers, hanziColumnIndex, pinyinColumnIndex } = tableColumns(block);
+   if (hanziColumnIndex < 0 || pinyinColumnIndex < 0) continue;
+   if (headers.some((header) => /^bài$/iu.test(header.trim()))) continue;
+
+   const traditionalColumnIndex = headers.findIndex((header) => /phồn thể/iu.test(header));
+   const posColumnIndex = headers.findIndex((header) => /từ loại/iu.test(header));
+   const hanvietColumnIndex = headers.findIndex((header) => /hán việt/iu.test(header));
+   const meaningColumnIndex = headers.findIndex((header) =>
+    /dịch nghĩa|nghĩa tiếng việt|^nghĩa$/iu.test(header),
+   );
+
+   block.rows.slice(1).forEach((row, rowIndex) => {
+    const hanzi = (row[hanziColumnIndex] ?? "").trim();
+    const pinyin = (row[pinyinColumnIndex] ?? "").trim();
+    if (!hanzi) return;
+
+    const dedupeKey = `${hanzi}::${pinyin.toLowerCase()}`;
+    if (seen.has(dedupeKey)) return;
+    seen.add(dedupeKey);
+
+    items.push({
+     id: `${block.id}-vocab-${rowIndex + 1}`,
+     hanzi,
+     traditional: traditionalColumnIndex >= 0 ? (row[traditionalColumnIndex] ?? "").trim() : "",
+     pinyin,
+     pos: posColumnIndex >= 0 ? (row[posColumnIndex] ?? "").trim() : "",
+     hanviet: hanvietColumnIndex >= 0 ? (row[hanvietColumnIndex] ?? "").trim() : "",
+     meaning: meaningColumnIndex >= 0 ? (row[meaningColumnIndex] ?? "").trim() : "",
+    });
+   });
+  }
+ }
+
+ return items;
+}
+
 export function textbookLessonToReviewLesson(lesson: TextbookLesson): HanziHomeLesson {
+ const fullVocab = collectTextbookLessonVocabulary(lesson);
  const sentences = extractLessonSentences(lesson);
  const vocabularyTable = lesson.sections
   .filter((section) => section.category === "vocab")
@@ -504,8 +567,8 @@ export function textbookLessonToReviewLesson(lesson: TextbookLesson): HanziHomeL
  const exampleIndex = headers.indexOf("Ví dụ");
  const translationIndex = headers.indexOf("Nghĩa ví dụ");
 
- const vocab: HanziHomeVocabItem[] = lesson.vocab.map((item, index) => {
-  const row = vocabularyTable?.rows[index + 1];
+ const vocab: HanziHomeVocabItem[] = fullVocab.map((item, index) => {
+  const row = index < lesson.vocab.length ? vocabularyTable?.rows[index + 1] : undefined;
   const source = row?.[sourceIndex];
   const zh = row?.[exampleIndex];
   const vi = row?.[translationIndex];
@@ -595,7 +658,7 @@ export function textbookLessonToReviewLesson(lesson: TextbookLesson): HanziHomeL
   lessonNumber: lesson.number,
   titleZh: lesson.rawTitle || lesson.title,
   title: lesson.title,
-  vocabIds: lesson.vocab.map((v) => v.id),
+  vocabIds: fullVocab.map((v) => v.id),
   grammarPointIds: [],
   vocab,
   grammar: [],
@@ -622,7 +685,7 @@ export function generateContextualVocabDrills(
  const drills: ContextualVocabDrillItem[] = [];
  const usedWords = new Set<string>();
 
- for (const word of lesson.vocab) {
+ for (const word of collectTextbookLessonVocabulary(lesson)) {
   if (usedWords.has(word.hanzi)) continue;
   const best = findBestVocabSentence(sentences, word);
   if (!best) continue;
