@@ -22,6 +22,7 @@ import {
  pairPracticeBlankAnswers,
  parsePracticeExerciseItem,
  evaluatePracticeAnswer,
+ collectTextbookLessonVocabulary,
  textbookLessonToReviewLesson,
  generateContextualVocabDrills,
  evaluateContextualVocabDrill,
@@ -615,10 +616,12 @@ describe("Business Chinese study policies", () => {
   const lesson = getTextbookLesson("tm3", 1);
   expect(lesson).toBeDefined();
   if (!lesson) return;
+  const fullVocab = collectTextbookLessonVocabulary(lesson);
   const reviewLesson = textbookLessonToReviewLesson(lesson);
   expect(reviewLesson.id).toBe(lesson.id);
-  expect(reviewLesson.vocab.length).toBe(lesson.vocab.length);
-  expect(reviewLesson.vocabIds).toHaveLength(lesson.vocab.length);
+  expect(reviewLesson.vocab.length).toBe(fullVocab.length);
+  expect(reviewLesson.vocab.length).toBeGreaterThan(lesson.vocab.length);
+  expect(reviewLesson.vocabIds).toHaveLength(fullVocab.length);
   const firstWord = reviewLesson.vocab[0];
   expect(firstWord.runtimeId).toBe(lesson.vocab[0].id);
   expect(firstWord.hanzi).toBe(lesson.vocab[0].hanzi);
@@ -636,6 +639,31 @@ describe("Business Chinese study policies", () => {
   expect(example.zh).toContain("面的");
   expect(example.zh.length).toBeLessThanOrEqual(65);
   expect(example.vi).toBeTruthy();
+ });
+
+ it("includes extra-reading and proper-noun vocabulary in PiP/review decks while excluding book-wide appendices", () => {
+  const tm3Lesson5 = getTextbookLesson("tm3", 5);
+  if (!tm3Lesson5) throw new Error("Expected tm3 lesson 5.");
+  const tm3Lesson5Review = textbookLessonToReviewLesson(tm3Lesson5);
+  expect(tm3Lesson5.vocab.length).toBe(30);
+  expect(tm3Lesson5Review.vocab.length).toBe(53);
+
+  const tm2Lesson1 = getTextbookLesson("tm2", 1);
+  if (!tm2Lesson1) throw new Error("Expected tm2 lesson 1.");
+  const tm2Lesson1Vocab = collectTextbookLessonVocabulary(tm2Lesson1);
+  expect(tm2Lesson1Vocab.length).toBe(45);
+  expect(tm2Lesson1Vocab.some((item) => item.hanzi === "沟通")).toBe(true);
+
+  const tm3Lesson10 = getTextbookLesson("tm3", 10);
+  if (!tm3Lesson10) throw new Error("Expected tm3 lesson 10.");
+  const tm3Lesson10Vocab = collectTextbookLessonVocabulary(tm3Lesson10);
+  expect(tm3Lesson10Vocab.length).toBe(32);
+
+  const nhipCauLesson1 = getTextbookLesson("nhip-cau", 1);
+  if (!nhipCauLesson1) throw new Error("Expected nhip-cau lesson 1.");
+  const nhipCauLesson1Vocab = collectTextbookLessonVocabulary(nhipCauLesson1);
+  expect(nhipCauLesson1Vocab.length).toBe(74);
+  expect(nhipCauLesson1Vocab.some((item) => item.hanzi === "中国青少年发展基金会")).toBe(true);
  });
  it("generates contextual vocabulary drills and evaluates user answer", () => {
   const lesson = getTextbookLesson("tm3", 1);
