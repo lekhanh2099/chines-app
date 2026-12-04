@@ -94,21 +94,29 @@ export function BusinessChineseVocabView({
      query={vocabSearchQuery}
      onQueryChange={onVocabSearchQueryChange}
      resultCount={filteredVocab.length}
+     filters={
+      <SegmentedControl<VocabStatusFilter>
+       value={statusFilter}
+       items={vocabStatusFilterSchema.options.map((key) => ({
+        key,
+        label: tStatus(key),
+       }))}
+       onChange={onStatusFilterChange}
+       density="toolbar"
+       aria-label={tStatus("filterAria")}
+       className="sm:w-auto"
+      />
+     }
      actions={
       <>
-       <SegmentedControl<VocabStatusFilter>
-        value={statusFilter}
-        items={vocabStatusFilterSchema.options.map((key) => ({
-         key,
-         label: tStatus(key),
-        }))}
-        onChange={onStatusFilterChange}
-        density="toolbar"
-        aria-label={tStatus("filterAria")}
-        className="w-auto"
-       />
-       <Button type="button" size="toolbar" onClick={() => onActiveViewChange("review")}>
-        {t("vocabReview.startReview")}
+       <Button
+        type="button"
+        size="toolbar"
+        aria-label={t("vocabReview.startReview")}
+        onClick={() => onActiveViewChange("review")}
+       >
+        <span className="sm:hidden">{t("vocabReview.startReviewCompact")}</span>
+        <span className="hidden sm:inline">{t("vocabReview.startReview")}</span>
        </Button>
        <VocabularyPipActions
         dictationActive={(isPipOpen || isInAppFloatingOpen) && pipMode === "dictation"}

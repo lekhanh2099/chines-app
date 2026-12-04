@@ -98,6 +98,32 @@ test("keeps account A state isolated after logout and account B login", async ({
  await openProfile(page, accountB.email);
 });
 
+test("persists the opt-in Tactile shell through Header Quick Settings and Settings", async ({
+ page,
+}) => {
+ await login(page, accountA);
+ const root = page.locator("html");
+ const styleSwitch = page.getByRole("switch", { name: "Trải nghiệm UI mới", exact: true });
+ await expect(root).toHaveAttribute("data-ui-style", "classic");
+ await page.getByRole("button", { name: "Cài đặt nhanh", exact: true }).click();
+ await page.getByRole("tab", { name: "Chung", exact: true }).click();
+ await expect(styleSwitch).not.toBeChecked();
+ await styleSwitch.click();
+ await expect(root).toHaveAttribute("data-ui-style", "tactile");
+ await expect(
+  page.getByRole("navigation", { name: "Điều hướng nhanh trên máy tính" }),
+ ).toBeVisible();
+
+ await page.goto("/vi/settings?section=app");
+ await page.reload();
+ await expect(styleSwitch).toBeChecked();
+ await styleSwitch.click();
+ await expect(root).toHaveAttribute("data-ui-style", "classic");
+ await page.reload();
+ await expect(styleSwitch).not.toBeChecked();
+ await expect(root).toHaveAttribute("data-ui-style", "classic");
+});
+
 test("searches static textbooks through the authenticated global search", async ({ page }) => {
  const guest = await page.request.get("/api/hanzihome/search?q=%E5%9B%A2%E8%81%9A");
  expect(guest.status()).toBe(401);

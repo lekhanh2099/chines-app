@@ -17,17 +17,20 @@ import { routing } from "@/i18n/routing";
 import {
  DEFAULT_THEME_MODE,
  DEFAULT_THEME_PALETTE,
+ DEFAULT_UI_STYLE,
  THEME_MODE_STORAGE_KEY,
  THEME_PALETTE_STORAGE_KEY,
+ UI_STYLE_STORAGE_KEY,
  ThemeModeSchema,
  ThemePaletteSchema,
+ UiStyleSchema,
 } from "@/components/layout/theme/theme-contract";
 
 import { PwaServiceWorkerRetirement } from "@/components/layout/runtime/PwaServiceWorkerRetirement";
 import { AutoSyncReconnectBridge } from "@/features/hanzihome/components/layout/AutoSyncReconnectBridge";
 import { PinyinSelectionBridge } from "@/features/reader/components/PinyinSelectionBridge";
 
-const themeBootstrapScript = `(function(){try{var modes=${JSON.stringify(ThemeModeSchema.options)};var palettes=${JSON.stringify(ThemePaletteSchema.options)};var mode=localStorage.getItem(${JSON.stringify(THEME_MODE_STORAGE_KEY)});var palette=localStorage.getItem(${JSON.stringify(THEME_PALETTE_STORAGE_KEY)});if(!modes.includes(mode))mode=${JSON.stringify(DEFAULT_THEME_MODE)};if(!palettes.includes(palette))palette=${JSON.stringify(DEFAULT_THEME_PALETTE)};var theme=mode==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):mode;var root=document.documentElement;root.setAttribute("data-theme",theme);root.setAttribute("data-theme-mode",mode);root.setAttribute("data-palette",palette);root.classList.toggle("dark",theme==="dark")}catch{}})()`;
+const themeBootstrapScript = `(function(){try{var modes=${JSON.stringify(ThemeModeSchema.options)};var palettes=${JSON.stringify(ThemePaletteSchema.options)};var uiStyles=${JSON.stringify(UiStyleSchema.options)};var mode=localStorage.getItem(${JSON.stringify(THEME_MODE_STORAGE_KEY)});var palette=localStorage.getItem(${JSON.stringify(THEME_PALETTE_STORAGE_KEY)});var uiStyle=localStorage.getItem(${JSON.stringify(UI_STYLE_STORAGE_KEY)});if(!modes.includes(mode))mode=${JSON.stringify(DEFAULT_THEME_MODE)};if(!palettes.includes(palette))palette=${JSON.stringify(DEFAULT_THEME_PALETTE)};if(!uiStyles.includes(uiStyle))uiStyle=${JSON.stringify(DEFAULT_UI_STYLE)};var theme=mode==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):mode;var root=document.documentElement;root.setAttribute("data-theme",theme);root.setAttribute("data-theme-mode",mode);root.setAttribute("data-palette",palette);root.setAttribute("data-ui-style",uiStyle);root.classList.toggle("dark",theme==="dark")}catch{}})()`;
 
 export const metadata: Metadata = {
  title: "HanziHome — Chinese Learning Workspace",
@@ -65,6 +68,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
    data-theme="light"
    data-theme-mode="system"
    data-palette="editorial"
+   data-ui-style={DEFAULT_UI_STYLE}
    suppressHydrationWarning
    className="font-sans"
   >

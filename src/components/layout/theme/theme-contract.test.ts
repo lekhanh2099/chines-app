@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { appLocales } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 
-import { ThemePaletteSchema } from "./theme-contract";
+import { DEFAULT_UI_STYLE, ThemePaletteSchema, UiStyleSchema } from "./theme-contract";
 
 const globalsCss = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
 const paletteCss = fs.readFileSync(path.join(process.cwd(), "src/app/theme-palettes.css"), "utf8");
@@ -32,6 +32,55 @@ const forbiddenPaletteFoundationProperties = [
 
 const percentageColorRecipe = /(?:color-mix\([^\n]*%|hsla?\([^\n]*%)/;
 const decorativeGradient = /(?:linear-gradient|radial-gradient|conic-gradient)\(/;
+
+describe("optional UI style", () => {
+ it("keeps Classic as the default and accepts only the two supported styles", () => {
+  expect(DEFAULT_UI_STYLE).toBe("classic");
+  expect(UiStyleSchema.options).toEqual(["classic", "tactile"]);
+  expect(UiStyleSchema.safeParse("legacy").success).toBe(false);
+ });
+
+ it("provides a consistent localized switch name across the two entry points", async () => {
+  for (const locale of appLocales) {
+   const { Shell, Settings } = await loadAppMessages(locale);
+   expect(Shell.header.tactileUi).toBeTruthy();
+   expect(Settings.appearance.tactileUi).toBe(Shell.header.tactileUi);
+   expect(Settings.appearance.tactileUiDescription).toBeTruthy();
+  }
+ });
+
+ it("keeps matte colors and elevation in the opt-in scope", () => {
+  const tactileSelector = '[data-ui-style="tactile"]';
+  const color = /oklch\([\d.]+ [\d.]+ [\d.]+(?: \/ [\d.]+)?\)/g;
+
+  for (const css of [globalsCss, paletteCss, surfaceCss]) {
+   for (const block of css.split("}").filter((rule) => rule.includes(tactileSelector))) {
+    expect(block.replace(color, "")).not.toMatch(
+     /\b(?:oklch|rgb|rgba|hsl|hsla|color-mix)\(|#[\da-f]/i,
+    );
+    expect(block).not.toMatch(decorativeGradient);
+   }
+  }
+
+  expect(globalsCss).toContain("--color-shell-canvas: var(--theme-shell-canvas);");
+  expect(globalsCss).toContain("--theme-shell-canvas: var(--theme-background);");
+  for (const role of ["shell", "pill", "dock", "card", "inset"]) {
+   expect(globalsCss).toContain(`--shadow-tactile-${role}: var(--theme-shadow-tactile-${role});`);
+   expect(globalsCss).toContain(`--theme-shadow-tactile-${role}: none;`);
+  }
+
+  for (const mode of ["light", "dark"]) {
+   expect(globalsCss).toContain(`${tactileSelector}[data-theme="${mode}"]`);
+   for (const palette of ThemePaletteSchema.options.filter((value) => value !== "editorial")) {
+    expect(paletteCss).toContain(
+     `${tactileSelector}[data-theme="${mode}"][data-palette="${palette}"]`,
+    );
+   }
+  }
+  expect(paletteCss).toContain("--theme-shell-canvas: oklch(0.895 0.002 250);");
+  expect(paletteCss).toContain("--theme-inverse-surface: oklch(0.17 0 0);");
+ });
+});
 
 describe("theme palette contract", () => {
  it("keeps palette copy complete in every locale, including the tea compatibility palette", async () => {

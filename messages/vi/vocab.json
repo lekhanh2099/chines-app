@@ -6,6 +6,7 @@
   "resultCount": "{count} kết quả",
   "noResults": "Không có từ nào khớp với “{query}”.",
   "empty": "Bài này chưa có từ vựng.",
+  "moreActions": "Tác vụ từ vựng",
   "dictationPip": "Chép từ vựng",
   "dictationPipTitle": "Mở cửa sổ nổi nghe chép từ vựng (nghe tiếng Trung hoặc tiếng Việt)",
   "reviewPip": "Mở PiP",

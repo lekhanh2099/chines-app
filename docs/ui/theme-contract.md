@@ -17,7 +17,7 @@ docs/engineering/UI_SYSTEM.md
 Local runtime ownership remains authoritative:
 
 ```text
-ThemeProvider                  -> mode/palette persistence + root attributes
+ThemeProvider                  -> mode/palette/UI style persistence + root attributes
 src/app/globals.css            -> canonical light/dark foundations + shadcn aliases
 src/app/theme-palettes.css     -> palette overrides
 src/app/surface-system.css     -> surface-role aliases and transitions
@@ -143,3 +143,20 @@ desktop when the environment supports browser rendering.
 
 `npm run ui:check` enforces the machine-detectable subset. `npm run check` remains the
 complete repository gate.
+
+## 8. Tactile preview
+
+`classic` is the default UI style. `ThemeProvider` persists the opt-in `tactile`
+style and the locale bootstrap applies `data-ui-style` before hydration. The
+existing mode and palette preferences keep their own keys.
+
+Tactile uses a low-chroma outer shell canvas, a high-contrast inverse rail and
+lightly raised interactive surfaces. Shell, pill, dock, card, and inset shadows are
+registered as semantic tokens and resolve to `none` in Classic. Matte surface
+overrides are scoped to `[data-ui-style="tactile"]` in both theme modes. Mono
+Light pairs a silver shell with a neutral charcoal dock. Each other palette
+keeps its accent identity with a restrained shell tint.
+
+Check Hanzi and Pinyin contrast against the actual reading surface in all seven
+palettes. Inspect Classic and Tactile on desktop, ultrawide, portrait tablet
+and mobile, and verify that navigation collapse does not animate layout width.

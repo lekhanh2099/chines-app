@@ -33,6 +33,8 @@
   "paletteTitle": "Interface palette",
   "paletteDescription": "Changes page and Card surfaces plus primary, selected, and active-navigation colors as one palette.",
   "paletteAria": "Choose interface palette",
+  "tactileUi": "Try new UI",
+  "tactileUiDescription": "Preview the Tactile interface with new navigation. Turn it off any time to return to Classic.",
   "palettes": {
    "editorial": {
     "label": "Hanzi Studio Indigo",

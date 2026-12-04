@@ -94,7 +94,15 @@ function BasePopoverPopup({
  variant = BasePopoverVariantSchema.enum.default,
  ...props
 }: BasePopoverPopupProps) {
- return <Popover.Popup className={popupVariants[variant]} {...props} />;
+ return (
+  <Popover.Popup
+   className={cn(
+    popupVariants[variant],
+    "tactile:border-transparent tactile:bg-surface-raised tactile:shadow-tactile-shell",
+   )}
+   {...props}
+  />
+ );
 }
 
 export {

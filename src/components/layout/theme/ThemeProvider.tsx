@@ -5,13 +5,17 @@ import { createContext, useContext, useLayoutEffect, useState, useSyncExternalSt
 import {
  DEFAULT_THEME_MODE,
  DEFAULT_THEME_PALETTE,
+ DEFAULT_UI_STYLE,
  THEME_MODE_STORAGE_KEY,
  THEME_PALETTE_STORAGE_KEY,
+ UI_STYLE_STORAGE_KEY,
  ThemeModeSchema,
  ThemePaletteSchema,
+ UiStyleSchema,
  type Theme,
  type ThemeMode,
  type ThemePalette,
+ type UiStyle,
 } from "./theme-contract";
 
 export { ThemeSchema, ThemeModeSchema, ThemePaletteSchema } from "./theme-contract";
@@ -21,8 +25,10 @@ type ThemeContextValue = {
  theme: Theme;
  mode: ThemeMode;
  palette: ThemePalette;
+ uiStyle: UiStyle;
  setMode: (mode: ThemeMode) => void;
  setPalette: (palette: ThemePalette) => void;
+ setUiStyle: (style: UiStyle) => void;
  toggleTheme: () => void;
 };
 
@@ -40,6 +46,13 @@ function getInitialPalette(): ThemePalette {
 
  const stored = ThemePaletteSchema.safeParse(localStorage.getItem(THEME_PALETTE_STORAGE_KEY));
  return stored.success ? stored.data : DEFAULT_THEME_PALETTE;
+}
+
+function getInitialUiStyle(): UiStyle {
+ if (typeof window === "undefined") return DEFAULT_UI_STYLE;
+
+ const stored = UiStyleSchema.safeParse(localStorage.getItem(UI_STYLE_STORAGE_KEY));
+ return stored.success ? stored.data : DEFAULT_UI_STYLE;
 }
 
 function subscribeSystemTheme(onStoreChange: () => void) {
@@ -62,6 +75,7 @@ function getServerThemeSnapshot() {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
  const [mode, setMode] = useState<ThemeMode>(getInitialMode);
  const [palette, setPalette] = useState<ThemePalette>(getInitialPalette);
+ const [uiStyle, setUiStyle] = useState<UiStyle>(getInitialUiStyle);
  const systemTheme = useSyncExternalStore(
   subscribeSystemTheme,
   getSystemThemeSnapshot,
@@ -88,6 +102,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return () => window.clearTimeout(timer);
  }, [isHydrated, mode, palette, theme]);
 
+ useLayoutEffect(() => {
+  if (!isHydrated) return;
+  document.documentElement.setAttribute("data-ui-style", uiStyle);
+  localStorage.setItem(UI_STYLE_STORAGE_KEY, uiStyle);
+ }, [isHydrated, uiStyle]);
+
  const toggleTheme = () => {
   setMode(theme === "light" ? ThemeModeSchema.enum.dark : ThemeModeSchema.enum.light);
  };
@@ -98,8 +118,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     theme: isHydrated ? theme : "light",
     mode: isHydrated ? mode : DEFAULT_THEME_MODE,
     palette: isHydrated ? palette : DEFAULT_THEME_PALETTE,
+    uiStyle: isHydrated ? uiStyle : DEFAULT_UI_STYLE,
     setMode,
     setPalette,
+    setUiStyle,
     toggleTheme,
    }}
   >

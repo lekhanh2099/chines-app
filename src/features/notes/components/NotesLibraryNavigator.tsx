@@ -21,6 +21,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/actions/button";
+import { Badge } from "@/components/ui/display/badge";
 import {
  Dialog,
  DialogBody,
@@ -173,7 +174,7 @@ export function NotesLibraryNavigator({
       return (
        <Button
         key={view.value}
-        variant="navigationRail"
+        variant="tactileNav"
         size="toolbar"
         align="start"
         aria-pressed={activeView === view.value}
@@ -181,7 +182,15 @@ export function NotesLibraryNavigator({
        >
         <Icon />
         {t(`views.${view.value}`)}
-        <Typography variant="caption" tone="muted" className="ml-auto">
+        <Badge
+         variant="count"
+         size="sm"
+         casing="natural"
+         className="ml-auto hidden tactile:inline-flex"
+        >
+         {count}
+        </Badge>
+        <Typography variant="caption" tone="muted" className="ml-auto tactile:hidden">
          {count}
         </Typography>
        </Button>
@@ -326,7 +335,7 @@ function FolderNavigationRow({
   <div className="grid gap-1">
    <div className="flex min-w-0 items-center gap-1">
     <Button
-     variant="navigationRail"
+     variant="tactileNav"
      size="toolbar"
      align="start"
      aria-pressed={activeView === view}
@@ -337,7 +346,15 @@ function FolderNavigationRow({
      <Typography as="span" tone="inherit" clamp="one">
       {folder.name}
      </Typography>
-     <Typography variant="caption" tone="muted" className="ml-auto">
+     <Badge
+      variant="count"
+      size="sm"
+      casing="natural"
+      className="ml-auto hidden tactile:inline-flex"
+     >
+      {count}
+     </Badge>
+     <Typography variant="caption" tone="muted" className="ml-auto tactile:hidden">
       {count}
      </Typography>
     </Button>

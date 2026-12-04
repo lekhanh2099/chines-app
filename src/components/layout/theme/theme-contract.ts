@@ -20,3 +20,8 @@ export const ThemePaletteSchema = z.enum([
 export type ThemePalette = z.infer<typeof ThemePaletteSchema>;
 export const THEME_PALETTE_STORAGE_KEY = "chines-app-theme-palette";
 export const DEFAULT_THEME_PALETTE: ThemePalette = ThemePaletteSchema.enum.editorial;
+
+export const UiStyleSchema = z.enum(["classic", "tactile"]);
+export type UiStyle = z.infer<typeof UiStyleSchema>;
+export const UI_STYLE_STORAGE_KEY = "chines-app-ui-style";
+export const DEFAULT_UI_STYLE: UiStyle = UiStyleSchema.enum.classic;

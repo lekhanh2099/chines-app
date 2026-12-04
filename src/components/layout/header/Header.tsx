@@ -1,7 +1,16 @@
 "use client";
 
 import { type FormEvent, type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
-import { Languages, LockKeyhole, Moon, Search, Settings, Sun, WifiOff } from "lucide-react";
+import {
+ Languages,
+ LockKeyhole,
+ Moon,
+ Search,
+ Settings,
+ Sparkles,
+ Sun,
+ WifiOff,
+} from "lucide-react";
 import { type User } from "@supabase/supabase-js";
 import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
@@ -310,6 +319,7 @@ function HeaderUtilityArea({
 }) {
  const t = useTranslations("Shell");
  const [settingsTab, setSettingsTab] = useState("reading");
+ const { uiStyle, setUiStyle } = useTheme();
  const readingSettings = useSelector(headerToolbarStore, (state) => state.readingSettings);
  const listeningSettings = useSelector(headerToolbarStore, (state) => state.listeningSettings);
 
@@ -413,6 +423,17 @@ function HeaderUtilityArea({
              toast.warning(t("header.focusModeWarning"), { duration: 5200 });
             onFocusModeEnabledChange(enabled);
            }}
+          />
+         </label>
+         <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
+          <Typography as="span" variant="bodySmall" className="flex items-center gap-2">
+           <Sparkles aria-hidden="true" className="size-4" />
+           {t("header.tactileUi")}
+          </Typography>
+          <Switch
+           checked={uiStyle === "tactile"}
+           onCheckedChange={(enabled) => setUiStyle(enabled ? "tactile" : "classic")}
+           aria-label={t("header.tactileUi")}
           />
          </label>
         </TabsContent>

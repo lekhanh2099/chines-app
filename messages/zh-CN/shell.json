@@ -3,6 +3,7 @@
   "aria": {
    "main": "主导航",
    "quick": "快捷导航",
+   "dock": "桌面快捷导航",
    "all": "全部区域"
   },
   "groups": {
@@ -68,6 +69,8 @@
    "notes": "笔记"
   },
   "sidebarLabel": "导航侧栏",
+  "expandContext": "展开导航侧栏",
+  "collapseContext": "收起导航侧栏",
   "more": "更多",
   "openAll": "打开全部导航",
   "sheetTitle": "导航"
@@ -77,6 +80,7 @@
   "openSearch": "打开 HanziHome 搜索",
   "quickSettings": "快捷设置",
   "darkTheme": "深色界面",
+  "tactileUi": "体验新版界面",
   "pageLookup": "在本页查词",
   "focusMode": "专注模式",
   "connectionLost": "Mất kết nối",

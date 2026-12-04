@@ -82,7 +82,7 @@ export function AmbientPipFlashcardSurface({
       </div>
 
       {example ? (
-       <div className="mx-auto flex max-w-xs items-start gap-1.5 rounded-xl border border-border-default/50 bg-bg-subtle p-2 text-left">
+       <div className="mx-auto flex max-w-xs items-start gap-1.5 rounded-xl border border-border-default/50 bg-bg-subtle p-2 text-left tactile:border-transparent tactile:bg-surface-muted/75 tactile:shadow-tactile-inset">
         <div className="flex-1">
          <HanziText as="p" size="inherit" weight="semibold" leading="relaxed">
           {renderHighlightedZh(example.zh, currentItem.hanzi)}
@@ -131,7 +131,7 @@ export function AmbientPipFlashcardSurface({
       </StudyInstructionText>
 
       {example ? (
-       <div className="mx-auto flex max-w-xs items-start gap-1.5 rounded-xl border border-border-default/50 bg-bg-subtle p-2 text-left">
+       <div className="mx-auto flex max-w-xs items-start gap-1.5 rounded-xl border border-border-default/50 bg-bg-subtle p-2 text-left tactile:border-transparent tactile:bg-surface-muted/75 tactile:shadow-tactile-inset">
         <div className="grid flex-1 gap-1">
          {exampleSource === "Ngữ pháp" || exampleSource === "Bài tập" ? (
           <Typography variant="bodySmall" tone="muted">

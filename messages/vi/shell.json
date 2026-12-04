@@ -3,6 +3,7 @@
   "aria": {
    "main": "Điều hướng chính",
    "quick": "Điều hướng nhanh",
+   "dock": "Điều hướng nhanh trên máy tính",
    "all": "Toàn bộ khu vực"
   },
   "groups": {
@@ -68,6 +69,8 @@
    "notes": "Ghi chú"
   },
   "sidebarLabel": "thanh điều hướng",
+  "expandContext": "Mở thanh điều hướng ngữ cảnh",
+  "collapseContext": "Thu gọn thanh điều hướng ngữ cảnh",
   "more": "Thêm",
   "openAll": "Mở toàn bộ điều hướng",
   "sheetTitle": "Điều hướng"
@@ -77,6 +80,7 @@
   "openSearch": "Mở tìm kiếm HanziHome",
   "quickSettings": "Cài đặt nhanh",
   "darkTheme": "Giao diện tối",
+  "tactileUi": "Trải nghiệm UI mới",
   "pageLookup": "Tra từ trên trang này",
   "focusMode": "Chế độ tập trung",
   "connectionLost": "Mất kết nối",

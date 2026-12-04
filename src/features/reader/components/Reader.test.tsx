@@ -109,7 +109,8 @@ describe("standalone Reader facade", () => {
   expect(html).toContain("péng you");
   expect(html).toContain("Bạn bè");
   expect(html).toContain("Đối thoại");
-  expect(html).toContain("小明");
+  expect(html).toMatch(/data-variant="caption"[^>]*text-text-secondary[^>]*>小明<\/span>/);
+  expect(html).toContain("divide-y divide-border-subtle/70");
   expect(html).toContain('data-reader-segment="speaker-turn"');
   expect(html).toContain('data-reader-segment="quote"');
  });
@@ -138,12 +139,18 @@ describe("standalone Reader facade", () => {
 
   expect(articles).toHaveLength(2);
   expect(html.match(/data-reader-toolbar/g)).toHaveLength(1);
+  const listenLabel = `aria-label="${messages.Reader.study.chrome.commands.listen}"`;
+  expect(html.split(listenLabel)).toHaveLength(2);
   expect(firstArticle).toContain('data-reader-segment="first"');
   expect(firstArticle).toContain('data-active="true"');
   expect(firstArticle).toContain('aria-current="true"');
   expect(firstArticle).toContain('data-playback-status="idle"');
-  expect(firstArticle).toContain('data-variant="navigation"');
-  expect(firstArticle).toContain("Xin chào.");
+  expect(firstArticle).toContain(
+   `aria-description="${messages.Reader.document.text.playFromCharacterDoubleClick.replace("{character}", "你")}"`,
+  );
+  expect(firstArticle).toMatch(
+   /<div class="border-l border-border-default pl-3"><p[^>]*data-variant="bodySmall"[^>]*text-text-muted[^>]*>Xin chào\.<\/p><\/div>/,
+  );
   expect(firstArticle).not.toContain("Tạm biệt.");
   const firstText = Array.from(firstArticle.matchAll(/>([^<>]*)</g), (match) => match[1]).join("");
   expect(firstText).toContain("你好。");
@@ -160,9 +167,7 @@ describe("standalone Reader facade", () => {
    const openingTag = article.slice(0, article.indexOf(">"));
    expect(openingTag).not.toContain("border");
    expect(openingTag).not.toMatch(/\sbg-surface/);
-   expect(
-    article.split(`aria-label="${messages.Reader.study.chrome.commands.listen}"`),
-   ).toHaveLength(2);
+   expect(article).not.toContain(listenLabel);
   }
  });
  it("highlights the playback segment independently of the navigation target", async () => {

@@ -22,6 +22,7 @@ export type ReaderSegmentGlyphContext = {
  analysis?: ContextualPronunciationAnalysis;
  inlinePinyin: boolean;
  showPinyin: boolean;
+ pinyinPeek: LearnerGlyphModel["pinyinPeek"];
  status: ReturnType<typeof useReaderPlaybackStatus>;
  progress: number;
  startOffset: number;
@@ -41,6 +42,7 @@ export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): Lear
   analysis,
   inlinePinyin,
   showPinyin,
+  pinyinPeek,
   status,
   progress,
   startOffset,
@@ -57,6 +59,7 @@ export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): Lear
   graphemes,
   glyphByStart: glyphs,
   rubyPinyin: inlinePinyin && showPinyin && analysis !== undefined,
+  pinyinPeek,
   pinyinInspectable: true,
   onInspectPinyin: (glyph, element) => {
    if (analysis === undefined) return;
@@ -88,13 +91,12 @@ export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): Lear
      : playable
        ? textLabels("playFromCharacter", { character: grapheme.segment })
        : "",
-    onActivate: (element) => {
-     if (annotation) {
-      services.annotations?.onOpen(annotation, element.getBoundingClientRect());
-      return;
-     }
-     commands.playFromCharacter(segmentId, grapheme.index);
-    },
+    onActivate: annotation
+     ? (element) => services.annotations?.onOpen(annotation, element.getBoundingClientRect())
+     : undefined,
+    onDoubleActivate: playable
+     ? () => commands.playFromCharacter(segmentId, grapheme.index)
+     : undefined,
     noteText: annotation?.noteText ?? "",
    };
   },

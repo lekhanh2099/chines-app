@@ -1,14 +1,19 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { PictureInPicture2, Search, Volume2 } from "lucide-react";
+import { MoreHorizontal, PictureInPicture2, Search, Volume2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
-import { Badge } from "@/components/ui/display/badge";
 import { Typography } from "@/components/ui/display/typography";
 import { Input } from "@/components/ui/forms/input";
 import { Card } from "@/components/ui/layout/card";
+import {
+ DropdownMenu,
+ DropdownMenuCheckboxItem,
+ DropdownMenuContent,
+ DropdownMenuTrigger,
+} from "@/components/ui/overlays/dropdown-menu";
 import type { UniversalPipMode } from "@/features/hanzihome/components/review/UniversalAmbientPip";
 
 /** Count, search and caller actions above a vocabulary card list. */
@@ -18,20 +23,24 @@ export function VocabularyListToolbar({
  onQueryChange,
  resultCount,
  actions,
+ filters,
 }: {
  totalCount: number;
  query: string;
  onQueryChange: (query: string) => void;
  resultCount: number;
  actions: ReactNode;
+ filters?: ReactNode;
 }) {
  const t = useTranslations("Vocab.cards");
 
  return (
   <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-   <div className="flex min-w-0 flex-wrap items-center gap-2">
-    <Badge casing="natural">{t("count", { count: totalCount })}</Badge>
-    <label className="relative min-w-40 flex-1 sm:w-64 sm:flex-none">
+   <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
+    <Typography variant="caption" tone="muted" className="hidden shrink-0 sm:inline">
+     {t("count", { count: totalCount })}
+    </Typography>
+    <label className="relative flex min-w-0 flex-1 sm:w-64 sm:flex-none">
      <span className="sr-only">{t("searchLabel")}</span>
      <Input
       type="search"
@@ -41,16 +50,18 @@ export function VocabularyListToolbar({
       onChange={(event) => onQueryChange(event.target.value)}
       placeholder={t("searchPlaceholder")}
       autoComplete="off"
+      className="flex-1"
      />
      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
     </label>
     {query ? (
-     <Typography variant="caption" tone="secondary">
+     <Typography variant="caption" tone="secondary" className="shrink-0">
       {t("resultCount", { count: resultCount })}
      </Typography>
     ) : null}
    </div>
-   <div className="flex flex-wrap items-center gap-1.5">{actions}</div>
+   <div className="flex shrink-0 items-center gap-1.5 sm:order-last">{actions}</div>
+   {filters ? <div className="min-w-0 basis-full sm:basis-auto">{filters}</div> : null}
   </div>
  );
 }
@@ -69,26 +80,54 @@ export function VocabularyPipActions({
 
  return (
   <>
-   <Button
-    type="button"
-    size="toolbar"
-    variant={dictationActive ? "active" : "outline"}
-    onClick={() => onToggle("dictation")}
-    title={t("dictationPipTitle")}
-   >
-    <Volume2 />
-    {t("dictationPip")}
-   </Button>
-   <Button
-    type="button"
-    size="toolbar"
-    variant={reviewActive ? "active" : "outline"}
-    onClick={() => onToggle("vocab")}
-    title={t("reviewPipTitle")}
-   >
-    <PictureInPicture2 />
-    {t("reviewPip")}
-   </Button>
+   <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
+    <Button
+     type="button"
+     size="toolbar"
+     variant={dictationActive ? "active" : "outline"}
+     onClick={() => onToggle("dictation")}
+     aria-pressed={dictationActive}
+     title={t("dictationPipTitle")}
+    >
+     <Volume2 />
+     {t("dictationPip")}
+    </Button>
+    <Button
+     type="button"
+     size="toolbar"
+     variant={reviewActive ? "active" : "outline"}
+     onClick={() => onToggle("vocab")}
+     aria-pressed={reviewActive}
+     title={t("reviewPipTitle")}
+    >
+     <PictureInPicture2 />
+     {t("reviewPip")}
+    </Button>
+   </div>
+   <div className="shrink-0 sm:hidden">
+    <DropdownMenu>
+     <DropdownMenuTrigger asChild>
+      <Button
+       size="icon-toolbar"
+       variant={dictationActive || reviewActive ? "active" : "outline"}
+       aria-label={t("moreActions")}
+      >
+       <MoreHorizontal />
+      </Button>
+     </DropdownMenuTrigger>
+     <DropdownMenuContent align="end">
+      <DropdownMenuCheckboxItem
+       checked={dictationActive}
+       onCheckedChange={() => onToggle("dictation")}
+      >
+       {t("dictationPip")}
+      </DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem checked={reviewActive} onCheckedChange={() => onToggle("vocab")}>
+       {t("reviewPip")}
+      </DropdownMenuCheckboxItem>
+     </DropdownMenuContent>
+    </DropdownMenu>
+   </div>
   </>
  );
 }

@@ -10,12 +10,14 @@ import {
 } from "@/components/layout/theme/theme-contract";
 import { useTheme } from "@/components/layout/theme/ThemeProvider";
 import { Button } from "@/components/ui/actions/button";
+import { Label } from "@/components/ui/forms/label";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
+import { Switch } from "@/components/ui/forms/switch";
 import { Typography } from "@/components/ui/display/typography";
 
 export function AppearanceSettingsSection() {
  const t = useTranslations("Settings.appearance");
- const { mode, palette, setMode, setPalette } = useTheme();
+ const { mode, palette, uiStyle, setMode, setPalette, setUiStyle } = useTheme();
  const themeModeItems: Array<{
   key: ThemeMode;
   label: string;
@@ -122,6 +124,24 @@ export function AppearanceSettingsSection() {
       {selectedPalette.description}
      </Typography>
     ) : null}
+   </div>
+
+   <div className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-2.5">
+    <div className="grid min-w-0 gap-1">
+     <Label htmlFor="tactile-ui" variant="label" tone="default" weight="bold">
+      {t("tactileUi")}
+     </Label>
+     <Typography as="p" id="tactile-ui-description" variant="bodySmall" tone="muted">
+      {t("tactileUiDescription")}
+     </Typography>
+    </div>
+    <Switch
+     id="tactile-ui"
+     checked={uiStyle === "tactile"}
+     onCheckedChange={(enabled) => setUiStyle(enabled ? "tactile" : "classic")}
+     aria-describedby="tactile-ui-description"
+     tone="accent"
+    />
    </div>
   </section>
  );

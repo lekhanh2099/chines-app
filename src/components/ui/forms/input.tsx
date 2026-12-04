@@ -37,6 +37,13 @@ const inputVariants = cva(
     danger: "border-destructive",
    },
   },
+  compoundVariants: [
+   {
+    surface: ["default", "field", "card"],
+    validation: "none",
+    class: "tactile:not-aria-invalid:border-transparent tactile:bg-bg-input",
+   },
+  ],
   defaultVariants: {
    density: "default",
    surface: "default",

@@ -6,6 +6,7 @@
   "resultCount": "{count} results",
   "noResults": "No words match “{query}”.",
   "empty": "This lesson has no vocabulary yet.",
+  "moreActions": "Vocabulary actions",
   "dictationPip": "Vocabulary dictation",
   "dictationPipTitle": "Open a floating vocabulary dictation window (listen in Chinese or Vietnamese)",
   "reviewPip": "Open PiP",

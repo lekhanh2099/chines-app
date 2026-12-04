@@ -19,6 +19,7 @@ export const ReaderContent = memo(function ReaderContent() {
  const grouped = new Set(
   content.sectionIds.flatMap((id) => content.sectionsById[id]?.segmentIds ?? []),
  );
+ const ungrouped = content.segmentIds.filter((id) => !grouped.has(id));
  return (
   <div className="grid min-w-0 gap-6" data-reader-content>
    {content.title ? (
@@ -52,9 +53,13 @@ export const ReaderContent = memo(function ReaderContent() {
       <Typography as="h3" variant="sectionTitle" wrapping="breakWords">
        {section.title}
       </Typography>
-      {section.segmentIds.map((segmentId) => (
-       <ReaderSegment key={segmentId} segmentId={segmentId} />
-      ))}
+      {section.segmentIds.length > 0 ? (
+       <div className="grid min-w-0 divide-y divide-border-subtle/70">
+        {section.segmentIds.map((segmentId) => (
+         <ReaderSegment key={segmentId} segmentId={segmentId} />
+        ))}
+       </div>
+      ) : null}
      </section>
     );
     return (
@@ -63,11 +68,13 @@ export const ReaderContent = memo(function ReaderContent() {
      </Fragment>
     );
    })}
-   {content.segmentIds
-    .filter((id) => !grouped.has(id))
-    .map((segmentId) => (
-     <ReaderSegment key={segmentId} segmentId={segmentId} />
-    ))}
+   {ungrouped.length > 0 ? (
+    <div className="grid min-w-0 divide-y divide-border-subtle/70">
+     {ungrouped.map((segmentId) => (
+      <ReaderSegment key={segmentId} segmentId={segmentId} />
+     ))}
+    </div>
+   ) : null}
   </div>
  );
 });

@@ -22,7 +22,7 @@ export function getSelectionOffsets(container: HTMLElement, range: Range) {
  const [precedingStart, precedingEnd, sourceText] = [beforeStart, beforeEnd, sourceRange].map(
   (part) => {
    const fragment = part.cloneContents();
-   fragment.querySelectorAll("rt, rp").forEach((rubyText) => rubyText.remove());
+   fragment.querySelectorAll("rt, rp, [data-reader-pinyin]").forEach((pinyin) => pinyin.remove());
    return fragment.textContent ?? "";
   },
  );

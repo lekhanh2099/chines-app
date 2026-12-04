@@ -13,6 +13,8 @@
  "text": {
   "openAnnotation": "打开“{text}”的笔记",
   "playFromCharacter": "从“{character}”开始朗读",
+  "peekPinyin": "短暂查看“{character}”的拼音",
+  "playFromCharacterDoubleClick": "双击从“{character}”开始朗读",
   "inspectPinyin": "检查“{character}”的拼音",
   "inspectUnconfirmedPinyin": "“{character}”的拼音需要确认"
  }
