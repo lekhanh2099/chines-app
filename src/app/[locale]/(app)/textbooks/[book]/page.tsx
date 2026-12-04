@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BusinessChineseStudyWorkspace } from "@/features/hanzihome/components/business-chinese/BusinessChineseStudyWorkspace";
@@ -6,6 +7,16 @@ import {
  getTextbookCatalogForBookKeys,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { getTextbookLessonOnServer } from "@/features/hanzihome/static-json/course-textbooks.server";
+
+export async function generateMetadata({
+ params,
+}: Pick<PageProps<"/[locale]/textbooks/[book]">, "params">): Promise<Metadata> {
+ const bookKey = courseBookKeySchema.safeParse((await params).book);
+ if (!bookKey.success) notFound();
+ const [book] = getTextbookCatalogForBookKeys([bookKey.data]);
+ if (!book) notFound();
+ return { title: book.label };
+}
 
 export default async function CourseTextbookPage({
  params,

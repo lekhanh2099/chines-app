@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { BusinessChineseStudyWorkspace } from "@/features/hanzihome/components/business-chinese/BusinessChineseStudyWorkspace";
@@ -5,6 +7,11 @@ import {
  getTextbookCatalogForBookKeys,
  getTextbookLesson,
 } from "@/features/hanzihome/static-json/business-chinese-static-content";
+
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Shell.navigation.items");
+ return { title: t("readingComprehension") };
+}
 
 export default async function ReadingComprehensionPage({
  searchParams,

@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { ReadingPage } from "@/features/reading/workspaces/ReadingPage";
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Shell.navigation.items");
+ return { title: t("reader") };
+}
+
 export default async function ReaderPage({
  searchParams,
 }: {

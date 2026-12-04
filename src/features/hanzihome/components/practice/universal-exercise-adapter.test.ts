@@ -40,6 +40,22 @@ describe("universal-exercise-adapter", () => {
   }
  });
 
+ it("keeps the Vietnamese answer out of the prompt and retains the Chinese scoring key", () => {
+  const [item] = adaptTextbookPracticeToUniversal([
+   {
+    id: "translated-answer",
+    type: "paragraph",
+    text: "我们____合作。 → 长期 (lâu dài)",
+    rows: [],
+   },
+  ]);
+
+  if (!item) throw new Error("Expected a cloze exercise.");
+  expect(item.promptTranslation).toBeUndefined();
+  expect(item.explanation).toBe("lâu dài");
+  expect(evaluateUniversalAnswer(item, "长期")).toBe(true);
+ });
+
  it("does not auto-grade a blank prompt without an answer key", () => {
   const items = adaptTextbookPracticeToUniversal([
    {

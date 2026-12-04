@@ -11,9 +11,13 @@ import {
  getTextbookLesson,
 } from "@/features/hanzihome/static-json/business-chinese-static-content";
 
-import ChineseBridgePage from "./page";
+import ChineseBridgePage, { metadata } from "./page";
 
 describe("ChineseBridgePage", () => {
+ it("uses the textbook name for the browser tab title", () => {
+  expect(metadata.title).toBe(getTextbookCatalogForBookKeys(["nhip-cau"])[0]?.label);
+ });
+
  it("defaults to Nhịp cầu Hán ngữ, Bài 1 with the selected lesson detail", async () => {
   const result = await ChineseBridgePage({ searchParams: Promise.resolve({}) });
   const lesson = getTextbookLesson("nhip-cau", 1);

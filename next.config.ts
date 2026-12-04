@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
  devIndicators: false,
  allowedDevOrigins: ["127.0.0.1"],
  serverExternalPackages: ["@andresaya/edge-tts"],
+ outputFileTracingIncludes: {
+  "/\\[locale\\]{,/**}": ["./public/zhuo-account.svg"],
+ },
  turbopack: {
   root: process.cwd(),
  },

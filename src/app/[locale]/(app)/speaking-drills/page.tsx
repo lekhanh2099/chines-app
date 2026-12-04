@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { SpeakingDrillsWorkspace } from "@/features/hanzihome/speaking-drills/SpeakingDrillsWorkspace";
 import {
  getSpeakingDrillSelection,
  getSpeakingDrillsCatalog,
 } from "@/features/hanzihome/speaking-drills/speaking-drills-content.server";
+
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Shell.navigation.items");
+ return { title: t("speakingDrills") };
+}
 
 export default async function SpeakingDrillsPage({
  searchParams,

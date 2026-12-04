@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { DailyReadingWorkspace } from "@/features/daily-reading/DailyReadingWorkspace";
 import { GeneratedDailyReadingArea } from "@/features/daily-reading/GeneratedDailyReadingArea";
 import {
@@ -5,6 +7,11 @@ import {
  listReaderDocuments,
 } from "@/features/reading/repositories/reading-content.repository";
 import { getStaticStudioLessonDetail } from "@/features/hanzihome/static-json/studio-static-content";
+
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Shell.navigation.items");
+ return { title: t("dailyReading") };
+}
 
 export default async function DailyReadingPage({
  searchParams,

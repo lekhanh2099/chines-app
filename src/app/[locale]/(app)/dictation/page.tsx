@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { StudioDictationWorkspace } from "@/features/dictation/StudioDictationWorkspace";
 import {
  getReaderDocument,
@@ -5,6 +7,11 @@ import {
 } from "@/features/reading/repositories/reading-content.repository";
 import { listStaticStudioCourseLessons } from "@/features/hanzihome/static-json/studio-static-content";
 import { SkillsHubHeaderContext } from "@/features/skills-hub/SkillsHubHeaderContext";
+
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Shell.navigation.items");
+ return { title: t("dictation") };
+}
 
 export default async function DictationPage({
  searchParams,

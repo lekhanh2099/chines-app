@@ -610,19 +610,19 @@
         {
          "id": "business-chinese-tm2-lesson-01-section-08-block-002",
          "type": "paragraph",
-         "text": "我们可以参观一下贵厂吗？ → Viết lại: 我们是否可以参观一下贵厂？",
+         "text": "我们可以参观一下贵厂吗？ → Viết lại: 我们是否可以参观一下贵厂？ (Chúng tôi có thể đến tham quan nhà máy của quý công ty không?)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-01-section-08-block-003",
          "type": "paragraph",
-         "text": "经理，明天的会议 ______ (hoàn thành câu) → 经理，明天的会议是否照常进行？",
+         "text": "经理，明天的会议 ______ (hoàn thành câu) → 经理，明天的会议是否照常进行？ (Thưa giám đốc, cuộc họp ngày mai có diễn ra như thường lệ không?)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-01-section-08-block-004",
          "type": "paragraph",
-         "text": "他 ______ 这款新产品？ (hoàn thành câu) → 他是否看好这款新产品？",
+         "text": "他 ______ 这款新产品？ (hoàn thành câu) → 他是否看好这款新产品？ (Anh ấy có đánh giá triển vọng của sản phẩm mới này không?)",
          "rows": []
         },
         {
@@ -950,13 +950,13 @@
         {
          "id": "business-chinese-tm2-lesson-01-section-13-block-003",
          "type": "paragraph",
-         "text": "这家公司产品物美价廉，我们公司打算与它 ______ 合作。 → 长期",
+         "text": "这家公司产品物美价廉，我们公司打算与它 ______ 合作。 → 长期 (dài hạn, lâu dài)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-01-section-13-block-004",
          "type": "paragraph",
-         "text": "由于订单越来越多，工厂的利润 ______ 增加。 → 逐年",
+         "text": "由于订单越来越多，工厂的利润 ______ 增加。 → 逐年 (theo từng năm, dần dần)",
          "rows": []
         },
         {
@@ -974,25 +974,25 @@
         {
          "id": "business-chinese-tm2-lesson-01-section-13-block-007",
          "type": "paragraph",
-         "text": "虽然它还是个小公司，但不少人都 ______ 它。 → 看好",
+         "text": "虽然它还是个小公司，但不少人都 ______ 它。 → 看好 (coi trọng, đánh giá cao)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-01-section-13-block-008",
          "type": "paragraph",
-         "text": "现在产品还没有面市，已经有很多人在网上 ______ 了。 → 订购",
+         "text": "现在产品还没有面市，已经有很多人在网上 ______ 了。 → 订购 (đặt hàng)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-01-section-13-block-009",
          "type": "paragraph",
-         "text": "非常感谢贵公司的 ______，希望我们合作愉快。 → 支持",
+         "text": "非常感谢贵公司的 ______，希望我们合作愉快。 → 支持 (ủng hộ)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-01-section-13-block-010",
          "type": "paragraph",
-         "text": "你先 ______ 合同，下周我们约时间签合同。 → 拟定",
+         "text": "你先 ______ 合同，下周我们约时间签合同。 → 拟定 (soạn thảo, đặt ra)",
          "rows": []
         },
         {
@@ -1066,7 +1066,7 @@
         {
          "id": "business-chinese-tm2-lesson-01-section-13-block-021",
          "type": "paragraph",
-         "text": "我们 / 合作 / 长期 / 希望 / 与 / 贵公司 → 我们希望与贵公司长期合作。",
+         "text": "我们 / 合作 / 长期 / 希望 / 与 / 贵公司 → 我们希望与贵公司长期合作。 (Chúng tôi hy vọng hợp tác lâu dài với quý công ty.)",
          "rows": []
         },
         {
@@ -1365,13 +1365,13 @@
         {
          "id": "business-chinese-tm2-lesson-01-section-16-block-013",
          "type": "paragraph",
-         "text": "作为一名销售员，要 ______ 向顾客打招呼。 → 主动",
+         "text": "作为一名销售员，要 ______ 向顾客打招呼。 → 主动 (chủ động)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-01-section-16-block-014",
          "type": "paragraph",
-         "text": "你要做好 ______ 准备，迎接挑战。 → 充分",
+         "text": "你要做好 ______ 准备，迎接挑战。 → 充分 (đầy đủ, thỏa đáng)",
          "rows": []
         },
         {
@@ -1389,7 +1389,7 @@
         {
          "id": "business-chinese-tm2-lesson-01-section-16-block-017",
          "type": "paragraph",
-         "text": "小李写好了报告 ______ 发给了章经理。 → 并",
+         "text": "小李写好了报告 ______ 发给了章经理。 → 并 (và, đồng thời)",
          "rows": []
         },
         {
@@ -2964,7 +2964,7 @@
         {
          "id": "business-chinese-tm2-lesson-02-section-16-block-019",
          "type": "paragraph",
-         "text": "今年索尼公司 ______ 了几款新的电脑。 → 推出",
+         "text": "今年索尼公司 ______ 了几款新的电脑。 → 推出 (tung ra, giới thiệu ra thị trường)",
          "rows": []
         },
         {
@@ -2988,7 +2988,7 @@
         {
          "id": "business-chinese-tm2-lesson-02-section-16-block-023",
          "type": "paragraph",
-         "text": "这家店 ______ 是卖电视机、洗衣机的，现在专卖冰箱。 → 本来",
+         "text": "这家店 ______ 是卖电视机、洗衣机的，现在专卖冰箱。 → 本来 (vốn có, vốn dĩ)",
          "rows": []
         },
         {
@@ -4599,13 +4599,13 @@
         {
          "id": "business-chinese-tm2-lesson-03-section-16-block-019",
          "type": "paragraph",
-         "text": "了解客户的 ______ 是销售的第一步。 → 需求",
+         "text": "了解客户的 ______ 是销售的第一步。 → 需求 (nhu cầu, điều cần có)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-03-section-16-block-020",
          "type": "paragraph",
-         "text": "大家在一起吃饭，______ 很轻松。 → 气氛",
+         "text": "大家在一起吃饭，______ 很轻松。 → 气氛 (bầu không khí)",
          "rows": []
         },
         {
@@ -5808,7 +5808,7 @@
         {
          "id": "business-chinese-tm2-lesson-04-section-12-block-014",
          "type": "paragraph",
-         "text": "请你 ______ 我问候你们赵总。 A. 给  B. 为  C. 让  D. 代 → D. 代",
+         "text": "请你 ______ 我问候你们赵总。 A. 给  B. 为  C. 让  D. 代 → D. 代 (thay, thay thế)",
          "rows": []
         },
         {
@@ -6186,7 +6186,7 @@
         {
          "id": "business-chinese-tm2-lesson-04-section-16-block-014",
          "type": "paragraph",
-         "text": "买东西之前一定要 ______ 一下价格。 → 仔细",
+         "text": "买东西之前一定要 ______ 一下价格。 → 仔细 (cẩn thận, tỉ mỉ)",
          "rows": []
         },
         {
@@ -7395,7 +7395,7 @@
         {
          "id": "business-chinese-tm2-lesson-05-section-12-block-018",
          "type": "paragraph",
-         "text": "如果有什么问题，我们会 ______ 通知你的。 A. 随时  B. 顺便  C. 随便  D. 方便 → A. 随时",
+         "text": "如果有什么问题，我们会 ______ 通知你的。 A. 随时  B. 顺便  C. 随便  D. 方便 → A. 随时 (bất cứ lúc nào)",
          "rows": []
         },
         {
@@ -8924,7 +8924,7 @@
         {
          "id": "business-chinese-tm2-lesson-06-section-13-block-016",
          "type": "paragraph",
-         "text": "在这家商店购买的衣服，你如果觉得不满意，______ 就可以退货。 A. 当时  B. 那时  C. 当天  D. 那天 → C. 当天",
+         "text": "在这家商店购买的衣服，你如果觉得不满意，______ 就可以退货。 A. 当时  B. 那时  C. 当天  D. 那天 → C. 当天 (hôm đó, ngày đó)",
          "rows": []
         },
         {
@@ -10570,13 +10570,13 @@
         {
          "id": "business-chinese-tm2-lesson-07-section-13-block-017",
          "type": "paragraph",
-         "text": "______ 去年以来，我们公司已招聘了50名新职员。 A. 在  B. 跟  C. 自  D. 给 → C. 自",
+         "text": "______ 去年以来，我们公司已招聘了50名新职员。 A. 在  B. 跟  C. 自  D. 给 → C. 自 (từ)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-07-section-13-block-018",
          "type": "paragraph",
-         "text": "都九点了，______ 他们不来了。 A. 来看  B. 看来  C. 看您  D. 快看 → B. 看来",
+         "text": "都九点了，______ 他们不来了。 A. 来看  B. 看来  C. 看您  D. 快看 → B. 看来 (xem ra, có vẻ)",
          "rows": []
         },
         {
@@ -12190,7 +12190,7 @@
         {
          "id": "business-chinese-tm2-lesson-08-section-12-block-016",
          "type": "paragraph",
-         "text": "这是本市举办的第五 ______ 展销会。 A. 款  B. 份  C. 件  D. 届 → D. 届",
+         "text": "这是本市举办的第五 ______ 展销会。 A. 款  B. 份  C. 件  D. 届 → D. 届 (kỳ, khoá, lần [lượng từ])",
          "rows": []
         },
         {
@@ -12202,7 +12202,7 @@
         {
          "id": "business-chinese-tm2-lesson-08-section-12-block-018",
          "type": "paragraph",
-         "text": "我们已经拿到了十多 ______ 大订单。 A. 份  B. 届  C. 款  D. 本 → A. 份",
+         "text": "我们已经拿到了十多 ______ 大订单。 A. 份  B. 届  C. 款  D. 本 → A. 份 (phần, bản [lượng từ])",
          "rows": []
         },
         {
@@ -13750,13 +13750,13 @@
         {
          "id": "business-chinese-tm2-lesson-09-section-13-block-015",
          "type": "paragraph",
-         "text": "改名字是 ______ 不吉利的事。 A. 间  B. 件  C. 种  D. 道 → B. 件",
+         "text": "改名字是 ______ 不吉利的事。 A. 间  B. 件  C. 种  D. 道 → B. 件 (cái, chiếc, kiện)",
          "rows": []
         },
         {
          "id": "business-chinese-tm2-lesson-09-section-13-block-016",
          "type": "paragraph",
-         "text": "这是我最喜欢的一 ______ 中国民乐。 A. 个  B. 件  C. 歌  D. 首 → D. 首",
+         "text": "这是我最喜欢的一 ______ 中国民乐。 A. 个  B. 件  C. 歌  D. 首 → D. 首 (bài [lượng từ cho bài hát])",
          "rows": []
         },
         {
@@ -17447,31 +17447,31 @@
         {
          "id": "business-chinese-tm3-lesson-01-section-13-block-003",
          "type": "paragraph",
-         "text": "给您存折和信用卡，请 ______ 一下。 → 核对",
+         "text": "给您存折和信用卡，请 ______ 一下。 → 核对 (kiểm tra, đối chiếu)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-13-block-004",
          "type": "paragraph",
-         "text": "请 ______ 这张申请表。 → 填写",
+         "text": "请 ______ 这张申请表。 → 填写 (điền [thông tin vào biểu mẫu])",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-13-block-005",
          "type": "paragraph",
-         "text": "请把存款单 ______ 给我，我填一下。 → 递",
+         "text": "请把存款单 ______ 给我，我填一下。 → 递 (đưa, trao)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-13-block-006",
          "type": "paragraph",
-         "text": "银行里人很多，常常需要 ______。 → 排队",
+         "text": "银行里人很多，常常需要 ______。 → 排队 (xếp hàng)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-13-block-007",
          "type": "paragraph",
-         "text": "现在很多人的家里都已经 ______ 了网络。 → 开通",
+         "text": "现在很多人的家里都已经 ______ 了网络。 → 开通 (kích hoạt, mở)",
          "rows": []
         },
         {
@@ -17489,7 +17489,7 @@
         {
          "id": "business-chinese-tm3-lesson-01-section-13-block-010",
          "type": "paragraph",
-         "text": "他们已经在美国 ______ 结婚了。 → 注册",
+         "text": "他们已经在美国 ______ 结婚了。 → 注册 (đăng ký)",
          "rows": []
         },
         {
@@ -17521,7 +17521,7 @@
         {
          "id": "business-chinese-tm3-lesson-01-section-13-block-014",
          "type": "paragraph",
-         "text": "李小姐到中国工商银行开户 ______ 询问汇款的事情。 A. 又  B. 也  C. 并  D. 就 → C. 并",
+         "text": "李小姐到中国工商银行开户 ______ 询问汇款的事情。 A. 又  B. 也  C. 并  D. 就 → C. 并 (và, đồng thời)",
          "rows": []
         },
         {
@@ -17904,7 +17904,7 @@
         {
          "id": "business-chinese-tm3-lesson-01-section-18-block-008",
          "type": "paragraph",
-         "text": "他在三年的工作 ______，取得了非常大的进步。 A. 上  B. 中  C. 下  D. 里 → B. 中",
+         "text": "他在三年的工作 ______，取得了非常大的进步。 A. 上  B. 中  C. 下  D. 里 → B. 中 (trong, trong quá trình)",
          "rows": []
         },
         {
@@ -17922,13 +17922,13 @@
         {
          "id": "business-chinese-tm3-lesson-01-section-18-block-011",
          "type": "paragraph",
-         "text": "______ 了解，这家公司已经和韩国某公司签好了合同。 A. 从  B. 人们  C. 据  D. 根据 → C. 据",
+         "text": "______ 了解，这家公司已经和韩国某公司签好了合同。 A. 从  B. 人们  C. 据  D. 根据 → C. 据 (theo, dựa theo)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-18-block-012",
          "type": "paragraph",
-         "text": "他是一个足球爱好 ______，常常到这儿来踢球。 A. 人  B. 者  C. 的人  D. × → B. 者",
+         "text": "他是一个足球爱好 ______，常常到这儿来踢球。 A. 人  B. 者  C. 的人  D. × → B. 者 (người [kết hợp với tính từ/động từ])",
          "rows": []
         },
         {
@@ -17970,19 +17970,19 @@
         {
          "id": "business-chinese-tm3-lesson-01-section-18-block-019",
          "type": "paragraph",
-         "text": "现在 ______ 汽车的人越来越多了。 → 拥有",
+         "text": "现在 ______ 汽车的人越来越多了。 → 拥有 (sở hữu)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-18-block-020",
          "type": "paragraph",
-         "text": "汽车在人们的日常生活中越来越 ______ 了。 → 普遍",
+         "text": "汽车在人们的日常生活中越来越 ______ 了。 → 普遍 (phổ biến)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-18-block-021",
          "type": "paragraph",
-         "text": "据 ______，这款手机很受年轻人喜爱。 → 调查",
+         "text": "据 ______，这款手机很受年轻人喜爱。 → 调查 (cuộc khảo sát, điều tra)",
          "rows": []
         },
         {
@@ -18006,7 +18006,7 @@
         {
          "id": "business-chinese-tm3-lesson-01-section-18-block-025",
          "type": "paragraph",
-         "text": "他精力 ______，一天工作十几个小时都不累。 → 旺盛",
+         "text": "他精力 ______，一天工作十几个小时都不累。 → 旺盛 (dồi dào)",
          "rows": []
         },
         {
@@ -19400,13 +19400,13 @@
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-003",
          "type": "paragraph",
-         "text": "现在购房，银行要 ______ 身份材料、个人收入证明和购房合同。 → 审核",
+         "text": "现在购房，银行要 ______ 身份材料、个人收入证明和购房合同。 → 审核 (thẩm định, xem xét)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-004",
          "type": "paragraph",
-         "text": "这项任务的完成 ______ 是一个月，必须抓紧时间。 → 期限",
+         "text": "这项任务的完成 ______ 是一个月，必须抓紧时间。 → 期限 (thời hạn)",
          "rows": []
         },
         {
@@ -19418,43 +19418,43 @@
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-006",
          "type": "paragraph",
-         "text": "下了班，我把休息外的时间用在学电脑上。 → 剩余",
+         "text": "下了班，我把休息外的时间用在学电脑上。 → 剩余 (còn lại)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-007",
          "type": "paragraph",
-         "text": "现在买夏季服装非常 ______，以前买一件衣服的钱现在可以买两件。 → 合算",
+         "text": "现在买夏季服装非常 ______，以前买一件衣服的钱现在可以买两件。 → 合算 (hợp lý, đáng)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-008",
          "type": "paragraph",
-         "text": "购买房屋时，中介公司要 ______ 1%的中介费。 → 收取",
+         "text": "购买房屋时，中介公司要 ______ 1%的中介费。 → 收取 (thu [tiền])",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-009",
          "type": "paragraph",
-         "text": "他的工作 ______ 不太好，没有计划。 → 方式",
+         "text": "他的工作 ______ 不太好，没有计划。 → 方式 (phương thức, hình thức)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-010",
          "type": "paragraph",
-         "text": "一定要学好一门外语，______ 很难进入外企工作。 → 否则",
+         "text": "一定要学好一门外语，______ 很难进入外企工作。 → 否则 (nếu không thì)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-011",
          "type": "paragraph",
-         "text": "会议资料 ______ 准备不行，得提前准备。 → 临时",
+         "text": "会议资料 ______ 准备不行，得提前准备。 → 临时 (đến sát lúc mới, vào phút chót)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-012",
          "type": "paragraph",
-         "text": "公司不重视市场调查，产品销售量逐年 ______。 → 递减",
+         "text": "公司不重视市场调查，产品销售量逐年 ______。 → 递减 (giảm dần)",
          "rows": []
         },
         {
@@ -19486,19 +19486,19 @@
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-016",
          "type": "paragraph",
-         "text": "这 ______ 书共有十本。 A. 套  B. 个  C. 本  D. 种 → A. 套",
+         "text": "这 ______ 书共有十本。 A. 套  B. 个  C. 本  D. 种 → A. 套 (bộ, lượng từ dùng cho bộ sách)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-017",
          "type": "paragraph",
-         "text": "公司50%的职员具有本科学历。______ A. 以后  B. 以上  C. 以来  D. 多少 → B. 以上",
+         "text": "公司50%的职员具有本科学历。______ A. 以后  B. 以上  C. 以来  D. 多少 → B. 以上 (trở lên, từ mức đã nêu trở lên)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-018",
          "type": "paragraph",
-         "text": "公司经理月收入可 ______ 万元。 A. 有  B. 以  C. 提供  D. 达 → D. 达",
+         "text": "公司经理月收入可 ______ 万元。 A. 有  B. 以  C. 提供  D. 达 → D. 达 (đạt)",
          "rows": []
         },
         {
@@ -19516,7 +19516,7 @@
         {
          "id": "business-chinese-tm3-lesson-02-section-13-block-021",
          "type": "paragraph",
-         "text": "今天一定要完成工作，______ 老板就要生气了。 A. 又  B. 这样  C. 也  D. 否则 → D. 否则",
+         "text": "今天一定要完成工作，______ 老板就要生气了。 A. 又  B. 这样  C. 也  D. 否则 → D. 否则 (nếu không thì)",
          "rows": []
         },
         {
@@ -19878,7 +19878,7 @@
         {
          "id": "business-chinese-tm3-lesson-02-section-17-block-020",
          "type": "paragraph",
-         "text": "现在中国人的消费 ______ 改变了，不再只是关心吃穿。 → 观念",
+         "text": "现在中国人的消费 ______ 改变了，不再只是关心吃穿。 → 观念 (quan niệm)",
          "rows": []
         },
         {
@@ -19902,7 +19902,7 @@
         {
          "id": "business-chinese-tm3-lesson-02-section-17-block-024",
          "type": "paragraph",
-         "text": "现在 ______ 房地产，一定会赚钱。 → 投资",
+         "text": "现在 ______ 房地产，一定会赚钱。 → 投资 (đầu tư)",
          "rows": []
         },
         {
@@ -21491,7 +21491,7 @@
         {
          "id": "business-chinese-tm3-lesson-03-section-12-block-004",
          "type": "paragraph",
-         "text": "最近花钱太多了，我保证三个月 ______ 不买新衣服。 → 以内",
+         "text": "最近花钱太多了，我保证三个月 ______ 不买新衣服。 → 以内 (trong vòng, trong phạm vi)",
          "rows": []
         },
         {
@@ -21503,25 +21503,25 @@
         {
          "id": "business-chinese-tm3-lesson-03-section-12-block-006",
          "type": "paragraph",
-         "text": "最近家里在 ______，可把我累死了。 → 装修",
+         "text": "最近家里在 ______，可把我累死了。 → 装修 (trang trí, sửa sang)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-12-block-007",
          "type": "paragraph",
-         "text": "租房时，除了交租金外，还要交一个月的 ______。 → 押金",
+         "text": "租房时，除了交租金外，还要交一个月的 ______。 → 押金 (tiền đặt cọc)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-12-block-008",
          "type": "paragraph",
-         "text": "这间屋子阳光很 ______，我非常喜欢。 → 充足",
+         "text": "这间屋子阳光很 ______，我非常喜欢。 → 充足 (đầy đủ, dồi dào)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-12-block-009",
          "type": "paragraph",
-         "text": "这套房子很 ______ 我的要求。 → 符合",
+         "text": "这套房子很 ______ 我的要求。 → 符合 (phù hợp với, đáp ứng)",
          "rows": []
         },
         {
@@ -21559,13 +21559,13 @@
         {
          "id": "business-chinese-tm3-lesson-03-section-12-block-014",
          "type": "paragraph",
-         "text": "山本想在人民广场附近租一 ______ 房子。 A. 面  B. 家  C. 套  D. 位 → C. 套",
+         "text": "山本想在人民广场附近租一 ______ 房子。 A. 面  B. 家  C. 套  D. 位 → C. 套 (bộ, căn [lượng từ cho nhà])",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-12-block-015",
          "type": "paragraph",
-         "text": "现在坐火车来北京很方便，六小时 ______ 就可以到达。 A. 以外  B. 以内  C. 以上  D. 以下 → B. 以内",
+         "text": "现在坐火车来北京很方便，六小时 ______ 就可以到达。 A. 以外  B. 以内  C. 以上  D. 以下 → B. 以内 (trong vòng, trong phạm vi)",
          "rows": []
         },
         {
@@ -21877,7 +21877,7 @@
         {
          "id": "business-chinese-tm3-lesson-03-section-16-block-008",
          "type": "paragraph",
-         "text": "他 ______ 不考虑自己的利益。 A. 以来  B. 早晚  C. 从来  D. 从此 → C. 从来",
+         "text": "他 ______ 不考虑自己的利益。 A. 以来  B. 早晚  C. 从来  D. 从此 → C. 从来 (từ trước tới nay, xưa nay)",
          "rows": []
         },
         {
@@ -21937,7 +21937,7 @@
         {
          "id": "business-chinese-tm3-lesson-03-section-16-block-018",
          "type": "paragraph",
-         "text": "我 ______ 不明白老板为什么不喜欢我。 → 始终",
+         "text": "我 ______ 不明白老板为什么不喜欢我。 → 始终 (từ đầu đến cuối)",
          "rows": []
         },
         {
@@ -21949,25 +21949,25 @@
         {
          "id": "business-chinese-tm3-lesson-03-section-16-block-020",
          "type": "paragraph",
-         "text": "你不说也没关系，他 ______ 会知道的。 → 早晚",
+         "text": "你不说也没关系，他 ______ 会知道的。 → 早晚 (sớm muộn)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-16-block-021",
          "type": "paragraph",
-         "text": "我以前 ______ 没有碰到过这么难办的事。 → 从来",
+         "text": "我以前 ______ 没有碰到过这么难办的事。 → 从来 (từ trước tới nay, xưa nay)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-16-block-022",
          "type": "paragraph",
-         "text": "在你做出决定之前，最好和父母 ______ 一下。 → 商量",
+         "text": "在你做出决定之前，最好和父母 ______ 一下。 → 商量 (bàn bạc)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-16-block-023",
          "type": "paragraph",
-         "text": "她终于 ______ 了，一家人都为她高兴。 → 结婚",
+         "text": "她终于 ______ 了，一家人都为她高兴。 → 结婚 (kết hôn)",
          "rows": []
         },
         {
@@ -23157,37 +23157,37 @@
         {
          "id": "business-chinese-tm3-lesson-04-section-12-block-005",
          "type": "paragraph",
-         "text": "作为老板，不但要有专业技能，而且要有较强的 ______ 能力。 → 管理",
+         "text": "作为老板，不但要有专业技能，而且要有较强的 ______ 能力。 → 管理 (quản lý)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-12-block-006",
          "type": "paragraph",
-         "text": "做好产品质量检验，______ 不必要的损失。 → 避免",
+         "text": "做好产品质量检验，______ 不必要的损失。 → 避免 (tránh, phòng tránh)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-12-block-007",
          "type": "paragraph",
-         "text": "小区物业准备 ______ 一个老年人活动室。 → 增设",
+         "text": "小区物业准备 ______ 一个老年人活动室。 → 增设 (thêm, lắp thêm)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-12-block-008",
          "type": "paragraph",
-         "text": "我 ______ 各楼楼梯铺设防滑地板砖。 → 提议",
+         "text": "我 ______ 各楼楼梯铺设防滑地板砖。 → 提议 (đề nghị)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-12-block-009",
          "type": "paragraph",
-         "text": "物业经理承诺会 ______ 解决问题。 → 尽力",
+         "text": "物业经理承诺会 ______ 解决问题。 → 尽力 (cố gắng hết sức)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-12-block-010",
          "type": "paragraph",
-         "text": "这些健身设备长年未维护，有的已经 ______ 了。 → 损坏",
+         "text": "这些健身设备长年未维护，有的已经 ______ 了。 → 损坏 (làm hỏng, hư hỏng)",
          "rows": []
         },
         {
@@ -23231,7 +23231,7 @@
         {
          "id": "business-chinese-tm3-lesson-04-section-12-block-016",
          "type": "paragraph",
-         "text": "在和英国人谈判时，一定要遵守时间，______ 发生不愉快的事情。 A. 回避  B. 避开  C. 逃避  D. 避免 → D. 避免",
+         "text": "在和英国人谈判时，一定要遵守时间，______ 发生不愉快的事情。 A. 回避  B. 避开  C. 逃避  D. 避免 → D. 避免 (tránh, phòng tránh)",
          "rows": []
         },
         {
@@ -23243,13 +23243,13 @@
         {
          "id": "business-chinese-tm3-lesson-04-section-12-block-018",
          "type": "paragraph",
-         "text": "只有成立业主委员会，才能 ______ 保证业主的权利。 A. 充足  B. 充分  C. 充沛  D. 充满 → B. 充分",
+         "text": "只有成立业主委员会，才能 ______ 保证业主的权利。 A. 充足  B. 充分  C. 充沛  D. 充满 → B. 充分 (đầy đủ, thỏa đáng)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-12-block-019",
          "type": "paragraph",
-         "text": "费用已 ______，很快就能安装好新的健身设备。 A. 到账  B. 转账  C. 坏账  D. 赊账 → A. 到账",
+         "text": "费用已 ______，很快就能安装好新的健身设备。 A. 到账  B. 转账  C. 坏账  D. 赊账 → A. 到账 (đến tài khoản)",
          "rows": []
         },
         {
@@ -23579,7 +23579,7 @@
         {
          "id": "business-chinese-tm3-lesson-04-section-16-block-012",
          "type": "paragraph",
-         "text": "对方公司延期交货，他们不但不赔偿我们的损失，______ 责怪我们。 A. 而且  B. 然而  C. 进而  D. 反而 → D. 反而",
+         "text": "对方公司延期交货，他们不但不赔偿我们的损失，______ 责怪我们。 A. 而且  B. 然而  C. 进而  D. 反而 → D. 反而 (trái lại)",
          "rows": []
         },
         {
@@ -23597,13 +23597,13 @@
         {
          "id": "business-chinese-tm3-lesson-04-section-16-block-015",
          "type": "paragraph",
-         "text": "这次事件给公司带来了很大的经济 ______。 → 损失",
+         "text": "这次事件给公司带来了很大的经济 ______。 → 损失 (tổn thất)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-16-block-016",
          "type": "paragraph",
-         "text": "网上有很多 ______ 信息。 → 招聘",
+         "text": "网上有很多 ______ 信息。 → 招聘 (tuyển dụng)",
          "rows": []
         },
         {
@@ -23615,7 +23615,7 @@
         {
          "id": "business-chinese-tm3-lesson-04-section-16-block-018",
          "type": "paragraph",
-         "text": "你能帮我 ______ 一下账单上的项目吗？ → 核对",
+         "text": "你能帮我 ______ 一下账单上的项目吗？ → 核对 (kiểm tra, đối chiếu)",
          "rows": []
         },
         {
@@ -23633,13 +23633,13 @@
         {
          "id": "business-chinese-tm3-lesson-04-section-16-block-021",
          "type": "paragraph",
-         "text": "他的一席话让在场的人都 ______ 得流下泪来。 → 感动",
+         "text": "他的一席话让在场的人都 ______ 得流下泪来。 → 感动 (cảm động)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-16-block-022",
          "type": "paragraph",
-         "text": "为了避免影响正常工作，很多公司的门上贴着\"______ 推销\"的字样。 → 谢绝",
+         "text": "为了避免影响正常工作，很多公司的门上贴着\"______ 推销\"的字样。 → 谢绝 (từ chối)",
          "rows": []
         },
         {
@@ -23651,7 +23651,7 @@
         {
          "id": "business-chinese-tm3-lesson-04-section-16-block-024",
          "type": "paragraph",
-         "text": "______ 过这件事后，他改变了对老板的看法。 → 经历",
+         "text": "______ 过这件事后，他改变了对老板的看法。 → 经历 (kinh nghiệm; trải qua)",
          "rows": []
         },
         {
@@ -25127,7 +25127,7 @@
         {
          "id": "business-chinese-tm3-lesson-05-section-12-block-004",
          "type": "paragraph",
-         "text": "俗话说：\"便宜无好货，好货不便宜。\"这就是我们常说的 ______。 → 物有所值",
+         "text": "俗话说：\"便宜无好货，好货不便宜。\"这就是我们常说的 ______。 → 物有所值 (đáng đồng tiền bát gạo)",
          "rows": []
         },
         {
@@ -25139,7 +25139,7 @@
         {
          "id": "business-chinese-tm3-lesson-05-section-12-block-006",
          "type": "paragraph",
-         "text": "公司专门 ______ 了一条职工请假规定。 → 制定",
+         "text": "公司专门 ______ 了一条职工请假规定。 → 制定 (soạn ra, xây dựng [kế hoạch, quy định])",
          "rows": []
         },
         {
@@ -25151,13 +25151,13 @@
         {
          "id": "business-chinese-tm3-lesson-05-section-12-block-008",
          "type": "paragraph",
-         "text": "我们要 ______ 对新职工的培训力度。 → 加大",
+         "text": "我们要 ______ 对新职工的培训力度。 → 加大 (tăng cường, tăng thêm)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-12-block-009",
          "type": "paragraph",
-         "text": "这两种品牌的电脑在各方面都 ______，让我难以选择。 → 不相上下",
+         "text": "这两种品牌的电脑在各方面都 ______，让我难以选择。 → 不相上下 (ngang nhau, xấp xỉ)",
          "rows": []
         },
         {
@@ -25239,7 +25239,7 @@
         {
          "id": "business-chinese-tm3-lesson-05-section-12-block-021",
          "type": "paragraph",
-         "text": "我们的订货单上写明要3000台电视机，实际到货仅1500台，______ 只有一半。 → 而",
+         "text": "我们的订货单上写明要3000台电视机，实际到货仅1500台，______ 只有一半。 → 而 (mà, và)",
          "rows": []
         },
         {
@@ -25636,7 +25636,7 @@
         {
          "id": "business-chinese-tm3-lesson-05-section-16-block-013",
          "type": "paragraph",
-         "text": "老板下班前又交给他一项任务，他不得不 ______ 加班才能完成。 → 熬夜",
+         "text": "老板下班前又交给他一项任务，他不得不 ______ 加班才能完成。 → 熬夜 (thức khuya)",
          "rows": []
         },
         {
@@ -25672,13 +25672,13 @@
         {
          "id": "business-chinese-tm3-lesson-05-section-16-block-019",
          "type": "paragraph",
-         "text": "这是一家五星级酒店，但服务员的 ______ 还有待提高。 → 素质",
+         "text": "这是一家五星级酒店，但服务员的 ______ 还有待提高。 → 素质 (tố chất)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-16-block-020",
          "type": "paragraph",
-         "text": "你对公司的 ______ 领导已看在眼里，总有一天会得到回报的。 → 付出",
+         "text": "你对公司的 ______ 领导已看在眼里，总有一天会得到回报的。 → 付出 (trả, bỏ ra)",
          "rows": []
         },
         {
@@ -26978,7 +26978,7 @@
         {
          "id": "business-chinese-tm3-lesson-06-section-12-block-004",
          "type": "paragraph",
-         "text": "在附近的火车票预售点买票，每张票要 ______ 5元手续费。 → 加收",
+         "text": "在附近的火车票预售点买票，每张票要 ______ 5元手续费。 → 加收 (thu thêm)",
          "rows": []
         },
         {
@@ -26990,43 +26990,43 @@
         {
          "id": "business-chinese-tm3-lesson-06-section-12-block-006",
          "type": "paragraph",
-         "text": "在展会上，参展商都会在展位四周 ______ 产品海报。 → 张贴",
+         "text": "在展会上，参展商都会在展位四周 ______ 产品海报。 → 张贴 (dán [áp phích])",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-12-block-007",
          "type": "paragraph",
-         "text": "由于经济危机，今年的总出口额不会 ______ 去年。 → 超过",
+         "text": "由于经济危机，今年的总出口额不会 ______ 去年。 → 超过 (vượt, vượt quá)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-12-block-008",
          "type": "paragraph",
-         "text": "这次农产品展销会是由上海农产品总公司 ______ 的。 → 主办",
+         "text": "这次农产品展销会是由上海农产品总公司 ______ 的。 → 主办 (tổ chức, chủ trì)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-12-block-009",
          "type": "paragraph",
-         "text": "消费者 ______ 食品时，一定要注意食品的生产日期。 → 选购",
+         "text": "消费者 ______ 食品时，一定要注意食品的生产日期。 → 选购 (chọn mua)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-12-block-010",
          "type": "paragraph",
-         "text": "这种款式的手机因为造型 ______，非常畅销。 → 独特",
+         "text": "这种款式的手机因为造型 ______，非常畅销。 → 独特 (độc đáo)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-12-block-011",
          "type": "paragraph",
-         "text": "产品一出厂，就有很多商家要求大批量 ______，变得供不应求。 → 订货",
+         "text": "产品一出厂，就有很多商家要求大批量 ______，变得供不应求。 → 订货 (đặt hàng)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-12-block-012",
          "type": "paragraph",
-         "text": "如果客户将货款打到我们公司的银行帐户上，我们就马上 ______。 → 发货",
+         "text": "如果客户将货款打到我们公司的银行帐户上，我们就马上 ______。 → 发货 (gửi hàng, xuất hàng)",
          "rows": []
         },
         {
@@ -27479,7 +27479,7 @@
         {
          "id": "business-chinese-tm3-lesson-06-section-17-block-017",
          "type": "paragraph",
-         "text": "随着工厂生产线的扩大，面料 ______ 量也加大了。 → 采购",
+         "text": "随着工厂生产线的扩大，面料 ______ 量也加大了。 → 采购 (thu mua, mua sắm cho tổ chức)",
          "rows": []
         },
         {
@@ -27497,7 +27497,7 @@
         {
          "id": "business-chinese-tm3-lesson-06-section-17-block-020",
          "type": "paragraph",
-         "text": "在展会上，很多参展商都会 ______ 大量宣传资料，回去再认真研究。 → 收集",
+         "text": "在展会上，很多参展商都会 ______ 大量宣传资料，回去再认真研究。 → 收集 (thu thập)",
          "rows": []
         },
         {
@@ -27533,7 +27533,7 @@
         {
          "id": "business-chinese-tm3-lesson-06-section-17-block-026",
          "type": "paragraph",
-         "text": "跟客户 ______ 要讲究一些方法。 → 打交道",
+         "text": "跟客户 ______ 要讲究一些方法。 → 打交道 (tiếp xúc)",
          "rows": []
         },
         {
@@ -28610,13 +28610,13 @@
         {
          "id": "business-chinese-tm3-lesson-07-section-12-block-003",
          "type": "paragraph",
-         "text": "这则广告策划定位明确，主题 ______。 → 突出",
+         "text": "这则广告策划定位明确，主题 ______。 → 突出 (làm nổi bật)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-12-block-004",
          "type": "paragraph",
-         "text": "广告要充分 ______ 产品的特点和性质。 → 体现",
+         "text": "广告要充分 ______ 产品的特点和性质。 → 体现 (thể hiện)",
          "rows": []
         },
         {
@@ -28628,31 +28628,31 @@
         {
          "id": "business-chinese-tm3-lesson-07-section-12-block-006",
          "type": "paragraph",
-         "text": "这个广告别具特色，给我们留下了深刻的 ______。 → 印象",
+         "text": "这个广告别具特色，给我们留下了深刻的 ______。 → 印象 (ấn tượng)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-12-block-007",
          "type": "paragraph",
-         "text": "与往年不同，今年中秋 ______ \"杂粮\"月饼。 → 风行",
+         "text": "与往年不同，今年中秋 ______ \"杂粮\"月饼。 → 风行 (phổ biến, thịnh hành)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-12-block-008",
          "type": "paragraph",
-         "text": "这个活动自去年开展以来，已在社会上产生 ______ 的影响。 → 广泛",
+         "text": "这个活动自去年开展以来，已在社会上产生 ______ 的影响。 → 广泛 (rộng rãi)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-12-block-009",
          "type": "paragraph",
-         "text": "在市场 ______ 上，这款车型将农村用户作为重点。 → 定位",
+         "text": "在市场 ______ 上，这款车型将农村用户作为重点。 → 定位 (định vị)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-12-block-010",
          "type": "paragraph",
-         "text": "挑选合适的广告 ______ 进行宣传是非常重要的。 → 媒体",
+         "text": "挑选合适的广告 ______ 进行宣传是非常重要的。 → 媒体 (phương tiện truyền thông)",
          "rows": []
         },
         {
@@ -28696,7 +28696,7 @@
         {
          "id": "business-chinese-tm3-lesson-07-section-12-block-016",
          "type": "paragraph",
-         "text": "这个方案 ______ 体现了产品的特色，______ 有新意。 A. 只要……就……  B. 先……再……  C. 既……又……  D. 如果……就…… → C. 既……又……",
+         "text": "这个方案 ______ 体现了产品的特色，______ 有新意。 A. 只要……就……  B. 先……再……  C. 既……又……  D. 如果……就…… → C. 既……又…… (đã...lại...)",
          "rows": []
         },
         {
@@ -29005,7 +29005,7 @@
         {
          "id": "business-chinese-tm3-lesson-07-section-16-block-008",
          "type": "paragraph",
-         "text": "这家商场商品五折销售，______ 基本都是过时商品。 A. 甚至  B. 虽然  C. 尽管  D. 不过 → A. 甚至",
+         "text": "这家商场商品五折销售，______ 基本都是过时商品。 A. 甚至  B. 虽然  C. 尽管  D. 不过 → A. 甚至 (thậm chí, ngay cả)",
          "rows": []
         },
         {
@@ -29017,7 +29017,7 @@
         {
          "id": "business-chinese-tm3-lesson-07-section-16-block-010",
          "type": "paragraph",
-         "text": "商场打折的衣服已经过时，______ 还存在质量问题。 A. 甚至  B. 因为  C. 反而  D. 虽然 → A. 甚至",
+         "text": "商场打折的衣服已经过时，______ 还存在质量问题。 A. 甚至  B. 因为  C. 反而  D. 虽然 → A. 甚至 (thậm chí, ngay cả)",
          "rows": []
         },
         {
@@ -29035,7 +29035,7 @@
         {
          "id": "business-chinese-tm3-lesson-07-section-16-block-013",
          "type": "paragraph",
-         "text": "我喜欢买打折衣服，______ 买来的很多衣服都没穿过。 A. 其实  B. 真实  C. 实在  D. 的确 → A. 其实",
+         "text": "我喜欢买打折衣服，______ 买来的很多衣服都没穿过。 A. 其实  B. 真实  C. 实在  D. 的确 → A. 其实 (kỳ thực, thật ra)",
          "rows": []
         },
         {
@@ -29095,7 +29095,7 @@
         {
          "id": "business-chinese-tm3-lesson-07-section-16-block-023",
          "type": "paragraph",
-         "text": "今年的新车可不少，各个价位的新车看得人 ______。 → 眼花缭乱",
+         "text": "今年的新车可不少，各个价位的新车看得人 ______。 → 眼花缭乱 (hoa mắt)",
          "rows": []
         },
         {
@@ -30275,19 +30275,19 @@
         {
          "id": "business-chinese-tm3-lesson-08-section-12-block-003",
          "type": "paragraph",
-         "text": "信息产品成功的 ______ 就是要充分掌握客户的个人信息。 → 资源",
+         "text": "信息产品成功的 ______ 就是要充分掌握客户的个人信息。 → 资源 (tài nguyên)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-12-block-004",
          "type": "paragraph",
-         "text": "本次设计大赛报名有名额 ______，在50人以内。 → 限制",
+         "text": "本次设计大赛报名有名额 ______，在50人以内。 → 限制 (hạn chế, giới hạn)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-12-block-005",
          "type": "paragraph",
-         "text": "这款手机以其独特的设计风格迅速 ______ 了很大一块市场。 → 占领",
+         "text": "这款手机以其独特的设计风格迅速 ______ 了很大一块市场。 → 占领 (chiếm lĩnh)",
          "rows": []
         },
         {
@@ -30305,19 +30305,19 @@
         {
          "id": "business-chinese-tm3-lesson-08-section-12-block-008",
          "type": "paragraph",
-         "text": "我们公司正以国内市场为中心，______ 开拓全球市场。 → 逐步",
+         "text": "我们公司正以国内市场为中心，______ 开拓全球市场。 → 逐步 (từng bước)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-12-block-009",
          "type": "paragraph",
-         "text": "房价实在太高了，______ 会跌下来的。 → 迟早",
+         "text": "房价实在太高了，______ 会跌下来的。 → 迟早 (sớm muộn)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-12-block-010",
          "type": "paragraph",
-         "text": "三款新手机将在下个月 ______ 在市场推出。 → 同时",
+         "text": "三款新手机将在下个月 ______ 在市场推出。 → 同时 (đồng thời, cùng lúc)",
          "rows": []
         },
         {
@@ -30735,7 +30735,7 @@
         {
          "id": "business-chinese-tm3-lesson-08-section-17-block-009",
          "type": "paragraph",
-         "text": "这所高校毕业生的就业 ______ 达到90%。 A. 数  B. 率  C. 量  D. 人 → B. 率",
+         "text": "这所高校毕业生的就业 ______ 达到90%。 A. 数  B. 率  C. 量  D. 人 → B. 率 (tỉ lệ)",
          "rows": []
         },
         {
@@ -30747,19 +30747,19 @@
         {
          "id": "business-chinese-tm3-lesson-08-section-17-block-011",
          "type": "paragraph",
-         "text": "女性消费者 ______ 喜欢购买打折商品。 A. 而且  B. 甚至  C. 尤其  D. 然而 → C. 尤其",
+         "text": "女性消费者 ______ 喜欢购买打折商品。 A. 而且  B. 甚至  C. 尤其  D. 然而 → C. 尤其 (nhất là)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-17-block-012",
          "type": "paragraph",
-         "text": "我没有买到火车票，______ 就只好坐飞机去了。 A. 而且  B. 于是  C. 否则  D. 但是 → B. 于是",
+         "text": "我没有买到火车票，______ 就只好坐飞机去了。 A. 而且  B. 于是  C. 否则  D. 但是 → B. 于是 (thế là, vậy là)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-17-block-013",
          "type": "paragraph",
-         "text": "因为展览会没有特色，大家都 ______ 离开了会场。 A. 纷纷  B. 更加  C. 逐步  D. 于是 → A. 纷纷",
+         "text": "因为展览会没有特色，大家都 ______ 离开了会场。 A. 纷纷  B. 更加  C. 逐步  D. 于是 → A. 纷纷 (dồn dập, ồ ạt)",
          "rows": []
         },
         {
@@ -30777,7 +30777,7 @@
         {
          "id": "business-chinese-tm3-lesson-08-section-17-block-016",
          "type": "paragraph",
-         "text": "我们公司将于下周一 ______ 最新研发的产品。 → 发布",
+         "text": "我们公司将于下周一 ______ 最新研发的产品。 → 发布 (đưa ra, phát, đăng)",
          "rows": []
         },
         {
@@ -31803,7 +31803,7 @@
         {
          "id": "business-chinese-tm3-lesson-09-section-12-block-003",
          "type": "paragraph",
-         "text": "为使员工尽快 ______ 团队，公司举行了员工培训会。 → 融入",
+         "text": "为使员工尽快 ______ 团队，公司举行了员工培训会。 → 融入 (hòa nhập)",
          "rows": []
         },
         {
@@ -31821,7 +31821,7 @@
         {
          "id": "business-chinese-tm3-lesson-09-section-12-block-006",
          "type": "paragraph",
-         "text": "不少销售员为了提高销量往往 ______，这造成了不好的影响。 → 言过其实",
+         "text": "不少销售员为了提高销量往往 ______，这造成了不好的影响。 → 言过其实 (nói quá sự thật)",
          "rows": []
         },
         {
@@ -31845,19 +31845,19 @@
         {
          "id": "business-chinese-tm3-lesson-09-section-12-block-010",
          "type": "paragraph",
-         "text": "很多公司表示将积极 ______ 此次投标。 → 参与",
+         "text": "很多公司表示将积极 ______ 此次投标。 → 参与 (tham gia)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-12-block-011",
          "type": "paragraph",
-         "text": "安装了GPS，______ 都可以知道车在哪里。 → 随时随地",
+         "text": "安装了GPS，______ 都可以知道车在哪里。 → 随时随地 (bất cứ lúc nào bất cứ nơi đâu)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-12-block-012",
          "type": "paragraph",
-         "text": "我们公司经营理念的第一条就是 ______，这关系到公司的声誉。 → 诚信",
+         "text": "我们公司经营理念的第一条就是 ______，这关系到公司的声誉。 → 诚信 (trung thực, thành tín)",
          "rows": []
         },
         {
@@ -32303,7 +32303,7 @@
         {
          "id": "business-chinese-tm3-lesson-09-section-17-block-018",
          "type": "paragraph",
-         "text": "这款手机深受消费者欢迎，改变了亏损的 ______。 → 局面",
+         "text": "这款手机深受消费者欢迎，改变了亏损的 ______。 → 局面 (tình hình)",
          "rows": []
         },
         {
@@ -32315,13 +32315,13 @@
         {
          "id": "business-chinese-tm3-lesson-09-section-17-block-020",
          "type": "paragraph",
-         "text": "中国发生了 ______ 巨大的变化，这与改革开放政策有着很大的关系。 → 如此",
+         "text": "中国发生了 ______ 巨大的变化，这与改革开放政策有着很大的关系。 → 如此 (như vậy)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-17-block-021",
          "type": "paragraph",
-         "text": "房地产市场具有典型的季节性 ______。 → 特征",
+         "text": "房地产市场具有典型的季节性 ______。 → 特征 (đặc điểm)",
          "rows": []
         },
         {
@@ -33419,25 +33419,25 @@
         {
          "id": "business-chinese-tm3-lesson-10-section-12-block-005",
          "type": "paragraph",
-         "text": "空调要经常维护，特别是 ______ 清洁。 → 保持",
+         "text": "空调要经常维护，特别是 ______ 清洁。 → 保持 (giữ gìn, duy trì)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-12-block-006",
          "type": "paragraph",
-         "text": "办公室经过重新装修以后，变得 ______ 了。 → 焕然一新",
+         "text": "办公室经过重新装修以后，变得 ______ 了。 → 焕然一新 (thay đổi hoàn toàn mới, như mới)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-12-block-007",
          "type": "paragraph",
-         "text": "因为天气原因，我们在路上 ______ 了很长时间。 → 耽误",
+         "text": "因为天气原因，我们在路上 ______ 了很长时间。 → 耽误 (trì hoãn, làm chậm trễ)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-12-block-008",
          "type": "paragraph",
-         "text": "他今天特意 ______ 道歉。 → 登门",
+         "text": "他今天特意 ______ 道歉。 → 登门 (đến tận nhà)",
          "rows": []
         },
         {
@@ -33449,19 +33449,19 @@
         {
          "id": "business-chinese-tm3-lesson-10-section-12-block-010",
          "type": "paragraph",
-         "text": "听到要马上赶到客户家去维修，他虽然 ______，但还是马上答应了。 → 面露难色",
+         "text": "听到要马上赶到客户家去维修，他虽然 ______，但还是马上答应了。 → 面露难色 (vẻ mặt khó xử)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-12-block-011",
          "type": "paragraph",
-         "text": "任务完成之后，还要请专家来进行 ______。 → 验收",
+         "text": "任务完成之后，还要请专家来进行 ______。 → 验收 (kiểm tra nghiệm thu)",
          "rows": []
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-12-block-012",
          "type": "paragraph",
-         "text": "你们的售后服务非常周到，我们一家都很 ______。 → 满意",
+         "text": "你们的售后服务非常周到，我们一家都很 ______。 → 满意 (hài lòng, vừa ý)",
          "rows": []
         },
         {
@@ -33507,7 +33507,7 @@
         {
          "id": "business-chinese-tm3-lesson-10-section-12-block-018",
          "type": "paragraph",
-         "text": "公司采取了措施，______ 没有效果。 → 然而",
+         "text": "公司采取了措施，______ 没有效果。 → 然而 (thế nhưng, tuy nhiên)",
          "rows": []
         },
         {

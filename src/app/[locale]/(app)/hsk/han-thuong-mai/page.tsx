@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { BusinessChineseStudyWorkspace } from "@/features/hanzihome/components/business-chinese/BusinessChineseStudyWorkspace";
@@ -9,6 +11,11 @@ import {
 
 // Book 2 (tm2) is hidden from display upon request; only Book 3 (tm3) is visible in the active workspace.
 const visibleBusinessChineseBookKeys: readonly TextbookLesson["bookKey"][] = ["tm3"];
+
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Shell.navigation.items");
+ return { title: t("businessChinese") };
+}
 
 export default async function BusinessChinesePage({
  searchParams,
