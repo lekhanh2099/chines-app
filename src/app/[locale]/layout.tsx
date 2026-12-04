@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -33,7 +33,10 @@ import { PwaServiceWorkerRetirement } from "@/components/layout/runtime/PwaServi
 import { AutoSyncReconnectBridge } from "@/features/hanzihome/components/layout/AutoSyncReconnectBridge";
 import { PinyinSelectionBridge } from "@/features/reader/components/PinyinSelectionBridge";
 
-const accountArtwork = readFileSync(join(process.cwd(), "public", "zhuo-account.svg"), "utf8");
+const accountArtworkPath = join(process.cwd(), "public", "zhuo-account.svg");
+const accountArtwork = existsSync(accountArtworkPath)
+ ? readFileSync(accountArtworkPath, "utf8")
+ : null;
 
 const themeBootstrapScript = `(function(){try{var modes=${JSON.stringify(ThemeModeSchema.options)};var palettes=${JSON.stringify(ThemePaletteSchema.options)};var uiStyles=${JSON.stringify(UiStyleSchema.options)};var mode=localStorage.getItem(${JSON.stringify(THEME_MODE_STORAGE_KEY)});var palette=localStorage.getItem(${JSON.stringify(THEME_PALETTE_STORAGE_KEY)});var uiStyle=localStorage.getItem(${JSON.stringify(UI_STYLE_STORAGE_KEY)});if(!modes.includes(mode))mode=${JSON.stringify(DEFAULT_THEME_MODE)};if(!palettes.includes(palette))palette=${JSON.stringify(DEFAULT_THEME_PALETTE)};if(!uiStyles.includes(uiStyle))uiStyle=${JSON.stringify(DEFAULT_UI_STYLE)};var theme=mode==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):mode;var root=document.documentElement;root.setAttribute("data-theme",theme);root.setAttribute("data-theme-mode",mode);root.setAttribute("data-palette",palette);root.setAttribute("data-ui-style",uiStyle);root.classList.toggle("dark",theme==="dark")}catch{}})()`;
 
@@ -103,17 +106,19 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       </symbol>
      </defs>
     </svg>
-    <dialog
-     id="zhuo-account-transition"
-     className="account-transition"
-     closedby="none"
-     aria-label={tAuth("transitionPending")}
-    >
-     <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: accountArtwork }} />
-     <Typography as="p" role="status" className="sr-only">
-      {tAuth("transitionPending")}
-     </Typography>
-    </dialog>
+    {accountArtwork ? (
+     <dialog
+      id="zhuo-account-transition"
+      className="account-transition"
+      closedby="none"
+      aria-label={tAuth("transitionPending")}
+     >
+      <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: accountArtwork }} />
+      <Typography as="p" role="status" className="sr-only">
+       {tAuth("transitionPending")}
+      </Typography>
+     </dialog>
+    ) : null}
     <NextIntlClientProvider locale={locale} messages={messages}>
      <ThemeProvider>
       <TooltipProvider>
