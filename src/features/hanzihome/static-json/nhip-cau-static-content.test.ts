@@ -26,21 +26,21 @@ const expectedVocabularyHashes = [
 ];
 
 const expectedSectionHashes = [
- "23dd65b2ea452a56153a4930d1e239815ff183c266cc9ea8215d287404026416",
+ "e4fb585068bf6e9bc10b28a1dab870e2bfc2a94a050ce71946ee47fc2f046db2",
  "19731682ac3b4562aa99dd5c1a22dc470935b6ab50682baab6c3da4647d89ef4",
  "68acc8ce974af8bcef3c30110650e9b69f9d0dc98ce0ec6a1210776f060d1569",
- "33737b7cfb9a96733a4a807636b83aefced5deddce7bec5fb61b08fcf57cc740",
+ "64149826d2c94e68ebd6487015ebb10576a725271d255a914851ed6bd4940ef7",
  "ff529695add9b4f5605f4f51827b8d954a96a7769cf7ab91dd154a5b6528325c",
- "586bdae1b40a125ad65ae49b7aff58a24757cfe0381aec9efc0aab48e2458d0c",
+ "056613bb6c9d2ef0612a236adf5d63f926a21ef6dc2c95b868f2eb81c8f4de28",
  "5ce5f3ad2bc9b91557ab486c2c55763d4ad556233b6a1265748c7d951264631f",
  "3e1794aa728c125d2ce543d1baa7ecd35965548e7820968738c5fd3734e4108c",
  "8ccbb888544ee5286594a9c23053010cb53406b83afd39eb98dd9c1e41e4046c",
- "bd2c51bda0e3a18352cf3776ec3a9875e34e581b26dc72a6888713952fde1bbe",
- "a7167714bab49b3e69b23da26ababed5fa0e08e14263a287aa23a4cc25c3b860",
- "9fa87bc5be926fe5f9aeac5198b1225f6b645b178a5a50f9867447613961af60",
- "b655489090115b19d9f2813446ecb3182d2caae43c1e848aa4e51e946b4e5922",
- "327030f48ed753a4ad4c2029d122127848d1a29ce5d3cb315ad525a0971bb0f6",
- "d3e9de2a93a1869d9a540d832a9adc1977867ab4ec3a733075def5a245728eb2",
+ "f58d70f3f4a033f0b6fbae01c8117f2241ce8e2ae8c4062d823cbde8e3df0dd1",
+ "efb89733c525ec6ced1459080dee13b16c0809ef68869a77d3e367f5985ae703",
+ "b835fcafd9c40f0ce158a5a682ba86430bf7b4441c1a4ef05a36519d6b69d827",
+ "cffe8bd13e424172d228706a825cb87c566867a30b6f07c96f5d90d38767e595",
+ "113b11966fa9bacd6fa8047d27487ed5e616ba4e8bd37c9850857d6bbcf2db92",
+ "840f25bf660f600c468b7d8431a7fba20f9ca9f3db772321c4e1e06a29bcd696",
 ];
 
 const lessons = Array.from({ length: 15 }, (_, index) => {
@@ -262,6 +262,14 @@ describe("Nhịp cầu static content", () => {
     if (!practice) throw new Error(`Missing practice section for lesson ${lesson.number}.`);
     const { pairedAnswers, consumedAnswerBlockIds } = pairPracticeBlankAnswers(practice.blocks);
     expect(pairedAnswers.get(`${practice.id}-pdf-fill-1`)).toBeTruthy();
+    if (lesson.number === 11) {
+     expect(pairedAnswers.get(`${practice.id}-pdf-fill-1`)).toBe(
+      "还没有经过检验 (Những sản phẩm này vẫn chưa qua kiểm nghiệm nên chưa thể đưa ra thị trường.)",
+     );
+     expect(pairedAnswers.get(`${practice.id}-pdf-fill-2`)).toBe(
+      "还需要进一步检验 (Lý thuyết của bạn có đúng hay không vẫn cần được kiểm nghiệm thêm.)",
+     );
+    }
     expect(consumedAnswerBlockIds.has(`${practice.id}-pdf-fill-answers`)).toBe(true);
     return pairedAnswers.size;
    }),
