@@ -2,13 +2,13 @@
  "header": {
   "eyebrow": "今日阅读",
   "title": "每日中文阅读",
-  "description": "HanziHome 中已经审核并保存的每日阅读资料库。",
+  "description": "已经审核并保存的每日阅读资料库。",
   "settings": "阅读设置",
   "openSample": "打开示例"
  },
  "empty": {
   "title": "还没有已收集的阅读",
-  "description": "HanziHome 目前只显示已经打包并审核的阅读内容。"
+  "description": "资料库只显示已经审核的阅读内容。"
  },
  "sample": {
   "eyebrow": "离线示例",
@@ -108,7 +108,7 @@
  },
  "settings": {
   "title": "Daily Reading",
-  "description": "配置 HanziHome 如何寻找来源文章以及是否补充 AI 学习辅助。状态、资料库和任务历史统一放在 Daily Reading 页面。",
+  "description": "配置应用如何寻找来源文章以及是否补充 AI 学习辅助。状态、资料库和任务历史统一放在 Daily Reading 页面。",
   "tabs": {
    "overview": "总览",
    "pipeline": "进度",
@@ -196,7 +196,7 @@
   },
   "capture": {
    "title": "来源文章",
-   "description": "选择 HanziHome 何时、按什么条件寻找文章。文章一旦保存就视为成功，即使 AI 学习辅助尚未完成。",
+   "description": "选择应用寻找文章的时间和条件。文章一旦保存就视为成功，即使 AI 学习辅助尚未完成。",
    "autoTitle": "每天自动寻找一篇文章",
    "autoDescription": "到达设定时间后应用会寻找新文章；如果当时应用未打开，则会在下次打开时补跑。",
    "timeLabel": "寻找文章时间",

@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { AuthApiError } from "@supabase/supabase-js";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useAppForm } from "@/components/tanstack-form/hooks/form";
 import { appLocales, defaultAppLocale } from "@/i18n/config";
@@ -31,6 +31,10 @@ vi.mock("@/components/tanstack-form/hooks/form", async (importOriginal) => {
 describe("LoginPage session admission", () => {
  beforeEach(() => {
   vi.clearAllMocks();
+ });
+
+ afterEach(() => {
+  vi.unstubAllGlobals();
  });
 
  it.each(appLocales)(
@@ -64,6 +68,47 @@ describe("LoginPage session admission", () => {
    expect(toast.success).not.toHaveBeenCalled();
   },
  );
+ it("finishes the account artwork before following the existing safe return path", async () => {
+  const locale = defaultAppLocale;
+  const messages = await loadAppMessages(locale);
+  renderToStaticMarkup(
+   <NextIntlClientProvider locale={locale} messages={messages}>
+    <LoginPage />
+   </NextIntlClientProvider>,
+  );
+  const result = vi.mocked(useAppForm).mock.results[0];
+  if (!result || result.type !== "return") throw new Error("Login form was not rendered");
+  const form = result.value;
+  const { promise, resolve } = Promise.withResolvers<void>();
+  const dialog = {
+   open: false,
+   showModal() {
+    this.open = true;
+   },
+   getAnimations: vi.fn(() => [{ finished: promise }]),
+  };
+  const replace = vi.fn();
+  vi.stubGlobal("document", { querySelector: () => dialog });
+  vi.stubGlobal("window", {
+   matchMedia: () => ({ matches: false }),
+   location: { href: "https://example.test/login?next=%2Fnotes", replace },
+  });
+  signInWithPassword.mockResolvedValue({ error: null });
+
+  const submission = form.options.onSubmit?.({
+   value: { email: "reader@example.test", password: "Example-password-123!", confirmPassword: "" },
+   formApi: form,
+   meta: undefined,
+  });
+  await vi.waitFor(() => expect(dialog.getAnimations).toHaveBeenCalledWith({ subtree: true }));
+  expect(dialog.open).toBe(true);
+  expect(replace).not.toHaveBeenCalled();
+
+  resolve();
+  await submission;
+  expect(replace).toHaveBeenCalledOnce();
+  expect(replace).toHaveBeenCalledWith("/vi/notes");
+ });
 });
 
 it.each(appLocales)(

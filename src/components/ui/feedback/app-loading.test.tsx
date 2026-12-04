@@ -4,15 +4,15 @@ import { describe, expect, it } from "vitest";
 import { AppLoading } from "./app-loading";
 
 describe("AppLoading", () => {
- it("renders the Tianzigé brush mark and accessible status attributes by default", () => {
+ it("renders the twelve-stroke brush mark and accessible status attributes by default", () => {
   const markup = renderToStaticMarkup(<AppLoading />);
 
   expect(markup).toContain('data-slot="app-loading"');
   expect(markup).toContain('role="status"');
   expect(markup).toContain('aria-busy="true"');
   expect(markup).toContain('aria-label="Đang tải…"');
-  expect(markup).toContain("app-loading-s1");
-  expect(markup).toContain("app-loading-seal");
+  expect(markup.match(/data-stroke="[0-9]+"/g)).toHaveLength(12);
+  expect(markup.match(/mask="url\(#.*?-stroke-[0-9]+\)"/g)).toHaveLength(12);
  });
 
  it("renders visible label and matching aria-label when label is supplied", () => {

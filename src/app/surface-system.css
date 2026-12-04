@@ -43,6 +43,16 @@
  background: var(--theme-shell-canvas);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+ [data-ui-style="tactile"] .nova-shell-sidebar {
+  transition: width 200ms ease-out;
+ }
+
+ [data-sidebar-toggle] svg {
+  transition: rotate 200ms ease-out;
+ }
+}
+
 [data-ui-style="tactile"] .app-active-item:not(:focus-visible) {
  border-color: oklch(0 0 0 / 0);
 }

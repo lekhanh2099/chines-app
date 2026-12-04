@@ -1,6 +1,7 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
+import { ZhuoWriting } from "@/components/layout/navigation/brand-glyph";
 import { Typography } from "@/components/ui/display/typography";
 import { cn } from "@/lib/utils";
 
@@ -41,75 +42,6 @@ type AppLoadingProps = React.ComponentProps<"div"> &
   label?: string;
  };
 
-function TianzigeMark({ className }: { className?: string }) {
- return (
-  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className={className}>
-   <rect
-    x="4"
-    y="4"
-    width="56"
-    height="56"
-    rx="12"
-    stroke="currentColor"
-    strokeOpacity={0.22}
-    strokeWidth={1.5}
-    fill="currentColor"
-    fillOpacity={0.035}
-   />
-   <line
-    x1="32"
-    y1="7"
-    x2="32"
-    y2="57"
-    stroke="currentColor"
-    strokeOpacity={0.14}
-    strokeWidth={1}
-    strokeDasharray="2.5 3"
-   />
-   <line
-    x1="7"
-    y1="32"
-    x2="57"
-    y2="32"
-    stroke="currentColor"
-    strokeOpacity={0.14}
-    strokeWidth={1}
-    strokeDasharray="2.5 3"
-   />
-   <path
-    className="app-loading-s1"
-    d="M29.5 14.5 C31.2 16.4 33 18.2 34.4 20.2"
-    stroke="currentColor"
-    strokeWidth={3.6}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-   />
-   <path
-    className="app-loading-s2"
-    d="M16.5 24.5 Q32 23.2 47.5 23.8"
-    stroke="currentColor"
-    strokeWidth={3.4}
-    strokeLinecap="round"
-   />
-   <path
-    className="app-loading-s3"
-    d="M41.5 24.8 C38.8 36 31.2 44.6 17.5 50.2"
-    stroke="currentColor"
-    strokeWidth={3.4}
-    strokeLinecap="round"
-   />
-   <path
-    className="app-loading-s4"
-    d="M23.5 28.5 C28.5 37.5 36.2 44.5 47.5 49.8"
-    stroke="currentColor"
-    strokeWidth={3.5}
-    strokeLinecap="round"
-   />
-   <circle className="app-loading-seal text-danger" cx="52" cy="52" r="2.6" fill="currentColor" />
-  </svg>
- );
-}
-
 function AppLoading({
  className,
  variant = "section",
@@ -129,7 +61,7 @@ function AppLoading({
    className={cn(appLoadingVariants({ variant, surface }), className)}
    {...props}
   >
-   <TianzigeMark className={markSizeVariants({ variant })} />
+   <ZhuoWriting className={markSizeVariants({ variant })} />
    {label ? (
     <Typography
      as="span"

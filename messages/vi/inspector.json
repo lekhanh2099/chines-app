@@ -1,6 +1,6 @@
 {
  "title": "Tra theo ngữ cảnh",
- "description": "Tra cứu bằng dictionary HanziHome và kiểm tra cách đọc theo ngữ cảnh.",
+ "description": "Tra từ điển và kiểm tra cách đọc theo ngữ cảnh.",
  "fields": {
   "term": "Từ hoặc Hán tự",
   "context": "Câu ngữ cảnh (không bắt buộc)",

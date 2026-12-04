@@ -12,7 +12,6 @@ import { readingFocusStore } from "@/stores/shell/reading-focus-store";
 import { sidebarStore } from "@/stores/shell/sidebar-store";
 
 import { AppLogoMark } from "./AppLogoMark";
-import { GlyphHPlain, GlyphHRoof } from "./brand-glyph";
 import { BrandWordmark } from "./BrandWordmark";
 import { filterNavigationGroupsForContentCapability, navigationItems } from "./navigation-config";
 import { MobileBottomNavigation, shouldBlockActiveNavigation, Sidebar } from "./Sidebar";
@@ -106,8 +105,8 @@ describe("Sidebar translations", () => {
 
    expect(markup).toContain(personalGroup);
    expect(markup).toContain(moreCluster);
-   expect(markup).toContain('viewBox="-2 0 40 40"');
-   expect(markup).toContain('aria-label="HanziHome"');
+   expect(markup).toContain('src="/zhuo-app.svg"');
+   expect(markup).toContain(`aria-label="${messages.Shell.navigation.items.home}"`);
    expect(markup).not.toContain('class="brand-mark');
    expect(markup).toContain('id="sidebar-section-textbooks"');
    expect(markup).toContain(messages.Shell.navigation.sections.textbooks);
@@ -196,9 +195,9 @@ describe("Sidebar translations", () => {
    </NextIntlClientProvider>,
   );
 
-  expect(markup).toContain('href="/" aria-label="HanziHome"');
-  expect(markup).toContain('class="size-10 rounded-xl flex');
-  expect(markup).not.toContain('viewBox="-2 0 40 40"');
+  expect(markup).toContain(`href="/" aria-label="${messages.Shell.navigation.items.home}"`);
+  expect(markup).toContain('src="/zhuo-app.svg"');
+  expect(markup).not.toContain('src="/favicon.svg"');
   expect(markup).not.toContain(">LK</div>");
   expect(markup).toContain(
    `aria-label="Mở ${messages.Shell.navigation.sidebarLabel.toLowerCase()}"`,
@@ -449,14 +448,14 @@ describe("Sidebar translations", () => {
  });
 });
 
-describe("Sidebar tactile dual-rail mode", () => {
+describe("Tactile sidebar", () => {
  afterEach(() => {
   vi.restoreAllMocks();
   sidebarStore.actions.setCollapsed(false);
   currentPathname = "/reader";
  });
 
- it.each([false, true])("keeps one current route with collapsed = %s", async (collapsed) => {
+ it.each([false, true])("renders one navigation rail with collapsed = %s", async (collapsed) => {
   currentPathname = "/notes";
   sidebarStore.actions.setCollapsed(collapsed);
   const readTheme = themeProvider.useTheme;
@@ -474,9 +473,24 @@ describe("Sidebar tactile dual-rail mode", () => {
    </NextIntlClientProvider>,
   );
 
-  expect(markup).toContain(`aria-label="${messages.Shell.navigation.aria.dock}"`);
-  expect(markup).toMatch(/<a(?=[^>]*href="\/")(?=[^>]*aria-label="HanziHome")/);
+  expect(markup.includes(`aria-label="${messages.Shell.navigation.aria.dock}"`)).toBe(collapsed);
+  expect(markup.includes(`aria-label="${messages.Shell.navigation.aria.main}"`)).toBe(!collapsed);
+  const homeLinks = markup.match(/<a(?=[^>]*href="\/")[^>]*>[\s\S]*?<\/a>/g) ?? [];
+  expect(homeLinks).toHaveLength(1);
+  expect(homeLinks[0]).toContain(`aria-label="${messages.Shell.navigation.items.home}"`);
+  expect(homeLinks[0]).toContain('src="/zhuo-app.svg"');
+  expect(markup.match(/src="\/zhuo-app\.svg"/g)).toHaveLength(1);
+  const toggleLabel = collapsed
+   ? messages.Shell.navigation.expandContext
+   : messages.Shell.navigation.collapseContext;
+  expect(markup.split(`aria-label="${toggleLabel}"`)).toHaveLength(2);
+  expect(markup).not.toContain(`aria-label="Thu gọn ${messages.Shell.navigation.sidebarLabel}"`);
   expect(markup).toContain('href="/settings?section=app"');
+  expect(markup.match(/href="\/notes"/g)).toHaveLength(1);
+  expect(markup.includes('id="sidebar-section-learning-more"')).toBe(!collapsed);
+  expect(markup.match(/data-sidebar-toggle=/g)).toHaveLength(1);
+  expect(markup.includes(`>${messages.Shell.navigation.items.notes}</span>`)).toBe(!collapsed);
+  expect(markup.includes(`>${messages.Shell.navigation.items.settings}</span>`)).toBe(!collapsed);
   expect(markup).not.toContain("transition-all");
   expect(markup.includes('id="app-context-sidebar"')).toBe(!collapsed);
   const current = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
@@ -490,44 +504,37 @@ describe("Sidebar tactile dual-rail mode", () => {
  });
 });
 
-describe("HanziHome brand", () => {
- it("gives the wordmark a named home link with the two specified glyphs", () => {
-  const markup = renderToStaticMarkup(<BrandWordmark />);
+describe("琢 brand", () => {
+ it("renders a home link named for its destination", async () => {
+  const messages = await loadAppMessages("vi");
+  const markup = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <BrandWordmark />
+   </NextIntlClientProvider>,
+  );
 
   expect(markup).toContain('href="/"');
-  expect(markup).toContain('aria-label="HanziHome"');
-  expect(markup.match(/class="brand-roof"/g)).toHaveLength(1);
-  expect(markup.match(/class="brand-bar"/g)).toHaveLength(2);
-  expect(markup).toContain("anzi");
-  expect(markup).toContain("ome");
+  expect(markup).toContain(`aria-label="${messages.Shell.navigation.items.home}"`);
+  expect(markup).not.toContain("HanziHome");
  });
 
  it.each([<BrandWordmark key="wordmark" />, <AppLogoMark key="mark" />])(
-  "renders theme-driven inline strokes without a static image or hardcoded colors",
-  (brand) => {
-   const markup = renderToStaticMarkup(brand);
+  "renders the detailed transparent artwork rather than the browser-tab icon",
+  async (brand) => {
+   const messages = await loadAppMessages("vi");
+   const markup = renderToStaticMarkup(
+    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     {brand}
+    </NextIntlClientProvider>,
+   );
 
-   expect(markup).toContain("<svg");
-   expect(markup).toContain('stroke="var(--theme-accent, var(--accent))"');
-   expect(markup).not.toContain("<img");
-   expect(markup).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+   expect(markup).toContain('src="/zhuo-app.svg"');
+   expect(markup).toContain('flood-color="var(--theme-primary)"');
+   expect(markup).toContain("filter:url(#zhuo-palette-");
+   expect(markup).not.toContain("bg-primary");
+   expect(markup).not.toContain("/favicon.svg");
   },
  );
-
- it("preserves the approved geometry, theme strokes and caller classes for both glyphs", () => {
-  const plain = renderToStaticMarkup(<GlyphHPlain className="sample" />);
-  const roof = renderToStaticMarkup(<GlyphHRoof className="sample" />);
-
-  expect(plain).toContain('viewBox="-2 0 40 40"');
-  expect(plain).toContain('class="sample"');
-  expect(plain).not.toContain("brand-roof");
-  expect(roof).toContain('viewBox="-4 -18 44 58"');
-  expect(roof).toContain('d="M-0.5 -4.5 L18 -15.5 L36.5 -4.5"');
-  expect(roof).toContain('stroke="var(--theme-primary, var(--primary))"');
-  expect(roof).toContain('class="brand-roof"');
-  expect(plain).toContain('width="8.5"');
-  expect(roof).toContain('stroke-width="6.5"');
- });
 });
 
 describe("reading focus", () => {

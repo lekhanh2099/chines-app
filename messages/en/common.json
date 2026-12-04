@@ -59,7 +59,7 @@
   "courseSeriesHeading": "All textbooks",
   "courseSeriesDescription": "Choose a textbook to see its volumes and lessons.",
   "noCoursesTitle": "No curriculum available",
-  "noCoursesDescription": "Course data is not yet available in the HanziHome library.",
+  "noCoursesDescription": "Course data is not yet available in the library.",
   "collection": "Curriculum series",
   "draft": "Draft data",
   "missingAdvancedVolume": "Advanced III missing",
@@ -82,7 +82,7 @@
   "recentTitle": "Continue learning",
   "resume": "Continue",
   "loadingRecent": "Loading your recent lesson",
-  "loading": "Loading the HanziHome library",
+  "loading": "Loading the library",
   "edit": "Edit",
   "exitEdit": "Exit edit mode",
   "groups": {

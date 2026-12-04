@@ -2,13 +2,13 @@
  "header": {
   "eyebrow": "Today’s reading",
   "title": "Daily Chinese reading",
-  "description": "A library of reviewed daily readings stored in HanziHome.",
+  "description": "A library of saved, reviewed daily readings.",
   "settings": "Reading settings",
   "openSample": "Open sample"
  },
  "empty": {
   "title": "No collected readings yet",
-  "description": "HanziHome currently shows only readings that have been packaged and reviewed."
+  "description": "The library shows only readings that have been reviewed."
  },
  "sample": {
   "eyebrow": "Offline sample",
@@ -108,7 +108,7 @@
  },
  "settings": {
   "title": "Daily Reading",
-  "description": "Configure how HanziHome captures source articles and adds optional AI support. Status, library, and task history live in the Daily Reading workspace.",
+  "description": "Configure how the app finds source articles and adds optional AI support. Status, library, and task history live in the Daily Reading workspace.",
   "tabs": {
    "overview": "Overview",
    "pipeline": "Progress",
@@ -196,7 +196,7 @@
   },
   "capture": {
    "title": "Source article",
-   "description": "Choose when and what kind of article HanziHome should find. A saved article counts as complete even when AI support is not ready yet.",
+   "description": "Choose when the app looks for articles and what kinds it finds. A saved article counts as complete even when AI support is not ready yet.",
    "autoTitle": "Find one article automatically each day",
    "autoDescription": "At the selected time the app finds a new article; if the app is closed, it catches up on the next open.",
    "timeLabel": "Article capture time",

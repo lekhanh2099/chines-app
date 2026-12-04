@@ -9,7 +9,7 @@
   "title": "继续学习",
   "description": "继续你已经开始的课程。",
   "recentLesson": "最近学习",
-  "startHanziHome": "开始使用 HanziHome",
+  "startHanziHome": "开始学习",
   "lesson": "第 {number} 课：{title}",
   "unavailable": "目前没有可用课程。",
   "resume": "继续学习",

@@ -695,48 +695,6 @@ body {
 }
 
 /* Brand animations */
-.brand-roof {
- transform-box: fill-box;
- transform-origin: 50% 100%;
- transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.brand-bar {
- stroke-dasharray: 26;
- stroke-dashoffset: 0;
- transition: stroke-dashoffset 0.4s ease;
-}
-
-.group\/brand:hover .brand-roof {
- transform: translateY(-3px);
-}
-
-.group\/brand:hover .brand-bar {
- animation: brand-bar-write 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.group\/brand:active .brand-roof {
- transform: translateY(1.5px) scaleX(1.03);
- transition-duration: 0.08s;
-}
-
-@keyframes brand-bar-write {
- from {
-  stroke-dashoffset: 26;
- }
- to {
-  stroke-dashoffset: 0;
- }
-}
-
-@media (prefers-reduced-motion: reduce) {
- .brand-roof,
- .brand-bar {
-  animation: none !important;
-  transition: none !important;
-  transform: none !important;
- }
-}
 
 .app-gradient-hero {
  position: relative;
@@ -2681,94 +2639,321 @@ html[data-pinyin-selection="true"] rt[data-pinyin-selectable] {
  cursor: text;
 }
 
-/* Unified AppLoading — Tianzigé (田字格) brush-writing animation for 文 */
-@keyframes app-loading-stroke-1 {
+/* The brush paths fade together after their individual writing animations. */
+
+.physical-ink {
+ animation: brush-fade var(--brush-cycle, 3.6s) linear infinite;
+}
+@keyframes brush-fade {
  0%,
- 6% {
-  stroke-dashoffset: 24;
-  opacity: 0.24;
- }
- 18%,
- 74% {
-  stroke-dashoffset: 0;
+ 94% {
   opacity: 1;
  }
- 90%,
  100% {
-  stroke-dashoffset: 0;
-  opacity: 0.18;
- }
-}
-
-@keyframes app-loading-stroke-2 {
- 0%,
- 18% {
-  stroke-dashoffset: 56;
-  opacity: 0.2;
- }
- 34%,
- 74% {
-  stroke-dashoffset: 0;
-  opacity: 1;
- }
- 90%,
- 100% {
-  stroke-dashoffset: 0;
-  opacity: 0.18;
- }
-}
-
-@keyframes app-loading-stroke-3 {
- 0%,
- 34% {
-  stroke-dashoffset: 68;
-  opacity: 0.2;
- }
- 52%,
- 74% {
-  stroke-dashoffset: 0;
-  opacity: 1;
- }
- 90%,
- 100% {
-  stroke-dashoffset: 0;
-  opacity: 0.18;
- }
-}
-
-@keyframes app-loading-stroke-4 {
- 0%,
- 50% {
-  stroke-dashoffset: 68;
-  opacity: 0.2;
- }
- 68%,
- 74% {
-  stroke-dashoffset: 0;
-  opacity: 1;
- }
- 90%,
- 100% {
-  stroke-dashoffset: 0;
-  opacity: 0.18;
- }
-}
-
-@keyframes app-loading-seal {
- 0%,
- 62% {
-  transform: scale(0.4);
   opacity: 0;
  }
- 74%,
- 84% {
+}
+@media (prefers-reduced-motion: reduce) {
+ .physical-ink {
+  animation: none;
+ }
+}
+
+.brush-nib {
+ fill: none;
+ stroke: white;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ stroke-dasharray: 1 1;
+ animation-duration: var(--brush-cycle, 3.6s);
+ animation-delay: var(--brush-offset, 0s);
+ animation-timing-function: linear;
+ animation-fill-mode: both;
+ animation-iteration-count: var(--brush-iterations, infinite);
+}
+.brush-ink {
+ fill: currentColor;
+ fill-opacity: 0.965;
+}
+.brush-bevel,
+.brush-polished-edge {
+ fill: none;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ stroke-dasharray: 1 1;
+ animation: brush-shine var(--brush-cycle, 3.6s) linear var(--brush-offset, 0s)
+  var(--brush-iterations, infinite) both;
+}
+.brush-bevel {
+ stroke: var(--theme-accent);
+ stroke-width: 9;
+ opacity: 0.75;
+}
+.brush-polished-edge {
+ stroke: var(--theme-foreground);
+ stroke-width: 2.6;
+}
+.brush-spark {
+ fill: var(--theme-foreground);
+ transform-box: fill-box;
+ transform-origin: center;
+ animation: brush-flash var(--brush-cycle, 3.6s) ease-out var(--brush-offset, 0s)
+  var(--brush-iterations, infinite) both;
+}
+@keyframes brush-shine {
+ 0%,
+ 78% {
+  stroke-dashoffset: 1.004;
+  visibility: hidden;
+ }
+ 79% {
+  visibility: visible;
+ }
+ 87%,
+ 100% {
+  stroke-dashoffset: 0;
+  visibility: visible;
+ }
+}
+@keyframes brush-flash {
+ 0%,
+ 86% {
+  opacity: 0;
+  transform: scale(0.45);
+ }
+ 90% {
+  opacity: 1;
+  transform: scale(1.08);
+ }
+ 95%,
+ 100% {
+  opacity: 1;
   transform: scale(1);
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ .brush-nib,
+ .brush-bevel,
+ .brush-polished-edge,
+ .brush-spark {
+  animation: none;
+  stroke-dashoffset: 0;
+ }
+}
+.brush-nib-1 {
+ animation-name: brush-write-1;
+}
+@keyframes brush-write-1 {
+ 0%,
+ 1.3% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 1.48% {
   opacity: 1;
  }
- 96%,
+ 6.165%,
  100% {
-  transform: scale(0.6);
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-2 {
+ animation-name: brush-write-2;
+}
+@keyframes brush-write-2 {
+ 0%,
+ 6.385% {
+  stroke-dashoffset: 1.002;
   opacity: 0;
+ }
+ 6.565% {
+  opacity: 1;
+ }
+ 10.277%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-3 {
+ animation-name: brush-write-3;
+}
+@keyframes brush-write-3 {
+ 0%,
+ 10.497% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 10.677% {
+  opacity: 1;
+ }
+ 15.362%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-4 {
+ animation-name: brush-write-4;
+}
+@keyframes brush-write-4 {
+ 0%,
+ 15.582% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 15.762% {
+  opacity: 1;
+ }
+ 22.392%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-5 {
+ animation-name: brush-write-5;
+}
+@keyframes brush-write-5 {
+ 0%,
+ 22.612% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 22.792% {
+  opacity: 1;
+ }
+ 29.91%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-6 {
+ animation-name: brush-write-6;
+}
+@keyframes brush-write-6 {
+ 0%,
+ 30.13% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 30.31% {
+  opacity: 1;
+ }
+ 34.995%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-7 {
+ animation-name: brush-write-7;
+}
+@keyframes brush-write-7 {
+ 0%,
+ 35.215% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 35.395% {
+  opacity: 1;
+ }
+ 45.917%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-8 {
+ animation-name: brush-write-8;
+}
+@keyframes brush-write-8 {
+ 0%,
+ 46.137% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 46.317% {
+  opacity: 1;
+ }
+ 51.002%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-9 {
+ animation-name: brush-write-9;
+}
+@keyframes brush-write-9 {
+ 0%,
+ 51.222% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 51.402% {
+  opacity: 1;
+ }
+ 58.519%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-10 {
+ animation-name: brush-write-10;
+}
+@keyframes brush-write-10 {
+ 0%,
+ 58.739% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 58.919% {
+  opacity: 1;
+ }
+ 62.145%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-11 {
+ animation-name: brush-write-11;
+}
+@keyframes brush-write-11 {
+ 0%,
+ 62.365% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 62.545% {
+  opacity: 1;
+ }
+ 67.23%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
+ }
+}
+.brush-nib-12 {
+ animation-name: brush-write-12;
+}
+@keyframes brush-write-12 {
+ 0%,
+ 67.45% {
+  stroke-dashoffset: 1.002;
+  opacity: 0;
+ }
+ 67.63% {
+  opacity: 1;
+ }
+ 75.72%,
+ 100% {
+  stroke-dashoffset: 0;
+  opacity: 1;
  }
 }
 
@@ -2784,49 +2969,47 @@ html[data-pinyin-selection="true"] rt[data-pinyin-selectable] {
  }
 }
 
-.app-loading-s1 {
- stroke-dasharray: 24;
- stroke-dashoffset: 24;
- animation: app-loading-stroke-1 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
-}
-
-.app-loading-s2 {
- stroke-dasharray: 56;
- stroke-dashoffset: 56;
- animation: app-loading-stroke-2 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
-}
-
-.app-loading-s3 {
- stroke-dasharray: 68;
- stroke-dashoffset: 68;
- animation: app-loading-stroke-3 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
-}
-
-.app-loading-s4 {
- stroke-dasharray: 68;
- stroke-dashoffset: 68;
- animation: app-loading-stroke-4 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
-}
-
-.app-loading-seal {
- transform-origin: 52px 52px;
- animation: app-loading-seal 2.4s ease-in-out infinite;
-}
-
 .app-loading-bar {
  animation: app-loading-bar 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
- .app-loading-s1,
- .app-loading-s2,
- .app-loading-s3,
- .app-loading-s4,
- .app-loading-seal,
  .app-loading-bar {
   animation: none;
-  stroke-dashoffset: 0;
-  opacity: 1;
-  transform: none;
  }
+}
+
+/* The account artwork lives outside the query tree while its owner changes. */
+.account-transition {
+ inset: 0;
+ margin: auto;
+ width: min(90vw, 32rem);
+ max-width: none;
+ max-height: none;
+ padding: 0;
+ border: 0;
+ background: transparent;
+ --art-ink: var(--theme-foreground);
+ --art-ring: var(--theme-primary);
+ --art-ring-soft: var(--theme-primary-soft);
+ --art-plant: var(--theme-primary);
+ --art-plant-light: var(--theme-accent);
+ --art-line: var(--theme-foreground-muted);
+ --art-flower: var(--theme-accent);
+ --art-flare: var(--theme-primary);
+ --art-light: var(--theme-accent);
+ --art-mist: var(--theme-primary);
+ --art-cut-bevel: var(--theme-accent);
+ --art-cut-core: light-dark(var(--theme-surface), var(--theme-foreground));
+}
+
+.account-transition::backdrop {
+ background: var(--theme-background);
+}
+
+.account-transition-art {
+ display: block;
+ width: 100%;
+ height: auto;
+ max-height: 85dvh;
 }

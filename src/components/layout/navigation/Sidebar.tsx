@@ -165,7 +165,6 @@ function NavRow({
  nested = false,
  tactile = false,
  dock = false,
- current = active,
  onNavigate,
 }: {
  itemId: NavigationItemId;
@@ -174,14 +173,14 @@ function NavRow({
  nested?: boolean;
  tactile?: boolean;
  dock?: boolean;
- current?: boolean;
  onNavigate?: () => void;
 }) {
  const t = useTranslations("Shell");
  const item = navigationItems[itemId];
  const pathname = usePathname();
  const searchParams = useSearchParams();
- const Icon = item.icon;
+ const isTactileHome = tactile && itemId === "home";
+ const Icon = isTactileHome ? AppLogoMark : item.icon;
  const label = t(item.messageKey);
  const pendingHref = useSelector(navigationPendingStore, (state) => state.pendingHref);
  const isPendingThisItem = pendingHref === item.href;
@@ -202,7 +201,7 @@ function NavRow({
    size={collapsed ? "icon-sm" : onNavigate ? "menu" : nested ? "compact" : "toolbar"}
    align={collapsed ? "center" : "between"}
    asChild
-   aria-current={current ? "page" : undefined}
+   aria-current={active ? "page" : undefined}
    data-active={dock && active ? true : undefined}
    aria-busy={isPendingThisItem ? "true" : undefined}
    aria-label={label}
@@ -237,6 +236,7 @@ function NavRow({
        "shrink-0",
        nested ? "size-3.5" : "size-4",
        !dock && (active ? "text-primary" : "text-foreground-muted"),
+       isTactileHome && (collapsed ? "size-9 [color-scheme:dark]" : "size-7"),
       )}
      />
      {!collapsed ? <span className="truncate">{label}</span> : null}
@@ -558,9 +558,6 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
    <TactileSidebar
     isCollapsed={isCollapsed}
     toggleSidebar={toggleSidebar}
-    homePending={homePending}
-    onHomeClick={handleHomeClick}
-    brand={brand}
     renderDockItem={(itemId) => {
      const active =
       itemId === "settings"
@@ -573,9 +570,9 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
        key={itemId}
        itemId={itemId}
        active={active}
-       current={isCollapsed && active}
-       collapsed
-       dock
+       collapsed={isCollapsed}
+       tactile
+       dock={isCollapsed}
       />
      );
     }}
@@ -590,7 +587,7 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
    className={cn(
     "nova-shell-sidebar sticky top-0 hidden h-dvh min-h-0 shrink-0 flex-col overflow-hidden border-r border-border-subtle lg:flex tactile:invisible tactile:lg:h-full",
     isCollapsed ? "w-16" : "w-60",
-    isCollapsed ? "tactile:lg:w-14" : "tactile:lg:w-70",
+    isCollapsed ? "tactile:lg:w-14" : "tactile:lg:w-56",
    )}
   >
    <div
@@ -620,7 +617,7 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
      <div className="grid content-start justify-items-center gap-1.5">
       <Link
        href="/"
-       aria-label="HanziHome"
+       aria-label={t("navigation.items.home")}
        className={cn(
         "group/brand flex size-11 min-h-11 shrink-0 items-center justify-center rounded-lg text-text-primary",
         focusRingClassName,

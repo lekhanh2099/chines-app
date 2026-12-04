@@ -1,10 +1,16 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createTranslator } from "next-intl";
 
-import { appLocales } from "@/i18n/config";
-import { generateStaticParams, metadata } from "./layout";
+import { appLocales, type AppLocale } from "@/i18n/config";
+import { loadAppMessages } from "@/i18n/messages";
+import { generateMetadata, generateStaticParams } from "./layout";
 
+vi.mock("next-intl/server", () => ({
+ getTranslations: async ({ locale }: { locale: AppLocale }) =>
+  createTranslator({ locale, messages: await loadAppMessages(locale), namespace: "Home.page" }),
+}));
 vi.mock("@/components/layout/runtime/AppToaster", () => ({ AppToaster: vi.fn() }));
 vi.mock("@/components/layout/runtime/PwaServiceWorkerRetirement", () => ({
  PwaServiceWorkerRetirement: vi.fn(),
@@ -37,7 +43,17 @@ describe("LocaleLayout static params", () => {
   expect(generateStaticParams()).toEqual(appLocales.map((locale) => ({ locale })));
  });
 
- it("refreshes browser icon URLs when the brand asset changes", () => {
+ it.each(appLocales)("uses the localized learning home as the %s tab title", async (locale) => {
+  const metadata = await generateMetadata({ params: Promise.resolve({ locale }), children: null });
+  const messages = await loadAppMessages(locale);
+  expect(metadata.title).toBe(messages.Home.page.title);
+ });
+
+ it("refreshes browser icon URLs when the brand asset changes", async () => {
+  const metadata = await generateMetadata({
+   params: Promise.resolve({ locale: "vi" }),
+   children: null,
+  });
   const favicon = readFileSync(new URL("../../../public/favicon.svg", import.meta.url));
   const revision = createHash("sha256").update(favicon).digest("hex").slice(0, 8);
   const iconUrl = `/favicon.svg?v=${revision}`;
@@ -46,8 +62,6 @@ describe("LocaleLayout static params", () => {
    icon: [
     { url: iconUrl, type: "image/svg+xml", sizes: "any" },
     { url: "/icon/32.png", type: "image/png", sizes: "32x32" },
-    { url: "/icon/192.png", type: "image/png", sizes: "192x192" },
-    { url: "/icon/512.png", type: "image/png", sizes: "512x512" },
    ],
    shortcut: iconUrl,
    apple: { url: "/apple-icon/180.png", type: "image/png", sizes: "180x180" },
