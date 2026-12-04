@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { AppLoading } from "@/components/ui/feedback/app-loading";
@@ -29,6 +31,11 @@ async function VocabularyStore({ searchParams }: { searchParams: StoreSearchPara
    lookup={<HanziInspectorWorkspace />}
   />
  );
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Shell.navigation.items");
+ return { title: t("inspector") };
 }
 
 export default function InspectorPage({

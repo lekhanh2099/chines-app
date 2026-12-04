@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { HumanitiesTrackWorkspace } from "@/features/humanities/HumanitiesTrackWorkspace";
 import {
  getReaderDocument,
  listReaderDocuments,
 } from "@/features/reading/repositories/reading-content.repository";
+
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Humanities.track.titles");
+ return { title: t("poetry") };
+}
 
 export default async function HumanitiesPoetryPage({
  searchParams,

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound, permanentRedirect } from "next/navigation";
 
 import { HanziHomePage as HanziHomeFeaturePage } from "@/features/hanzihome/HanziHomePage";
@@ -7,6 +9,11 @@ import {
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { legacyCourseLessonHref } from "@/features/hanzihome/static-json/course-legacy-routes";
 import { isAppLocale, localizePathname } from "@/i18n/config";
+
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Shell.navigation.items");
+ return { title: t("lessons") };
+}
 
 export default async function HanziHomePage({
  params,

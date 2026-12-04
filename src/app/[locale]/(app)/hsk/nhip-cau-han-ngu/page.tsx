@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BusinessChineseStudyWorkspace } from "@/features/hanzihome/components/business-chinese/BusinessChineseStudyWorkspace";
@@ -5,6 +6,10 @@ import {
  getTextbookCatalogForBookKeys,
  getTextbookLesson,
 } from "@/features/hanzihome/static-json/business-chinese-static-content";
+
+export const metadata: Metadata = {
+ title: "Nhịp cầu Hán ngữ",
+};
 
 export default async function ChineseBridgePage({
  searchParams,

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { HskGrammarStudyWorkspace } from "@/features/hanzihome/components/grammar/HskGrammarStudyWorkspace";
@@ -7,6 +9,11 @@ import {
 } from "@/features/hanzihome/static-json/studio-static-content";
 
 const studioGrammarCourseId = "hanzihome-studio-grammar";
+
+export async function generateMetadata(): Promise<Metadata> {
+ const t = await getTranslations("Shell.navigation.items");
+ return { title: t("hskGrammar") };
+}
 
 export default async function HskGrammarPage({
  searchParams,
