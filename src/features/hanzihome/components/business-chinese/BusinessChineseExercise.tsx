@@ -5,7 +5,9 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { Input } from "@/components/ui/forms/input";
+import { TranslationText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
+import { splitTrailingTranslation } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import { BusinessChineseText, SpeakableBusinessChineseText } from "./BusinessChineseText";
 import { useLessonExerciseResults } from "./LessonExerciseResults";
@@ -38,6 +40,9 @@ export function BusinessChineseExercise({
   evaluatePracticeAnswer("", parsed),
  );
  const answerVisible = displayMode.showAnswers || revealed;
+ const answerLines = answerVisible
+  ? answer.split("\n").map((line) => splitTrailingTranslation(line))
+  : [];
  const results = useLessonExerciseResults();
  const previousCorrect = results.latestByBlock.get(block.id);
  const handleCheck = () => {
@@ -217,14 +222,23 @@ export function BusinessChineseExercise({
    ) : null}
    {answerVisible ? (
     <div className="rounded-lg bg-surface-muted/50 px-2 py-1.5">
-     <SpeakableBusinessChineseText
-      pronunciationId={`${block.id}:answer`}
-      text={answer}
-      displayMode={displayMode}
-      compactHanzi
-      learnerContent
-      variant="body"
-     />
+     {answerLines.map(({ source, translation }, index) => (
+      <div key={`${block.id}:answer:${index}`}>
+       <SpeakableBusinessChineseText
+        pronunciationId={index === 0 ? `${block.id}:answer` : `${block.id}:answer:${index}`}
+        text={source}
+        displayMode={displayMode}
+        compactHanzi
+        learnerContent
+        variant="body"
+       />
+       {translation && displayMode.showMeaning ? (
+        <TranslationText variant="body" tone="muted" weight="medium" leading="relaxed">
+         {translation}
+        </TranslationText>
+       ) : null}
+      </div>
+     ))}
     </div>
    ) : null}
   </article>

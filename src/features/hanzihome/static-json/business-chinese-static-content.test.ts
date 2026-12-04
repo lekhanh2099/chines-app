@@ -10,39 +10,39 @@ import {
 const expectedSectionHashes = [
  [
   "business-chinese-tm2-lesson-01",
-  "4adca041633f693a1faa059291cc5bb926b7336175c5759fc1b3938a3ecae785",
+  "8664803076d850a3c9f9513a2a78958b8b3429aee370eefa39517e35e255a114",
  ],
  [
   "business-chinese-tm2-lesson-02",
-  "3033942fb97580900d82bfab0ab5b588a66f63157c9807a87129b4b55938b418",
+  "1022ca7326acc4d9586294a7095bcaaeee339cf88615f9c8652467c5b6429a42",
  ],
  [
   "business-chinese-tm2-lesson-03",
-  "6662f5bbcddc0a9213fb7a83ce09adb3a0b897a2526ea40f390c1aa3ebb051a1",
+  "79ba3dddde3201d37eed9be8dced7c04bdf7666ac572610e1ec5857cd4b0778a",
  ],
  [
   "business-chinese-tm2-lesson-04",
-  "e4eee51069f9d0a96a68d5e39f1bc33179ddd92fca5aaa4a3bf7b31048b9816c",
+  "bb49a621a1e3824e746d32e4ff741c48f9a692adb36d88c7dea4abc2fc18e490",
  ],
  [
   "business-chinese-tm2-lesson-05",
-  "edaf221d05147c52591bb59bafaf552bc2c947b6c5ae1d58264ab2582d1a6072",
+  "65dcb3ae7dd368d73404f2111f397d456c9b12d639c131aca5272f8b5f00d75b",
  ],
  [
   "business-chinese-tm2-lesson-06",
-  "14f83488a64d96abe209f714c276f2558dc000176b6b65b72983401230140341",
+  "495100e4e2c84c63eacd838d18533f6169764d78fdbadc5a0b1c0d722661196d",
  ],
  [
   "business-chinese-tm2-lesson-07",
-  "fb4f5e9492d12649ecd7c2813ac4d01c9cc542d38bfa1061075bb06757ceefd5",
+  "6ee968eb829ede09b5a149e9a04962f7f47e943993b841c4d88743f9c3b8154a",
  ],
  [
   "business-chinese-tm2-lesson-08",
-  "6b6184a4787c9f6b1760b98dd6b6973da814c49f2d3601a6fbcb4d93bd806423",
+  "5e6077da20af6397d48c3e360613a8efa9a306df9b6997c3d3beb4c18a1b8c51",
  ],
  [
   "business-chinese-tm2-lesson-09",
-  "b9739b9a2f1bb34dca1181ef95ecae9ad6f7d8b2ffdc3018d5c259f505727687",
+  "e12bcc19d339ed6a9a7982f38eacb017202e2bd3e3653b34d75b707d3cd026bf",
  ],
  [
   "business-chinese-tm2-lesson-10",
@@ -50,43 +50,43 @@ const expectedSectionHashes = [
  ],
  [
   "business-chinese-tm3-lesson-01",
-  "ae677cfda37520e7bfe7b675a791394ea9c9dd7d58c80fa3d711696fc2d03d00",
+  "3de0b80a689d38fcce941ef7f54de1c40655dfbeda0ed7cfe45edf1bd1ada5e0",
  ],
  [
   "business-chinese-tm3-lesson-02",
-  "7a5fc93d789663ecac8b17081f1a74a47b79964812b8b00024ba9710407950eb",
+  "9bb4b3784f0087aa5e7087e4ce2a1b2f552fd8b612cddf773e6d4b8d1a6a762e",
  ],
  [
   "business-chinese-tm3-lesson-03",
-  "fe405889b7ee4e194da8e97033e13d8ce9dd1de50d5069428907bc32cbe333d7",
+  "79f53e006b173ffadf2413bbcd672cfc6857ce241f417081d720a8aa9d90b325",
  ],
  [
   "business-chinese-tm3-lesson-04",
-  "177300c6b349602e2e1902a8ba19501deeeeebeaa88077c150396bdee1577c90",
+  "c46da8c47754e5691e74f84bcfb964081f81673939f639c22ad6590571a7f9a9",
  ],
  [
   "business-chinese-tm3-lesson-05",
-  "84c62b142689cc92ed0ece585f723d221a4dbcc5383d805780b9451bd38a5523",
+  "fa01a87026d292c6129ca68c4028482b83738935a5bb95497564680cbf12bffe",
  ],
  [
   "business-chinese-tm3-lesson-06",
-  "e67c9daae5368657e5e6af17f24557d0041491a7836dbb25175d932cc0a6b94b",
+  "7eff3ac26a8e014eeedaebf5d478662f12381f5b0156c206b72b6da40009ae1b",
  ],
  [
   "business-chinese-tm3-lesson-07",
-  "14d8bb7aaa9a3421bdbe1239290efdfa1f5962bdab21805e4c461fb9fa0162d5",
+  "41a3ed53e5b47508c3b3fce9b980ffa6260632ff1c9a8c313a88f099e559dd64",
  ],
  [
   "business-chinese-tm3-lesson-08",
-  "364e250e4aff1f708a8c5a88efb67650f7ce0ddbbcb8006f311d2bf08f7c47c2",
+  "b5cd34c6e2a011b846aa083aca5fce6b8f253cbb980b2f11bfa26157f9ec5a5b",
  ],
  [
   "business-chinese-tm3-lesson-09",
-  "c18e940bcd77cb65876663069ad11187212c79fb60caa2fd4fe986d309996dd0",
+  "b48958c6e0b094fe16dce27fb4732df120caaf78a7a59c610423e702bda923d8",
  ],
  [
   "business-chinese-tm3-lesson-10",
-  "490d6aea40a65833897f11ea19366b280a7243e60337ca0811a86570712a1058",
+  "15ba81e14b98a044a369a173e18a12116552987fcb1bfe6f5d876b7ce2ce5ada",
  ],
 ];
 

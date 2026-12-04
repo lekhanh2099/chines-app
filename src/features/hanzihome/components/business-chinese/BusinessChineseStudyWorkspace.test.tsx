@@ -1316,8 +1316,43 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
  );
 
  it.each([
+  { showAnswers: false, showMeaning: true },
+  { showAnswers: true, showMeaning: false },
+  { showAnswers: true, showMeaning: true },
+ ])(
+  "shows the answer translation only with both visibility settings enabled ($showAnswers/$showMeaning)",
+  ({ showAnswers, showMeaning }) => {
+   const books = getTextbookCatalog();
+   const book = books.find((item) => item.key === "doc-hieu");
+   const lesson = getTextbookLesson("doc-hieu", 4);
+   const section = lesson?.sections.find((item) =>
+    item.blocks.some((block) => block.text.startsWith("4. 满足")),
+   );
+   const exercise = section?.blocks.find((block) => block.text.startsWith("4. 满足"));
+   if (!book || !lesson || !section || !exercise) throw new Error("Expected the Unit 4 exercise.");
+   mockParams = new URLSearchParams("lesson=4&tab=practice");
+   mockSettings = {
+    bookDisplayModes: {
+     [`static:${book.id}`]: { ...DEFAULT_LESSON_DISPLAY_MODE, showAnswers, showMeaning },
+    },
+   };
+
+   const markup = renderWorkspace(
+    <BusinessChineseStudyWorkspace
+     books={books}
+     lesson={{ ...lesson, sections: [{ ...section, blocks: [exercise] }] }}
+    />,
+   );
+
+   expect(markup.includes("Đáp ứng yêu cầu, làm cho yêu cầu được thực hiện")).toBe(
+    showAnswers && showMeaning,
+   );
+  },
+ );
+
+ it.each([
   { unit: 1, promptCells: 3 },
-  { unit: 8, promptCells: 0 },
+  { unit: 8, promptCells: 12 },
  ])(
   "hides source answer columns while preserving prompt cells in unit $unit",
   ({ unit, promptCells }) => {

@@ -41,19 +41,19 @@
       {
        "id": "doc-hieu-unit-01-article-01-practice-block-019",
        "type": "paragraph",
-       "text": "1. 风最大的时候是\nA. 今天白天\nB. 今天夜间\nC. 明天白天\nD. 明天夜间 → A. 今天白天 ✓\n👉 Đáp án: A",
+       "text": "1. 风最大的时候是\nA. 今天白天\nB. 今天夜间\nC. 明天白天\nD. 明天夜间 → A. 今天白天 ✓ (Ban ngày hôm nay)\n👉 Đáp án: A",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-01-article-01-practice-block-028",
        "type": "paragraph",
-       "text": "2. 什么时候刮北风?\nA. 今天白天\nB. 今天夜间\nC. 明天白天\nD. 明天夜间 → A. 今天白天 ✓\n👉 Đáp án: A",
+       "text": "2. 什么时候刮北风?\nA. 今天白天\nB. 今天夜间\nC. 明天白天\nD. 明天夜间 → A. 今天白天 ✓ (Ban ngày hôm nay)\n👉 Đáp án: A",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-01-article-01-practice-block-037",
        "type": "paragraph",
-       "text": "3. 最暖和的时候是\nA. 今天白天\nB. 今天夜间\nC. 明天白天\nD. 明天夜间 → C. 明天白天 ✓\n👉 Đáp án: C",
+       "text": "3. 最暖和的时候是\nA. 今天白天\nB. 今天夜间\nC. 明天白天\nD. 明天夜间 → C. 明天白天 ✓ (Ban ngày ngày mai)\n👉 Đáp án: C",
        "rows": []
       },
       {
@@ -740,7 +740,7 @@
       {
        "id": "doc-hieu-unit-01-article-05-practice-block-543",
        "type": "paragraph",
-       "text": "8. 这次招聘对下面哪一方面没有要求?\nA. 年龄\nB. 学历\nC. 身高\nD. 相貌 → D. 相貌 ✓\n👉 Đáp án: D",
+       "text": "8. 这次招聘对下面哪一方面没有要求?\nA. 年龄\nB. 学历\nC. 身高\nD. 相貌 → D. 相貌 ✓ (tướng mạo, dung mạo)\n👉 Đáp án: D",
        "rows": []
       },
       {
@@ -6137,7 +6137,7 @@
       {
        "id": "doc-hieu-unit-04-article-01-practice-block-064",
        "type": "paragraph",
-       "text": "4. 满足\nA. 完成\nB. 已经够了\nC. 感到非常满意\nD. 使要求得到实现 → D. 使要求得到实现 ✓\n👉 Đáp án: D",
+       "text": "4. 满足\nA. 完成\nB. 已经够了\nC. 感到非常满意\nD. 使要求得到实现 → D. 使要求得到实现 ✓ (Đáp ứng yêu cầu, làm cho yêu cầu được thực hiện)\n👉 Đáp án: D",
        "rows": []
       },
       {
@@ -6277,14 +6277,39 @@
        "type": "table",
        "text": "(四) 根据课文内容连线。",
        "rows": [
-        ["", ""],
-        ["养儿防老", "→ 是中国的传统"],
-        ["在上海", "→ 一些社区办起了\"老人饭桌\""],
-        ["在天津", "→ 出现了\"老人聊天儿站\""],
-        ["政府", "→ 建立了养老院"],
-        ["中国的老人", "→ 一般由儿子、儿媳照顾"]
+        ["Vế trái", "Vế phải để chọn", "Gợi ý nối", "Nghĩa đáp án"],
+        [
+         "养儿防老",
+         "一些社区办起了\"老人饭桌\"",
+         "是中国的传统",
+         "Nuôi con để nương tựa lúc về già là một truyền thống của Trung Quốc."
+        ],
+        [
+         "在上海",
+         "出现了\"老人聊天儿站\"",
+         "一些社区办起了\"老人饭桌\"",
+         "Ở Thượng Hải, một số cộng đồng đã tổ chức các bữa ăn cho người cao tuổi."
+        ],
+        [
+         "在天津",
+         "建立了养老院",
+         "出现了\"老人聊天儿站\"",
+         "Ở Thiên Tân đã xuất hiện các điểm trò chuyện dành cho người cao tuổi."
+        ],
+        [
+         "政府",
+         "一般由儿子、儿媳照顾",
+         "建立了养老院",
+         "Chính quyền đã xây dựng các viện dưỡng lão."
+        ],
+        [
+         "中国的老人",
+         "是中国的传统",
+         "一般由儿子、儿媳照顾",
+         "Người cao tuổi ở Trung Quốc thường do con trai và con dâu chăm sóc."
+        ]
        ],
-       "answerColumnIndexes": [1]
+       "answerColumnIndexes": [2, 3]
       },
       {
        "id": "doc-hieu-unit-04-article-01-practice-block-175",
@@ -11013,7 +11038,7 @@
       {
        "id": "doc-hieu-unit-06-article-02-practice-block-305",
        "type": "paragraph",
-       "text": "8. 长处\nA. 优点\nB. 远处\nC. 个子\nD. 特点 → A. 优点 ✓\n👉 Đáp án: A",
+       "text": "8. 长处\nA. 优点\nB. 远处\nC. 个子\nD. 特点 → A. 优点 ✓ (ưu điểm)\n👉 Đáp án: A",
        "rows": []
       },
       {
@@ -11339,7 +11364,7 @@
       {
        "id": "doc-hieu-unit-06-article-03-practice-block-546",
        "type": "paragraph",
-       "text": "6. 爸爸对我的要求是\nA. 当画家\nB. 当音乐家\nC. 当记者\nD. 出类拔萃 → D. 出类拔萃 ✓\n👉 Đáp án: D",
+       "text": "6. 爸爸对我的要求是\nA. 当画家\nB. 当音乐家\nC. 当记者\nD. 出类拔萃 → D. 出类拔萃 ✓ (xuất sắc vượt trội)\n👉 Đáp án: D",
        "rows": []
       },
       {
@@ -11553,7 +11578,7 @@
       {
        "id": "doc-hieu-unit-06-article-04-practice-block-679",
        "type": "paragraph",
-       "text": "4. 惹\nA. 引起\nB. 要求\nC. 想念\nD. 适合 → A. 引起 ✓\n👉 Đáp án: A",
+       "text": "4. 惹\nA. 引起\nB. 要求\nC. 想念\nD. 适合 → A. 引起 ✓ (gây ra)\n👉 Đáp án: A",
        "rows": []
       },
       {
@@ -12981,7 +13006,7 @@
       {
        "id": "doc-hieu-unit-07-article-01-practice-block-121",
        "type": "paragraph",
-       "text": "9. 注解\nA. 解决\nB. 注意\nC. 解释\nD. 了解 → C. 解释 ✓\n👉 Đáp án: C",
+       "text": "9. 注解\nA. 解决\nB. 注意\nC. 解释\nD. 了解 → C. 解释 ✓ (giải thích)\n👉 Đáp án: C",
        "rows": []
       },
       {
@@ -13215,7 +13240,7 @@
       {
        "id": "doc-hieu-unit-07-article-02-practice-block-281",
        "type": "paragraph",
-       "text": "3. 处置\nA. 到处放\nB. 放在一处\nC. 放\nD. 处理 → D. 处理 ✓\n👉 Đáp án: D",
+       "text": "3. 处置\nA. 到处放\nB. 放在一处\nC. 放\nD. 处理 → D. 处理 ✓ (xử lý)\n👉 Đáp án: D",
        "rows": []
       },
       {
@@ -15230,31 +15255,31 @@
       {
        "id": "doc-hieu-unit-08-article-01-practice-block-130",
        "type": "paragraph",
-       "text": "1. 选择服装要考虑很多因素，以下哪一点文中没有提到？\nA. 式样\nB. 身材\nC. 季节\nD. 价钱 → D. 价钱 ✓\n👉 Đáp án: D",
+       "text": "1. 选择服装要考虑很多因素，以下哪一点文中没有提到？\nA. 式样\nB. 身材\nC. 季节\nD. 价钱 → D. 价钱 ✓ (giá cả)\n👉 Đáp án: D",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-08-article-01-practice-block-139",
        "type": "paragraph",
-       "text": "2. 以下哪一种颜色不太适合年轻活泼的姑娘？\nA. 米黄\nB. 天蓝\nC. 艳红\nD. 青黑 → D. 青黑 ✓\n👉 Đáp án: D",
+       "text": "2. 以下哪一种颜色不太适合年轻活泼的姑娘？\nA. 米黄\nB. 天蓝\nC. 艳红\nD. 青黑 → D. 青黑 ✓ (xanh than)\n👉 Đáp án: D",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-08-article-01-practice-block-148",
        "type": "paragraph",
-       "text": "3. 以下哪一种颜色能使你显得更加俊美？\nA. 银灰\nB. 咖啡\nC. 宝石蓝\nD. 粉红 → C. 宝石蓝 ✓\n👉 Đáp án: C",
+       "text": "3. 以下哪一种颜色能使你显得更加俊美？\nA. 银灰\nB. 咖啡\nC. 宝石蓝\nD. 粉红 → C. 宝石蓝 ✓ (xanh bảo thạch)\n👉 Đáp án: C",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-08-article-01-practice-block-157",
        "type": "paragraph",
-       "text": "4. 年龄较大个性稳重的人穿什么颜色较好？\nA. 蛋黄\nB. 嫩绿\nC. 深灰\nD. 大红 → C. 深灰 ✓\n👉 Đáp án: C",
+       "text": "4. 年龄较大个性稳重的人穿什么颜色较好？\nA. 蛋黄\nB. 嫩绿\nC. 深灰\nD. 大红 → C. 深灰 ✓ (xám sẫm)\n👉 Đáp án: C",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-08-article-01-practice-block-166",
        "type": "paragraph",
-       "text": "5. 胖人最好不要选择什么颜色？\nA. 银灰\nB. 铁灰\nC. 咖啡\nD. 黑色 → A. 银灰 ✓\n👉 Đáp án: A",
+       "text": "5. 胖人最好不要选择什么颜色？\nA. 银灰\nB. 铁灰\nC. 咖啡\nD. 黑色 → A. 银灰 ✓ (xám bạc)\n👉 Đáp án: A",
        "rows": []
       },
       {
@@ -15334,15 +15359,15 @@
        "type": "table",
        "text": "(四) 找出下列词语的反义词，并用线连接起来。",
        "rows": [
-        ["", ""],
-        ["活泼 ↔ 好静", ""],
-        ["白净 ↔ 黑黄", ""],
-        ["冷色 ↔ 暖色", ""],
-        ["暖和 ↔ 寒冷", ""],
-        ["胖 ↔ 瘦", ""],
-        ["炎热 ↔ 凉爽", ""]
+        ["Vế trái", "Vế phải để chọn", "Gợi ý nối", "Nghĩa đáp án"],
+        ["活泼", "黑黄", "好静", "hoạt bát ↔ thích yên tĩnh"],
+        ["白净", "暖色", "黑黄", "trắng trẻo ↔ đen sạm"],
+        ["冷色", "寒冷", "暖色", "màu lạnh ↔ màu ấm"],
+        ["暖和", "瘦", "寒冷", "ấm áp ↔ lạnh buốt"],
+        ["胖", "凉爽", "瘦", "béo ↔ gầy"],
+        ["炎热", "好静", "凉爽", "nóng bức ↔ mát mẻ"]
        ],
-       "answerColumnIndexes": [0, 1]
+       "answerColumnIndexes": [2, 3]
       },
       {
        "id": "doc-hieu-unit-08-article-01-practice-block-212",
@@ -15517,7 +15542,7 @@
       {
        "id": "doc-hieu-unit-08-article-02-practice-block-333",
        "type": "paragraph",
-       "text": "2. 评论\nA. 声音\nB. 意见\nC. 讨论\nD. 议论 → D. 议论 ✓\n👉 Đáp án: D",
+       "text": "2. 评论\nA. 声音\nB. 意见\nC. 讨论\nD. 议论 → D. 议论 ✓ (bàn luận)\n👉 Đáp án: D",
        "rows": []
       },
       {
@@ -15559,7 +15584,7 @@
       {
        "id": "doc-hieu-unit-08-article-02-practice-block-396",
        "type": "paragraph",
-       "text": "9. 消费\nA. 喜欢\nB. 用\nC. 浪费\nD. 花钱 → D. 花钱 ✓\n👉 Đáp án: D",
+       "text": "9. 消费\nA. 喜欢\nB. 用\nC. 浪费\nD. 花钱 → D. 花钱 ✓ (tiêu tiền)\n👉 Đáp án: D",
        "rows": []
       },
       {
@@ -15697,13 +15722,13 @@
       {
        "id": "doc-hieu-unit-08-article-02-practice-block-492",
        "type": "paragraph",
-       "text": "这件黑的 ____，样子有点儿 ____ 了。 → 这件黑的 颜色不错，样子有点儿 过时 了。",
+       "text": "这件黑的 ____，样子有点儿 ____ 了。 → 这件黑的 颜色不错，样子有点儿 过时 了。 (\"Cái màu đen này màu đẹp, nhưng kiểu hơi lỗi thời.\")",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-08-article-02-practice-block-494",
        "type": "paragraph",
-       "text": "这件红的挺 ____，可是我穿是不是太 ____ 了？ → 这件红的挺 时髦，可是我穿是不是太 年轻 了？",
+       "text": "这件红的挺 ____，可是我穿是不是太 ____ 了？ → 这件红的挺 时髦，可是我穿是不是太 年轻 了？ (\"Cái màu đỏ này thì hợp mốt, nhưng em mặc có quá trẻ không?\")",
        "rows": []
       },
       {
@@ -15813,7 +15838,7 @@
       {
        "id": "doc-hieu-unit-08-article-03-practice-block-571",
        "type": "paragraph",
-       "text": "1. 常年\nA. 长期\nB. 每年\nC. 常常\nD. 平常年 → A. 长期 ✓\n👉 Đáp án: A",
+       "text": "1. 常年\nA. 长期\nB. 每年\nC. 常常\nD. 平常年 → A. 长期 ✓ (dài hạn, lâu dài)\n👉 Đáp án: A",
        "rows": []
       },
       {
@@ -15867,7 +15892,7 @@
       {
        "id": "doc-hieu-unit-08-article-03-practice-block-652",
        "type": "paragraph",
-       "text": "10. 花样\nA. 花的样子\nB. 式样\nC. 花的种类\nD. 方法 → B. 式样 ✓\n👉 Đáp án: B",
+       "text": "10. 花样\nA. 花的样子\nB. 式样\nC. 花的种类\nD. 方法 → B. 式样 ✓ (kiểu dáng)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -15909,7 +15934,7 @@
       {
        "id": "doc-hieu-unit-08-article-03-practice-block-706",
        "type": "paragraph",
-       "text": "4. 汉族妇女穿旗袍开始于\nA. 清朝\nB. 辛亥革命\nC. 上世纪20年代\nD. 上世纪30年代 → B. 辛亥革命 ✓\n👉 Đáp án: B",
+       "text": "4. 汉族妇女穿旗袍开始于\nA. 清朝\nB. 辛亥革命\nC. 上世纪20年代\nD. 上世纪30年代 → B. 辛亥革命 ✓ (Cách mạng Tân Hợi)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -16154,7 +16179,7 @@
       {
        "id": "doc-hieu-unit-08-article-04-practice-block-880",
        "type": "paragraph",
-       "text": "7. 涂\nA. 洗\nB. 洒\nC. 抹\nD. 放 → C. 抹 ✓\n👉 Đáp án: C",
+       "text": "7. 涂\nA. 洗\nB. 洒\nC. 抹\nD. 放 → C. 抹 ✓ (bôi, phết)\n👉 Đáp án: C",
        "rows": []
       },
       {
@@ -17654,7 +17679,7 @@
       {
        "id": "doc-hieu-unit-09-article-01-practice-block-070",
        "type": "paragraph",
-       "text": "4. 广泛\nA. 普遍\nB. 广大\nC. 宽广\nD. 广阔 → A. 普遍 ✓\n👉 Đáp án: A",
+       "text": "4. 广泛\nA. 普遍\nB. 广大\nC. 宽广\nD. 广阔 → A. 普遍 ✓ (phổ biến)\n👉 Đáp án: A",
        "rows": []
       },
       {
@@ -17678,7 +17703,7 @@
       {
        "id": "doc-hieu-unit-09-article-01-practice-block-097",
        "type": "paragraph",
-       "text": "2. 伸出大拇指是为了表示\nA. 胜利\nB. 感谢\nC. 夸奖\nD. 成功 → C. 夸奖 ✓\n👉 Đáp án: C",
+       "text": "2. 伸出大拇指是为了表示\nA. 胜利\nB. 感谢\nC. 夸奖\nD. 成功 → C. 夸奖 ✓ (khen)\n👉 Đáp án: C",
        "rows": []
       },
       {
@@ -18209,19 +18234,49 @@
        "type": "table",
        "text": "(一) 根据课文内容，把下列词语和它们的正确解释连接起来。",
        "rows": [
-        ["", ""],
-        ["1. 原料", "E. 没有加工的东西"],
-        ["2. 调料", "I. 增加食物味道的东西"],
-        ["3. 细末", "D. 细碎的小东西"],
-        ["4. 短节", "F. 短短的段子"],
-        ["5. 翻炒", "A. 把食物放在锅里翻动加热"],
-        ["6. 搅拌", "J. 通过翻动，使食物均匀混合"],
-        ["7. 收汁", "C. 把汤烧干"],
-        ["8. 对汁", "B. 把几种液体混合在一起"],
-        ["9. 发", "H. 干的东西放在水里慢慢变大"],
-        ["10. 丝", "G. 细长的东西"]
+        ["Vế trái", "Vế phải để chọn", "Gợi ý nối", "Nghĩa đáp án"],
+        [
+         "1. 原料",
+         "A. 把食物放在锅里翻动加热",
+         "E. 没有加工的东西",
+         "Nguyên liệu — thứ chưa qua chế biến."
+        ],
+        [
+         "2. 调料",
+         "B. 把几种液体混合在一起",
+         "I. 增加食物味道的东西",
+         "Gia vị — thứ làm tăng hương vị của món ăn."
+        ],
+        ["3. 细末", "C. 把汤烧干", "D. 细碎的小东西", "Vụn nhỏ — những mẩu rất nhỏ."],
+        ["4. 短节", "D. 细碎的小东西", "F. 短短的段子", "Đoạn ngắn — những khúc ngắn."],
+        [
+         "5. 翻炒",
+         "E. 没有加工的东西",
+         "A. 把食物放在锅里翻动加热",
+         "Đảo xào — đảo thức ăn trong chảo khi đun nóng."
+        ],
+        [
+         "6. 搅拌",
+         "F. 短短的段子",
+         "J. 通过翻动，使食物均匀混合",
+         "Khuấy trộn — đảo để nguyên liệu hòa trộn đều."
+        ],
+        ["7. 收汁", "G. 细长的东西", "C. 把汤烧干", "Cô nước sốt — đun cho nước sốt cạn bớt."],
+        [
+         "8. 对汁",
+         "H. 干的东西放在水里慢慢变大",
+         "B. 把几种液体混合在一起",
+         "Pha nước sốt — trộn nhiều chất lỏng với nhau."
+        ],
+        [
+         "9. 发",
+         "I. 增加食物味道的东西",
+         "H. 干的东西放在水里慢慢变大",
+         "Ngâm nở — ngâm đồ khô trong nước cho nở ra."
+        ],
+        ["10. 丝", "J. 通过翻动，使食物均匀混合", "G. 细长的东西", "Sợi — thứ có dạng dài và mảnh."]
        ],
-       "answerColumnIndexes": [1]
+       "answerColumnIndexes": [2, 3]
       },
       {
        "id": "doc-hieu-unit-09-article-03-practice-block-491",
@@ -18232,7 +18287,7 @@
       {
        "id": "doc-hieu-unit-09-article-03-practice-block-492",
        "type": "paragraph",
-       "text": "① 撒上花椒粉\n③ 倒上一些酱油\n④ 在炒锅里倒上菜油\n⑤ 翻炒几下后，放入豆瓣、辣椒粉\n⑥ 牛肉切成细末，蒜苗切成短节\n⑦ 油热后放入牛肉末\n⑧ 再放入蒜苗\n⑨ 加半碗温水\n⑩ 倒入水淀粉\n⑪ 放入豆腐、豆豉 → Đáp án đúng: ⑥ → ④ → ⑦ → ⑤ → ⑨ → ⑪ → ③ → ⑧ → ⑩ → ①\n⑥ 牛肉切成细末，蒜苗切成短节\n④ 在炒锅里倒上菜油\n⑦ 油热后放入牛肉末\n⑤ 翻炒几下后，放入豆瓣、辣椒粉\n⑨ 加半碗温水\n⑪ 放入豆腐、豆豉\n③ 倒上一些酱油\n⑧ 再放入蒜苗\n⑩ 倒入水淀粉\n① 撒上花椒粉\n(Lưu ý: câu ② \"豆腐切成方块\" có thể đặt sau ⑥ trước ④ cũng được)",
+       "text": "① 撒上花椒粉\n② 豆腐切成方块\n③ 倒上一些酱油\n④ 在炒锅里倒上菜油\n⑤ 翻炒几下后，放入豆瓣、辣椒粉\n⑥ 牛肉切成细末，蒜苗切成短节\n⑦ 油热后放入牛肉末\n⑧ 再放入蒜苗\n⑨ 加半碗温水\n⑩ 倒入水淀粉\n⑪ 放入豆腐、豆豉 → Đáp án đúng: ⑥ → ② → ④ → ⑦ → ⑤ → ⑨ → ⑪ → ③ → ⑧ → ⑩ → ①\n⑥ 牛肉切成细末，蒜苗切成短节\n② 豆腐切成方块\n④ 在炒锅里倒上菜油\n⑦ 油热后放入牛肉末\n⑤ 翻炒几下后，放入豆瓣、辣椒粉\n⑨ 加半碗温水\n⑪ 放入豆腐、豆豉\n③ 倒上一些酱油\n⑧ 再放入蒜苗\n⑩ 倒入水淀粉\n① 撒上花椒粉",
        "rows": []
       },
       {
@@ -18442,7 +18497,7 @@
       {
        "id": "doc-hieu-unit-09-article-04-practice-block-625",
        "type": "paragraph",
-       "text": "7. 赶上\nA. 马上\nB. 追上\nC. 遇到\nD. 发现 → C. 遇到 ✓\n👉 Đáp án: C",
+       "text": "7. 赶上\nA. 马上\nB. 追上\nC. 遇到\nD. 发现 → C. 遇到 ✓ (gặp, gặp phải)\n👉 Đáp án: C",
        "rows": []
       },
       {
@@ -18502,7 +18557,7 @@
       {
        "id": "doc-hieu-unit-09-article-04-practice-block-706",
        "type": "paragraph",
-       "text": "2. 地道的炸酱面不包括下面哪一种东西？\nA. 面条\nB. 炸酱\nC. 菜码儿\nD. 酱油 → D. 酱油 ✓\n👉 Đáp án: D",
+       "text": "2. 地道的炸酱面不包括下面哪一种东西？\nA. 面条\nB. 炸酱\nC. 菜码儿\nD. 酱油 → D. 酱油 ✓ (xì dầu)\n👉 Đáp án: D",
        "rows": []
       },
       {
@@ -20057,7 +20112,7 @@
       {
        "id": "doc-hieu-unit-10-article-02-practice-block-158",
        "type": "paragraph",
-       "text": "1. 张三的妻子让他带什么？\nA. 钱\nB. 衣服\nC. 牙梳\nD. 镜子 → C. 牙梳 ✓\n👉 Đáp án: C",
+       "text": "1. 张三的妻子让他带什么？\nA. 钱\nB. 衣服\nC. 牙梳\nD. 镜子 → C. 牙梳 ✓ (lược xương)\n👉 Đáp án: C",
        "rows": []
       },
       {
@@ -20250,19 +20305,19 @@
       {
        "id": "doc-hieu-unit-10-article-03-practice-block-311",
        "type": "paragraph",
-       "text": "2. 第一个盲人摸到了大象的什么部位？\nA. 鼻子\nB. 耳朵\nC. 大腿\nD. 尾巴 → C. 大腿 ✓\n👉 Đáp án: C",
+       "text": "2. 第一个盲人摸到了大象的什么部位？\nA. 鼻子\nB. 耳朵\nC. 大腿\nD. 尾巴 → C. 大腿 ✓ (đùi)\n👉 Đáp án: C",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-10-article-03-practice-block-320",
        "type": "paragraph",
-       "text": "3. 第二个盲人说大象像什么？\nA. 柱子\nB. 蛇\nC. 扇子\nD. 绳子 → B. 蛇 ✓\n👉 Đáp án: B",
+       "text": "3. 第二个盲人说大象像什么？\nA. 柱子\nB. 蛇\nC. 扇子\nD. 绳子 → B. 蛇 ✓ (rắn)\n👉 Đáp án: B",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-10-article-03-practice-block-329",
        "type": "paragraph",
-       "text": "4. 大象的耳朵被盲人说成像什么？\nA. 墙\nB. 柱子\nC. 绳子\nD. 扇子 → D. 扇子 ✓\n👉 Đáp án: D",
+       "text": "4. 大象的耳朵被盲人说成像什么？\nA. 墙\nB. 柱子\nC. 绳子\nD. 扇子 → D. 扇子 ✓ (cái quạt)\n👉 Đáp án: D",
        "rows": []
       },
       {
@@ -20349,7 +20404,7 @@
       {
        "id": "doc-hieu-unit-10-article-04-practice-block-376",
        "type": "paragraph",
-       "text": "1. 甲最近在学什么？\nA. 唱歌\nB. 相声\nC. 跳舞\nD. 画画 → B. 相声 ✓\n👉 Đáp án: B",
+       "text": "1. 甲最近在学什么？\nA. 唱歌\nB. 相声\nC. 跳舞\nD. 画画 → B. 相声 ✓ (hài kịch [tương thanh])\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -21070,7 +21125,7 @@
       {
        "id": "doc-hieu-unit-11-article-01-practice-block-037",
        "type": "paragraph",
-       "text": "1. 李白被称为什么？\nA. 诗圣\nB. 诗仙\nC. 酒仙\nD. 诗人 → B. 诗仙 ✓\n👉 Đáp án: B",
+       "text": "1. 李白被称为什么？\nA. 诗圣\nB. 诗仙\nC. 酒仙\nD. 诗人 → B. 诗仙 ✓ (Thi tiên [Lý Bạch])\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -21088,7 +21143,7 @@
       {
        "id": "doc-hieu-unit-11-article-01-practice-block-064",
        "type": "paragraph",
-       "text": "4. 太白酒还叫什么？\nA. 茅台\nB. 五粮液\nC. 泸州老窖\nD. 剑南春 → B. 五粮液 ✓\n👉 Đáp án: B",
+       "text": "4. 太白酒还叫什么？\nA. 茅台\nB. 五粮液\nC. 泸州老窖\nD. 剑南春 → B. 五粮液 ✓ (Ngũ Lương Dịch)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -22501,7 +22556,7 @@
       {
        "id": "doc-hieu-unit-12-article-02-practice-block-167",
        "type": "paragraph",
-       "text": "1. 什么东西控制着人的作息节律？\nA. 光线\nB. 生物钟\nC. 体温\nD. 年龄 → B. 生物钟 ✓\n👉 Đáp án: B",
+       "text": "1. 什么东西控制着人的作息节律？\nA. 光线\nB. 生物钟\nC. 体温\nD. 年龄 → B. 生物钟 ✓ (đồng hồ sinh học)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -22665,7 +22720,7 @@
       {
        "id": "doc-hieu-unit-12-article-03-practice-block-315",
        "type": "paragraph",
-       "text": "5. 男人经常哭会被认为是什么？\nA. 感情丰富\nB. 软弱\nC. 正常\nD. 健康 → B. 软弱 ✓\n👉 Đáp án: B",
+       "text": "5. 男人经常哭会被认为是什么？\nA. 感情丰富\nB. 软弱\nC. 正常\nD. 健康 → B. 软弱 ✓ (yếu đuối)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -22799,7 +22854,7 @@
       {
        "id": "doc-hieu-unit-12-article-04-practice-block-418",
        "type": "paragraph",
-       "text": "4. 汉字是什么类型的文字？\nA. 拼音文字\nB. 图形文字\nC. 字母文字\nD. 语音文字 → B. 图形文字 ✓\n👉 Đáp án: B",
+       "text": "4. 汉字是什么类型的文字？\nA. 拼音文字\nB. 图形文字\nC. 字母文字\nD. 语音文字 → B. 图形文字 ✓ (văn tự dạng hình)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -24075,7 +24130,7 @@
       {
        "id": "doc-hieu-unit-13-article-03-practice-block-273",
        "type": "paragraph",
-       "text": "1. 地球内部的岩石被高温熔化后变成了什么？\nA. 火山灰\nB. 岩浆\nC. 气体\nD. 水 → B. 岩浆 ✓\n👉 Đáp án: B",
+       "text": "1. 地球内部的岩石被高温熔化后变成了什么？\nA. 火山灰\nB. 岩浆\nC. 气体\nD. 水 → B. 岩浆 ✓ (dung nham)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -25219,7 +25274,7 @@
       {
        "id": "doc-hieu-unit-14-article-01-practice-block-079",
        "type": "paragraph",
-       "text": "3. 如果冰川全部融化，什么会上升？\nA. 气温\nB. 海平面\nC. 地面\nD. 山脉 → B. 海平面 ✓\n👉 Đáp án: B",
+       "text": "3. 如果冰川全部融化，什么会上升？\nA. 气温\nB. 海平面\nC. 地面\nD. 山脉 → B. 海平面 ✓ (mực nước biển)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -25486,7 +25541,7 @@
       {
        "id": "doc-hieu-unit-14-article-03-practice-block-288",
        "type": "paragraph",
-       "text": "2. 处理垃圾最常见的方法是什么？\nA. 焚烧\nB. 填埋\nC. 回收利用\nD. 倾倒到海里 → B. 填埋 ✓\n👉 Đáp án: B",
+       "text": "2. 处理垃圾最常见的方法是什么？\nA. 焚烧\nB. 填埋\nC. 回收利用\nD. 倾倒到海里 → B. 填埋 ✓ (chôn lấp)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -26895,7 +26950,7 @@
       {
        "id": "doc-hieu-unit-15-article-01-practice-block-097",
        "type": "paragraph",
-       "text": "5. 奥运会的五个圆环代表什么？\nA. 五个国家\nB. 五大洲\nC. 五场比赛\nD. 五种颜色 → B. 五大洲 ✓\n👉 Đáp án: B",
+       "text": "5. 奥运会的五个圆环代表什么？\nA. 五个国家\nB. 五大洲\nC. 五场比赛\nD. 五种颜色 → B. 五大洲 ✓ (năm châu)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -27029,7 +27084,7 @@
       {
        "id": "doc-hieu-unit-15-article-02-practice-block-200",
        "type": "paragraph",
-       "text": "2. 飞镖最初是什么人玩的游戏？\nA. 学生\nB. 士兵\nC. 商人\nD. 农民 → B. 士兵 ✓\n👉 Đáp án: B",
+       "text": "2. 飞镖最初是什么人玩的游戏？\nA. 学生\nB. 士兵\nC. 商人\nD. 农民 → B. 士兵 ✓ (binh lính)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -28714,13 +28769,13 @@
       {
        "id": "doc-hieu-unit-16-article-01-practice-block-055",
        "type": "paragraph",
-       "text": "1. 最有名的中国传统戏剧是什么？\nA. 黄梅戏\nB. 京剧\nC. 越剧\nD. 川剧 → B. 京剧 ✓\n👉 Đáp án: B",
+       "text": "1. 最有名的中国传统戏剧是什么？\nA. 黄梅戏\nB. 京剧\nC. 越剧\nD. 川剧 → B. 京剧 ✓ (Kinh kịch)\n👉 Đáp án: B",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-16-article-01-practice-block-064",
        "type": "paragraph",
-       "text": "2. 京剧被称为中国的什么？\nA. 国歌\nB. 国花\nC. 国粹\nD. 国宝 → C. 国粹 ✓\n👉 Đáp án: C",
+       "text": "2. 京剧被称为中国的什么？\nA. 国歌\nB. 国花\nC. 国粹\nD. 国宝 → C. 国粹 ✓ (tinh hoa dân tộc)\n👉 Đáp án: C",
        "rows": []
       },
       {
@@ -28732,13 +28787,13 @@
       {
        "id": "doc-hieu-unit-16-article-01-practice-block-082",
        "type": "paragraph",
-       "text": "4. 京剧脸谱中，红色代表什么？\nA. 正直\nB. 奸诈\nC. 忠诚\nD. 勇敢 → C. 忠诚 ✓\n👉 Đáp án: C",
+       "text": "4. 京剧脸谱中，红色代表什么？\nA. 正直\nB. 奸诈\nC. 忠诚\nD. 勇敢 → C. 忠诚 ✓ (trung thành)\n👉 Đáp án: C",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-16-article-01-practice-block-091",
        "type": "paragraph",
-       "text": "5. 川剧的特色是什么？\nA. 音乐优美\nB. 变脸\nC. 服装华丽\nD. 武打精彩 → B. 变脸 ✓\n👉 Đáp án: B",
+       "text": "5. 川剧的特色是什么？\nA. 音乐优美\nB. 变脸\nC. 服装华丽\nD. 武打精彩 → B. 变脸 ✓ (biến mặt)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -28872,7 +28927,7 @@
       {
        "id": "doc-hieu-unit-16-article-02-practice-block-194",
        "type": "paragraph",
-       "text": "3. 春节时，人们会贴什么剪纸？\nA. 双喜\nB. 窗花\nC. 福字\nD. 龙凤 → B. 窗花 ✓\n👉 Đáp án: B",
+       "text": "3. 春节时，人们会贴什么剪纸？\nA. 双喜\nB. 窗花\nC. 福字\nD. 龙凤 → B. 窗花 ✓ (hoa cửa sổ)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -29146,7 +29201,7 @@
       {
        "id": "doc-hieu-unit-16-article-04-practice-block-409",
        "type": "paragraph",
-       "text": "1. 焦波是什么家？\nA. 画家\nB. 摄影家\nC. 导演\nD. 作家 → B. 摄影家 ✓\n👉 Đáp án: B",
+       "text": "1. 焦波是什么家？\nA. 画家\nB. 摄影家\nC. 导演\nD. 作家 → B. 摄影家 ✓ (nhiếp ảnh gia)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -30884,7 +30939,7 @@
       {
        "id": "doc-hieu-unit-17-article-01-practice-block-082",
        "type": "paragraph",
-       "text": "4. 乌镇的建筑保留了什么时期的风格？\nA. 唐宋\nB. 明清\nC. 民国\nD. 现代 → B. 明清 ✓\n👉 Đáp án: B",
+       "text": "4. 乌镇的建筑保留了什么时期的风格？\nA. 唐宋\nB. 明清\nC. 民国\nD. 现代 → B. 明清 ✓ (thời Minh – Thanh)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -31172,7 +31227,7 @@
       {
        "id": "doc-hieu-unit-17-article-03-practice-block-309",
        "type": "paragraph",
-       "text": "2. 骑车旅游对什么有好处？\nA. 视力\nB. 心肺功能\nC. 听力\nD. 头发 → B. 心肺功能 ✓\n👉 Đáp án: B",
+       "text": "2. 骑车旅游对什么有好处？\nA. 视力\nB. 心肺功能\nC. 听力\nD. 头发 → B. 心肺功能 ✓ (chức năng tim phổi)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -31330,7 +31385,7 @@
       {
        "id": "doc-hieu-unit-17-article-04-practice-block-448",
        "type": "paragraph",
-       "text": "5. 丽江是什么民族聚居的地方？\nA. 白族\nB. 藏族\nC. 纳西族\nD. 傣族 → C. 纳西族 ✓\n👉 Đáp án: C",
+       "text": "5. 丽江是什么民族聚居的地方？\nA. 白族\nB. 藏族\nC. 纳西族\nD. 傣族 → C. 纳西族 ✓ (dân tộc Nạp Tây)\n👉 Đáp án: C",
        "rows": []
       },
       {
@@ -33025,13 +33080,13 @@
       {
        "id": "doc-hieu-unit-18-article-02-practice-block-176",
        "type": "paragraph",
-       "text": "1. 哪种树可以\"独木成林\"？\nA. 松树\nB. 榕树\nC. 槐树\nD. 柳树 → B. 榕树 ✓\n👉 Đáp án: B",
+       "text": "1. 哪种树可以\"独木成林\"？\nA. 松树\nB. 榕树\nC. 槐树\nD. 柳树 → B. 榕树 ✓ (cây đa)\n👉 Đáp án: B",
        "rows": []
       },
       {
        "id": "doc-hieu-unit-18-article-02-practice-block-185",
        "type": "paragraph",
-       "text": "2. 榕树最特别的是什么？\nA. 花很香\nB. 气生根\nC. 叶子很大\nD. 果实很甜 → B. 气生根 ✓\n👉 Đáp án: B",
+       "text": "2. 榕树最特别的是什么？\nA. 花很香\nB. 气生根\nC. 叶子很大\nD. 果实很甜 → B. 气生根 ✓ (rễ khí sinh)\n👉 Đáp án: B",
        "rows": []
       },
       {
@@ -33061,7 +33116,7 @@
       {
        "id": "doc-hieu-unit-18-article-02-practice-block-230",
        "type": "paragraph",
-       "text": "7. 人们把榕树视为什么？\nA. 神树\nB. 普通的树\nC. 有害的树\nD. 不吉利的树 → A. 神树 ✓\n👉 Đáp án: A",
+       "text": "7. 人们把榕树视为什么？\nA. 神树\nB. 普通的树\nC. 有害的树\nD. 不吉利的树 → A. 神树 ✓ (cây thiêng)\n👉 Đáp án: A",
        "rows": []
       },
       {
@@ -33297,7 +33352,7 @@
       {
        "id": "doc-hieu-unit-18-article-04-practice-block-397",
        "type": "paragraph",
-       "text": "1. \"四不像\"的学名叫什么？\nA. 麋鹿\nB. 梅花鹿\nC. 驯鹿\nD. 驼鹿 → A. 麋鹿 ✓\n👉 Đáp án: A",
+       "text": "1. \"四不像\"的学名叫什么？\nA. 麋鹿\nB. 梅花鹿\nC. 驯鹿\nD. 驼鹿 → A. 麋鹿 ✓ (lộc Mi)\n👉 Đáp án: A",
        "rows": []
       },
       {

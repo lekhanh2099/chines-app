@@ -9,6 +9,7 @@ import { Typography } from "@/components/ui/display/typography";
 import {
  HanziText,
  StudyInstructionText,
+ TranslationText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { INTERACTION_REGISTRY } from "./exercise-interaction-registry";
 import { UniversalExerciseActionBar } from "./UniversalExerciseActionBar";
@@ -229,6 +230,14 @@ export function UniversalExerciseRunner({
       onSubmit={handleCheckCurrent}
      />
     </div>
+
+    {isCurrentSubmitted &&
+    currentItem.category.startsWith("practice_") &&
+    currentItem.explanation ? (
+     <TranslationText variant="bodySmall" tone="muted" leading="relaxed" wrapping="preWrap">
+      {currentItem.explanation}
+     </TranslationText>
+    ) : null}
 
     {/* Question Action Toolbar */}
     <UniversalExerciseActionBar session={session} />

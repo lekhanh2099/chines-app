@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
+import {
+ parsePracticeExerciseItem,
+ splitBusinessChineseExercise,
+} from "../components/business-chinese/business-chinese-study-utils";
 import { getTextbookCatalog, getTextbookLesson } from "./business-chinese-static-content";
 
 const readingLessons = Array.from({ length: 18 }, (_, index) => {
@@ -10,24 +14,24 @@ const readingLessons = Array.from({ length: 18 }, (_, index) => {
 });
 
 const reviewedPayloadHashes = [
- "b1beef32355df102896d85e390bf6d757004ebfb9c9de504daa63a7b49d0c3b0",
+ "022b5ecaaa855bc6c80753ceafdbcd00b6fb08caa1039b3ff3b0bcb0a12040f0",
  "9adb3030df72d8df106fc18e31505edefca972f7908c30a6e4e1ea0dcbb8c65f",
  "31fd1fc18f1ba416bbff1b4d968048742068050f1dda1a5b50af50a218f1318e",
- "94bb82ed90e7cee12df0342f5e305a599576960d0329d541180960ab54226c86",
+ "164697de935011481a5f3cf29fdd52d63e9619fa03794f6dfb0de4427a07e99c",
  "019d8f37733be2ac0f510f4786260b1e275d08f13b83bbad7452deb89d49ae71",
- "fef535ea5f1b4e4238979741b7d0d512c9d4ea9fbb0264fb09929ebb4ba2e5aa",
- "92b8bc9d103fd7f28d53c366a6dbc684c9b066b20600090fd0329fc8e0c9faea",
- "8c9199ed7fe63237813b292ac989d2de490f7a78d77c3aaafc231e0c8d95602b",
- "1cb91f88dc1a8e053a00ccfc155e4591fdae489a923721590f5d11c03589755c",
- "d4e1e7016f4d0d413bbebd0dba1a9a5ed3d349e1905ea4d282ea13174dbfcd2a",
- "37affecd4f825903c2dc9abced931ecf9e058380a2ce1e7a1718d11e26b142af",
- "2fead6c1335ae0c0335c8c437ca3f493490be7751b989a4ac1f255e5f47de296",
- "aa2e82e8abe7d283a25418db06837e465ed5083e3bd059744679830cdfcec5ca",
- "6f975f128d50f7168b4784f4fe6069d5c2f53288547fded85477fb10523d45c5",
- "110049096a99b91c6a5d39f06782793373928bbe42ddd6dca711824ccd405856",
- "22b83235c47afbb6c11bf02920b692f0130a57e73e65629b16be425945515b37",
- "7898eb1a2b51ef4a19d101914bc74b3a4ff1d7554d5bc4e34981d6cbaf79a698",
- "aa2a059db0982c5bc65caa10ff69068f64f63df353758c382667e11c65b51c55",
+ "55c012ef7e1e2fc7edc8c55d2efda62fa2876d86490cada33748cdf92740d1d4",
+ "e1dce66522bcaba79ff908bce6e098cef65c5cf4419cdb6f84b7b09abf563618",
+ "58bafa3366e3334be645f3ece6fe877fb8b899fbabce70eca89f32a2bcbdfb93",
+ "151ac3ec455ba5d2c3b43558803906f71562eef3c98ace1b08f05e56232c4082",
+ "93e27acdf91679a0f1d7eb74ab5a796aa89c9998f330c09c882eed6385192a75",
+ "381da467375ac7fd302447387722ad34494fe6347d708c85744470d1006121c7",
+ "e100958fde1dea1878ed345c971a4bda08352232b7a99d3a011f5d8467f83236",
+ "9e361157fc182328dc629a14ce9dcb7e6603248ca40230de41f49b71ad829eb3",
+ "2705647dba6a4fa287894faaf0687dad1cf26d44293eb8bb1d7f121372e6e230",
+ "929d41f840153195a42f7cc1dc933914739ce4a08b2addfbca3a25052e50ec59",
+ "167e1561a0b825aed8ccf59874e81714ca8d4c61f51811d0184e93477a9c3ddd",
+ "ac0ced4ff9b7fde6f86d620e9a38e4b4b76e8ff0b0d745f5867c7734cf60f05f",
+ "d4ec2b9ed2dafa4e37972488d94b48f4a0736519647cdee60d0f9e5867dfd7bc",
 ];
 
 describe("Đọc hiểu static content", () => {
@@ -138,10 +142,59 @@ describe("Đọc hiểu static content", () => {
   expect(
    tables.find((block) => block.id === "doc-hieu-unit-08-article-01-practice-block-211")
     ?.answerColumnIndexes,
-  ).toEqual([0, 1]);
+  ).toEqual([2, 3]);
   expect(
    exercises.find((block) => block.id === "doc-hieu-unit-02-article-01-practice-block-193")?.text,
   ).toBe("她去 ____ 给公婆买礼物。 → 她去 超市 给公婆买礼物。");
+ });
+
+ it("renders each existing multiple-choice key as a selectable choice across all units", () => {
+  const exercises = readingLessons.flatMap((lesson) =>
+   lesson.sections
+    .filter((section) => section.category === "practice")
+    .flatMap((section) => section.blocks),
+  );
+  const choices = exercises.filter((block) => {
+   if (!block.text.includes("→")) return false;
+   const { prompt } = splitBusinessChineseExercise(block.text);
+   return /(?:^|\s)A[.．、]/u.test(prompt) && /(?:^|\s)B[.．、]/u.test(prompt);
+  });
+  expect(choices).toHaveLength(746);
+  for (const block of choices) {
+   const { prompt, answer } = splitBusinessChineseExercise(block.text);
+   const parsed = parsePracticeExerciseItem(prompt, answer);
+   expect(
+    parsed.choices.some((choice) => choice.key === parsed.correctChoice),
+    block.id,
+   ).toBe(true);
+  }
+ });
+
+ it("keeps both matching word banks visible while hiding the key", () => {
+  const tables = readingLessons.flatMap((lesson) =>
+   lesson.sections.flatMap((section) =>
+    section.blocks.filter((block) => block.rows[0]?.[2] === "Gợi ý nối"),
+   ),
+  );
+  expect(tables).toHaveLength(3);
+  for (const table of tables) {
+   const rows = table.rows.slice(1);
+   expect(table.answerColumnIndexes).toEqual([2, 3]);
+   expect(rows.map((row) => row[1]).toSorted()).toEqual(rows.map((row) => row[2]).toSorted());
+   expect(rows.every((row) => row[0] && row[1] && row[2] && row[3] && row[1] !== row[2])).toBe(
+    true,
+   );
+  }
+ });
+
+ it("includes every cooking step in the Unit 9 ordering prompt and answer", () => {
+  const steps = readingLessons[8].sections
+   .flatMap((section) => section.blocks)
+   .find((block) => block.text.startsWith("① 撒上花椒粉"));
+  if (!steps) throw new Error("Expected the Unit 9 cooking exercise.");
+  const { prompt, answer } = splitBusinessChineseExercise(steps.text);
+  expect(prompt).toContain("② 豆腐切成方块");
+  expect(answer).toContain("⑥ → ② → ④");
  });
 
  it("excludes export progress chatter but retains the source's incomplete-exercise notice", () => {

@@ -1,3 +1,4 @@
+import { splitTrailingTranslation } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import {
  type ContextualVocabDrillItem,
@@ -56,7 +57,6 @@ export function adaptTextbookPracticeToUniversal(
 
   let promptText = "";
   let answerText = "";
-  let promptTranslation: string | undefined;
 
   // Case A: Block has arrow "prompt → answer"
   const arrowMatch = rawText.match(/^([\s\S]+?)\s*→\s*([\s\S]+)$/u);
@@ -85,15 +85,15 @@ export function adaptTextbookPracticeToUniversal(
    return;
   }
 
-  // Extract trailing Vietnamese translation in parentheses if present
-  const translationMatch = answerText.match(/\(([^()]+)\)$/u);
-  if (translationMatch) {
-   promptTranslation = translationMatch[1]?.trim();
-   answerText = answerText.slice(0, translationMatch.index).trim();
-  }
-
-  // Parse prompt and clean answer
-  const parsed = parsePracticeExerciseItem(promptText, answerText);
+  const answerLines = answerText.split("\n").map((line) => splitTrailingTranslation(line));
+  const explanation = answerLines
+   .map((line) => line.translation)
+   .filter(Boolean)
+   .join("\n");
+  const parsed = parsePracticeExerciseItem(
+   promptText,
+   answerLines.map((line) => line.source).join("\n"),
+  );
 
   if (parsed.choices.length > 0 && parsed.correctChoice) {
    const options = parsed.choices.map((choice) => ({ key: choice.key, label: choice.text }));
@@ -105,7 +105,7 @@ export function adaptTextbookPracticeToUniversal(
     category: "practice_choice",
     title: currentSubheading || parsed.keywordHint || "Chọn đáp án đúng",
     prompt: finalPrompt,
-    promptTranslation,
+    explanation: explanation || undefined,
     hint: parsed.keywordHint || undefined,
     audioText: finalPrompt,
     interaction: {
@@ -124,7 +124,7 @@ export function adaptTextbookPracticeToUniversal(
     category: "practice_reorder",
     title: currentSubheading || "Sắp xếp câu",
     prompt: parsed.displayPrompt,
-    promptTranslation,
+    explanation: explanation || undefined,
     audioText: parsed.answer || parsed.displayPrompt,
     interaction: {
      type: "reorder",
@@ -155,7 +155,7 @@ export function adaptTextbookPracticeToUniversal(
     category: "practice_cloze",
     title: currentSubheading || parsed.keywordHint || "Điền từ vào chỗ trống",
     prompt: parsed.displayPrompt,
-    promptTranslation,
+    explanation: explanation || undefined,
     hint: parsed.keywordHint || undefined,
     audioText: parsed.answer || parsed.displayPrompt,
     interaction: {
@@ -175,7 +175,7 @@ export function adaptTextbookPracticeToUniversal(
    category: "practice_open",
    title: currentSubheading || "Câu hỏi luyện tập",
    prompt: parsed.displayPrompt,
-   promptTranslation,
+   explanation: explanation || undefined,
    audioText: parsed.displayPrompt,
    interaction: {
     type: "open",

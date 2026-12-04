@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
+import {
+ pairPracticeBlankAnswers,
+ textbookLessonToReviewLesson,
+} from "../components/business-chinese/business-chinese-study-utils";
 import { getTextbookCatalog, getTextbookLesson } from "./business-chinese-static-content";
 
 const expectedVocabularyHashes = [
@@ -14,29 +18,29 @@ const expectedVocabularyHashes = [
  "855c0d26a61c3f578a96ef4e63b457847cedb204545f910205d8c65605bc5dc2",
  "7b1ca4695d608c55f60111671b75e6f86f60aa82ceccf696ea4c30c67822b315",
  "58706bff00e26dbc423550e411974cdbd1837475ac278045359acc78c1f44c38",
- "9cea1363dc36ba4b2a8d61965b42e4e3cf80864ef85f67706399aa6700e4e43e",
- "c9b42cbd9f79a2a95eca5c92767acbaadfd7f5dc9f6ac7a78012ed7cb550dd51",
- "2d52880c671ad0b17eda9ae5804dcca9c1d881c9974f7e2bcf523d55ac68c648",
- "53a41cb601adde7bd93a23f4a3e2ca01c986f201973c0416b9f7549a7044815a",
- "19ef0fc7eef2734e333d719a67c7cb76bfd1c43b9dd8d359cdd8db0c4728d2d2",
+ "76e4c85fba95b13ae560c6d4c1cc2bc5347c3db2591d8b6f5ce64004f1837676",
+ "f83f5bfd70bd6b10c4d906b59c5e20e1d25f28cc50a530c125f7de1bf4dfa5c5",
+ "4c2166931042f76e1f5558957855a745b0eb74e17bb58d0191c39a0621c7a83b",
+ "0f59158280e7f682b882d47a53953e4c0caa8450d0370061db937917a31c7db7",
+ "0c1092b3b0da9ab2dea871a72378c77b67fc0073a4c2a0224a6909706cfcb26c",
 ];
 
 const expectedSectionHashes = [
- "b8211a80d108880f0344b3ca9680c3c752e393317da6b76c512bb5023c1c3a4d",
- "b6e8d3b79ea9362e00ba44cce0e8c7a45de7257987a08db68cd6d34d2e762a7b",
+ "23dd65b2ea452a56153a4930d1e239815ff183c266cc9ea8215d287404026416",
+ "19731682ac3b4562aa99dd5c1a22dc470935b6ab50682baab6c3da4647d89ef4",
  "68acc8ce974af8bcef3c30110650e9b69f9d0dc98ce0ec6a1210776f060d1569",
- "5d760370cf95200a95cef6ec3d35c628d84f42dff6e598ef94ad6e85b9f639d4",
+ "33737b7cfb9a96733a4a807636b83aefced5deddce7bec5fb61b08fcf57cc740",
  "ff529695add9b4f5605f4f51827b8d954a96a7769cf7ab91dd154a5b6528325c",
- "75ac9b1e4abdb90677414e29437d6d2e1cc096895c0b4964020f326bf3cadd73",
+ "586bdae1b40a125ad65ae49b7aff58a24757cfe0381aec9efc0aab48e2458d0c",
  "5ce5f3ad2bc9b91557ab486c2c55763d4ad556233b6a1265748c7d951264631f",
  "3e1794aa728c125d2ce543d1baa7ecd35965548e7820968738c5fd3734e4108c",
  "8ccbb888544ee5286594a9c23053010cb53406b83afd39eb98dd9c1e41e4046c",
- "2d41d841b8d874a161dc84bfc259b1f91a520a0dc9eecad3c62471c396b55547",
- "3bd33ab7ede8bd48ceb2e2e59ac45f5ef7e960b272e1d014e979b215ef8d4bb3",
- "c7afd7b2479339962783f52b0ce18c7f82692966c6948950eba7a4145e85dc0a",
- "a4d7a269468a74fdcd2c8be0a15b1a84f3d10bc9e8f752318e8187f3a23498d2",
- "1430fd666b44fe7e9fc6ffdb33d5b59ddbc1a8389be59aa3a58828eee98810a8",
- "8fe53da18066523b639bd77312cb0a259c598da5be4e46bc7488dc194eda61fe",
+ "bd2c51bda0e3a18352cf3776ec3a9875e34e581b26dc72a6888713952fde1bbe",
+ "a7167714bab49b3e69b23da26ababed5fa0e08e14263a287aa23a4cc25c3b860",
+ "9fa87bc5be926fe5f9aeac5198b1225f6b645b178a5a50f9867447613961af60",
+ "b655489090115b19d9f2813446ecb3182d2caae43c1e848aa4e51e946b4e5922",
+ "327030f48ed753a4ad4c2029d122127848d1a29ce5d3cb315ad525a0971bb0f6",
+ "d3e9de2a93a1869d9a540d832a9adc1977867ab4ec3a733075def5a245728eb2",
 ];
 
 const lessons = Array.from({ length: 15 }, (_, index) => {
@@ -46,41 +50,43 @@ const lessons = Array.from({ length: 15 }, (_, index) => {
 });
 
 describe("Nhịp cầu static content", () => {
- it("keeps all fifteen source lessons and all 831 authoritative workbook rows", () => {
+ it("keeps all fifteen lessons and their source vocabulary counts", () => {
   const catalog = getTextbookCatalog().find((book) => book.key === "nhip-cau");
   expect(catalog?.lessons).toHaveLength(15);
   expect(lessons.map((lesson) => lesson.vocab.length)).toEqual([
-   70, 54, 75, 71, 71, 69, 65, 65, 67, 59, 75, 62, 42, 71, 24,
+   70, 54, 75, 71, 71, 69, 65, 65, 67, 59, 75, 63, 84, 75, 68,
   ]);
-  expect(lessons.flatMap((lesson) => lesson.vocab)).toHaveLength(940);
+  expect(lessons.flatMap((lesson) => lesson.vocab)).toHaveLength(1031);
   expect(lessons.map((lesson) => lesson.sections.map((section) => section.category))).toEqual(
    Array.from({ length: 15 }, () => ["text", "vocab", "vocab", "grammar", "text", "practice"]),
   );
   const blocks = lessons.flatMap((lesson) => lesson.sections.flatMap((section) => section.blocks));
-  expect(blocks).toHaveLength(5837);
-  expect(blocks.filter((block) => block.type === "table")).toHaveLength(69);
+  expect(blocks).toHaveLength(6767);
+  expect(blocks.filter((block) => block.type === "table")).toHaveLength(70);
   expect(new Set(blocks.map((block) => block.id)).size).toBe(blocks.length);
  });
 
- it("preserves exact lexical values and order from the workbook, including blank parts of speech", () => {
+ it("preserves exact lexical values and order from the workbook and the textbook", () => {
   expect(
    lessons.map((lesson) =>
     createHash("sha256")
      .update(
       JSON.stringify(
        lesson.vocab
-        .filter((word) => !word.id.startsWith(`${lesson.id}-vocab-bo-sung-`))
+        .filter((word) => lesson.number >= 11 || !word.id.startsWith(`${lesson.id}-vocab-bo-sung-`))
         .map((word) => [word.hanzi, word.pinyin, word.pos, word.hanviet, word.meaning]),
       ),
      )
      .digest("hex"),
    ),
   ).toEqual(expectedVocabularyHashes);
-  const workbookVocab = lessons.flatMap((lesson) =>
-   lesson.vocab.filter((word) => !word.id.startsWith(`${lesson.id}-vocab-bo-sung-`)),
-  );
-  expect(workbookVocab).toHaveLength(831);
-  expect(workbookVocab.filter((word) => !word.pos)).toHaveLength(65);
+  const workbookVocab = lessons
+   .slice(0, 10)
+   .flatMap((lesson) =>
+    lesson.vocab.filter((word) => !word.id.startsWith(`${lesson.id}-vocab-bo-sung-`)),
+   );
+  expect(workbookVocab).toHaveLength(581);
+  expect(workbookVocab.filter((word) => !word.pos)).toHaveLength(53);
   for (const lesson of lessons) {
    const table = lesson.sections
     .flatMap((section) => section.blocks)
@@ -100,10 +106,12 @@ describe("Nhịp cầu static content", () => {
     .filter((section) => section.category === "text")
     .flatMap((section) => section.blocks),
   );
-  expect(reading).toHaveLength(720);
-  expect(reading.filter((block) => block.translation)).toHaveLength(614);
-  expect(reading.filter((block) => block.speaker)).toHaveLength(209);
-  for (const block of reading) expect(typeof block.translation).toBe("string");
+  expect(reading).toHaveLength(811);
+  expect(reading.filter((block) => block.translation)).toHaveLength(437);
+  expect(reading.filter((block) => block.speaker)).toHaveLength(260);
+  for (const block of reading) {
+   expect(typeof block.translation).toBe("string");
+  }
   const narrative = reading.find((block) => block.text.includes("仿佛跳着舞在向我讲述："));
   expect(narrative?.speaker).toBeUndefined();
   expect(narrative?.translation).toContain(":");
@@ -112,6 +120,63 @@ describe("Nhịp cầu static content", () => {
    text: '同学们，你们知道什么是"东西"吗？',
    translation: 'Các em, các em có biết "đông tây" là gì không?',
   });
+ });
+
+ it.each([
+  [11, "在北京的一个蔬菜市场"],
+  [12, "在我们那村里"],
+  [13, "我的家在美国"],
+  [14, "人们走过她的帐篷"],
+  [15, "李英和做公安工作的老同学钱平一起去看电影"],
+ ])("serves the textbook reading for lesson %i", (number, excerpt) => {
+  const reading = getTextbookLesson("nhip-cau", number)?.sections[0];
+  expect(reading?.category).toBe("text");
+  expect(reading?.blocks.some((block) => block.text.includes(excerpt))).toBe(true);
+ });
+
+ it.each([11, 12])("shows grammar and exercise vocabulary examples in lesson %i", (number) => {
+  const lesson = getTextbookLesson("nhip-cau", number);
+  if (!lesson) throw new Error(`Missing Nhịp cầu lesson ${number}.`);
+  const examples = textbookLessonToReviewLesson(lesson).vocab.flatMap((word) => word.examples);
+  expect(
+   examples.filter((example) => ["Ngữ pháp", "Bài tập"].includes(example.source_ref)),
+  ).toHaveLength(12);
+ });
+
+ it("keeps the textbook collocations in the established lesson format", () => {
+  for (const lesson of lessons.slice(10)) {
+   const collocations = lesson.sections[2];
+   expect(collocations?.category).toBe("vocab");
+   for (const block of collocations?.blocks ?? []) {
+    expect(block.rows).toEqual([]);
+    expect(block.text).not.toMatch(/[［］【】〔〕「」~～]/u);
+    if (block.type === "subheading") {
+     expect(block.text).toMatch(/^\([一二三四五六七八九十]+\) \p{Script=Han}+ \[[^\]]+\]$/u);
+    } else {
+     expect(block.type).toBe("paragraph");
+    }
+   }
+  }
+  const collocations = getTextbookLesson("nhip-cau", 11)?.sections[2]?.blocks;
+  expect(collocations?.slice(0, 4).map((block) => block.text)).toEqual([
+   "(一) 检验 [jiǎnyàn]",
+   "Động từ đi kèm:",
+   "开始检验 (bắt đầu kiểm nghiệm)",
+   "进行检验 (tiến hành kiểm nghiệm)",
+  ]);
+ });
+
+ it("renders transcribed textbook content as native lesson blocks", () => {
+  const lesson = getTextbookLesson("nhip-cau", 11);
+  expect(lesson?.sections[3]?.blocks[0]?.text).toContain("谁也不知道他想买什么菜");
+  expect(lesson?.sections[4]?.blocks.some((block) => block.speaker === "医生")).toBe(true);
+  expect(
+   lesson?.sections[5]?.blocks.find((block) => block.type === "table")?.rows[1]?.slice(0, 3),
+  ).toEqual(["1", "讥笑", "嘲笑"]);
+  for (const item of lessons.slice(10)) {
+   const blocks = item.sections.flatMap((section) => section.blocks);
+   expect(blocks.every((block) => !block.image)).toBe(true);
+  }
  });
 
  it("keeps source supplementary annotations distinct from workbook vocabulary", () => {
@@ -125,23 +190,94 @@ describe("Nhịp cầu static content", () => {
      : [],
    );
   });
-  expect(annotationRows).toHaveLength(33);
+  expect(annotationRows).toHaveLength(18);
   expect(annotationRows).toContainEqual([
    "娘家",
    "niángjia",
    "nhà mẹ đẻ (của phụ nữ đã lấy chồng)",
    "nương gia",
   ]);
-  expect(annotationRows).toContainEqual([
-   "付三押一",
-   "fù sān yā yī",
-   "trả ba tháng tiền thuê và thế chân một tháng (hợp đồng thuê nhà)",
-   "phó tam áp nhất",
-  ]);
+  const lesson15 = lessons.find((lesson) => lesson.number === 15);
+  expect(
+   lesson15?.sections
+    .flatMap((section) => section.blocks)
+    .find((block) => block.id === "nhip-cau-lesson-15-pdf-listening-vocab")?.rows,
+  ).toContainEqual(["惭愧", "cánkuì", "xấu hổ", ""]);
   const lesson2 = lessons.find((lesson) => lesson.number === 2);
   expect(lesson2?.vocab.some((word) => word.hanzi === "娘家")).toBe(false);
   expect(JSON.stringify(lessons)).toContain("中国青少年发展基金会");
   expect(JSON.stringify(lessons)).toContain("Tên riêng (专名)");
+ });
+
+ it("covers every synonym prompt with a hidden suggested answer", () => {
+  const table = getTextbookLesson("nhip-cau", 11)?.sections[5]?.blocks[1];
+  expect(table?.type).toBe("table");
+  expect(table?.answerColumnIndexes).toEqual([2, 3]);
+  expect(table?.rows.slice(1).map((row) => row.slice(1, 3))).toEqual([
+   ["讥笑", "嘲笑"],
+   ["仔细", "细心"],
+   ["灌溉", "浇灌"],
+   ["保护", "爱护"],
+   ["检验", "检查"],
+   ["观察", "察看"],
+   ["令", "使"],
+   ["交易", "买卖"],
+   ["财富", "财产"],
+  ]);
+ });
+
+ it("keeps the antonym and collocation suggestions hidden in their exercise tables", () => {
+  const practice = getTextbookLesson("nhip-cau", 11)?.sections[5];
+  const antonyms = practice?.blocks[3];
+  const collocations = practice?.blocks[5];
+  expect(antonyms?.answerColumnIndexes).toEqual([2, 3]);
+  expect(antonyms?.rows.slice(1).map((row) => row[2])).toEqual([
+   "老",
+   "好",
+   "迟钝",
+   "生存",
+   "马虎",
+   "主观",
+   "破坏",
+   "忽视",
+  ]);
+  expect(collocations?.answerColumnIndexes).toEqual([4, 5, 6]);
+  expect(collocations?.rows.slice(1).map((row) => row.slice(4, 6))).toEqual([
+   ["合理消费", "消费水平"],
+   ["仔细观察", "观察病情"],
+   ["依法保护", "保护环境"],
+   ["严重污染", "污染水源"],
+   ["比较客观", "客观条件"],
+   ["严格检验", "检验质量"],
+   ["卫生标准", "标准答案"],
+   ["严重后果", "后果严重"],
+   ["难以生存", "生存环境"],
+  ]);
+ });
+
+ it("pairs the new answer suggestions with the correct textbook prompts", () => {
+  expect(
+   lessons.slice(10).map((lesson) => {
+    const practice = lesson.sections[5];
+    if (!practice) throw new Error(`Missing practice section for lesson ${lesson.number}.`);
+    const { pairedAnswers, consumedAnswerBlockIds } = pairPracticeBlankAnswers(practice.blocks);
+    expect(pairedAnswers.get(`${practice.id}-pdf-fill-1`)).toBeTruthy();
+    expect(consumedAnswerBlockIds.has(`${practice.id}-pdf-fill-answers`)).toBe(true);
+    return pairedAnswers.size;
+   }),
+  ).toEqual([18, 12, 35, 10, 10]);
+ });
+
+ it("renders lesson 11 listening judgments and blanks as native exercises", () => {
+  const practice = getTextbookLesson("nhip-cau", 11)?.sections[5];
+  const judgments = practice?.blocks.find((block) => block.id.endsWith("-pdf-121"));
+  expect(judgments?.type).toBe("table");
+  expect(judgments?.answerColumnIndexes).toEqual([2, 3]);
+  expect(judgments?.rows.slice(1).map((row) => row[2])).toEqual(["Đ", "S", "S", "Đ", "Đ", "S"]);
+  const blanks = [129, 130].map((number) =>
+   practice?.blocks.find((block) => block.id.endsWith(`-pdf-${number}`)),
+  );
+  expect(blanks.map((block) => (block?.text.match(/____/gu) ?? []).length)).toEqual([3, 6]);
  });
 
  it("uses existing hidden-answer data without inventing listening blanks", () => {
