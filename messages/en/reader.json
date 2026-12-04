@@ -87,11 +87,11 @@
    },
    "personal": {
     "title": "Personal learning",
-    "description": "Imported personal curriculum and exercises with progress owned by HanziHome."
+    "description": "Imported personal curriculum and exercises with saved learning progress."
    },
    "humanities": {
     "title": "Humanities & Translation",
-    "description": "Literature, history, translation, and interpreting inside HanziHome Reader."
+    "description": "Literature, history, translation, and interpreting in the Reader."
    }
   },
   "hskVolumes": {

@@ -1,16 +1,7 @@
 "use client";
 
 import { type FormEvent, type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
-import {
- Languages,
- LockKeyhole,
- Moon,
- Search,
- Settings,
- Sparkles,
- Sun,
- WifiOff,
-} from "lucide-react";
+import { Languages, LockKeyhole, Search, Settings, WifiOff } from "lucide-react";
 import { type User } from "@supabase/supabase-js";
 import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
@@ -47,7 +38,6 @@ import {
 } from "./app-header-breadcrumb";
 import { FocusModeRouteGuard } from "../navigation/FocusModeRouteGuard";
 import { ProfileSettingsMenu } from "./ProfileSettingsMenu";
-import { type Theme, useTheme } from "../theme/ThemeProvider";
 
 type BreadcrumbMessageKey =
  | "breadcrumbs.study"
@@ -79,7 +69,6 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
  const t = useTranslations("Shell");
  const { user } = useClientSession();
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
- const { theme, toggleTheme } = useTheme();
  const pathname = usePathname();
  const searchParams = useSearchParams();
  const isNavPending = useSelector(navigationPendingStore, (state) => state.isPending);
@@ -163,10 +152,8 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
       routeToolbarActive={hasRouteToolbar}
       focusModeEnabled={focusModeEnabled}
       user={user}
-      theme={theme}
       lookupEnabled={lookupEnabled}
       onOpenSearch={globalSearchStore.actions.openSearch}
-      onToggleTheme={toggleTheme}
       onLookupEnabledChange={(enabled) => setLookupEnabled(pathname, enabled)}
       onFocusModeEnabledChange={setFocusModeEnabled}
       actions={actions}
@@ -294,10 +281,8 @@ function HeaderUtilityArea({
  routeToolbarActive,
  focusModeEnabled,
  user,
- theme,
  lookupEnabled,
  onOpenSearch,
- onToggleTheme,
  onLookupEnabledChange,
  onFocusModeEnabledChange,
  actions,
@@ -307,10 +292,8 @@ function HeaderUtilityArea({
  routeToolbarActive: boolean;
  focusModeEnabled: boolean;
  user?: User | null;
- theme: Theme;
  lookupEnabled: boolean;
  onOpenSearch: () => void;
- onToggleTheme: () => void;
  onLookupEnabledChange: (enabled: boolean) => void;
  onFocusModeEnabledChange: (enabled: boolean) => void;
  actions?: ReactNode;
@@ -319,7 +302,6 @@ function HeaderUtilityArea({
 }) {
  const t = useTranslations("Shell");
  const [settingsTab, setSettingsTab] = useState("reading");
- const { uiStyle, setUiStyle } = useTheme();
  const readingSettings = useSelector(headerToolbarStore, (state) => state.readingSettings);
  const listeningSettings = useSelector(headerToolbarStore, (state) => state.listeningSettings);
 
@@ -390,17 +372,6 @@ function HeaderUtilityArea({
         <TabsContent value="general" className="grid">
          <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
           <Typography as="span" variant="bodySmall" className="flex items-center gap-2">
-           {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-           {t("header.darkTheme")}
-          </Typography>
-          <Switch
-           checked={theme === "dark"}
-           onCheckedChange={onToggleTheme}
-           aria-label={t("header.darkTheme")}
-          />
-         </label>
-         <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
-          <Typography as="span" variant="bodySmall" className="flex items-center gap-2">
            <Languages className="size-4" />
            {t("header.pageLookup")}
           </Typography>
@@ -423,17 +394,6 @@ function HeaderUtilityArea({
              toast.warning(t("header.focusModeWarning"), { duration: 5200 });
             onFocusModeEnabledChange(enabled);
            }}
-          />
-         </label>
-         <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
-          <Typography as="span" variant="bodySmall" className="flex items-center gap-2">
-           <Sparkles aria-hidden="true" className="size-4" />
-           {t("header.tactileUi")}
-          </Typography>
-          <Switch
-           checked={uiStyle === "tactile"}
-           onCheckedChange={(enabled) => setUiStyle(enabled ? "tactile" : "classic")}
-           aria-label={t("header.tactileUi")}
           />
          </label>
         </TabsContent>

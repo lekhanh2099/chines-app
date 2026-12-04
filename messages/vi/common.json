@@ -59,7 +59,7 @@
   "courseSeriesHeading": "Tất cả giáo trình",
   "courseSeriesDescription": "Chọn giáo trình để xem quyển và bài học.",
   "noCoursesTitle": "Chưa có giáo trình",
-  "noCoursesDescription": "Dữ liệu khóa học chưa khả dụng trong thư viện HanziHome.",
+  "noCoursesDescription": "Dữ liệu khóa học chưa khả dụng trong thư viện.",
   "collection": "Bộ giáo trình",
   "draft": "Dữ liệu nháp",
   "missingAdvancedVolume": "Thiếu Cao cấp III",
@@ -82,7 +82,7 @@
   "recentTitle": "Tiếp tục học",
   "resume": "Tiếp tục",
   "loadingRecent": "Đang tải bài vừa học",
-  "loading": "Đang tải thư viện HanziHome",
+  "loading": "Đang tải thư viện",
   "edit": "Sửa",
   "exitEdit": "Tắt sửa",
   "groups": {

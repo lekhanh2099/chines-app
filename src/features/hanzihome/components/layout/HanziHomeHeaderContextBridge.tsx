@@ -44,6 +44,8 @@ export function HanziHomeHeaderContextBridge({
 }) {
  const router = useRouter();
  const tHeader = useTranslations("Shell.header");
+ const tNavigation = useTranslations("Shell.navigation.items");
+ const libraryLabel = tNavigation("lessons");
  const requestNavigation = useUnsavedDraftGuard(false);
  const queryClient = useQueryClient();
  const searchParams = useSearchParams();
@@ -61,9 +63,9 @@ export function HanziHomeHeaderContextBridge({
       href="/hanzihome"
       disabled={focusModeEnabled}
       className="max-w-[9rem]"
-      title="HanziHome"
+      title={libraryLabel}
      >
-      HanziHome
+      {libraryLabel}
      </AppHeaderBreadcrumbLink>
     </AppHeaderBreadcrumbItem>
     <AppHeaderBreadcrumbSeparator className="hidden md:flex" />
@@ -133,6 +135,7 @@ export function HanziHomeHeaderContextBridge({
    selectedCourseTitle,
    selectedLesson.id,
    tHeader,
+   libraryLabel,
   ],
  );
 

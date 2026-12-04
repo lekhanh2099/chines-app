@@ -159,4 +159,5 @@ keeps its accent identity with a restrained shell tint.
 
 Check Hanzi and Pinyin contrast against the actual reading surface in all seven
 palettes. Inspect Classic and Tactile on desktop, ultrawide, portrait tablet
-and mobile, and verify that navigation collapse does not animate layout width.
+and mobile. Verify that Tactile collapse transitions smoothly and switches
+widths immediately with reduced motion.

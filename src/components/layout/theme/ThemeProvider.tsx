@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import {
+ createContext,
+ useContext,
+ useEffect,
+ useLayoutEffect,
+ useState,
+ useSyncExternalStore,
+} from "react";
 
 import {
  DEFAULT_THEME_MODE,
@@ -107,6 +114,49 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   document.documentElement.setAttribute("data-ui-style", uiStyle);
   localStorage.setItem(UI_STYLE_STORAGE_KEY, uiStyle);
  }, [isHydrated, uiStyle]);
+
+ useEffect(() => {
+  if (!isHydrated) return;
+
+  const color = getComputedStyle(document.documentElement)
+   .getPropertyValue("--theme-primary")
+   .trim();
+  if (!color) return;
+
+  const controller = new AbortController();
+  const hideFallbackIcons = () => {
+   for (const fallback of document.head.querySelectorAll<HTMLLinkElement>(
+    'link[rel~="icon"]:not(#app-theme-favicon)',
+   )) {
+    fallback.media = "not all";
+   }
+  };
+  const observer = new MutationObserver(hideFallbackIcons);
+
+  void fetch("/favicon.svg", { signal: controller.signal })
+   .then((response) => (response.ok ? response.text() : null))
+   .then((svg) => {
+    if (!svg || controller.signal.aborted) return;
+
+    const current = document.querySelector<HTMLLinkElement>("#app-theme-favicon");
+    const icon = current ?? document.createElement("link");
+    icon.id = "app-theme-favicon";
+    icon.rel = "icon";
+    icon.type = "image/svg+xml";
+    icon.sizes.value = "any";
+    icon.href = `data:image/svg+xml,${encodeURIComponent(svg.replace('fill="#fff"', `fill="${color}"`))}`;
+    hideFallbackIcons();
+    document.head.append(icon);
+    // Next can append fallback icons when streamed metadata arrives.
+    observer.observe(document.head, { childList: true });
+   })
+   .catch(() => {});
+
+  return () => {
+   controller.abort();
+   observer.disconnect();
+  };
+ }, [isHydrated, palette, theme]);
 
  const toggleTheme = () => {
   setMode(theme === "light" ? ThemeModeSchema.enum.dark : ThemeModeSchema.enum.light);

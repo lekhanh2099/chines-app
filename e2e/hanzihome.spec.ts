@@ -98,21 +98,30 @@ test("keeps account A state isolated after logout and account B login", async ({
  await openProfile(page, accountB.email);
 });
 
-test("persists the opt-in Tactile shell through Header Quick Settings and Settings", async ({
+test("persists the opt-in Tactile shell through Profile Appearance and Settings", async ({
  page,
 }) => {
  await login(page, accountA);
+ await expect(page).toHaveTitle("Trang học");
  const root = page.locator("html");
  const styleSwitch = page.getByRole("switch", { name: "Trải nghiệm UI mới", exact: true });
  await expect(root).toHaveAttribute("data-ui-style", "classic");
- await page.getByRole("button", { name: "Cài đặt nhanh", exact: true }).click();
- await page.getByRole("tab", { name: "Chung", exact: true }).click();
+ await openProfile(page, accountA.email);
+ await page.getByRole("button", { name: "Giao diện", exact: true }).click();
+ const favicon = page.locator("#app-theme-favicon");
+ await expect(favicon).toHaveAttribute("href", /^data:image\/svg\+xml,/);
+ const initialIcon = await favicon.getAttribute("href");
+ await page.getByRole("button", { name: "Ngọc bích", exact: true }).click();
+ await expect(root).toHaveAttribute("data-palette", "jade");
+ await expect.poll(() => favicon.getAttribute("href")).not.toBe(initialIcon);
  await expect(styleSwitch).not.toBeChecked();
  await styleSwitch.click();
  await expect(root).toHaveAttribute("data-ui-style", "tactile");
- await expect(
-  page.getByRole("navigation", { name: "Điều hướng nhanh trên máy tính" }),
- ).toBeVisible();
+ const navigation = page.getByRole("navigation", { name: "Điều hướng chính", exact: true });
+ await expect(navigation.getByRole("link", { name: "Trang chủ", exact: true })).toBeVisible();
+ await expect(page.getByRole("navigation", { name: "Điều hướng nhanh trên máy tính" })).toHaveCount(
+  0,
+ );
 
  await page.goto("/vi/settings?section=app");
  await page.reload();

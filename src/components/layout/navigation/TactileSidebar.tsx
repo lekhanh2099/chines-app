@@ -1,16 +1,12 @@
 "use client";
 
-import { useRef, type MouseEvent, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 
-import { AppLogoMark } from "@/components/layout/navigation/AppLogoMark";
 import type { NavigationItemId } from "@/components/layout/navigation/navigation-config";
-import { PanelToggleButton } from "@/components/layout/workspace/panel-toggle-button";
 import { Button } from "@/components/ui/actions/button";
-import { focusRingClassName } from "@/components/ui/focus-ring";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/overlays/tooltip";
-import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 const dockItems: readonly NavigationItemId[] = [
@@ -26,103 +22,83 @@ const dockItems: readonly NavigationItemId[] = [
 export function TactileSidebar({
  isCollapsed,
  toggleSidebar,
- homePending,
- onHomeClick,
  renderDockItem,
- brand,
  children,
 }: {
  isCollapsed: boolean;
  toggleSidebar: () => void;
- homePending: boolean;
- onHomeClick: (event: MouseEvent<HTMLAnchorElement>) => void;
  renderDockItem: (itemId: NavigationItemId) => ReactNode;
- brand: ReactNode;
  children: ReactNode;
 }) {
  const t = useTranslations("Shell");
- const dockToggleRef = useRef<HTMLButtonElement>(null);
  const dockGroupClass =
   "tactile:flex tactile:shrink-0 tactile:flex-col tactile:items-center tactile:gap-1 tactile:rounded-xl tactile:border tactile:border-transparent tactile:bg-inverse-surface tactile:py-2 tactile:shadow-tactile-dock";
  const toggleLabel = t(isCollapsed ? "navigation.expandContext" : "navigation.collapseContext");
- const ToggleIcon = isCollapsed ? PanelLeftOpen : PanelLeftClose;
 
  return (
-  <aside className="nova-shell-sidebar sticky top-0 hidden h-full min-h-0 shrink-0 lg:flex">
-   <nav
-    aria-label={t("navigation.aria.dock")}
-    className="tactile:flex tactile:w-14 tactile:shrink-0 tactile:flex-col tactile:justify-between tactile:gap-2 tactile:pr-1 tactile:pl-2.5 tactile:[@media(max-height:34rem)]:overflow-y-auto scrollbar-soft"
+  <aside
+   className={cn(
+    "nova-shell-sidebar sticky top-0 hidden h-full min-h-0 shrink-0 flex-col gap-2 overflow-hidden lg:flex",
+    isCollapsed ? "tactile:w-14" : "tactile:w-56",
+   )}
+  >
+   <div
+    className={cn(
+     "flex min-h-0 flex-1 flex-col",
+     isCollapsed ? "w-14 overflow-y-auto pr-1 pl-2.5 scrollbar-soft" : "w-56 px-2.5",
+    )}
    >
-    <div className={dockGroupClass}>
-     <Link
-      href="/"
-      aria-label="HanziHome"
-      className={cn(
-       "group/brand flex shrink-0 items-center justify-center rounded-lg",
-       focusRingClassName,
-       homePending && "pointer-events-none opacity-80",
-      )}
-      onClick={onHomeClick}
-     >
-      <AppLogoMark />
-     </Link>
-     <span
-      aria-hidden="true"
-      className="tactile:h-px tactile:w-6 tactile:bg-inverse-surface-raised"
-     />
-     {dockItems.map(renderDockItem)}
-    </div>
-    <div className={dockGroupClass}>
-     <Tooltip>
-      <TooltipTrigger asChild>
-       <Button
-        ref={dockToggleRef}
-        variant="railDock"
-        size="icon-sm"
-        aria-expanded={!isCollapsed}
-        aria-controls={isCollapsed ? undefined : "app-context-sidebar"}
-        aria-label={toggleLabel}
-        onClick={toggleSidebar}
-       >
-        <ToggleIcon aria-hidden="true" />
-       </Button>
-      </TooltipTrigger>
-      <TooltipContent side="right">{toggleLabel}</TooltipContent>
-     </Tooltip>
-     {renderDockItem("settings")}
-    </div>
-   </nav>
-
-   {isCollapsed ? null : (
-    <div
-     id="app-context-sidebar"
-     className="tactile:flex tactile:h-full tactile:min-h-0 tactile:w-56 tactile:flex-col tactile:overflow-hidden tactile:pr-2.5 tactile:pl-1.5"
-    >
-     <div className="tactile:flex tactile:h-14 tactile:shrink-0 tactile:items-center tactile:justify-between tactile:gap-2 tactile:px-2.5">
-      {brand}
-      <PanelToggleButton
-       open
-       onOpenChange={() => {
-        toggleSidebar();
-        dockToggleRef.current?.focus();
-       }}
-       label={t("navigation.sidebarLabel")}
-       size="md"
-       quiet
-      />
-     </div>
+    {isCollapsed ? (
      <nav
+      aria-label={t("navigation.aria.dock")}
+      className={cn(
+       dockGroupClass,
+       "motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200",
+      )}
+     >
+      {dockItems.map(renderDockItem)}
+     </nav>
+    ) : (
+     <nav
+      id="app-context-sidebar"
       aria-label={t("navigation.aria.main")}
       className={cn(
-       "min-h-0 flex-1 overflow-y-auto px-1.5 pb-2.5 scrollbar-soft",
+       "min-h-0 flex-1 overflow-y-auto px-1.5 py-2.5 scrollbar-soft motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200",
        "tactile:[&>div>section+section]:border-t tactile:[&>div>section+section]:border-border-subtle tactile:[&>div>section+section]:py-2",
        "tactile:[&_[id=sidebar-section-learning-reference]]:border-t tactile:[&_[id=sidebar-section-learning-reference]]:border-border-subtle tactile:[&_div.border-l]:border-border-default",
       )}
      >
       {children}
      </nav>
+    )}
+   </div>
+   <div className={isCollapsed ? "w-14 shrink-0 pr-1 pl-2.5" : "w-56 shrink-0 px-2.5"}>
+    <div
+     className={
+      isCollapsed
+       ? dockGroupClass
+       : "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1 border-t border-border-subtle px-1.5 py-2"
+     }
+    >
+     {renderDockItem("settings")}
+     <Tooltip>
+      <TooltipTrigger asChild>
+       <Button
+        variant={isCollapsed ? "railDock" : "ghost"}
+        size="icon-sm"
+        data-sidebar-toggle
+        aria-expanded={!isCollapsed}
+        aria-controls={isCollapsed ? undefined : "app-context-sidebar"}
+        aria-label={toggleLabel}
+        onClick={toggleSidebar}
+       >
+        <ChevronLeft aria-hidden="true" className={isCollapsed ? "rotate-180" : undefined} />
+       </Button>
+      </TooltipTrigger>
+      <TooltipContent side={isCollapsed ? "right" : "top"}>{toggleLabel}</TooltipContent>
+     </Tooltip>
     </div>
-   )}
+   </div>
   </aside>
  );
 }

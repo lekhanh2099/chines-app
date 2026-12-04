@@ -7,14 +7,13 @@ import OpenGraphImage, { generateImageMetadata as openGraphImageMetadata } from 
 describe("manifest", () => {
  it("returns valid PWA manifest properties", () => {
   const result = manifest();
-  expect(result.name).toBe("HanziHome — Chinese Learning Workspace");
-  expect(result.short_name).toBe("HanziHome");
+  expect(result.name).toBe("Chinese Learning Workspace");
+  expect(result.short_name).toBe("Study workspace");
   expect(result.display).toBe("standalone");
   expect(result.start_url).toBe("/");
   expect(result.theme_color).toBe("#111C3A");
   expect(result.background_color).toBe("#111C3A");
   expect(result.icons).toEqual([
-   { src: "/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
    { src: "/icon/192.png", sizes: "192x192", type: "image/png", purpose: "any" },
    { src: "/icon/512.png", sizes: "512x512", type: "image/png", purpose: "any" },
    { src: "/icon/maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
@@ -32,7 +31,7 @@ describe("manifest", () => {
  });
 
  it("renders a 180px Apple touch icon", async () => {
-  const response = AppleIcon();
+  const response = await AppleIcon();
   const png = Buffer.from(await response.arrayBuffer());
 
   expect(appleImageMetadata()).toEqual([
@@ -44,13 +43,13 @@ describe("manifest", () => {
  });
 
  it("renders a 1200x630 Open Graph image", async () => {
-  const response = OpenGraphImage();
+  const response = await OpenGraphImage();
   const png = Buffer.from(await response.arrayBuffer());
 
   expect(openGraphImageMetadata()).toEqual([
    {
     id: "1200x630.png",
-    alt: "HanziHome — Chinese Learning Workspace",
+    alt: "Chinese Learning Workspace",
     size: { width: 1200, height: 630 },
     contentType: "image/png",
    },

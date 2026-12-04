@@ -1,6 +1,6 @@
 {
  "title": "语境查词",
- "description": "使用 HanziHome 词典查询词条并检查语境中的读音。",
+ "description": "查询词典词条并核对语境中的读音。",
  "fields": {
   "term": "词语或汉字",
   "context": "语境句（可选）",

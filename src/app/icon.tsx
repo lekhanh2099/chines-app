@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { createElement } from "react";
 import { ImageResponse } from "next/og";
 
 export function generateImageMetadata() {
@@ -15,28 +18,33 @@ export default async function Icon({
  id: Promise<ReturnType<typeof generateImageMetadata>[number]["id"]>;
 }) {
  const imageId = await id;
- const dimension = imageId === "32.png" ? 32 : imageId === "192.png" ? 192 : 512;
- const maskable = imageId === "maskable.png";
+ const dimension =
+  imageId === "32.png" ? 32 : imageId === "180.png" ? 180 : imageId === "192.png" ? 192 : 512;
+ const monochrome = dimension === 32;
+ let svg = await readFile(
+  join(process.cwd(), "public", monochrome ? "favicon.svg" : "zhuo-app.svg"),
+  "utf8",
+ );
+ svg = svg.replace(/<style>[\s\S]*?<\/style>/, "");
+
+ if (monochrome) {
+  svg = svg.replace('viewBox="0 0 320 320"', 'width="320" height="320" viewBox="0 0 320 320"');
+ } else if (imageId === "maskable.png") {
+  svg = svg
+   .replace('viewBox="0 0 900 900"', 'viewBox="-112 -112 1124 1124"')
+   .replace(
+    "</defs>",
+    '</defs><rect x="-112" y="-112" width="1124" height="1124" fill="#f9ca92"/>',
+   );
+ }
 
  return new ImageResponse(
-  <svg width={dimension} height={dimension} viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-   <rect width="48" height="48" rx={maskable ? 0 : 10} fill="#111C3A" />
-   <g
-    transform={maskable ? "translate(14.064 18) scale(0.552)" : "translate(11.58 16.5) scale(0.69)"}
-   >
-    <path
-     d="M-0.5 -4.5 L18 -15.5 L36.5 -4.5"
-     fill="none"
-     stroke="#8DA2FF"
-     strokeWidth="5.5"
-     strokeLinecap="round"
-     strokeLinejoin="round"
-    />
-    <rect x="0" y="0" width="8.5" height="40" rx="2" fill="#F1F4FB" />
-    <rect x="27.5" y="0" width="8.5" height="40" rx="2" fill="#F1F4FB" />
-    <line x1="5" y1="20" x2="31" y2="20" stroke="#2DD4BF" strokeWidth="6.5" strokeLinecap="round" />
-   </g>
-  </svg>,
+  createElement("img", {
+   src: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`,
+   width: dimension,
+   height: dimension,
+   alt: "",
+  }),
   { width: dimension, height: dimension },
  );
 }

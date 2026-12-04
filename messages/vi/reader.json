@@ -87,11 +87,11 @@
    },
    "personal": {
     "title": "Học tập cá nhân",
-    "description": "Curriculum và bài tập cá nhân đã nhập, với tiến độ thuộc HanziHome."
+    "description": "Chương trình và bài tập cá nhân đã nhập, có lưu tiến độ học."
    },
    "humanities": {
     "title": "Văn sử & Dịch thuật",
-    "description": "Văn học, lịch sử, biên dịch và phiên dịch trong Reader HanziHome."
+    "description": "Văn học, lịch sử, biên dịch và phiên dịch trong mục Đọc bài."
    }
   },
   "hskVolumes": {

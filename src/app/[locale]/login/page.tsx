@@ -9,7 +9,7 @@ import { useAppForm } from "@/components/tanstack-form/hooks/form";
 import { TextField } from "@/components/tanstack-form/field/TextField";
 import { PasswordField } from "@/components/tanstack-form/field/PasswordField";
 import { Button } from "@/components/ui/actions/button";
-import { IconTile } from "@/components/ui/display/icon-tile";
+import { AppLogoMark } from "@/components/layout/navigation/AppLogoMark";
 import { FieldGroup } from "@/components/ui/forms/field";
 import { Spinner } from "@/components/ui/feedback/spinner";
 import { Card } from "@/components/ui/layout/card";
@@ -23,7 +23,7 @@ import {
 import { buildOAuthCallbackUrl } from "@/lib/auth/oauth-callback-url";
 import { getSafeNextPath } from "@/lib/auth/safe-next-path";
 import { toast } from "sonner";
-import { BookOpen, LogIn, UserPlus } from "lucide-react";
+import { LogIn, UserPlus } from "lucide-react";
 
 type LoginFormValues = {
  email: string;
@@ -120,7 +120,9 @@ export default function LoginPage() {
  }, [t]);
 
  useEffect(() => {
-  if (isResolved && user) window.location.replace(getLocalizedNextPathFromUrl());
+  if (isResolved && user && !document.querySelector("#zhuo-account-transition[open]")) {
+   window.location.replace(getLocalizedNextPathFromUrl());
+  }
  }, [getLocalizedNextPathFromUrl, isResolved, user]);
 
  async function signInWithGoogle() {
@@ -151,23 +153,46 @@ export default function LoginPage() {
   validators: { onChange: activeSchema, onSubmit: activeSchema },
   onSubmit: async ({ value }) => {
    if (isLogin) {
-    const { error } = await supabase.auth.signInWithPassword({
-     email: value.email,
-     password: value.password,
-    });
-
-    if (error) {
-     toast.error(t("toast.loginFailed"), {
-      description: t(
-       error.message.includes("HANZIHOME_SESSION_LIMIT_REACHED")
-        ? "toast.sessionLimitReached"
-        : "toast.invalidCredentials",
-      ),
-     });
-     return;
+    const transition =
+     typeof document === "undefined"
+      ? null
+      : document.querySelector<HTMLDialogElement>("#zhuo-account-transition");
+    if (transition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+     transition.showModal();
     }
+    const nextPath = transition?.open ? getLocalizedNextPathFromUrl() : undefined;
 
-    toast.success(t("toast.loginSuccess"));
+    try {
+     const { error } = await supabase.auth.signInWithPassword({
+      email: value.email,
+      password: value.password,
+     });
+
+     if (error) {
+      transition?.close();
+      toast.error(t("toast.loginFailed"), {
+       description: t(
+        error.message.includes("HANZIHOME_SESSION_LIMIT_REACHED")
+         ? "toast.sessionLimitReached"
+         : "toast.invalidCredentials",
+       ),
+      });
+      return;
+     }
+
+     toast.success(t("toast.loginSuccess"));
+     if (nextPath) {
+      if (transition?.open) {
+       await Promise.allSettled(
+        transition.getAnimations({ subtree: true }).map((animation) => animation.finished),
+       );
+      }
+      window.location.replace(nextPath);
+     }
+    } catch (error) {
+     transition?.close();
+     throw error;
+    }
    } else {
     const confirmUrl = new URL("/auth/confirm", window.location.origin);
     confirmUrl.searchParams.set("next", localizePathname("/", locale));
@@ -196,9 +221,7 @@ export default function LoginPage() {
  return (
   <main className="flex min-h-dvh flex-col justify-center gap-4 bg-bg-primary px-4 py-[max(1.5rem,env(safe-area-inset-top))] sm:px-6 lg:px-8">
    <div className="grid justify-items-center gap-3 sm:mx-auto sm:w-full sm:max-w-md">
-    <IconTile tone="inverse" size="lg">
-     <BookOpen />
-    </IconTile>
+    <AppLogoMark className="size-12" />
     <Typography
      as="h1"
      variant="sectionTitle"

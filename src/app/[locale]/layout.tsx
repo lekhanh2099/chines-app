@@ -1,12 +1,15 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import "../globals.css";
 import "../theme-palettes.css";
 import "../surface-system.css";
 import "../responsive-system.css";
+import { Typography } from "@/components/ui/display/typography";
 import { ThemeProvider } from "@/components/layout/theme/ThemeProvider";
 import { AppToaster } from "@/components/layout/runtime/AppToaster";
 import { VocabInspectorProvider } from "@/features/dictionary/components/VocabInspectorProvider";
@@ -30,23 +33,29 @@ import { PwaServiceWorkerRetirement } from "@/components/layout/runtime/PwaServi
 import { AutoSyncReconnectBridge } from "@/features/hanzihome/components/layout/AutoSyncReconnectBridge";
 import { PinyinSelectionBridge } from "@/features/reader/components/PinyinSelectionBridge";
 
+const accountArtwork = readFileSync(join(process.cwd(), "public", "zhuo-account.svg"), "utf8");
+
 const themeBootstrapScript = `(function(){try{var modes=${JSON.stringify(ThemeModeSchema.options)};var palettes=${JSON.stringify(ThemePaletteSchema.options)};var uiStyles=${JSON.stringify(UiStyleSchema.options)};var mode=localStorage.getItem(${JSON.stringify(THEME_MODE_STORAGE_KEY)});var palette=localStorage.getItem(${JSON.stringify(THEME_PALETTE_STORAGE_KEY)});var uiStyle=localStorage.getItem(${JSON.stringify(UI_STYLE_STORAGE_KEY)});if(!modes.includes(mode))mode=${JSON.stringify(DEFAULT_THEME_MODE)};if(!palettes.includes(palette))palette=${JSON.stringify(DEFAULT_THEME_PALETTE)};if(!uiStyles.includes(uiStyle))uiStyle=${JSON.stringify(DEFAULT_UI_STYLE)};var theme=mode==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):mode;var root=document.documentElement;root.setAttribute("data-theme",theme);root.setAttribute("data-theme-mode",mode);root.setAttribute("data-palette",palette);root.setAttribute("data-ui-style",uiStyle);root.classList.toggle("dark",theme==="dark")}catch{}})()`;
 
-export const metadata: Metadata = {
- title: "HanziHome — Chinese Learning Workspace",
- description: "A focused workspace for learning Chinese with HanziHome.",
- manifest: "/manifest.webmanifest",
- icons: {
-  icon: [
-   { url: "/favicon.svg?v=fda899ef", type: "image/svg+xml", sizes: "any" },
-   { url: "/icon/32.png", type: "image/png", sizes: "32x32" },
-   { url: "/icon/192.png", type: "image/png", sizes: "192x192" },
-   { url: "/icon/512.png", type: "image/png", sizes: "512x512" },
-  ],
-  shortcut: "/favicon.svg?v=fda899ef",
-  apple: { url: "/apple-icon/180.png", type: "image/png", sizes: "180x180" },
- },
-};
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+ const { locale } = await params;
+ if (!hasLocale(routing.locales, locale)) notFound();
+ const t = await getTranslations({ locale, namespace: "Home.page" });
+
+ return {
+  title: t("title"),
+  description: "A focused workspace for learning Chinese.",
+  manifest: "/manifest.webmanifest",
+  icons: {
+   icon: [
+    { url: "/favicon.svg?v=b193e57a", type: "image/svg+xml", sizes: "any" },
+    { url: "/icon/32.png", type: "image/png", sizes: "32x32" },
+   ],
+   shortcut: "/favicon.svg?v=b193e57a",
+   apple: { url: "/apple-icon/180.png", type: "image/png", sizes: "180x180" },
+  },
+ };
+}
 
 export function generateStaticParams() {
  if (process.env.NODE_ENV === "development") return [];
@@ -61,6 +70,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
  setRequestLocale(locale);
  const messages = await getMessages();
+ const tAuth = await getTranslations("Auth");
 
  return (
   <html
@@ -93,6 +103,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       </symbol>
      </defs>
     </svg>
+    <dialog
+     id="zhuo-account-transition"
+     className="account-transition"
+     closedby="none"
+     aria-label={tAuth("transitionPending")}
+    >
+     <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: accountArtwork }} />
+     <Typography as="p" role="status" className="sr-only">
+      {tAuth("transitionPending")}
+     </Typography>
+    </dialog>
     <NextIntlClientProvider locale={locale} messages={messages}>
      <ThemeProvider>
       <TooltipProvider>

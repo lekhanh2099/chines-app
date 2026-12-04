@@ -2,13 +2,13 @@
  "header": {
   "eyebrow": "Bài đọc hôm nay",
   "title": "Bài đọc tiếng Trung mỗi ngày",
-  "description": "Thư viện các bài đọc hằng ngày đã được kiểm tra và lưu trong HanziHome.",
+  "description": "Thư viện các bài đọc hằng ngày đã được kiểm tra và lưu lại.",
   "settings": "Cài đặt đọc",
   "openSample": "Mở bài mẫu"
  },
  "empty": {
   "title": "Chưa có bài đọc đã thu thập",
-  "description": "HanziHome hiện chỉ hiển thị thư viện bài đọc đã được đóng gói và kiểm tra."
+  "description": "Thư viện chỉ hiển thị các bài đọc đã qua kiểm tra."
  },
  "sample": {
   "eyebrow": "Bài mẫu offline",
@@ -108,7 +108,7 @@
  },
  "settings": {
   "title": "Daily Reading",
-  "description": "Cấu hình cách HanziHome tìm bài nguồn và phần hỗ trợ AI. Trạng thái, thư viện và lịch sử tác vụ nằm ở màn hình Daily Reading.",
+  "description": "Cấu hình cách app tìm bài nguồn và phần hỗ trợ AI. Trạng thái, thư viện và lịch sử tác vụ nằm ở màn hình Daily Reading.",
   "tabs": {
    "overview": "Tổng quan",
    "pipeline": "Tiến trình",
@@ -196,7 +196,7 @@
   },
   "capture": {
    "title": "Bài nguồn",
-   "description": "Chọn khi nào và loại bài nào HanziHome sẽ tìm. Một bài đã lưu được xem là hoàn tất ngay cả khi chưa có phần AI.",
+   "description": "Chọn lịch tìm kiếm và loại bài app sẽ tìm. Một bài đã lưu được xem là hoàn tất ngay cả khi chưa có phần AI.",
    "autoTitle": "Tự tìm một bài mỗi ngày",
    "autoDescription": "Khi tới giờ đã chọn, app sẽ tìm bài mới; nếu app đang đóng, lần mở tiếp theo sẽ chạy bù.",
    "timeLabel": "Giờ tìm bài",

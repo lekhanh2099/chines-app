@@ -1,6 +1,6 @@
 {
  "title": "Contextual lookup",
- "description": "Look up HanziHome dictionary entries and verify contextual pronunciation.",
+ "description": "Look up dictionary entries and verify pronunciation in context.",
  "fields": {
   "term": "Word or Hanzi",
   "context": "Context sentence (optional)",

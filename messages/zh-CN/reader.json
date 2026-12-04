@@ -87,11 +87,11 @@
    },
    "personal": {
     "title": "个性化学习",
-    "description": "已导入的个人课程和练习，学习进度由 HanziHome 管理。"
+    "description": "已导入的个人课程和练习，支持保存学习进度。"
    },
    "humanities": {
     "title": "人文与翻译",
-    "description": "在 HanziHome Reader 中学习文学、历史、笔译与口译。"
+    "description": "在阅读区学习文学、历史、笔译与口译。"
    }
   },
   "hskVolumes": {

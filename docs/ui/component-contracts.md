@@ -445,12 +445,13 @@ by Sidebar: do not enable feature columns at the same breakpoint unless both
 remain readable. Home stays one-column on portrait/Sidebar-constrained tablet
 layouts; split main/attention content only when the content area is wide enough.
 
-Tactile is an opt-in presentation of the same app navigation. On `lg+`, the
-56px dock keeps the primary routes visible while the 224px contextual sidebar
-shares the Classic sitemap and hides instantly when collapsed. A current route
-represented in the contextual sidebar has one `aria-current="page"` across the
-desktop rails. A dock shortcut may reflect the current route visually. The
-inset shell wraps the existing Header and `AppScrollViewport`.
+Tactile is an opt-in presentation of the same app navigation. On `lg+`, its
+56px collapsed dock shows icons for primary routes. Its 224px expanded sidebar
+uses labelled rows. The profile menu contains appearance controls.
+The footer groups Settings and the collapse toggle. Width changes use a short
+transition and respect reduced motion. The current route has one
+`aria-current="page"` when represented in the sidebar. The inset shell wraps
+the existing Header and `AppScrollViewport`.
 Reading focus and fullscreen use the full viewport, and tablet and phone keep
 their full-bleed frame and bottom navigation. Tactile Notes may use the compact
 count Badge in library navigation to align the counts beside folder names.

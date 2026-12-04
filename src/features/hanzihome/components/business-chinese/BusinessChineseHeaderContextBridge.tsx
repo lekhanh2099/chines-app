@@ -33,6 +33,8 @@ export function BusinessChineseHeaderContextBridge({
  onToggleLessonBookmark: () => void;
 }) {
  const t = useTranslations("BusinessChinese");
+ const tNavigation = useTranslations("Shell.navigation.items");
+ const libraryLabel = tNavigation("lessons");
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const selectedBook = books.find((book) => book.key === lesson.bookKey);
 
@@ -48,9 +50,9 @@ export function BusinessChineseHeaderContextBridge({
        href="/hanzihome"
        disabled={focusModeEnabled}
        className="shrink-0"
-       title="HanziHome"
+       title={libraryLabel}
       >
-       HanziHome
+       {libraryLabel}
       </AppHeaderBreadcrumbLink>
      </AppHeaderBreadcrumbItem>
      <AppHeaderBreadcrumbSeparator className="hidden 2xl:inline-flex" />
@@ -79,7 +81,16 @@ export function BusinessChineseHeaderContextBridge({
     />
    </>
   ),
-  [books, focusModeEnabled, lesson, selectedBook, t, isLessonBookmarked, onToggleLessonBookmark],
+  [
+   books,
+   focusModeEnabled,
+   lesson,
+   selectedBook,
+   t,
+   libraryLabel,
+   isLessonBookmarked,
+   onToggleLessonBookmark,
+  ],
  );
 
  useEffect(() => {
