@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const switchVariants = cva(
  cn(
-  "peer inline-flex shrink-0 cursor-pointer items-center rounded-full border border-border-default bg-bg-subtle transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-transparent",
+  "peer inline-flex shrink-0 cursor-pointer items-center rounded-full border border-border-default bg-bg-subtle transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-transparent tactile:border-transparent tactile:data-[state=unchecked]:bg-surface-muted tactile:shadow-tactile-inset",
   focusRingClassName,
  ),
  {
@@ -34,7 +34,7 @@ const switchVariants = cva(
 );
 
 const switchThumbVariants = cva(
- "pointer-events-none block translate-x-0.5 rounded-full bg-primary-foreground shadow-theme-sm transition-transform",
+ "pointer-events-none block translate-x-0.5 rounded-full bg-primary-foreground shadow-theme-sm transition-transform tactile:shadow-tactile-pill",
  {
   variants: {
    size: {

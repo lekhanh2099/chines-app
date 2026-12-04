@@ -286,3 +286,78 @@
 [data-theme-swatch="lagoon"] {
  background: oklch(0.49 0.106 201);
 }
+
+/* Opt-in matte shell palette accents. */
+[data-ui-style="tactile"][data-theme="light"][data-palette="mono"] {
+ --theme-shell-canvas: oklch(0.895 0.002 250);
+ --theme-background: oklch(0.977 0.002 250);
+ --theme-surface: oklch(0.968 0.002 250);
+ --theme-surface-raised: oklch(0.995 0 0);
+ --theme-surface-muted: oklch(0.934 0.002 250);
+ --theme-surface-hover: oklch(0.911 0.002 250);
+ --theme-reading-canvas: oklch(0.977 0.002 250);
+ --theme-reading-foreground: oklch(0.12 0 0);
+ --theme-reading-muted: oklch(0.39 0 0);
+ --theme-pinyin-review: oklch(0.375 0 0);
+ --theme-border: oklch(0.825 0.002 250);
+ --theme-border-subtle: oklch(0.876 0.002 250);
+ --theme-inverse-surface: oklch(0.17 0 0);
+ --theme-inverse-surface-raised: oklch(0.275 0 0);
+}
+
+[data-ui-style="tactile"][data-theme="dark"][data-palette="mono"] {
+ --theme-shell-canvas: oklch(0.128 0 0);
+ --theme-background: oklch(0.164 0 0);
+ --theme-surface: oklch(0.184 0 0);
+ --theme-surface-raised: oklch(0.235 0 0);
+ --theme-surface-muted: oklch(0.219 0 0);
+ --theme-surface-hover: oklch(0.269 0 0);
+ --theme-reading-canvas: oklch(0.191 0 0);
+ --theme-reading-foreground: oklch(0.978 0 0);
+ --theme-reading-muted: oklch(0.773 0 0);
+ --theme-pinyin-review: oklch(0.822 0 0);
+ --theme-border: oklch(0.303 0 0);
+ --theme-border-subtle: oklch(0.281 0 0);
+ --theme-inverse-surface: oklch(0.105 0 0);
+ --theme-inverse-surface-raised: oklch(0.226 0 0);
+}
+
+[data-ui-style="tactile"][data-theme="light"][data-palette="jade"] {
+ --theme-shell-canvas: oklch(0.925 0.016 158);
+}
+
+[data-ui-style="tactile"][data-theme="dark"][data-palette="jade"] {
+ --theme-shell-canvas: oklch(0.134 0.014 158);
+}
+
+[data-ui-style="tactile"][data-theme="light"][data-palette="warm"] {
+ --theme-shell-canvas: oklch(0.926 0.019 78);
+}
+
+[data-ui-style="tactile"][data-theme="dark"][data-palette="warm"] {
+ --theme-shell-canvas: oklch(0.138 0.015 58);
+}
+
+[data-ui-style="tactile"][data-theme="light"][data-palette="plum"] {
+ --theme-shell-canvas: oklch(0.929 0.016 320);
+}
+
+[data-ui-style="tactile"][data-theme="dark"][data-palette="plum"] {
+ --theme-shell-canvas: oklch(0.136 0.015 320);
+}
+
+[data-ui-style="tactile"][data-theme="light"][data-palette="tea"] {
+ --theme-shell-canvas: oklch(0.928 0.016 118);
+}
+
+[data-ui-style="tactile"][data-theme="dark"][data-palette="tea"] {
+ --theme-shell-canvas: oklch(0.135 0.014 118);
+}
+
+[data-ui-style="tactile"][data-theme="light"][data-palette="lagoon"] {
+ --theme-shell-canvas: oklch(0.925 0.017 206);
+}
+
+[data-ui-style="tactile"][data-theme="dark"][data-palette="lagoon"] {
+ --theme-shell-canvas: oklch(0.134 0.015 206);
+}

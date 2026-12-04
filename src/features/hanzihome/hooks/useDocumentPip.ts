@@ -106,12 +106,13 @@ export function useDocumentPip(): UseDocumentPipReturn {
     syncDocumentStylesToPipWindow(win.document);
 
     const handlePageHide = () => {
+     if (pipWindowRef.current !== win) return;
      pipWindowRef.current = null;
      setPipWindow(null);
      setIsOpen(false);
     };
 
-    win.addEventListener("pagehide", handlePageHide);
+    win.addEventListener("pagehide", handlePageHide, { once: true });
 
     pipWindowRef.current = win;
     setPipWindow(win);
@@ -123,6 +124,26 @@ export function useDocumentPip(): UseDocumentPipReturn {
   },
   [],
  );
+
+ useEffect(() => {
+  if (!pipWindow) return;
+
+  const source = document.documentElement;
+  const target = pipWindow.document.documentElement;
+  const attributes = ["class", "data-theme", "data-palette", "data-ui-style"];
+  const syncTheme = () => {
+   for (const attribute of attributes) {
+    const value = source.getAttribute(attribute);
+    if (value === null) target.removeAttribute(attribute);
+    else target.setAttribute(attribute, value);
+   }
+  };
+  const observer = new MutationObserver(syncTheme);
+  observer.observe(source, { attributes: true, attributeFilter: attributes });
+  syncTheme();
+
+  return () => observer.disconnect();
+ }, [pipWindow]);
 
  useEffect(() => {
   return () => {

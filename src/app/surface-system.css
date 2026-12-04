@@ -31,6 +31,26 @@
  background: var(--surface-base);
 }
 
+[data-ui-style="tactile"] {
+ --bg-input: var(--surface-subtle);
+}
+
+[data-ui-style="tactile"] header.nova-shell-header {
+ background: transparent;
+}
+
+[data-ui-style="tactile"] .nova-shell-sidebar {
+ background: var(--theme-shell-canvas);
+}
+
+[data-ui-style="tactile"] .app-active-item:not(:focus-visible) {
+ border-color: oklch(0 0 0 / 0);
+}
+
+[data-ui-style="tactile"] rt .text-warning {
+ color: var(--theme-pinyin-review);
+}
+
 .app-active-item {
  border-color: var(--surface-selected-border);
  background: var(--surface-selected);

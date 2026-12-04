@@ -4,11 +4,15 @@ import { Slot } from "radix-ui";
 
 import { cn } from "@/lib/utils";
 
+const navigationRailClassName =
+ "border-transparent font-medium text-foreground-muted hover:bg-surface-muted hover:text-foreground aria-[current=page]:bg-surface-muted/90 aria-[current=page]:font-semibold aria-[current=page]:text-primary aria-pressed:bg-surface-muted aria-pressed:font-semibold aria-pressed:text-primary data-[active=true]:bg-surface-muted data-[active=true]:text-primary [@media(pointer:coarse)]:min-h-11 " +
+ "aria-[current=page]:not-data-[size=icon]:relative aria-[current=page]:not-data-[size=icon]:before:pointer-events-none aria-[current=page]:not-data-[size=icon]:before:absolute aria-[current=page]:not-data-[size=icon]:before:inset-y-1.5 aria-[current=page]:not-data-[size=icon]:before:left-0 aria-[current=page]:not-data-[size=icon]:before:w-0.5 aria-[current=page]:not-data-[size=icon]:before:rounded-full aria-[current=page]:not-data-[size=icon]:before:bg-primary";
+
 const buttonVariants = cva("group/button ui-btn", {
  variants: {
   variant: {
    default:
-    "border-primary bg-primary text-primary-foreground shadow-theme-sm hover:border-primary-hover hover:bg-primary-hover",
+    "border-primary bg-primary text-primary-foreground shadow-theme-sm hover:border-primary-hover hover:bg-primary-hover tactile:not-aria-invalid:border-transparent tactile:not-aria-invalid:hover:border-border-strong tactile:hover:shadow-tactile-pill tactile:shadow-tactile-pill",
    outline: "ui-btn-outline",
    secondary:
     "border-border-default bg-surface-muted text-foreground hover:bg-surface-hover aria-expanded:bg-surface-hover aria-expanded:text-foreground",
@@ -16,11 +20,14 @@ const buttonVariants = cva("group/button ui-btn", {
    navigation:
     "border-transparent text-foreground-muted hover:bg-surface-muted hover:text-foreground",
    navigationActive: "border-border-default/80 bg-surface text-primary font-semibold shadow-xs",
-   navigationRail:
-    "border-transparent font-medium text-foreground-muted hover:bg-surface-muted hover:text-foreground aria-[current=page]:bg-surface-muted/90 aria-[current=page]:font-semibold aria-[current=page]:text-primary aria-pressed:bg-surface-muted aria-pressed:font-semibold aria-pressed:text-primary data-[active=true]:bg-surface-muted data-[active=true]:text-primary [@media(pointer:coarse)]:min-h-11 " +
-    "aria-[current=page]:not-data-[size=icon]:relative aria-[current=page]:not-data-[size=icon]:before:pointer-events-none aria-[current=page]:not-data-[size=icon]:before:absolute aria-[current=page]:not-data-[size=icon]:before:inset-y-1.5 aria-[current=page]:not-data-[size=icon]:before:left-0 aria-[current=page]:not-data-[size=icon]:before:w-0.5 aria-[current=page]:not-data-[size=icon]:before:rounded-full aria-[current=page]:not-data-[size=icon]:before:bg-primary",
+   navigationRail: navigationRailClassName,
    segmentedActive:
-    "border-border-subtle bg-surface text-primary font-semibold [&_[data-slot=typography]]:text-inherit",
+    "border-border-subtle bg-surface text-primary font-semibold [&_[data-slot=typography]]:text-inherit tactile:border-transparent tactile:shadow-tactile-pill",
+   railDock:
+    "border-transparent tactile:bg-transparent tactile:text-inverse-muted tactile:hover:bg-inverse-surface-raised tactile:hover:border-inverse-muted/40 tactile:hover:shadow-tactile-dock tactile:hover:text-inverse-foreground tactile:aria-[current=page]:bg-inverse-surface-raised tactile:aria-[current=page]:text-inverse-foreground tactile:aria-[current=page]:shadow-tactile-pill tactile:data-[active=true]:bg-inverse-surface-raised tactile:data-[active=true]:text-inverse-foreground tactile:data-[active=true]:shadow-tactile-pill",
+   tactileNav:
+    navigationRailClassName +
+    " tactile:hover:bg-surface-raised/70 tactile:hover:border-border-default tactile:hover:shadow-tactile-pill tactile:aria-[current=page]:bg-surface-raised tactile:aria-[current=page]:text-foreground tactile:aria-[current=page]:shadow-tactile-pill tactile:aria-[current=page]:before:hidden tactile:aria-pressed:bg-surface-raised tactile:aria-pressed:text-foreground tactile:aria-pressed:shadow-tactile-pill",
    tabUnderline:
     "relative rounded-none border-0 bg-transparent font-medium text-foreground-muted hover:bg-transparent hover:text-foreground aria-selected:font-semibold aria-selected:text-primary aria-selected:after:absolute aria-selected:after:inset-x-1 aria-selected:after:bottom-0 aria-selected:after:h-0.5 aria-selected:after:rounded-full aria-selected:after:bg-primary",
    active: "app-active-item [&_[data-slot=typography]]:text-inherit",
@@ -93,6 +100,13 @@ const buttonVariants = cva("group/button ui-btn", {
    dropTarget: "hover:border-accent/60",
   },
  },
+ compoundVariants: [
+  {
+   variant: ["outline", "secondary", "surface", "surfaceCard"],
+   class:
+    "tactile:not-aria-invalid:border-transparent tactile:not-aria-invalid:hover:border-border-strong tactile:hover:shadow-tactile-pill tactile:bg-surface-raised/85 tactile:shadow-tactile-card tactile:hover:bg-surface-raised",
+  },
+ ],
  defaultVariants: {
   variant: "default",
   size: "touch",

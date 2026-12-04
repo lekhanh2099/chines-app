@@ -33,6 +33,8 @@
   "paletteTitle": "界面配色",
   "paletteDescription": "统一调整页面与卡片背景，以及主色、选中状态和导航激活色。",
   "paletteAria": "选择界面配色",
+  "tactileUi": "体验新版界面",
+  "tactileUiDescription": "试用带有新版导航的 Tactile 界面。随时关闭即可回到经典界面。",
   "palettes": {
    "editorial": {
     "label": "Hanzi Studio 靛蓝",

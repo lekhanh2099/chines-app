@@ -6,6 +6,7 @@
   "resultCount": "{count} 个结果",
   "noResults": "没有与“{query}”匹配的词。",
   "empty": "本课还没有词汇。",
+  "moreActions": "词汇操作",
   "dictationPip": "词汇听写",
   "dictationPipTitle": "打开词汇听写浮窗（听中文或越南语）",
   "reviewPip": "打开画中画",

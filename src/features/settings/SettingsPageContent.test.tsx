@@ -156,6 +156,9 @@ it("keeps the initial switch markup stable when the browser store already has pr
 
   expect(markup).toMatch(/<button[^>]*aria-checked="true"[^>]*id="global-dictionary-lookup"/);
   expect(markup).toMatch(/<button[^>]*aria-checked="false"[^>]*id="notes-dictionary-lookup"/);
+  expect(markup).toMatch(/<button[^>]*aria-checked="false"[^>]*id="tactile-ui"/);
+  expect(markup).toContain('for="tactile-ui"');
+  expect(markup).toContain('aria-describedby="tactile-ui-description"');
  } finally {
   lookup.mockRestore();
  }

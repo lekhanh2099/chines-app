@@ -38,6 +38,8 @@
   "paletteTitle": "Bảng màu giao diện",
   "paletteDescription": "Đổi sắc nền trang, Card và màu primary/selected/navigation active theo cùng một palette.",
   "paletteAria": "Chọn bảng màu giao diện",
+  "tactileUi": "Trải nghiệm UI mới",
+  "tactileUiDescription": "Dùng thử giao diện Tactile với thanh điều hướng mới. Bạn có thể tắt để quay lại giao diện Classic bất cứ lúc nào.",
   "palettes": {
    "editorial": {
     "label": "Chàm Hanzi Studio",

@@ -3,6 +3,7 @@
   "aria": {
    "main": "Main navigation",
    "quick": "Quick navigation",
+   "dock": "Desktop quick navigation",
    "all": "All areas"
   },
   "groups": {
@@ -68,6 +69,8 @@
    "notes": "Notes"
   },
   "sidebarLabel": "navigation sidebar",
+  "expandContext": "Expand contextual sidebar",
+  "collapseContext": "Collapse contextual sidebar",
   "more": "More",
   "openAll": "Open all navigation",
   "sheetTitle": "Navigation"
@@ -77,6 +80,7 @@
   "openSearch": "Open HanziHome search",
   "quickSettings": "Quick settings",
   "darkTheme": "Dark theme",
+  "tactileUi": "Try new UI",
   "pageLookup": "Look up words on this page",
   "focusMode": "Focus mode",
   "connectionLost": "Mất kết nối",

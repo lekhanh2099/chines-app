@@ -13,6 +13,8 @@
  "text": {
   "openAnnotation": "Open note for {text}",
   "playFromCharacter": "Play from character {character}",
+  "peekPinyin": "Peek at pinyin for {character}",
+  "playFromCharacterDoubleClick": "Double-click to play from {character}",
   "inspectPinyin": "Check pinyin for {character}",
   "inspectUnconfirmedPinyin": "Pinyin for {character} needs review"
  }

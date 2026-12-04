@@ -199,7 +199,7 @@ function createHarness() {
     </StrictMode>,
    );
   },
-  async grouped() {
+  async grouped(withSpeech = false, withReadingUnits = true) {
    const messages = await loadAppMessages("vi");
    const analysis = analyzeContextualPronunciation({ text: "他不太伤心。" });
    root.render(
@@ -208,10 +208,13 @@ function createHarness() {
       <Reader
        data={[{ id: "grouped", zh: "他不太伤心。" }]}
        services={{
+        speech: withSpeech ? speech : undefined,
         lookup: (selection) => lookups.push(selection.text),
         pronunciationReview: {
          analyses: new Map([["grouped", analysis]]),
-         readingUnitsBySegmentId: new Map([["grouped", getContextualReadingUnits(analysis)]]),
+         readingUnitsBySegmentId: withReadingUnits
+          ? new Map([["grouped", getContextualReadingUnits(analysis)]])
+          : new Map(),
          onInspect: (target) => reviews.push(target.glyph.text),
         },
        }}

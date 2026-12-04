@@ -6,6 +6,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AppLocale } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 import { ThemeProvider } from "@/components/layout/theme/ThemeProvider";
+import * as themeProvider from "@/components/layout/theme/ThemeProvider";
+import { TooltipProvider } from "@/components/ui/overlays/tooltip";
 import { readingFocusStore } from "@/stores/shell/reading-focus-store";
 import { sidebarStore } from "@/stores/shell/sidebar-store";
 
@@ -96,7 +98,9 @@ describe("Sidebar translations", () => {
    const messages = await loadAppMessages(locale);
    const markup = renderToStaticMarkup(
     <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
-     <Sidebar canManageContent />
+     <ThemeProvider>
+      <Sidebar canManageContent />
+     </ThemeProvider>
     </NextIntlClientProvider>,
    );
 
@@ -121,7 +125,9 @@ describe("Sidebar translations", () => {
     currentPathname = navigationItems[firstItem].href;
     const groupMarkup = renderToStaticMarkup(
      <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
-      <Sidebar canManageContent />
+      <ThemeProvider>
+       <Sidebar canManageContent />
+      </ThemeProvider>
      </NextIntlClientProvider>,
     );
     if (group.id !== "learning")
@@ -146,7 +152,9 @@ describe("Sidebar translations", () => {
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <Sidebar canManageContent={false} />
+    <ThemeProvider>
+     <Sidebar canManageContent={false} />
+    </ThemeProvider>
    </NextIntlClientProvider>,
   );
   const groups = filterNavigationGroupsForContentCapability(false);
@@ -162,7 +170,9 @@ describe("Sidebar translations", () => {
    currentPathname = navigationItems[firstItem].href;
    const groupMarkup = renderToStaticMarkup(
     <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-     <Sidebar canManageContent={false} />
+     <ThemeProvider>
+      <Sidebar canManageContent={false} />
+     </ThemeProvider>
     </NextIntlClientProvider>,
    );
    expect(groupMarkup).not.toContain(messages.Shell.navigation.items.htmlArtifacts);
@@ -180,7 +190,9 @@ describe("Sidebar translations", () => {
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <Sidebar canManageContent={false} />
+    <ThemeProvider>
+     <Sidebar canManageContent={false} />
+    </ThemeProvider>
    </NextIntlClientProvider>,
   );
 
@@ -208,7 +220,9 @@ describe("Sidebar translations", () => {
    const messages = await loadAppMessages("vi");
    const markup = renderToStaticMarkup(
     <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-     <Sidebar canManageContent={false} />
+     <ThemeProvider>
+      <Sidebar canManageContent={false} />
+     </ThemeProvider>
     </NextIntlClientProvider>,
    );
    const activeLinks = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
@@ -284,7 +298,9 @@ describe("Sidebar translations", () => {
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <Sidebar canManageContent={false} />
+    <ThemeProvider>
+     <Sidebar canManageContent={false} />
+    </ThemeProvider>
    </NextIntlClientProvider>,
   );
   const activeLinks = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
@@ -308,7 +324,9 @@ describe("Sidebar translations", () => {
   const messages = await loadAppMessages("vi");
   const sidebarMarkup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <Sidebar canManageContent={false} />
+    <ThemeProvider>
+     <Sidebar canManageContent={false} />
+    </ThemeProvider>
    </NextIntlClientProvider>,
   );
   const mobileMarkup = renderToStaticMarkup(
@@ -367,7 +385,9 @@ describe("Sidebar translations", () => {
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <Sidebar canManageContent={false} />
+    <ThemeProvider>
+     <Sidebar canManageContent={false} />
+    </ThemeProvider>
    </NextIntlClientProvider>,
   );
   const activeLinks = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
@@ -385,7 +405,9 @@ describe("Sidebar translations", () => {
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <Sidebar canManageContent={false} />
+    <ThemeProvider>
+     <Sidebar canManageContent={false} />
+    </ThemeProvider>
    </NextIntlClientProvider>,
   );
   const disclosure = markup.match(
@@ -400,7 +422,9 @@ describe("Sidebar translations", () => {
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <Sidebar canManageContent={false} />
+    <ThemeProvider>
+     <Sidebar canManageContent={false} />
+    </ThemeProvider>
    </NextIntlClientProvider>,
   );
   const activeLink = markup.match(/<a(?=[^>]*aria-current="page")[^>]*>.*?<\/a>/)?.[0] ?? "";
@@ -422,6 +446,47 @@ describe("Sidebar translations", () => {
   expect(markup).not.toContain("Lê Khánh");
   expect(markup).not.toContain("HSK 4");
   expect(markup).not.toContain("5 ngày");
+ });
+});
+
+describe("Sidebar tactile dual-rail mode", () => {
+ afterEach(() => {
+  vi.restoreAllMocks();
+  sidebarStore.actions.setCollapsed(false);
+  currentPathname = "/reader";
+ });
+
+ it.each([false, true])("keeps one current route with collapsed = %s", async (collapsed) => {
+  currentPathname = "/notes";
+  sidebarStore.actions.setCollapsed(collapsed);
+  const readTheme = themeProvider.useTheme;
+  vi
+   .spyOn(themeProvider, "useTheme")
+   .mockImplementation(() => ({ ...readTheme(), uiStyle: "tactile" }));
+  const messages = await loadAppMessages("vi");
+  const markup = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <ThemeProvider>
+     <TooltipProvider>
+      <Sidebar canManageContent={false} />
+     </TooltipProvider>
+    </ThemeProvider>
+   </NextIntlClientProvider>,
+  );
+
+  expect(markup).toContain(`aria-label="${messages.Shell.navigation.aria.dock}"`);
+  expect(markup).toMatch(/<a(?=[^>]*href="\/")(?=[^>]*aria-label="HanziHome")/);
+  expect(markup).toContain('href="/settings?section=app"');
+  expect(markup).not.toContain("transition-all");
+  expect(markup.includes('id="app-context-sidebar"')).toBe(!collapsed);
+  const current = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
+  expect(current).toHaveLength(1);
+  expect(current[0]).toContain('href="/notes"');
+  expect(current[0]).toContain(`data-variant="${collapsed ? "railDock" : "tactileNav"}"`);
+  if (collapsed) {
+   expect(markup).toContain(messages.Shell.navigation.expandContext);
+   expect(markup).not.toContain('id="sidebar-section-textbooks"');
+  }
  });
 });
 

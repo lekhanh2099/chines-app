@@ -1545,8 +1545,9 @@ it
     await page
      .locator("[data-reader-segment]")
      .first()
-     .getByRole("button", { name: chrome.commands.listen, exact: true })
-     .click();
+     .locator('[aria-description^="Nhấn đúp để đọc từ chữ"]')
+     .first()
+     .dblclick();
     await browserExpect
      .poll(
       async () => (await page.evaluate(() => window.readingHarness.snapshot())).requests.length,
@@ -1723,8 +1724,9 @@ it
     await page
      .locator("[data-reader-segment]")
      .first()
-     .getByRole("button", { name: chrome.commands.listen, exact: true })
-     .click();
+     .locator('[aria-description^="Nhấn đúp để đọc từ chữ"]')
+     .first()
+     .dblclick();
     await browserExpect
      .poll(
       async () => (await page.evaluate(() => window.readingHarness.snapshot())).requests.length,

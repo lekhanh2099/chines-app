@@ -17,6 +17,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
      className={cn(
       "max-w-full min-w-0 truncate appearance-none rounded-lg border border-border-default/80 bg-surface-muted/50 font-medium text-foreground outline-none transition-colors select-none",
       "hover:bg-surface-muted hover:border-primary/40 focus:border-primary",
+      "tactile:not-focus-visible:border-transparent tactile:not-focus-visible:hover:border-transparent tactile:bg-surface-raised/85 tactile:shadow-tactile-card tactile:hover:bg-surface-raised",
       focusRingClassName,
       density === "compact"
        ? "h-7 min-h-7 pl-2 pr-6 text-xs leading-none"

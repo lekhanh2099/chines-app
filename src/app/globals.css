@@ -132,6 +132,7 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant tactile (&:is([data-ui-style="tactile"] *));
 @plugin "@tailwindcss/typography";
 
 @font-face {
@@ -252,6 +253,12 @@
  --theme-inverse-canvas: oklch(0.15 0.038 264);
  --theme-inverse-foreground: oklch(0.96 0.012 255);
  --theme-inverse-muted: oklch(0.76 0.03 255);
+ --theme-shell-canvas: var(--theme-background);
+ --theme-shadow-tactile-shell: none;
+ --theme-shadow-tactile-pill: none;
+ --theme-shadow-tactile-dock: none;
+ --theme-shadow-tactile-card: none;
+ --theme-shadow-tactile-inset: none;
 
  --background: var(--theme-background);
  --foreground: var(--theme-foreground);
@@ -404,8 +411,71 @@
  --shadow-lg: 0 0.875rem 2.5rem oklch(0.055 0.018 264 / 0.42);
 }
 
+/* Tactile foundations outrank Classic palette selectors on the root only. */
+html[data-ui-style="tactile"][data-theme="light"] {
+ --theme-shell-canvas: oklch(0.928 0.007 255);
+ --theme-background: oklch(0.988 0.003 255);
+ --theme-surface: oklch(0.992 0.003 255);
+ --theme-surface-raised: oklch(0.999 0.001 255);
+ --theme-surface-muted: oklch(0.948 0.008 255);
+ --theme-surface-hover: oklch(0.916 0.011 255);
+ --theme-reading-canvas: oklch(0.988 0.003 255);
+ --theme-reading-foreground: oklch(0.185 0.018 264);
+ --theme-reading-muted: oklch(0.405 0.027 263);
+ --theme-pinyin-review: oklch(0.455 0.105 72);
+ --theme-foreground-muted: oklch(0.425 0.027 263);
+ --theme-border: oklch(0.845 0.012 255);
+ --theme-border-subtle: oklch(0.892 0.009 255);
+ --theme-inverse-surface: oklch(0.195 0.01 260);
+ --theme-inverse-surface-raised: oklch(0.285 0.012 260);
+ --theme-shadow-tactile-shell:
+  0 1px 2px oklch(0.18 0.015 260 / 0.07), 0 8px 24px oklch(0.18 0.015 260 / 0.05),
+  inset 0 1px 0 oklch(1 0 0 / 0.9);
+ --theme-shadow-tactile-pill:
+  0 2px 5px oklch(0.18 0.015 260 / 0.15), 0 1px 1px oklch(0.18 0.015 260 / 0.07),
+  inset 0 1px 0 oklch(1 0 0 / 0.98);
+ --theme-shadow-tactile-dock:
+  0 6px 20px oklch(0.12 0.015 260 / 0.24), inset 0 1px 0 oklch(1 0 0 / 0.14);
+ --theme-shadow-tactile-card:
+  0 1px 2px oklch(0.18 0.015 260 / 0.06), inset 0 1px 0 oklch(1 0 0 / 0.85);
+ --theme-shadow-tactile-inset: inset 0 1px 2px oklch(0.18 0.015 260 / 0.15);
+}
+
+html[data-ui-style="tactile"][data-theme="dark"],
+html[data-ui-style="tactile"].dark {
+ --theme-shell-canvas: oklch(0.132 0.014 264);
+ --theme-background: oklch(0.172 0.018 264);
+ --theme-surface: oklch(0.182 0.02 264);
+ --theme-surface-raised: oklch(0.228 0.024 264);
+ --theme-surface-muted: oklch(0.215 0.022 264);
+ --theme-surface-hover: oklch(0.258 0.026 264);
+ --theme-reading-canvas: oklch(0.193 0.018 264);
+ --theme-reading-foreground: oklch(0.978 0.007 255);
+ --theme-reading-muted: oklch(0.773 0.022 255);
+ --theme-pinyin-review: oklch(0.798 0.132 78);
+ --theme-foreground-muted: oklch(0.78 0.025 255);
+ --theme-border: oklch(0.295 0.028 264);
+ --theme-border-subtle: oklch(0.277 0.022 264);
+ --theme-inverse-surface: oklch(0.105 0.012 264);
+ --theme-inverse-surface-raised: oklch(0.225 0.024 264);
+ --theme-shadow-tactile-shell:
+  0 1px 3px oklch(0.04 0.01 264 / 0.45), inset 0 1px 0 oklch(1 0 0 / 0.05);
+ --theme-shadow-tactile-pill:
+  0 2px 5px oklch(0.04 0.01 264 / 0.58), inset 0 1px 0 oklch(1 0 0 / 0.12);
+ --theme-shadow-tactile-dock:
+  0 8px 24px oklch(0.04 0.01 264 / 0.55), inset 0 1px 0 oklch(1 0 0 / 0.07);
+ --theme-shadow-tactile-card:
+  0 1px 2px oklch(0.04 0.01 264 / 0.35), inset 0 1px 0 oklch(1 0 0 / 0.09);
+ --theme-shadow-tactile-inset: inset 0 1px 2px oklch(0.04 0.01 264 / 0.44);
+}
+
 /* Tailwind v4 Token Registration */
 @theme {
+ --color-shell-canvas: var(--theme-shell-canvas);
+ --color-inverse-surface: var(--theme-inverse-surface);
+ --color-inverse-surface-raised: var(--theme-inverse-surface-raised);
+ --color-inverse-foreground: var(--theme-inverse-foreground);
+ --color-inverse-muted: var(--theme-inverse-muted);
  --color-background: var(--theme-background);
  --color-surface: var(--theme-surface);
  --color-surface-raised: var(--theme-surface-raised);
@@ -468,6 +538,11 @@
  --shadow-theme-sm: var(--shadow-sm);
  --shadow: var(--shadow-md);
  --shadow-theme-lg: var(--shadow-lg);
+ --shadow-tactile-shell: var(--theme-shadow-tactile-shell);
+ --shadow-tactile-pill: var(--theme-shadow-tactile-pill);
+ --shadow-tactile-dock: var(--theme-shadow-tactile-dock);
+ --shadow-tactile-card: var(--theme-shadow-tactile-card);
+ --shadow-tactile-inset: var(--theme-shadow-tactile-inset);
 
  --color-overlay: var(--overlay);
 

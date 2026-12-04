@@ -14,7 +14,7 @@ const DialogClose = DialogPrimitive.Close;
 const DialogPortal = DialogPrimitive.Portal;
 
 const dialogContentVariants = cva(
- "fixed left-1/2 z-101 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100%-2rem)] -translate-x-1/2 flex-col gap-0 rounded-xl p-0 shadow-theme-lg outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+ "fixed left-1/2 z-101 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100%-2rem)] -translate-x-1/2 flex-col gap-0 rounded-xl p-0 shadow-theme-lg outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 tactile:border-transparent tactile:bg-surface-raised tactile:shadow-tactile-shell",
  {
   variants: {
    size: {
@@ -117,7 +117,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   <div
    data-slot="dialog-header"
    className={cn(
-    "grid shrink-0 gap-1 border-b border-border-default bg-bg-subtle px-4 py-3 pr-12",
+    "grid shrink-0 gap-1 border-b border-border-default bg-bg-subtle px-4 py-3 pr-12 tactile:border-border-subtle tactile:bg-surface-muted/50",
     className,
    )}
    {...props}
@@ -140,7 +140,7 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   <div
    data-slot="dialog-footer"
    className={cn(
-    "flex shrink-0 flex-col-reverse gap-2 border-t border-border-default px-4 py-3 sm:flex-row sm:justify-end",
+    "flex shrink-0 flex-col-reverse gap-2 border-t border-border-default px-4 py-3 sm:flex-row sm:justify-end tactile:border-border-subtle",
     className,
    )}
    {...props}

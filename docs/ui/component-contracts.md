@@ -445,6 +445,18 @@ by Sidebar: do not enable feature columns at the same breakpoint unless both
 remain readable. Home stays one-column on portrait/Sidebar-constrained tablet
 layouts; split main/attention content only when the content area is wide enough.
 
+Tactile is an opt-in presentation of the same app navigation. On `lg+`, the
+56px dock keeps the primary routes visible while the 224px contextual sidebar
+shares the Classic sitemap and hides instantly when collapsed. A current route
+represented in the contextual sidebar has one `aria-current="page"` across the
+desktop rails. A dock shortcut may reflect the current route visually. The
+inset shell wraps the existing Header and `AppScrollViewport`.
+Reading focus and fullscreen use the full viewport, and tablet and phone keep
+their full-bleed frame and bottom navigation. Tactile Notes may use the compact
+count Badge in library navigation to align the counts beside folder names.
+Tactile surfaces use their fill and elevation to define their edges. Keep
+keyboard focus indicators, validation feedback, and structural dividers visible.
+
 Page/section headers let text and actions wrap. Mobile rows protect their
 primary label with `min-w-0`; secondary badges/actions can move below it.
 Stack short Home activity surfaces when columns create a dead zone; do not

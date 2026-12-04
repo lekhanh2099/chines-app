@@ -76,6 +76,63 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
      ).toBe(true);
     }
+    await page.reload();
+    await page.waitForFunction(() => Boolean(window.readerHarness));
+    await page.evaluate(() => window.readerHarness.grouped(true));
+    await page.getByRole("button", { name: "Tùy chọn đọc & nghe", exact: true }).click();
+    await page.getByRole("menuitemcheckbox", { name: "Pinyin", exact: true }).click();
+    await page.keyboard.press("Escape");
+    const peek = page.locator("[data-reader-pinyin-peek]");
+    const firstGlyph = page.getByRole("button", { name: "Xem nhanh pinyin chữ 伤", exact: true });
+    const lastGlyph = page.getByRole("button", { name: "Xem nhanh pinyin chữ 心", exact: true });
+    const segment = page.locator('[data-reader-segment="grouped"]');
+    await browserExpect(lastGlyph).toBeVisible();
+    const originalBounds = await segment.boundingBox();
+    await page.clock.install({ time: new Date("2026-12-04T00:00:00Z") });
+    await page.clock.pauseAt(new Date("2026-12-04T00:00:01Z"));
+    await firstGlyph.dispatchEvent("click", { detail: 1 });
+    await browserExpect(peek).toHaveText("shāngxīn");
+    await browserExpect(peek).toHaveAttribute("aria-hidden", "true");
+    expect(await segment.boundingBox()).toEqual(originalBounds);
+    expect((await page.evaluate(() => window.readerHarness.snapshot())).inputs).toEqual([]);
+    await page.clock.runFor(2000);
+    await lastGlyph.dispatchEvent("click", { detail: 1 });
+    await page.clock.runFor(2999);
+    await browserExpect(peek).toHaveCount(1);
+    await page.clock.runFor(1);
+    await browserExpect(peek).toHaveCount(0);
+    await page.clock.resume();
+
+    await lastGlyph.click();
+    await browserExpect(peek).toHaveCount(1);
+    const copied = await page.locator("[data-reader-source]").evaluate((source) => {
+     const range = document.createRange();
+     range.selectNodeContents(source);
+     const selection = window.getSelection();
+     selection?.removeAllRanges();
+     selection?.addRange(range);
+     source.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, detail: 1 }));
+     const clipboard = new DataTransfer();
+     source.dispatchEvent(new ClipboardEvent("copy", { bubbles: true, clipboardData: clipboard }));
+     selection?.removeAllRanges();
+     return clipboard.getData("text/plain");
+    });
+    expect(copied).toBe("他不太伤心。");
+    expect((await page.evaluate(() => window.readerHarness.snapshot())).lookups).toEqual([
+     "他不太伤心。",
+    ]);
+    await lastGlyph.dblclick();
+    await browserExpect(peek).toHaveCount(0);
+    const afterDoubleClick = await page.evaluate(() => window.readerHarness.snapshot());
+    expect(afterDoubleClick.inputs).toEqual([
+     { segmentId: "grouped", text: "他不太伤心。", startOffset: 4 },
+    ]);
+    expect(afterDoubleClick.lookups).toEqual(["他不太伤心。"]);
+    expect(await page.evaluate(() => window.getSelection()?.toString())).toBe("");
+
+    await page.evaluate(() => window.readerHarness.grouped(true, false));
+    await lastGlyph.click();
+    await browserExpect(peek).toHaveText("xīn");
    } finally {
     await browser.close();
    }
@@ -394,6 +451,11 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
     const selectedRuby = await page.evaluate(() => window.readerHarness.snapshot());
     expect(selectedRuby.annotationActions).toEqual(["annotation", "annotation", "你好。"]);
     expect(selectedRuby.lookups).toEqual([]);
+    await page.getByRole("button", { name: "Đọc từ chữ 好", exact: true }).dblclick();
+    const doubleClickAfterAnnotation = await page.evaluate(() => window.readerHarness.snapshot());
+    expect(doubleClickAfterAnnotation.annotationActions).toEqual(selectedRuby.annotationActions);
+    expect(doubleClickAfterAnnotation.lookups).toEqual([]);
+    expect(doubleClickAfterAnnotation.inputs.at(-1)?.startOffset).toBe(1);
     await page.reload();
     await page.waitForFunction(() => Boolean(window.readerHarness));
     await page.evaluate(() => window.readerHarness.pair());
