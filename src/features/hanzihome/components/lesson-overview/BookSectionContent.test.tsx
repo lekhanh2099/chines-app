@@ -82,7 +82,7 @@ describe("BookSectionContent", () => {
    </MandarinTtsProvider>,
   );
 
-  expect(html).toContain("这一课讲的是一个中国人到美国后的故事。");
+  expect(html.replace(/<[^>]*>/g, "")).toContain("这一课讲的是一个中国人到美国后的故事。");
   expect(html).toContain("Bài học kể về câu chuyện");
   expect(html).toContain("<table");
   expect(html).toContain("困惑");

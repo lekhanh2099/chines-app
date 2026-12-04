@@ -3,7 +3,7 @@ import { Bookmark } from "lucide-react";
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import {
  HanziText,
  PinyinText,
@@ -34,9 +34,12 @@ export function VocabDetailHeader({
        tracking="normal"
        className="min-w-0"
       >
-       {word.hanzi}
+       <ContextualHanzi
+        text={word.hanzi}
+        pinyin={word.pinyin}
+        pinyinVisible={Boolean(word.pinyin)}
+       />
       </HanziText>
-      <MandarinSpeakButton text={word.hanzi} />
      </div>
      <PinyinText as="p" variant="sectionTitle" tone="accent" weight="black">
       {word.pinyin}

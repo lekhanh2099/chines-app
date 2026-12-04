@@ -1,6 +1,7 @@
 "use client";
 
 import { GraduationCap } from "lucide-react";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 
 import { IconTile } from "@/components/ui/display/icon-tile";
 import {
@@ -20,7 +21,7 @@ export function GrammarReviewFront({
   return (
    <div className="grid gap-2 text-center">
     <HanziText as="h3" size="large" tone="default" weight="black" tracking="tight">
-     {item.prompt}
+     <ContextualHanzi text={item.prompt} />
     </HanziText>
    </div>
   );
@@ -42,7 +43,7 @@ export function GrammarReviewFront({
      Nhận diện ngữ pháp
     </StudyInstructionText>
     <HanziText as="h3" size="large" tone="default" weight="black" tracking="tight">
-     {item.prompt}
+     <ContextualHanzi text={item.prompt} />
     </HanziText>
    </div>
    <div className="grid gap-2 rounded-xl border border-border-default bg-bg-subtle p-4">

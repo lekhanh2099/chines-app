@@ -71,7 +71,7 @@ export function TextLineCard({
      }
      readingMode={readingMode}
     />
-    <MandarinSpeakButton text={zh} disabled={readingMode} />
+    {displayMode.revealMode === "tap" && !readingMode ? <MandarinSpeakButton text={zh} /> : null}
    </div>
   </div>
  );

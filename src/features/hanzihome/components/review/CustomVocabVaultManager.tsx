@@ -10,10 +10,10 @@ import {
  Plus,
  Search,
  Trash2,
- Volume2,
  X,
 } from "lucide-react";
 
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { Typography } from "@/components/ui/display/typography";
@@ -289,7 +289,12 @@ export function CustomVocabVaultManager({
         >
          <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-2">
           <HanziText as="span" size="medium" weight="bold">
-           {item.hanzi}
+           <ContextualHanzi
+            text={item.hanzi}
+            pinyin={item.pinyin}
+            pinyinVisible={Boolean(item.pinyin)}
+            onSpeak={() => speak(item.hanzi, { lang: "zh-CN" })}
+           />
           </HanziText>
           {item.pinyin ? (
            <PinyinText as="span" variant="bodySmall" tone="secondary">
@@ -302,15 +307,6 @@ export function CustomVocabVaultManager({
          </div>
 
          <div className="flex shrink-0 items-center gap-1">
-          <Button
-           type="button"
-           variant="ghost"
-           size="toolbar"
-           onClick={() => speak(item.hanzi, { lang: "zh-CN" })}
-           aria-label={`Nghe phát âm ${item.hanzi}`}
-          >
-           <Volume2 className="size-3.5" />
-          </Button>
           <Button
            type="button"
            variant="ghost"

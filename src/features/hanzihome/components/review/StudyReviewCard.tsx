@@ -33,11 +33,7 @@ export function StudyReviewCard({
  const front = isGrammar ? (
   <GrammarReviewFront item={item} revealed={revealed} />
  ) : (
-  <VocabReviewFront
-   item={item}
-   revealed={revealed}
-   speakButtonClassName={revealed ? undefined : "pointer-events-auto"}
-  />
+  <VocabReviewFront item={item} revealed={revealed} />
  );
 
  if (!revealed) {

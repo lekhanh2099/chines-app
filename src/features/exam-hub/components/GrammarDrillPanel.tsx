@@ -10,7 +10,6 @@ import { Typography } from "@/components/ui/display/typography";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import type { IOption } from "@/types/option";
 import { filterPosChoiceItems, filterPositionChoiceItems } from "../model/exam-hub-data";
 import {
@@ -118,7 +117,6 @@ function PositionChoiceCard({
     </div>
 
     <div className="flex items-center gap-1.5">
-     {isRevealed ? <MandarinSpeakButton text={item.completedSentence} /> : null}
      {isRevealed ? (
       selected !== undefined ? (
        <Typography
@@ -244,7 +242,6 @@ function PosChoiceCard({
     </div>
 
     <div className="flex items-center gap-1.5">
-     <MandarinSpeakButton text={item.sentence} />
      {isRevealed ? (
       selected !== undefined ? (
        <Typography

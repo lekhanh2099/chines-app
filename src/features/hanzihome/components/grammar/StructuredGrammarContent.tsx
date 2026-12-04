@@ -11,7 +11,7 @@ import { focusRingClassName } from "@/components/ui/focus-ring";
 import { Card } from "@/components/ui/layout/card";
 import { Lightbulb, Sigma } from "lucide-react";
 import type { GrammarViewModel } from "@/features/hanzihome/types";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { MarkdownContent } from "@/features/hanzihome/components/MarkdownContent";
 import { GrammarDetailSectionCard } from "./GrammarDetailSectionCard";
 import { cleanGrammarDisplayLine, isDuplicateCoreSection } from "./grammar-display";
@@ -119,9 +119,12 @@ export function StructuredGrammarContent({ point, exampleLimit }: StructuredGram
          leading="relaxed"
          className="min-w-0 flex-1"
         >
-         {example.zh}
+         <ContextualHanzi
+          text={example.zh}
+          pinyin={example.pinyin}
+          pinyinVisible={Boolean(example.pinyin)}
+         />
         </HanziText>
-        <MandarinSpeakButton text={example.zh} touchTarget />
        </div>
        {example.pinyin && (
         <StudyInstructionText variant="caption" tone="info" weight="semibold" leading="relaxed">

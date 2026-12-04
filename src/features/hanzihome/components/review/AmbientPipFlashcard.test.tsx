@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
+import { createElement, type ReactNode } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import readerDocumentMessages from "../../../../../messages/vi/reader-document.json";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AmbientPipFlashcard } from "./AmbientPipFlashcard";
 import { AmbientPipFlashcardSurface } from "./AmbientPipFlashcardSurface";
@@ -42,6 +44,7 @@ vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
 }));
 
 vi.mock("@/features/speech/MandarinTtsProvider", () => ({
+ useOptionalMandarinTtsControls: () => undefined,
  useMandarinTtsControls: () => ({
   isSpeaking: false,
   isLoading: false,
@@ -51,13 +54,25 @@ vi.mock("@/features/speech/MandarinTtsProvider", () => ({
  }),
 }));
 
+function renderPipMarkup(element: ReactNode) {
+ return renderToStaticMarkup(
+  <NextIntlClientProvider
+   locale="vi"
+   timeZone="Asia/Ho_Chi_Minh"
+   messages={{ Reader: { document: readerDocumentMessages } }}
+  >
+   {element}
+  </NextIntlClientProvider>,
+ );
+}
+
 describe("AmbientPipFlashcard", () => {
  const lesson = getTextbookLesson("nhip-cau", 5);
  if (!lesson) throw new Error("Lesson not found");
  const reviewLesson = textbookLessonToReviewLesson(lesson);
 
  it("renders the hero Hanzi and context sentence prompt", () => {
-  const html = renderToStaticMarkup(
+  const html = renderPipMarkup(
    createElement(AmbientPipFlashcard, {
     items: reviewLesson.vocab,
     lessonTitle: "Nhịp cầu Bài 5",
@@ -66,13 +81,14 @@ describe("AmbientPipFlashcard", () => {
 
   expect(html).toContain("Nhịp cầu Bài 5");
   expect(html).toContain(`1/${reviewLesson.vocab.length}`);
-  expect(html).toContain(reviewLesson.vocab[0]?.hanzi);
+  expect(html.replace(/<[^>]*>/g, "")).toContain(reviewLesson.vocab[0]?.hanzi);
+  expect(html).toContain("Nhấn đúp để đọc từ chữ");
  });
 
  it("shows the source and Vietnamese example on the back of a supplemental card", () => {
   const word = reviewLesson.vocab.find((item) => item.hanzi === "邮局");
   if (!word) throw new Error("Expected the supplemental exercise vocabulary");
-  const html = renderToStaticMarkup(
+  const html = renderPipMarkup(
    createElement(AmbientPipFlashcardSurface, {
     currentItem: word,
     isFlipped: true,
@@ -86,7 +102,7 @@ describe("AmbientPipFlashcard", () => {
 
  it("renders close button and handles in-app floating mode", () => {
   const onClose = vi.fn();
-  const html = renderToStaticMarkup(
+  const html = renderPipMarkup(
    createElement(AmbientPipFlashcard, {
     items: reviewLesson.vocab,
     onClose,

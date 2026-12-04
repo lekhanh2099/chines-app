@@ -4,7 +4,10 @@ import { Fragment } from "react";
 import { z } from "zod";
 
 import { Typography } from "@/components/ui/display/typography";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
+import { useOptionalMandarinTtsControls } from "@/features/speech/MandarinTtsProvider";
 import type { ChoiceLetter } from "../model/exam-hub.schema";
+import { stripInlineExamTags } from "../model/exam-hub-data";
 
 const HighlightToneSchema = z.enum(["keyword", "target-red"]);
 type HighlightTone = z.infer<typeof HighlightToneSchema>;
@@ -15,7 +18,7 @@ function escapeRegex(value: string): string {
  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function renderTaggedParts(text: string) {
+function renderTaggedParts(text: string, renderText: (value: string) => React.ReactNode) {
  const parts = text.split(TOKEN_REGEX);
  return parts.map((part, index) => {
   if (part.length === 0) {
@@ -28,7 +31,7 @@ function renderTaggedParts(text: string) {
   if (part.startsWith("<red>") && part.endsWith("</red>")) {
    return (
     <span key={key} className="font-semibold text-danger-text">
-     {part.slice(5, -6)}
+     {renderText(part.slice(5, -6))}
     </span>
    );
   }
@@ -38,7 +41,7 @@ function renderTaggedParts(text: string) {
      key={key}
      className="rounded-md bg-success-subtle/45 px-1.5 py-0.5 font-semibold text-success-text"
     >
-     {part.slice(4, -5)}
+     {renderText(part.slice(4, -5))}
     </span>
    );
   }
@@ -48,11 +51,11 @@ function renderTaggedParts(text: string) {
      key={key}
      className="rounded-md bg-danger-subtle/45 px-1.5 py-0.5 font-medium text-danger-text line-through"
     >
-     {part.slice(5, -6)}
+     {renderText(part.slice(5, -6))}
     </span>
    );
   }
-  return <Fragment key={key}>{part}</Fragment>;
+  return <Fragment key={key}>{renderText(part)}</Fragment>;
  });
 }
 
@@ -65,7 +68,11 @@ export function ExamHighlightedText({
  hanzi?: boolean;
  focus?: boolean;
 }) {
- const content = renderTaggedParts(text);
+ const tts = useOptionalMandarinTtsControls();
+ const onSpeak = tts ? () => tts.speakSequence([stripInlineExamTags(text)]) : undefined;
+ const content = renderTaggedParts(text, (value) =>
+  hanzi ? <ContextualHanzi text={value} onSpeak={onSpeak} /> : value,
+ );
  if (hanzi) {
   return (
    <span
@@ -109,9 +116,13 @@ export function ExamTermHighlightText({
    ? "rounded-md bg-danger-subtle/45 px-1.5 py-0.5 font-semibold text-danger-text"
    : "rounded-md bg-success-subtle/45 px-1.5 py-0.5 font-semibold text-success-text";
 
+ const tts = useOptionalMandarinTtsControls();
+ const onSpeak = tts ? () => tts.speakSequence([text]) : undefined;
+ const renderText = (value: string) =>
+  hanzi ? <ContextualHanzi text={value} onSpeak={onSpeak} /> : value;
  const content =
   uniqueTerms.length === 0
-   ? text
+   ? renderText(text)
    : text
       .split(new RegExp(`(${uniqueTerms.map(escapeRegex).join("|")})`, "g"))
       .map((part, index) => {
@@ -120,11 +131,11 @@ export function ExamTermHighlightText({
        }
        const isMatch = uniqueTerms.includes(part);
        if (!isMatch) {
-        return <Fragment key={`${index}-${part.slice(0, 8)}`}>{part}</Fragment>;
+        return <Fragment key={`${index}-${part.slice(0, 8)}`}>{renderText(part)}</Fragment>;
        }
        return (
         <span key={`${index}-${part}`} className={highlightClass}>
-         {part}
+         {renderText(part)}
         </span>
        );
       });

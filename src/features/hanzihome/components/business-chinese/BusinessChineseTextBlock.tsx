@@ -160,10 +160,11 @@ export function BusinessChineseTextBlock({
           learnerContent={grammar || practice}
           variant={variant}
           weight={weight}
+          speakable={speakable}
          />
         )}
        </div>
-       {speechSegments.length > 0 ? (
+       {visibleRevealStage === 2 && hasRevealMeaning && speechSegments.length > 0 ? (
         <MandarinSpeakButton
          text={speechSegments.join(" ")}
          segments={speechSegments}

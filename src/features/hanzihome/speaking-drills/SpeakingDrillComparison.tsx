@@ -10,7 +10,7 @@ import {
  StudyInstructionText,
  TranslationText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 
 import type { SpeakingDrillLine, SpeakingDrillTopic } from "./speaking-drills.schemas";
 
@@ -77,10 +77,9 @@ function ComparisonLine({
     <Typography as="span" variant="overline" tone={accent ? "accent" : "muted"}>
      {label}
     </Typography>
-    <MandarinSpeakButton text={line.zh} />
    </div>
    <HanziText as="p" size="medium">
-    {line.zh}
+    <ContextualHanzi text={line.zh} pinyin={line.pinyin} pinyinVisible={Boolean(line.pinyin)} />
    </HanziText>
    {line.pinyin ? <PinyinText as="p">{line.pinyin}</PinyinText> : null}
    {line.vi ? <TranslationText>{line.vi}</TranslationText> : null}

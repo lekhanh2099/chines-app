@@ -1,17 +1,13 @@
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
+import readerDocumentMessages from "../../../../../messages/vi/reader-document.json";
 import { describe, expect, it, vi } from "vitest";
 
 import type { GrammarViewModel } from "@/features/hanzihome/types";
 
 vi.mock("server-only", () => ({}));
-
-vi.mock("@/features/hanzihome/listening/MandarinSpeakButton", () => ({
- MandarinSpeakButton: ({ text, touchTarget }: { text: string; touchTarget?: boolean }) => (
-  <button type="button" data-touch-target={touchTarget}>
-   Nghe {text}
-  </button>
- ),
-}));
 
 import { StructuredGrammarContent } from "./StructuredGrammarContent";
 import { getStaticStudioLessonDetail } from "@/features/hanzihome/static-json/studio-static-content";
@@ -33,20 +29,32 @@ const point: GrammarViewModel = {
  detailSections: [],
 };
 
-describe("StructuredGrammarContent", () => {
- it("renders a Mandarin speech action next to each structured example", () => {
-  const html = renderToStaticMarkup(<StructuredGrammarContent point={point} />);
+function renderStudyMarkup(element: ReactNode) {
+ return renderToStaticMarkup(
+  <NextIntlClientProvider
+   locale="vi"
+   timeZone="Asia/Ho_Chi_Minh"
+   messages={{ Reader: { document: readerDocumentMessages } }}
+  >
+   <MandarinTtsProvider>{element}</MandarinTtsProvider>
+  </NextIntlClientProvider>,
+ );
+}
 
-  expect(html).toContain("虽然下雨，但是我们还是出门了。");
-  expect(html).toContain("Nghe 虽然下雨，但是我们还是出门了。");
-  expect(html).toContain('data-touch-target="true"');
+describe("StructuredGrammarContent", () => {
+ it("gives the displayed example inline double-click speech", () => {
+  const html = renderStudyMarkup(<StructuredGrammarContent point={point} />);
+
+  expect(html.replace(/<[^>]*>/g, "")).toContain("虽然下雨，但是我们还是出门了。");
+  expect(html).toContain('aria-description="Nhấn đúp để đọc từ chữ 虽"');
+  expect(html).not.toContain("lucide-volume-2");
   expect(html).toContain("font-hanzi");
  });
 
  it.each(["source", "verification", "categories"])(
   "keeps examples and pitfalls before collapsed %s details without dropping their content",
   (key) => {
-   const html = renderToStaticMarkup(
+   const html = renderStudyMarkup(
     <StructuredGrammarContent
      point={{
       ...point,
@@ -72,7 +80,7 @@ describe("StructuredGrammarContent", () => {
  );
 
  it("keeps teaching sections outside the metadata disclosures", () => {
-  const html = renderToStaticMarkup(
+  const html = renderStudyMarkup(
    <StructuredGrammarContent
     point={{
      ...point,
@@ -105,7 +113,7 @@ describe("StructuredGrammarContent", () => {
   const hskPoint = getStaticStudioLessonDetail("hanzihome-studio-grammar:lesson:HSK1")?.grammar[0];
   if (!hskPoint) throw new Error("The first HSK1 grammar point must exist.");
 
-  const html = renderToStaticMarkup(<StructuredGrammarContent point={hskPoint} />);
+  const html = renderStudyMarkup(<StructuredGrammarContent point={hskPoint} />);
   const text = html.replace(/<[^>]*>/g, "");
 
   expect(text).toContain(hskPoint.core);

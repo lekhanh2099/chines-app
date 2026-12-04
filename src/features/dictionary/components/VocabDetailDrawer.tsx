@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 import { useSelector } from "@tanstack/react-store";
-import { Loader2, Volume2, VolumeOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/display/badge";
@@ -26,6 +25,7 @@ import {
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { useSmartSelectionInsights } from "@/hooks/useSmartSelectionInsights";
 import { useTTS } from "@/hooks/useTTS";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { CharacterWriterCard } from "@/features/dictionary/components/CharacterWriterCard";
 import { useVocabularyWord } from "@/features/hanzihome/vocabulary-index/useVocabularyWords";
 import { WordOccurrenceList } from "@/features/hanzihome/vocabulary-index/WordOccurrenceList";
@@ -60,7 +60,7 @@ export function VocabDetailDrawer() {
 
  const handleSpeak = () => {
   const speechText = mode === "sentence" ? text : smartData?.entry.hanzi || text;
-  if (!speechText) return;
+  if (!speechText || isTTSLoading) return;
   if (isSpeaking) {
    stop();
    return;
@@ -82,25 +82,14 @@ export function VocabDetailDrawer() {
     <div className="border-b border-border-default px-4 py-3 sm:px-5">
      <div className="grid min-w-0 gap-1">
       <div className="flex items-center gap-2">
-       <HanziText as="p" size="review" tone="default" weight="black" clamp="one" leading="tight">
-        {smartData?.entry.hanzi || text}
+       <HanziText as="p" size="review" tone="default" weight="black" leading="tight">
+        <ContextualHanzi
+         text={smartData?.entry.hanzi || text}
+         pinyin={smartData?.entry.pinyin ?? undefined}
+         pinyinVisible={Boolean(smartData?.entry.pinyin)}
+         onSpeak={handleSpeak}
+        />
        </HanziText>
-       <Button
-        type="button"
-        variant="ghost"
-        size="icon-toolbar"
-        onClick={handleSpeak}
-        disabled={isTTSLoading}
-        aria-label={isSpeaking ? t("stopSpeak") : t("playSpeak")}
-       >
-        {isTTSLoading ? (
-         <Loader2 className="animate-spin" />
-        ) : isSpeaking ? (
-         <VolumeOff />
-        ) : (
-         <Volume2 />
-        )}
-       </Button>
       </div>
       {smartData?.entry.pinyin ? (
        <PinyinText as="p" tone="accent" weight="semibold">

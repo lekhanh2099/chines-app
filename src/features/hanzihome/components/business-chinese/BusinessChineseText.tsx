@@ -13,7 +13,6 @@ import {
  type KeyboardEvent,
  type MouseEvent,
  type ReactNode,
- type SyntheticEvent,
 } from "react";
 import { useTranslations } from "next-intl";
 import { glyphActionClassName } from "@/components/ui/focus-ring";
@@ -25,7 +24,12 @@ import {
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import { getActiveCharacterIndex } from "@/features/hanzihome/components/lesson-overview/progressive-study-text-utils";
 import { ContextualReaderText } from "@/features/hanzihome/components/reading/ContextualReaderText";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { useOptionalMandarinTtsControls } from "@/features/speech/MandarinTtsProvider";
+import {
+ renderLearnerGrapheme,
+ useLearnerPinyinPeek,
+ type LearnerGlyphModel,
+} from "@/features/reader/components/learner-glyphs";
 import {
  analyzeContextualPronunciation,
  type ContextualPronunciationAnalysis,
@@ -61,6 +65,7 @@ export function BusinessChineseText({
  weight,
  compactHanzi = false,
  learnerContent = false,
+ speakable: speakableProp,
 }: {
  pronunciationId: string;
  text: string;
@@ -70,6 +75,7 @@ export function BusinessChineseText({
  weight?: TypographyProps<"div">["weight"];
  compactHanzi?: boolean;
  learnerContent?: boolean;
+ speakable?: boolean;
 }) {
  const displayMode = useMemo(
   () => ({
@@ -79,6 +85,7 @@ export function BusinessChineseText({
   [propDisplayMode],
  );
  const annotationsContext = useContext(BusinessChineseAnnotationsContext);
+ const tts = useOptionalMandarinTtsControls();
  const pronunciationSessionActions = useReaderPronunciationSessionActions();
  const pronunciationOverrides = useReaderPronunciationSessionOverrides(pronunciationId);
  const readerCommands = useReaderCommands();
@@ -87,6 +94,7 @@ export function BusinessChineseText({
    state.content.segmentIds.includes(pronunciationId) &&
    (!learnerContent || state.content.segmentsById[pronunciationId]?.zh === text),
  );
+ const speakable = speakableProp ?? canPlayFromCharacter;
  const playbackProgress = useReaderSelector((state) =>
   state.playback.segmentId === pronunciationId && state.playback.status !== "idle"
    ? state.playback.progress
@@ -178,6 +186,16 @@ export function BusinessChineseText({
  }, [pronunciationId, pronunciationPreview, pronunciationSessionActions]);
  const pronunciationConfirmed =
   pronunciationPreview?.glyph.evidence.includes("manual-override") ?? false;
+ const playFromGlyph =
+  speakable && (canPlayFromCharacter || tts)
+   ? (start: number) => {
+      if (canPlayFromCharacter) readerCommands.playFromCharacter(pronunciationId, start);
+      else {
+       const speechSegments = getChineseSpeechSegments(text.normalize("NFC").slice(start));
+       if (speechSegments.length > 0) tts?.speakSequence(speechSegments);
+      }
+     }
+   : undefined;
 
  if (analysis === null) {
   return (
@@ -219,11 +237,8 @@ export function BusinessChineseText({
     paragraphId={pronunciationId}
     readerAnnotations={annotationsContext?.readerAnnotations}
     onOpenReaderAnnotation={annotationsContext?.onOpenReaderAnnotation}
-    onGlyphClick={
-     canPlayFromCharacter
-      ? (start) => readerCommands.playFromCharacter(pronunciationId, start)
-      : undefined
-    }
+    speakable={speakable}
+    onGlyphClick={playFromGlyph}
     onGlyphInspect={inspectPronunciation}
    />
   ) : (
@@ -236,11 +251,7 @@ export function BusinessChineseText({
     learnerContent={learnerContent}
     onGlyphInspect={inspectPronunciation}
     activeCharacterIndex={chineseOnly ? activeCharacterIndex : -1}
-    onGlyphClick={
-     chineseOnly && canPlayFromCharacter
-      ? (start) => readerCommands.playFromCharacter(pronunciationId, start)
-      : undefined
-    }
+    onGlyphClick={playFromGlyph}
    />
   );
 
@@ -289,6 +300,7 @@ function BusinessChineseMixedText({
  onGlyphClick?: ComponentProps<typeof ContextualReaderText>["onGlyphClick"];
 }) {
  const t = useTranslations("Reader.document.text");
+ const pinyinPeek = useLearnerPinyinPeek(!showPinyin);
  const glyphByStart = useMemo(
   () => new Map(analysis.glyphs.map((glyph) => [glyph.start, glyph])),
   [analysis.glyphs],
@@ -306,6 +318,25 @@ function BusinessChineseMixedText({
   [displayMode, learnerContent],
  );
  const rtClassName = learnerContent ? "mixed-ruby-rt" : "mixed-ruby-rt-cloze";
+ const glyphModel: LearnerGlyphModel = {
+  graphemes,
+  glyphByStart,
+  rubyPinyin: false,
+  pinyinPeek,
+  pinyinInspectable: false,
+  onInspectPinyin: () => undefined,
+  labels: t,
+  stateFor: (grapheme, index) => ({
+   highlighted: false,
+   highlightColor: "",
+   active: index === activeCharacterIndex,
+   actionLabel: onGlyphClick ? t("playFromCharacter", { character: grapheme.segment }) : "",
+   onDoubleActivate: onGlyphClick
+    ? () => onGlyphClick(grapheme.index, grapheme.index + grapheme.segment.length)
+    : undefined,
+   noteText: "",
+  }),
+ };
 
  const nodes: ReactNode[] = [];
  let plainBuffer = "";
@@ -387,40 +418,7 @@ function BusinessChineseMixedText({
   if (hanziRunStart === -1) hanziRunStart = grapheme.index;
   const needsPronunciationReview =
    glyph.isPolyphonic && !glyph.evidence.includes("manual-override");
-  const activateHanzi = (event: SyntheticEvent<HTMLElement>) => {
-   event.stopPropagation();
-   if (window.getSelection()?.isCollapsed === false) return;
-   onGlyphClick?.(glyph.start, glyph.end);
-  };
-  const hanziNode: ReactNode =
-   onGlyphClick || active ? (
-    <span
-     key={`${grapheme.index}:${grapheme.segment}`}
-     className={cn(
-      onGlyphClick && glyphActionClassName,
-      onGlyphClick && "select-text",
-      active && "reading-progress-highlight",
-     )}
-     onClick={onGlyphClick ? activateHanzi : undefined}
-     onKeyDown={
-      onGlyphClick
-       ? (event: KeyboardEvent<HTMLElement>) => {
-          if (event.key !== "Enter" && event.key !== " ") return;
-          event.preventDefault();
-          activateHanzi(event);
-         }
-       : undefined
-     }
-     role={onGlyphClick ? "button" : undefined}
-     tabIndex={onGlyphClick ? 0 : undefined}
-     aria-label={onGlyphClick ? t("playFromCharacter", { character: grapheme.segment }) : undefined}
-     aria-current={active ? "true" : undefined}
-    >
-     {grapheme.segment}
-    </span>
-   ) : (
-    grapheme.segment
-   );
+  const hanziNode = renderLearnerGrapheme(glyphModel, grapheme, index);
 
   if (!showPinyin || glyph.spokenPinyin === null) {
    hanziBuffer.push(hanziNode);
@@ -504,27 +502,19 @@ export function SpeakableBusinessChineseText({
  learnerContent?: boolean;
  speakable?: boolean;
 }) {
- const speechSegments = speakable ? getChineseSpeechSegments(text) : [];
-
  return (
-  <div id={pronunciationId} className="flex min-w-0 scroll-mt-24 items-start gap-2">
-   <div className="min-w-0 flex-1">
-    <BusinessChineseText
-     pronunciationId={pronunciationId}
-     text={text}
-     displayMode={displayMode}
-     sourcePinyin={sourcePinyin}
-     variant={variant}
-     weight={weight}
-     compactHanzi={compactHanzi}
-     learnerContent={learnerContent}
-    />
-   </div>
-   {speechSegments.length > 0 ? (
-    <div className="flex shrink-0 items-center">
-     <MandarinSpeakButton text={speechSegments.join(" ")} segments={speechSegments} touchTarget />
-    </div>
-   ) : null}
+  <div id={pronunciationId} className="min-w-0 scroll-mt-24">
+   <BusinessChineseText
+    pronunciationId={pronunciationId}
+    text={text}
+    displayMode={displayMode}
+    sourcePinyin={sourcePinyin}
+    variant={variant}
+    weight={weight}
+    compactHanzi={compactHanzi}
+    learnerContent={learnerContent}
+    speakable={speakable}
+   />
   </div>
  );
 }

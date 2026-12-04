@@ -1,7 +1,8 @@
 "use client";
 
 import type { Dispatch, SetStateAction } from "react";
-import { ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import {
@@ -31,18 +32,8 @@ export function AmbientPipGrammarPointBody({
    {/* Title & Pattern */}
    <div className="flex items-start justify-between gap-2">
     <HanziText as="h3" size="card" weight="black" leading="snug" className="text-left">
-     {currentItem.title}
+     <ContextualHanzi text={currentItem.title} onSpeak={() => speakTracked(currentItem.title)} />
     </HanziText>
-    <Button
-     type="button"
-     variant="ghost"
-     size="icon-xs"
-     onClick={() => speakTracked(currentItem.title)}
-     aria-label={`Phát âm ${currentItem.title}`}
-     className="shrink-0"
-    >
-     <Volume2 className="size-3.5" />
-    </Button>
    </div>
 
    {/* Formula Pill if present */}
@@ -120,21 +111,11 @@ export function AmbientPipGrammarPointBody({
          </Button>
         </>
        ) : null}
-
-       <Button
-        type="button"
-        variant="ghost"
-        size="icon-xs"
-        onClick={() => speakTracked(currentExample.zh)}
-        aria-label="Phát âm câu ví dụ"
-       >
-        <Volume2 className="size-3.5 text-primary" />
-       </Button>
       </div>
      </div>
 
      <HanziText as="p" size="inherit" weight="semibold" leading="relaxed">
-      {currentExample.zh}
+      <ContextualHanzi text={currentExample.zh} onSpeak={() => speakTracked(currentExample.zh)} />
      </HanziText>
 
      {currentExample.vi ? (

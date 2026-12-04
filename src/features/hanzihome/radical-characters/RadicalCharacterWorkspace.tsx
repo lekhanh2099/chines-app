@@ -20,7 +20,7 @@ import {
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { useHanziHomeCatalogQuery } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 
 import { RadicalCharacterNotes } from "./RadicalCharacterNotes";
@@ -71,7 +71,11 @@ export function RadicalCharacterWorkspace({
     <Card variant="section" padding="md" className="grid gap-3">
      <div className="flex min-w-0 items-center gap-4">
       <HanziText as="h1" size="hero" weight="black" leading="none">
-       {character.hanzi}
+       <ContextualHanzi
+        text={character.hanzi}
+        pinyin={character.pinyin}
+        pinyinVisible={Boolean(character.pinyin)}
+       />
       </HanziText>
       <div className="grid min-w-0 flex-1 gap-1">
        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
@@ -97,7 +101,6 @@ export function RadicalCharacterWorkspace({
         tone="muted"
        />
       </div>
-      <MandarinSpeakButton text={character.hanzi} touchTarget />
      </div>
      <HanziAwareText text={character.explanation} variant="body" tone="default" />
     </Card>

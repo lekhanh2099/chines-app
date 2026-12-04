@@ -10,8 +10,6 @@ import { Input } from "@/components/ui/forms/input";
 import { Textarea } from "@/components/ui/forms/textarea";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
-import { stripInlineExamTags } from "../model/exam-hub-data";
 import {
  TranslationDirectionSchema,
  type TranslationParagraph,
@@ -50,7 +48,6 @@ export function TranslationSentenceCard({
  const t = useTranslations("ExamHub");
  const inputRef = useRef<HTMLInputElement>(null);
  const isViToZh = item.direction === TranslationDirectionSchema.enum["vi-to-zh"];
- const speakableZh = isViToZh ? stripInlineExamTags(item.answer) : stripInlineExamTags(item.prompt);
  const hasDraft = draft.trim().length > 0;
  const check = useMemo(
   () => (hasDraft && isRevealed ? evaluateTranslationSentenceDraft(draft, item) : null),
@@ -88,7 +85,6 @@ export function TranslationSentenceCard({
     </div>
 
     <div className="flex items-center gap-1">
-     {!isViToZh || isRevealed ? <MandarinSpeakButton text={speakableZh} /> : null}
      {!isQuickReview && !focusSession ? (
       <Button type="button" variant="ghost" size="compact" onClick={() => onToggleReveal(item.id)}>
        {isRevealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
@@ -200,7 +196,6 @@ export function TranslationSentenceCard({
           {t("translation.teacherModelLabel")}
          </Typography>
         </div>
-        <MandarinSpeakButton text={stripInlineExamTags(item.teacherModelZh)} />
        </div>
        <ExamHighlightedText text={item.teacherModelZh} hanzi focus={focusSession} />
       </div>
@@ -258,7 +253,6 @@ export function TranslationParagraphCard({
 }) {
  const t = useTranslations("ExamHub");
  const textareaRef = useRef<HTMLTextAreaElement>(null);
- const plainAnswer = stripInlineExamTags(para.answerZh);
  const vocabStatus = useMemo(
   () => evaluateRequiredVocabDraft(draft, para.vocabList),
   [draft, para.vocabList],
@@ -283,7 +277,6 @@ export function TranslationParagraphCard({
     </div>
 
     <div className="flex items-center gap-1">
-     {isRevealed ? <MandarinSpeakButton text={plainAnswer} /> : null}
      {!isQuickReview && !focusSession ? (
       <Button type="button" variant="ghost" size="compact" onClick={() => onToggleReveal(para.id)}>
        {isRevealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}

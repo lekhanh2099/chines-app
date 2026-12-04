@@ -6,7 +6,7 @@ import { RawDataDetails } from "../CommonCards";
 import type { LessonDisplayMode } from "../types";
 import { asRecord, stringValue } from "../utils";
 import { properNounBackText, properNounFrontText, stringList } from "./proper-noun-utils";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { HanziText, PinyinText, TranslationText } from "../hanzi-typography";
 
 export function ProperNounCard({
@@ -37,9 +37,12 @@ export function ProperNounCard({
      {hanzi ? (
       <div className="flex items-center gap-1.5">
        <HanziText as="h4" size="card" weight="black" leading="none">
-        {hanzi}
+        <ContextualHanzi
+         text={hanzi}
+         pinyin={pinyin}
+         pinyinVisible={displayMode.showPinyin && Boolean(pinyin)}
+        />
        </HanziText>
-       <MandarinSpeakButton text={hanzi} />
       </div>
      ) : null}
 

@@ -1,16 +1,12 @@
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
+import readerDocumentMessages from "../../../../../messages/vi/reader-document.json";
 import { describe, expect, it, vi } from "vitest";
 
 import { hanziHomeVocabItemSchema } from "@/features/hanzihome/hanzihome-api.schemas";
 import type { ReviewItem } from "@/features/hanzihome/hooks/useVocabReviewSession";
-
-vi.mock("@/features/hanzihome/listening/MandarinSpeakButton", () => ({
- MandarinSpeakButton: ({ className }: { className?: string }) => (
-  <button type="button" className={className}>
-   Nghe
-  </button>
- ),
-}));
 
 import { StudyReviewCard } from "./StudyReviewCard";
 import { ReviewHeader } from "./ReviewHeader";
@@ -50,9 +46,21 @@ const touchHandlers = {
  onTouchEnd: vi.fn(),
 };
 
+function renderStudyMarkup(element: ReactNode) {
+ return renderToStaticMarkup(
+  <NextIntlClientProvider
+   locale="vi"
+   timeZone="Asia/Ho_Chi_Minh"
+   messages={{ Reader: { document: readerDocumentMessages } }}
+  >
+   <MandarinTtsProvider>{element}</MandarinTtsProvider>
+  </NextIntlClientProvider>,
+ );
+}
+
 describe("StudyReviewCard", () => {
  it("renders a compact mobile deck selector and keeps the desktop filters", () => {
-  const html = renderToStaticMarkup(<ReviewHeader mode="grammar" onModeChange={vi.fn()} />);
+  const html = renderStudyMarkup(<ReviewHeader mode="grammar" onModeChange={vi.fn()} />);
   expect(html).toContain('role="combobox"');
   expect(html).toContain('aria-label="Ôn tập chủ động"');
   expect(html).toContain("hidden flex-wrap gap-2 sm:flex");
@@ -60,7 +68,7 @@ describe("StudyReviewCard", () => {
   expect(html).toContain("Ngữ pháp");
  });
  it("does not offer a mode selector when the review is restricted to one deck", () => {
-  const html = renderToStaticMarkup(
+  const html = renderStudyMarkup(
    <ReviewHeader
     mode="vocab"
     modes={[{ value: "vocab", label: "Từ vựng" }]}
@@ -69,8 +77,8 @@ describe("StudyReviewCard", () => {
   );
   expect(html).not.toContain('role="combobox"');
  });
- it("keeps the reveal action and TTS button as sibling controls", () => {
-  const html = renderToStaticMarkup(
+ it("keeps reveal as a separate control from word gestures", () => {
+  const html = renderStudyMarkup(
    <StudyReviewCard
     item={item}
     revealed={false}
@@ -84,12 +92,13 @@ describe("StudyReviewCard", () => {
 
   const firstButtonOpen = html.indexOf("<button");
   const firstButtonClose = html.indexOf("</button>", firstButtonOpen);
-  const secondButtonOpen = html.indexOf("<button", firstButtonOpen + 1);
+  const firstGlyphAction = html.indexOf('aria-description="Nhấn đúp để đọc từ chữ 尽"');
 
   expect(firstButtonOpen).toBeGreaterThanOrEqual(0);
   expect(firstButtonClose).toBeGreaterThan(firstButtonOpen);
-  expect(secondButtonOpen).toBeGreaterThan(firstButtonClose);
+  expect(firstGlyphAction).toBeGreaterThan(firstButtonClose);
+  expect(html).not.toContain("lucide-volume-2");
   expect(html).toContain("font-hanzi");
-  expect(html).toContain("尽管");
+  expect(html.replace(/<[^>]*>/g, "")).toContain("尽管");
  });
 });

@@ -14,8 +14,7 @@ import {
 import { VocabularyCardList } from "@/features/hanzihome/components/lesson-overview/overview/VocabularyCardList";
 import { VocabPreviewRow } from "@/features/hanzihome/components/lesson-overview/overview/VocabPreviewRow";
 import { matchesVocabularyQuery } from "@/features/hanzihome/components/lesson-overview/overview/vocabulary-search";
-import { renderHighlightedVocabText } from "@/features/hanzihome/components/vocab-detail/renderHighlightedVocabText";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 import type { useVocabStudyHubDeck } from "./useVocabStudyHubDeck";
 
@@ -114,10 +113,9 @@ export function UnifiedVocabStudyHubInlineFlow({
            <Typography variant="bodySmall" tone="muted">
             {example.source_ref || t("content.examples")}
            </Typography>
-           <MandarinSpeakButton text={example.zh} />
           </div>
           <HanziText as="p" size="inherit" variant="cardTitle" leading="relaxed" wrapping="preWrap">
-           {renderHighlightedVocabText(example.zh, item.hanzi)}
+           <ContextualHanzi text={example.zh} pinyin={example.pinyin} keyword={item.hanzi} />
           </HanziText>
           {example.vi ? <TranslationText variant="body">{example.vi}</TranslationText> : null}
          </Card>

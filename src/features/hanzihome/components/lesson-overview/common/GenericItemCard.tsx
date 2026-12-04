@@ -15,7 +15,7 @@ import { ExerciseQuestionCard } from "./ExerciseQuestionCard";
 import { FieldValueBlock } from "./FieldValueBlock";
 import { getRenderableFields } from "./generic-field-utils";
 import { RawDataDetails } from "./RawDataDetails";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 
 export function GenericItemCard({
  value,
@@ -61,7 +61,11 @@ export function GenericItemCard({
   <article className="study-content-surface grid gap-2 rounded-xl border p-3">
    {containsHanziText(title) ? (
     <ReaderHanziText as="h4" displayMode={displayMode} size="md" weight="black" leading="tight">
-     {title}
+     <ContextualHanzi
+      text={title}
+      pinyin={pinyin}
+      pinyinVisible={displayMode.showPinyin && Boolean(pinyin)}
+     />
     </ReaderHanziText>
    ) : (
     <StudyInstructionText as="h4" variant="cardTitle">
@@ -72,9 +76,12 @@ export function GenericItemCard({
    {hanzi && hanzi !== title && (
     <div className="flex items-center gap-1.5">
      <ReaderHanziText as="p" displayMode={displayMode}>
-      {hanzi}
+      <ContextualHanzi
+       text={hanzi}
+       pinyin={pinyin}
+       pinyinVisible={displayMode.showPinyin && Boolean(pinyin)}
+      />
      </ReaderHanziText>
-     <MandarinSpeakButton text={hanzi} />
     </div>
    )}
 

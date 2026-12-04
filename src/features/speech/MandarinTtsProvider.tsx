@@ -128,7 +128,11 @@ export function useOptionalSharedMandarinTts(): MandarinTtsContextValue | null {
 }
 
 export function useMandarinTtsControls(): MandarinTtsControls {
- const context = useContext(MandarinTtsControlsContext);
- if (!context.value) throw new Error("useMandarinTtsControls requires MandarinTtsProvider");
- return context.value;
+ const controls = useOptionalMandarinTtsControls();
+ if (!controls) throw new Error("useMandarinTtsControls requires MandarinTtsProvider");
+ return controls;
+}
+
+export function useOptionalMandarinTtsControls(): MandarinTtsControls | undefined {
+ return useContext(MandarinTtsControlsContext).value;
 }

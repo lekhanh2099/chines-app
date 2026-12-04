@@ -13,7 +13,7 @@ import {
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { CharacterNoteHint } from "@/features/hanzihome/radical-characters/CharacterNoteHint";
 import { WordOccurrencesHint } from "@/features/hanzihome/vocabulary-index/WordOccurrencesHint";
 
@@ -49,15 +49,14 @@ export function VocabPreviewRow({
     <div className="min-w-0 flex-1">
      {header ?? (
       <div className="flex min-w-0 flex-wrap items-center gap-2">
-       <HanziText as="span" size="card" weight="black" leading="none" clamp="one">
-        {hanzi}
+       <HanziText as="span" size="card" weight="black" leading="none">
+        <ContextualHanzi text={hanzi} pinyin={pinyin} pinyinVisible={Boolean(pinyin)} />
        </HanziText>
        {pinyin ? (
         <PinyinText as="span" tone="accent" weight="bold" clamp="one">
          {pinyin}
         </PinyinText>
        ) : null}
-       <MandarinSpeakButton text={hanzi} />
       </div>
      )}
     </div>

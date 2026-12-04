@@ -4,17 +4,10 @@ import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 
 import readerDocumentMessages from "../../../../messages/vi/reader-document.json";
+import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
 import { DEFAULT_LESSON_DISPLAY_MODE } from "@/features/hanzihome/components/lesson-overview/types";
 import { LessonTranslationWorkspace } from "./LessonTranslationWorkspace";
 import type { TranslationSegment } from "./translation-practice";
-
-vi.mock("@/features/hanzihome/listening/MandarinSpeakButton", () => ({
- MandarinSpeakButton: ({ text }: { text: string }) => (
-  <button type="button" aria-label={`Đọc: ${text}`}>
-   Phát âm
-  </button>
- ),
-}));
 
 vi.mock("./practice-attempt-api", () => ({
  savePracticeAttempt: vi.fn().mockResolvedValue({ id: "attempt-1" }),
@@ -27,7 +20,7 @@ function renderWorkspace(element: ReactNode) {
    timeZone="Asia/Ho_Chi_Minh"
    messages={{ Reader: { document: readerDocumentMessages } }}
   >
-   {element}
+   <MandarinTtsProvider>{element}</MandarinTtsProvider>
   </NextIntlClientProvider>,
  );
 }
@@ -44,7 +37,7 @@ const mockSegments: readonly TranslationSegment[] = [
 ];
 
 describe("LessonTranslationWorkspace", () => {
- it("renders Chinese source text with ruby pinyin, toggle button, and MandarinSpeakButton", () => {
+ it("renders ruby pinyin, its toggle, and speech on source Hanzi", () => {
   const markup = renderWorkspace(
    <LessonTranslationWorkspace
     segments={mockSegments}
@@ -53,13 +46,16 @@ describe("LessonTranslationWorkspace", () => {
   );
 
   expect(markup).toContain("Luyện dịch hai chiều");
-  expect(markup).toContain("你好");
+  expect(markup.replace(/<rt\b[^>]*>[\s\S]*?<\/rt>/g, "").replace(/<[^>]*>/g, "")).toContain(
+   "你好",
+  );
   expect(markup).toContain("<ruby");
   expect(markup).toContain("<rt");
   expect(markup).toContain("nǐ");
   expect(markup).toContain("hǎo");
   expect(markup).toContain('aria-label="Ẩn pinyin"');
-  expect(markup).toContain('aria-label="Đọc: 你好，很高兴认识你。"');
+  expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 你"');
+  expect(markup).not.toContain("lucide-volume-2");
   expect(markup).toContain("Ctrl/⌘ ↵ kiểm tra · Ctrl/⌘ ←/→ chuyển đoạn");
   expect(markup).toContain("Bản dịch của bạn");
   expect(markup).toContain("Xem đáp án");

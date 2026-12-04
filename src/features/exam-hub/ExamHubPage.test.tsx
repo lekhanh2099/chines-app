@@ -13,7 +13,15 @@ import { WordOrderPanel } from "./components/WordOrderPanel";
 import { getExamHubDataset } from "./model/exam-hub-data";
 import { ExamStudyModeSchema } from "./model/exam-hub.schema";
 
-vi.mock("@/features/speech/MandarinTtsProvider", () => ({
+vi.mock("@/features/speech/MandarinTtsProvider", async (importOriginal) => ({
+ ...(await importOriginal<typeof import("@/features/speech/MandarinTtsProvider")>()),
+ useOptionalMandarinTtsControls: () => ({
+  isSpeaking: false,
+  isLoading: false,
+  speakingRequestText: null,
+  speakSequence: vi.fn(),
+  stop: vi.fn(),
+ }),
  useMandarinTtsControls: () => ({
   isSpeaking: false,
   isLoading: false,

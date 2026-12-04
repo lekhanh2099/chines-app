@@ -9,7 +9,6 @@ import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
 import { TranslationText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { ContextualReaderText } from "@/features/hanzihome/components/reading/ContextualReaderText";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import type { ContextualPronunciationAnalysis } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import { cn } from "@/lib/utils";
@@ -232,7 +231,6 @@ export function TranslationEvaluationCard({
        {copied ? <Check /> : <Copy />}
        <span>{copied ? "Đã chép" : "Sao chép"}</span>
       </Button>
-      {direction === "vi-zh" ? <MandarinSpeakButton text={referenceText} /> : null}
      </div>
     </div>
     {direction === "vi-zh" && referenceAnalysis ? (
