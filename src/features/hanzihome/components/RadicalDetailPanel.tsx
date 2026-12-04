@@ -9,7 +9,7 @@ import {
  HanziText,
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import type { StaticRadicalData } from "@/features/hanzihome/types";
 import { radicalForms } from "./radical-workspace-utils";
 
@@ -43,12 +43,11 @@ export function RadicalDetailPanel({ radical, editMode, onEdit }: RadicalDetailP
    ) : null}
 
    <div className="flex flex-wrap items-center gap-4 lg:col-span-2">
-    <div className="app-brand-gradient flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-theme-sm sm:size-24">
+    <div className="app-brand-gradient flex size-20 shrink-0 items-center justify-center rounded-xl shadow-theme-sm sm:size-24">
      <HanziText size="radicalHero" tone="inverse" weight="black" leading="none">
-      {mainForm}
+      <ContextualHanzi text={mainForm} />
      </HanziText>
     </div>
-    <MandarinSpeakButton text={mainForm} />
     <div className="grid min-w-0 gap-2">
      <div className="flex flex-wrap items-center gap-2">
       <Badge>#{radical.index}</Badge>

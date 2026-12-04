@@ -19,7 +19,7 @@ import {
  PinyinText,
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import {
  explainedCharactersIn,
  radicalCharacterHref,
@@ -73,7 +73,11 @@ export function VocabularyWordWorkspace({ entries }: { entries: VocabularyEntry[
         weight="black"
         leading="none"
        >
-        {entry.hanzi}
+        <ContextualHanzi
+         text={entry.hanzi}
+         pinyin={entry.pinyin}
+         pinyinVisible={Boolean(entry.pinyin)}
+        />
        </HanziText>
        <div className="grid min-w-0 flex-1 gap-1">
         {entry.pinyin ? (
@@ -87,7 +91,6 @@ export function VocabularyWordWorkspace({ entries }: { entries: VocabularyEntry[
          </StudyInstructionText>
         ) : null}
        </div>
-       <MandarinSpeakButton text={entry.hanzi} touchTarget />
       </Card>
 
       <section className="grid min-w-0 gap-2" aria-label={t("meaningsTitle")}>

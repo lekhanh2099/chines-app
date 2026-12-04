@@ -14,8 +14,7 @@ import { VocabularyCardGrid } from "@/features/hanzihome/components/lesson-overv
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
-import { renderHighlightedVocabText } from "@/features/hanzihome/components/vocab-detail/renderHighlightedVocabText";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { SpeakableBusinessChineseText } from "./BusinessChineseText";
 
 /** Textbook vocabulary as shared vocabulary cards with the textbook's pronunciation-aware header. */
@@ -56,10 +55,9 @@ function TextbookVocabularyCards({
        <Typography variant="bodySmall" tone="muted">
         {example.source_ref}
        </Typography>
-       <MandarinSpeakButton text={example.zh} />
       </div>
       <HanziText as="p" size="inherit" variant="body" leading="relaxed" wrapping="preWrap">
-       {renderHighlightedVocabText(example.zh, word.hanzi)}
+       <ContextualHanzi text={example.zh} pinyin={example.pinyin} keyword={word.hanzi} />
       </HanziText>
       {displayMode.showMeaning && example.vi ? (
        <TranslationText variant="body">{example.vi}</TranslationText>

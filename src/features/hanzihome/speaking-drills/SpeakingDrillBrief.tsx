@@ -13,7 +13,7 @@ import {
  PinyinText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 
 import type { SpeakingDrillTopic } from "./speaking-drills.schemas";
 
@@ -50,10 +50,13 @@ export function SpeakingDrillBrief({
       </Typography>
       {topic.isReference ? <Badge casing="natural">{t("reference")}</Badge> : null}
      </div>
-     <MandarinSpeakButton text={topic.question} />
     </div>
     <HanziText as="p" size="large" className="leading-relaxed">
-     {topic.question}
+     <ContextualHanzi
+      text={topic.question}
+      pinyin={topic.questionPinyin}
+      pinyinVisible={displayMode.showPinyin && Boolean(topic.questionPinyin)}
+     />
     </HanziText>
     {displayMode.showPinyin && topic.questionPinyin ? (
      <PinyinText as="p">{topic.questionPinyin}</PinyinText>
@@ -144,10 +147,9 @@ export function SpeakingDrillBrief({
          <Typography as="h3" variant="overline" tone="muted">
           {t("goldenQuote")}
          </Typography>
-         <MandarinSpeakButton text={takeaways.goldenQuote} />
         </div>
         <HanziText as="p" size="medium" className="leading-relaxed">
-         {takeaways.goldenQuote}
+         <ContextualHanzi text={takeaways.goldenQuote} />
         </HanziText>
        </section>
       ) : null}

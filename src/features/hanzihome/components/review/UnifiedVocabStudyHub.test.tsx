@@ -99,7 +99,15 @@ vi.mock("@/i18n/navigation", () => ({
  useRouter: () => ({ push: vi.fn() }),
 }));
 
-vi.mock("@/features/speech/MandarinTtsProvider", () => ({
+vi.mock("@/features/speech/MandarinTtsProvider", async (importOriginal) => ({
+ ...(await importOriginal<typeof import("@/features/speech/MandarinTtsProvider")>()),
+ useOptionalMandarinTtsControls: () => ({
+  isSpeaking: false,
+  isLoading: false,
+  speakingRequestText: null,
+  speakSequence: vi.fn(),
+  stop: vi.fn(),
+ }),
  useMandarinTtsControls: () => ({
   isSpeaking: false,
   isLoading: false,
@@ -143,7 +151,10 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
     </NextIntlClientProvider>,
    );
    expect(markup).toContain(">Ngữ pháp</p>");
-   expect(markup).toContain(">坚持下去</mark>");
+   const emphasizedGlyphs = [...markup.matchAll(/<mark\b[^>]*>([\s\S]*?)<\/mark>/g)]
+    .map((match) => match[1].replace(/<[^>]*>/g, ""))
+    .join("");
+   expect(emphasizedGlyphs).toContain("坚持下去");
    expect(markup).toContain("Dù có khó khăn gì cũng phải kiên trì đến cùng.");
   } finally {
    fetchMock.mockRestore();

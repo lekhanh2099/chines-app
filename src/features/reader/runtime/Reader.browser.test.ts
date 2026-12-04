@@ -14,7 +14,18 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
    configFile: false,
    cacheDir: "node_modules/.vite/reader-browser",
    optimizeDeps: { entries: ["src/features/reader/runtime/Reader.browser.fixture.tsx"] },
-   resolve: { alias: { "@": fileURLToPath(new URL("../../../", import.meta.url)) } },
+   resolve: {
+    alias: [
+     ...[
+      "@/features/hanzihome/annotations/LessonAnnotationProvider",
+      "@/features/speech/MandarinTtsProvider",
+     ].map((find) => ({
+      find,
+      replacement: fileURLToPath(new URL("./Reader.browser.fixture.tsx", import.meta.url)),
+     })),
+     { find: "@", replacement: fileURLToPath(new URL("../../../", import.meta.url)) },
+    ],
+   },
    esbuild: { jsx: "automatic" },
    server: { host: "127.0.0.1", port: 0 },
    plugins: [
@@ -133,6 +144,21 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
     await page.evaluate(() => window.readerHarness.grouped(true, false));
     await lastGlyph.click();
     await browserExpect(peek).toHaveText("xīn");
+
+    await page.evaluate(() => window.readerHarness.vocabulary());
+    const wordGlyph = page.getByRole("button", { name: "Xem nhanh pinyin chữ 传", exact: true });
+    await wordGlyph.click();
+    await browserExpect(peek).toHaveText("chuántǒng");
+    expect((await page.evaluate(() => window.readerHarness.snapshot())).vocabularySpeech).toEqual(
+     [],
+    );
+    await wordGlyph.dblclick();
+    await browserExpect(peek).toHaveCount(0);
+    await wordGlyph.press("Enter");
+    expect((await page.evaluate(() => window.readerHarness.snapshot())).vocabularySpeech).toEqual([
+     "传统",
+     "传统",
+    ]);
    } finally {
     await browser.close();
    }
@@ -150,7 +176,18 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
    configFile: false,
    cacheDir: "node_modules/.vite/reader-browser",
    optimizeDeps: { entries: ["src/features/reader/runtime/Reader.browser.fixture.tsx"] },
-   resolve: { alias: { "@": fileURLToPath(new URL("../../../", import.meta.url)) } },
+   resolve: {
+    alias: [
+     ...[
+      "@/features/hanzihome/annotations/LessonAnnotationProvider",
+      "@/features/speech/MandarinTtsProvider",
+     ].map((find) => ({
+      find,
+      replacement: fileURLToPath(new URL("./Reader.browser.fixture.tsx", import.meta.url)),
+     })),
+     { find: "@", replacement: fileURLToPath(new URL("../../../", import.meta.url)) },
+    ],
+   },
    esbuild: { jsx: "automatic" },
    server: { host: "127.0.0.1", port: 0 },
    plugins: [

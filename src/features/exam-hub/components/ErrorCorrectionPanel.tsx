@@ -17,7 +17,6 @@ import { Typography } from "@/components/ui/display/typography";
 import { Input } from "@/components/ui/forms/input";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import type { IOption } from "@/types/option";
 import { filterErrorCorrectionItems, normalizeMandarinAnswer } from "../model/exam-hub-data";
 import {
@@ -95,7 +94,6 @@ function ErrorCorrectionCard({
     </div>
 
     <div className="flex items-center gap-1">
-     {isRevealed ? <MandarinSpeakButton text={item.plainCorrected} /> : null}
      {!isQuickReview ? (
       <>
        <Button type="button" variant="ghost" size="compact" onClick={() => onToggleHint(item.id)}>

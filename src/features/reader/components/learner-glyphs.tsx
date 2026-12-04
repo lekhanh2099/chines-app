@@ -1,6 +1,14 @@
 "use client";
 
-import { Fragment, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import {
+ Fragment,
+ useEffect,
+ useRef,
+ useState,
+ type KeyboardEvent,
+ type MouseEvent,
+ type ReactNode,
+} from "react";
 import type { useTranslations } from "next-intl";
 
 import { Typography } from "@/components/ui/display/typography";
@@ -25,6 +33,7 @@ export type LearnerGlyphState = {
  highlightColor: string;
  /** The grapheme is the current playback position. */
  active: boolean;
+ emphasized?: boolean;
  /** Accessible name of the grapheme action; empty when the grapheme is not interactive. */
  actionLabel: string;
  onActivate?: (element: HTMLElement) => void;
@@ -52,6 +61,44 @@ export type LearnerGlyphModel = {
 
 const rubyTextClassName = "font-pinyin reader-ruby-rt";
 
+export function useLearnerPinyinPeek(enabled: boolean): LearnerGlyphModel["pinyinPeek"] {
+ const [keys, setKeys] = useState<ReadonlySet<string>>(() => new Set());
+ const timersRef = useRef(new Map<string, number>());
+ useEffect(() => {
+  const timers = timersRef.current;
+  return () => {
+   timers.forEach((timer) => window.clearTimeout(timer));
+   timers.clear();
+  };
+ }, []);
+
+ if (!enabled) return undefined;
+
+ const clear = (key: string) => {
+  window.clearTimeout(timersRef.current.get(key));
+  timersRef.current.delete(key);
+  setKeys((current) => {
+   if (!current.has(key)) return current;
+   const next = new Set(current);
+   next.delete(key);
+   return next;
+  });
+ };
+
+ return {
+  keys,
+  clear,
+  trigger: (key) => {
+   window.clearTimeout(timersRef.current.get(key));
+   setKeys((current) => (current.has(key) ? current : new Set(current).add(key)));
+   timersRef.current.set(
+    key,
+    window.setTimeout(() => clear(key), 3000),
+   );
+  },
+ };
+}
+
 function findFirstGraphemeIndexAtOrAfter(
  graphemes: readonly Intl.SegmentData[],
  start: number,
@@ -72,7 +119,7 @@ function activateFromClick(
  activate: (element: HTMLElement) => void,
 ) {
  event.stopPropagation();
- if (window.getSelection()?.isCollapsed === false) return;
+ if (event.currentTarget.ownerDocument.getSelection()?.isCollapsed === false) return;
  activate(event.currentTarget);
 }
 
@@ -159,13 +206,22 @@ export function renderLearnerGrapheme(
   : state.actionLabel;
  const interactive = actionLabel !== "";
  const activate = state.onActivate ?? peekAction;
- const activateFromKeyboard = activate ?? state.onDoubleActivate;
+ const play = state.onDoubleActivate;
+ const playGlyph = play
+  ? (element: HTMLElement) => {
+     element.ownerDocument.getSelection()?.removeAllRanges();
+     if (peekText) peek?.clear(peekKey);
+     play(element);
+    }
+  : undefined;
  const hanzi = (
   <span
    key={grapheme.index}
    className={cn(
     "select-text",
     interactive && glyphActionClassName,
+    interactive && "pointer-events-auto",
+    play && "inline-block touch-manipulation",
     state.highlighted && "reading-highlight",
     state.active && "reading-progress-highlight",
    )}
@@ -174,9 +230,7 @@ export function renderLearnerGrapheme(
    tabIndex={interactive ? 0 : undefined}
    aria-label={interactive ? actionLabel : undefined}
    aria-description={
-    state.onDoubleActivate
-     ? model.labels("playFromCharacterDoubleClick", { character: grapheme.segment })
-     : undefined
+    play ? model.labels("playFromCharacterDoubleClick", { character: grapheme.segment }) : undefined
    }
    aria-current={state.active ? "true" : undefined}
    onClick={
@@ -191,18 +245,22 @@ export function renderLearnerGrapheme(
      : undefined
    }
    onDoubleClick={
-    state.onDoubleActivate
+    playGlyph
      ? (event) => {
         event.stopPropagation();
-        window.getSelection()?.removeAllRanges();
-        if (peekText) peek?.clear(peekKey);
-        state.onDoubleActivate?.(event.currentTarget);
+        playGlyph(event.currentTarget);
        }
      : undefined
    }
    onKeyDown={
-    interactive && activateFromKeyboard
-     ? (event) => activateFromKey(event, activateFromKeyboard)
+    interactive
+     ? (event) => {
+        const action =
+         event.key === "Enter" && (event.shiftKey || !state.onActivate)
+          ? (playGlyph ?? activate)
+          : (activate ?? playGlyph);
+        if (action) activateFromKey(event, action);
+       }
      : undefined
    }
   >
@@ -218,6 +276,10 @@ export function renderLearnerGrapheme(
     </Typography>
    </TooltipContent>
   </Tooltip>
+ ) : state.emphasized ? (
+  <mark key={grapheme.index} className="bg-transparent font-black text-accent-text">
+   {hanzi}
+  </mark>
  ) : (
   hanzi
  );

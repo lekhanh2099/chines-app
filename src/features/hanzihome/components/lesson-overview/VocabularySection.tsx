@@ -1,7 +1,7 @@
 "use client";
 
 import type { VocabularyItem } from "@/features/hanzihome/schemas/hanyu-lesson.types";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 
 import type { LessonDisplayMode } from "./types";
 import { PinyinText, ReaderHanziText } from "./hanzi-typography";
@@ -52,14 +52,17 @@ export function VocabMiniGrid({
           weight="black"
           leading="compactLearner"
          >
-          {item.hanzi}
+          <ContextualHanzi
+           text={item.hanzi}
+           pinyin={item.pinyin}
+           pinyinVisible={displayMode.showPinyin && Boolean(item.pinyin)}
+          />
          </ReaderHanziText>
          {displayMode.showPinyin && item.pinyin ? (
           <PinyinText as="span" tone="accent" weight="bold">
            {item.pinyin}
           </PinyinText>
          ) : null}
-         <MandarinSpeakButton text={item.hanzi} />
         </div>
        }
       />

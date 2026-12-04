@@ -1,6 +1,6 @@
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { CharacterWritingItem } from "@/features/hanzihome/schemas/hanyu-lesson.types";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 
 import type { LessonDisplayMode } from "./types";
 import { asRecord, stringValue } from "./utils";
@@ -18,9 +18,12 @@ export function WritingCard({
    <div className="grid gap-1">
     <div className="flex items-center gap-1.5">
      <StudyInstructionText variant="display" tone="default" weight="black" lang="zh-CN">
-      {item.hanzi}
+      <ContextualHanzi
+       text={item.hanzi}
+       pinyin={item.pinyin}
+       pinyinVisible={displayMode.showPinyin && Boolean(item.pinyin)}
+      />
      </StudyInstructionText>
-     <MandarinSpeakButton text={item.hanzi} />
     </div>
     {displayMode.showPinyin && item.pinyin && (
      <StudyInstructionText tone="accent" weight="bold">

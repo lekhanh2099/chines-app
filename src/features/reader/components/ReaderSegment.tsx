@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { LearnerHanziText } from "@/components/patterns/learner-text";
@@ -8,12 +8,18 @@ import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { cn } from "@/lib/utils";
 import {
+ analyzeContextualPronunciation,
  formatContextualReadingPinyin,
  formatContextualSpokenPinyin,
+ getContextualReadingUnits,
 } from "@/lib/pronunciation/contextual-pronunciation";
 import { captureReaderSelection } from "../runtime/reader-selection";
 import { getReaderTypographyStyle } from "./reader-typography";
-import { renderLearnerGrapheme, renderLearnerReadingUnit } from "./learner-glyphs";
+import {
+ renderLearnerGrapheme,
+ renderLearnerReadingUnit,
+ useLearnerPinyinPeek,
+} from "./learner-glyphs";
 import { createReaderGlyphModel } from "./ReaderSegmentGlyphs";
 import { nextAvailableRevealStage, type RevealStage } from "../model/progressive-reveal";
 import {
@@ -46,26 +52,29 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
  const textLabels = useTranslations("Reader.document.text");
  const toolsLabels = useTranslations("Reader.study.chrome.tools");
  const [stage, setStage] = useState<RevealStage>(0);
- const [peekedKeys, setPeekedKeys] = useState<ReadonlySet<string>>(() => new Set());
- const peekTimers = useRef(new Map<string, number>());
  const selectionStart = useRef<{ x: number; y: number }>(undefined);
- useEffect(() => {
-  const timers = peekTimers.current;
-  return () => {
-   timers.forEach((timer) => window.clearTimeout(timer));
-   timers.clear();
-  };
- }, []);
  const providedAnalysis = services.pronunciationReview?.analyses.get(segmentId);
  const analysis = providedAnalysis?.normalizedText === segment?.zh ? providedAnalysis : undefined;
- const glyphs = useMemo(
-  () => new Map(analysis?.glyphs.map((glyph) => [glyph.start, glyph]) ?? []),
-  [analysis],
+ const fallbackAnalysis = useMemo(
+  () =>
+   !display.showPinyin && !analysis && segment && /\p{Script=Han}/u.test(segment.zh)
+    ? analyzeContextualPronunciation({ text: segment.zh, sourcePinyin: segment.pinyin ?? null })
+    : undefined,
+  [analysis, display.showPinyin, segment],
  );
- const readingUnits =
-  analysis === undefined
-   ? []
-   : (services.pronunciationReview?.readingUnitsBySegmentId.get(segmentId) ?? []);
+ const glyphAnalysis =
+  analysis ?? (fallbackAnalysis?.normalizedText === segment?.zh ? fallbackAnalysis : undefined);
+ const pinyinPeek = useLearnerPinyinPeek(!display.showPinyin && glyphAnalysis !== undefined);
+ const glyphs = useMemo(
+  () => new Map(glyphAnalysis?.glyphs.map((glyph) => [glyph.start, glyph]) ?? []),
+  [glyphAnalysis],
+ );
+ const readingUnits = useMemo(
+  () =>
+   services.pronunciationReview?.readingUnitsBySegmentId.get(segmentId) ??
+   (glyphAnalysis && !display.showPinyin ? getContextualReadingUnits(glyphAnalysis) : []),
+  [display.showPinyin, glyphAnalysis, segmentId, services.pronunciationReview],
+ );
  const annotations =
   services.annotations?.items.filter((item) => item.segmentId === segmentId) ?? [];
  const register = useCallback(
@@ -93,28 +102,6 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
   if (services.annotations) services.annotations.onSelection(selection);
   else services.lookup?.(selection);
  };
- const clearPeek = (key: string) => {
-  window.clearTimeout(peekTimers.current.get(key));
-  peekTimers.current.delete(key);
-  setPeekedKeys((keys) => {
-   if (!keys.has(key)) return keys;
-   const next = new Set(keys);
-   next.delete(key);
-   return next;
-  });
- };
- const triggerPeek = (key: string) => {
-  window.clearTimeout(peekTimers.current.get(key));
-  setPeekedKeys((keys) => (keys.has(key) ? keys : new Set(keys).add(key)));
-  peekTimers.current.set(
-   key,
-   window.setTimeout(() => clearPeek(key), 3000),
-  );
- };
- const pinyinPeek =
-  !display.showPinyin && analysis !== undefined
-   ? { keys: peekedKeys, trigger: triggerPeek, clear: clearPeek }
-   : undefined;
  const glyphModel = createReaderGlyphModel({
   segment,
   segmentId,
@@ -144,8 +131,8 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
    aria-hidden={tapMode && stage !== 0}
   >
    {services.speech || annotations.length > 0 || inlinePinyin || pinyinPeek
-    ? analysis !== undefined && readingUnits.length > 0
-     ? readingUnits.map((unit) => renderLearnerReadingUnit(glyphModel, analysis, unit))
+    ? glyphAnalysis !== undefined && readingUnits.length > 0
+     ? readingUnits.map((unit) => renderLearnerReadingUnit(glyphModel, glyphAnalysis, unit))
      : graphemes.map((grapheme, index) => renderLearnerGrapheme(glyphModel, grapheme, index))
     : segment.zh}
   </LearnerHanziText>

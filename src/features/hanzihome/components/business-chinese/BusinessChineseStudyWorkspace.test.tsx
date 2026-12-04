@@ -200,9 +200,10 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    markup.indexOf('id="nhip-cau-lesson-01-source-623"'),
    markup.indexOf('data-textbook-block="nhip-cau-lesson-01-source-626"'),
   );
-  expect(grid.match(/aria-label="Đọc tiếng Trung:/gu)).toHaveLength(16);
-  expect(grid).toContain('aria-label="Đọc tiếng Trung: 重新认识"');
-  expect(grid).toContain('aria-label="Đọc tiếng Trung: 命运的安排"');
+  expect(grid.match(/data-reader-hanzi-content="true"/gu)).toHaveLength(16);
+  expect(grid).not.toContain("lucide-volume-2");
+  expect(grid).toContain('aria-description="Nhấn đúp để đọc từ chữ 重"');
+  expect(grid).toContain('aria-description="Nhấn đúp để đọc từ chữ 命"');
   expect(grid).toContain("<ruby");
   expect(grid).not.toContain("|");
   expect(grid).toContain('data-textbook-block="nhip-cau-lesson-01-source-623"');
@@ -244,9 +245,14 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
     .split('data-textbook-block="')
     .find((part) => part.startsWith('nhip-cau-lesson-01-source-627"'));
    if (!firstCard) throw new Error("Expected the first paired blank card.");
-   expect(firstCard).toContain('aria-label="Đọc tiếng Trung: 扭"');
+   expect(firstCard).toContain('aria-description="Nhấn đúp để đọc từ chữ 扭"');
    expect(firstCard.includes('aria-expanded="false"')).toBe(!showAnswers);
-   expect(firstCard.includes('aria-label="Đọc tiếng Trung: 扭来扭去 扭一下"')).toBe(showAnswers);
+   if (showAnswers) {
+    const answerMarkup = firstCard.slice(
+     firstCard.indexOf('id="nhip-cau-lesson-01-source-627:answer"'),
+    );
+    expect(answerMarkup).toContain('aria-description="Nhấn đúp để đọc từ chữ 扭"');
+   }
    expect(firstCard).not.toContain('id="nhip-cau-lesson-01-source-628:answer"');
    expect(firstCard).not.toContain('aria-label="Đọc tiếng Trung: 摸一下 摸透了"');
   },
@@ -328,8 +334,8 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    );
    const promptMarkup = markup.slice(markup.indexOf(`data-textbook-block="${prompt.id}"`));
    expect(promptMarkup).toContain('data-practice-blank="true"');
-   expect(promptMarkup).toContain('role="button" tabindex="0" aria-label="Đọc từ chữ 上"');
-   expect(promptMarkup).toContain('role="button" tabindex="0" aria-label="Đọc từ chữ 持"');
+   expect(promptMarkup).toContain('aria-description="Nhấn đúp để đọc từ chữ 上"');
+   expect(promptMarkup).toContain('aria-description="Nhấn đúp để đọc từ chữ 持"');
    expect(promptMarkup.includes("<ruby")).toBe(showPinyin);
   },
  );
@@ -350,7 +356,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    expect(markup).toContain(`aria-pressed="false">${key}.</button><div`);
   }
   expect(markup).not.toContain("Đáp án: D");
-  expect(markup).toContain('aria-label="Đọc tiếng Trung: 三个大学生看完信以后笑了。是因为："');
+  expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 三"');
   expect(markup).toContain("<ruby");
   expect(markup).not.toMatch(/<button\b[^>]*>(?:(?!<\/button>)[\s\S])*<ruby/u);
   expect(markup).toContain(`id="${question.id}" data-textbook-block="${question.id}"`);
@@ -401,7 +407,12 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    expect(markup.match(/<td\b/gu)).toHaveLength(showAnswers ? 32 : 16);
    expect(markup.match(/aria-pressed="false">Đúng \(Đ\)<\/button>/gu)).toHaveLength(8);
    expect(markup.match(/aria-pressed="false">Sai \(S\)<\/button>/gu)).toHaveLength(8);
-   expect(markup.includes("是因为激动，用力过猛才洒了葵花子。")).toBe(showAnswers);
+   expect(
+    markup
+     .replace(/<rt\b[^>]*>[\s\S]*?<\/rt>/g, "")
+     .replace(/<[^>]*>/g, "")
+     .includes("是因为激动，用力过猛才洒了葵花子。"),
+   ).toBe(showAnswers);
   },
  );
 
@@ -479,7 +490,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
     expect(markup).toContain(`id="${section.id}:${heading.id}"`);
    }
   }
-  expect(markup).toContain('aria-label="Đọc tiếng Trung: 他从来不浪费粮食"');
+  expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 他"');
   expect(markup.replace(/<[^>]*>/g, "")).toContain("Anh ấy chưa bao giờ lãng phí lương thực.");
   expect(markup).not.toContain("2xl:grid-cols-2");
   expect(markup).not.toContain("max-w-4xl");
@@ -594,7 +605,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
     />,
    );
 
-   expect(markup).toContain('aria-label="Đọc tiếng Trung: 情况从来没好过"');
+   expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 情"');
    expect(markup).not.toContain('aria-label="Đọc từ chữ 情"');
    expect(markup.includes('lang="vi">Tình hình chưa bao giờ tốt.</p>')).toBe(showMeaning);
    expect(markup.includes('lang="vi">vẫn không tốt</p>')).toBe(showMeaning);
@@ -661,7 +672,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    expect(textContent).toContain("Chủ ngữ + 轻易 + Động từ + (Tân ngữ)");
    expect(markup.includes('lang="vi">Tân ngữ</p>')).toBe(false);
    expect(markup).toContain(`id="${formula.id}"`);
-   expect(markup).toContain('aria-label="Đọc tiếng Trung: 轻易"');
+   expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 轻"');
   },
  );
 
@@ -843,9 +854,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
    expect(exampleMarkup.includes("<ruby")).toBe(false);
    expect(exampleMarkup.includes("Bạn chưa hiểu rõ tình hình")).toBe(false);
-   expect(
-    exampleMarkup.includes('aria-label="Đọc tiếng Trung: 你不了解情况，不要轻易发表意见。"'),
-   ).toBe(true);
+   expect(exampleMarkup.includes('aria-description="Nhấn đúp để đọc từ chữ 你"')).toBe(true);
    expect(exampleMarkup).toContain("font-family:var(--font-reading-noto-serif)");
    expect(exampleMarkup).toContain("font-size:clamp(1.25rem, 3.5vw, 1.375rem)");
    expect(exampleMarkup.includes(businessChineseMessages.actions.revealPinyin)).toBe(
@@ -897,7 +906,11 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    expect(promptMarkup.includes("<ruby")).toBe(false);
    expect(promptMarkup).toContain("font-family:var(--font-reading-noto-serif)");
    expect(promptMarkup).toContain("font-size:clamp(1.25rem, 3.5vw, 1.375rem)");
-   expect(promptMarkup.includes(`aria-label="Đọc tiếng Trung: ${prompt.text}"`)).toBe(true);
+   expect(
+    promptMarkup.includes(
+     `aria-description="Nhấn đúp để đọc từ chữ ${Array.from(prompt.text).find((character) => /\p{Script=Han}/u.test(character))}"`,
+    ),
+   ).toBe(true);
    expect(promptMarkup.includes(businessChineseMessages.actions.revealPinyin)).toBe(
     autoDetectPinyin,
    );
@@ -923,7 +936,9 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   );
 
   expect(markup.replace(/<[^>]*>/g, "")).toContain("Ông Bạch kiên quyết nói:");
-  expect(markup).toContain("白先生坚决地说");
+  expect(markup.replace(/<rt\b[^>]*>[\s\S]*?<\/rt>/g, "").replace(/<[^>]*>/g, "")).toContain(
+   "白先生坚决地说",
+  );
   expect(markup).toContain("Mọi người đều đang làm việc, làm sao tôi có thể nghỉ?");
  });
 
@@ -1192,7 +1207,9 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    expect(markup).toContain("Mở từ vựng");
    expect(markup).toContain(firstWord.hanzi);
    expect(markup).toContain("<ruby");
-   expect(markup).toContain(`aria-label="Đọc tiếng Trung: ${firstWord.hanzi}"`);
+   expect(markup).toContain(
+    `aria-description="Nhấn đúp để đọc từ chữ ${Array.from(firstWord.hanzi).find((character) => /\p{Script=Han}/u.test(character))}"`,
+   );
    expect(markup).toContain(firstWord.hanviet || firstWord.pos);
    expect(markup).toContain(firstWord.meaning);
    expect(markup).toContain("max-h-80");
@@ -1223,15 +1240,18 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    expect(markup.includes("<table")).toBe(false);
    expect(markup).toContain(`${lesson.vocab.length} từ`);
    if (book.key === "nhip-cau") {
-    expect(markup).toContain('aria-label="Đọc tiếng Trung: 西安"');
+    expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 西"');
     expect(markup).toContain("(thành phố) Tây An");
-    expect(markup).toContain('aria-label="Đọc tiếng Trung: 娘家"');
+    expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 娘"');
     expect(markup).toContain("nhà mẹ đẻ (của phụ nữ đã lấy chồng)");
     expect(markup).toContain("nương gia");
     expect(markup).toContain('id="nhip-cau-lesson-02-source-54"');
     expect(markup).toContain('id="nhip-cau-lesson-02-source-506"');
    }
-   if (book.key === "tm2") expect(markup).toContain("公務艙");
+   if (book.key === "tm2")
+    expect(markup.replace(/<rt\b[^>]*>[\s\S]*?<\/rt>/g, "").replace(/<[^>]*>/g, "")).toContain(
+     "公務艙",
+    );
    if (book.key === "tm3") expect(markup).toContain(">Bài<");
   },
   15_000,
@@ -1269,10 +1289,15 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    expect(markup.includes("nương gia")).toBe(showDetails);
    expect(markup.includes("nhà mẹ đẻ (của phụ nữ đã lấy chồng)")).toBe(showDetails);
    expect(markup.includes(firstWord.meaning)).toBe(showDetails);
-   expect(markup).toContain('aria-label="Đọc tiếng Trung: 娘家"');
-   expect(markup).toContain('aria-label="Đọc tiếng Trung: 西安"');
-   expect(markup).toContain(`aria-label="Đọc tiếng Trung: ${firstWord.hanzi}"`);
-   expect(markup).toContain(">凡是</mark>");
+   expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 娘"');
+   expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 西"');
+   expect(markup).toContain(
+    `aria-description="Nhấn đúp để đọc từ chữ ${Array.from(firstWord.hanzi).find((character) => /\p{Script=Han}/u.test(character))}"`,
+   );
+   const emphasizedGlyphs = [...markup.matchAll(/<mark\b[^>]*>([\s\S]*?)<\/mark>/g)]
+    .map((match) => match[1].replace(/<[^>]*>/g, ""))
+    .join("");
+   expect(emphasizedGlyphs).toContain("凡是");
    expect(markup).toContain(">Ngữ pháp</p>");
    expect(markup.includes("Tiểu thuyết nào của tác giả này tôi cũng đọc.")).toBe(showDetails);
   },
@@ -1308,7 +1333,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
    expect(markup.includes("<ruby")).toBe(showDetails);
    expect(markup.includes("định nhét vào")).toBe(showDetails);
-   expect(markup).toContain('aria-label="Đọc tiếng Trung: 打算塞进去"');
+   expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 打"');
    const sectionMarkup = markup.slice(markup.indexOf(`id="${section.id}"`));
    expect(sectionMarkup).not.toContain("Hiện pinyin");
    expect(sectionMarkup).not.toContain("Hiện nghĩa");
@@ -1390,7 +1415,9 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   expect(markup).toContain('aria-label="Các phần khác của bài học"');
   expect(markup).toContain("GIỚI THIỆU TỔNG QUAN");
   expect(markup).toContain("BÀI KHÓA CHÍNH");
-  expect(markup).toContain("电话会议");
+  expect(markup.replace(/<rt\b[^>]*>[\s\S]*?<\/rt>/g, "").replace(/<[^>]*>/g, "")).toContain(
+   "电话会议",
+  );
   expect(markup).toContain("Đoạn 1 /");
   expect(markup).toContain("Nghe bài");
   expect(markup).not.toContain("Tùy chọn đọc &amp; nghe");
@@ -1402,7 +1429,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   expect(markup).toContain("<ruby");
   expect(markup).toContain('lang="zh-CN"');
   expect(markup).toContain('lang="zh-Latn-pinyin"');
-  expect(markup).toContain('aria-label="Đọc tiếng Trung:');
+  expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ');
   expect(markup).not.toContain("Vậy là tôi đã xuất");
   expect(fetchSpy).not.toHaveBeenCalled();
   fetchSpy.mockRestore();
@@ -1431,7 +1458,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   expect(markup).not.toContain("这个设计图画得很漂亮。");
   expect(markup).toContain("Hiện đáp án");
   expect(markup).toContain("<ruby");
-  expect(markup).toContain('aria-label="Đọc tiếng Trung: 这个设计图 很漂亮。"');
+  expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 这"');
  });
 
  it("pairs the separate lesson translation with each Chinese turn and excludes the speaker from TTS", () => {

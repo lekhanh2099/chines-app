@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
+import { createElement, type ReactNode } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import readerDocumentMessages from "../../../../../messages/vi/reader-document.json";
 import { renderToStaticMarkup } from "react-dom/server";
 import { UniversalAmbientPip } from "./UniversalAmbientPip";
 import type { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
@@ -43,6 +45,7 @@ vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
 }));
 
 vi.mock("@/features/speech/MandarinTtsProvider", () => ({
+ useOptionalMandarinTtsControls: () => undefined,
  useMandarinTtsControls: () => ({
   isSpeaking: false,
   isLoading: false,
@@ -51,6 +54,18 @@ vi.mock("@/features/speech/MandarinTtsProvider", () => ({
   stop: vi.fn(),
  }),
 }));
+
+function renderPipMarkup(element: ReactNode) {
+ return renderToStaticMarkup(
+  <NextIntlClientProvider
+   locale="vi"
+   timeZone="Asia/Ho_Chi_Minh"
+   messages={{ Reader: { document: readerDocumentMessages } }}
+  >
+   {element}
+  </NextIntlClientProvider>,
+ );
+}
 
 describe("UniversalAmbientPip", () => {
  const lesson = getTextbookLesson("nhip-cau", 5);
@@ -63,7 +78,7 @@ describe("UniversalAmbientPip", () => {
  const practiceItems = adaptTextbookPracticeToUniversal(practiceBlocks);
 
  it("renders mode switcher with counts for vocab, grammar, and practice", () => {
-  const html = renderToStaticMarkup(
+  const html = renderPipMarkup(
    createElement(UniversalAmbientPip, {
     initialMode: "vocab",
     vocabItems: reviewLesson.vocab,
@@ -80,7 +95,7 @@ describe("UniversalAmbientPip", () => {
  });
 
  it("renders dictation mode directly when requested as initialMode", () => {
-  const html = renderToStaticMarkup(
+  const html = renderPipMarkup(
    createElement(UniversalAmbientPip, {
     initialMode: "dictation",
     vocabItems: reviewLesson.vocab,
@@ -96,7 +111,7 @@ describe("UniversalAmbientPip", () => {
  });
 
  it("renders grammar mode directly when requested as initialMode", () => {
-  const html = renderToStaticMarkup(
+  const html = renderPipMarkup(
    createElement(UniversalAmbientPip, {
     initialMode: "grammar",
     vocabItems: reviewLesson.vocab,
@@ -111,7 +126,7 @@ describe("UniversalAmbientPip", () => {
  });
 
  it("renders practice mode directly when requested as initialMode", () => {
-  const html = renderToStaticMarkup(
+  const html = renderPipMarkup(
    createElement(UniversalAmbientPip, {
     initialMode: "practice",
     vocabItems: reviewLesson.vocab,

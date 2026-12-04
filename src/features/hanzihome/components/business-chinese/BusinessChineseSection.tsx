@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 import { Typography } from "@/components/ui/display/typography";
 import { Separator } from "@/components/ui/layout/separator";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import {
  splitTrailingTranslation,
  stripLeadingEmoji,
@@ -192,9 +191,9 @@ export function BusinessChineseSection({
             text={phrase}
             displayMode={displayMode}
             learnerContent
+            speakable
             variant="body"
            />
-           <MandarinSpeakButton text={phrase} segments={[phrase]} touchTarget />
           </div>
          ))}
         </div>

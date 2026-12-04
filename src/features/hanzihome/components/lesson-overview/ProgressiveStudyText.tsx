@@ -17,12 +17,16 @@ import type { ReaderAnnotationRow } from "@/features/reading/model/reading-annot
 import {
  analyzeContextualPronunciation,
  formatContextualReadingPinyin,
+ getContextualReadingUnits,
  type ContextualPronunciationGlyph,
 } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
 import {
  renderLearnerGrapheme,
+ renderLearnerReadingUnit,
+ useLearnerPinyinPeek,
  type LearnerGlyphModel,
 } from "@/features/reader/components/learner-glyphs";
+import { useOptionalSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 
 import type { LessonDisplayMode } from "./types";
 import { getActiveCharacterIndex } from "./progressive-study-text-utils";
@@ -33,7 +37,6 @@ import {
 } from "./progressive-reveal";
 
 const graphemeSegmenter = new Intl.Segmenter("zh-CN", { granularity: "grapheme" });
-const noPronunciationGlyphs: ReadonlyMap<number, ContextualPronunciationGlyph> = new Map();
 
 type ReadingPlayback = {
  canSpeak: boolean;
@@ -86,6 +89,7 @@ export function ProgressiveStudyText({
  const [speechText, setSpeechText] = useState("");
  const [speechStartIndex, setSpeechStartIndex] = useState(0);
  const annotationContext = useLessonAnnotationContext();
+ const tts = useOptionalSharedMandarinTts();
  const t = useTranslations("Reader.document.text");
  const graphemes = useMemo(() => [...graphemeSegmenter.segment(zh)], [zh]);
  const contextualPronunciation = useMemo(
@@ -98,6 +102,18 @@ export function ProgressiveStudyText({
  );
  const displayPinyin = displayMode.autoDetectPinyin ? contextualPinyin : pinyin;
  const tapMode = displayMode.revealMode === "tap" && !readingMode;
+ const pinyinPeek = useLearnerPinyinPeek(!tapMode && !displayMode.showPinyin);
+ const peekUnits = useMemo(
+  () =>
+   contextualPronunciation.normalizedText === zh
+    ? getContextualReadingUnits(contextualPronunciation)
+    : [],
+  [contextualPronunciation, zh],
+ );
+ const glyphByStart = useMemo<ReadonlyMap<number, ContextualPronunciationGlyph>>(
+  () => new Map(contextualPronunciation.glyphs.map((glyph) => [glyph.start, glyph])),
+  [contextualPronunciation],
+ );
  const characters = graphemes.map((grapheme) => grapheme.segment);
  const revealOptions = { hasPinyin: !!displayPinyin, hasMeaning: !!vi };
  const nextStage = nextAvailableRevealStage(stage, revealOptions);
@@ -119,10 +135,12 @@ export function ProgressiveStudyText({
  };
 
  const handleSpeakFromCharacter = (index: number) => {
-  if (!readingPlayback) return;
-
   const textFromCharacter = characters.slice(index).join("").trim();
   if (!textFromCharacter) return;
+  if (!readingPlayback) {
+   void tts?.speak(textFromCharacter);
+   return;
+  }
 
   setSpeechText(textFromCharacter);
   setSpeechStartIndex(index);
@@ -152,8 +170,9 @@ export function ProgressiveStudyText({
  const interactiveReading = readingMode && readingPlayback !== undefined;
  const glyphModel: LearnerGlyphModel = {
   graphemes,
-  glyphByStart: noPronunciationGlyphs,
+  glyphByStart,
   rubyPinyin: false,
+  pinyinPeek,
   pinyinInspectable: false,
   onInspectPinyin: () => undefined,
   labels: t,
@@ -174,7 +193,9 @@ export function ProgressiveStudyText({
         zh.slice(candidate.start_offset, candidate.end_offset) === candidate.selected_text,
       );
    const speakable =
-    interactiveReading && readingPlayback.canSpeak && containsHanziText(grapheme.segment);
+    !tapMode &&
+    (interactiveReading ? readingPlayback.canSpeak : Boolean(tts)) &&
+    containsHanziText(grapheme.segment);
    return {
     highlighted: Boolean(annotation || readerAnnotation),
     highlightColor: readerAnnotation?.color || (annotation ? "yellow" : ""),
@@ -186,17 +207,12 @@ export function ProgressiveStudyText({
        : speakable
          ? t("playFromCharacter", { character: grapheme.segment })
          : "",
-    onActivate: (element) => {
-     if (annotation) {
-      annotationContext?.openAnnotation(annotation);
-      return;
-     }
-     if (readerAnnotation) {
-      onOpenReaderAnnotation?.(readerAnnotation, element.getBoundingClientRect());
-      return;
-     }
-     handleSpeakFromCharacter(index);
-    },
+    onActivate: annotation
+     ? () => annotationContext?.openAnnotation(annotation)
+     : readerAnnotation
+       ? (element) => onOpenReaderAnnotation?.(readerAnnotation, element.getBoundingClientRect())
+       : undefined,
+    onDoubleActivate: speakable ? () => handleSpeakFromCharacter(index) : undefined,
     noteText: "",
    };
   },
@@ -216,9 +232,15 @@ export function ProgressiveStudyText({
    data-node-type={annotationTarget?.nodeType}
    data-node-id={annotationTarget?.nodeId}
   >
-   {interactiveReading || annotations.length > 0 || readerAnnotations.length > 0
-    ? graphemes.map((grapheme, index) => renderLearnerGrapheme(glyphModel, grapheme, index))
-    : zh}
+   {pinyinPeek && peekUnits.length > 0
+    ? peekUnits.map((unit) => renderLearnerReadingUnit(glyphModel, contextualPronunciation, unit))
+    : interactiveReading ||
+        tts ||
+        pinyinPeek ||
+        annotations.length > 0 ||
+        readerAnnotations.length > 0
+      ? graphemes.map((grapheme, index) => renderLearnerGrapheme(glyphModel, grapheme, index))
+      : zh}
   </ReaderHanziText>
  );
 

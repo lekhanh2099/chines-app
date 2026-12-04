@@ -8,15 +8,13 @@ import {
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { ReviewItem } from "@/features/hanzihome/hooks/useVocabReviewSession";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 
 export function VocabReviewFront({
  item,
- speakButtonClassName,
  revealed = false,
 }: {
  item: Extract<ReviewItem, { type: "vocab" }>;
- speakButtonClassName?: string;
  revealed?: boolean;
 }) {
  const example = item.source.examples.find((entry) => entry.zh)?.zh;
@@ -25,9 +23,12 @@ export function VocabReviewFront({
   return (
    <div className="flex items-center justify-center gap-2">
     <HanziText as="h3" size="large" weight="black" tracking="normal">
-     {item.prompt}
+     <ContextualHanzi
+      text={item.prompt}
+      pinyin={item.source.pinyin}
+      pinyinVisible={revealed && Boolean(item.source.pinyin)}
+     />
     </HanziText>
-    <MandarinSpeakButton text={item.prompt} className={speakButtonClassName} />
    </div>
   );
  }
@@ -48,9 +49,12 @@ export function VocabReviewFront({
    </StudyInstructionText>
    <div className="flex items-center justify-center gap-2">
     <HanziText as="h3" size="hero" weight="black" tracking="normal">
-     {item.prompt}
+     <ContextualHanzi
+      text={item.prompt}
+      pinyin={item.source.pinyin}
+      pinyinVisible={revealed && Boolean(item.source.pinyin)}
+     />
     </HanziText>
-    <MandarinSpeakButton text={item.prompt} className={speakButtonClassName} />
    </div>
    {example ? (
     <HanziText
@@ -61,7 +65,7 @@ export function VocabReviewFront({
      leading="relaxed"
      className="mx-auto max-w-2xl rounded-xl bg-bg-subtle p-3"
     >
-     {example}
+     <ContextualHanzi text={example} />
     </HanziText>
    ) : null}
   </div>

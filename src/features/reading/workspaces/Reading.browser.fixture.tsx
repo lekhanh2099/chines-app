@@ -216,6 +216,9 @@ export function useOptionalSharedMandarinTts() {
 export function useMandarinTtsControls() {
  return { ...useSharedMandarinTts(), isSpeaking: false, speakingRequestText: null };
 }
+export function useOptionalMandarinTtsControls() {
+ return useMandarinTtsControls();
+}
 export function useVocabInspector() {
  return { openInspector: () => {} };
 }

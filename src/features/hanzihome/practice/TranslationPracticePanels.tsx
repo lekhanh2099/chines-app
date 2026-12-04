@@ -8,7 +8,6 @@ import { Card } from "@/components/ui/layout/card";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { Typography } from "@/components/ui/display/typography";
 import { ContextualReaderText } from "@/features/hanzihome/components/reading/ContextualReaderText";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 
 import {
@@ -162,7 +161,6 @@ export function TranslationSourceCard({
       >
        Pinyin
       </Button>
-      <MandarinSpeakButton text={sourceText} />
      </div>
     ) : null}
    </div>

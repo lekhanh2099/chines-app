@@ -9,6 +9,7 @@ import {
  getContextualReadingUnits,
 } from "@/lib/pronunciation/contextual-pronunciation";
 import { Typography } from "@/components/ui/display/typography";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll";
 import "@/app/globals.css";
 import { Reader } from "../components/Reader";
@@ -29,6 +30,14 @@ import type { ReaderSpeechService } from "./reader-speech";
 import type { ReaderStore } from "./reader-store";
 import { installPinyinSelection, isPinyinSelectionActive } from "./pinyin-selection";
 import { captureReaderSelection } from "./reader-selection";
+
+export function useLessonAnnotationContext() {
+ return null;
+}
+
+export function useOptionalMandarinTtsControls() {
+ return undefined;
+}
 
 function IntegratedWorkspace({ children }: { children: ReactNode }) {
  const activeId = useReaderSelector((state) => state.navigation.activeSegmentId);
@@ -51,6 +60,7 @@ function createHarness() {
  const lookups: string[] = [];
  const annotationActions: string[] = [];
  const reviews: string[] = [];
+ const vocabularySpeech: string[] = [];
  const speech: ReaderSpeechService = {
   speak: (input) => new Promise((resolve) => pending.push({ input, resolve })),
   stop: () => {
@@ -105,6 +115,23 @@ function createHarness() {
  };
  return {
   mount: renderRuntime,
+  async vocabulary() {
+   const messages = await loadAppMessages("vi");
+   root.render(
+    <NextIntlClientProvider locale="vi" messages={messages}>
+     <div lang="zh-CN" className="p-8 font-hanzi text-2xl" data-vocabulary-preview>
+      <ContextualHanzi
+       text="传统"
+       pinyin="chuántǒng"
+       onSpeak={() => {
+        vocabularySpeech.push("传统");
+        container.dataset.vocabularyPlayback = String(vocabularySpeech.length);
+       }}
+      />
+     </div>
+    </NextIntlClientProvider>,
+   );
+  },
   useViewport() {
    container.className = "";
    delete container.dataset.appScrollViewport;
@@ -239,6 +266,7 @@ function createHarness() {
    lookups: [...lookups],
    annotationActions: [...annotationActions],
    reviews: [...reviews],
+   vocabularySpeech: [...vocabularySpeech],
    inputs: pending.map((request) => ({
     segmentId: request.input.segmentId,
     text: request.input.text,

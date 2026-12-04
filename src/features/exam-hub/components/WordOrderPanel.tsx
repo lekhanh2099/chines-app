@@ -10,7 +10,6 @@ import { Chip } from "@/components/ui/actions/chip";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
-import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import type { IOption } from "@/types/option";
 import { filterWordOrderItems, isWordOrderAnswerCorrect } from "../model/exam-hub-data";
 import {
@@ -82,7 +81,6 @@ function WordOrderCard({
     </div>
 
     <div className="flex items-center gap-1">
-     {isRevealed || isCorrect ? <MandarinSpeakButton text={item.answer} /> : null}
      {!isQuickReview && selectedIndices.length > 0 ? (
       <Button type="button" variant="ghost" size="compact" onClick={() => onResetItem(item.id)}>
        <RotateCcw aria-hidden="true" />

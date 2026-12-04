@@ -1,8 +1,7 @@
 "use client";
 
-import { Volume2 } from "lucide-react";
+import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { ActionCard } from "@/components/ui/actions/action-card";
-import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import {
  HanziText,
@@ -11,27 +10,6 @@ import {
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 import type { usePipAutoAdvance } from "./usePipAutoAdvance";
-
-function renderHighlightedZh(text: string, targetHanzi: string) {
- if (!targetHanzi || !text.includes(targetHanzi)) {
-  return text;
- }
- const parts = text.split(targetHanzi);
- return (
-  <>
-   {parts.map((part, index) => (
-    <span key={index}>
-     {part}
-     {index < parts.length - 1 ? (
-      <StudyInstructionText as="span" tone="accent" weight="black">
-       {targetHanzi}
-      </StudyInstructionText>
-     ) : null}
-    </span>
-   ))}
-  </>
- );
-}
 
 /** Clickable flip surface: Hanzi + context sentence on the front, pinyin / meaning on the back. */
 export function AmbientPipFlashcardSurface({
@@ -63,44 +41,25 @@ export function AmbientPipFlashcardSurface({
      <div className="grid gap-2">
       <div className="flex items-center justify-center gap-2">
        <HanziText as="h3" size="card" weight="black" tracking="normal">
-        {currentItem.hanzi}
+        <ContextualHanzi
+         text={currentItem.hanzi}
+         pinyin={currentItem.pinyin}
+         onSpeak={() => speakTracked(currentItem.hanzi, { rate: 1.15 })}
+        />
        </HanziText>
-       <div className="pointer-events-auto">
-        <Button
-         type="button"
-         variant="ghost"
-         size="icon-xs"
-         onClick={(e) => {
-          e.stopPropagation();
-          speakTracked(currentItem.hanzi, { rate: 1.15 });
-         }}
-         aria-label={`Phát âm ${currentItem.hanzi}`}
-        >
-         <Volume2 className="size-3.5" />
-        </Button>
-       </div>
       </div>
 
       {example ? (
        <div className="mx-auto flex max-w-xs items-start gap-1.5 rounded-xl border border-border-default/50 bg-bg-subtle p-2 text-left tactile:border-transparent tactile:bg-surface-muted/75 tactile:shadow-tactile-inset">
         <div className="flex-1">
          <HanziText as="p" size="inherit" weight="semibold" leading="relaxed">
-          {renderHighlightedZh(example.zh, currentItem.hanzi)}
+          <ContextualHanzi
+           text={example.zh}
+           pinyin={example.pinyin}
+           keyword={currentItem.hanzi}
+           onSpeak={() => speakTracked(example.zh)}
+          />
          </HanziText>
-        </div>
-        <div className="pointer-events-auto shrink-0">
-         <Button
-          type="button"
-          variant="ghost"
-          size="icon-xs"
-          onClick={(e) => {
-           e.stopPropagation();
-           speakTracked(example.zh);
-          }}
-          aria-label="Phát âm câu ví dụ"
-         >
-          <Volume2 className="size-3 text-muted-foreground hover:text-primary" />
-         </Button>
         </div>
        </div>
       ) : null}
@@ -139,27 +98,18 @@ export function AmbientPipFlashcardSurface({
           </Typography>
          ) : null}
          <HanziText as="p" size="inherit" weight="semibold" leading="relaxed">
-          {renderHighlightedZh(example.zh, currentItem.hanzi)}
+          <ContextualHanzi
+           text={example.zh}
+           pinyin={example.pinyin}
+           keyword={currentItem.hanzi}
+           onSpeak={() => speakTracked(example.zh)}
+          />
          </HanziText>
          {example.vi ? (
           <StudyInstructionText tone="secondary" variant="caption">
            {example.vi}
           </StudyInstructionText>
          ) : null}
-        </div>
-        <div className="pointer-events-auto shrink-0">
-         <Button
-          type="button"
-          variant="ghost"
-          size="icon-xs"
-          onClick={(e) => {
-           e.stopPropagation();
-           speakTracked(example.zh);
-          }}
-          aria-label="Phát âm câu ví dụ"
-         >
-          <Volume2 className="size-3 text-muted-foreground hover:text-primary" />
-         </Button>
         </div>
        </div>
       ) : null}
