@@ -257,21 +257,16 @@ export function LessonReaderHeaderSettings({
          (displayMode.revealMode === "tap" &&
           (option.key === "showPinyin" || option.key === "showMeaning"))
         }
-        onCheckedChange={(checked) => onDisplayModeChange({ [option.key]: checked })}
+        onCheckedChange={(checked) =>
+         onDisplayModeChange(
+          option.key === "showPinyin" && checked
+           ? { showPinyin: true, autoDetectPinyin: true }
+           : { [option.key]: checked },
+         )
+        }
        />
       </label>
      ))}
-     <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
-      <Typography as="span" variant="bodySmall">
-       {t("autoPinyin")}
-      </Typography>
-      <Switch
-       checked={displayMode.autoDetectPinyin}
-       disabled={isLoading}
-       aria-label={t("autoPinyin")}
-       onCheckedChange={(checked) => onDisplayModeChange({ autoDetectPinyin: checked })}
-      />
-     </label>
      <Separator />
      <div className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
       <Typography as="span" variant="bodySmall">

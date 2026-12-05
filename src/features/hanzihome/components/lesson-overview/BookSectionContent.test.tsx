@@ -190,6 +190,7 @@ describe("BookSectionContent", () => {
   );
 
   expect(readingHtml.match(/aria-label="Đọc từ chữ/g)).toHaveLength(6);
+  expect(readingHtml.match(/aria-description="Nhấn đúp để đọc từ chữ/g)).toHaveLength(6);
   expect(readingHtml.match(/data-reader-segment=/g)).toHaveLength(2);
  });
 

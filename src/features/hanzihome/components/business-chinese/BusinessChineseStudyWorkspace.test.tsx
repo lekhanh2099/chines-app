@@ -1486,6 +1486,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   expect(markup).not.toContain("DỊCH BÀI KHÓA");
   expect(markup).toContain("data-reader-segment=");
   expect(markup).toContain('aria-label="Đọc từ chữ 您"');
+  expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 您"');
   expect(markup).not.toContain('aria-label="Đọc tiếng Trung: 赵经理： 您好！请问是孙经理吗？"');
   expect(markup).toContain("60%");
   expect(readerDocumentMock).toHaveBeenLastCalledWith(
@@ -1523,6 +1524,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    "Xin chào, tôi là Đỗ Sâm của Công ty Moore Mỹ, đây là danh thiếp của tôi.",
   );
   expect(markup).toContain('aria-label="Đọc từ chữ 您"');
+  expect(markup).toContain('aria-description="Nhấn đúp để đọc từ chữ 您"');
   expect(readerDocumentMock).toHaveBeenLastCalledWith(
    expect.objectContaining({
     segments: expect.arrayContaining([

@@ -27,6 +27,7 @@ import {
 } from "./reader-context";
 import type { ReaderCommands } from "./reader-playback";
 import type { ReaderSpeechService } from "./reader-speech";
+import type { ReaderServices } from "./reader-services";
 import type { ReaderStore } from "./reader-store";
 import { installPinyinSelection, isPinyinSelectionActive } from "./pinyin-selection";
 import { captureReaderSelection } from "./reader-selection";
@@ -166,6 +167,7 @@ function createHarness() {
    withSpeech = false,
    locale: AppLocale = "vi",
    withAnnotations = false,
+   vocabulary?: ReaderServices["vocabulary"],
   ) {
    const messages = await loadAppMessages(locale);
    const sourceAnalysis = analyzeContextualPronunciation({
@@ -178,6 +180,7 @@ function createHarness() {
       <Reader
        data={input}
        services={{
+        vocabulary,
         renderReader: ({ content }) => <IntegratedWorkspace>{content}</IntegratedWorkspace>,
         renderSection: ({ section, content }) => (
          <div data-edit-section={section.id}>{content}</div>
@@ -233,9 +236,10 @@ function createHarness() {
     <StrictMode>
      <NextIntlClientProvider locale="vi" messages={messages}>
       <Reader
-       data={[{ id: "grouped", zh: "他不太伤心。" }]}
+       data={[{ id: "grouped", zh: "他不太伤心。", vi: "Anh ấy không quá buồn." }]}
        services={{
         speech: withSpeech ? speech : undefined,
+        vocabulary: [{ id: "sad", word: "伤心", pinyin: "shāngxīn", meaning: "buồn lòng" }],
         lookup: (selection) => lookups.push(selection.text),
         pronunciationReview: {
          analyses: new Map([["grouped", analysis]]),

@@ -14,6 +14,8 @@
   "openAnnotation": "Mở ghi chú cho {text}",
   "playFromCharacter": "Đọc từ chữ {character}",
   "peekPinyin": "Xem nhanh pinyin chữ {character}",
+  "peekMeaning": "Xem nhanh nghĩa chữ {character}",
+  "peekPinyinAndMeaning": "Xem nhanh pinyin và nghĩa chữ {character}",
   "playFromCharacterDoubleClick": "Nhấn đúp để đọc từ chữ {character}",
   "inspectPinyin": "Kiểm tra pinyin chữ {character}",
   "inspectUnconfirmedPinyin": "Pinyin chữ {character} cần kiểm tra"

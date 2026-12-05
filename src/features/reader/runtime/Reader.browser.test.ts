@@ -77,6 +77,10 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
     ]);
     await page.getByRole("button", { name: "Kiểm tra pinyin chữ 心", exact: true }).click();
     expect((await page.evaluate(() => window.readerHarness.snapshot())).reviews).toEqual(["心"]);
+    await page.evaluate(() => window.getSelection()?.removeAllRanges());
+    await page.getByRole("button", { name: "Xem nhanh nghĩa chữ 心", exact: true }).click();
+    await browserExpect(page.locator("[data-reader-meaning-peek]")).toHaveText("buồn lòng");
+    await browserExpect(page.locator("[data-reader-pinyin-peek]")).toHaveCount(0);
     for (const viewport of [
      { width: 390, height: 844 },
      { width: 820, height: 1180 },
@@ -94,8 +98,15 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
     await page.getByRole("menuitemcheckbox", { name: "Pinyin", exact: true }).click();
     await page.keyboard.press("Escape");
     const peek = page.locator("[data-reader-pinyin-peek]");
-    const firstGlyph = page.getByRole("button", { name: "Xem nhanh pinyin chữ 伤", exact: true });
-    const lastGlyph = page.getByRole("button", { name: "Xem nhanh pinyin chữ 心", exact: true });
+    const meaning = page.locator("[data-reader-meaning-peek]");
+    const firstGlyph = page.getByRole("button", {
+     name: "Xem nhanh pinyin và nghĩa chữ 伤",
+     exact: true,
+    });
+    const lastGlyph = page.getByRole("button", {
+     name: "Xem nhanh pinyin và nghĩa chữ 心",
+     exact: true,
+    });
     const segment = page.locator('[data-reader-segment="grouped"]');
     await browserExpect(lastGlyph).toBeVisible();
     const originalBounds = await segment.boundingBox();
@@ -103,6 +114,7 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
     await page.clock.pauseAt(new Date("2026-12-04T00:00:01Z"));
     await firstGlyph.dispatchEvent("click", { detail: 1 });
     await browserExpect(peek).toHaveText("shāngxīn");
+    await browserExpect(meaning).toHaveText("buồn lòng");
     await browserExpect(peek).toHaveAttribute("aria-hidden", "true");
     expect(await segment.boundingBox()).toEqual(originalBounds);
     expect((await page.evaluate(() => window.readerHarness.snapshot())).inputs).toEqual([]);
@@ -112,6 +124,7 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
     await browserExpect(peek).toHaveCount(1);
     await page.clock.runFor(1);
     await browserExpect(peek).toHaveCount(0);
+    await browserExpect(meaning).toHaveCount(0);
     await page.clock.resume();
 
     await lastGlyph.click();
@@ -134,6 +147,7 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
     ]);
     await lastGlyph.dblclick();
     await browserExpect(peek).toHaveCount(0);
+    await browserExpect(meaning).toHaveCount(0);
     const afterDoubleClick = await page.evaluate(() => window.readerHarness.snapshot());
     expect(afterDoubleClick.inputs).toEqual([
      { segmentId: "grouped", text: "他不太伤心。", startOffset: 4 },
@@ -143,12 +157,25 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
 
     await page.evaluate(() => window.readerHarness.grouped(true, false));
     await lastGlyph.click();
-    await browserExpect(peek).toHaveText("xīn");
+    await browserExpect(peek).toHaveText("shāngxīn");
+    await browserExpect(meaning).toHaveText("buồn lòng");
 
     await page.evaluate(() => window.readerHarness.vocabulary());
+    const vocabularyPreview = page.locator("[data-vocabulary-preview]");
+    await vocabularyPreview.evaluate((element) => {
+     if (element instanceof HTMLElement) {
+      element.style.overflow = "hidden";
+      element.style.paddingTop = "0";
+     }
+    });
     const wordGlyph = page.getByRole("button", { name: "Xem nhanh pinyin chữ 传", exact: true });
     await wordGlyph.click();
     await browserExpect(peek).toHaveText("chuántǒng");
+    const previewBounds = await vocabularyPreview.boundingBox();
+    const peekBounds = await peek.boundingBox();
+    if (!previewBounds || !peekBounds) throw new Error("Expected both vocabulary and peek bounds");
+    expect(peekBounds.y).toBeGreaterThanOrEqual(previewBounds.y);
+    await browserExpect(meaning).toHaveCount(0);
     expect((await page.evaluate(() => window.readerHarness.snapshot())).vocabularySpeech).toEqual(
      [],
     );
@@ -159,6 +186,55 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
      "传统",
      "传统",
     ]);
+
+    await page.evaluate(() =>
+     window.readerHarness.facade(
+      [
+       {
+        id: "lesson-vocabulary",
+        zh: "今天是大年三十。一大早她就开始忙起来。",
+        vi: "Hôm nay là ba mươi Tết. Ngay từ sáng sớm cô ấy đã bắt đầu bận rộn.",
+       },
+      ],
+      false,
+      "vi",
+      false,
+      [
+       { id: "tet", word: "大年三十", pinyin: "dànián sānshí", meaning: "ba mươi Tết" },
+       { id: "early", word: "一大早", pinyin: "yīdàzǎo", meaning: "sáng sớm" },
+      ],
+     ),
+    );
+    await page.getByRole("button", { name: "Xem nhanh pinyin và nghĩa chữ 三" }).click();
+    await browserExpect(meaning).toHaveText("ba mươi Tết");
+    await page.getByRole("button", { name: "Xem nhanh pinyin và nghĩa chữ 早" }).click();
+    await browserExpect(meaning).toHaveText("sáng sớm");
+    const wordPeek = page.locator("[data-reader-word-peek]");
+    const peekSelection = await wordPeek.evaluate(async (element) => {
+     const selection = element.ownerDocument.getSelection();
+     const range = element.ownerDocument.createRange();
+     range.selectNodeContents(element);
+     const selectionChanged = new Promise<void>((resolve) => {
+      element.ownerDocument.addEventListener("selectionchange", () => resolve(), { once: true });
+     });
+     selection?.removeAllRanges();
+     selection?.addRange(range);
+     await selectionChanged;
+     const copy = new ClipboardEvent("copy", {
+      bubbles: true,
+      cancelable: true,
+      clipboardData: new DataTransfer(),
+     });
+     element.dispatchEvent(copy);
+     return { text: selection?.toString(), prevented: copy.defaultPrevented };
+    });
+    expect(peekSelection.text).toContain("sáng sớm");
+    expect(peekSelection.prevented).toBe(false);
+    await page.clock.fastForward(3200);
+    await browserExpect(meaning).toHaveText("sáng sớm");
+    await page.evaluate(() => window.getSelection()?.removeAllRanges());
+    await page.getByRole("button", { name: "Xem nhanh pinyin chữ 今" }).click();
+    await browserExpect(meaning).toHaveCount(0);
    } finally {
     await browser.close();
    }

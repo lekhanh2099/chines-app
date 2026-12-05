@@ -1,5 +1,5 @@
 import type { ReaderSegment } from "../model/reader-document.types";
-import { isPinyinSelectionActive } from "./pinyin-selection";
+import { isPinyinSelectionActive, isReaderWordPeekRange } from "./pinyin-selection";
 
 export type ReaderSelection = {
  segmentId: ReaderSegment["id"];
@@ -15,6 +15,7 @@ export function captureReaderSelection(element: HTMLElement, segment: ReaderSegm
  const selection = element.ownerDocument.defaultView?.getSelection();
  if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
  const range = selection.getRangeAt(0);
+ if (isReaderWordPeekRange(range)) return;
  const source = element.querySelector<HTMLElement>("[data-reader-source]");
  if (!source || !source.contains(range.commonAncestorContainer)) return;
  if (source.hidden || source.getAttribute("aria-hidden") === "true") return;
