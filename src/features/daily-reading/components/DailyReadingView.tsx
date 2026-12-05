@@ -175,6 +175,7 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
    <ReaderPronunciationSessionProvider>
     <DailyReadingReaderTab
      readerDocument={readerDocument}
+     vocabulary={readerVocabulary}
      pronunciation={pronunciation}
      titlePronunciation={titlePronunciation}
      display={{

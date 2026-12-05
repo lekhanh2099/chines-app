@@ -172,6 +172,7 @@ export function ProgressiveStudyText({
   graphemes,
   glyphByStart,
   rubyPinyin: false,
+  pinyinVisible: displayMode.showPinyin && Boolean(displayPinyin),
   pinyinPeek,
   pinyinInspectable: false,
   onInspectPinyin: () => undefined,

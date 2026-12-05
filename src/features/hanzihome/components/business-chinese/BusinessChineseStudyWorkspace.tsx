@@ -12,6 +12,10 @@ import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
 import { BusinessChineseReader } from "./BusinessChineseReader";
 import {
+ businessChineseReaderVocabulary,
+ collectTextbookLessonVocabulary,
+} from "./business-chinese-study-utils";
+import {
  clearPendingTextbookLesson,
  usePendingTextbookLessonId,
 } from "./pending-textbook-lesson-store";
@@ -57,6 +61,10 @@ export function BusinessChineseStudyWorkspace({
   () => buildBusinessChineseReaderDocument(lesson, activeView),
   [activeView, lesson],
  );
+ const vocabulary = useMemo(
+  () => businessChineseReaderVocabulary(collectTextbookLessonVocabulary(lesson)),
+  [lesson],
+ );
  useBusinessChineseLessonResume(lessonView);
  useReadingFocusWorkspace();
 
@@ -64,6 +72,7 @@ export function BusinessChineseStudyWorkspace({
   () => ({
    placeToolbarInLayout,
    compactContent: true,
+   vocabulary,
    toolbar: {
     hidePinyinToggle: true,
     hideTranslationToggle: true,
@@ -99,6 +108,7 @@ export function BusinessChineseStudyWorkspace({
    hasWideToolbar,
    bookKey,
    displayMode,
+   vocabulary,
   ],
  );
 

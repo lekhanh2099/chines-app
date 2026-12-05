@@ -2,6 +2,7 @@
 
 import {
  Fragment,
+ useCallback,
  useEffect,
  useRef,
  useState,
@@ -9,6 +10,7 @@ import {
  type MouseEvent,
  type ReactNode,
 } from "react";
+import type { ReaderServices } from "../runtime/reader-services";
 import type { useTranslations } from "next-intl";
 
 import { Typography } from "@/components/ui/display/typography";
@@ -48,16 +50,21 @@ export type LearnerGlyphModel = {
  glyphByStart: ReadonlyMap<number, ContextualPronunciationGlyph>;
  /** Render Pinyin as ruby above each glyph instead of as a separate line. */
  rubyPinyin: boolean;
+ vocabularyByStart?: ReadonlyMap<number, NonNullable<ReaderServices["vocabulary"]>[number]>;
+ pinyinVisible?: boolean;
  pinyinPeek?: {
   keys: ReadonlySet<string>;
   trigger: (key: string) => void;
   clear: (key: string) => void;
+  hold: (key: string) => void;
  };
  stateFor: (grapheme: Intl.SegmentData, index: number) => LearnerGlyphState;
  pinyinInspectable: boolean;
  onInspectPinyin: (glyph: ContextualPronunciationGlyph, element: HTMLElement) => void;
  labels: ReturnType<typeof useTranslations<"Reader.document.text">>;
 };
+
+type LearnerWordPeek = { key: string; start: number; word: string; pinyin: string };
 
 const rubyTextClassName = "font-pinyin reader-ruby-rt";
 
@@ -72,31 +79,37 @@ export function useLearnerPinyinPeek(enabled: boolean): LearnerGlyphModel["pinyi
   };
  }, []);
 
- if (!enabled) return undefined;
-
- const clear = (key: string) => {
+ const hold = useCallback((key: string) => {
   window.clearTimeout(timersRef.current.get(key));
   timersRef.current.delete(key);
-  setKeys((current) => {
-   if (!current.has(key)) return current;
-   const next = new Set(current);
-   next.delete(key);
-   return next;
-  });
- };
+ }, []);
 
- return {
-  keys,
-  clear,
-  trigger: (key) => {
-   window.clearTimeout(timersRef.current.get(key));
-   setKeys((current) => (current.has(key) ? current : new Set(current).add(key)));
+ const clear = useCallback(
+  (key: string) => {
+   hold(key);
+   setKeys((current) => {
+    if (!current.has(key)) return current;
+    const next = new Set(current);
+    next.delete(key);
+    return next;
+   });
+  },
+  [hold],
+ );
+
+ const trigger = useCallback(
+  (key: string) => {
+   timersRef.current.forEach((timer) => window.clearTimeout(timer));
+   timersRef.current.clear();
+   setKeys((current) => (current.has(key) ? current : new Set([key])));
    timersRef.current.set(
     key,
     window.setTimeout(() => clear(key), 3000),
    );
   },
- };
+  [clear],
+ );
+ return enabled ? { keys, clear, trigger, hold } : undefined;
 }
 
 function findFirstGraphemeIndexAtOrAfter(
@@ -168,19 +181,115 @@ function renderPinyin(
  );
 }
 
-function renderPinyinPeek(key: string, text: string, visible: boolean, children: ReactNode) {
+function renderWordPeek(model: LearnerGlyphModel, peek: LearnerWordPeek, children: ReactNode) {
+ const term = model.vocabularyByStart?.get(peek.start);
+ const pinyin =
+  term?.word && term.word !== peek.word ? term.pinyin || peek.pinyin : peek.pinyin || term?.pinyin;
+ const showPinyin = !model.pinyinVisible && Boolean(pinyin);
+ const open = model.pinyinPeek?.keys.has(peek.key);
  return (
-  <span key={key} className="relative inline-block">
+  <span key={peek.key} className="relative inline-block">
    {children}
-   {visible ? (
+   {open && (showPinyin || term) ? (
     <span
      data-reader-pinyin=""
-     data-reader-pinyin-peek=""
-     lang="zh-Latn-pinyin"
-     aria-hidden="true"
-     className="pointer-events-none absolute bottom-full left-1/2 z-20 -translate-x-1/2 rounded-md border border-border-subtle bg-surface-raised px-1.5 py-0.5 font-pinyin text-xs font-medium leading-tight whitespace-nowrap text-foreground select-none shadow-theme-sm tactile:border-transparent tactile:shadow-tactile-pill"
+     data-reader-word-peek=""
+     data-no-inspector=""
+     className={cn(
+      "absolute bottom-full left-1/2 z-20 grid w-max gap-1 rounded-lg bg-surface-raised py-2.5 pr-3 pl-5 text-start font-sans tracking-normal text-foreground select-text shadow-theme-sm before:pointer-events-none before:absolute before:inset-y-2.5 before:left-2 before:w-0.5 before:rounded-full before:bg-border-strong tactile:shadow-tactile-pill",
+      term ? "max-w-[min(18rem,calc(100vw_-_1rem))]" : "max-w-44",
+     )}
+     onPointerEnter={() => model.pinyinPeek?.hold(peek.key)}
+     onPointerDown={() => model.pinyinPeek?.hold(peek.key)}
+     onMouseDown={(event) => event.stopPropagation()}
+     onMouseUp={(event) => event.stopPropagation()}
+     onTouchEnd={(event) => event.stopPropagation()}
+     onClick={(event) => event.stopPropagation()}
+     ref={(element) => {
+      const anchor = element?.parentElement;
+      const view = element?.ownerDocument.defaultView;
+      if (!element || !anchor || !view) return;
+      const position = () => {
+       const { left, width, top, bottom } = anchor.getBoundingClientRect();
+       const center = left + width / 2;
+       const viewport = element.ownerDocument.documentElement;
+       const right = viewport.clientWidth - center;
+       let clipTop = 0;
+       let clipBottom = viewport.clientHeight;
+       for (
+        let parent = anchor.parentElement;
+        parent && parent !== viewport;
+        parent = parent.parentElement
+       ) {
+        if (view.getComputedStyle(parent).overflowY === "visible") continue;
+        const rect = parent.getBoundingClientRect();
+        clipTop = Math.max(clipTop, rect.top);
+        clipBottom = Math.min(clipBottom, rect.bottom);
+       }
+       const spaceAbove = top - clipTop;
+       const spaceBelow = clipBottom - bottom;
+       const placeBelow = element.offsetHeight > spaceAbove && spaceBelow > spaceAbove;
+       element.style.top = placeBelow ? "100%" : "";
+       element.style.bottom = placeBelow ? "auto" : "";
+       element.style.translate = `clamp(calc(0.5rem - ${center}px), -50%, calc(${right}px - 0.5rem - 100%))`;
+      };
+      position();
+      const document = element.ownerDocument;
+      const hasSelection = () => {
+       const selection = document.getSelection();
+       return Boolean(
+        selection &&
+        !selection.isCollapsed &&
+        element.contains(selection.anchorNode) &&
+        element.contains(selection.focusNode),
+       );
+      };
+      const resume = () => {
+       if (!hasSelection()) model.pinyinPeek?.trigger(peek.key);
+      };
+      let selected = hasSelection();
+      const handleSelectionChange = () => {
+       const next = hasSelection();
+       if (next === selected) return;
+       selected = next;
+       if (selected) model.pinyinPeek?.hold(peek.key);
+       else if (!element.matches(":hover")) resume();
+      };
+      const observer = new ResizeObserver(position);
+      observer.observe(element);
+      element.addEventListener("pointerleave", resume);
+      document.addEventListener("selectionchange", handleSelectionChange);
+      return () => {
+       observer.disconnect();
+       element.removeEventListener("pointerleave", resume);
+       document.removeEventListener("selectionchange", handleSelectionChange);
+      };
+     }}
     >
-     {text}
+     {showPinyin ? (
+      <span
+       data-reader-pinyin-peek=""
+       lang="zh-Latn-pinyin"
+       aria-hidden="true"
+       className="font-pinyin text-sm font-semibold leading-tight"
+      >
+       {pinyin}
+      </span>
+     ) : null}
+     {term ? (
+      <Typography
+       as="span"
+       variant="bodySmall"
+       tone="default"
+       weight="normal"
+       leading="tight"
+       role="status"
+       data-reader-meaning-peek=""
+       lang="vi"
+      >
+       {term.meaning}
+      </Typography>
+     ) : null}
     </span>
    ) : null}
   </span>
@@ -193,16 +302,26 @@ export function renderLearnerGrapheme(
  grapheme: Intl.SegmentData,
  index: number,
  includePinyin = true,
- readingUnitPeek?: { key: string; text: string },
+ readingUnitPeek?: LearnerWordPeek,
 ) {
  const state = model.stateFor(grapheme, index);
  const glyph = model.glyphByStart.get(grapheme.index);
  const peek = model.pinyinPeek;
- const peekKey = readingUnitPeek?.key ?? String(grapheme.index);
- const peekText = readingUnitPeek?.text ?? (includePinyin ? glyph?.spokenPinyin : undefined);
- const peekAction = peek && peekText && !state.onActivate ? () => peek.trigger(peekKey) : undefined;
+ const wordPeek = readingUnitPeek ?? {
+  key: String(grapheme.index),
+  start: grapheme.index,
+  word: grapheme.segment,
+  pinyin: includePinyin ? (glyph?.spokenPinyin ?? "") : "",
+ };
+ const term = model.vocabularyByStart?.get(wordPeek.start);
+ const canPeek = Boolean(peek && (term || (!model.pinyinVisible && wordPeek.pinyin)));
+ const peekAction =
+  peek && canPeek && !state.onActivate ? () => peek.trigger(wordPeek.key) : undefined;
  const actionLabel = peekAction
-  ? model.labels("peekPinyin", { character: grapheme.segment })
+  ? model.labels(
+     term ? (model.pinyinVisible ? "peekMeaning" : "peekPinyinAndMeaning") : "peekPinyin",
+     { character: grapheme.segment },
+    )
   : state.actionLabel;
  const interactive = actionLabel !== "";
  const activate = state.onActivate ?? peekAction;
@@ -210,7 +329,7 @@ export function renderLearnerGrapheme(
  const playGlyph = play
   ? (element: HTMLElement) => {
      element.ownerDocument.getSelection()?.removeAllRanges();
-     if (peekText) peek?.clear(peekKey);
+     if (canPeek) peek?.clear(wordPeek.key);
      play(element);
     }
   : undefined;
@@ -283,18 +402,18 @@ export function renderLearnerGrapheme(
  ) : (
   hanzi
  );
- if (peek && peekText && !readingUnitPeek) {
-  return renderPinyinPeek(peekKey, peekText, peek.keys.has(peekKey), annotatedHanzi);
- }
- if (!includePinyin || !model.rubyPinyin || !glyph?.spokenPinyin) return annotatedHanzi;
- return (
-  <ruby key={grapheme.index}>
-   {annotatedHanzi}
-   <rt className={rubyTextClassName} {...selectablePinyinAttribute}>
-    {renderPinyin(model, glyph, grapheme.segment, glyph.spokenPinyin)}
-   </rt>
-  </ruby>
- );
+ const content =
+  includePinyin && model.rubyPinyin && glyph?.spokenPinyin ? (
+   <ruby key={grapheme.index}>
+    {annotatedHanzi}
+    <rt className={rubyTextClassName} {...selectablePinyinAttribute}>
+     {renderPinyin(model, glyph, grapheme.segment, glyph.spokenPinyin)}
+    </rt>
+   </ruby>
+  ) : (
+   annotatedHanzi
+  );
+ return canPeek && !readingUnitPeek ? renderWordPeek(model, wordPeek, content) : content;
 }
 
 /** One contextual reading unit: its graphemes under a single ruby with joined unit Pinyin. */
@@ -317,26 +436,19 @@ export function renderLearnerReadingUnit(
   (model.rubyPinyin || model.pinyinPeek) && unit.type === "hanzi"
    ? formatContextualReadingUnitPinyin(analysis, unit)
    : null;
- if (unitPinyin === null) {
+ if (unit.type !== "hanzi" || (unitPinyin === null && !model.vocabularyByStart?.has(unit.start))) {
   return unitEntries.map(({ grapheme, index }) => renderLearnerGrapheme(model, grapheme, index));
  }
- if (model.pinyinPeek) {
-  return renderPinyinPeek(
-   unit.id,
-   unitPinyin,
-   model.pinyinPeek.keys.has(unit.id),
-   unitEntries.map(({ grapheme, index }) =>
-    renderLearnerGrapheme(model, grapheme, index, false, { key: unit.id, text: unitPinyin }),
-   ),
-  );
- }
+ const peek = { key: unit.id, start: unit.start, word: unit.text, pinyin: unitPinyin ?? "" };
+ const glyphs = unitEntries.map(({ grapheme, index }) =>
+  renderLearnerGrapheme(model, grapheme, index, false, peek),
+ );
 
  let previousPinyin = "";
- return (
-  <Fragment key={unit.id}>
-   <wbr />
+ const content =
+  model.rubyPinyin && unitPinyin !== null ? (
    <ruby className="whitespace-nowrap">
-    {unitEntries.map(({ grapheme, index }) => renderLearnerGrapheme(model, grapheme, index, false))}
+    {glyphs}
     <rt className={rubyTextClassName} {...selectablePinyinAttribute}>
      {unitEntries.map(({ grapheme }) => {
       const glyph = model.glyphByStart.get(grapheme.index);
@@ -348,6 +460,13 @@ export function renderLearnerReadingUnit(
      })}
     </rt>
    </ruby>
+  ) : (
+   glyphs
+  );
+ return (
+  <Fragment key={unit.id}>
+   <wbr />
+   {model.pinyinPeek ? renderWordPeek(model, peek, content) : content}
   </Fragment>
  );
 }

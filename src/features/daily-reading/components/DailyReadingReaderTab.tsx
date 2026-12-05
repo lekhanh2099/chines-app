@@ -18,6 +18,7 @@ type DailyReadingAnnotations = ReturnType<typeof useDailyReadingAnnotations>;
 
 type DailyReadingReaderTabProps = {
  readerDocument: ReaderDocumentModel;
+ vocabulary: ReaderServices["vocabulary"];
  pronunciation: ReturnType<typeof useReaderSessionPronunciation>;
  titlePronunciation: ReturnType<typeof analyzeDailyReadingText>;
  display: NonNullable<ComponentProps<typeof Reader>["display"]>;
@@ -33,6 +34,7 @@ type DailyReadingReaderTabProps = {
 
 export function DailyReadingReaderTab({
  readerDocument,
+ vocabulary,
  pronunciation,
  titlePronunciation,
  display,
@@ -56,6 +58,7 @@ export function DailyReadingReaderTab({
     display={display}
     services={{
      speech,
+     vocabulary,
      placeToolbarInLayout: readerTabActive,
      renderReader: (layout) => (
       <>

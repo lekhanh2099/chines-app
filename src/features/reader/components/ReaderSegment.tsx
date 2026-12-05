@@ -6,14 +6,18 @@ import { useTranslations } from "next-intl";
 import { LearnerHanziText } from "@/components/patterns/learner-text";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
+import { wordPinyinKey } from "@/features/hanzihome/vocabulary-index/word-key";
 import { cn } from "@/lib/utils";
 import {
  analyzeContextualPronunciation,
  formatContextualReadingPinyin,
+ formatContextualReadingUnitPinyin,
  formatContextualSpokenPinyin,
  getContextualReadingUnits,
 } from "@/lib/pronunciation/contextual-pronunciation";
 import { captureReaderSelection } from "../runtime/reader-selection";
+import type { ReaderServices } from "../runtime/reader-services";
+import type { LearnerGlyphModel } from "./learner-glyphs";
 import { getReaderTypographyStyle } from "./reader-typography";
 import {
  renderLearnerGrapheme,
@@ -55,16 +59,21 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
  const selectionStart = useRef<{ x: number; y: number }>(undefined);
  const providedAnalysis = services.pronunciationReview?.analyses.get(segmentId);
  const analysis = providedAnalysis?.normalizedText === segment?.zh ? providedAnalysis : undefined;
+ const vocabulary =
+  display.revealMode !== "tap" && segment?.kind !== "heading" ? services.vocabulary : undefined;
+ const hasVocabulary = Boolean(vocabulary?.length);
  const fallbackAnalysis = useMemo(
   () =>
-   !display.showPinyin && !analysis && segment && /\p{Script=Han}/u.test(segment.zh)
+   (hasVocabulary || !display.showPinyin) &&
+   !analysis &&
+   segment &&
+   /\p{Script=Han}/u.test(segment.zh)
     ? analyzeContextualPronunciation({ text: segment.zh, sourcePinyin: segment.pinyin ?? null })
     : undefined,
-  [analysis, display.showPinyin, segment],
+  [analysis, display.showPinyin, hasVocabulary, segment],
  );
  const glyphAnalysis =
   analysis ?? (fallbackAnalysis?.normalizedText === segment?.zh ? fallbackAnalysis : undefined);
- const pinyinPeek = useLearnerPinyinPeek(!display.showPinyin && glyphAnalysis !== undefined);
  const glyphs = useMemo(
   () => new Map(glyphAnalysis?.glyphs.map((glyph) => [glyph.start, glyph]) ?? []),
   [glyphAnalysis],
@@ -72,8 +81,50 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
  const readingUnits = useMemo(
   () =>
    services.pronunciationReview?.readingUnitsBySegmentId.get(segmentId) ??
-   (glyphAnalysis && !display.showPinyin ? getContextualReadingUnits(glyphAnalysis) : []),
-  [display.showPinyin, glyphAnalysis, segmentId, services.pronunciationReview],
+   (glyphAnalysis && (hasVocabulary || !display.showPinyin)
+    ? getContextualReadingUnits(glyphAnalysis)
+    : []),
+  [display.showPinyin, glyphAnalysis, hasVocabulary, segmentId, services.pronunciationReview],
+ );
+ const vocabularyByStart = useMemo<NonNullable<LearnerGlyphModel["vocabularyByStart"]>>(() => {
+  const matches = new Map<number, NonNullable<ReaderServices["vocabulary"]>[number]>();
+  if (!vocabulary?.length || !glyphAnalysis) return matches;
+  const boundaries = new Set([0, ...readingUnits.map((unit) => unit.end)]);
+  for (const item of vocabulary) {
+   if (!item.word || !item.meaning.trim()) continue;
+   for (
+    let start = glyphAnalysis.normalizedText.indexOf(item.word);
+    start >= 0;
+    start = glyphAnalysis.normalizedText.indexOf(item.word, start + 1)
+   ) {
+    const end = start + item.word.length;
+    if (!boundaries.has(start) || !boundaries.has(end)) continue;
+    for (const unit of readingUnits) {
+     if (unit.type !== "hanzi" || unit.start < start || unit.end > end) continue;
+     const current = matches.get(unit.start);
+     const lexicalPinyin = glyphs.get(unit.start)?.lexicalPinyin;
+     if (
+      !current ||
+      item.word.length > current.word.length ||
+      (current.word === item.word &&
+       item.word === unit.text &&
+       wordPinyinKey(item.word, item.pinyin) ===
+        wordPinyinKey(
+         unit.text,
+         (unit.text.length === 1 ? lexicalPinyin : undefined) ??
+          formatContextualReadingUnitPinyin(glyphAnalysis, unit) ??
+          "",
+        ))
+     ) {
+      matches.set(unit.start, item);
+     }
+    }
+   }
+  }
+  return matches;
+ }, [glyphAnalysis, glyphs, readingUnits, vocabulary]);
+ const pinyinPeek = useLearnerPinyinPeek(
+  glyphAnalysis !== undefined && (vocabularyByStart.size > 0 || !display.showPinyin),
  );
  const annotations =
   services.annotations?.items.filter((item) => item.segmentId === segmentId) ?? [];
@@ -111,6 +162,7 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
   analysis,
   inlinePinyin,
   showPinyin: display.showPinyin,
+  vocabularyByStart,
   pinyinPeek,
   status,
   progress,

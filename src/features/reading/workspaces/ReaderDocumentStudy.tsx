@@ -97,6 +97,7 @@ export const ReaderDocumentStudy = memo(function ReaderDocumentStudy({
    }}
    services={{
     speech,
+    vocabulary: resource.vocabulary,
     renderReader: ({ content }) => (
      <ReaderDocumentStudyContent
       resource={resource}

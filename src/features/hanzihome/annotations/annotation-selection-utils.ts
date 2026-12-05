@@ -1,3 +1,4 @@
+import { isReaderWordPeekRange } from "@/features/reader/runtime/pinyin-selection";
 import type { AnnotationAnchor } from "./types";
 
 export type SelectionDraft = {
@@ -40,6 +41,7 @@ function closestAnnotationTarget(node: Node) {
 }
 
 export function selectionTarget(range: Range) {
+ if (isReaderWordPeekRange(range)) return null;
  const startTarget = closestAnnotationTarget(range.startContainer);
  const endTarget = closestAnnotationTarget(range.endContainer);
  return startTarget && startTarget === endTarget ? startTarget : null;

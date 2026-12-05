@@ -116,6 +116,7 @@ export function ContextualReaderText({
   graphemes,
   glyphByStart,
   rubyPinyin: !inline && resolvedPinyinPresentation !== "paragraph" && showPinyin,
+  pinyinVisible: showPinyin,
   pinyinPeek,
   pinyinInspectable: Boolean(onGlyphInspect),
   onInspectPinyin: (glyph, element) => onGlyphInspect?.(glyph, element.getBoundingClientRect()),

@@ -322,6 +322,7 @@ function BusinessChineseMixedText({
   graphemes,
   glyphByStart,
   rubyPinyin: false,
+  pinyinVisible: showPinyin,
   pinyinPeek,
   pinyinInspectable: false,
   onInspectPinyin: () => undefined,

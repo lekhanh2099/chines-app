@@ -16,6 +16,12 @@ export function isPinyinSelectionActive() {
  return typeof document !== "undefined" && modeRoot().dataset.pinyinSelection === "true";
 }
 
+export function isReaderWordPeekRange(range: Range) {
+ const node = range.commonAncestorContainer;
+ const element = node instanceof Element ? node : node.parentElement;
+ return Boolean(element?.closest("[data-reader-word-peek]"));
+}
+
 function selectedPinyin(selection: Selection) {
  if (selection.isCollapsed || selection.rangeCount === 0) return "";
  const range = selection.getRangeAt(0);

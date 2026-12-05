@@ -41,6 +41,7 @@ export function useBusinessChineseAnnotationServices(lesson: TextbookLesson) {
  const readerCommands = useReaderCommands();
  const { actions: readerActions } = useReaderStore();
  const parentServices = useReaderServices();
+ const vocabulary = parentServices.vocabulary;
  const {
   handleOpenAnnotation,
   handleSelection,
@@ -58,6 +59,7 @@ export function useBusinessChineseAnnotationServices(lesson: TextbookLesson) {
 
  const annotationServices: ReaderServices = useMemo(
   () => ({
+   vocabulary,
    annotations: {
     items: businessChineseReaderAnnotations(annotationsQuery.data ?? []),
     onOpen: (annotation, rect) => {
@@ -73,7 +75,7 @@ export function useBusinessChineseAnnotationServices(lesson: TextbookLesson) {
     },
    },
   }),
-  [annotationsQuery.data, handleOpenAnnotation, handleSelection, textReaderDocument],
+  [annotationsQuery.data, handleOpenAnnotation, handleSelection, textReaderDocument, vocabulary],
  );
 
  const annotationsContextValue = useMemo<BusinessChineseAnnotationsContextValue>(

@@ -172,6 +172,7 @@ describe("progressive study text", () => {
   );
 
   expect(markup.match(/aria-label="Đọc từ chữ/g)).toHaveLength(5);
+  expect(markup.match(/aria-description="Nhấn đúp để đọc từ chữ/g)).toHaveLength(5);
   expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
   expect(markup).toContain("reading-progress-highlight");
   expect(markup).toContain('data-no-inspector="true"');
