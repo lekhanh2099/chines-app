@@ -69,8 +69,8 @@
    "notes": "Notes"
   },
   "sidebarLabel": "navigation sidebar",
-  "expandContext": "Expand contextual sidebar",
-  "collapseContext": "Collapse contextual sidebar",
+  "expandContext": "Open sidebar",
+  "collapseContext": "Collapse sidebar",
   "more": "More",
   "openAll": "Open all navigation",
   "sheetTitle": "Navigation"
@@ -79,6 +79,7 @@
   "search": "Search the whole app",
   "openSearch": "Open app-wide search",
   "quickSettings": "Quick settings",
+  "studyControls": "Display & listening",
   "darkTheme": "Dark theme",
   "tactileUi": "Try new UI",
   "pageLookup": "Look up words on this page",

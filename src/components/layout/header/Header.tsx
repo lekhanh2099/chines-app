@@ -1,7 +1,7 @@
 "use client";
 
-import { type FormEvent, type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
-import { Languages, LockKeyhole, Search, Settings, WifiOff } from "lucide-react";
+import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
+import { Languages, LockKeyhole, Search, SlidersHorizontal, WifiOff } from "lucide-react";
 import { type User } from "@supabase/supabase-js";
 import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
@@ -18,11 +18,8 @@ import {
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Switch } from "@/components/ui/forms/switch";
 import { Typography } from "@/components/ui/display/typography";
-import { Separator } from "@/components/ui/layout/separator";
-import { Input } from "@/components/ui/forms/input";
 import { useSearchParams } from "next/navigation";
-import { Link, usePathname } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { usePathname } from "@/i18n/navigation";
 import { appShellStore } from "@/stores/shell/app-shell-store";
 import { dictionaryLookupStore } from "@/stores/dictionary/dictionary-lookup-store";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
@@ -66,13 +63,11 @@ type HeaderProps = {
 };
 
 export function Header({ actions, quickSettingsExtras, quickListeningExtras }: HeaderProps = {}) {
- const t = useTranslations("Shell");
  const { user } = useClientSession();
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
  const pathname = usePathname();
  const searchParams = useSearchParams();
  const isNavPending = useSelector(navigationPendingStore, (state) => state.isPending);
- const searchValue = useSelector(globalSearchStore, (state) => state.query);
  useSelector(dictionaryLookupStore, (state) => state.overrides);
  const lookupEnabled = dictionaryLookupStore.actions.isEnabled(pathname);
  const { setEnabled: setLookupEnabled, hydrate: hydrateLookupSettings } =
@@ -81,7 +76,6 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
  const { setEnabled: setFocusModeEnabled } = focusModeStore.actions;
  const headerToolbarContent = useSelector(headerToolbarStore, (state) => state.content);
  const simpleBreadcrumb = getSimpleHeaderBreadcrumb(pathname);
- const hasRouteToolbar = Boolean(headerToolbarContent || simpleBreadcrumb);
 
  useEffect(() => {
   navigationPendingStore.actions.finishNavigation();
@@ -117,39 +111,11 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
       className="nav-progress-line"
      />
     ) : null}
-    <div
-     className={cn(
-      "grid h-12 w-full min-w-0 items-center gap-1.5 sm:h-14 sm:gap-3",
-      hasRouteToolbar
-       ? "grid-cols-[minmax(0,1fr)_auto] xl:grid-cols-[minmax(0,1fr)_minmax(14rem,20rem)_auto]"
-       : "grid-cols-[minmax(0,1fr)_auto]",
-     )}
-    >
-     {hasRouteToolbar ? (
-      <HeaderContextArea
-       toolbarContent={headerToolbarContent}
-       simpleBreadcrumb={simpleBreadcrumb}
-      />
-     ) : null}
-
-     <HeaderSearchForm
-      value={searchValue}
-      routeToolbarActive={hasRouteToolbar}
-      hidden={pathname === "/reader"}
-      searchLabel={t("header.search")}
-      onSubmit={(event) => {
-       event.preventDefault();
-       globalSearchStore.actions.openSearch();
-      }}
-      onOpen={globalSearchStore.actions.openSearch}
-      onChange={(value) => {
-       globalSearchStore.actions.setQuery(value);
-       globalSearchStore.actions.openSearch();
-      }}
-     />
+    <div className="grid h-12 w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-1.5 sm:h-14 sm:gap-3">
+     <HeaderContextArea toolbarContent={headerToolbarContent} simpleBreadcrumb={simpleBreadcrumb} />
 
      <HeaderUtilityArea
-      routeToolbarActive={hasRouteToolbar}
+      hideSearch={pathname === "/reader"}
       focusModeEnabled={focusModeEnabled}
       user={user}
       lookupEnabled={lookupEnabled}
@@ -230,55 +196,8 @@ function getSimpleHeaderBreadcrumb(pathname: string): SimpleHeaderBreadcrumb | n
  return null;
 }
 
-function HeaderSearchForm({
- value,
- routeToolbarActive,
- hidden,
- searchLabel,
- onSubmit,
- onOpen,
- onChange,
-}: {
- value: string;
- routeToolbarActive: boolean;
- hidden: boolean;
- searchLabel: string;
- onSubmit: (event: FormEvent<HTMLFormElement>) => void;
- onOpen: () => void;
- onChange: (value: string) => void;
-}) {
- return (
-  <form
-   onSubmit={onSubmit}
-   className={cn(
-    "relative min-w-0",
-    hidden
-     ? "hidden"
-     : routeToolbarActive
-       ? "hidden xl:col-start-2 xl:row-start-1 xl:block"
-       : "block",
-    routeToolbarActive && "xl:justify-self-center",
-   )}
-  >
-   <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-text-muted" />
-   <Input
-    value={value}
-    onFocus={onOpen}
-    onClick={onOpen}
-    onChange={(event) => onChange(event.target.value)}
-    placeholder={searchLabel}
-    aria-label={searchLabel}
-    density="search"
-    surface="card"
-    adornment="start"
-    className={cn("w-full", routeToolbarActive && "xl:w-[min(20rem,20vw)]")}
-   />
-  </form>
- );
-}
-
 function HeaderUtilityArea({
- routeToolbarActive,
+ hideSearch,
  focusModeEnabled,
  user,
  lookupEnabled,
@@ -289,7 +208,7 @@ function HeaderUtilityArea({
  quickSettingsExtras,
  quickListeningExtras,
 }: {
- routeToolbarActive: boolean;
+ hideSearch: boolean;
  focusModeEnabled: boolean;
  user?: User | null;
  lookupEnabled: boolean;
@@ -304,15 +223,11 @@ function HeaderUtilityArea({
  const [settingsTab, setSettingsTab] = useState("reading");
  const readingSettings = useSelector(headerToolbarStore, (state) => state.readingSettings);
  const listeningSettings = useSelector(headerToolbarStore, (state) => state.listeningSettings);
+ const studyControlsLabel = t("header.studyControls");
 
  return (
-  <div
-   className={cn(
-    "relative z-10 flex min-w-0 shrink-0 items-center justify-end gap-0.5 sm:gap-1.5",
-    routeToolbarActive && "col-start-2 row-start-1 xl:col-start-3",
-   )}
-  >
-   {routeToolbarActive ? (
+  <div className="relative z-10 flex min-w-0 shrink-0 items-center justify-end gap-0.5 sm:gap-1.5">
+   {!hideSearch ? (
     <Button
      type="button"
      variant="ghost"
@@ -320,7 +235,7 @@ function HeaderUtilityArea({
      aria-label={t("header.openSearch")}
      title={t("header.search")}
      size="icon"
-     className="xl:hidden"
+     className="tactile:lg:hidden"
     >
      <Search />
     </Button>
@@ -339,16 +254,16 @@ function HeaderUtilityArea({
        variant="ghost"
        size="icon"
        id="header-quick-settings-trigger"
-       aria-label={t("header.quickSettings")}
-       title={t("header.quickSettings")}
+       aria-label={studyControlsLabel}
+       title={studyControlsLabel}
       />
      }
     >
-     <Settings />
+     <SlidersHorizontal />
     </BasePopover.Trigger>
     <BasePopover.Portal>
      <BasePopoverPositioner side="bottom" align="end" sideOffset={6} collisionPadding={8}>
-      <BasePopoverPopup variant="profile" aria-label={t("header.quickSettings")}>
+      <BasePopoverPopup variant="profile" aria-label={studyControlsLabel}>
        <Tabs
         value={settingsTab}
         onValueChange={setSettingsTab}
@@ -358,7 +273,7 @@ function HeaderUtilityArea({
          { key: "listening", label: t("header.listeningTab") },
          { key: "general", label: t("header.generalTab") },
         ]}
-        aria-label={t("header.quickSettings")}
+        aria-label={studyControlsLabel}
         className="grid gap-2"
         layout="fill"
        >
@@ -398,23 +313,11 @@ function HeaderUtilityArea({
          </label>
         </TabsContent>
        </Tabs>
-       <Separator />
-       <BasePopover.Close
-        nativeButton={false}
-        render={
-         <Button asChild variant="menu" size="quickSettings" align="start" className="w-full" />
-        }
-       >
-        <Link href="/settings?section=app">
-         <Settings />
-         {t("header.openAllSettings")}
-        </Link>
-       </BasePopover.Close>
       </BasePopoverPopup>
      </BasePopoverPositioner>
     </BasePopover.Portal>
    </BasePopover.Root>
-   <ProfileSettingsMenu user={user} focusModeEnabled={focusModeEnabled} />
+   <ProfileSettingsMenu user={user} focusModeEnabled={focusModeEnabled} className="lg:hidden" />
   </div>
  );
 }

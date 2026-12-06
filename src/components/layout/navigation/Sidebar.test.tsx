@@ -476,16 +476,26 @@ describe("Tactile sidebar", () => {
   expect(markup.includes(`aria-label="${messages.Shell.navigation.aria.dock}"`)).toBe(collapsed);
   expect(markup.includes(`aria-label="${messages.Shell.navigation.aria.main}"`)).toBe(!collapsed);
   const homeLinks = markup.match(/<a(?=[^>]*href="\/")[^>]*>[\s\S]*?<\/a>/g) ?? [];
-  expect(homeLinks).toHaveLength(1);
+  expect(homeLinks).toHaveLength(collapsed ? 1 : 2);
   expect(homeLinks[0]).toContain(`aria-label="${messages.Shell.navigation.items.home}"`);
-  expect(homeLinks[0]).toContain('src="/zhuo-app.svg"');
-  expect(markup.match(/src="\/zhuo-app\.svg"/g)).toHaveLength(1);
+  if (collapsed) {
+   expect(markup).not.toContain('src="/zhuo-app.svg"');
+  } else {
+   expect(homeLinks[0]).toContain('src="/zhuo-app.svg"');
+   expect(markup.match(/src="\/zhuo-app\.svg"/g)).toHaveLength(1);
+  }
   const toggleLabel = collapsed
    ? messages.Shell.navigation.expandContext
    : messages.Shell.navigation.collapseContext;
   expect(markup.split(`aria-label="${toggleLabel}"`)).toHaveLength(2);
   expect(markup).not.toContain(`aria-label="Thu gọn ${messages.Shell.navigation.sidebarLabel}"`);
-  expect(markup).toContain('href="/settings?section=app"');
+  expect(markup.split(`aria-label="${messages.Shell.header.openSearch}"`)).toHaveLength(2);
+  expect(markup.indexOf("data-sidebar-toggle")).toBeLessThan(markup.indexOf("<nav"));
+  expect(markup.indexOf(`aria-label="${messages.Shell.header.openSearch}"`)).toBeLessThan(
+   markup.indexOf("<nav"),
+  );
+  expect(markup).toContain(`aria-label="${messages.Shell.navigation.items.settings}"`);
+  expect(markup).toContain('aria-haspopup="dialog"');
   expect(markup.match(/href="\/notes"/g)).toHaveLength(1);
   expect(markup.includes('id="sidebar-section-learning-more"')).toBe(!collapsed);
   expect(markup.match(/data-sidebar-toggle=/g)).toHaveLength(1);

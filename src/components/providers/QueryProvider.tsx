@@ -104,6 +104,10 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
  );
 }
 
+export function useOptionalClientSession() {
+ return useContext(ClientSessionContext);
+}
+
 export function useClientSession() {
  const context = useContext(ClientSessionContext);
  if (!context) {
