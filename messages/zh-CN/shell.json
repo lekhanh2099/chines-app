@@ -69,8 +69,8 @@
    "notes": "笔记"
   },
   "sidebarLabel": "导航侧栏",
-  "expandContext": "展开导航侧栏",
-  "collapseContext": "收起导航侧栏",
+  "expandContext": "展开侧边栏",
+  "collapseContext": "收起侧边栏",
   "more": "更多",
   "openAll": "打开全部导航",
   "sheetTitle": "导航"
@@ -79,6 +79,7 @@
   "search": "搜索整个应用",
   "openSearch": "打开全局搜索",
   "quickSettings": "快捷设置",
+  "studyControls": "显示与听力设置",
   "darkTheme": "深色界面",
   "tactileUi": "体验新版界面",
   "pageLookup": "在本页查词",

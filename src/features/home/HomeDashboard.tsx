@@ -14,9 +14,9 @@ import type { TextbookBookSummary } from "@/features/hanzihome/static-json/textb
 
 /**
  * Home reads top-down as one hierarchy: what I am studying (most recent book,
- * then the other books in recency order) and recent work on the left; the PiP
- * study tool and memory tips on the right. Below `xl` everything stacks with the
- * current-study surfaces first.
+ * then the other books in recency order) and recent learning activity on the
+ * left; the PiP study hub and recently updated notes on the right. Below `xl`
+ * everything stacks with the current-study surfaces first.
  */
 export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] }) {
  const t = useTranslations("Home");
@@ -36,10 +36,9 @@ export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] 
     <PageHeader title={t("page.title")} description={t("page.description")} />
 
     {/*
-      xl: two independent columns, so a long "Học tiếp" list never leaves a gap beside the
-      study tools; the right column stays in view while scrolling. Below xl the same items
-      stack as Học tiếp → PiP hub → activity → notes → tips (the side column dissolves into
-      the flow via `contents`, and `order` keeps the hierarchy).
+      xl: two independent columns so the right column holds both the PiP study hub and recent
+      notes without leaving a void beside "Học tiếp" and recent activity. Below xl the side
+      column dissolves into the flow via `contents`, and `order` keeps the vertical hierarchy.
     */}
     <div className="flex min-w-0 flex-col gap-3 sm:gap-4 xl:grid xl:grid-cols-[minmax(0,1.4fr)_minmax(22rem,1fr)] xl:items-start">
      <div className="order-1 min-w-0 xl:col-start-1 xl:row-start-1">
@@ -49,12 +48,20 @@ export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] 
       />
      </div>
      <div
-      className="contents xl:sticky xl:top-4 xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:flex xl:min-w-0 xl:flex-col xl:gap-4"
+      className="contents xl:sticky xl:top-4 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:flex xl:min-w-0 xl:flex-col xl:gap-4"
       aria-label={t("page.overviewAria")}
       role="complementary"
      >
       <div className="order-2 min-w-0">
        <UnifiedVocabStudyHub />
+      </div>
+      <div className="order-4 min-w-0">
+       <RecentNotesPanel
+        notes={dashboard.recentNotes}
+        loading={dashboard.recentNotesLoading}
+        unavailable={dashboard.recentNotesUnavailable}
+        onRetry={dashboard.retryRecentNotes}
+       />
       </div>
      </div>
      <div className="order-3 min-w-0 xl:col-start-1 xl:row-start-2">
@@ -63,14 +70,6 @@ export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] 
        loading={dashboard.recentActivityLoading}
        unavailable={dashboard.recentActivityUnavailable}
        onRetry={dashboard.retryRecentActivity}
-      />
-     </div>
-     <div className="order-4 min-w-0 xl:col-start-1 xl:row-start-3">
-      <RecentNotesPanel
-       notes={dashboard.recentNotes}
-       loading={dashboard.recentNotesLoading}
-       unavailable={dashboard.recentNotesUnavailable}
-       onRetry={dashboard.retryRecentNotes}
       />
      </div>
     </div>

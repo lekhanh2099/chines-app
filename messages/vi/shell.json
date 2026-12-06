@@ -69,8 +69,8 @@
    "notes": "Ghi chú"
   },
   "sidebarLabel": "thanh điều hướng",
-  "expandContext": "Mở thanh điều hướng ngữ cảnh",
-  "collapseContext": "Thu gọn thanh điều hướng ngữ cảnh",
+  "expandContext": "Mở thanh bên",
+  "collapseContext": "Thu gọn thanh bên",
   "more": "Thêm",
   "openAll": "Mở toàn bộ điều hướng",
   "sheetTitle": "Điều hướng"
@@ -79,6 +79,7 @@
   "search": "Tìm toàn bộ app",
   "openSearch": "Mở tìm kiếm toàn app",
   "quickSettings": "Cài đặt nhanh",
+  "studyControls": "Tùy chỉnh hiển thị & nghe",
   "darkTheme": "Giao diện tối",
   "tactileUi": "Trải nghiệm UI mới",
   "pageLookup": "Tra từ trên trang này",

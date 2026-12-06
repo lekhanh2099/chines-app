@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 import { AppLogoMark } from "@/components/layout/navigation/AppLogoMark";
 import { BrandWordmark } from "@/components/layout/navigation/BrandWordmark";
+import { SidebarSettingsMenu } from "@/components/layout/navigation/SidebarSettingsMenu";
 import { TactileSidebar } from "@/components/layout/navigation/TactileSidebar";
 import {
  filterNavigationGroupsForContentCapability,
@@ -19,6 +20,12 @@ import {
  type NavigationItemConfig,
  type NavigationItemId,
 } from "@/components/layout/navigation/navigation-config";
+import {
+ groupHasActiveRoute,
+ isActive,
+ isAliasRoute,
+ shouldBlockActiveNavigation,
+} from "@/components/layout/navigation/sidebar-route-matching";
 import { PanelToggleButton } from "@/components/layout/workspace/panel-toggle-button";
 import { Button } from "@/components/ui/actions/button";
 import {
@@ -45,118 +52,14 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { appShellStore } from "@/stores/shell/app-shell-store";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
+import { globalSearchStore } from "@/stores/search/global-search-store";
 import { readingFocusStore, selectReadingFocusActive } from "@/stores/shell/reading-focus-store";
 import { navigationPendingStore } from "@/stores/shell/navigation-pending-store";
 import { sidebarStore } from "@/stores/shell/sidebar-store";
 
 type NavigationGroup = NavigationGroupConfig;
 
-function matchesHref(
- pathname: string,
- searchParams: URLSearchParams,
- href: string,
- match: NavigationItemConfig["match"],
-) {
- const [base, rawQuery] = href.split("?");
- if (base === undefined) return false;
-
- if (base === "/") return pathname === "/";
-
- if (rawQuery) {
-  const targetParams = new URLSearchParams(rawQuery);
-  if (pathname !== base) return false;
-  return Array.from(targetParams.entries()).every(
-   ([key, value]) => searchParams.get(key) === value,
-  );
- }
-
- if (base === "/hanzihome") {
-  return pathname === "/hanzihome" && searchParams.get("module") !== "radicals";
- }
-
- if (base === "/hsk") {
-  return (
-   pathname === "/hsk" ||
-   (pathname.startsWith("/hsk/") &&
-    pathname !== "/hsk/grammar" &&
-    pathname !== "/hsk/han-thuong-mai" &&
-    pathname !== "/hsk/nhip-cau-han-ngu" &&
-    pathname !== "/hsk/doc-hieu" &&
-    pathname !== "/hsk/khau-ngu-tc1")
-  );
- }
-
- if (base === "/reader") {
-  return (
-   pathname === "/reader" ||
-   pathname === "/reader/course" ||
-   pathname.startsWith("/reader/course/") ||
-   pathname === "/reader/practice" ||
-   pathname.startsWith("/reader/practice/") ||
-   pathname === "/reader/mock" ||
-   pathname.startsWith("/reader/mock/")
-  );
- }
-
- return match === "prefix"
-  ? pathname === base || pathname.startsWith(`${base}/`)
-  : pathname === base;
-}
-
-function isActive(pathname: string, searchParams: URLSearchParams, itemId: NavigationItemId) {
- if (
-  itemId === "lessons" &&
-  [
-   navigationItems.businessChinese.href,
-   navigationItems.chineseBridge.href,
-   navigationItems.readingComprehension.href,
-   navigationItems.spokenChinese.href,
-  ].includes(pathname)
- ) {
-  return false;
- }
- const item: NavigationItemConfig = navigationItems[itemId];
- return [item.href, ...(item.aliases ?? [])].some((href) =>
-  matchesHref(pathname, searchParams, href, item.match ?? "exact"),
- );
-}
-
-function isAliasRoute(itemId: NavigationItemId, pathname: string) {
- const item: NavigationItemConfig = navigationItems[itemId];
- return (item.aliases ?? []).includes(pathname);
-}
-
-export function shouldBlockActiveNavigation({
- itemId,
- active,
- pathname,
- searchParams,
- isPending,
-}: {
- itemId: NavigationItemId;
- active: boolean;
- pathname: string;
- searchParams: URLSearchParams;
- isPending: boolean;
-}) {
- const item: NavigationItemConfig = navigationItems[itemId];
- return (
-  (active &&
-   !isAliasRoute(itemId, pathname) &&
-   (itemId !== "lessons" || (pathname === item.href && searchParams.size === 0))) ||
-  isPending
- );
-}
-
-function groupHasActiveRoute(
- group: NavigationGroup,
- pathname: string,
- searchParams: URLSearchParams,
-) {
- return group.sections.some((section) =>
-  section.itemIds.some((itemId) => isActive(pathname, searchParams, itemId)),
- );
-}
+export { shouldBlockActiveNavigation };
 
 function NavRow({
  itemId,
@@ -179,8 +82,7 @@ function NavRow({
  const item = navigationItems[itemId];
  const pathname = usePathname();
  const searchParams = useSearchParams();
- const isTactileHome = tactile && itemId === "home";
- const Icon = isTactileHome ? AppLogoMark : item.icon;
+ const Icon = item.icon;
  const label = t(item.messageKey);
  const pendingHref = useSelector(navigationPendingStore, (state) => state.pendingHref);
  const isPendingThisItem = pendingHref === item.href;
@@ -236,7 +138,6 @@ function NavRow({
        "shrink-0",
        nested ? "size-3.5" : "size-4",
        !dock && (active ? "text-primary" : "text-foreground-muted"),
-       isTactileHome && (collapsed ? "size-9 [color-scheme:dark]" : "size-7"),
       )}
      />
      {!collapsed ? <span className="truncate">{label}</span> : null}
@@ -558,13 +459,16 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
    <TactileSidebar
     isCollapsed={isCollapsed}
     toggleSidebar={toggleSidebar}
+    onOpenSearch={globalSearchStore.actions.openSearch}
+    brand={brand}
+    settingsTrigger={
+     <SidebarSettingsMenu collapsed={isCollapsed} tactile active={pathname === "/settings"} />
+    }
     renderDockItem={(itemId) => {
      const active =
-      itemId === "settings"
-       ? pathname === "/settings"
-       : isActive(pathname, searchParams, itemId) ||
-         (itemId === "lessons" &&
-          (isAliasRoute(itemId, pathname) || activeDisclosureIds.includes("hsk-reading")));
+      isActive(pathname, searchParams, itemId) ||
+      (itemId === "lessons" &&
+       (isAliasRoute(itemId, pathname) || activeDisclosureIds.includes("hsk-reading")));
      return (
       <NavRow
        key={itemId}
@@ -587,7 +491,7 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
    className={cn(
     "nova-shell-sidebar sticky top-0 hidden h-dvh min-h-0 shrink-0 flex-col overflow-hidden border-r border-border-subtle lg:flex tactile:invisible tactile:lg:h-full",
     isCollapsed ? "w-16" : "w-60",
-    isCollapsed ? "tactile:lg:w-14" : "tactile:lg:w-56",
+    isCollapsed ? "tactile:lg:w-14" : "tactile:lg:w-60",
    )}
   >
    <div
@@ -641,6 +545,14 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
      expandedNavigation
     )}
    </nav>
+   <div
+    className={cn(
+     "shrink-0 border-t border-border-subtle py-2",
+     isCollapsed ? "flex justify-center px-1" : "px-3",
+    )}
+   >
+    <SidebarSettingsMenu collapsed={isCollapsed} active={pathname === "/settings"} />
+   </div>
   </aside>
  );
 }
