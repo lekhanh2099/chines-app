@@ -2,8 +2,8 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { z } from "zod";
 
-import { Typography } from "@/components/ui/display/typography";
 import {
  SegmentedControl,
  type SegmentedControlItem,
@@ -15,22 +15,25 @@ import {
  type PracticeMode,
 } from "../model/practice-mode";
 
+// The switch also announces the mode that is not built yet; it can never be selected.
+const UPCOMING_MODE_KEY = "interpreting";
+const modeSwitchKeySchema = z.enum([...practiceModeSchema.options, UPCOMING_MODE_KEY]);
+type ModeSwitchKey = z.infer<typeof modeSwitchKeySchema>;
+
 export function PracticeModeSwitch({
  value,
  canUseEcho,
  canUseDictation,
- showUntimedHint,
  onBeforeChange,
 }: {
  value: PracticeMode;
  canUseEcho: boolean;
  canUseDictation: boolean;
- showUntimedHint: boolean;
  onBeforeChange: (nextMode: PracticeMode) => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
 
- const items: SegmentedControlItem<PracticeMode>[] = useMemo(
+ const items: SegmentedControlItem<ModeSwitchKey>[] = useMemo(
   () => [
    {
     key: practiceModeSchema.enum.echo,
@@ -46,11 +49,19 @@ export function PracticeModeSwitch({
     label: t("dictationMode.tabDictation"),
     disabled: !canUseDictation,
    },
+   {
+    key: UPCOMING_MODE_KEY,
+    label: t("dictationMode.tabInterpretingSoon"),
+    disabled: true,
+   },
   ],
   [canUseDictation, canUseEcho, t],
  );
 
- const handleChange = (nextMode: PracticeMode) => {
+ const handleChange = (key: ModeSwitchKey) => {
+  const parsed = practiceModeSchema.safeParse(key);
+  if (!parsed.success) return;
+  const nextMode = parsed.data;
   if (nextMode === value) return;
   if (nextMode === practiceModeSchema.enum.dictation && !canUseDictation) return;
   if (nextMode === practiceModeSchema.enum.echo && !canUseEcho) return;
@@ -63,20 +74,13 @@ export function PracticeModeSwitch({
  };
 
  return (
-  <div className="grid min-w-0 gap-1">
-   <SegmentedControl
-    value={value}
-    items={items}
-    density="toolbar"
-    layout="wrap"
-    aria-label={t("dictationMode.switchAria")}
-    onChange={handleChange}
-   />
-   {showUntimedHint ? (
-    <Typography as="p" variant="caption" tone="muted">
-     {t("dictationMode.untimedDisabledHint")}
-    </Typography>
-   ) : null}
-  </div>
+  <SegmentedControl
+   value={value}
+   items={items}
+   density="toolbar"
+   layout="wrap"
+   aria-label={t("dictationMode.switchAria")}
+   onChange={handleChange}
+  />
  );
 }

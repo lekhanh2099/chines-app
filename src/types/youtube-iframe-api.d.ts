@@ -29,7 +29,14 @@ interface YoutubePlayerOptions {
  events?: YoutubePlayerEvents;
 }
 
+interface YoutubeVideoData {
+ title?: string;
+ author?: string;
+}
+
 interface YoutubePlayerInstance {
+ /** Present on the real player but not part of the documented API, so it may be missing. */
+ getVideoData?(): YoutubeVideoData;
  playVideo(): void;
  pauseVideo(): void;
  seekTo(seconds: number, allowSeekAhead?: boolean): void;

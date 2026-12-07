@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { ParsedManualScript } from "../model/manual-script";
+import { isCoarseScript } from "../model/transcript-segments";
 import {
  SHADOWING_TRANSLATION_BATCH_SIZE,
  type ShadowingPreparedScript,
@@ -102,8 +103,13 @@ export function useShadowingSupport({
  const [translationHidden, setTranslationHidden] = useState(false);
 
  const youtubeSegments = transcript?.outcome === "ready" ? transcript.segments : undefined;
+ // Gemini scripts saved before cues were cut to sentence length are transcribed once more;
+ // the old one stays on screen until the new one arrives.
+ const savedNeedsNewTranscript = saved?.source === "gemini" && isCoarseScript(saved.segments);
  const hasOtherScript =
-  manualScript !== undefined || youtubeSegments !== undefined || (saved?.segments.length ?? 0) > 0;
+  manualScript !== undefined ||
+  youtubeSegments !== undefined ||
+  ((saved?.segments.length ?? 0) > 0 && !savedNeedsNewTranscript);
  const youtubeHasNoScript = transcriptFailed || transcript?.outcome === "no-captions";
  const transcription = useQuery({
   queryKey: shadowingAiTranscriptQueryKey(videoId),

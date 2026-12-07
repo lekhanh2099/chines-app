@@ -88,6 +88,7 @@ export function useSegmentPlayback({
  const timedActiveIndexRef = useRef(timedActiveIndex);
  const stopAtMsRef = useRef(-1);
  const stopGuardUntilRef = useRef(0);
+ const freePlaybackRef = useRef(false);
  const onAutoStopRef = useRef<() => void>(undefined);
 
  useEffect(() => {
@@ -100,6 +101,8 @@ export function useSegmentPlayback({
 
  useEffect(() => {
   isPlayingRef.current = player.isPlaying;
+  // Playing with no stop point means the learner pressed play on the video itself.
+  freePlaybackRef.current = player.isPlaying && stopAtMsRef.current < 0;
  }, [player.isPlaying]);
 
  useEffect(() => {
@@ -227,6 +230,7 @@ export function useSegmentPlayback({
    setLoopEnabled(false);
    setLoopIndex(-1);
    stopAtMsRef.current = segment.endMs > segment.startMs ? segment.endMs : -1;
+   freePlaybackRef.current = false;
    onAutoStopRef.current = stopAtMsRef.current >= 0 ? onAutoStop : undefined;
    const durationMs = Math.max(0, segment.endMs - segment.startMs);
    stopGuardUntilRef.current = Date.now() + Math.min(350, Math.max(0, durationMs - 150));
@@ -245,6 +249,7 @@ export function useSegmentPlayback({
    setLoopEnabled(false);
    setLoopIndex(-1);
    stopAtMsRef.current = endMs;
+   freePlaybackRef.current = false;
    onAutoStopRef.current = onAutoStop;
    stopGuardUntilRef.current = Date.now() + Math.min(350, Math.max(0, endMs - startMs - 150));
    seekTo(startMs);
@@ -257,6 +262,9 @@ export function useSegmentPlayback({
   stopAtMsRef.current = -1;
   onAutoStopRef.current = undefined;
  }, []);
+
+ /** True while the video runs on its own, not as a sentence or stretch that stops by itself. */
+ const isFreePlayback = useCallback(() => freePlaybackRef.current, []);
 
  const stepManual = useCallback((delta: number) => {
   const count = segmentsRef.current.length;
@@ -287,6 +295,7 @@ export function useSegmentPlayback({
   playSegment,
   playRange,
   cancelAutoStop,
+  isFreePlayback,
   stepManual,
   resetManualAndLoop,
  };

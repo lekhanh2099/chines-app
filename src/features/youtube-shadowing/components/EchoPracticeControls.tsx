@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Mic, Pause, Play, Repeat, Square } from "lucide-react";
+import { ChevronLeft, Pause, Play, Square } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -63,15 +63,15 @@ function EchoStepList({ step }: { step: EchoStep }) {
        aria-hidden="true"
        className={
         isCurrent
-         ? "size-3 shrink-0 rounded-full bg-primary"
+         ? "size-4 shrink-0 rounded-full bg-primary"
          : isDone
-           ? "size-3 shrink-0 rounded-full bg-success"
-           : "size-3 shrink-0 rounded-full border border-border-strong"
+           ? "size-4 shrink-0 rounded-full bg-success"
+           : "size-4 shrink-0 rounded-full border border-border-strong"
        }
       />
       <Typography
        as="span"
-       variant="caption"
+       variant="bodySmall"
        tone={isCurrent ? "default" : "muted"}
        weight={isCurrent ? "bold" : undefined}
       >
@@ -122,7 +122,7 @@ function EchoTracks({
      </Typography>
      <Button
       type="button"
-      size="icon-sm"
+      size="icon-round"
       aria-label={
        isVideoPlaying && !isPlayingTake ? t("echo.pauseVideo") : t("echo.listenSentence")
       }
@@ -172,7 +172,7 @@ function EchoTracks({
      <Button
       type="button"
       variant="outline"
-      size="icon-sm"
+      size="icon-round"
       disabled={!take || isRecording}
       aria-label={isPlayingTake ? t("echo.stopTake") : t("echo.playTake")}
       onClick={isPlayingTake ? echo.stopPlayback : echo.playTake}
@@ -217,7 +217,7 @@ function EchoTracks({
        <Button
         type="button"
         variant="outline"
-        size="toolbar"
+        size="touch"
         onClick={() => void echo.toggleRecording()}
        >
         {t("echo.allowMic")}
@@ -271,15 +271,7 @@ function EchoTracks({
  );
 }
 
-function EchoActionBar({
- echo,
- sentenceCount,
- isTimed,
-}: {
- echo: EchoPracticeController;
- sentenceCount: number;
- isTimed: boolean;
-}) {
+function EchoActionBar({ echo, isTimed }: { echo: EchoPracticeController; isTimed: boolean }) {
  const t = useTranslations("YoutubeShadowing");
  const { currentTake: take, currentIndex: sentenceIndex, isRecording, isRequestingMic } = echo;
  return (
@@ -287,7 +279,7 @@ function EchoActionBar({
    <Button
     type="button"
     variant="outline"
-    size="icon-toolbar"
+    size="icon"
     disabled={sentenceIndex <= 0}
     aria-label={t("dictationMode.previousSentence")}
     onClick={echo.previous}
@@ -297,17 +289,7 @@ function EchoActionBar({
    <Button
     type="button"
     variant="outline"
-    size="icon-toolbar"
-    disabled={sentenceIndex >= sentenceCount - 1}
-    aria-label={t("dictationMode.nextSentence")}
-    onClick={echo.next}
-   >
-    <ChevronRight aria-hidden="true" />
-   </Button>
-   <Button
-    type="button"
-    variant="outline"
-    size="toolbar"
+    size="touch"
     disabled={!take || isRecording}
     onClick={echo.compare}
    >
@@ -317,7 +299,7 @@ function EchoActionBar({
    <Button
     type="button"
     variant={isRecording ? "destructive" : "outline"}
-    size="toolbar"
+    size="touch"
     aria-pressed={isRecording}
     disabled={isRequestingMic || echo.recorderError === "unsupported"}
     onClick={() => void echo.toggleRecording()}
@@ -325,7 +307,7 @@ function EchoActionBar({
     {isRecording ? (
      <Square data-icon="inline-start" aria-hidden="true" />
     ) : (
-     <Mic data-icon="inline-start" aria-hidden="true" />
+     <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-danger" />
     )}
     {isRequestingMic
      ? t("controls.requestingMic")
@@ -340,11 +322,10 @@ function EchoActionBar({
     <Button
      type="button"
      variant={echo.loopEnabled ? "active" : "outline"}
-     size="toolbar"
+     size="touch"
      aria-pressed={echo.loopEnabled}
      onClick={echo.toggleLoop}
     >
-     <Repeat data-icon="inline-start" aria-hidden="true" />
      {t("echo.loop")}
      <KeyHint>L</KeyHint>
     </Button>
@@ -370,7 +351,7 @@ function EchoRatingButtons({
    <Button
     type="button"
     variant={currentRating === echoRatingSchema.enum.again ? "active" : "outline"}
-    size="toolbar"
+    size="touch"
     aria-pressed={currentRating === echoRatingSchema.enum.again}
     onClick={() => onRate(echoRatingSchema.enum.again)}
    >
@@ -381,7 +362,7 @@ function EchoRatingButtons({
    <Button
     type="button"
     variant={currentRating === echoRatingSchema.enum.ok ? "active" : "outline"}
-    size="toolbar"
+    size="touch"
     aria-pressed={currentRating === echoRatingSchema.enum.ok}
     onClick={() => onRate(echoRatingSchema.enum.ok)}
    >
@@ -392,7 +373,7 @@ function EchoRatingButtons({
    <Button
     type="button"
     variant="default"
-    size="toolbar"
+    size="touch"
     aria-pressed={currentRating === echoRatingSchema.enum.good}
     onClick={() => onRate(echoRatingSchema.enum.good)}
    >
@@ -406,7 +387,6 @@ function EchoRatingButtons({
 export function EchoPracticeControls({
  echo,
  segment,
- sentenceCount,
  isTimed,
  isVideoPlaying,
  currentRating,
@@ -414,7 +394,6 @@ export function EchoPracticeControls({
 }: {
  echo: EchoPracticeController;
  segment: TranscriptSegment;
- sentenceCount: number;
  isTimed: boolean;
  isVideoPlaying: boolean;
  currentRating?: EchoRating;
@@ -436,7 +415,7 @@ export function EchoPracticeControls({
    <EchoStepList step={echo.step} />
    <EchoTracks echo={echo} segment={segment} isTimed={isTimed} isVideoPlaying={isVideoPlaying} />
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-    <EchoActionBar echo={echo} sentenceCount={sentenceCount} isTimed={isTimed} />
+    <EchoActionBar echo={echo} isTimed={isTimed} />
     <EchoRatingButtons currentRating={currentRating} onRate={echo.rate} />
    </div>
    <Typography

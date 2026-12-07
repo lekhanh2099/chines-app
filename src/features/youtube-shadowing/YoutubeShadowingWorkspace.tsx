@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useId, useRef, useState, type ComponentProps } from "react";
-import { ArrowRight, AudioLines, Bookmark, Headphones, History, Link2, Play } from "lucide-react";
+import { ArrowRight, AudioLines, Bookmark, Headphones, Link2, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
+import { toast } from "sonner";
 
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { Button } from "@/components/ui/actions/button";
@@ -22,12 +23,12 @@ import {
  DialogFooter,
  DialogHeader,
  DialogTitle,
- DialogTrigger,
 } from "@/components/ui/overlays/dialog";
 
-import { EchoSentenceCard } from "./components/EchoSentenceCard";
 import { ManualScriptDialog } from "./components/ManualScriptDialog";
 import { PracticeModeSwitch } from "./components/PracticeModeSwitch";
+import { PracticeSentenceCard } from "./components/PracticeSentenceCard";
+import { ShadowingHeaderContext } from "./components/ShadowingHeaderContext";
 import {
  ShadowingPlayerPanel,
  playbackRateKeySchema,
@@ -38,9 +39,8 @@ import {
  ChaseSlot,
  DictationSlot,
  EchoPracticeSlot,
- ShadowingScriptColumn,
+ ShadowingSubtitleColumn,
 } from "./components/ShadowingSessionSlots";
-import { scriptDisplayModeSchema, type ScriptDisplayMode } from "./components/ShadowingScriptList";
 import { YoutubeLinkForm } from "./components/YoutubeLinkForm";
 import { useChasePractice } from "./hooks/useChasePractice";
 import { useEchoSession } from "./hooks/useEchoSession";
@@ -53,6 +53,7 @@ import { useShadowingSupport, useYoutubeTranscript } from "./hooks/useYoutubeTra
 import { formatTimestampMs } from "./model/time-format";
 import type { ParsedManualScript } from "./model/manual-script";
 import { parsePracticeMode, practiceModeSchema, type PracticeMode } from "./model/practice-mode";
+import { scriptDisplayModeSchema, type ScriptDisplayMode } from "./model/script-display";
 import {
  MAX_SHADOWING_VIDEO_SECONDS,
  youtubeVideoIdSchema,
@@ -67,80 +68,6 @@ const RATE_VALUE_BY_KEY: Record<PlaybackRateKey, number> = {
  "0.75": 0.75,
  "1": 1,
 };
-
-function ShadowingSessionHeader({
- title,
- caption,
- savedProgress,
- resumeDisabled,
- canSave,
- onResume,
- onSave,
-}: {
- title: string;
- caption: string;
- savedProgress?: ShadowingProgress;
- resumeDisabled: boolean;
- canSave: boolean;
- onResume: () => void;
- onSave: () => void;
-}) {
- const t = useTranslations("YoutubeShadowing");
- return (
-  <header className="flex shrink-0 items-center justify-between gap-3 py-1 sm:gap-4">
-   <div className="min-w-0 flex-1">
-    <Typography as="h1" variant="sectionTitle" clamp="one">
-     {title}
-    </Typography>
-    <Typography as="p" variant="caption" tone="muted" aria-live="polite">
-     {caption}
-    </Typography>
-   </div>
-   <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-    <DialogTrigger asChild>
-     <Button
-      variant="ghost"
-      size="icon-toolbar"
-      aria-label={t("controls.changeVideo")}
-      title={t("controls.changeVideo")}
-     >
-      <Link2 aria-hidden="true" />
-     </Button>
-    </DialogTrigger>
-    <Button variant="ghost" size="compact" asChild>
-     <Link href="/shadowing">
-      <History data-icon="inline-start" aria-hidden="true" />
-      <span className="sr-only sm:not-sr-only">{t("progress.title")}</span>
-     </Link>
-    </Button>
-    {savedProgress ? (
-     <Button
-      type="button"
-      variant="outline"
-      size="compact"
-      disabled={resumeDisabled}
-      onClick={onResume}
-     >
-      <Play data-icon="inline-start" aria-hidden="true" />
-      <span className="sr-only sm:not-sr-only">
-       {t("progress.resume", {
-        time: savedProgress.isTimed
-         ? formatTimestampMs(savedProgress.positionMs)
-         : String(savedProgress.sentenceIndex + 1),
-       })}
-      </span>
-     </Button>
-    ) : null}
-    {canSave ? (
-     <Button variant="outline" size="compact" onClick={onSave}>
-      <Bookmark data-icon="inline-start" aria-hidden="true" />
-      <span className="sr-only sm:not-sr-only">{t("progress.save")}</span>
-     </Button>
-    ) : null}
-   </div>
-  </header>
- );
-}
 
 function ShadowingRecordingsDialog({
  open,
@@ -181,6 +108,7 @@ function ShadowingActiveSession({
  onRetryTranscript,
  savedProgress,
  onSaveProgress,
+ onChangeVideo,
 }: {
  videoId: string;
  requestedMode: PracticeMode;
@@ -190,6 +118,7 @@ function ShadowingActiveSession({
  onRetryTranscript: () => void;
  savedProgress?: ShadowingProgress;
  onSaveProgress: (progress: ShadowingProgress) => boolean;
+ onChangeVideo: () => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
  const player = useYoutubePlayer(videoId);
@@ -209,7 +138,6 @@ function ShadowingActiveSession({
  const [playbackRate, setPlaybackRate] = useState<PlaybackRateKey>(playbackRateKeySchema.enum["1"]);
  const [manualDialogOpen, setManualDialogOpen] = useState(false);
  const [recordingsDialogOpen, setRecordingsDialogOpen] = useState(false);
- const [saveMessage, setSaveMessage] = useState("");
  const canUseEcho = effectiveSegments.length > 0;
  const canUseDictation = isTimed && effectiveSegments.length > 0;
  const isDictationMode = requestedMode === practiceModeSchema.enum.dictation && canUseDictation;
@@ -225,7 +153,7 @@ function ShadowingActiveSession({
  const title =
   videoId === CCTV_SAMPLE_ID
    ? t("progress.sampleTitle")
-   : transcriptData?.title || savedProgress?.title || videoId;
+   : transcriptData?.title || player.videoTitle || savedProgress?.title || videoId;
  const saveProgressAt = (savedSentenceIndex: number, positionMs: number) =>
   onSaveProgress({
    videoId,
@@ -326,7 +254,8 @@ function ShadowingActiveSession({
  const sentenceIndex = Math.max(0, scriptActiveIndex);
  const handleSaveProgress = () => {
   const saved = saveProgressAt(sentenceIndex, Math.round(player.getCurrentMs()));
-  setSaveMessage(saved ? t("progress.saved") : t("progress.saveFailed"));
+  if (saved) toast.success(t("progress.saved"));
+  else toast.error(t("progress.saveFailed"));
  };
  const resumeProgress = () => {
   if (!savedProgress) return;
@@ -340,37 +269,36 @@ function ShadowingActiveSession({
 
  const isLongVideo = videoDurationMs > MAX_SHADOWING_VIDEO_SECONDS * 1000;
 
+ const isTextHidden = displayMode === scriptDisplayModeSchema.enum.hidden;
+ // Beside the video: the sentence being repeated, or the one the video is on when speaking along.
+ const shownSentenceIndex = isEchoMode ? echo.currentIndex : Math.max(0, playback.activeIndex);
+ const shownSegment = isEchoMode ? echo.currentSegment : effectiveSegments[shownSentenceIndex];
+ const showSentence =
+  !isDictationMode && shownSegment !== undefined && !(isEchoMode && echoSession.summaryOpen);
+
  return (
   <>
-   <ShadowingSessionHeader
+   <ShadowingHeaderContext
     title={title}
-    caption={
-     saveMessage ||
-     (effectiveSegments.length > 0
-      ? isEchoMode
-       ? t("echo.position", {
-          current: sentenceIndex + 1,
-          total: effectiveSegments.length,
-          rated: practice.ratedCount,
-         })
-       : t("progress.position", { current: sentenceIndex + 1, total: effectiveSegments.length })
-      : videoId === CCTV_SAMPLE_ID
-        ? t("progress.sampleDescription")
-        : "")
-    }
-    savedProgress={savedProgress}
-    resumeDisabled={isTimed && !player.isReady}
+    channelName={player.channelName}
+    mode={effectiveMode}
+    canUseEcho={canUseEcho}
+    canUseDictation={canUseDictation}
+    savedProgress={isTimed && !player.isReady ? undefined : savedProgress}
     canSave={effectiveSegments.length > 0}
-    onResume={resumeProgress}
-    onSave={handleSaveProgress}
+    canTranscribeAgain={source === "gemini" && !support.transcriptionPending}
+    recordingCount={session.recordings.length}
+    actions={{
+     beforeModeChange: handleBeforeModeChange,
+     changeVideo: onChangeVideo,
+     pasteScript: openManualDialog,
+     transcribeAgain: support.generate,
+     saveProgress: handleSaveProgress,
+     resumeProgress,
+     openRecordings: openRecordingsDialog,
+    }}
    />
-   <div
-    className={
-     isEchoMode
-      ? "grid min-w-0 gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-4"
-      : "grid min-w-0 gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-1 lg:gap-4"
-    }
-   >
+   <div className="grid min-w-0 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-1 @7xl:grid-cols-[minmax(0,1fr)_400px]">
     <ShadowingPlayerPanel
      videoId={videoId}
      playerContainerRef={player.containerRef}
@@ -388,13 +316,14 @@ function ShadowingActiveSession({
      playbackRate={playbackRate}
      isDictationMode={isDictationMode}
      modeSwitchSlot={
-      <PracticeModeSwitch
-       value={effectiveMode}
-       canUseEcho={canUseEcho}
-       canUseDictation={canUseDictation}
-       showUntimedHint={effectiveSegments.length > 0 && !isTimed}
-       onBeforeChange={handleBeforeModeChange}
-      />
+      <div className="lg:hidden">
+       <PracticeModeSwitch
+        value={effectiveMode}
+        canUseEcho={canUseEcho}
+        canUseDictation={canUseDictation}
+        onBeforeChange={handleBeforeModeChange}
+       />
+      </div>
      }
      dictationSlot={
       isDictationMode ? (
@@ -408,11 +337,12 @@ function ShadowingActiveSession({
       ) : null
      }
      sentenceSlot={
-      isEchoMode && echo.currentSegment && !echoSession.summaryOpen ? (
-       <EchoSentenceCard
-        sentenceIndex={echo.currentIndex}
+      showSentence ? (
+       <PracticeSentenceCard
+        sentenceIndex={shownSentenceIndex}
         sentenceCount={effectiveSegments.length}
-        segment={echo.currentSegment}
+        segment={shownSegment}
+        isTimed={isTimed}
         support={support}
         displayMode={displayMode}
         playbackRate={playbackRate}
@@ -447,16 +377,15 @@ function ShadowingActiveSession({
      onOpenRecordingsDialog={openRecordingsDialog}
     />
 
-    <ShadowingScriptColumn
+    <ShadowingSubtitleColumn
      support={support}
-     player={player}
      activeIndex={scriptActiveIndex}
-     displayMode={displayMode}
-     isDictationMode={isDictationMode}
-     dictationScores={dictation.scores}
+     isTextHidden={isDictationMode || isTextHidden}
+     ratings={practice.ratings}
+     ratedCount={practice.ratedCount}
+     dictationScores={isDictationMode ? dictation.scores : []}
      isTranscriptPending={isTranscriptPending}
      isLongVideo={isLongVideo}
-     onDisplayModeChange={setDisplayMode}
      onSelectSegment={
       isDictationMode
        ? dictation.goTo
@@ -589,7 +518,7 @@ export function YoutubeShadowingWorkspace() {
  return (
   <div
    data-page
-   className="flex h-full min-h-0 w-full min-w-0 flex-col gap-3 overflow-y-auto px-3 py-3 sm:px-4 lg:overflow-hidden lg:px-5"
+   className="@container flex h-full min-h-0 w-full min-w-0 flex-col overflow-y-auto lg:overflow-hidden"
   >
    <Dialog open={changeVideoOpen} onOpenChange={setChangeVideoOpen}>
     {isHistoryPending ? (
@@ -605,6 +534,7 @@ export function YoutubeShadowingWorkspace() {
       isTranscriptPending={transcriptQuery.isPending}
       isTranscriptError={transcriptQuery.isError}
       onRetryTranscript={() => void transcriptQuery.refetch()}
+      onChangeVideo={() => setChangeVideoOpen(true)}
      />
     )}
 

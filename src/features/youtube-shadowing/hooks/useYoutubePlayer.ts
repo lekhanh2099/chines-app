@@ -66,6 +66,8 @@ export function useYoutubePlayer(videoId: string) {
  const [hasEnded, setHasEnded] = useState(false);
  const [durationMs, setDurationMs] = useState(0);
  const [errorCode, setErrorCode] = useState(0);
+ const [videoTitle, setVideoTitle] = useState("");
+ const [channelName, setChannelName] = useState("");
 
  const emitTime = useCallback((nextMs: number, force = false) => {
   if (!force && Math.abs(nextMs - currentMsRef.current) < MIN_TIME_DELTA_MS) return;
@@ -119,6 +121,9 @@ export function useYoutubePlayer(videoId: string) {
        setDurationMs(
         Number.isFinite(totalSeconds) ? Math.max(0, Math.round(totalSeconds * 1000)) : 0,
        );
+       const details = event.target.getVideoData?.();
+       setVideoTitle(details?.title ?? "");
+       setChannelName(details?.author ?? "");
        setIsReady(true);
       },
       onStateChange: (event) => {
@@ -128,6 +133,10 @@ export function useYoutubePlayer(videoId: string) {
        const ended = state === api.PlayerState.ENDED;
        setIsPlaying(playing);
        setHasEnded(ended);
+       // The player knows the title and channel once the video has loaded.
+       const details = event.target.getVideoData?.();
+       if (details?.title) setVideoTitle(details.title);
+       if (details?.author) setChannelName(details.author);
 
        if (playing) {
         const totalSeconds = event.target.getDuration();
@@ -218,6 +227,8 @@ export function useYoutubePlayer(videoId: string) {
    hasEnded,
    durationMs,
    errorCode,
+   videoTitle,
+   channelName,
    getCurrentMs,
    subscribeTime,
    play,
@@ -226,6 +237,7 @@ export function useYoutubePlayer(videoId: string) {
    setRate,
   }),
   [
+   channelName,
    durationMs,
    errorCode,
    getCurrentMs,
@@ -237,6 +249,7 @@ export function useYoutubePlayer(videoId: string) {
    seekTo,
    setRate,
    subscribeTime,
+   videoTitle,
   ],
  );
 }
