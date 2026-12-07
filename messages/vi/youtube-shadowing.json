@@ -86,6 +86,7 @@
   "unreadableKey": "Máy chủ không đọc được key Gemini đã lưu. Hãy kiểm tra cấu hình mã hóa của môi trường này.",
   "invalidKey": "Key Google Gemini không hợp lệ hoặc bị từ chối quyền. Hãy kiểm tra lại trong Cài đặt → AI & API.",
   "quota": "Gemini đã hết hạn mức. Hãy thử lại khi quota được cấp lại.",
+  "overloaded": "Gemini đang quá tải tạm thời. Hãy thử lại sau vài giây.",
   "failed": "Gemini chưa trả được kết quả đầy đủ. Hãy thử lại."
  },
  "progress": {

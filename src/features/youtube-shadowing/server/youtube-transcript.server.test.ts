@@ -291,16 +291,25 @@ describe("generateShadowingSupport", () => {
   );
  });
 
- it("retries once on a transient 503 and normalizes invalid API key 400 errors to 401", async () => {
+ it("falls back to gemini-3.6-flash on 503, omits thinkingConfig on 2.5 fallback, and fails fast on 402/401", async () => {
   const transcript = JSON.stringify([{ startMs: 0, endMs: 2500, text: "大家好" }]);
   const fetchMock = vi
    .fn()
-   .mockResolvedValueOnce(new Response("temporarily unavailable", { status: 503 }))
+   .mockResolvedValueOnce(new Response("high demand", { status: 503 }))
    .mockResolvedValueOnce(
     jsonResponse({
      candidates: [{ finishReason: "STOP", content: { parts: [{ text: transcript }] } }],
     }),
    )
+   .mockResolvedValueOnce(new Response("high demand", { status: 503 }))
+   .mockResolvedValueOnce(new Response("rate limited", { status: 429 }))
+   .mockResolvedValueOnce(new Response("not found", { status: 404 }))
+   .mockResolvedValueOnce(
+    jsonResponse({
+     candidates: [{ finishReason: "STOP", content: { parts: [{ text: transcript }] } }],
+    }),
+   )
+   .mockResolvedValueOnce(new Response("credits depleted", { status: 402 }))
    .mockResolvedValueOnce(
     new Response('{"error":{"status":"INVALID_ARGUMENT","message":"API key not valid."}}', {
      status: 400,
@@ -315,12 +324,37 @@ describe("generateShadowingSupport", () => {
     new AbortController().signal,
    ),
   ).resolves.toEqual({ providerStatus: 200, text: transcript });
-  expect(fetchMock).toHaveBeenCalledTimes(2);
   expect(fetchMock).toHaveBeenNthCalledWith(
    1,
-   expect.any(String),
+   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
    expect.objectContaining({ body: expect.stringContaining('"mimeType":"video/*"') }),
   );
+  expect(fetchMock).toHaveBeenNthCalledWith(
+   2,
+   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+   expect.objectContaining({ body: expect.stringContaining('"thinkingLevel":"MINIMAL"') }),
+  );
+
+  await expect(
+   generateShadowingSupport(
+    { videoId: "8cKDQuLMGXQ", sourceText: [] },
+    "example-key",
+    new AbortController().signal,
+   ),
+  ).resolves.toEqual({ providerStatus: 200, text: transcript });
+  expect(fetchMock).toHaveBeenNthCalledWith(
+   6,
+   "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent",
+   expect.objectContaining({ body: expect.not.stringContaining("thinkingConfig") }),
+  );
+
+  await expect(
+   generateShadowingSupport(
+    { videoId: "8cKDQuLMGXQ", sourceText: [] },
+    "depleted-key",
+    new AbortController().signal,
+   ),
+  ).resolves.toEqual({ providerStatus: 402, text: "" });
 
   await expect(
    generateShadowingSupport(
@@ -329,5 +363,6 @@ describe("generateShadowingSupport", () => {
     new AbortController().signal,
    ),
   ).resolves.toEqual({ providerStatus: 401, text: "" });
+  expect(fetchMock).toHaveBeenCalledTimes(8);
  });
 });
