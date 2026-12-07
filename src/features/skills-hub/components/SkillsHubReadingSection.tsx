@@ -1,14 +1,16 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { BookOpen, Library, Newspaper } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
+import { BookOpen, Library, Newspaper, RefreshCw } from "lucide-react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
+import { Spinner } from "@/components/ui/feedback/spinner";
 import { Card } from "@/components/ui/layout/card";
+import { enrichDailyReadingLearningSupport } from "@/features/daily-reading/enrichment/daily-reading-enrichment.client";
 import { getTopicTranslationKey } from "@/features/daily-reading/components/daily-reading-library-utils";
 import {
  getDailyReadingServerSnapshot,
@@ -16,6 +18,10 @@ import {
  subscribeDailyReading,
 } from "@/features/daily-reading/local/daily-reading-storage.client";
 import type { DailyReading } from "@/features/daily-reading/model/daily-reading.schemas";
+import {
+ captureDailyReadingNow,
+ useDailyReadingSettings,
+} from "@/features/daily-reading/services/daily-reading.client";
 import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { Link } from "@/i18n/navigation";
 
@@ -35,6 +41,40 @@ export function SkillsHubReadingSection() {
   subscribeDailyReading,
   getDailyReadingSnapshot,
   getDailyReadingServerSnapshot,
+ );
+
+ const { settings } = useDailyReadingSettings();
+ const [isCapturing, setIsCapturing] = useState(false);
+
+ // The notification bell reports what the search found, or why it found nothing.
+ const findAnotherArticle = async () => {
+  setIsCapturing(true);
+  try {
+   const reading = await captureDailyReadingNow("manual");
+   if (settings.autoEnrichmentEnabled) {
+    void enrichDailyReadingLearningSupport(reading.id).catch(() => undefined);
+   }
+  } catch {
+   // A failed search is recorded in the reading ledger, which the bell reads.
+  } finally {
+   setIsCapturing(false);
+  }
+ };
+ const findButton = (
+  <Button
+   type="button"
+   variant="outline"
+   size="toolbar"
+   disabled={isCapturing}
+   onClick={() => void findAnotherArticle()}
+  >
+   {isCapturing ? (
+    <Spinner data-icon="inline-start" />
+   ) : (
+    <RefreshCw data-icon="inline-start" aria-hidden="true" />
+   )}
+   {isCapturing ? t("finding") : t("findAnother")}
+  </Button>
  );
 
  const latest = items[0];
@@ -104,13 +144,14 @@ export function SkillsHubReadingSection() {
        minutes: latest.estimatedMinutes,
       })}
      </Typography>
-     <div>
+     <div className="flex min-w-0 flex-wrap gap-2">
       <Button asChild size="toolbar">
        <Link href={readingHref(latest)} prefetch={false}>
         <BookOpen data-icon="inline-start" aria-hidden="true" />
         {t("read")}
        </Link>
       </Button>
+      {findButton}
      </div>
     </Card>
    ) : (
@@ -121,12 +162,13 @@ export function SkillsHubReadingSection() {
      <Typography as="p" variant="bodySmall" tone="secondary">
       {t("emptyDescription")}
      </Typography>
-     <div>
+     <div className="flex min-w-0 flex-wrap gap-2">
       <Button asChild size="toolbar">
        <Link href="/daily-reading" prefetch={false}>
         {t("emptyAction")}
        </Link>
       </Button>
+      {findButton}
      </div>
     </Card>
    )}

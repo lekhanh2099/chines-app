@@ -80,7 +80,9 @@
   "read": "Read article",
   "emptyTitle": "No articles yet",
   "emptyDescription": "Open news reading to find your first article.",
-  "emptyAction": "Open news reading"
+  "emptyAction": "Open news reading",
+  "findAnother": "Find another article",
+  "finding": "Looking for an article…"
  },
  "week": {
   "title": "This week",

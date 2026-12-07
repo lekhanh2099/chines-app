@@ -80,7 +80,9 @@
   "read": "阅读文章",
   "emptyTitle": "还没有文章",
   "emptyDescription": "打开读新闻，找第一篇文章。",
-  "emptyAction": "打开读新闻"
+  "emptyAction": "打开读新闻",
+  "findAnother": "换一篇文章",
+  "finding": "正在寻找文章…"
  },
  "week": {
   "title": "本周",

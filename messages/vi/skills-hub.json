@@ -80,7 +80,9 @@
   "read": "Đọc bài",
   "emptyTitle": "Chưa có bài đọc nào",
   "emptyDescription": "Mở trang đọc báo để tìm bài đầu tiên.",
-  "emptyAction": "Mở đọc báo"
+  "emptyAction": "Mở đọc báo",
+  "findAnother": "Tìm bài khác",
+  "finding": "Đang tìm bài…"
  },
  "week": {
   "title": "Tuần này",
