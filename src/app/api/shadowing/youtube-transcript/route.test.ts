@@ -204,6 +204,16 @@ describe("POST /api/shadowing/youtube-transcript", () => {
   expect(limited.status).toBe(429);
   await expect(limited.json()).resolves.toMatchObject({ code: "AI_QUOTA" });
 
+  mocks.generateShadowingSupport.mockResolvedValueOnce({ providerStatus: 402, text: "" });
+  const depleted = await post(["大家好"]);
+  expect(depleted.status).toBe(429);
+  await expect(depleted.json()).resolves.toMatchObject({ code: "AI_QUOTA" });
+
+  mocks.generateShadowingSupport.mockResolvedValueOnce({ providerStatus: 503, text: "" });
+  const overloaded = await post(["大家好"]);
+  expect(overloaded.status).toBe(503);
+  await expect(overloaded.json()).resolves.toMatchObject({ code: "AI_OVERLOADED" });
+
   mocks.generateShadowingSupport.mockResolvedValueOnce({ providerStatus: 401, text: "" });
   const invalidKey = await post(["大家好"]);
   expect(invalidKey.status).toBe(403);

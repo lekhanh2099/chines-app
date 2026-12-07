@@ -77,7 +77,12 @@ export async function POST(request: Request) {
   }
 
   const result = await generateShadowingSupport(payload.data, credential.apiKey, request.signal);
-  if (result.providerStatus === 429) return apiError("Gemini quota exceeded", 429, "AI_QUOTA");
+  if (result.providerStatus === 402 || result.providerStatus === 429) {
+   return apiError("Gemini quota exceeded", 429, "AI_QUOTA");
+  }
+  if (result.providerStatus === 503) {
+   return apiError("Gemini is temporarily overloaded", 503, "AI_OVERLOADED");
+  }
   if (result.providerStatus === 401 || result.providerStatus === 403) {
    return apiError("Gemini rejected the API key", 403, "GEMINI_KEY_INVALID");
   }

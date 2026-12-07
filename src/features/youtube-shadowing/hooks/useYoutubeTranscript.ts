@@ -73,6 +73,8 @@ export function useShadowingAiErrorMessage() {
     return t("invalidKey");
    case "AI_QUOTA":
     return t("quota");
+   case "AI_OVERLOADED":
+    return t("overloaded");
    default:
     return t("failed");
   }
