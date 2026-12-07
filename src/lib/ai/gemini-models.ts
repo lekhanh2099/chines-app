@@ -4,6 +4,21 @@ export const DEFAULT_GEMINI_MODEL = "models/gemini-3.5-flash";
 
 export const GEMINI_TEXT_MODEL_OPTIONS = [
  {
+  value: "models/gemini-3.8-flash",
+  label: "Gemini 3.8 Flash",
+  description: "Model mới nhất, cân bằng tốc độ và chất lượng cho đa số tác vụ",
+ },
+ {
+  value: "models/gemini-3.6-flash",
+  label: "Gemini 3.6 Flash",
+  description: "Model ổn định thay thế Gemini 3.5 Flash cho tác vụ dài và phức tạp",
+ },
+ {
+  value: "models/gemini-3.5-flash-lite",
+  label: "Gemini 3.5 Flash-Lite",
+  description: "Nhanh, nhẹ và tiết kiệm cho JSON, dịch và chép lời video",
+ },
+ {
   value: "models/gemini-3.1-flash-lite",
   label: "Gemini 3.1 Flash-Lite",
   description: "Model stable mới, tối ưu tốc độ và structured output",
@@ -67,6 +82,9 @@ export const GEMINI_TEXT_MODEL_OPTIONS = [
 
 export const GEMINI_DETAIL_MODEL_OPTIONS = GEMINI_TEXT_MODEL_OPTIONS.filter((option) =>
  [
+  "models/gemini-3.8-flash",
+  "models/gemini-3.6-flash",
+  "models/gemini-3.5-flash-lite",
   "models/gemini-3.5-flash",
   "models/gemini-3.1-pro-preview",
   "models/gemini-2.5-flash",

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
  findActiveSegmentIndex,
  mergeShortSegments,
+ normalizeGeminiTranscriptSegments,
  normalizeTimedTextSegments,
 } from "./transcript-segments";
 
@@ -148,5 +149,26 @@ describe("findActiveSegmentIndex", () => {
   expect(findActiveSegmentIndex(segments, 4000)).toBe(1);
   expect(findActiveSegmentIndex(segments, 6000)).toBe(2);
   expect(findActiveSegmentIndex(segments, 12000)).toBe(2);
+ });
+});
+
+describe("normalizeGeminiTranscriptSegments", () => {
+ it("sorts segments, repairs slight timestamp overlaps, and clamps to maxEndMs", () => {
+  const result = normalizeGeminiTranscriptSegments(
+   [
+    { startMs: 3000, endMs: 5500, text: "第二句" },
+    { startMs: 1000, endMs: 3200, text: "第一句\n" },
+    { startMs: 5400, endMs: 12000, text: "第三句" },
+    { startMs: 6000, endMs: 6000, text: "无效" },
+    { startMs: 7000, endMs: 8000, text: "   " },
+   ],
+   10000,
+  );
+
+  expect(result).toEqual([
+   { startMs: 1000, endMs: 3000, text: "第一句" },
+   { startMs: 3000, endMs: 5400, text: "第二句" },
+   { startMs: 5400, endMs: 10000, text: "第三句" },
+  ]);
  });
 });

@@ -37,7 +37,9 @@ const geminiGenerationSchema = z.object({
   .array(
    z.object({
     content: z.object({
-     parts: z.array(z.object({ text: z.string().min(1) })).min(1),
+     parts: z
+      .array(z.object({ text: z.string().optional(), thought: z.boolean().optional() }))
+      .min(1),
     }),
    }),
   )
@@ -97,7 +99,7 @@ export async function probeApiKeyModel(
        body: JSON.stringify({
         contents: [{ parts: [{ text: 'Return exactly one JSON object: {"ok":true}' }] }],
         generationConfig: {
-         maxOutputTokens: 64,
+         maxOutputTokens: 256,
          responseMimeType: "application/json",
         },
        }),
@@ -128,11 +130,17 @@ export async function probeApiKeyModel(
       );
   if (!response.ok) return { ok: false };
   const payload = await response.json();
+  if (provider === "gemini") {
+   const parsed = geminiGenerationSchema.safeParse(payload);
+   const hasVisibleText =
+    parsed.success &&
+    parsed.data.candidates.some((candidate) =>
+     candidate.content.parts.some((part) => !part.thought && (part.text?.trim().length ?? 0) > 0),
+    );
+   return { ok: hasVisibleText };
+  }
   return {
-   ok:
-    provider === "gemini"
-     ? geminiGenerationSchema.safeParse(payload).success
-     : openAiCompatibleGenerationSchema.safeParse(payload).success,
+   ok: openAiCompatibleGenerationSchema.safeParse(payload).success,
   };
  } catch (error) {
   if (abortSignal?.aborted) throw error;
@@ -240,7 +248,14 @@ async function parseLiveModels(response: Response, provider: ApiKeyProvider): Pr
 function getRecommendedModel(provider: ApiKeyProvider, models: string[]): string {
  const preferences: Record<ApiKeyProvider, readonly string[]> = {
   groq: ["qwen/qwen3.6-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"],
-  gemini: ["models/gemini-3.5-flash", "models/gemini-2.5-flash", "models/gemini-2.5-pro"],
+  gemini: [
+   "models/gemini-3.8-flash",
+   "models/gemini-3.6-flash",
+   "models/gemini-3.5-flash-lite",
+   "models/gemini-3.5-flash",
+   "models/gemini-2.5-flash",
+   "models/gemini-2.5-pro",
+  ],
   deepseek: ["deepseek-v4-flash", "deepseek-v4-pro"],
   openai: ["gpt-5-mini", "gpt-5-nano", "gpt-4.1-mini", "gpt-4.1-nano"],
  };

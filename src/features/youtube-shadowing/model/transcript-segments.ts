@@ -130,6 +130,53 @@ export function normalizeTimedTextSegments(
  return mergeShortSegments(timed).slice(0, MAX_TRANSCRIPT_SEGMENTS);
 }
 
+/**
+ * Normalizes Gemini-generated timed segments into strictly ordered, non-overlapping cues.
+ * Slight overlaps or out-of-order timestamps from LLM output are repaired instead of discarding
+ * the whole transcript.
+ */
+export function normalizeGeminiTranscriptSegments(
+ rawSegments: readonly TranscriptSegment[],
+ maxEndMs: number,
+): TranscriptSegment[] {
+ const bounded: TranscriptSegment[] = [];
+ for (const segment of rawSegments) {
+  const text = segment.text.replace(/[\r\n]+/g, " ").trim();
+  if (!text) continue;
+  const startMs = Math.max(0, Math.round(segment.startMs));
+  const endMs = Math.min(maxEndMs, Math.round(segment.endMs));
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) continue;
+  if (startMs >= maxEndMs || endMs <= startMs) continue;
+  bounded.push({ startMs, endMs, text });
+ }
+
+ bounded.sort((left, right) => left.startMs - right.startMs || left.endMs - right.endMs);
+
+ const normalized: TranscriptSegment[] = [];
+ for (const segment of bounded) {
+  const previous = normalized.at(-1);
+  if (!previous) {
+   normalized.push(segment);
+   continue;
+  }
+
+  let startMs = segment.startMs;
+  if (startMs < previous.endMs) {
+   if (startMs > previous.startMs) {
+    previous.endMs = startMs;
+   } else {
+    startMs = previous.endMs;
+   }
+  }
+
+  if (segment.endMs <= startMs) continue;
+  normalized.push({ startMs, endMs: segment.endMs, text: segment.text });
+  if (normalized.length >= MAX_TRANSCRIPT_SEGMENTS) break;
+ }
+
+ return normalized;
+}
+
 export function findActiveSegmentIndex(segments: TranscriptSegment[], currentMs: number): number {
  if (segments.length === 0) return -1;
 

@@ -53,7 +53,11 @@ const geminiResponseSchema = z.object({
   .array(
    z.object({
     content: z
-     .object({ parts: z.array(z.object({ text: z.string().optional() })).optional() })
+     .object({
+      parts: z
+       .array(z.object({ text: z.string().optional(), thought: z.boolean().optional() }))
+       .optional(),
+     })
      .optional(),
    }),
   )
@@ -408,7 +412,8 @@ async function requestGemini(
    const usage = parsed.success ? parsed.data.usageMetadata : undefined;
    const content = parsed.success
     ? (parsed.data.candidates?.[0]?.content?.parts
-       ?.map((part) => part.text ?? "")
+       ?.filter((part) => !part.thought)
+       .map((part) => part.text ?? "")
        .join("")
        .trim() ?? "")
     : "";

@@ -109,4 +109,51 @@ describe("API key model discovery", () => {
    ok: false,
   });
  });
+
+ it("discovers current Gemini 3.x models and handles thinking parts during probe", async () => {
+  vi.stubGlobal(
+   "fetch",
+   vi
+    .fn()
+    .mockResolvedValueOnce(
+     Response.json({
+      models: [
+       { name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
+       { name: "models/gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
+      ],
+     }),
+    )
+    .mockResolvedValueOnce(
+     Response.json({
+      candidates: [
+       { content: { parts: [{ thought: true, text: "reasoning" }, { text: '{"ok":true}' }] } },
+      ],
+     }),
+    )
+    .mockResolvedValueOnce(
+     Response.json({
+      candidates: [{ content: { parts: [{ thought: true, text: "only thinking" }] } }],
+     }),
+    ),
+  );
+
+  await expect(discoverApiKeyModels("AIza-valid", "auto")).resolves.toMatchObject({
+   ok: true,
+   value: {
+    provider: "gemini",
+    models: ["models/gemini-3.8-flash", "models/gemini-3.5-flash-lite"],
+    recommendedModel: "models/gemini-3.8-flash",
+   },
+  });
+  await expect(
+   probeApiKeyModel("AIza-valid", "gemini", "models/gemini-3.8-flash"),
+  ).resolves.toEqual({
+   ok: true,
+  });
+  await expect(
+   probeApiKeyModel("AIza-valid", "gemini", "models/gemini-3.8-flash"),
+  ).resolves.toEqual({
+   ok: false,
+  });
+ });
 });

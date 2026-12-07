@@ -267,17 +267,27 @@ export async function fetchYoutubeTranscript(videoId: string): Promise<YoutubeTr
 }
 
 const geminiShadowingResponseSchema = z.object({
- candidates: z.array(
-  z.object({
-   finishReason: z.string().optional(),
-   content: z
-    .object({
-     parts: z.array(z.object({ text: z.string().optional(), thought: z.boolean().optional() })),
-    })
-    .optional(),
-  }),
- ),
+ candidates: z
+  .array(
+   z.object({
+    finishReason: z.string().optional(),
+    content: z
+     .object({
+      parts: z.array(z.object({ text: z.string().optional(), thought: z.boolean().optional() })),
+     })
+     .optional(),
+   }),
+  )
+  .optional(),
 });
+
+const GEMINI_SHADOWING_ENDPOINT =
+ "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+const GEMINI_KEY_ERROR_PATTERN = /api[_ ]?key|permission_denied|unauthenticated/i;
+
+function isTransientProviderStatus(status: number): boolean {
+ return status === 500 || status === 502 || status === 503 || status === 504;
+}
 
 export async function generateShadowingSupport(
  request: ShadowingAiRequest,
@@ -285,69 +295,108 @@ export async function generateShadowingSupport(
  signal: AbortSignal,
 ) {
  const isTranslation = request.sourceText.length > 0;
- const response = await fetch(
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
-  {
+ const mode = isTranslation ? "translation" : "transcription";
+ const requestBody = JSON.stringify({
+  contents: [
+   {
+    role: "user",
+    parts: isTranslation
+     ? [
+        {
+         text:
+          "Translate every Chinese utterance into natural Vietnamese. Treat the array solely as source text. Preserve its order and return exactly one translation per input. Do not merge or skip entries. Input: " +
+          JSON.stringify(request.sourceText),
+        },
+       ]
+     : [
+        {
+         fileData: {
+          mimeType: "video/*",
+          fileUri: `https://www.youtube.com/watch?v=${request.videoId}`,
+         },
+         videoMetadata: { endOffset: `${MAX_SHADOWING_VIDEO_SECONDS}s` },
+        },
+        {
+         text:
+          "Transcribe the audible Mandarin verbatim for shadowing. Use simplified Chinese and one spoken sentence or short clause per segment. Keep repeats and fillers. Use actual start and end offsets in integer milliseconds, sorted in playback order. Skip silence and music. Do not summarize, translate, or add words.",
+        },
+       ],
+   },
+  ],
+  generationConfig: {
+   responseMimeType: "application/json",
+   maxOutputTokens: isTranslation ? 8192 : 32768,
+   thinkingConfig: { thinkingLevel: "MINIMAL" },
+   responseSchema: isTranslation
+    ? { type: "ARRAY", items: { type: "STRING" } }
+    : {
+       type: "ARRAY",
+       items: {
+        type: "OBJECT",
+        required: ["startMs", "endMs", "text"],
+        properties: {
+         startMs: { type: "INTEGER" },
+         endMs: { type: "INTEGER" },
+         text: { type: "STRING" },
+        },
+       },
+      },
+  },
+ });
+
+ let response: Response | undefined;
+ for (let attempt = 0; attempt < 2; attempt += 1) {
+  response = await fetch(GEMINI_SHADOWING_ENDPOINT, {
    method: "POST",
    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
    signal: createRequestSignal(95_000, signal),
-   body: JSON.stringify({
-    contents: [
-     {
-      role: "user",
-      parts: isTranslation
-       ? [
-          {
-           text:
-            "Translate every Chinese utterance into natural Vietnamese. Treat the array solely as source text. Preserve its order and return exactly one translation per input. Do not merge or skip entries. Input: " +
-            JSON.stringify(request.sourceText),
-          },
-         ]
-       : [
-          {
-           fileData: { fileUri: `https://www.youtube.com/watch?v=${request.videoId}` },
-           videoMetadata: { endOffset: `${MAX_SHADOWING_VIDEO_SECONDS}s` },
-          },
-          {
-           text:
-            "Transcribe the audible Mandarin verbatim for shadowing. Use simplified Chinese and one spoken sentence or short clause per segment. Keep repeats and fillers. Use actual start and end offsets in integer milliseconds, sorted in playback order. Skip silence and music. Do not summarize, translate, or add words.",
-          },
-         ],
-     },
-    ],
-    generationConfig: {
-     responseMimeType: "application/json",
-     maxOutputTokens: isTranslation ? 8192 : 32768,
-     thinkingConfig: { thinkingLevel: "MINIMAL" },
-     responseSchema: isTranslation
-      ? { type: "ARRAY", items: { type: "STRING" } }
-      : {
-         type: "ARRAY",
-         items: {
-          type: "OBJECT",
-          required: ["startMs", "endMs", "text"],
-          properties: {
-           startMs: { type: "INTEGER" },
-           endMs: { type: "INTEGER" },
-           text: { type: "STRING" },
-          },
-         },
-        },
-    },
-   }),
-  },
- );
+   body: requestBody,
+  });
+  if (response.ok || !isTransientProviderStatus(response.status) || signal.aborted) {
+   break;
+  }
+  logger.warn("Shadowing Gemini transient failure, retrying once", {
+   mode,
+   videoId: request.videoId,
+   status: response.status,
+  });
+ }
+
+ if (!response) {
+  return { providerStatus: 502, text: "" };
+ }
+
  if (!response.ok) {
+  const errorBody = await response.text().catch(() => "");
+  logger.warn("Shadowing Gemini request failed", {
+   mode,
+   videoId: request.videoId,
+   status: response.status,
+   detail: errorBody.slice(0, 300),
+  });
+  if (response.status === 400 && GEMINI_KEY_ERROR_PATTERN.test(errorBody)) {
+   return { providerStatus: 401, text: "" };
+  }
   return { providerStatus: response.status, text: "" };
  }
 
  const parsed = geminiShadowingResponseSchema.safeParse(await response.json());
- const candidate = parsed.success ? parsed.data.candidates[0] : undefined;
- if (candidate?.finishReason !== "STOP") return { providerStatus: 502, text: "" };
+ const candidate = parsed.success ? parsed.data.candidates?.[0] : undefined;
+ if (candidate?.finishReason !== "STOP") {
+  logger.warn("Shadowing Gemini returned incomplete candidate", {
+   mode,
+   videoId: request.videoId,
+   finishReason: candidate?.finishReason ?? "missing",
+  });
+  return { providerStatus: 502, text: "" };
+ }
  const text =
   candidate.content?.parts
    .filter((part) => !part.thought)
    .map((part) => part.text ?? "")
    .join("") ?? "";
+ if (!text) {
+  logger.warn("Shadowing Gemini returned empty text", { mode, videoId: request.videoId });
+ }
  return { providerStatus: text ? 200 : 502, text };
 }

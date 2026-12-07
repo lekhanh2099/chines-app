@@ -37,6 +37,12 @@ export function getApiKeyModelDescriptionKey(provider: ApiKeyProvider, model?: s
    }
   case "gemini":
    switch (model) {
+    case "models/gemini-3.8-flash":
+     return "apiKeys.models.gemini38Flash";
+    case "models/gemini-3.6-flash":
+     return "apiKeys.models.gemini36Flash";
+    case "models/gemini-3.5-flash-lite":
+     return "apiKeys.models.gemini35FlashLite";
     case "models/gemini-3.5-flash":
      return "apiKeys.models.gemini35Flash";
     case "models/gemini-3.1-pro-preview":

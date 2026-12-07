@@ -68,6 +68,8 @@ export function useShadowingAiErrorMessage() {
     return t("missingKey");
    case "GEMINI_KEY_UNREADABLE":
     return t("unreadableKey");
+   case "GEMINI_KEY_INVALID":
+    return t("invalidKey");
    case "AI_QUOTA":
     return t("quota");
    default:
