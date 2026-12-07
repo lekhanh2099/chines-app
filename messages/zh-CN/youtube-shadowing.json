@@ -12,10 +12,6 @@
   "submit": "开始",
   "invalidUrl": "YouTube 链接无效。请粘贴完整的 YouTube 视频地址（例如 youtu.be/… 或 youtube.com/watch?v=…）。"
  },
- "tooLong": {
-  "title": "视频超过 30 分钟限制",
-  "description": "该视频时长约 {minutes} 分钟，目前仅支持 30 分钟以内的视频，请换一个较短的视频。"
- },
  "controls": {
   "shadow": "跟读录音",
   "stop": "停止",
@@ -85,8 +81,6 @@
   "hiddenMask": "••••••••••••"
  },
  "ai": {
-  "transcribe": "Tạo script bằng Gemini",
-  "description": "Dùng Gemini để chép lời kèm mốc tua, hoặc dán script có sẵn.",
   "transcribing": "Đang chép lời…",
   "generated": "Script Gemini",
   "translate": "Dịch tiếng Việt",
@@ -95,7 +89,6 @@
   "missingKey": "Thêm hoặc bật key Google Gemini trong Cài đặt → AI & API để sử dụng.",
   "unreadableKey": "Máy chủ không đọc được key Gemini đã lưu. Hãy kiểm tra cấu hình mã hóa của môi trường này.",
   "quota": "Gemini đã hết hạn mức. Hãy thử lại khi quota được cấp lại.",
-  "tooLong": "Tạo script hỗ trợ video tối đa 30 phút.",
   "failed": "Gemini chưa trả được kết quả đầy đủ. Hãy thử lại."
  },
  "progress": {
@@ -111,18 +104,17 @@
   "openSample": "Mở bài mẫu"
  },
  "noScript": {
-  "title": "该视频暂无中文字幕",
-  "fetchErrorTitle": "暂时无法自动获取字幕",
-  "noCaptionsDescription": "你仍可在左侧播放视频，并手动粘贴文稿进行跟读练习。",
-  "blockedDescription": "YouTube 暂时拒绝了服务器的字幕请求。你可以重试或手动粘贴文稿。",
-  "fetchFailedDescription": "暂时无法连接 YouTube 或解析字幕。你可以重试或手动粘贴文稿。",
-  "availableLanguages": "该视频仅提供以下字幕：{languages}。",
-  "pasteScript": "粘贴文稿",
+  "pasteScript": "粘贴文本",
   "retry": "重试",
-  "tryAnotherVideo": "换一个视频",
   "guideTitle": "如何从 YouTube 复制文稿",
   "guideSteps": "在 YouTube 上：展开视频简介 → … 更多 → 显示文稿 → 复制后粘贴到这里。",
-  "chatbotWarning": "请勿仅凭链接让聊天机器人生成文稿，它可能会编造内容。请仅使用真正听写音频的工具。"
+  "transcribingTitle": "YouTube 没有字幕，应用正在请 Gemini 听写",
+  "transcribingDescription": "使用你的 Gemini 密钥自动运行，通常约一分钟。等待时可以先看视频。",
+  "failedTitle": "暂时无法听写这个视频",
+  "longVideoNote": "视频超过 30 分钟：Gemini 只听写前 30 分钟。YouTube 字幕不限时长。",
+  "openKeySettings": "打开密钥设置",
+  "retryCaptions": "重新获取 YouTube 字幕",
+  "loadingCaptions": "正在从 YouTube 获取字幕"
  },
  "manualDialog": {
   "title": "手动粘贴文稿",
@@ -204,5 +196,17 @@
    "compare": "先视频后你",
    "navigate": "换句"
   }
+ },
+ "notifications": {
+  "transcribingTitle": "正在用 Gemini 转写",
+  "translatingTitle": "正在翻译台词",
+  "runningDetail": "完成后会在这里通知",
+  "scriptReadyTitle": "视频台词已准备好",
+  "untranslatedDetail": "{count} 句，尚未翻译",
+  "translatedDetail": "{count} 句，已翻译成越南语",
+  "transcriptionFailedTitle": "Gemini 转写失败",
+  "translationFailedTitle": "台词翻译失败",
+  "open": "打开跟读",
+  "openVideo": "打开视频"
  }
 }

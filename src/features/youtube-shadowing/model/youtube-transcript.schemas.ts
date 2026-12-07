@@ -46,7 +46,7 @@ export const timedTextJson3Schema = z.object({
   .default([]),
 });
 
-export const transcriptOutcomeSchema = z.enum(["ready", "no-captions", "too-long"]);
+export const transcriptOutcomeSchema = z.enum(["ready", "no-captions"]);
 
 export const youtubeTranscriptErrorCodeSchema = z.enum(["YOUTUBE_BLOCKED", "YOUTUBE_FETCH_FAILED"]);
 
@@ -66,6 +66,7 @@ export const transcriptSegmentSchema = z.strictObject({
   .optional(),
 });
 
+// Gemini transcribes at most this much of a video that has no captions; captions have no limit.
 export const MAX_SHADOWING_VIDEO_SECONDS = 1800;
 export const SHADOWING_TRANSLATION_BATCH_SIZE = 50;
 
@@ -94,6 +95,14 @@ export const shadowingProgressSchema = z.strictObject({
 });
 export const shadowingHistorySchema = z.array(shadowingProgressSchema);
 export type ShadowingProgress = z.output<typeof shadowingProgressSchema>;
+/** Sentences of one video with whatever translation exists so far, ready to practise. */
+export const shadowingPreparedScriptSchema = shadowingProgressSchema.pick({
+ source: true,
+ isTimed: true,
+ segments: true,
+ translations: true,
+});
+export type ShadowingPreparedScript = z.output<typeof shadowingPreparedScriptSchema>;
 export type ShadowingAiRequest = z.output<typeof shadowingAiRequestSchema>;
 
 export const youtubeTranscriptResponseSchema = z.strictObject({

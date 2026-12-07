@@ -63,9 +63,6 @@ export async function POST(request: Request) {
    if (existing?.outcome === "ready") {
     return privateNoStoreJson({ segments: existing.segments, translations: [], source: "youtube" });
    }
-   if (existing?.outcome === "too-long") {
-    return apiError("YouTube video exceeds 30 minutes", 400, "YOUTUBE_TOO_LONG");
-   }
   }
 
   const inventory = await loadUserApiKeyInventory(supabase, user.id);

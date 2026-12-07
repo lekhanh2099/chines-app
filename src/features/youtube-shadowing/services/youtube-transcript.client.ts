@@ -40,7 +40,7 @@ export async function fetchYoutubeTranscriptClient(
  return youtubeTranscriptResponseSchema.parse(await response.json());
 }
 
-export async function fetchShadowingSupport(request: ShadowingAiRequest, signal: AbortSignal) {
+export async function fetchShadowingSupport(request: ShadowingAiRequest, signal?: AbortSignal) {
  const response = await fetch("/api/shadowing/youtube-transcript", {
   method: "POST",
   headers: { "Content-Type": "application/json" },

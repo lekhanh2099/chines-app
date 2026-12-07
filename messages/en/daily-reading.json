@@ -439,5 +439,17 @@
    "queued": "The AI job is queued. You can leave this page; the result will be imported when it finishes.",
    "failed": "Could not create learning support."
   }
+ },
+ "notifications": {
+  "capturingTitle": "Looking for a reading",
+  "runningDetail": "You will be told here when it is done",
+  "captureFailedTitle": "No reading found yet",
+  "captureFailedDetail": "The sources have no suitable article or could not be loaded.",
+  "foundTitle": "A new reading was found",
+  "translatingTitle": "Translating the reading",
+  "translatedTitle": "The reading is translated",
+  "translationFailedTitle": "Reading translation failed",
+  "read": "Read now",
+  "retry": "Search again"
  }
 }

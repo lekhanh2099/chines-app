@@ -12,10 +12,6 @@
   "submit": "Bắt đầu",
   "invalidUrl": "Link YouTube chưa hợp lệ. Hãy dán đường dẫn video YouTube đầy đủ (ví dụ youtu.be/… hoặc youtube.com/watch?v=…)."
  },
- "tooLong": {
-  "title": "Video vượt quá giới hạn 30 phút",
-  "description": "Video dài {minutes} phút, hiện chỉ hỗ trợ video ≤ 30 phút. Hãy chọn một video ngắn hơn."
- },
  "controls": {
   "shadow": "Bắt đầu nhại",
   "stop": "Dừng",
@@ -85,8 +81,6 @@
   "hiddenMask": "••••••••••••"
  },
  "ai": {
-  "transcribe": "Tạo script bằng Gemini",
-  "description": "Dùng Gemini để chép lời kèm mốc tua, hoặc dán script có sẵn.",
   "transcribing": "Đang chép lời…",
   "generated": "Script Gemini",
   "translate": "Dịch tiếng Việt",
@@ -95,7 +89,6 @@
   "missingKey": "Thêm hoặc bật key Google Gemini trong Cài đặt → AI & API để sử dụng.",
   "unreadableKey": "Máy chủ không đọc được key Gemini đã lưu. Hãy kiểm tra cấu hình mã hóa của môi trường này.",
   "quota": "Gemini đã hết hạn mức. Hãy thử lại khi quota được cấp lại.",
-  "tooLong": "Tạo script hỗ trợ video tối đa 30 phút.",
   "failed": "Gemini chưa trả được kết quả đầy đủ. Hãy thử lại."
  },
  "progress": {
@@ -111,18 +104,17 @@
   "openSample": "Mở bài mẫu"
  },
  "noScript": {
-  "title": "Thêm script tiếng Trung",
-  "fetchErrorTitle": "Chưa lấy được phụ đề tự động",
-  "noCaptionsDescription": "Bạn vẫn có thể phát video ở bên cạnh và dán script thủ công để luyện shadowing.",
-  "blockedDescription": "YouTube tạm thời từ chối yêu cầu lấy phụ đề từ máy chủ. Bạn có thể thử lại hoặc dán script thủ công.",
-  "fetchFailedDescription": "Không thể kết nối hoặc đọc phụ đề từ YouTube lúc này. Bạn có thể thử lại hoặc dán script thủ công.",
-  "availableLanguages": "Video này chỉ có phụ đề: {languages}.",
-  "pasteScript": "Dán script",
+  "pasteScript": "Dán lời thoại",
   "retry": "Thử lại",
-  "tryAnotherVideo": "Thử video khác",
   "guideTitle": "Cách lấy script từ YouTube",
   "guideSteps": "Trên YouTube: mở mô tả video → … Thêm → Hiện bản chép lời → copy toàn bộ và dán vào đây.",
-  "chatbotWarning": "Đừng nhờ chatbot lấy script chỉ từ link: nó có thể bịa nội dung. Chỉ dùng công cụ thật sự nghe được audio."
+  "transcribingTitle": "YouTube không có phụ đề nên app đang nhờ Gemini chép lời",
+  "transcribingDescription": "Tự chạy bằng khoá Gemini của bạn, thường mất khoảng một phút. Trong lúc chờ bạn vẫn xem video được.",
+  "failedTitle": "Chưa chép được lời cho video này",
+  "longVideoNote": "Video dài hơn 30 phút: Gemini chỉ chép 30 phút đầu. Phụ đề YouTube thì không giới hạn độ dài.",
+  "openKeySettings": "Mở cài đặt khoá",
+  "retryCaptions": "Thử lấy phụ đề YouTube lại",
+  "loadingCaptions": "Đang lấy phụ đề từ YouTube"
  },
  "manualDialog": {
   "title": "Dán script thủ công",
@@ -204,5 +196,17 @@
    "compare": "video rồi tới bạn",
    "navigate": "đổi câu"
   }
+ },
+ "notifications": {
+  "transcribingTitle": "Đang chép lời bằng Gemini",
+  "translatingTitle": "Đang dịch lời thoại",
+  "runningDetail": "Xong sẽ báo ở đây",
+  "scriptReadyTitle": "Lời thoại video đã sẵn sàng",
+  "untranslatedDetail": "{count} câu, chưa dịch",
+  "translatedDetail": "{count} câu, đã dịch tiếng Việt",
+  "transcriptionFailedTitle": "Chép lời bằng Gemini thất bại",
+  "translationFailedTitle": "Dịch lời thoại thất bại",
+  "open": "Mở để shadowing",
+  "openVideo": "Mở video"
  }
 }

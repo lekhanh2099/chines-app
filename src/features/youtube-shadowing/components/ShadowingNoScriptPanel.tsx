@@ -1,101 +1,89 @@
 "use client";
 
-import { Captions, ClipboardPaste, RefreshCw, Sparkles } from "lucide-react";
+import { Captions, ClipboardPaste, KeyRound, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { z } from "zod";
 
 import { Button } from "@/components/ui/actions/button";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
+import { Link } from "@/i18n/navigation";
 
-export const noScriptPanelVariantSchema = z.enum(["no-captions", "fetch-error"]);
-type NoScriptPanelVariant = z.infer<typeof noScriptPanelVariantSchema>;
-
+/**
+ * Shown while a video has no sentences yet: the app is transcribing it, or that failed.
+ * Pasting a script always stays available, so the video never becomes a dead end.
+ */
 export function ShadowingNoScriptPanel({
- variant,
- errorCode = "",
- availableLanguages,
- onOpenManualDialog,
- onRetry,
  aiPending,
  aiError,
+ isLongVideo,
+ onOpenManualDialog,
+ onRetryCaptions,
  onGenerate,
 }: {
- variant: NoScriptPanelVariant;
- errorCode?: string;
- availableLanguages: string[];
- onOpenManualDialog: () => void;
- onRetry?: () => void;
  aiPending: boolean;
  aiError: string;
- onGenerate?: () => void;
+ isLongVideo: boolean;
+ onOpenManualDialog: () => void;
+ onRetryCaptions: () => void;
+ onGenerate: () => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
- const isFetchError = variant === noScriptPanelVariantSchema.enum["fetch-error"];
-
- const description = isFetchError
-  ? errorCode === "YOUTUBE_BLOCKED"
-   ? t("noScript.blockedDescription")
-   : t("noScript.fetchFailedDescription")
-  : t("noScript.noCaptionsDescription");
 
  return (
   <Card variant="section" padding="lg" className="grid min-w-0 gap-4">
    <div className="flex min-w-0 items-start gap-3">
-    <IconTile tone="accent" size="md">
+    <IconTile tone={aiError ? "warning" : "accent"} size="md">
      <Captions aria-hidden="true" />
     </IconTile>
-    <div className="grid min-w-0 gap-1">
+    <div className="grid min-w-0 gap-1" aria-live="polite">
      <Typography as="h2" variant="sectionTitle">
-      {isFetchError ? t("noScript.fetchErrorTitle") : t("noScript.title")}
+      {aiError ? t("noScript.failedTitle") : t("noScript.transcribingTitle")}
      </Typography>
-     <Typography as="p" variant="bodySmall" tone="secondary">
-      {onGenerate ? t("ai.description") : description}
+     <Typography
+      as="p"
+      variant="bodySmall"
+      tone={aiError ? "warning" : "secondary"}
+      role={aiError ? "alert" : undefined}
+     >
+      {aiError || t("noScript.transcribingDescription")}
      </Typography>
-     {!isFetchError && availableLanguages.length > 0 ? (
+     {isLongVideo ? (
       <Typography as="p" variant="bodySmall" tone="muted">
-       {t("noScript.availableLanguages", { languages: availableLanguages.join(", ") })}
+       {t("noScript.longVideoNote")}
       </Typography>
      ) : null}
     </div>
    </div>
 
+   {aiPending ? <AppLoading variant="inline" label={t("ai.transcribing")} /> : null}
+
    <div className="flex flex-wrap items-center gap-2">
-    {onGenerate ? (
-     <Button
-      type="button"
-      variant="default"
-      disabled={aiPending}
-      aria-busy={aiPending}
-      onClick={onGenerate}
-     >
-      <Sparkles data-icon="inline-start" aria-hidden="true" />
-      {aiPending ? t("ai.transcribing") : t("ai.transcribe")}
-     </Button>
+    {aiError ? (
+     <>
+      <Button type="button" disabled={aiPending} onClick={onGenerate}>
+       <RefreshCw data-icon="inline-start" aria-hidden="true" />
+       {t("noScript.retry")}
+      </Button>
+      <Button variant="outline" asChild>
+       <Link href="/settings?section=ai&panel=providers" prefetch={false}>
+        <KeyRound data-icon="inline-start" aria-hidden="true" />
+        {t("noScript.openKeySettings")}
+       </Link>
+      </Button>
+     </>
     ) : null}
-    <Button
-     type="button"
-     variant={onGenerate ? "outline" : "default"}
-     disabled={aiPending}
-     onClick={onOpenManualDialog}
-    >
+    <Button type="button" variant="outline" onClick={onOpenManualDialog}>
      <ClipboardPaste data-icon="inline-start" aria-hidden="true" />
      {t("noScript.pasteScript")}
     </Button>
-    {isFetchError && onRetry ? (
-     <Button type="button" variant="secondary" onClick={onRetry}>
-      <RefreshCw data-icon="inline-start" aria-hidden="true" />
-      {t("noScript.retry")}
+    {aiError ? (
+     <Button type="button" variant="ghost" onClick={onRetryCaptions}>
+      {t("noScript.retryCaptions")}
      </Button>
     ) : null}
    </div>
-
-   {aiError ? (
-    <Typography as="p" variant="bodySmall" tone="warning" role="alert">
-     {aiError}
-    </Typography>
-   ) : null}
 
    <details>
     <summary className="cursor-pointer">

@@ -439,5 +439,17 @@
    "queued": "AI 任务已进入队列。你可以离开此页面，完成后结果会自动导入。",
    "failed": "无法生成学习辅助。"
   }
+ },
+ "notifications": {
+  "capturingTitle": "正在寻找阅读文章",
+  "runningDetail": "完成后会在这里通知",
+  "captureFailedTitle": "还没有找到阅读文章",
+  "captureFailedDetail": "各来源暂无合适的文章，或无法加载。",
+  "foundTitle": "找到了新的阅读文章",
+  "translatingTitle": "正在翻译阅读文章",
+  "translatedTitle": "阅读文章已翻译完成",
+  "translationFailedTitle": "阅读文章翻译失败",
+  "read": "立即阅读",
+  "retry": "重新查找"
  }
 }

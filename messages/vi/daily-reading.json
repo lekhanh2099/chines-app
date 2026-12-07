@@ -439,5 +439,17 @@
    "queued": "Job AI đã được đưa vào hàng đợi. Bạn có thể rời trang; kết quả sẽ được nhập khi hoàn tất.",
    "failed": "Không thể tạo phần hỗ trợ học."
   }
+ },
+ "notifications": {
+  "capturingTitle": "Đang tìm bài đọc",
+  "runningDetail": "Xong sẽ báo ở đây",
+  "captureFailedTitle": "Chưa tìm được bài đọc",
+  "captureFailedDetail": "Các nguồn chưa có bài phù hợp hoặc không tải được.",
+  "foundTitle": "Đã tìm được bài đọc mới",
+  "translatingTitle": "Đang dịch bài đọc",
+  "translatedTitle": "Đã dịch xong bài đọc",
+  "translationFailedTitle": "Dịch bài đọc thất bại",
+  "read": "Đọc ngay",
+  "retry": "Tìm lại"
  }
 }

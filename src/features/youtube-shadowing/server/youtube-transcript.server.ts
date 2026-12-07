@@ -200,18 +200,6 @@ export async function fetchYoutubeTranscript(videoId: string): Promise<YoutubeTr
   ? Math.max(0, Math.round(rawLengthSeconds))
   : 0;
 
- if (lengthSeconds > MAX_SHADOWING_VIDEO_SECONDS) {
-  return youtubeTranscriptResponseSchema.parse({
-   outcome: "too-long",
-   videoId,
-   title,
-   lengthSeconds,
-   language: "",
-   availableLanguages: [],
-   segments: [],
-  });
- }
-
  const tracks = player.captions?.playerCaptionsTracklistRenderer?.captionTracks ?? [];
  const availableLanguages = collectUniqueLanguages(tracks);
  const selectedIndex = findBestChineseTrackIndex(tracks);

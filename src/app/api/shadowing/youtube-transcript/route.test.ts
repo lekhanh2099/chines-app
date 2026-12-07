@@ -59,7 +59,7 @@ describe("GET /api/shadowing/youtube-transcript", () => {
   expect(mocks.fetchYoutubeTranscript).not.toHaveBeenCalled();
  });
 
- it("returns 200 with transcript payload for ready, no-captions, and too-long outcomes", async () => {
+ it("returns 200 with transcript payload for ready and no-captions outcomes", async () => {
   const outcomes = [
    {
     outcome: "ready",
@@ -77,15 +77,6 @@ describe("GET /api/shadowing/youtube-transcript", () => {
     lengthSeconds: 268,
     language: "",
     availableLanguages: ["en"],
-    segments: [],
-   },
-   {
-    outcome: "too-long",
-    videoId: "MP7pMT6gUgA",
-    title: "Long",
-    lengthSeconds: 3454,
-    language: "",
-    availableLanguages: [],
     segments: [],
    },
   ];
@@ -148,14 +139,6 @@ describe("POST /api/shadowing/youtube-transcript", () => {
    translations: [],
   });
   expect(mocks.loadUserApiKeyInventory).not.toHaveBeenCalled();
-  expect(mocks.generateShadowingSupport).not.toHaveBeenCalled();
- });
-
- it("rejects a video over the limit before calling Gemini", async () => {
-  mocks.fetchYoutubeTranscript.mockResolvedValue({ outcome: "too-long" });
-  const response = await post();
-  expect(response.status).toBe(400);
-  await expect(response.json()).resolves.toMatchObject({ code: "YOUTUBE_TOO_LONG" });
   expect(mocks.generateShadowingSupport).not.toHaveBeenCalled();
  });
 

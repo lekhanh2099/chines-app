@@ -1,16 +1,7 @@
 "use client";
 
 import { useCallback, useId, useRef, useState, type ComponentProps } from "react";
-import {
- ArrowRight,
- AudioLines,
- Bookmark,
- Clock,
- Headphones,
- History,
- Link2,
- Play,
-} from "lucide-react";
+import { ArrowRight, AudioLines, Bookmark, Headphones, History, Link2, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
@@ -38,10 +29,7 @@ import { EchoPracticeControls } from "./components/EchoPracticeControls";
 import { EchoSentenceCard } from "./components/EchoSentenceCard";
 import { ManualScriptDialog } from "./components/ManualScriptDialog";
 import { PracticeModeSwitch } from "./components/PracticeModeSwitch";
-import {
- ShadowingNoScriptPanel,
- noScriptPanelVariantSchema,
-} from "./components/ShadowingNoScriptPanel";
+import { ShadowingNoScriptPanel } from "./components/ShadowingNoScriptPanel";
 import {
  ShadowingPlayerPanel,
  playbackRateKeySchema,
@@ -263,41 +251,37 @@ function DictationSlot({
 
 function ShadowingScriptFallback({
  isPending,
- isError,
- errorCode,
- availableLanguages,
  support,
- canGenerate,
+ isLongVideo,
  onOpenManualDialog,
  onRetry,
 }: {
  isPending: boolean;
- isError: boolean;
- errorCode: string;
- availableLanguages: string[];
  support: ReturnType<typeof useShadowingSupport>;
- canGenerate: boolean;
+ isLongVideo: boolean;
  onOpenManualDialog: () => void;
  onRetry: () => void;
 }) {
+ const t = useTranslations("YoutubeShadowing");
  if (isPending) {
-  return <AppLoading variant="section" surface="card" className="h-full min-h-0" />;
+  return (
+   <AppLoading
+    variant="section"
+    surface="card"
+    className="h-full min-h-0"
+    label={t("noScript.loadingCaptions")}
+   />
+  );
  }
  return (
   <div className="h-full min-h-0 overflow-y-auto overscroll-contain scrollbar-soft">
    <ShadowingNoScriptPanel
-    variant={
-     isError
-      ? noScriptPanelVariantSchema.enum["fetch-error"]
-      : noScriptPanelVariantSchema.enum["no-captions"]
-    }
-    errorCode={errorCode}
-    availableLanguages={availableLanguages}
-    onOpenManualDialog={onOpenManualDialog}
-    onRetry={onRetry}
     aiPending={support.transcriptionPending}
     aiError={support.transcriptionError}
-    onGenerate={canGenerate ? support.generate : undefined}
+    isLongVideo={isLongVideo}
+    onOpenManualDialog={onOpenManualDialog}
+    onRetryCaptions={onRetry}
+    onGenerate={support.generate}
    />
   </div>
  );
@@ -309,7 +293,6 @@ function ShadowingActiveSession({
  transcriptData,
  isTranscriptPending,
  isTranscriptError,
- transcriptErrorCode,
  onRetryTranscript,
  savedProgress,
  onSaveProgress,
@@ -319,7 +302,6 @@ function ShadowingActiveSession({
  transcriptData?: YoutubeTranscriptResponse;
  isTranscriptPending: boolean;
  isTranscriptError: boolean;
- transcriptErrorCode: string;
  onRetryTranscript: () => void;
  savedProgress?: ShadowingProgress;
  onSaveProgress: (progress: ShadowingProgress) => boolean;
@@ -331,6 +313,7 @@ function ShadowingActiveSession({
  const support = useShadowingSupport({
   videoId,
   transcript: transcriptData,
+  transcriptFailed: isTranscriptError,
   manualScript,
   saved: savedProgress,
  });
@@ -452,7 +435,7 @@ function ShadowingActiveSession({
  const videoDurationMs =
   player.durationMs > 0 ? player.durationMs : (transcriptData?.lengthSeconds ?? 0) * 1000;
 
- const canGenerate = videoDurationMs <= MAX_SHADOWING_VIDEO_SECONDS * 1000;
+ const isLongVideo = videoDurationMs > MAX_SHADOWING_VIDEO_SECONDS * 1000;
 
  return (
   <>
@@ -587,11 +570,8 @@ function ShadowingActiveSession({
      ) : (
       <ShadowingScriptFallback
        isPending={isTranscriptPending}
-       isError={isTranscriptError}
-       errorCode={transcriptErrorCode}
-       availableLanguages={transcriptData?.availableLanguages ?? []}
        support={support}
-       canGenerate={canGenerate}
+       isLongVideo={isLongVideo}
        onOpenManualDialog={openManualDialog}
        onRetry={onRetryTranscript}
       />
@@ -635,11 +615,6 @@ export function YoutubeShadowingWorkspace() {
  const requestedMode = parsePracticeMode(searchParams.get("mode") ?? "");
 
  const transcriptQuery = useYoutubeTranscript(videoId);
- const isTooLong = transcriptQuery.data?.outcome === "too-long";
- const tooLongMinutes = transcriptQuery.data
-  ? Math.ceil(transcriptQuery.data.lengthSeconds / 60)
-  : 0;
-
  if (!videoId) {
   return (
    <PageContainer>
@@ -720,31 +695,6 @@ export function YoutubeShadowingWorkspace() {
   );
  }
 
- if (isTooLong) {
-  return (
-   <PageContainer>
-    <div className="grid min-w-0 gap-5">
-     <Card variant="section" padding="lg" className="grid min-w-0 gap-4">
-      <div className="flex min-w-0 items-start gap-3">
-       <IconTile tone="warning" size="md">
-        <Clock aria-hidden="true" />
-       </IconTile>
-       <div className="grid min-w-0 gap-1">
-        <Typography as="h1" variant="sectionTitle">
-         {t("tooLong.title")}
-        </Typography>
-        <Typography as="p" variant="bodySmall" tone="secondary" role="alert">
-         {t("tooLong.description", { minutes: tooLongMinutes })}
-        </Typography>
-       </div>
-      </div>
-      <YoutubeLinkForm inputRef={linkInputRef} />
-     </Card>
-    </div>
-   </PageContainer>
-  );
- }
-
  return (
   <div
    data-page
@@ -763,7 +713,6 @@ export function YoutubeShadowingWorkspace() {
       transcriptData={transcriptQuery.data}
       isTranscriptPending={transcriptQuery.isPending}
       isTranscriptError={transcriptQuery.isError}
-      transcriptErrorCode={transcriptQuery.error?.name ?? ""}
       onRetryTranscript={() => void transcriptQuery.refetch()}
      />
     )}

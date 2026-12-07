@@ -12,10 +12,6 @@
   "submit": "Start",
   "invalidUrl": "Invalid YouTube link. Paste a full YouTube video URL (for example youtu.be/… or youtube.com/watch?v=…)."
  },
- "tooLong": {
-  "title": "Video exceeds the 30-minute limit",
-  "description": "This video is {minutes} minutes long. Only videos up to 30 minutes are currently supported. Please try a shorter video."
- },
  "controls": {
   "shadow": "Shadow",
   "stop": "Stop",
@@ -85,8 +81,6 @@
   "hiddenMask": "••••••••••••"
  },
  "ai": {
-  "transcribe": "Tạo script bằng Gemini",
-  "description": "Dùng Gemini để chép lời kèm mốc tua, hoặc dán script có sẵn.",
   "transcribing": "Đang chép lời…",
   "generated": "Script Gemini",
   "translate": "Dịch tiếng Việt",
@@ -95,7 +89,6 @@
   "missingKey": "Thêm hoặc bật key Google Gemini trong Cài đặt → AI & API để sử dụng.",
   "unreadableKey": "Máy chủ không đọc được key Gemini đã lưu. Hãy kiểm tra cấu hình mã hóa của môi trường này.",
   "quota": "Gemini đã hết hạn mức. Hãy thử lại khi quota được cấp lại.",
-  "tooLong": "Tạo script hỗ trợ video tối đa 30 phút.",
   "failed": "Gemini chưa trả được kết quả đầy đủ. Hãy thử lại."
  },
  "progress": {
@@ -111,18 +104,17 @@
   "openSample": "Mở bài mẫu"
  },
  "noScript": {
-  "title": "No Chinese captions found",
-  "fetchErrorTitle": "Could not load captions automatically",
-  "noCaptionsDescription": "You can still play the video here and paste a script manually to practice shadowing.",
-  "blockedDescription": "YouTube temporarily declined the caption request from the server. You can retry or paste a script manually.",
-  "fetchFailedDescription": "Could not reach YouTube or parse captions right now. You can retry or paste a script manually.",
-  "availableLanguages": "Available caption languages on this video: {languages}.",
-  "pasteScript": "Paste script",
+  "pasteScript": "Paste a script",
   "retry": "Retry",
-  "tryAnotherVideo": "Try another video",
   "guideTitle": "How to copy a script from YouTube",
   "guideSteps": "On YouTube: open the video description → … More → Show transcript → copy and paste it here.",
-  "chatbotWarning": "Do not ask a chatbot for a transcript using only the link — it may fabricate content. Only use tools that actually transcribe the audio."
+  "transcribingTitle": "YouTube has no captions, so the app is asking Gemini to transcribe",
+  "transcribingDescription": "It runs by itself with your Gemini key and usually takes about a minute. You can watch the video meanwhile.",
+  "failedTitle": "Could not transcribe this video yet",
+  "longVideoNote": "Video longer than 30 minutes: Gemini transcribes only the first 30 minutes. YouTube captions have no length limit.",
+  "openKeySettings": "Open key settings",
+  "retryCaptions": "Try YouTube captions again",
+  "loadingCaptions": "Loading captions from YouTube"
  },
  "manualDialog": {
   "title": "Paste script manually",
@@ -204,5 +196,17 @@
    "compare": "video, then you",
    "navigate": "change sentence"
   }
+ },
+ "notifications": {
+  "transcribingTitle": "Transcribing with Gemini",
+  "translatingTitle": "Translating the script",
+  "runningDetail": "You will be told here when it is done",
+  "scriptReadyTitle": "Video script is ready",
+  "untranslatedDetail": "{count} sentences, not translated yet",
+  "translatedDetail": "{count} sentences, translated to Vietnamese",
+  "transcriptionFailedTitle": "Gemini transcription failed",
+  "translationFailedTitle": "Script translation failed",
+  "open": "Open to shadow",
+  "openVideo": "Open the video"
  }
 }
