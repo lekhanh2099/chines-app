@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { ParsedManualScript } from "../model/manual-script";
 import {
  SHADOWING_TRANSLATION_BATCH_SIZE,
+ type ShadowingPreparedScript,
  type ShadowingProgress,
  type TranscriptSegment,
  type YoutubeTranscriptResponse,
@@ -31,27 +32,86 @@ export function useYoutubeTranscript(videoId: string) {
 }
 
 const emptySegments: TranscriptSegment[] = [];
+const emptyTranslations: string[] = [];
+// Prepared scripts stay in memory this long after the workspace closes, so coming back is instant.
+const PREPARED_SCRIPT_GC_MS = 30 * 60 * 1000;
 
+export const SHADOWING_AI_TRANSCRIPT_QUERY_KIND = "ai-transcript";
+export const SHADOWING_TRANSLATION_QUERY_KIND = "translation";
+
+export function shadowingAiTranscriptQueryKey(videoId: string) {
+ return ["youtube-shadowing", SHADOWING_AI_TRANSCRIPT_QUERY_KIND, videoId];
+}
+
+/** Identifies one script, so a translation is never shown against other sentences. */
+export function scriptSignature(segments: readonly TranscriptSegment[]) {
+ const characters = segments.reduce((total, segment) => total + segment.text.length, 0);
+ return `${segments.length}:${segments[0]?.startMs ?? 0}:${segments.at(-1)?.endMs ?? 0}:${characters}`;
+}
+
+export function shadowingTranslationQueryKey(videoId: string, signature: string) {
+ return ["youtube-shadowing", SHADOWING_TRANSLATION_QUERY_KIND, videoId, signature];
+}
+
+function shadowingTranslationProgressQueryKey(videoId: string, signature: string) {
+ return ["youtube-shadowing", "translation-progress", videoId, signature];
+}
+
+/** Turns the error code of a failed Gemini request into a sentence; empty when there is none. */
+export function useShadowingAiErrorMessage() {
+ const t = useTranslations("YoutubeShadowing.ai");
+ return (errorName: string) => {
+  switch (errorName) {
+   case "":
+    return "";
+   case "MISSING_GEMINI_KEY":
+    return t("missingKey");
+   case "GEMINI_KEY_UNREADABLE":
+    return t("unreadableKey");
+   case "AI_QUOTA":
+    return t("quota");
+   default:
+    return t("failed");
+  }
+ };
+}
+
+/**
+ * Gets every video to "sentences plus translation" without the learner asking:
+ * YouTube captions first, a Gemini transcript when there are none, then the translation
+ * in batches. Requests are not tied to the screen, so they finish after the learner leaves.
+ */
 export function useShadowingSupport({
  videoId,
  transcript,
+ transcriptFailed,
  manualScript,
  saved,
 }: {
  videoId: string;
  transcript?: YoutubeTranscriptResponse;
+ /** YouTube refused or could not be reached, as opposed to answering "no captions". */
+ transcriptFailed: boolean;
  manualScript?: ParsedManualScript;
  saved?: ShadowingProgress;
 }) {
- const t = useTranslations("YoutubeShadowing");
- const [showTranslation, setShowTranslation] = useState(false);
- const aiController = useRef<AbortController>(undefined);
- useEffect(() => () => aiController.current?.abort(), []);
+ const describeError = useShadowingAiErrorMessage();
+ const queryClient = useQueryClient();
+ const [translationHidden, setTranslationHidden] = useState(false);
 
- const transcription = useMutation({
-  mutationFn: (signal: AbortSignal) => fetchShadowingSupport({ videoId, sourceText: [] }, signal),
- });
  const youtubeSegments = transcript?.outcome === "ready" ? transcript.segments : undefined;
+ const hasOtherScript =
+  manualScript !== undefined || youtubeSegments !== undefined || (saved?.segments.length ?? 0) > 0;
+ const youtubeHasNoScript = transcriptFailed || transcript?.outcome === "no-captions";
+ const transcription = useQuery({
+  queryKey: shadowingAiTranscriptQueryKey(videoId),
+  queryFn: () => fetchShadowingSupport({ videoId, sourceText: [] }),
+  enabled: youtubeHasNoScript && !hasOtherScript,
+  staleTime: Number.POSITIVE_INFINITY,
+  gcTime: PREPARED_SCRIPT_GC_MS,
+  retry: false,
+ });
+
  const source: ShadowingProgress["source"] =
   manualScript || saved?.source === "manual"
    ? "manual"
@@ -65,70 +125,74 @@ export function useShadowingSupport({
    : (youtubeSegments ?? transcription.data?.segments ?? saved?.segments)) ??
   emptySegments;
  const isTimed = manualScript?.isTimed ?? (source === "manual" ? (saved?.isTimed ?? false) : true);
- const translation = useMutation({
-  mutationFn: async ({
-   segments,
-   signal,
-  }: {
-   segments: TranscriptSegment[];
-   signal: AbortSignal;
-  }) => {
+
+ const savedTranslations =
+  saved !== undefined &&
+  saved.translations.length === effectiveSegments.length &&
+  saved.segments.every((segment, index) => segment.text === effectiveSegments[index]?.text)
+   ? saved.translations
+   : undefined;
+ const signature = scriptSignature(effectiveSegments);
+ const progressKey = shadowingTranslationProgressQueryKey(videoId, signature);
+ const translation = useQuery({
+  queryKey: shadowingTranslationQueryKey(videoId, signature),
+  queryFn: async (): Promise<ShadowingPreparedScript> => {
    const text: string[] = [];
-   for (let index = 0; index < segments.length; index += SHADOWING_TRANSLATION_BATCH_SIZE) {
-    const sourceText = segments
+   for (
+    let index = 0;
+    index < effectiveSegments.length;
+    index += SHADOWING_TRANSLATION_BATCH_SIZE
+   ) {
+    const sourceText = effectiveSegments
      .slice(index, index + SHADOWING_TRANSLATION_BATCH_SIZE)
      .map((segment) => segment.text);
-    const result = await fetchShadowingSupport({ videoId, sourceText }, signal);
+    const result = await fetchShadowingSupport({ videoId, sourceText });
     text.push(...result.translations);
+    queryClient.setQueryData(progressKey, [...text]);
    }
-   return { segments, text };
+   return { source, isTimed, segments: effectiveSegments, translations: text };
   },
-  onSuccess: () => setShowTranslation(true),
+  enabled: effectiveSegments.length > 0 && savedTranslations === undefined,
+  staleTime: Number.POSITIVE_INFINITY,
+  gcTime: PREPARED_SCRIPT_GC_MS,
+  retry: false,
+ });
+ // Batches finished so far; filled by the translation request above while it runs.
+ const translationProgress = useQuery({
+  queryKey: progressKey,
+  queryFn: () => emptyTranslations,
+  enabled: false,
+  gcTime: PREPARED_SCRIPT_GC_MS,
  });
  const translations =
-  translation.data?.segments === effectiveSegments
-   ? translation.data.text
-   : saved?.translations.length === effectiveSegments.length &&
-       saved.segments.every((segment, index) => segment.text === effectiveSegments[index]?.text)
-     ? saved.translations
-     : [];
-
- const errorMessage = (error: typeof translation.error) => {
-  switch (error?.name) {
-   case "MISSING_GEMINI_KEY":
-    return t("ai.missingKey");
-   case "GEMINI_KEY_UNREADABLE":
-    return t("ai.unreadableKey");
-   case "AI_QUOTA":
-    return t("ai.quota");
-   case "YOUTUBE_TOO_LONG":
-    return t("ai.tooLong");
-   default:
-    return error ? t("ai.failed") : "";
-  }
- };
+  savedTranslations ??
+  translation.data?.translations ??
+  translationProgress.data ??
+  emptyTranslations;
 
  return {
   effectiveSegments,
   isTimed,
   source,
   translations,
-  translationVisible: showTranslation && translations.length > 0,
-  translationPending: translation.isPending,
-  translationError: errorMessage(translation.error),
-  transcriptionPending: transcription.isPending,
-  transcriptionError: errorMessage(transcription.error),
+  /** True once every sentence has its translation. */
+  translationComplete:
+   effectiveSegments.length > 0 && translations.length === effectiveSegments.length,
+  translationVisible: !translationHidden && translations.length > 0,
+  translationPending: translation.isFetching,
+  translationError: describeError(translation.error?.name ?? ""),
+  transcriptionPending: transcription.isFetching,
+  transcriptionError: describeError(transcription.error?.name ?? ""),
   generate() {
-   aiController.current = new AbortController();
-   transcription.mutate(aiController.current.signal);
+   void transcription.refetch();
   },
   toggleTranslation() {
    if (translations.length > 0) {
-    setShowTranslation((visible) => !visible);
+    setTranslationHidden((hidden) => !hidden);
     return;
    }
-   aiController.current = new AbortController();
-   translation.mutate({ segments: effectiveSegments, signal: aiController.current.signal });
+   setTranslationHidden(false);
+   if (!translation.isFetching) void translation.refetch();
   },
  };
 }

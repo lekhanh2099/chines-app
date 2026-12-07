@@ -108,7 +108,17 @@
   "voiceSettings": "语音与音频设置",
   "displayTab": "显示",
   "listeningTab": "听力",
-  "generalTab": "通用"
+  "generalTab": "通用",
+  "notifications": {
+   "title": "通知",
+   "open": "打开通知",
+   "openUnread": "打开通知，{count} 条新通知",
+   "markAllRead": "标为已读",
+   "emptyTitle": "还没有通知",
+   "emptyDescription": "找到阅读文章、翻译完成或视频台词准备好时，会在这里通知。",
+   "running": "进行中",
+   "dismiss": "移除这条通知"
+  }
  },
  "breadcrumbs": {
   "study": "学习",

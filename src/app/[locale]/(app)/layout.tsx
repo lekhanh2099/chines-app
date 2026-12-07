@@ -3,6 +3,8 @@ import { Header } from "@/components/layout/header/Header";
 import { MobileBottomNavigation, Sidebar } from "@/components/layout/navigation/Sidebar";
 import { UnsavedDraftNavigationGuard } from "@/components/layout/navigation/UnsavedDraftNavigationGuard";
 import { AppShellFrame } from "@/components/layout/shell/AppShellFrame";
+import { AppNotificationToasts } from "@/components/layout/runtime/AppNotificationToasts";
+import { DailyReadingNotificationAgent } from "@/features/daily-reading/runtime/DailyReadingNotificationAgent";
 import { DailyReadingSchedulerAgent } from "@/features/daily-reading/runtime/DailyReadingSchedulerAgent";
 import {
  GlobalHeaderStudyDialogs,
@@ -13,6 +15,7 @@ import { HanziTypographyPreferenceBridge } from "@/features/hanzihome/typography
 import { DialogueVoicePreferenceBridge } from "@/features/hanzihome/speech/DialogueVoicePreferenceBridge";
 import { LearningStateSyncAgent } from "@/features/hanzihome/hooks/useLearningState";
 import { hasHanziHomeContentCapability } from "@/features/hanzihome/server/content-capability";
+import { ShadowingScriptAgent } from "@/features/youtube-shadowing/runtime/ShadowingScriptAgent";
 import { requireAuthenticatedRoute } from "@/lib/api/authenticated-route";
 import { connection } from "next/server";
 
@@ -33,6 +36,9 @@ export default async function AppLayout({
    <HanziTypographyPreferenceBridge />
    <DialogueVoicePreferenceBridge />
    <DailyReadingSchedulerAgent />
+   <DailyReadingNotificationAgent />
+   <ShadowingScriptAgent />
+   <AppNotificationToasts />
    <AppShellFrame sidebar={<Sidebar canManageContent={canManageContent} />}>
     <Header
      actions={<GlobalHeaderStudyDialogs />}

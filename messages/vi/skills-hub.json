@@ -31,5 +31,63 @@
    "description": "Ôn thi Ngữ pháp & Dịch TC2 (Nhịp cầu TC1): từ vựng đã mark, 101 câu & 21 đoạn dịch, 40 câu sửa lỗi, 90 câu sắp xếp từ và 44 câu ngữ pháp.",
    "action": "Mở"
   }
+ },
+ "otherSkills": "Kỹ năng khác",
+ "video": {
+  "title": "Shadowing theo video",
+  "description": "Chọn một video giọng thật để nói đuổi theo từng câu, hoặc dán link YouTube của riêng bạn.",
+  "topicsAria": "Chủ đề video gợi ý",
+  "topics": {
+   "broadcast": "Giọng chuẩn MC",
+   "technology": "Công nghệ, AI",
+   "news": "Thời sự",
+   "lifestyle": "Đời sống"
+  },
+  "untitled": "Video chưa có tiêu đề",
+  "continue": {
+   "label": "Đang luyện",
+   "progress": "Đang luyện · {current}/{total} câu",
+   "action": "Tiếp tục từ câu {sentence}"
+  },
+  "suggestions": {
+   "loading": "Đang tìm video mới của chủ đề {topic}",
+   "meta": "{channel} · {published}",
+   "errorTitle": "Chưa lấy được video gợi ý",
+   "errorDescription": "YouTube chưa phản hồi. Video đang luyện và ô dán link vẫn dùng được.",
+   "retry": "Thử lại",
+   "partial": "{count, plural, other {# kênh chưa phản hồi nên danh sách có thể thiếu.}}",
+   "reload": "Tải lại",
+   "emptyTitle": "Bạn đã luyện hết video mới của chủ đề này",
+   "emptyDescription": "Đổi chủ đề, dán link riêng, hoặc luyện lại một video cũ."
+  },
+  "practiced": {
+   "title": "Video đã luyện",
+   "meta": "{saved} · {current}/{total} câu"
+  }
+ },
+ "reading": {
+  "title": "Đọc báo",
+  "description": "Bài báo tiếng Trung kèm bản dịch, từ vựng và câu hỏi.",
+  "library": "Thư viện bài đọc",
+  "latest": "Bài mới nhất",
+  "status": {
+   "translationReady": "Dịch xong",
+   "translationRunning": "Đang dịch",
+   "questionsReady": "Có câu hỏi",
+   "questionsRunning": "Đang tạo câu hỏi"
+  },
+  "meta": "{publisher} · {topic} · khoảng {minutes} phút",
+  "read": "Đọc bài",
+  "emptyTitle": "Chưa có bài đọc nào",
+  "emptyDescription": "Mở trang đọc báo để tìm bài đầu tiên.",
+  "emptyAction": "Mở đọc báo",
+  "findAnother": "Tìm bài khác",
+  "finding": "Đang tìm bài…"
+ },
+ "week": {
+  "title": "Tuần này",
+  "summary": "Tuần này đã luyện {count} ngày",
+  "practised": "đã luyện",
+  "notPractised": "chưa luyện"
  }
 }

@@ -1367,6 +1367,16 @@ export const currentApiInventory = [
    "Shadowing reads public YouTube captions and generates transcripts or translations with the signed-in learner’s Gemini key.",
  }),
  inventoryEntry({
+  currentPath: "/api/shadowing/video-suggestions",
+  methods: ["GET"],
+  source: "route",
+  group: "Học tập",
+  exposure: "internal-only",
+  v1Path: null,
+  internalReason:
+   "Shadowing suggests recent videos from the app’s curated YouTube channels; it holds no learner data.",
+ }),
+ inventoryEntry({
   currentPath: "/api/learning-state",
   methods: ["GET", "PUT"],
   source: "route",

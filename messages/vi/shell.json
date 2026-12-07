@@ -108,7 +108,17 @@
   "voiceSettings": "Cài đặt giọng đọc & Âm thanh",
   "displayTab": "Hiển thị",
   "listeningTab": "Luyện nghe",
-  "generalTab": "Chung"
+  "generalTab": "Chung",
+  "notifications": {
+   "title": "Thông báo",
+   "open": "Mở thông báo",
+   "openUnread": "Mở thông báo, {count} mục mới",
+   "markAllRead": "Đánh dấu đã xem",
+   "emptyTitle": "Chưa có thông báo nào",
+   "emptyDescription": "Khi tìm được bài đọc, dịch xong hoặc lời thoại video sẵn sàng, app báo ở đây.",
+   "running": "Đang chạy",
+   "dismiss": "Bỏ thông báo này"
+  }
  },
  "breadcrumbs": {
   "study": "Học",

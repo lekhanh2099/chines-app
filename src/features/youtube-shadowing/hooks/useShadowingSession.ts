@@ -83,26 +83,31 @@ export function useShadowingSession({
   setHasPlayedSinceStart(false);
  }, [clearTapHintTimer, player, recorder]);
 
- const startShadowing = useCallback(async () => {
-  clearTapHintTimer();
-  setTapHintElapsed(false);
-  setHasPlayedSinceStart(false);
-  recorder.clear();
+ /** Starts the mic, then the video: the whole video by default, or what `startPlayback` plays. */
+ const startShadowing = useCallback(
+  async (startPlayback?: () => void) => {
+   clearTapHintTimer();
+   setTapHintElapsed(false);
+   setHasPlayedSinceStart(false);
+   recorder.clear();
 
-  const started = await recorder.start();
-  if (!started) return;
+   const started = await recorder.start();
+   if (!started) return;
 
-  startedAtIndexRef.current = activeIndex;
-  setIsShadowing(true);
-  player.play();
+   startedAtIndexRef.current = activeIndex;
+   setIsShadowing(true);
+   if (startPlayback) startPlayback();
+   else player.play();
 
-  tapHintTimerRef.current = window.setTimeout(() => {
-   tapHintTimerRef.current = undefined;
-   if (isShadowingRef.current && !isPlayingRef.current) {
-    setTapHintElapsed(true);
-   }
-  }, TAP_TO_PLAY_HINT_DELAY_MS);
- }, [activeIndex, clearTapHintTimer, player, recorder]);
+   tapHintTimerRef.current = window.setTimeout(() => {
+    tapHintTimerRef.current = undefined;
+    if (isShadowingRef.current && !isPlayingRef.current) {
+     setTapHintElapsed(true);
+    }
+   }, TAP_TO_PLAY_HINT_DELAY_MS);
+  },
+  [activeIndex, clearTapHintTimer, player, recorder],
+ );
 
  useEffect(() => {
   if (!player.hasEnded || !isShadowing) return;

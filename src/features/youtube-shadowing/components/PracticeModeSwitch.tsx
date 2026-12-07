@@ -9,15 +9,21 @@ import {
  type SegmentedControlItem,
 } from "@/components/ui/forms/segmented-control";
 
-import { practiceModeSchema, type PracticeMode } from "../model/practice-mode";
+import {
+ DEFAULT_PRACTICE_MODE,
+ practiceModeSchema,
+ type PracticeMode,
+} from "../model/practice-mode";
 
 export function PracticeModeSwitch({
  value,
+ canUseEcho,
  canUseDictation,
  showUntimedHint,
  onBeforeChange,
 }: {
  value: PracticeMode;
+ canUseEcho: boolean;
  canUseDictation: boolean;
  showUntimedHint: boolean;
  onBeforeChange: (nextMode: PracticeMode) => void;
@@ -26,6 +32,11 @@ export function PracticeModeSwitch({
 
  const items: SegmentedControlItem<PracticeMode>[] = useMemo(
   () => [
+   {
+    key: practiceModeSchema.enum.echo,
+    label: t("dictationMode.tabEcho"),
+    disabled: !canUseEcho,
+   },
    {
     key: practiceModeSchema.enum.shadowing,
     label: t("dictationMode.tabShadowing"),
@@ -36,20 +47,18 @@ export function PracticeModeSwitch({
     disabled: !canUseDictation,
    },
   ],
-  [canUseDictation, t],
+  [canUseDictation, canUseEcho, t],
  );
 
  const handleChange = (nextMode: PracticeMode) => {
   if (nextMode === value) return;
   if (nextMode === practiceModeSchema.enum.dictation && !canUseDictation) return;
+  if (nextMode === practiceModeSchema.enum.echo && !canUseEcho) return;
   onBeforeChange(nextMode);
 
   const url = new URL(window.location.href);
-  if (nextMode === practiceModeSchema.enum.dictation) {
-   url.searchParams.set("mode", practiceModeSchema.enum.dictation);
-  } else {
-   url.searchParams.delete("mode");
-  }
+  if (nextMode === DEFAULT_PRACTICE_MODE) url.searchParams.delete("mode");
+  else url.searchParams.set("mode", nextMode);
   window.history.replaceState(null, "", url);
  };
 

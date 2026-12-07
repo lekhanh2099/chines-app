@@ -108,7 +108,17 @@
   "voiceSettings": "Voice & Audio settings",
   "displayTab": "Display",
   "listeningTab": "Listening",
-  "generalTab": "General"
+  "generalTab": "General",
+  "notifications": {
+   "title": "Notifications",
+   "open": "Open notifications",
+   "openUnread": "Open notifications, {count} new",
+   "markAllRead": "Mark as seen",
+   "emptyTitle": "No notifications yet",
+   "emptyDescription": "When a reading is found, a translation finishes or a video script is ready, the app tells you here.",
+   "running": "Running",
+   "dismiss": "Dismiss this notification"
+  }
  },
  "breadcrumbs": {
   "study": "Learn",

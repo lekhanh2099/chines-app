@@ -12,10 +12,6 @@
   "submit": "开始",
   "invalidUrl": "YouTube 链接无效。请粘贴完整的 YouTube 视频地址（例如 youtu.be/… 或 youtube.com/watch?v=…）。"
  },
- "tooLong": {
-  "title": "视频超过 30 分钟限制",
-  "description": "该视频时长约 {minutes} 分钟，目前仅支持 30 分钟以内的视频，请换一个较短的视频。"
- },
  "controls": {
   "shadow": "跟读录音",
   "stop": "停止",
@@ -85,8 +81,6 @@
   "hiddenMask": "••••••••••••"
  },
  "ai": {
-  "transcribe": "Tạo script bằng Gemini",
-  "description": "Dùng Gemini để chép lời kèm mốc tua, hoặc dán script có sẵn.",
   "transcribing": "Đang chép lời…",
   "generated": "Script Gemini",
   "translate": "Dịch tiếng Việt",
@@ -95,7 +89,6 @@
   "missingKey": "Thêm hoặc bật key Google Gemini trong Cài đặt → AI & API để sử dụng.",
   "unreadableKey": "Máy chủ không đọc được key Gemini đã lưu. Hãy kiểm tra cấu hình mã hóa của môi trường này.",
   "quota": "Gemini đã hết hạn mức. Hãy thử lại khi quota được cấp lại.",
-  "tooLong": "Tạo script hỗ trợ video tối đa 30 phút.",
   "failed": "Gemini chưa trả được kết quả đầy đủ. Hãy thử lại."
  },
  "progress": {
@@ -111,18 +104,17 @@
   "openSample": "Mở bài mẫu"
  },
  "noScript": {
-  "title": "该视频暂无中文字幕",
-  "fetchErrorTitle": "暂时无法自动获取字幕",
-  "noCaptionsDescription": "你仍可在左侧播放视频，并手动粘贴文稿进行跟读练习。",
-  "blockedDescription": "YouTube 暂时拒绝了服务器的字幕请求。你可以重试或手动粘贴文稿。",
-  "fetchFailedDescription": "暂时无法连接 YouTube 或解析字幕。你可以重试或手动粘贴文稿。",
-  "availableLanguages": "该视频仅提供以下字幕：{languages}。",
-  "pasteScript": "粘贴文稿",
+  "pasteScript": "粘贴文本",
   "retry": "重试",
-  "tryAnotherVideo": "换一个视频",
   "guideTitle": "如何从 YouTube 复制文稿",
   "guideSteps": "在 YouTube 上：展开视频简介 → … 更多 → 显示文稿 → 复制后粘贴到这里。",
-  "chatbotWarning": "请勿仅凭链接让聊天机器人生成文稿，它可能会编造内容。请仅使用真正听写音频的工具。"
+  "transcribingTitle": "YouTube 没有字幕，应用正在请 Gemini 听写",
+  "transcribingDescription": "使用你的 Gemini 密钥自动运行，通常约一分钟。等待时可以先看视频。",
+  "failedTitle": "暂时无法听写这个视频",
+  "longVideoNote": "视频超过 30 分钟：Gemini 只听写前 30 分钟。YouTube 字幕不限时长。",
+  "openKeySettings": "打开密钥设置",
+  "retryCaptions": "重新获取 YouTube 字幕",
+  "loadingCaptions": "正在从 YouTube 获取字幕"
  },
  "manualDialog": {
   "title": "手动粘贴文稿",
@@ -137,7 +129,7 @@
  },
  "dictationMode": {
   "switchAria": "练习模式",
-  "tabShadowing": "跟读",
+  "tabShadowing": "同步跟读",
   "tabDictation": "听写",
   "untimedDisabledHint": "听写需要带时间戳的文稿才能逐句播放。",
   "sentenceCounter": "第 {current} / {total} 句",
@@ -151,6 +143,107 @@
   "retry": "重做",
   "resultLabel": "逐字对比",
   "answerLabel": "正确答案：",
-  "lastSentenceSummary": "已到最后一句 · 共完成 {attempted} / {total} 句 · 平均正确 {average}%。"
+  "lastSentenceSummary": "已到最后一句 · 共完成 {attempted} / {total} 句 · 平均正确 {average}%。",
+  "tabEcho": "听后复述"
+ },
+ "echo": {
+  "position": "第 {current} / {total} 句 · 已练 {rated} 句",
+  "speedReal": "1× 原速",
+  "showPinyin": "拼音",
+  "showMeaning": "释义",
+  "hideText": "隐藏文字",
+  "textHidden": "文字已隐藏。听完后凭记忆复述。",
+  "seconds": "{value} 秒",
+  "steps": {
+   "listen": "{number}. 听视频",
+   "speak": "{number}. 复述",
+   "compare": "{number}. 对比听",
+   "rate": "{number}. 自评"
+  },
+  "videoTrack": "视频",
+  "learnerTrack": "你",
+  "listenSentence": "播放视频中的这一句",
+  "pauseVideo": "暂停视频",
+  "playTake": "播放你的录音",
+  "stopTake": "停止播放录音",
+  "untimedTrack": "粘贴的文本没有时间点",
+  "noTakeYet": "听完后按 R 录下你的声音",
+  "micDenied": "浏览器尚未允许使用麦克风，暂时无法录音。",
+  "allowMic": "允许麦克风",
+  "micOptional": "没有麦克风也可以听、循环和自评，只有录音和对比不可用。",
+  "recordingHint": "录音时视频暂停。录音会在句子时长的两倍后自动停止。",
+  "pace": {
+   "matched": "第 {attempt} 次录音。你的语速和视频接近。",
+   "slower": "第 {attempt} 次录音。你比视频慢 {difference}。",
+   "faster": "第 {attempt} 次录音。你比视频快 {difference}。"
+  },
+  "takeReady": "第 {attempt} 次录音。",
+  "untimedHint": "视频不会按句自动停止：按空格键播放。录音、回放和自评照常使用。",
+  "compare": "A/B 对比",
+  "record": "录音",
+  "recordAgain": "重录",
+  "stopRecording": "停止录音",
+  "loop": "循环本句",
+  "rateAria": "给这一句自评",
+  "ratings": {
+   "again": "未达标",
+   "ok": "还行",
+   "good": "好，下一句"
+  },
+  "hints": {
+   "listen": "播放本句",
+   "record": "录音，再按一次停止",
+   "compare": "先视频后你",
+   "navigate": "换句"
+  }
+ },
+ "notifications": {
+  "transcribingTitle": "正在用 Gemini 转写",
+  "translatingTitle": "正在翻译台词",
+  "runningDetail": "完成后会在这里通知",
+  "scriptReadyTitle": "视频台词已准备好",
+  "untranslatedDetail": "{count} 句，尚未翻译",
+  "translatedDetail": "{count} 句，已翻译成越南语",
+  "transcriptionFailedTitle": "Gemini 转写失败",
+  "translationFailedTitle": "台词翻译失败",
+  "open": "打开跟读",
+  "openVideo": "打开视频"
+ },
+ "chase": {
+  "range": "片段：第 {first} 到 {last} 句 · {seconds} 秒",
+  "noRange": "还没有可跟读的片段",
+  "lengthAria": "跟读片段长度",
+  "lengthSentences": "{count} 句",
+  "lengthAll": "到视频结束",
+  "hint": "视频从选中的句子连续播放，麦克风录下整个片段，并在片段结尾自动停止。",
+  "ratePrompt": "给整个片段打分",
+  "ratings": {
+   "again": "未达标",
+   "ok": "还可以",
+   "good": "很好，下一段"
+  }
+ },
+ "freePractice": {
+  "markStart": "标记起点",
+  "markEnd": "标记终点",
+  "startAt": "起点 {time}",
+  "endAt": "终点 {time}",
+  "loop": "循环片段",
+  "clear": "清除标记",
+  "hint": "自由练习：看视频时标记起点和终点，就能循环或跟读这一段。",
+  "rangeReady": "片段长 {seconds} 秒。开始跟读会只播放这一段，然后自动停止。",
+  "rangeInvalid": "终点必须在起点之后。"
+ },
+ "summary": {
+  "title": "完成 {count} 句",
+  "good": "很好",
+  "ok": "还可以",
+  "again": "未达标",
+  "speakingRate": "视频语速为每分钟 {rate} 字。",
+  "slower": "你平均每句比视频慢 {difference} 秒。",
+  "faster": "你平均每句比视频快 {difference} 秒。",
+  "reviewAgain": "重练 {count} 句未达标的",
+  "reviewOk": "重练 {count} 句还可以的",
+  "otherVideo": "换一个视频"
  }
 }

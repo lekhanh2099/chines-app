@@ -34,6 +34,7 @@ import {
  AppHeaderBreadcrumbSeparator,
 } from "./app-header-breadcrumb";
 import { FocusModeRouteGuard } from "../navigation/FocusModeRouteGuard";
+import { NotificationBell } from "./NotificationBell";
 import { ProfileSettingsMenu } from "./ProfileSettingsMenu";
 
 type BreadcrumbMessageKey =
@@ -243,6 +244,7 @@ function HeaderUtilityArea({
 
    {focusModeEnabled ? <FocusModePill /> : null}
    <ConnectionStatus />
+   <NotificationBell />
 
    {actions}
 

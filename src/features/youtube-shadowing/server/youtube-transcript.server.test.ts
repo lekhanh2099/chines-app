@@ -155,29 +155,18 @@ describe("fetchYoutubeTranscript", () => {
   expect(fetchMock).toHaveBeenCalledTimes(1);
  });
 
- it("returns too-long at 1801s and allows exactly 1800s", async () => {
+ it("looks for captions on a video longer than the automatic transcription limit", async () => {
   fetchMock.mockResolvedValueOnce(
    jsonResponse({
     playabilityStatus: { status: "OK" },
-    videoDetails: { title: "Long Video", lengthSeconds: "1801" },
+    videoDetails: { title: "Long Video", lengthSeconds: "3454" },
    }),
   );
 
-  const tooLong = await fetchYoutubeTranscript("MP7pMT6gUgA");
-  expect(tooLong.outcome).toBe("too-long");
-  expect(tooLong.lengthSeconds).toBe(1801);
-  expect(tooLong.segments).toEqual([]);
-
-  fetchMock.mockResolvedValueOnce(
-   jsonResponse({
-    playabilityStatus: { status: "OK" },
-    videoDetails: { title: "Boundary Video", lengthSeconds: "1800" },
-   }),
-  );
-
-  const exactLimit = await fetchYoutubeTranscript("n2hOvvaOI14");
-  expect(exactLimit.outcome).toBe("no-captions");
-  expect(exactLimit.lengthSeconds).toBe(1800);
+  const longVideo = await fetchYoutubeTranscript("MP7pMT6gUgA");
+  expect(longVideo.outcome).toBe("no-captions");
+  expect(longVideo.lengthSeconds).toBe(3454);
+  expect(longVideo.segments).toEqual([]);
  });
 
  it("throws YOUTUBE_BLOCKED when playabilityStatus is not OK or HTTP is 403/429", async () => {
