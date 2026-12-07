@@ -26,7 +26,6 @@ import {
  SegmentedControl,
  type SegmentedControlItem,
 } from "@/components/ui/forms/segmented-control";
-import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
 
 import type { ShadowingRecordingItem } from "../hooks/useShadowingSession";
@@ -180,9 +179,9 @@ export function ShadowingPlayerPanel({
  modeSwitchSlot?: ReactNode;
  dictationSlot?: ReactNode;
  isDictationMode?: boolean;
- /** Shown beside the video on wide screens: the sentence being practised. */
+ /** Shown beside the video on wide screens: the sentence being practised or playing. */
  sentenceSlot?: ReactNode;
- /** Replaces the speak-along controls and the recordings list. */
+ /** Shown under the video in place of the speak-along controls and the recordings list. */
  practiceSlot?: ReactNode;
  /** Speak-along only: which stretch of the video the next recording covers. */
  rangeSlot?: ReactNode;
@@ -232,182 +231,168 @@ export function ShadowingPlayerPanel({
 
  const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
 
- return (
-  <Card
-   variant="section"
-   padding="sm"
+ const video = (
+  <div
    className={
     isDictationMode
-     ? "grid min-h-0 min-w-0 content-start gap-2 overflow-y-auto scrollbar-soft lg:h-full lg:gap-3"
-     : "grid min-w-0 gap-2 lg:h-full lg:min-h-0 lg:content-start lg:gap-3 lg:overflow-y-auto lg:scrollbar-soft"
+     ? "flex w-full justify-center overflow-hidden rounded-xl bg-bg-subtle lg:block"
+     : "aspect-video w-full self-start overflow-hidden rounded-xl bg-bg-subtle"
    }
   >
    <div
     className={
-     sentenceSlot
-      ? "grid min-w-0 gap-3 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start"
-      : "grid min-w-0 gap-3"
+     isDictationMode ? "aspect-video h-36 max-w-full sm:h-auto sm:w-full lg:w-full" : "size-full"
     }
    >
-    <div
-     className={
-      isDictationMode
-       ? "flex w-full justify-center overflow-hidden rounded-lg bg-bg-subtle"
-       : "aspect-video w-full overflow-hidden rounded-lg bg-bg-subtle sm:max-h-72 lg:max-h-none"
-     }
-    >
-     <div
-      className={isDictationMode ? "aspect-video h-36 max-w-full sm:h-auto sm:w-full" : "size-full"}
-     >
-      {hasPlayerError ? (
-       <div className="flex size-full flex-col items-center justify-center gap-3 p-4 text-center">
-        <Typography as="p" variant="bodySmall" tone="danger" role="alert">
-         {playerErrorText}
-        </Typography>
-        <Button type="button" variant="outline" size={buttonSize} asChild>
-         <a href={watchUrl} target="_blank" rel="noreferrer">
-          <ExternalLink data-icon="inline-start" aria-hidden="true" />
-          {t("playerErrors.openOnYoutube")}
-         </a>
-        </Button>
-       </div>
-      ) : (
-       <div ref={playerContainerRef} className="size-full" />
-      )}
+    {hasPlayerError ? (
+     <div className="flex size-full flex-col items-center justify-center gap-3 p-4 text-center">
+      <Typography as="p" variant="bodySmall" tone="danger" role="alert">
+       {playerErrorText}
+      </Typography>
+      <Button type="button" variant="outline" size={buttonSize} asChild>
+       <a href={watchUrl} target="_blank" rel="noreferrer">
+        <ExternalLink data-icon="inline-start" aria-hidden="true" />
+        {t("playerErrors.openOnYoutube")}
+       </a>
+      </Button>
      </div>
-    </div>
+    ) : (
+     <div ref={playerContainerRef} className="size-full" />
+    )}
+   </div>
+  </div>
+ );
 
-    {sentenceSlot}
+ const speakAlongControls = (
+  <div className="grid min-w-0 content-start gap-2">
+   <div className="flex min-w-0 flex-wrap items-center gap-2">
+    {isShadowing || isRecording ? (
+     <Button
+      type="button"
+      variant="destructive"
+      size={buttonSize}
+      aria-pressed="true"
+      onClick={() => {
+       setPlayingLatestId("");
+       onStopShadowing();
+      }}
+     >
+      <Square data-icon="inline-start" aria-hidden="true" />
+      {t("controls.stop")}
+     </Button>
+    ) : (
+     <Button
+      type="button"
+      variant="default"
+      size={buttonSize}
+      aria-pressed="false"
+      disabled={hasPlayerError || !isRecorderSupported || isRequestingMic}
+      onClick={() => {
+       setPlayingLatestId("");
+       onStartShadowing();
+      }}
+     >
+      <Mic data-icon="inline-start" aria-hidden="true" />
+      {isRequestingMic ? t("controls.requestingMic") : t("controls.shadow")}
+     </Button>
+    )}
 
-    <div className={sentenceSlot ? "grid min-w-0 gap-2 lg:col-span-2" : "grid min-w-0 gap-2"}>
-     {modeSwitchSlot}
-     {practiceSlot ? (
-      practiceSlot
-     ) : isDictationMode && dictationSlot ? (
-      dictationSlot
-     ) : (
-      <>
-       <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-         {isShadowing || isRecording ? (
-          <Button
-           type="button"
-           variant="destructive"
-           size={buttonSize}
-           aria-pressed="true"
-           className="flex-1 lg:flex-none"
-           onClick={() => {
-            setPlayingLatestId("");
-            onStopShadowing();
-           }}
-          >
-           <Square data-icon="inline-start" aria-hidden="true" />
-           {t("controls.stop")}
-          </Button>
-         ) : (
-          <Button
-           type="button"
-           variant="default"
-           size={buttonSize}
-           aria-pressed="false"
-           disabled={hasPlayerError || !isRecorderSupported || isRequestingMic}
-           className="flex-1 lg:flex-none"
-           onClick={() => {
-            setPlayingLatestId("");
-            onStartShadowing();
-           }}
-          >
-           <Mic data-icon="inline-start" aria-hidden="true" />
-           {isRequestingMic ? t("controls.requestingMic") : t("controls.shadow")}
-          </Button>
-         )}
+    <Button
+     type="button"
+     variant="outline"
+     size={iconButtonSize}
+     disabled={!canNavigateTimed || hasPlayerError}
+     aria-label={t("controls.replaySentence")}
+     title={t("controls.replaySentence")}
+     onClick={onReplaySentence}
+    >
+     <RotateCcw aria-hidden="true" />
+    </Button>
 
-         <Button
-          type="button"
-          variant="outline"
-          size={iconButtonSize}
-          disabled={!canNavigateTimed || hasPlayerError}
-          aria-label={t("controls.replaySentence")}
-          title={t("controls.replaySentence")}
-          onClick={onReplaySentence}
-         >
-          <RotateCcw aria-hidden="true" />
-         </Button>
+    <Button
+     type="button"
+     variant={loopEnabled ? "active" : "outline"}
+     size={iconButtonSize}
+     disabled={!canNavigateTimed || hasPlayerError}
+     aria-pressed={loopEnabled}
+     aria-label={t("controls.loopSentence")}
+     title={t("controls.loopSentence")}
+     onClick={onToggleLoop}
+    >
+     <Repeat aria-hidden="true" />
+    </Button>
 
-         <Button
-          type="button"
-          variant={loopEnabled ? "active" : "outline"}
-          size={iconButtonSize}
-          disabled={!canNavigateTimed || hasPlayerError}
-          aria-pressed={loopEnabled}
-          aria-label={t("controls.loopSentence")}
-          title={t("controls.loopSentence")}
-          onClick={onToggleLoop}
-         >
-          <Repeat aria-hidden="true" />
-         </Button>
-        </div>
+    <Button
+     type="button"
+     variant="outline"
+     size={buttonSize}
+     disabled={recordings.length === 0}
+     className="lg:hidden"
+     onClick={onOpenRecordingsDialog}
+    >
+     <Volume2 data-icon="inline-start" aria-hidden="true" />
+     {t("controls.recordingsButton", { count: recordings.length })}
+    </Button>
 
-        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-         <Button
-          type="button"
-          variant="outline"
-          size={buttonSize}
-          disabled={recordings.length === 0}
-          className="lg:hidden"
-          onClick={onOpenRecordingsDialog}
-         >
-          <Volume2 data-icon="inline-start" aria-hidden="true" />
-          {t("controls.recordingsButton", { count: recordings.length })}
-         </Button>
-
-         <div className="min-w-0">
-          <SegmentedControl
-           value={playbackRate}
-           items={speedItems}
-           density={segmentedDensity}
-           layout="wrap"
-           aria-label={t("controls.speedAria")}
-           onChange={onPlaybackRateChange}
-          />
-         </div>
-        </div>
-       </div>
-
-       {rangeSlot}
-
-       <ShadowingStatusLine
-        isRecording={isRecording}
-        recordingDurationSeconds={recordingDurationSeconds}
-        showLatestBanner={showLatestBanner}
-        latestRecording={latestRecording}
-        isPlayingLatest={isPlayingLatest}
-        needsTapToPlay={needsTapToPlay}
-        recorderErrorCode={recorderErrorCode}
-        buttonSize={buttonSize}
-        onTogglePlayLatest={() => {
-         if (!latestRecording) return;
-         setPlayingLatestId((current) =>
-          current === latestRecording.id ? "" : latestRecording.id,
-         );
-        }}
-       />
-
-       <Typography
-        as="p"
-        variant="caption"
-        tone="muted"
-        className="hidden items-center gap-2 lg:flex"
-       >
-        <Headphones aria-hidden="true" className="size-4 shrink-0" />
-        <span>{t("hints.headphones")}</span>
-       </Typography>
-      </>
-     )}
-    </div>
+    {sentenceSlot ? null : (
+     <div className="min-w-0">
+      <SegmentedControl
+       value={playbackRate}
+       items={speedItems}
+       density={segmentedDensity}
+       layout="wrap"
+       aria-label={t("controls.speedAria")}
+       onChange={onPlaybackRateChange}
+      />
+     </div>
+    )}
    </div>
 
-   {!isDictationMode && !practiceSlot && isDesktop ? (
+   {rangeSlot}
+
+   <ShadowingStatusLine
+    isRecording={isRecording}
+    recordingDurationSeconds={recordingDurationSeconds}
+    showLatestBanner={showLatestBanner}
+    latestRecording={latestRecording}
+    isPlayingLatest={isPlayingLatest}
+    needsTapToPlay={needsTapToPlay}
+    recorderErrorCode={recorderErrorCode}
+    buttonSize={buttonSize}
+    onTogglePlayLatest={() => {
+     if (!latestRecording) return;
+     setPlayingLatestId((current) => (current === latestRecording.id ? "" : latestRecording.id));
+    }}
+   />
+
+   <Typography as="p" variant="caption" tone="muted" className="hidden items-center gap-2 lg:flex">
+    <Headphones aria-hidden="true" className="size-4 shrink-0" />
+    <span>{t("hints.headphones")}</span>
+   </Typography>
+  </div>
+ );
+
+ const usesSpeakAlong = !practiceSlot && !isDictationMode;
+ // Beside the video: the sentence, the dictation form, or the controls while there is no script.
+ const sideContent = isDictationMode
+  ? dictationSlot
+  : (sentenceSlot ?? (usesSpeakAlong ? speakAlongControls : null));
+
+ return (
+  <section
+   aria-label={t("workspace.practiceAria")}
+   className="flex min-w-0 flex-col gap-3.5 px-3 py-3 sm:px-4 lg:min-h-0 lg:overflow-y-auto lg:scrollbar-soft lg:px-7 lg:pt-5 lg:pb-4"
+  >
+   {modeSwitchSlot}
+   <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,480px)_minmax(18rem,1fr)] lg:gap-5">
+    {video}
+    {sideContent}
+   </div>
+
+   {practiceSlot}
+   {usesSpeakAlong && sentenceSlot ? speakAlongControls : null}
+
+   {usesSpeakAlong && isDesktop ? (
     <div className="grid min-w-0 gap-3">
      <Separator />
      <ShadowingRecordings recordings={recordings} onDelete={onDeleteRecording} />
@@ -423,6 +408,6 @@ export function ShadowingPlayerPanel({
      onError={() => setPlayingLatestId("")}
     />
    ) : null}
-  </Card>
+  </section>
  );
 }

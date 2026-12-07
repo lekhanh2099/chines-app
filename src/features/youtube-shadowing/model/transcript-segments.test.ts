@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
  findActiveSegmentIndex,
  mergeShortSegments,
+ estimateWordTimings,
+ isCoarseScript,
  normalizeGeminiTranscriptSegments,
  normalizeTimedTextSegments,
 } from "./transcript-segments";
@@ -170,5 +172,68 @@ describe("normalizeGeminiTranscriptSegments", () => {
    { startMs: 3000, endMs: 5400, text: "第二句" },
    { startMs: 5400, endMs: 10000, text: "第三句" },
   ]);
+ });
+});
+
+describe("sentence-sized Gemini cues", () => {
+ it("cuts a paragraph-long cue at sentence ends and shares its time by spoken characters", () => {
+  const result = normalizeGeminiTranscriptSegments(
+   [
+    {
+     startMs: 0,
+     endMs: 12_000,
+     text: "专家认为，人工智能不会取代老师。课堂上，讨论和思考变得更加重要。",
+    },
+   ],
+   60_000,
+  );
+
+  expect(result).toEqual([
+   { startMs: 0, endMs: 6000, text: "专家认为，人工智能不会取代老师。" },
+   { startMs: 6000, endMs: 12_000, text: "课堂上，讨论和思考变得更加重要。" },
+  ]);
+ });
+
+ it("cuts unpunctuated text evenly so no cue stays paragraph-long", () => {
+  const text = "这是一段没有任何标点的很长的话".repeat(8);
+  const result = normalizeGeminiTranscriptSegments([{ startMs: 0, endMs: 70_000, text }], 90_000);
+
+  expect(result.length).toBeGreaterThanOrEqual(7);
+  expect(result.map((segment) => segment.text).join("")).toBe(text);
+  expect(result.at(-1)?.endMs).toBe(70_000);
+  expect(isCoarseScript(result)).toBe(false);
+  result.forEach((segment, index) => {
+   expect(segment.startMs).toBe(result[index - 1]?.endMs ?? 0);
+  });
+ });
+
+ it("leaves a sentence of ordinary length alone", () => {
+  const segment = { startMs: 1000, endMs: 5200, text: "专家认为，人工智能不会取代老师。" };
+  expect(normalizeGeminiTranscriptSegments([segment], 60_000)).toEqual([segment]);
+ });
+
+ it("flags scripts saved with paragraph-long cues", () => {
+  expect(isCoarseScript([{ startMs: 0, endMs: 70_300, text: "很长的一段" }])).toBe(true);
+  expect(isCoarseScript([{ startMs: 0, endMs: 9000, text: "一句话" }])).toBe(false);
+ });
+});
+
+describe("estimateWordTimings", () => {
+ it("spreads the cue over its words and skips punctuation", () => {
+  const segment = { startMs: 1000, endMs: 5000, text: "专家认为，人工智能。" };
+  const timings = estimateWordTimings(segment);
+
+  expect(timings.at(0)?.startMs).toBe(1000);
+  expect(timings.at(-1)?.endMs).toBe(5000);
+  expect(timings.map((word) => segment.text.slice(word.startIndex, word.endIndex)).join("")).toBe(
+   "专家认为人工智能",
+  );
+  timings.forEach((word, index) => {
+   expect(word.startMs).toBe(timings[index - 1]?.endMs ?? 1000);
+  });
+ });
+
+ it("returns nothing for a cue without a duration", () => {
+  expect(estimateWordTimings({ startMs: 0, endMs: 0, text: "你好" })).toEqual([]);
  });
 });

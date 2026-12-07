@@ -67,25 +67,21 @@
  },
  "script": {
   "displayModeAria": "文稿显示模式",
-  "modeHanzi": "汉字",
-  "modePinyin": "+ 拼音",
-  "modeHidden": "隐藏",
-  "segmentCount": "{count} 句",
-  "youtubeBadge": "Phụ đề YouTube",
-  "manualBadge": "手动粘贴",
   "pasteAnother": "粘贴其他文稿",
   "untimedBanner": "当前文稿无时间戳，可使用右侧按钮手动切换句子。",
   "previousSentence": "上一句",
   "nextSentence": "下一句",
   "listAria": "字幕文稿列表",
-  "hiddenMask": "••••••••••••"
+  "hiddenMask": "••••••••••••",
+  "summary": "{count} 句 · {source}",
+  "ratedCount": "已练 {count} 句",
+  "manualSource": "手动粘贴",
+  "geminiSource": "Gemini 转写",
+  "youtubeSource": "YouTube 字幕"
  },
  "ai": {
   "transcribing": "Đang chép lời…",
-  "generated": "Script Gemini",
-  "translate": "Dịch tiếng Việt",
   "translating": "Đang dịch…",
-  "hideTranslation": "Ẩn bản dịch",
   "missingKey": "Thêm hoặc bật key Google Gemini trong Cài đặt → AI & API để sử dụng.",
   "unreadableKey": "Máy chủ không đọc được key Gemini đã lưu. Hãy kiểm tra cấu hình mã hóa của môi trường này.",
   "invalidKey": "Google Gemini 密钥无效或被拒绝，请在设置 → AI & API 中检查。",
@@ -98,7 +94,6 @@
   "save": "Lưu tiến độ",
   "saved": "Đã lưu trên thiết bị này",
   "saveFailed": "Chưa lưu được trên thiết bị này",
-  "position": "Câu {current}/{total}",
   "resume": "Tiếp tục ở {time}",
   "sampleTitle": "CCTV · 智能时代 未来已来",
   "sampleDescription": "AI, robot và nhà thông minh trong đời sống",
@@ -132,7 +127,6 @@
   "switchAria": "练习模式",
   "tabShadowing": "同步跟读",
   "tabDictation": "听写",
-  "untimedDisabledHint": "听写需要带时间戳的文稿才能逐句播放。",
   "sentenceCounter": "第 {current} / {total} 句",
   "sessionSummary": "已做 {attempted} 句 · 平均正确 {average}%",
   "listenSentence": "听这一句",
@@ -145,10 +139,10 @@
   "resultLabel": "逐字对比",
   "answerLabel": "正确答案：",
   "lastSentenceSummary": "已到最后一句 · 共完成 {attempted} / {total} 句 · 平均正确 {average}%。",
-  "tabEcho": "听后复述"
+  "tabEcho": "听后复述",
+  "tabInterpretingSoon": "交替传译 · 即将推出"
  },
  "echo": {
-  "position": "第 {current} / {total} 句 · 已练 {rated} 句",
   "speedReal": "1× 原速",
   "showPinyin": "拼音",
   "showMeaning": "释义",
@@ -246,5 +240,12 @@
   "reviewAgain": "重练 {count} 句未达标的",
   "reviewOk": "重练 {count} 句还可以的",
   "otherVideo": "换一个视频"
+ },
+ "workspace": {
+  "practiceAria": "正在练习的句子",
+  "subtitlesAria": "字幕",
+  "breadcrumbAria": "在技能练习中的位置",
+  "moreActions": "更多操作",
+  "transcribeAgain": "用 Gemini 重新转写"
  }
 }

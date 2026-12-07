@@ -8,7 +8,6 @@ import { AppLoading } from "@/components/ui/feedback/app-loading";
 import type { useChasePractice } from "../hooks/useChasePractice";
 import type { useEchoSession } from "../hooks/useEchoSession";
 import type { useVideoDictation } from "../hooks/useVideoDictation";
-import type { YoutubePlayerController } from "../hooks/useYoutubePlayer";
 import type { useShadowingSupport } from "../hooks/useYoutubeTranscript";
 import { measureSpeakingRate } from "../model/practice-review";
 import type { TranscriptSegment } from "../model/youtube-transcript.schemas";
@@ -17,7 +16,7 @@ import { EchoSummaryCard } from "./EchoSummaryCard";
 import { ChaseRangeControls, MarkedRangeControls } from "./PracticeRangeControls";
 import { ShadowingNoScriptPanel } from "./ShadowingNoScriptPanel";
 import type { PlaybackRateKey } from "./ShadowingPlayerPanel";
-import { ShadowingScriptList, type ScriptDisplayMode } from "./ShadowingScriptList";
+import { ShadowingSubtitleList } from "./ShadowingSubtitleList";
 import { VideoDictationPanel } from "./VideoDictationPanel";
 
 export function DictationSlot({
@@ -90,7 +89,6 @@ export function EchoPracticeSlot({
   <EchoPracticeControls
    echo={echo}
    segment={echo.currentSegment}
-   sentenceCount={segments.length}
    isTimed={isTimed}
    isVideoPlaying={isVideoPlaying}
    currentRating={practice.ratings[String(echo.currentIndex)]}
@@ -171,58 +169,52 @@ function ShadowingScriptFallback({
  );
 }
 
-/** The right-hand column: the script once there is one, otherwise how it is being fetched. */
-export function ShadowingScriptColumn({
+/** The right-hand column: the subtitles once there are some, otherwise how they are fetched. */
+export function ShadowingSubtitleColumn({
  support,
- player,
  activeIndex,
- displayMode,
- isDictationMode,
+ isTextHidden,
+ ratings,
+ ratedCount,
  dictationScores,
  isTranscriptPending,
  isLongVideo,
- onDisplayModeChange,
  onSelectSegment,
  onOpenManualDialog,
  onStepManual,
  onRetryTranscript,
 }: {
  support: ReturnType<typeof useShadowingSupport>;
- player: YoutubePlayerController;
  activeIndex: number;
- displayMode: ScriptDisplayMode;
- isDictationMode: boolean;
- dictationScores: ComponentProps<typeof ShadowingScriptList>["dictationScores"];
+ isTextHidden: boolean;
+ ratings: ComponentProps<typeof ShadowingSubtitleList>["ratings"];
+ ratedCount: number;
+ dictationScores: number[];
  isTranscriptPending: boolean;
  isLongVideo: boolean;
- onDisplayModeChange: (mode: ScriptDisplayMode) => void;
  onSelectSegment: (index: number) => void;
  onOpenManualDialog: () => void;
  onStepManual: (delta: number) => void;
  onRetryTranscript: () => void;
 }) {
+ const t = useTranslations("YoutubeShadowing");
  return (
-  <div className="min-w-0 lg:h-full lg:min-h-0 lg:overflow-hidden">
+  <aside
+   aria-label={t("workspace.subtitlesAria")}
+   className="flex min-w-0 flex-col border-t border-border-subtle px-3 py-4 lg:min-h-0 lg:overflow-hidden lg:border-t-0 lg:border-l"
+  >
    {support.effectiveSegments.length > 0 ? (
-    <ShadowingScriptList
+    <ShadowingSubtitleList
      segments={support.effectiveSegments}
      isTimed={support.isTimed}
      source={support.source}
      activeIndex={activeIndex}
-     isPlaying={player.isPlaying}
-     getCurrentMs={player.getCurrentMs}
-     subscribeTime={player.subscribeTime}
-     displayMode={displayMode}
-     isDictationMode={isDictationMode}
+     isTextHidden={isTextHidden}
+     ratings={ratings}
+     ratedCount={ratedCount}
      dictationScores={dictationScores}
-     translations={support.translationVisible ? support.translations : []}
-     translationPending={support.translationPending}
-     translationError={support.translationError}
-     translationVisible={support.translationVisible}
-     onToggleTranslation={support.toggleTranslation}
-     onDisplayModeChange={onDisplayModeChange}
+     statusText={support.transcriptionPending ? t("ai.transcribing") : ""}
      onSelectSegment={onSelectSegment}
-     onOpenManualDialog={onOpenManualDialog}
      onStepManual={onStepManual}
     />
    ) : (
@@ -234,6 +226,6 @@ export function ShadowingScriptColumn({
      onRetry={onRetryTranscript}
     />
    )}
-  </div>
+  </aside>
  );
 }

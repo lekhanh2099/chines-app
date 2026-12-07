@@ -67,25 +67,21 @@
  },
  "script": {
   "displayModeAria": "Chế độ hiển thị script",
-  "modeHanzi": "Chữ Hán",
-  "modePinyin": "+ Pinyin",
-  "modeHidden": "Ẩn",
-  "segmentCount": "{count} câu",
-  "youtubeBadge": "Phụ đề YouTube",
-  "manualBadge": "Dán tay",
   "pasteAnother": "Dán script khác",
   "untimedBanner": "Script không có mốc thời gian — dùng nút bên phải để đánh dấu câu đang đọc.",
   "previousSentence": "Câu trước",
   "nextSentence": "Câu sau",
   "listAria": "Danh sách câu phụ đề",
-  "hiddenMask": "••••••••••••"
+  "hiddenMask": "••••••••••••",
+  "summary": "{count} câu · {source}",
+  "ratedCount": "{count} câu đã luyện",
+  "manualSource": "lời dán tay",
+  "geminiSource": "lời Gemini chép",
+  "youtubeSource": "phụ đề YouTube"
  },
  "ai": {
   "transcribing": "Đang chép lời…",
-  "generated": "Script Gemini",
-  "translate": "Dịch tiếng Việt",
   "translating": "Đang dịch…",
-  "hideTranslation": "Ẩn bản dịch",
   "missingKey": "Thêm hoặc bật key Google Gemini trong Cài đặt → AI & API để sử dụng.",
   "unreadableKey": "Máy chủ không đọc được key Gemini đã lưu. Hãy kiểm tra cấu hình mã hóa của môi trường này.",
   "invalidKey": "Key Google Gemini không hợp lệ hoặc bị từ chối quyền. Hãy kiểm tra lại trong Cài đặt → AI & API.",
@@ -98,7 +94,6 @@
   "save": "Lưu tiến độ",
   "saved": "Đã lưu trên thiết bị này",
   "saveFailed": "Chưa lưu được trên thiết bị này",
-  "position": "Câu {current}/{total}",
   "resume": "Tiếp tục ở {time}",
   "sampleTitle": "CCTV · 智能时代 未来已来",
   "sampleDescription": "AI, robot và nhà thông minh trong đời sống",
@@ -132,7 +127,6 @@
   "switchAria": "Chế độ luyện tập",
   "tabShadowing": "Nói đuổi",
   "tabDictation": "Chép chính tả",
-  "untimedDisabledHint": "Chép chính tả cần script có mốc thời gian để phát từng câu.",
   "sentenceCounter": "Câu {current} / {total}",
   "sessionSummary": "Đã làm {attempted} · Đúng TB {average}%",
   "listenSentence": "Nghe câu",
@@ -145,10 +139,10 @@
   "resultLabel": "Kết quả so chữ",
   "answerLabel": "Đáp án:",
   "lastSentenceSummary": "Đã tới câu cuối · Hoàn thành {attempted} / {total} câu · Đúng TB {average}%.",
-  "tabEcho": "Nghe rồi lặp lại"
+  "tabEcho": "Nghe rồi lặp lại",
+  "tabInterpretingSoon": "Dịch nối tiếp · sắp có"
  },
  "echo": {
-  "position": "Câu {current} / {total} · {rated} câu đã luyện",
   "speedReal": "1× thật",
   "showPinyin": "Pinyin",
   "showMeaning": "Nghĩa",
@@ -246,5 +240,12 @@
   "reviewAgain": "Luyện lại {count} câu chưa đạt",
   "reviewOk": "Luyện lại {count} câu tạm ổn",
   "otherVideo": "Video khác"
+ },
+ "workspace": {
+  "practiceAria": "Câu đang luyện",
+  "subtitlesAria": "Phụ đề",
+  "breadcrumbAria": "Vị trí trong Luyện kỹ năng",
+  "moreActions": "Thao tác khác",
+  "transcribeAgain": "Chép lại lời bằng Gemini"
  }
 }

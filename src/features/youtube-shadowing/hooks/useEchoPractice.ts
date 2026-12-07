@@ -178,6 +178,15 @@ export function useEchoPractice({
   [pauseVideo, segments.length, settle],
  );
 
+ /** Moves to the sentence the video has reached, without touching the video. */
+ const follow = useCallback(
+  (index: number) => {
+   if (recorder.isRecording || recorder.isRequesting) return;
+   setRequestedIndex(clampSentenceIndex(index, segments.length));
+  },
+  [recorder.isRecording, recorder.isRequesting, segments.length],
+ );
+
  const listen = useCallback(() => {
   if (!currentSegment) return;
   clearStopTimer();
@@ -301,6 +310,7 @@ export function useEchoPractice({
   recordingSeconds: recorder.durationSeconds,
   recorderError: recorder.error,
   goTo,
+  follow,
   settle,
   next: () => goTo(currentIndex + 1),
   previous: () => goTo(currentIndex - 1),

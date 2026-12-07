@@ -174,7 +174,121 @@ export function normalizeGeminiTranscriptSegments(
   if (normalized.length >= MAX_TRANSCRIPT_SEGMENTS) break;
  }
 
- return normalized;
+ return normalized.flatMap(splitLongSegment).slice(0, MAX_TRANSCRIPT_SEGMENTS);
+}
+
+// A sentence to repeat after the video: about one breath. Longer cues are cut down to this.
+const SENTENCE_TARGET_CHARACTERS = 28;
+const SENTENCE_TARGET_MS = 10_000;
+/** A saved script with a cue this long was made before cues were cut to sentence length. */
+const COARSE_SEGMENT_MS = 20_000;
+const SENTENCE_END_PATTERN = /[^。！？；!?;…]+[。！？；!?;…]*[”’」』）》】"']*/gu;
+const CLAUSE_END_PATTERN = /[^，、：,:]+[，、：,:]*/gu;
+const SPOKEN_CHARACTER_PATTERN = /[\p{L}\p{N}]/gu;
+
+function countSpokenCharacters(text: string) {
+ return text.match(SPOKEN_CHARACTER_PATTERN)?.length ?? 0;
+}
+
+function cutEvenly(text: string, maxCharacters: number) {
+ const characters = Array.from(text);
+ const partCount = Math.ceil(characters.length / maxCharacters);
+ const partSize = Math.ceil(characters.length / partCount);
+ return Array.from({ length: partCount }, (_, part) =>
+  characters.slice(part * partSize, (part + 1) * partSize).join(""),
+ );
+}
+
+/**
+ * Cuts one over-long cue into sentence-sized ones: at sentence ends, then at commas, then
+ * evenly. Each part gets its share of the cue's time by how many characters are spoken in it.
+ */
+function splitLongSegment(segment: TranscriptSegment): TranscriptSegment[] {
+ const durationMs = segment.endMs - segment.startMs;
+ const spokenTotal = countSpokenCharacters(segment.text);
+ const partCount = Math.max(
+  Math.ceil(spokenTotal / SENTENCE_TARGET_CHARACTERS),
+  Math.ceil(durationMs / SENTENCE_TARGET_MS),
+ );
+ if (partCount <= 1 || spokenTotal < 2) return [segment];
+
+ const budget = Math.ceil(spokenTotal / partCount);
+ const pieces = (segment.text.match(SENTENCE_END_PATTERN) ?? [segment.text])
+  .flatMap((sentence) =>
+   countSpokenCharacters(sentence) > budget
+    ? (sentence.match(CLAUSE_END_PATTERN) ?? [sentence])
+    : [sentence],
+  )
+  .flatMap((clause) =>
+   countSpokenCharacters(clause) > budget ? cutEvenly(clause, budget) : [clause],
+  );
+
+ const texts: string[] = [];
+ let pending = "";
+ for (const piece of pieces) {
+  if (pending && countSpokenCharacters(pending) + countSpokenCharacters(piece) > budget) {
+   texts.push(pending);
+   pending = "";
+  }
+  pending += piece;
+ }
+ if (pending) texts.push(pending);
+
+ const parts: TranscriptSegment[] = [];
+ let spokenBefore = 0;
+ for (const rawText of texts) {
+  const spoken = countSpokenCharacters(rawText);
+  const text = rawText.trim();
+  const startMs = segment.startMs + Math.round((durationMs * spokenBefore) / spokenTotal);
+  spokenBefore += spoken;
+  const endMs = segment.startMs + Math.round((durationMs * spokenBefore) / spokenTotal);
+  const previous = parts.at(-1);
+  // Punctuation on its own, or a part too short to time, stays with the part before it.
+  if (previous && (spoken === 0 || endMs <= startMs)) {
+   previous.text += text;
+   previous.endMs = Math.max(previous.endMs, endMs);
+   continue;
+  }
+  if (text && endMs > startMs) parts.push({ startMs, endMs, text });
+ }
+ return parts.length > 0 ? parts : [segment];
+}
+
+/** True for a script whose cues are paragraphs rather than sentences to repeat. */
+export function isCoarseScript(segments: readonly TranscriptSegment[]) {
+ return segments.some((segment) => segment.endMs - segment.startMs > COARSE_SEGMENT_MS);
+}
+
+const wordSegmenter = new Intl.Segmenter("zh-CN", { granularity: "word" });
+
+/**
+ * Spreads a cue's time over its words by length, for cues that only say when the whole
+ * sentence starts and ends. Close enough to show where the speaker is, not exact.
+ */
+export function estimateWordTimings(
+ segment: TranscriptSegment,
+): NonNullable<TranscriptSegment["wordTimings"]> {
+ const durationMs = segment.endMs - segment.startMs;
+ const spokenTotal = countSpokenCharacters(segment.text);
+ if (durationMs <= 0 || spokenTotal === 0) return [];
+
+ const timings: NonNullable<TranscriptSegment["wordTimings"]> = [];
+ let spokenBefore = 0;
+ for (const word of wordSegmenter.segment(segment.text)) {
+  const spoken = countSpokenCharacters(word.segment);
+  if (spoken === 0) continue;
+  const startMs = segment.startMs + Math.round((durationMs * spokenBefore) / spokenTotal);
+  spokenBefore += spoken;
+  const endMs = segment.startMs + Math.round((durationMs * spokenBefore) / spokenTotal);
+  if (endMs <= startMs) continue;
+  timings.push({
+   startMs,
+   endMs,
+   startIndex: word.index,
+   endIndex: word.index + word.segment.length,
+  });
+ }
+ return timings;
 }
 
 export function findActiveSegmentIndex(segments: TranscriptSegment[], currentMs: number): number {

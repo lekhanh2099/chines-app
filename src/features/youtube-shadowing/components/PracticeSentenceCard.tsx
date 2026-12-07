@@ -6,10 +6,6 @@ import { useTranslations } from "next-intl";
 import { Chip } from "@/components/ui/actions/chip";
 import { Typography } from "@/components/ui/display/typography";
 import {
- SegmentedControl,
- type SegmentedControlItem,
-} from "@/components/ui/forms/segmented-control";
-import {
  HanziText,
  PinyinText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
@@ -17,14 +13,23 @@ import { generateSmartPinyin } from "@/lib/pronunciation/pinyin-engine";
 
 import type { YoutubePlayerController } from "../hooks/useYoutubePlayer";
 import type { useShadowingSupport } from "../hooks/useYoutubeTranscript";
+import { scriptDisplayModeSchema, type ScriptDisplayMode } from "../model/script-display";
+import { estimateWordTimings } from "../model/transcript-segments";
 import type { TranscriptSegment } from "../model/youtube-transcript.schemas";
-import type { PlaybackRateKey } from "./ShadowingPlayerPanel";
-import { scriptDisplayModeSchema, type ScriptDisplayMode } from "./ShadowingScriptList";
+import { playbackRateKeySchema, type PlaybackRateKey } from "./ShadowingPlayerPanel";
 
-export function EchoSentenceCard({
+const SPEED_ORDER = [
+ playbackRateKeySchema.enum["0.5"],
+ playbackRateKeySchema.enum["0.75"],
+ playbackRateKeySchema.enum["1"],
+];
+
+/** The sentence beside the video: text, pinyin, meaning, and the word the speaker is on. */
+export function PracticeSentenceCard({
  sentenceIndex,
  sentenceCount,
  segment,
+ isTimed,
  support,
  displayMode,
  playbackRate,
@@ -36,6 +41,7 @@ export function EchoSentenceCard({
  sentenceIndex: number;
  sentenceCount: number;
  segment: TranscriptSegment;
+ isTimed: boolean;
  support: ReturnType<typeof useShadowingSupport>;
  displayMode: ScriptDisplayMode;
  playbackRate: PlaybackRateKey;
@@ -55,7 +61,11 @@ export function EchoSentenceCard({
   [segment.text, showPinyin],
  );
 
- const wordTimings = isHidden ? undefined : segment.wordTimings;
+ // Captions with per-word marks are exact; other timed scripts get an even spread by length.
+ const wordTimings = useMemo(() => {
+  if (isHidden || !isTimed) return undefined;
+  return segment.wordTimings ?? estimateWordTimings(segment);
+ }, [isHidden, isTimed, segment]);
  const subscribeWord = useCallback(
   (listener: () => void) => (wordTimings ? subscribeTime(listener) : () => undefined),
   [subscribeTime, wordTimings],
@@ -71,19 +81,20 @@ export function EchoSentenceCard({
  );
  const currentWord = wordTimings?.[wordIndex];
 
- const speedItems: SegmentedControlItem<PlaybackRateKey>[] = [
-  { key: "0.5", label: t("controls.speed05") },
-  { key: "0.75", label: t("controls.speed075") },
-  { key: "1", label: t("echo.speedReal") },
- ];
+ const rates = playbackRateKeySchema.enum;
+ const speedLabels: Readonly<Record<PlaybackRateKey, string>> = {
+  [rates["0.5"]]: t("controls.speed05"),
+  [rates["0.75"]]: t("controls.speed075"),
+  [rates["1"]]: t("echo.speedReal"),
+ };
 
  return (
-  <div className="grid min-w-0 content-start gap-3">
-   <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+  <div className="flex min-w-0 flex-col gap-3">
+   <div className="flex min-w-0 shrink-0 flex-wrap items-center justify-between gap-2">
     <Typography as="p" variant="label">
      {t("dictationMode.sentenceCounter", { current: sentenceIndex + 1, total: sentenceCount })}
     </Typography>
-    <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+    <div role="group" aria-label={t("script.displayModeAria")} className="flex gap-1.5">
      <Chip
       size="sm"
       pressed={showPinyin}
@@ -94,11 +105,11 @@ export function EchoSentenceCard({
      <Chip
       size="sm"
       pressed={translationVisible}
-      disabled={translationPending}
+      disabled={translationPending && !translation}
       aria-busy={translationPending}
       onClick={support.toggleTranslation}
      >
-      {translationPending ? t("ai.translating") : t("echo.showMeaning")}
+      {translationPending && !translation ? t("ai.translating") : t("echo.showMeaning")}
      </Chip>
      <Chip
       size="sm"
@@ -110,7 +121,7 @@ export function EchoSentenceCard({
     </div>
    </div>
 
-   <div className="grid min-w-0 gap-2" aria-live="polite">
+   <div className="grid min-w-0 content-start gap-2" aria-live="polite">
     {isHidden ? (
      <Typography as="p" variant="body" tone="muted">
       {t("echo.textHidden")}
@@ -149,18 +160,24 @@ export function EchoSentenceCard({
     ) : null}
    </div>
 
-   <div className="flex min-w-0 flex-wrap items-center gap-2">
-    <Typography as="span" variant="caption" tone="muted">
+   <div
+    role="group"
+    aria-label={t("controls.speedAria")}
+    className="mt-auto flex min-w-0 shrink-0 flex-wrap items-center gap-1.5"
+   >
+    <Typography as="span" variant="bodySmall" tone="muted">
      {t("controls.speedLabel")}
     </Typography>
-    <SegmentedControl
-     value={playbackRate}
-     items={speedItems}
-     density="toolbar"
-     layout="wrap"
-     aria-label={t("controls.speedAria")}
-     onChange={onPlaybackRateChange}
-    />
+    {SPEED_ORDER.map((rate) => (
+     <Chip
+      key={rate}
+      size="sm"
+      pressed={playbackRate === rate}
+      onClick={() => onPlaybackRateChange(rate)}
+     >
+      {speedLabels[rate]}
+     </Chip>
+    ))}
    </div>
   </div>
  );

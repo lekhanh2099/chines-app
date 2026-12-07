@@ -318,7 +318,7 @@ export async function generateShadowingSupport(
         },
         {
          text:
-          "Transcribe the audible Mandarin verbatim for shadowing. Use simplified Chinese and one spoken sentence or short clause per segment. Keep repeats and fillers. Use actual start and end offsets in integer milliseconds, sorted in playback order. Skip silence and music. Do not summarize, translate, or add words.",
+          "Transcribe the audible Mandarin verbatim for sentence-by-sentence shadowing. Use simplified Chinese with normal punctuation (，。？！). Each segment is exactly one spoken sentence of at most about 25 characters and 8 seconds; split a longer sentence at its natural pauses and never put several sentences in one segment. startMs is when the first syllable of the segment is spoken and endMs when its last syllable ends, as integer milliseconds from the start of the video, sorted in playback order. Keep repeats and fillers. Skip silence and music. Do not summarize, translate, or add words.",
         },
        ],
    },

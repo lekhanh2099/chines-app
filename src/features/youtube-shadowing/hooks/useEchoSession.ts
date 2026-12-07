@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { EchoRating } from "../model/echo-practice";
 import { summarizePracticeRatings } from "../model/practice-review";
+import { findActiveSegmentIndex } from "../model/transcript-segments";
 import type { TranscriptSegment } from "../model/youtube-transcript.schemas";
 import { useEchoPractice } from "./useEchoPractice";
 import { usePracticeSession } from "./usePracticeLedger";
@@ -66,6 +67,19 @@ export function useEchoSession({
   onRate: handleEchoRate,
  });
  const goToSentence = echo.goTo;
+
+ // When the learner lets the video run on its own, the sentence on screen keeps up with it.
+ const followSentence = echo.follow;
+ const subscribeTime = player.subscribeTime;
+ const isFreePlayback = playback.isFreePlayback;
+ useEffect(() => {
+  if (!isTimed) return;
+  return subscribeTime((currentMs) => {
+   if (!isFreePlayback()) return;
+   const playingIndex = findActiveSegmentIndex(segments, currentMs);
+   if (playingIndex >= 0) followSentence(playingIndex);
+  });
+ }, [followSentence, isFreePlayback, isTimed, segments, subscribeTime]);
 
  return {
   practice,
