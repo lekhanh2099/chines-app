@@ -6,6 +6,7 @@ import {
  shadowingAiResponseSchema,
  youtubeVideoIdSchema,
 } from "@/features/youtube-shadowing/model/youtube-transcript.schemas";
+import { normalizeGeminiTranscriptSegments } from "@/features/youtube-shadowing/model/transcript-segments";
 import {
  fetchYoutubeTranscript,
  generateShadowingSupport,
@@ -16,6 +17,7 @@ import {
  privateNoStoreJson,
  requireAuthenticatedRoute,
 } from "@/lib/api/authenticated-route";
+import { logger } from "@/lib/logger";
 
 import { loadUserApiKeyInventory } from "@/services/ai/user-api-keys.service";
 import { decodeJson } from "@/lib/schema/storage";
@@ -76,6 +78,9 @@ export async function POST(request: Request) {
 
   const result = await generateShadowingSupport(payload.data, credential.apiKey, request.signal);
   if (result.providerStatus === 429) return apiError("Gemini quota exceeded", 429, "AI_QUOTA");
+  if (result.providerStatus === 401 || result.providerStatus === 403) {
+   return apiError("Gemini rejected the API key", 403, "GEMINI_KEY_INVALID");
+  }
   if (result.providerStatus !== 200)
    return apiError("Gemini did not return a result", 502, "AI_FAILED");
 
@@ -84,24 +89,30 @@ export async function POST(request: Request) {
     result.text,
     shadowingAiResponseSchema.shape.translations.length(payload.data.sourceText.length),
    );
-   if (!translations) return apiError("Gemini returned incomplete translations", 502, "AI_FAILED");
+   if (!translations) {
+    logger.warn("Shadowing Gemini returned incomplete translations", {
+     videoId: payload.data.videoId,
+     expectedCount: payload.data.sourceText.length,
+    });
+    return apiError("Gemini returned incomplete translations", 502, "AI_FAILED");
+   }
    return privateNoStoreJson({ segments: [], translations, source: "gemini" });
   }
 
-  const segments = decodeJson(result.text, shadowingAiResponseSchema.shape.segments.min(1));
-  if (
-   !segments ||
-   segments.some(
-    (segment, index) =>
-     segment.endMs <= segment.startMs ||
-     segment.endMs > MAX_SHADOWING_VIDEO_SECONDS * 1000 ||
-     segment.startMs < (segments[index - 1]?.endMs ?? 0),
-   )
-  ) {
+  const parsedSegments = decodeJson(result.text, shadowingAiResponseSchema.shape.segments.min(1));
+  const segments = parsedSegments
+   ? normalizeGeminiTranscriptSegments(parsedSegments, MAX_SHADOWING_VIDEO_SECONDS * 1000)
+   : [];
+  if (segments.length === 0) {
+   logger.warn("Shadowing Gemini returned invalid transcript segments", {
+    videoId: payload.data.videoId,
+    parsedCount: parsedSegments?.length ?? 0,
+   });
    return apiError("Gemini returned invalid transcript timestamps", 502, "AI_FAILED");
   }
   return privateNoStoreJson({ segments, translations: [], source: "gemini" });
- } catch {
+ } catch (error) {
+  logger.error("Shadowing support generation failed", error);
   return apiError("Could not generate Shadowing support", 502, "AI_FAILED");
  }
 }

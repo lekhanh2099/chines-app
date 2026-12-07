@@ -182,4 +182,37 @@ describe("Groq lookup routing", () => {
   expect(url).not.toContain(geminiCredential.apiKey);
   expect(new Headers(init?.headers).get("x-goog-api-key")).toBe(geminiCredential.apiKey);
  });
+
+ it("ignores Gemini thought parts before parsing the JSON lookup response", async () => {
+  const fetchMock = vi.fn().mockResolvedValue(
+   new Response(
+    JSON.stringify({
+     candidates: [
+      {
+       content: {
+        parts: [
+         { thought: true, text: "Internal reasoning about 学习" },
+         {
+          text: JSON.stringify({
+           hanzi: "学习",
+           pinyin: "xuéxí",
+           meaning_summary: "học tập",
+          }),
+         },
+        ],
+       },
+      },
+     ],
+    }),
+    { status: 200 },
+   ),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+
+  const result = await analyzeHanziBasicDetailed("学习", {
+   userApiKeys: [geminiCredential],
+  });
+
+  expect(result.data?.meaning_summary).toBe("học tập");
+ });
 });

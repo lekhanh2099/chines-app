@@ -290,4 +290,44 @@ describe("generateShadowingSupport", () => {
    expect.objectContaining({ body: expect.not.stringContaining("fileData") }),
   );
  });
+
+ it("retries once on a transient 503 and normalizes invalid API key 400 errors to 401", async () => {
+  const transcript = JSON.stringify([{ startMs: 0, endMs: 2500, text: "大家好" }]);
+  const fetchMock = vi
+   .fn()
+   .mockResolvedValueOnce(new Response("temporarily unavailable", { status: 503 }))
+   .mockResolvedValueOnce(
+    jsonResponse({
+     candidates: [{ finishReason: "STOP", content: { parts: [{ text: transcript }] } }],
+    }),
+   )
+   .mockResolvedValueOnce(
+    new Response('{"error":{"status":"INVALID_ARGUMENT","message":"API key not valid."}}', {
+     status: 400,
+    }),
+   );
+  vi.stubGlobal("fetch", fetchMock);
+
+  await expect(
+   generateShadowingSupport(
+    { videoId: "8cKDQuLMGXQ", sourceText: [] },
+    "example-key",
+    new AbortController().signal,
+   ),
+  ).resolves.toEqual({ providerStatus: 200, text: transcript });
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+  expect(fetchMock).toHaveBeenNthCalledWith(
+   1,
+   expect.any(String),
+   expect.objectContaining({ body: expect.stringContaining('"mimeType":"video/*"') }),
+  );
+
+  await expect(
+   generateShadowingSupport(
+    { videoId: "8cKDQuLMGXQ", sourceText: [] },
+    "bad-key",
+    new AbortController().signal,
+   ),
+  ).resolves.toEqual({ providerStatus: 401, text: "" });
+ });
 });

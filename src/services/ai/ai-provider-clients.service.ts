@@ -39,7 +39,9 @@ const geminiResponseSchema = z.object({
    z.object({
     content: z
      .object({
-      parts: z.array(z.object({ text: z.string().optional() })).optional(),
+      parts: z
+       .array(z.object({ text: z.string().optional(), thought: z.boolean().optional() }))
+       .optional(),
      })
      .optional(),
    }),
@@ -243,7 +245,12 @@ export async function callGeminiRaw(
   }
 
   const json = geminiResponseSchema.parse(await res.json());
-  const content = json.candidates?.[0]?.content?.parts?.[0]?.text;
+  const content =
+   json.candidates?.[0]?.content?.parts
+    ?.filter((part) => !part.thought)
+    .map((part) => part.text ?? "")
+    .join("")
+    .trim() ?? "";
   if (!content) {
    return {
     content: null,

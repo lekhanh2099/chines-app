@@ -203,5 +203,32 @@ describe("POST /api/shadowing/youtube-transcript", () => {
   const limited = await post(["大家好"]);
   expect(limited.status).toBe(429);
   await expect(limited.json()).resolves.toMatchObject({ code: "AI_QUOTA" });
+
+  mocks.generateShadowingSupport.mockResolvedValueOnce({ providerStatus: 401, text: "" });
+  const invalidKey = await post(["大家好"]);
+  expect(invalidKey.status).toBe(403);
+  await expect(invalidKey.json()).resolves.toMatchObject({ code: "GEMINI_KEY_INVALID" });
+ });
+
+ it("normalizes slightly overlapping Gemini transcript timestamps instead of failing", async () => {
+  mocks.fetchYoutubeTranscript.mockResolvedValue({ outcome: "no-captions" });
+  mocks.generateShadowingSupport.mockResolvedValue({
+   providerStatus: 200,
+   text: JSON.stringify([
+    { startMs: 1000, endMs: 3200, text: "大家好" },
+    { startMs: 3000, endMs: 5000, text: "欢迎回来" },
+   ]),
+  });
+
+  const response = await post();
+  expect(response.status).toBe(200);
+  await expect(response.json()).resolves.toEqual({
+   source: "gemini",
+   segments: [
+    { startMs: 1000, endMs: 3000, text: "大家好" },
+    { startMs: 3000, endMs: 5000, text: "欢迎回来" },
+   ],
+   translations: [],
+  });
  });
 });

@@ -272,4 +272,35 @@ describe("Daily Reading enrichment provider", () => {
   expect(result).toMatchObject({ ok: false, errorCode: "network-error" });
   expect(fetchMock).toHaveBeenCalledTimes(4);
  });
+
+ it("ignores Gemini thought parts when extracting JSON content", async () => {
+  const fetchMock = vi.mocked(fetch);
+  fetchMock.mockResolvedValue(
+   new Response(
+    JSON.stringify({
+     candidates: [
+      {
+       content: {
+        parts: [
+         { thought: true, text: "Thinking through the translation..." },
+         { text: '{"ok":true}' },
+        ],
+       },
+      },
+     ],
+     usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 20 },
+    }),
+    { status: 200, headers: { "Content-Type": "application/json" } },
+   ),
+  );
+
+  const result = await requestDailyReadingEnrichmentProvider({
+   runtime: geminiRuntime,
+   prompt: "Translate source.",
+   module: "translation",
+   schema: testResponseSchema,
+  });
+
+  expect(result).toMatchObject({ ok: true, content: '{"ok":true}' });
+ });
 });
