@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useId, useRef, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
  ArrowRight,
  AudioLines,
@@ -16,11 +15,9 @@ import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
 import { PageContainer } from "@/components/layout/workspace/page-container";
-import { useClientSession } from "@/components/providers/QueryProvider";
 import { Button } from "@/components/ui/actions/button";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Link } from "@/i18n/navigation";
-import { decodeJson, encodeJson } from "@/lib/schema/storage";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
@@ -57,6 +54,7 @@ import {
 import { VideoDictationPanel } from "./components/VideoDictationPanel";
 import { YoutubeLinkForm } from "./components/YoutubeLinkForm";
 import { useSegmentPlayback } from "./hooks/useSegmentPlayback";
+import { useShadowingProgressHistory } from "./hooks/useShadowingProgressHistory";
 import { useShadowingSession } from "./hooks/useShadowingSession";
 import { useVideoDictation } from "./hooks/useVideoDictation";
 import { useYoutubePlayer } from "./hooks/useYoutubePlayer";
@@ -66,7 +64,6 @@ import type { ParsedManualScript } from "./model/manual-script";
 import { parsePracticeMode, practiceModeSchema, type PracticeMode } from "./model/practice-mode";
 import {
  MAX_SHADOWING_VIDEO_SECONDS,
- shadowingHistorySchema,
  youtubeVideoIdSchema,
  type ShadowingProgress,
  type YoutubeTranscriptResponse,
@@ -398,37 +395,12 @@ export function YoutubeShadowingWorkspace() {
  const linkInputRef = useRef<HTMLInputElement>(null);
  const [changeVideoOpen, setChangeVideoOpen] = useState(false);
  const changeVideoFormId = useId();
- const { userId, isResolved } = useClientSession();
- const queryClient = useQueryClient();
- const storageKey = `hanzihome:shadowing-progress:v1:${userId ?? "guest"}`;
- const historyKey = ["youtube-shadowing", "progress", storageKey];
- const { data: progressHistory, isPending: isHistoryPending } = useQuery({
-  queryKey: historyKey,
-  enabled: isResolved,
-  staleTime: Number.POSITIVE_INFINITY,
-  queryFn: () => {
-   try {
-    return decodeJson(window.localStorage.getItem(storageKey) ?? "", shadowingHistorySchema) ?? [];
-   } catch {
-    return [];
-   }
-  },
- });
- const saveProgress = (progress: ShadowingProgress) => {
-  if (!isResolved) return false;
-  try {
-   const current =
-    decodeJson(window.localStorage.getItem(storageKey) ?? "", shadowingHistorySchema) ?? [];
-   const history = [progress, ...current.filter((item) => item.videoId !== progress.videoId)];
-   const encoded = encodeJson(history, shadowingHistorySchema);
-   if (!encoded) return false;
-   window.localStorage.setItem(storageKey, encoded);
-   queryClient.setQueryData(historyKey, history);
-   return true;
-  } catch {
-   return false;
-  }
- };
+ const {
+  history: progressHistory,
+  isPending: isHistoryPending,
+  storageKey,
+  saveProgress,
+ } = useShadowingProgressHistory();
 
  const rawVideoId = searchParams.get("v") ?? "";
  const parsedVideoId = youtubeVideoIdSchema.safeParse(rawVideoId);

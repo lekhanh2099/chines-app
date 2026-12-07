@@ -31,5 +31,55 @@
    "description": "Ôn thi Ngữ pháp & Dịch TC2 (Nhịp cầu TC1): từ vựng đã mark, 101 câu & 21 đoạn dịch, 40 câu sửa lỗi, 90 câu sắp xếp từ và 44 câu ngữ pháp.",
    "action": "Mở"
   }
+ },
+ "otherSkills": "Other skills",
+ "video": {
+  "title": "Video shadowing",
+  "description": "Pick a video with a real voice and shadow it sentence by sentence, or paste your own YouTube link.",
+  "topicsAria": "Suggested video topics",
+  "topics": {
+   "broadcast": "Broadcast voice",
+   "technology": "Tech & AI",
+   "news": "Current affairs",
+   "lifestyle": "Lifestyle"
+  },
+  "untitled": "Untitled video",
+  "continue": {
+   "label": "In progress",
+   "progress": "In progress · {current}/{total} sentences",
+   "action": "Continue from sentence {sentence}"
+  },
+  "suggestions": {
+   "loading": "Finding new {topic} videos",
+   "meta": "{channel} · {published}",
+   "errorTitle": "Could not load video suggestions",
+   "errorDescription": "YouTube did not respond. Your current video and the link box still work.",
+   "retry": "Try again",
+   "partial": "{count, plural, one {# channel did not respond, so the list may be incomplete.} other {# channels did not respond, so the list may be incomplete.}}",
+   "reload": "Reload",
+   "emptyTitle": "You have practiced every new video in this topic",
+   "emptyDescription": "Switch topic, paste your own link, or practice an earlier video again."
+  },
+  "practiced": {
+   "title": "Practiced videos",
+   "meta": "{saved} · {current}/{total} sentences"
+  }
+ },
+ "reading": {
+  "title": "News reading",
+  "description": "Chinese news articles with translation, vocabulary and questions.",
+  "library": "Reading library",
+  "latest": "Latest article",
+  "status": {
+   "translationReady": "Translated",
+   "translationRunning": "Translating",
+   "questionsReady": "Questions ready",
+   "questionsRunning": "Creating questions"
+  },
+  "meta": "{publisher} · {topic} · about {minutes} min",
+  "read": "Read article",
+  "emptyTitle": "No articles yet",
+  "emptyDescription": "Open news reading to find your first article.",
+  "emptyAction": "Open news reading"
  }
 }
