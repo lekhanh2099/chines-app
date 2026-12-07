@@ -86,6 +86,7 @@ export function useSegmentPlayback({
  const timedActiveIndexRef = useRef(timedActiveIndex);
  const stopAtMsRef = useRef(-1);
  const stopGuardUntilRef = useRef(0);
+ const onAutoStopRef = useRef<() => void>(undefined);
 
  useEffect(() => {
   segmentsRef.current = segments;
@@ -130,9 +131,12 @@ export function useSegmentPlayback({
 
    if (outcome.shouldStopAtEnd) {
     if (Date.now() < stopGuardUntilRef.current) return;
+    const onAutoStop = onAutoStopRef.current;
     stopAtMsRef.current = -1;
     stopGuardUntilRef.current = 0;
+    onAutoStopRef.current = undefined;
     pause();
+    onAutoStop?.();
     return;
    }
 
@@ -156,6 +160,7 @@ export function useSegmentPlayback({
 
  const disableLoop = useCallback(() => {
   stopAtMsRef.current = -1;
+  onAutoStopRef.current = undefined;
   loopEnabledRef.current = false;
   loopIndexRef.current = -1;
   setLoopEnabled(false);
@@ -166,6 +171,7 @@ export function useSegmentPlayback({
   const currentSegments = segmentsRef.current;
   if (!isTimedRef.current || currentSegments.length === 0) return;
   stopAtMsRef.current = -1;
+  onAutoStopRef.current = undefined;
   setLoopEnabled((current) => {
    const next = !current;
    loopEnabledRef.current = next;
@@ -183,6 +189,7 @@ export function useSegmentPlayback({
    const segment = segmentsRef.current[index];
    if (!segment) return;
    stopAtMsRef.current = -1;
+   onAutoStopRef.current = undefined;
    if (isTimedRef.current) {
     if (loopEnabledRef.current) {
      loopIndexRef.current = index;
@@ -200,6 +207,7 @@ export function useSegmentPlayback({
   const currentSegments = segmentsRef.current;
   if (!isTimedRef.current || currentSegments.length === 0) return;
   stopAtMsRef.current = -1;
+  onAutoStopRef.current = undefined;
   const targetIndex = timedActiveIndexRef.current >= 0 ? timedActiveIndexRef.current : 0;
   const segment = currentSegments[targetIndex];
   if (!segment) return;
@@ -207,8 +215,9 @@ export function useSegmentPlayback({
   play();
  }, [play, seekTo]);
 
+ /** Plays one sentence and pauses at its end; `onAutoStop` runs only if that pause happens. */
  const playSegment = useCallback(
-  (index: number) => {
+  (index: number, onAutoStop?: () => void) => {
    const segment = segmentsRef.current[index];
    if (!isTimedRef.current || !segment) return;
    loopEnabledRef.current = false;
@@ -216,6 +225,7 @@ export function useSegmentPlayback({
    setLoopEnabled(false);
    setLoopIndex(-1);
    stopAtMsRef.current = segment.endMs > segment.startMs ? segment.endMs : -1;
+   onAutoStopRef.current = stopAtMsRef.current >= 0 ? onAutoStop : undefined;
    const durationMs = Math.max(0, segment.endMs - segment.startMs);
    stopGuardUntilRef.current = Date.now() + Math.min(350, Math.max(0, durationMs - 150));
    seekTo(segment.startMs);
@@ -226,6 +236,7 @@ export function useSegmentPlayback({
 
  const cancelAutoStop = useCallback(() => {
   stopAtMsRef.current = -1;
+  onAutoStopRef.current = undefined;
  }, []);
 
  const stepManual = useCallback((delta: number) => {
@@ -236,6 +247,7 @@ export function useSegmentPlayback({
 
  const resetManualAndLoop = useCallback(() => {
   stopAtMsRef.current = -1;
+  onAutoStopRef.current = undefined;
   loopEnabledRef.current = false;
   loopIndexRef.current = -1;
   timedActiveIndexRef.current = -1;

@@ -137,7 +137,7 @@
  },
  "dictationMode": {
   "switchAria": "Chế độ luyện tập",
-  "tabShadowing": "Shadowing",
+  "tabShadowing": "Nói đuổi",
   "tabDictation": "Chép chính tả",
   "untimedDisabledHint": "Chép chính tả cần script có mốc thời gian để phát từng câu.",
   "sentenceCounter": "Câu {current} / {total}",
@@ -151,6 +151,58 @@
   "retry": "Làm lại",
   "resultLabel": "Kết quả so chữ",
   "answerLabel": "Đáp án:",
-  "lastSentenceSummary": "Đã tới câu cuối · Hoàn thành {attempted} / {total} câu · Đúng TB {average}%."
+  "lastSentenceSummary": "Đã tới câu cuối · Hoàn thành {attempted} / {total} câu · Đúng TB {average}%.",
+  "tabEcho": "Nghe rồi lặp lại"
+ },
+ "echo": {
+  "position": "Câu {current} / {total} · {rated} câu đã luyện",
+  "speedReal": "1× thật",
+  "showPinyin": "Pinyin",
+  "showMeaning": "Nghĩa",
+  "hideText": "Ẩn chữ",
+  "textHidden": "Đang ẩn chữ. Nghe rồi nói lại theo trí nhớ.",
+  "seconds": "{value} giây",
+  "steps": {
+   "listen": "{number}. Nghe video",
+   "speak": "{number}. Nói lại",
+   "compare": "{number}. Nghe so sánh",
+   "rate": "{number}. Tự chấm"
+  },
+  "videoTrack": "Video",
+  "learnerTrack": "Bạn",
+  "listenSentence": "Phát câu này trong video",
+  "pauseVideo": "Tạm dừng video",
+  "playTake": "Nghe bản ghi của bạn",
+  "stopTake": "Dừng nghe bản ghi",
+  "untimedTrack": "Lời dán tay không có mốc thời gian",
+  "noTakeYet": "Nghe xong bấm R để ghi giọng bạn",
+  "micDenied": "Trình duyệt chưa cho app dùng micro nên chưa ghi âm được.",
+  "allowMic": "Cho phép micro",
+  "micOptional": "Không có micro vẫn nghe, lặp câu và tự chấm được. Chỉ bước ghi và so sánh bị khoá.",
+  "recordingHint": "Video tạm dừng trong lúc ghi. Ghi tự dừng sau 2 lần độ dài câu.",
+  "pace": {
+   "matched": "Lần ghi thứ {attempt}. Bạn nói gần bằng nhịp video.",
+   "slower": "Lần ghi thứ {attempt}. Bạn nói chậm hơn video {difference}.",
+   "faster": "Lần ghi thứ {attempt}. Bạn nói nhanh hơn video {difference}."
+  },
+  "takeReady": "Lần ghi thứ {attempt}.",
+  "untimedHint": "Video không tự dừng theo câu: bạn tự bấm Space để phát. Ghi âm, nghe lại, tự chấm vẫn như thường.",
+  "compare": "Nghe A/B",
+  "record": "Ghi âm",
+  "recordAgain": "Ghi lại",
+  "stopRecording": "Dừng ghi",
+  "loop": "Lặp câu",
+  "rateAria": "Tự chấm câu này",
+  "ratings": {
+   "again": "Chưa đạt",
+   "ok": "Tạm ổn",
+   "good": "Tốt, câu tiếp"
+  },
+  "hints": {
+   "listen": "phát câu trong video",
+   "record": "ghi âm, bấm lần nữa để dừng",
+   "compare": "video rồi tới bạn",
+   "navigate": "đổi câu"
+  }
  }
 }

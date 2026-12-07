@@ -152,6 +152,8 @@ export function ShadowingPlayerPanel({
  modeSwitchSlot,
  dictationSlot,
  isDictationMode = false,
+ sentenceSlot,
+ practiceSlot,
  onStartShadowing,
  onStopShadowing,
  onReplaySentence,
@@ -177,6 +179,10 @@ export function ShadowingPlayerPanel({
  modeSwitchSlot?: ReactNode;
  dictationSlot?: ReactNode;
  isDictationMode?: boolean;
+ /** Shown beside the video on wide screens: the sentence being practised. */
+ sentenceSlot?: ReactNode;
+ /** Replaces the speak-along controls and the recordings list. */
+ practiceSlot?: ReactNode;
  onStartShadowing: () => void;
  onStopShadowing: () => void;
  onReplaySentence: () => void;
@@ -200,7 +206,12 @@ export function ShadowingPlayerPanel({
 
  const latestRecording = recordings[0];
  const showLatestBanner =
-  !isDesktop && !isDictationMode && !isShadowing && !isRecording && Boolean(latestRecording);
+  !isDesktop &&
+  !isDictationMode &&
+  !practiceSlot &&
+  !isShadowing &&
+  !isRecording &&
+  Boolean(latestRecording);
  const isPlayingLatest = Boolean(latestRecording && playingLatestId === latestRecording.id);
 
  const speedItems: SegmentedControlItem<PlaybackRateKey>[] = [
@@ -228,7 +239,13 @@ export function ShadowingPlayerPanel({
      : "grid min-w-0 gap-2 lg:h-full lg:min-h-0 lg:content-start lg:gap-3 lg:overflow-y-auto lg:scrollbar-soft"
    }
   >
-   <div className="grid min-w-0 gap-3">
+   <div
+    className={
+     sentenceSlot
+      ? "grid min-w-0 gap-3 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start"
+      : "grid min-w-0 gap-3"
+    }
+   >
     <div
      className={
       isDictationMode
@@ -257,9 +274,13 @@ export function ShadowingPlayerPanel({
      </div>
     </div>
 
-    <div className="grid min-w-0 gap-2">
+    {sentenceSlot}
+
+    <div className={sentenceSlot ? "grid min-w-0 gap-2 lg:col-span-2" : "grid min-w-0 gap-2"}>
      {modeSwitchSlot}
-     {isDictationMode && dictationSlot ? (
+     {practiceSlot ? (
+      practiceSlot
+     ) : isDictationMode && dictationSlot ? (
       dictationSlot
      ) : (
       <>
@@ -381,7 +402,7 @@ export function ShadowingPlayerPanel({
     </div>
    </div>
 
-   {!isDictationMode && isDesktop ? (
+   {!isDictationMode && !practiceSlot && isDesktop ? (
     <div className="grid min-w-0 gap-3">
      <Separator />
      <ShadowingRecordings recordings={recordings} onDelete={onDeleteRecording} />

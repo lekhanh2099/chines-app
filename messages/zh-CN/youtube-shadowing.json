@@ -137,7 +137,7 @@
  },
  "dictationMode": {
   "switchAria": "练习模式",
-  "tabShadowing": "跟读",
+  "tabShadowing": "同步跟读",
   "tabDictation": "听写",
   "untimedDisabledHint": "听写需要带时间戳的文稿才能逐句播放。",
   "sentenceCounter": "第 {current} / {total} 句",
@@ -151,6 +151,58 @@
   "retry": "重做",
   "resultLabel": "逐字对比",
   "answerLabel": "正确答案：",
-  "lastSentenceSummary": "已到最后一句 · 共完成 {attempted} / {total} 句 · 平均正确 {average}%。"
+  "lastSentenceSummary": "已到最后一句 · 共完成 {attempted} / {total} 句 · 平均正确 {average}%。",
+  "tabEcho": "听后复述"
+ },
+ "echo": {
+  "position": "第 {current} / {total} 句 · 已练 {rated} 句",
+  "speedReal": "1× 原速",
+  "showPinyin": "拼音",
+  "showMeaning": "释义",
+  "hideText": "隐藏文字",
+  "textHidden": "文字已隐藏。听完后凭记忆复述。",
+  "seconds": "{value} 秒",
+  "steps": {
+   "listen": "{number}. 听视频",
+   "speak": "{number}. 复述",
+   "compare": "{number}. 对比听",
+   "rate": "{number}. 自评"
+  },
+  "videoTrack": "视频",
+  "learnerTrack": "你",
+  "listenSentence": "播放视频中的这一句",
+  "pauseVideo": "暂停视频",
+  "playTake": "播放你的录音",
+  "stopTake": "停止播放录音",
+  "untimedTrack": "粘贴的文本没有时间点",
+  "noTakeYet": "听完后按 R 录下你的声音",
+  "micDenied": "浏览器尚未允许使用麦克风，暂时无法录音。",
+  "allowMic": "允许麦克风",
+  "micOptional": "没有麦克风也可以听、循环和自评，只有录音和对比不可用。",
+  "recordingHint": "录音时视频暂停。录音会在句子时长的两倍后自动停止。",
+  "pace": {
+   "matched": "第 {attempt} 次录音。你的语速和视频接近。",
+   "slower": "第 {attempt} 次录音。你比视频慢 {difference}。",
+   "faster": "第 {attempt} 次录音。你比视频快 {difference}。"
+  },
+  "takeReady": "第 {attempt} 次录音。",
+  "untimedHint": "视频不会按句自动停止：按空格键播放。录音、回放和自评照常使用。",
+  "compare": "A/B 对比",
+  "record": "录音",
+  "recordAgain": "重录",
+  "stopRecording": "停止录音",
+  "loop": "循环本句",
+  "rateAria": "给这一句自评",
+  "ratings": {
+   "again": "未达标",
+   "ok": "还行",
+   "good": "好，下一句"
+  },
+  "hints": {
+   "listen": "播放本句",
+   "record": "录音，再按一次停止",
+   "compare": "先视频后你",
+   "navigate": "换句"
+  }
  }
 }

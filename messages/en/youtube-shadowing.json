@@ -137,7 +137,7 @@
  },
  "dictationMode": {
   "switchAria": "Practice mode",
-  "tabShadowing": "Shadowing",
+  "tabShadowing": "Speak along",
   "tabDictation": "Dictation",
   "untimedDisabledHint": "Dictation requires a timed script so each sentence can be played individually.",
   "sentenceCounter": "Line {current} / {total}",
@@ -151,6 +151,58 @@
   "retry": "Try again",
   "resultLabel": "Character diff",
   "answerLabel": "Answer:",
-  "lastSentenceSummary": "Last line reached · Completed {attempted} / {total} lines · Avg {average}%."
+  "lastSentenceSummary": "Last line reached · Completed {attempted} / {total} lines · Avg {average}%.",
+  "tabEcho": "Listen and repeat"
+ },
+ "echo": {
+  "position": "Sentence {current} / {total} · {rated} practiced",
+  "speedReal": "1× real",
+  "showPinyin": "Pinyin",
+  "showMeaning": "Meaning",
+  "hideText": "Hide text",
+  "textHidden": "Text hidden. Listen, then repeat from memory.",
+  "seconds": "{value} s",
+  "steps": {
+   "listen": "{number}. Listen",
+   "speak": "{number}. Repeat",
+   "compare": "{number}. Compare",
+   "rate": "{number}. Rate yourself"
+  },
+  "videoTrack": "Video",
+  "learnerTrack": "You",
+  "listenSentence": "Play this sentence in the video",
+  "pauseVideo": "Pause the video",
+  "playTake": "Play your recording",
+  "stopTake": "Stop your recording",
+  "untimedTrack": "A pasted script has no timestamps",
+  "noTakeYet": "After listening, press R to record yourself",
+  "micDenied": "The browser has not allowed the microphone, so recording is not available yet.",
+  "allowMic": "Allow microphone",
+  "micOptional": "Without a microphone you can still listen, loop and rate. Only recording and comparing are locked.",
+  "recordingHint": "The video is paused while recording. Recording stops by itself after twice the sentence length.",
+  "pace": {
+   "matched": "Take {attempt}. Your pace is close to the video.",
+   "slower": "Take {attempt}. You were {difference} slower than the video.",
+   "faster": "Take {attempt}. You were {difference} faster than the video."
+  },
+  "takeReady": "Take {attempt}.",
+  "untimedHint": "The video does not stop per sentence: press Space to play. Recording, replay and rating work as usual.",
+  "compare": "Listen A/B",
+  "record": "Record",
+  "recordAgain": "Record again",
+  "stopRecording": "Stop recording",
+  "loop": "Loop sentence",
+  "rateAria": "Rate this sentence",
+  "ratings": {
+   "again": "Not yet",
+   "ok": "Okay",
+   "good": "Good, next"
+  },
+  "hints": {
+   "listen": "play the sentence",
+   "record": "record, press again to stop",
+   "compare": "video, then you",
+   "navigate": "change sentence"
+  }
  }
 }
