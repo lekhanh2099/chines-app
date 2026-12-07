@@ -81,5 +81,11 @@
   "emptyTitle": "还没有文章",
   "emptyDescription": "打开读新闻，找第一篇文章。",
   "emptyAction": "打开读新闻"
+ },
+ "week": {
+  "title": "本周",
+  "summary": "本周已练习 {count} 天",
+  "practised": "已练习",
+  "notPractised": "未练习"
  }
 }

@@ -81,5 +81,11 @@
   "emptyTitle": "No articles yet",
   "emptyDescription": "Open news reading to find your first article.",
   "emptyAction": "Open news reading"
+ },
+ "week": {
+  "title": "This week",
+  "summary": "Practised {count} days this week",
+  "practised": "practised",
+  "notPractised": "not practised"
  }
 }

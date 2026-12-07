@@ -154,6 +154,7 @@ export function ShadowingPlayerPanel({
  isDictationMode = false,
  sentenceSlot,
  practiceSlot,
+ rangeSlot,
  onStartShadowing,
  onStopShadowing,
  onReplaySentence,
@@ -183,6 +184,8 @@ export function ShadowingPlayerPanel({
  sentenceSlot?: ReactNode;
  /** Replaces the speak-along controls and the recordings list. */
  practiceSlot?: ReactNode;
+ /** Speak-along only: which stretch of the video the next recording covers. */
+ rangeSlot?: ReactNode;
  onStartShadowing: () => void;
  onStopShadowing: () => void;
  onReplaySentence: () => void;
@@ -370,6 +373,8 @@ export function ShadowingPlayerPanel({
          </div>
         </div>
        </div>
+
+       {rangeSlot}
 
        <ShadowingStatusLine
         isRecording={isRecording}

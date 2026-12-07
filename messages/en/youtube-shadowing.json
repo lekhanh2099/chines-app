@@ -208,5 +208,42 @@
   "translationFailedTitle": "Script translation failed",
   "open": "Open to shadow",
   "openVideo": "Open the video"
+ },
+ "chase": {
+  "range": "Stretch: sentences {first} to {last} · {seconds} seconds",
+  "noRange": "No stretch to speak along with yet",
+  "lengthAria": "Length of the speak-along stretch",
+  "lengthSentences": "{count} sentences",
+  "lengthAll": "To the end",
+  "hint": "The video runs on from the selected sentence, the mic records the whole stretch and stops at its end.",
+  "ratePrompt": "Rate the whole stretch",
+  "ratings": {
+   "again": "Not yet",
+   "ok": "Passable",
+   "good": "Good, next stretch"
+  }
+ },
+ "freePractice": {
+  "markStart": "Mark start",
+  "markEnd": "Mark end",
+  "startAt": "Start {time}",
+  "endAt": "End {time}",
+  "loop": "Loop stretch",
+  "clear": "Clear marks",
+  "hint": "Free practice: watch the video and mark a start and an end to loop or speak along with exactly that stretch.",
+  "rangeReady": "The stretch is {seconds} seconds long. Speaking along plays exactly this stretch, then stops.",
+  "rangeInvalid": "The end mark must come after the start mark."
+ },
+ "summary": {
+  "title": "{count} sentences done",
+  "good": "Good",
+  "ok": "Passable",
+  "again": "Not yet",
+  "speakingRate": "The video speaks {rate} characters per minute.",
+  "slower": "You are on average {difference} seconds slower than the video per sentence.",
+  "faster": "You are on average {difference} seconds faster than the video per sentence.",
+  "reviewAgain": "Redo {count} sentences not yet right",
+  "reviewOk": "Redo {count} passable sentences",
+  "otherVideo": "Another video"
  }
 }

@@ -72,7 +72,8 @@ export function useEchoPractice({
  playVideo: () => void;
  playSegment: (index: number, onAutoStop?: () => void) => void;
  cancelAutoStop: () => void;
- onRate: (sentenceIndex: number, rating: EchoRating) => void;
+ /** Records the rating and returns the sentence to move to; the same one means stay here. */
+ onRate: (sentenceIndex: number, rating: EchoRating) => number;
 }) {
  const recorder = useShadowingRecorder();
  const [requestedIndex, setRequestedIndex] = useState(initialIndex);
@@ -94,6 +95,18 @@ export function useEchoPractice({
  const modelSeconds =
   isTimed && currentSegment
    ? Math.max(0, currentSegment.endMs - currentSegment.startMs) / MS_PER_SECOND
+   : 0;
+
+ // Average of "my take minus the video's sentence" over this visit's takes; 0 without any.
+ const timedTakes = isTimed
+  ? Object.entries(takes).flatMap(([index, take]) => {
+     const segment = segments[Number(index)];
+     return segment ? [take.speechSeconds - (segment.endMs - segment.startMs) / MS_PER_SECOND] : [];
+    })
+  : [];
+ const paceDeltaSeconds =
+  timedTakes.length > 0
+   ? timedTakes.reduce((total, delta) => total + delta, 0) / timedTakes.length
    : 0;
 
  const clearStopTimer = useCallback(() => {
@@ -253,11 +266,11 @@ export function useEchoPractice({
  const rate = useCallback(
   (rating: EchoRating) => {
    if (!currentSegment) return;
-   onRate(currentIndex, rating);
-   if (currentIndex < segments.length - 1) goTo(currentIndex + 1);
-   else settle();
+   const nextIndex = onRate(currentIndex, rating);
+   if (nextIndex === currentIndex) settle();
+   else goTo(nextIndex);
   },
-  [currentIndex, currentSegment, goTo, onRate, segments.length, settle],
+  [currentIndex, currentSegment, goTo, onRate, settle],
  );
 
  const reset = useCallback(() => {
@@ -275,6 +288,7 @@ export function useEchoPractice({
   currentSegment,
   currentTake,
   modelSeconds,
+  paceDeltaSeconds,
   step: resolveEchoStep({
    heardModel: heard.has(currentIndex),
    hasRecording: currentTake !== undefined,

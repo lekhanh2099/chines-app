@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 
 import { SkillsHubReadingSection } from "./components/SkillsHubReadingSection";
 import { SkillsHubVideoSection } from "./components/SkillsHubVideoSection";
+import { SkillsHubWeekStrip } from "./components/SkillsHubWeekStrip";
 import { skillsHubSectionIdSchema, skillsHubSections } from "./skills-hub-sections";
 
 export function SkillsHubPage() {
@@ -28,7 +29,7 @@ export function SkillsHubPage() {
  return (
   <PageContainer>
    <div className="grid min-w-0 gap-4">
-    <div className="flex min-w-0 items-start gap-3 border-b border-border-default pb-4">
+    <div className="flex min-w-0 flex-wrap items-start gap-3 border-b border-border-default pb-4">
      <IconTile tone="accent" size="md">
       <Headphones aria-hidden="true" />
      </IconTile>
@@ -37,6 +38,7 @@ export function SkillsHubPage() {
       description={t("header.description")}
       className="min-w-0 flex-1"
      />
+     <SkillsHubWeekStrip />
     </div>
 
     <div className="grid min-w-0 gap-3">

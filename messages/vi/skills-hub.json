@@ -81,5 +81,11 @@
   "emptyTitle": "Chưa có bài đọc nào",
   "emptyDescription": "Mở trang đọc báo để tìm bài đầu tiên.",
   "emptyAction": "Mở đọc báo"
+ },
+ "week": {
+  "title": "Tuần này",
+  "summary": "Tuần này đã luyện {count} ngày",
+  "practised": "đã luyện",
+  "notPractised": "chưa luyện"
  }
 }

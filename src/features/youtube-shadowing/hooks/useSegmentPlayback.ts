@@ -37,7 +37,9 @@ export function evaluateSegmentTimeTick({
  stopAtMs: number;
 }): SegmentTimeTickResult {
  if (!isTimed || segments.length === 0) {
-  return { nextActiveIndex: -1, loopSeekMs: -1, shouldStopAtEnd: false };
+  // A stretch marked by hand on the timeline stops on time even without a timed script.
+  const shouldStopAtEnd = stopAtMs >= 0 && isPlaying && currentMs >= stopAtMs;
+  return { nextActiveIndex: -1, loopSeekMs: -1, shouldStopAtEnd };
  }
 
  const nextActiveIndex = findActiveSegmentIndex(segments, currentMs);
@@ -234,6 +236,23 @@ export function useSegmentPlayback({
   [play, seekTo],
  );
 
+ /** Plays a stretch of the video and pauses at its end, with or without a timed script. */
+ const playRange = useCallback(
+  (startMs: number, endMs: number, onAutoStop?: () => void) => {
+   if (endMs <= startMs) return;
+   loopEnabledRef.current = false;
+   loopIndexRef.current = -1;
+   setLoopEnabled(false);
+   setLoopIndex(-1);
+   stopAtMsRef.current = endMs;
+   onAutoStopRef.current = onAutoStop;
+   stopGuardUntilRef.current = Date.now() + Math.min(350, Math.max(0, endMs - startMs - 150));
+   seekTo(startMs);
+   play();
+  },
+  [play, seekTo],
+ );
+
  const cancelAutoStop = useCallback(() => {
   stopAtMsRef.current = -1;
   onAutoStopRef.current = undefined;
@@ -266,6 +285,7 @@ export function useSegmentPlayback({
   selectSegment,
   replayActive,
   playSegment,
+  playRange,
   cancelAutoStop,
   stepManual,
   resetManualAndLoop,

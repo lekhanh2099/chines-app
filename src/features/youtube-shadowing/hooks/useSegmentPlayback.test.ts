@@ -23,6 +23,20 @@ describe("evaluateSegmentTimeTick", () => {
   ).toEqual({ nextActiveIndex: -1, loopSeekMs: -1, shouldStopAtEnd: false });
  });
 
+ it("stops a hand-marked stretch without a timed script", () => {
+  expect(
+   evaluateSegmentTimeTick({
+    segments: [],
+    isTimed: false,
+    isPlaying: true,
+    currentMs: 9100,
+    loopEnabled: false,
+    loopIndex: -1,
+    stopAtMs: 9000,
+   }),
+  ).toEqual({ nextActiveIndex: -1, loopSeekMs: -1, shouldStopAtEnd: true });
+ });
+
  it("resolves the active segment index by currentMs", () => {
   expect(
    evaluateSegmentTimeTick({
