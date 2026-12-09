@@ -225,7 +225,7 @@ describe("POST /api/shadowing/youtube-transcript", () => {
   mocks.generateShadowingSupport.mockResolvedValue({
    providerStatus: 200,
    text: JSON.stringify([
-    { startMs: 1000, endMs: 3200, text: "大家好" },
+    { startMs: 1000, endMs: 3200, text: "大家好！" },
     { startMs: 3000, endMs: 5000, text: "欢迎回来" },
    ]),
   });
@@ -235,7 +235,7 @@ describe("POST /api/shadowing/youtube-transcript", () => {
   await expect(response.json()).resolves.toEqual({
    source: "gemini",
    segments: [
-    { startMs: 1000, endMs: 3000, text: "大家好" },
+    { startMs: 1000, endMs: 3000, text: "大家好！" },
     { startMs: 3000, endMs: 5000, text: "欢迎回来" },
    ],
    translations: [],

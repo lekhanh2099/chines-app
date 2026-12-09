@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AudioLines, Play, RefreshCw } from "lucide-react";
+import Image from "next/image";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -21,19 +22,33 @@ import {
 } from "@/features/youtube-shadowing/model/video-suggestions.schemas";
 import { Link } from "@/i18n/navigation";
 
-import { SkillsHubHostCompetition } from "./SkillsHubHostCompetition";
-import { VideoThumbnail } from "./VideoThumbnail";
-
 const MAX_PRACTICED_VIDEOS = 4;
 const NOW_UPDATE_INTERVAL_MS = 60_000;
+
+function videoThumbnailUrl(videoId: string) {
+ return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+}
+
+function VideoThumbnail({ videoId }: { videoId: string }) {
+ return (
+  <span className="relative block aspect-video w-full overflow-hidden rounded-lg bg-surface-muted">
+   <Image
+    src={videoThumbnailUrl(videoId)}
+    alt=""
+    fill
+    unoptimized
+    sizes="(min-width: 1024px) 18rem, (min-width: 640px) 50vw, 100vw"
+    className="object-cover"
+   />
+  </span>
+ );
+}
 
 export function SkillsHubVideoSection() {
  const t = useTranslations("SkillsHub.video");
  const format = useFormatter();
  const now = useNow({ updateInterval: NOW_UPDATE_INTERVAL_MS });
  const [topic, setTopic] = useState<ShadowingVideoTopic>(shadowingVideoTopicSchema.enum.broadcast);
- // The fixed practice set replaces the topic suggestions while it is open.
- const [collectionOpen, setCollectionOpen] = useState(false);
  const { history } = useShadowingProgressHistory();
  const suggestions = useShadowingVideoSuggestions(topic);
 
@@ -47,7 +62,7 @@ export function SkillsHubVideoSection() {
  const unavailableChannelCount = suggestions.data?.unavailableChannelCount ?? 0;
 
  return (
-  <Card variant="section" padding="lg" className="flex min-w-0 flex-col gap-4 xl:min-h-0">
+  <Card variant="section" padding="lg" className="grid min-w-0 gap-4">
    <div className="flex min-w-0 items-start gap-3">
     <IconTile tone="accent" size="md">
      <AudioLines aria-hidden="true" />
@@ -62,27 +77,13 @@ export function SkillsHubVideoSection() {
     </div>
    </div>
 
-   <div className="grid min-w-0 gap-3 2xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] 2xl:items-start">
-    <div
-     role="group"
-     aria-label={t("topicsAria")}
-     className="flex min-w-0 gap-2 overflow-x-auto pb-1 scrollbar-soft sm:flex-wrap sm:overflow-visible sm:pb-0"
-    >
+   <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
+    <div role="group" aria-label={t("topicsAria")} className="flex min-w-0 flex-wrap gap-2">
      {shadowingVideoTopicSchema.options.map((option) => (
-      <Chip
-       key={option}
-       pressed={!collectionOpen && option === topic}
-       onClick={() => {
-        setTopic(option);
-        setCollectionOpen(false);
-       }}
-      >
+      <Chip key={option} pressed={option === topic} onClick={() => setTopic(option)}>
        {t(`topics.${option}`)}
       </Chip>
      ))}
-     <Chip pressed={collectionOpen} onClick={() => setCollectionOpen(true)}>
-      {t("hostCompetition.chip")}
-     </Chip>
     </div>
     <YoutubeLinkForm density="compact" />
    </div>
@@ -124,10 +125,8 @@ export function SkillsHubVideoSection() {
     </Card>
    ) : null}
 
-   <div className="flex min-w-0 flex-col gap-3 xl:min-h-0 xl:flex-1" aria-live="polite">
-    {collectionOpen ? (
-     <SkillsHubHostCompetition practiced={practiced} />
-    ) : suggestions.isPending ? (
+   <div className="grid min-w-0 gap-3" aria-live="polite">
+    {suggestions.isPending ? (
      <AppLoading
       variant="section"
       label={t("suggestions.loading", { topic: t(`topics.${topic}`) })}
@@ -141,7 +140,7 @@ export function SkillsHubVideoSection() {
      />
     ) : freshVideos && freshVideos.length > 0 ? (
      <>
-      <ul className="grid max-h-[26rem] min-w-0 content-start gap-3 overflow-y-auto overscroll-contain p-0.5 scrollbar-soft sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 xl:max-h-none xl:min-h-0 xl:flex-1">
+      <ul className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
        {freshVideos.map((video) => (
         <li key={video.videoId} className="min-w-0">
          <Card variant="interactive" padding="sm" asChild>

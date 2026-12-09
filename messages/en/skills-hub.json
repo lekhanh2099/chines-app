@@ -63,24 +63,6 @@
   "practiced": {
    "title": "Practiced videos",
    "meta": "{saved} · {current}/{total} sentences"
-  },
-  "hostCompetition": {
-   "chip": "CCTV Host Competition 2019",
-   "title": "中央广播电视总台2019主持人大赛",
-   "description": "{total} contestant clips from CCTV's official YouTube channel. You have opened {started}.",
-   "stagesAria": "Round",
-   "stages": {
-    "selfIntroduction": "3-minute self-introduction ({count})",
-    "guestHost": "Guest hosting ({count})",
-    "hostDuel": "Facing a star host ({count})",
-    "classicShow": "Classic show ({count})",
-    "fieldReport": "Field report ({count})",
-    "artsFinal": "Arts final ({count})",
-    "newsFinal": "News final ({count})"
-   },
-   "meta": "{duration}",
-   "metaOpened": "{duration} · opened",
-   "metaStarted": "{duration} · practised {current}/{total}"
   }
  },
  "reading": {

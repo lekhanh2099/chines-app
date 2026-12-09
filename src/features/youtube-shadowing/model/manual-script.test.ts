@@ -55,11 +55,11 @@ describe("parseManualScript", () => {
  });
 
  it("sorts out-of-order timed lines and merges short segments", () => {
-  const result = parseManualScript("0:05 哎\n0:05 大家好欢迎来到频道\n0:01 先说一句开场白");
+  const result = parseManualScript("0:05 哎\n0:05 大家好欢迎来到频道\n0:01 先说一句开场白。");
 
   expect(result.isTimed).toBe(true);
   expect(result.segments).toEqual([
-   { startMs: 1000, endMs: 5000, text: "先说一句开场白" },
+   { startMs: 1000, endMs: 5000, text: "先说一句开场白。" },
    { startMs: 5000, endMs: 10000, text: "哎，大家好欢迎来到频道" },
   ]);
  });

@@ -83,7 +83,7 @@
   "transcribing": "Đang chép lời…",
   "translating": "Đang dịch…",
   "missingKey": "Thêm hoặc bật key Google Gemini trong Cài đặt → AI & API để sử dụng.",
-  "unreadableKey": "Máy chủ không đọc được key Gemini đã lưu. Hãy kiểm tra cấu hình mã hóa của môi trường này.",
+  "unreadableKey": "Không đọc được key Gemini đã lưu. Hãy lưu lại key trong Cài đặt → AI & API.",
   "invalidKey": "Your Google Gemini API key was rejected. Check it in Settings → AI & API.",
   "quota": "Gemini đã hết hạn mức. Hãy thử lại khi quota được cấp lại.",
   "overloaded": "Gemini is temporarily experiencing high demand. Please try again in a few seconds.",

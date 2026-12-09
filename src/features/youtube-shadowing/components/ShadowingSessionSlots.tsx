@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import { AppLoading } from "@/components/ui/feedback/app-loading";
@@ -9,6 +9,7 @@ import type { useChasePractice } from "../hooks/useChasePractice";
 import type { useEchoSession } from "../hooks/useEchoSession";
 import type { useVideoDictation } from "../hooks/useVideoDictation";
 import type { useShadowingSupport } from "../hooks/useYoutubeTranscript";
+import { useIsDesktopLayout } from "../hooks/useIsDesktopLayout";
 import { measureSpeakingRate } from "../model/practice-review";
 import type { TranscriptSegment } from "../model/youtube-transcript.schemas";
 import { EchoPracticeControls } from "./EchoPracticeControls";
@@ -169,9 +170,13 @@ function ShadowingScriptFallback({
  );
 }
 
-/** The right-hand column: the subtitles once there are some, otherwise how they are fetched. */
+/**
+ * The right-hand column: the sentence being practised on top and the whole script below it,
+ * or how a script is fetched while there is none.
+ */
 export function ShadowingSubtitleColumn({
  support,
+ sentenceSlot,
  activeIndex,
  isTextHidden,
  ratings,
@@ -185,6 +190,8 @@ export function ShadowingSubtitleColumn({
  onRetryTranscript,
 }: {
  support: ReturnType<typeof useShadowingSupport>;
+ /** The current sentence; shown here on desktop, under the video on phones. */
+ sentenceSlot?: ReactNode;
  activeIndex: number;
  isTextHidden: boolean;
  ratings: ComponentProps<typeof ShadowingSubtitleList>["ratings"];
@@ -198,11 +205,15 @@ export function ShadowingSubtitleColumn({
  onRetryTranscript: () => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
+ const isDesktop = useIsDesktopLayout();
  return (
   <aside
    aria-label={t("workspace.subtitlesAria")}
-   className="flex min-w-0 flex-col border-t border-border-subtle px-3 py-4 lg:min-h-0 lg:overflow-hidden lg:border-t-0 lg:border-l"
+   className="flex min-w-0 flex-col gap-3 border-t border-border-subtle px-3 py-4 lg:min-h-0 lg:overflow-hidden lg:border-t-0 lg:border-l"
   >
+   {isDesktop && sentenceSlot ? (
+    <div className="shrink-0 border-b border-border-subtle px-1 pb-4">{sentenceSlot}</div>
+   ) : null}
    {support.effectiveSegments.length > 0 ? (
     <ShadowingSubtitleList
      segments={support.effectiveSegments}

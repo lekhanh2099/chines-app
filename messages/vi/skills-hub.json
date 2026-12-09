@@ -63,24 +63,6 @@
   "practiced": {
    "title": "Video đã luyện",
    "meta": "{saved} · {current}/{total} câu"
-  },
-  "hostCompetition": {
-   "chip": "Bộ thi MC CCTV 2019",
-   "title": "中央广播电视总台2019主持人大赛",
-   "description": "{total} đoạn thi của thí sinh, lấy từ kênh YouTube chính thức của CCTV. Bạn đã mở {started} đoạn.",
-   "stagesAria": "Vòng thi",
-   "stages": {
-    "selfIntroduction": "Tự giới thiệu 3 phút ({count})",
-    "guestHost": "Dẫn thay MC ({count})",
-    "hostDuel": "Đối đầu MC nổi tiếng ({count})",
-    "classicShow": "Dẫn chương trình kinh điển ({count})",
-    "fieldReport": "Phóng sự hiện trường ({count})",
-    "artsFinal": "Chung kết văn nghệ ({count})",
-    "newsFinal": "Chung kết thời sự ({count})"
-   },
-   "meta": "{duration}",
-   "metaOpened": "{duration} · đã mở",
-   "metaStarted": "{duration} · đã luyện {current}/{total} câu"
   }
  },
  "reading": {

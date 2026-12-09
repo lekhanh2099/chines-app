@@ -270,11 +270,26 @@ function ShadowingActiveSession({
  const isLongVideo = videoDurationMs > MAX_SHADOWING_VIDEO_SECONDS * 1000;
 
  const isTextHidden = displayMode === scriptDisplayModeSchema.enum.hidden;
- // Beside the video: the sentence being repeated, or the one the video is on when speaking along.
+ // The sentence being repeated, or the one the video is on when speaking along.
  const shownSentenceIndex = isEchoMode ? echo.currentIndex : Math.max(0, playback.activeIndex);
  const shownSegment = isEchoMode ? echo.currentSegment : effectiveSegments[shownSentenceIndex];
  const showSentence =
   !isDictationMode && shownSegment !== undefined && !(isEchoMode && echoSession.summaryOpen);
+ const sentenceCard = showSentence ? (
+  <PracticeSentenceCard
+   sentenceIndex={shownSentenceIndex}
+   sentenceCount={effectiveSegments.length}
+   segment={shownSegment}
+   isTimed={isTimed}
+   support={support}
+   displayMode={displayMode}
+   playbackRate={playbackRate}
+   getCurrentMs={player.getCurrentMs}
+   subscribeTime={player.subscribeTime}
+   onDisplayModeChange={setDisplayMode}
+   onPlaybackRateChange={handlePlaybackRateChange}
+  />
+ ) : null;
 
  return (
   <>
@@ -298,7 +313,7 @@ function ShadowingActiveSession({
      openRecordings: openRecordingsDialog,
     }}
    />
-   <div className="grid min-w-0 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-1 @7xl:grid-cols-[minmax(0,1fr)_400px]">
+   <div className="grid min-w-0 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-1 @7xl:grid-cols-[minmax(0,1fr)_440px]">
     <ShadowingPlayerPanel
      videoId={videoId}
      playerContainerRef={player.containerRef}
@@ -336,23 +351,7 @@ function ShadowingActiveSession({
        />
       ) : null
      }
-     sentenceSlot={
-      showSentence ? (
-       <PracticeSentenceCard
-        sentenceIndex={shownSentenceIndex}
-        sentenceCount={effectiveSegments.length}
-        segment={shownSegment}
-        isTimed={isTimed}
-        support={support}
-        displayMode={displayMode}
-        playbackRate={playbackRate}
-        getCurrentMs={player.getCurrentMs}
-        subscribeTime={player.subscribeTime}
-        onDisplayModeChange={setDisplayMode}
-        onPlaybackRateChange={handlePlaybackRateChange}
-       />
-      ) : null
-     }
+     sentenceSlot={sentenceCard}
      practiceSlot={
       isEchoMode ? (
        <EchoPracticeSlot
@@ -379,6 +378,7 @@ function ShadowingActiveSession({
 
     <ShadowingSubtitleColumn
      support={support}
+     sentenceSlot={sentenceCard}
      activeIndex={scriptActiveIndex}
      isTextHidden={isDictationMode || isTextHidden}
      ratings={practice.ratings}

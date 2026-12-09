@@ -1,14 +1,17 @@
 "use client";
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { KeyRound, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { Button } from "@/components/ui/actions/button";
 import { Chip } from "@/components/ui/actions/chip";
 import { Typography } from "@/components/ui/display/typography";
 import {
  HanziText,
  PinyinText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import { Link } from "@/i18n/navigation";
 import { generateSmartPinyin } from "@/lib/pronunciation/pinyin-engine";
 
 import type { YoutubePlayerController } from "../hooks/useYoutubePlayer";
@@ -24,7 +27,7 @@ const SPEED_ORDER = [
  playbackRateKeySchema.enum["1"],
 ];
 
-/** The sentence beside the video: text, pinyin, meaning, and the word the speaker is on. */
+/** The sentence being practised: text, pinyin, meaning, and the word the speaker is on. */
 export function PracticeSentenceCard({
  sentenceIndex,
  sentenceCount,
@@ -154,9 +157,18 @@ export function PracticeSentenceCard({
      </Typography>
     ) : null}
     {translationError ? (
-     <Typography as="p" variant="caption" tone="warning" role="alert">
-      {translationError}
-     </Typography>
+     <div role="alert" className="flex min-w-0 items-start gap-2">
+      <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning-text" />
+      <Typography as="p" variant="caption" tone="warning" className="min-w-0 flex-1">
+       {translationError}
+      </Typography>
+      <Button variant="ghost" size="toolbar" className="shrink-0" asChild>
+       <Link href="/settings?section=ai&panel=providers" prefetch={false}>
+        <KeyRound data-icon="inline-start" aria-hidden="true" />
+        {t("noScript.openKeySettings")}
+       </Link>
+      </Button>
+     </div>
     ) : null}
    </div>
 
