@@ -1,7 +1,6 @@
 {
  "header": {
   "title": "Luyện kỹ năng",
-  "description": "Nghe, nói, đọc và chép chính tả ở cùng một chỗ.",
   "breadcrumbAria": "Điều hướng Luyện kỹ năng",
   "switchSectionAria": "Chuyển khu vực luyện kỹ năng"
  },
@@ -35,7 +34,6 @@
  "otherSkills": "Kỹ năng khác",
  "video": {
   "title": "Shadowing theo video",
-  "description": "Chọn một video giọng thật để nói đuổi theo từng câu, hoặc dán link YouTube của riêng bạn.",
   "topicsAria": "Chủ đề video gợi ý",
   "topics": {
    "broadcast": "Giọng chuẩn MC",
@@ -60,32 +58,31 @@
    "emptyTitle": "Bạn đã luyện hết video mới của chủ đề này",
    "emptyDescription": "Đổi chủ đề, dán link riêng, hoặc luyện lại một video cũ."
   },
-  "practiced": {
-   "title": "Video đã luyện",
-   "meta": "{saved} · {current}/{total} câu"
-  },
   "hostCompetition": {
    "chip": "Bộ thi MC CCTV 2019",
    "title": "中央广播电视总台2019主持人大赛",
-   "description": "{total} đoạn thi của thí sinh, lấy từ kênh YouTube chính thức của CCTV. Bạn đã mở {started} đoạn.",
    "stagesAria": "Vòng thi",
    "stages": {
-    "selfIntroduction": "Tự giới thiệu 3 phút ({count})",
+    "selfIntroduction": "Tự giới thiệu ({count})",
     "guestHost": "Dẫn thay MC ({count})",
-    "hostDuel": "Đối đầu MC nổi tiếng ({count})",
-    "classicShow": "Dẫn chương trình kinh điển ({count})",
-    "fieldReport": "Phóng sự hiện trường ({count})",
-    "artsFinal": "Chung kết văn nghệ ({count})",
-    "newsFinal": "Chung kết thời sự ({count})"
+    "hostDuel": "Đối đầu MC ({count})",
+    "classicShow": "CT kinh điển ({count})",
+    "fieldReport": "Phóng sự ({count})",
+    "artsFinal": "CK văn nghệ ({count})",
+    "newsFinal": "CK thời sự ({count})"
    },
    "meta": "{duration}",
    "metaOpened": "{duration} · đã mở",
    "metaStarted": "{duration} · đã luyện {current}/{total} câu"
+  },
+  "pager": {
+   "page": "Trang {current}/{total}",
+   "previous": "Trang trước",
+   "next": "Trang sau"
   }
  },
  "reading": {
   "title": "Đọc báo",
-  "description": "Bài báo tiếng Trung kèm bản dịch, từ vựng và câu hỏi.",
   "library": "Thư viện bài đọc",
   "latest": "Bài mới nhất",
   "status": {

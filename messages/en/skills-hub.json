@@ -1,7 +1,6 @@
 {
  "header": {
   "title": "Skills hub",
-  "description": "Listening, speaking, daily reading, and dictation in one place.",
   "breadcrumbAria": "Skills hub navigation",
   "switchSectionAria": "Switch skill practice section"
  },
@@ -35,7 +34,6 @@
  "otherSkills": "Other skills",
  "video": {
   "title": "Video shadowing",
-  "description": "Pick a video with a real voice and shadow it sentence by sentence, or paste your own YouTube link.",
   "topicsAria": "Suggested video topics",
   "topics": {
    "broadcast": "Broadcast voice",
@@ -60,19 +58,14 @@
    "emptyTitle": "You have practiced every new video in this topic",
    "emptyDescription": "Switch topic, paste your own link, or practice an earlier video again."
   },
-  "practiced": {
-   "title": "Practiced videos",
-   "meta": "{saved} · {current}/{total} sentences"
-  },
   "hostCompetition": {
    "chip": "CCTV Host Competition 2019",
    "title": "中央广播电视总台2019主持人大赛",
-   "description": "{total} contestant clips from CCTV's official YouTube channel. You have opened {started}.",
    "stagesAria": "Round",
    "stages": {
-    "selfIntroduction": "3-minute self-introduction ({count})",
-    "guestHost": "Guest hosting ({count})",
-    "hostDuel": "Facing a star host ({count})",
+    "selfIntroduction": "Self-intro ({count})",
+    "guestHost": "Guest host ({count})",
+    "hostDuel": "Host duel ({count})",
     "classicShow": "Classic show ({count})",
     "fieldReport": "Field report ({count})",
     "artsFinal": "Arts final ({count})",
@@ -81,11 +74,15 @@
    "meta": "{duration}",
    "metaOpened": "{duration} · opened",
    "metaStarted": "{duration} · practised {current}/{total}"
+  },
+  "pager": {
+   "page": "Page {current} of {total}",
+   "previous": "Previous page",
+   "next": "Next page"
   }
  },
  "reading": {
   "title": "News reading",
-  "description": "Chinese news articles with translation, vocabulary and questions.",
   "library": "Reading library",
   "latest": "Latest article",
   "status": {

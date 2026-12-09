@@ -4,20 +4,15 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Chip } from "@/components/ui/actions/chip";
-import { Typography } from "@/components/ui/display/typography";
-import { Card } from "@/components/ui/layout/card";
-import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { formatDurationSeconds } from "@/features/youtube-shadowing/model/time-format";
 import {
- HOST_COMPETITION_VIDEOS,
  hostCompetitionStageSchema,
  hostCompetitionVideosForStage,
  type HostCompetitionStage,
 } from "@/features/youtube-shadowing/model/video-collections";
 import type { ShadowingProgress } from "@/features/youtube-shadowing/model/youtube-transcript.schemas";
-import { Link } from "@/i18n/navigation";
 
-import { VideoThumbnail } from "./VideoThumbnail";
+import { SkillsHubVideoList } from "./SkillsHubVideoList";
 
 /** The CCTV host competition as a fixed practice set, one round at a time. */
 export function SkillsHubHostCompetition({ practiced }: { practiced: ShadowingProgress[] }) {
@@ -26,64 +21,44 @@ export function SkillsHubHostCompetition({ practiced }: { practiced: ShadowingPr
   hostCompetitionStageSchema.enum.selfIntroduction,
  );
  const progressByVideoId = new Map(practiced.map((progress) => [progress.videoId, progress]));
- const startedCount = HOST_COMPETITION_VIDEOS.filter((video) =>
-  progressByVideoId.has(video.videoId),
- ).length;
+
+ const items = hostCompetitionVideosForStage(stage).map((video) => {
+  const progress = progressByVideoId.get(video.videoId);
+  const duration = formatDurationSeconds(video.durationSeconds);
+  return {
+   videoId: video.videoId,
+   title: video.title,
+   started: progress !== undefined,
+   meta:
+    progress && progress.segments.length > 0
+     ? t("metaStarted", {
+        duration,
+        current: Math.min(progress.sentenceIndex, progress.segments.length),
+        total: progress.segments.length,
+       })
+     : progress
+       ? t("metaOpened", { duration })
+       : t("meta", { duration }),
+  };
+ });
 
  return (
-  <section aria-label={t("title")} className="grid min-w-0 gap-3">
-   <div className="grid min-w-0 gap-1">
-    <HanziText as="h3" size="medium" wrapping="breakWords">
-     {t("title")}
-    </HanziText>
-    <Typography as="p" variant="bodySmall" tone="secondary">
-     {t("description", { total: HOST_COMPETITION_VIDEOS.length, started: startedCount })}
-    </Typography>
-   </div>
-
-   <div role="group" aria-label={t("stagesAria")} className="flex min-w-0 flex-wrap gap-2">
-    {hostCompetitionStageSchema.options.map((option) => (
-     <Chip key={option} size="sm" pressed={option === stage} onClick={() => setStage(option)}>
-      {t(`stages.${option}`, { count: hostCompetitionVideosForStage(option).length })}
-     </Chip>
-    ))}
-   </div>
-
-   <ul className="grid min-w-0 gap-3 @md:grid-cols-2 @2xl:grid-cols-3 @5xl:grid-cols-4">
-    {hostCompetitionVideosForStage(stage).map((video) => {
-     const progress = progressByVideoId.get(video.videoId);
-     const duration = formatDurationSeconds(video.durationSeconds);
-     return (
-      <li key={video.videoId} className="min-w-0">
-       <Card variant="interactive" padding="sm" asChild>
-        <Link
-         href={{ pathname: "/shadowing", query: { v: video.videoId } }}
-         prefetch={false}
-         className="grid h-full min-w-0 grid-cols-[7rem_minmax(0,1fr)] content-start items-start gap-x-3 gap-y-2 @md:grid-cols-1"
-        >
-         <VideoThumbnail videoId={video.videoId} />
-         <span className="grid min-w-0 gap-1">
-          <HanziText as="span" size="small" wrapping="breakWords" clamp="two">
-           {video.title}
-          </HanziText>
-          <Typography as="span" variant="caption" tone={progress ? "accent" : "muted"}>
-           {progress && progress.segments.length > 0
-            ? t("metaStarted", {
-               duration,
-               current: Math.min(progress.sentenceIndex, progress.segments.length),
-               total: progress.segments.length,
-              })
-            : progress
-              ? t("metaOpened", { duration })
-              : t("meta", { duration })}
-          </Typography>
-         </span>
-        </Link>
-       </Card>
-      </li>
-     );
-    })}
-   </ul>
+  <section aria-label={t("title")} className="min-w-0">
+   {/* A new round starts again from its first page. */}
+   <SkillsHubVideoList
+    key={stage}
+    label={t(`stages.${stage}`, { count: items.length })}
+    items={items}
+    toolbar={
+     <div role="group" aria-label={t("stagesAria")} className="flex min-w-0 flex-wrap gap-1.5">
+      {hostCompetitionStageSchema.options.map((option) => (
+       <Chip key={option} size="sm" pressed={option === stage} onClick={() => setStage(option)}>
+        {t(`stages.${option}`, { count: hostCompetitionVideosForStage(option).length })}
+       </Chip>
+      ))}
+     </div>
+    }
+   />
   </section>
  );
 }

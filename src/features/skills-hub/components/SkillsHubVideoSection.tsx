@@ -22,9 +22,8 @@ import {
 import { Link } from "@/i18n/navigation";
 
 import { SkillsHubHostCompetition } from "./SkillsHubHostCompetition";
-import { VideoThumbnail } from "./VideoThumbnail";
+import { SkillsHubVideoList } from "./SkillsHubVideoList";
 
-const MAX_PRACTICED_VIDEOS = 4;
 const NOW_UPDATE_INTERVAL_MS = 60_000;
 
 export function SkillsHubVideoSection() {
@@ -39,60 +38,66 @@ export function SkillsHubVideoSection() {
 
  const practiced = history ?? [];
  const current = practiced[0];
- const earlier = practiced.slice(1, 1 + MAX_PRACTICED_VIDEOS);
  const practicedVideoIds = new Set(practiced.map((progress) => progress.videoId));
  const freshVideos = suggestions.data?.videos.filter(
   (video) => !practicedVideoIds.has(video.videoId),
  );
  const unavailableChannelCount = suggestions.data?.unavailableChannelCount ?? 0;
 
+ const suggestionItems = (freshVideos ?? []).map((video) => ({
+  videoId: video.videoId,
+  title: video.title,
+  started: false,
+  meta: t("suggestions.meta", {
+   channel: video.channelTitle,
+   published: format.relativeTime(new Date(video.publishedAt), { now }),
+  }),
+ }));
+
+ const showsSuggestionList = !collectionOpen && suggestions.isSuccess && suggestionItems.length > 0;
+ const topicChips = (
+  <div role="group" aria-label={t("topicsAria")} className="flex min-w-0 flex-wrap gap-2">
+   {shadowingVideoTopicSchema.options.map((option) => (
+    <Chip
+     key={option}
+     pressed={!collectionOpen && option === topic}
+     onClick={() => {
+      setTopic(option);
+      setCollectionOpen(false);
+     }}
+    >
+     {t(`topics.${option}`)}
+    </Chip>
+   ))}
+   <Chip pressed={collectionOpen} onClick={() => setCollectionOpen(true)}>
+    {t("hostCompetition.chip")}
+   </Chip>
+  </div>
+ );
+
  return (
-  <Card variant="section" padding="lg" className="@container grid min-w-0 gap-4">
-   <div className="flex min-w-0 items-start gap-3">
-    <IconTile tone="accent" size="md">
+  <Card variant="section" padding="md" className="@container grid min-w-0 gap-3">
+   <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+    <IconTile tone="accent" size="sm">
      <AudioLines aria-hidden="true" />
     </IconTile>
-    <div className="grid min-w-0 flex-1 gap-1">
+    <div className="min-w-0 flex-1">
      <Typography as="h2" variant="sectionTitle">
       {t("title")}
      </Typography>
-     <Typography as="p" variant="bodySmall" tone="secondary">
-      {t("description")}
-     </Typography>
     </div>
-   </div>
-
-   <div className="grid min-w-0 gap-3 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] @2xl:items-start">
-    <div role="group" aria-label={t("topicsAria")} className="flex min-w-0 flex-wrap gap-2">
-     {shadowingVideoTopicSchema.options.map((option) => (
-      <Chip
-       key={option}
-       pressed={!collectionOpen && option === topic}
-       onClick={() => {
-        setTopic(option);
-        setCollectionOpen(false);
-       }}
-      >
-       {t(`topics.${option}`)}
-      </Chip>
-     ))}
-     <Chip pressed={collectionOpen} onClick={() => setCollectionOpen(true)}>
-      {t("hostCompetition.chip")}
-     </Chip>
+    <div className="w-full min-w-0 @2xl:w-88">
+     <YoutubeLinkForm density="compact" />
     </div>
-    <YoutubeLinkForm density="compact" />
    </div>
 
    {current ? (
-    <Card variant="subtle" padding="md" asChild>
+    <Card variant="subtle" padding="sm" asChild>
      <section
       aria-label={t("continue.label")}
-      className="grid min-w-0 gap-3 @lg:grid-cols-[12rem_minmax(0,1fr)] @lg:items-center"
+      className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2"
      >
-      <div className="hidden @lg:block">
-       <VideoThumbnail videoId={current.videoId} />
-      </div>
-      <div className="grid min-w-0 gap-2">
+      <div className="grid min-w-0 flex-[1_1_14rem] gap-0.5">
        <Typography as="p" variant="overline" tone="muted">
         {current.segments.length > 0
          ? t("continue.progress", {
@@ -101,26 +106,26 @@ export function SkillsHubVideoSection() {
            })
          : t("continue.label")}
        </Typography>
-       <HanziText as="h3" size="medium" wrapping="breakWords">
+       <HanziText as="h3" size="small" wrapping="breakWords" clamp="one">
         {current.title || t("untitled")}
        </HanziText>
-       <div>
-        <Button asChild size="toolbar">
-         <Link
-          href={{ pathname: "/shadowing", query: { v: current.videoId, mode: current.mode } }}
-          prefetch={false}
-         >
-          <Play data-icon="inline-start" aria-hidden="true" />
-          {t("continue.action", { sentence: current.sentenceIndex + 1 })}
-         </Link>
-        </Button>
-       </div>
       </div>
+      <Button asChild size="toolbar">
+       <Link
+        href={{ pathname: "/shadowing", query: { v: current.videoId, mode: current.mode } }}
+        prefetch={false}
+       >
+        <Play data-icon="inline-start" aria-hidden="true" />
+        {t("continue.action", { sentence: current.sentenceIndex + 1 })}
+       </Link>
+      </Button>
      </section>
     </Card>
    ) : null}
 
-   <div className="grid min-w-0 gap-3" aria-live="polite">
+   <div className="grid min-w-0 gap-2" aria-live="polite">
+    {/* The suggestion list carries the topic chips beside its pager. */}
+    {showsSuggestionList ? null : topicChips}
     {collectionOpen ? (
      <SkillsHubHostCompetition practiced={practiced} />
     ) : suggestions.isPending ? (
@@ -135,34 +140,15 @@ export function SkillsHubVideoSection() {
       retryLabel={t("suggestions.retry")}
       onRetry={() => void suggestions.refetch()}
      />
-    ) : freshVideos && freshVideos.length > 0 ? (
+    ) : suggestionItems.length > 0 ? (
      <>
-      <ul className="grid min-w-0 gap-3 @md:grid-cols-2 @2xl:grid-cols-3 @5xl:grid-cols-4">
-       {freshVideos.map((video) => (
-        <li key={video.videoId} className="min-w-0">
-         <Card variant="interactive" padding="sm" asChild>
-          <Link
-           href={{ pathname: "/shadowing", query: { v: video.videoId } }}
-           prefetch={false}
-           className="grid h-full min-w-0 grid-cols-[7rem_minmax(0,1fr)] content-start items-start gap-x-3 gap-y-2 @md:grid-cols-1"
-          >
-           <VideoThumbnail videoId={video.videoId} />
-           <span className="grid min-w-0 gap-1">
-            <HanziText as="span" size="small" wrapping="breakWords" clamp="two">
-             {video.title}
-            </HanziText>
-            <Typography as="span" variant="caption" tone="muted">
-             {t("suggestions.meta", {
-              channel: video.channelTitle,
-              published: format.relativeTime(new Date(video.publishedAt), { now }),
-             })}
-            </Typography>
-           </span>
-          </Link>
-         </Card>
-        </li>
-       ))}
-      </ul>
+      {/* A new topic starts again from its first page. */}
+      <SkillsHubVideoList
+       key={topic}
+       label={t(`topics.${topic}`)}
+       items={suggestionItems}
+       toolbar={topicChips}
+      />
       {unavailableChannelCount > 0 ? (
        <div className="flex min-w-0 flex-wrap items-center gap-2">
         <Typography as="p" variant="caption" tone="muted" className="min-w-0 flex-1">
@@ -182,7 +168,7 @@ export function SkillsHubVideoSection() {
       ) : null}
      </>
     ) : (
-     <Card variant="subtle" padding="lg" className="grid gap-1">
+     <Card variant="subtle" padding="md" className="grid gap-1">
       <Typography as="h3" variant="cardTitle">
        {t("suggestions.emptyTitle")}
       </Typography>
@@ -192,38 +178,6 @@ export function SkillsHubVideoSection() {
      </Card>
     )}
    </div>
-
-   {earlier.length > 0 ? (
-    <section aria-label={t("practiced.title")} className="grid min-w-0 gap-1">
-     <Typography as="h3" variant="overline" tone="muted">
-      {t("practiced.title")}
-     </Typography>
-     <ul className="grid min-w-0">
-      {earlier.map((progress) => (
-       <li key={progress.videoId} className="min-w-0">
-        <Button variant="navigation" align="start" wrap="normal" asChild>
-         <Link
-          href={{ pathname: "/shadowing", query: { v: progress.videoId, mode: progress.mode } }}
-          prefetch={false}
-          className="flex w-full min-w-0 items-center gap-3"
-         >
-          <HanziText as="span" size="small" wrapping="breakWords" className="min-w-0 flex-1">
-           {progress.title || t("untitled")}
-          </HanziText>
-          <Typography as="span" variant="caption" tone="muted" className="shrink-0">
-           {t("practiced.meta", {
-            saved: format.relativeTime(new Date(progress.savedAt), { now }),
-            current: Math.min(progress.sentenceIndex, progress.segments.length),
-            total: progress.segments.length,
-           })}
-          </Typography>
-         </Link>
-        </Button>
-       </li>
-      ))}
-     </ul>
-    </section>
-   ) : null}
   </Card>
  );
 }
