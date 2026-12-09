@@ -42,8 +42,11 @@ export function SkillsHubPage() {
     </div>
 
     <div className="grid min-w-0 gap-3">
-     <SkillsHubVideoSection />
-     <SkillsHubReadingSection />
+     {/* Side by side and one screen tall on wide screens, so both stay in view. */}
+     <div className="grid min-w-0 gap-3 xl:h-[calc(100dvh-12rem)] xl:min-h-[34rem] xl:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)]">
+      <SkillsHubVideoSection />
+      <SkillsHubReadingSection />
+     </div>
 
      <Typography as="h2" variant="sectionTitle">
       {t("otherSkills")}
