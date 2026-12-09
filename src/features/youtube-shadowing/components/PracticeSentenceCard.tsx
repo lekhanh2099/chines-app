@@ -33,8 +33,7 @@ export function PracticeSentenceCard({
  support,
  displayMode,
  playbackRate,
- getCurrentMs,
- subscribeTime,
+ player,
  onDisplayModeChange,
  onPlaybackRateChange,
 }: {
@@ -45,12 +44,12 @@ export function PracticeSentenceCard({
  support: ReturnType<typeof useShadowingSupport>;
  displayMode: ScriptDisplayMode;
  playbackRate: PlaybackRateKey;
- getCurrentMs: YoutubePlayerController["getCurrentMs"];
- subscribeTime: YoutubePlayerController["subscribeTime"];
+ player: Pick<YoutubePlayerController, "getCurrentMs" | "subscribeTime">;
  onDisplayModeChange: (mode: ScriptDisplayMode) => void;
  onPlaybackRateChange: (rate: PlaybackRateKey) => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
+ const { getCurrentMs, subscribeTime } = player;
  const { translationVisible, translationPending, translationError } = support;
  const translation = support.translations[sentenceIndex] ?? "";
  const modes = scriptDisplayModeSchema.enum;
@@ -89,81 +88,83 @@ export function PracticeSentenceCard({
  };
 
  return (
-  <div className="flex min-w-0 flex-col gap-3">
-   <div className="flex min-w-0 shrink-0 flex-wrap items-center justify-between gap-2">
-    <Typography as="p" variant="label">
-     {t("dictationMode.sentenceCounter", { current: sentenceIndex + 1, total: sentenceCount })}
-    </Typography>
-    <div role="group" aria-label={t("script.displayModeAria")} className="flex gap-1.5">
-     <Chip
-      size="sm"
-      pressed={showPinyin}
-      onClick={() => onDisplayModeChange(showPinyin ? modes.hanzi : modes.pinyin)}
-     >
-      {t("echo.showPinyin")}
-     </Chip>
-     <Chip
-      size="sm"
-      pressed={translationVisible}
-      disabled={translationPending && !translation}
-      aria-busy={translationPending}
-      onClick={support.toggleTranslation}
-     >
-      {translationPending && !translation ? t("ai.translating") : t("echo.showMeaning")}
-     </Chip>
-     <Chip
-      size="sm"
-      pressed={isHidden}
-      onClick={() => onDisplayModeChange(isHidden ? modes.hanzi : modes.hidden)}
-     >
-      {t("echo.hideText")}
-     </Chip>
+  <div className="flex h-full min-w-0 flex-col justify-between gap-3">
+   <div className="grid min-w-0 content-start gap-2.5">
+    <div className="flex min-w-0 shrink-0 flex-wrap items-center justify-between gap-2">
+     <Typography as="p" variant="label">
+      {t("dictationMode.sentenceCounter", { current: sentenceIndex + 1, total: sentenceCount })}
+     </Typography>
+     <div role="group" aria-label={t("script.displayModeAria")} className="flex gap-1.5">
+      <Chip
+       size="sm"
+       pressed={showPinyin}
+       onClick={() => onDisplayModeChange(showPinyin ? modes.hanzi : modes.pinyin)}
+      >
+       {t("echo.showPinyin")}
+      </Chip>
+      <Chip
+       size="sm"
+       pressed={translationVisible}
+       disabled={translationPending && !translation}
+       aria-busy={translationPending}
+       title={translationError || undefined}
+       onClick={support.toggleTranslation}
+      >
+       {translationPending && !translation
+        ? t("ai.translating")
+        : translationError && !translation
+          ? t("echo.translationFailed")
+          : t("echo.showMeaning")}
+      </Chip>
+      <Chip
+       size="sm"
+       pressed={isHidden}
+       onClick={() => onDisplayModeChange(isHidden ? modes.hanzi : modes.hidden)}
+      >
+       {t("echo.hideText")}
+      </Chip>
+     </div>
     </div>
-   </div>
 
-   <div className="grid min-w-0 content-start gap-2" aria-live="polite">
-    {isHidden ? (
-     <Typography as="p" variant="body" tone="muted">
-      {t("echo.textHidden")}
-     </Typography>
-    ) : (
-     <>
-      {pinyin ? (
-       <PinyinText as="p" variant="bodySmall" tone="accent" wrapping="breakWords">
-        {pinyin}
-       </PinyinText>
-      ) : null}
-      <HanziText as="p" size="card" wrapping="breakWords">
-       {currentWord ? (
-        <>
-         {segment.text.slice(0, currentWord.startIndex)}
-         <mark className="bg-transparent text-accent-text">
-          {segment.text.slice(currentWord.startIndex, currentWord.endIndex)}
-         </mark>
-         {segment.text.slice(currentWord.endIndex)}
-        </>
-       ) : (
-        segment.text
-       )}
-      </HanziText>
-     </>
-    )}
-    {translationVisible && translation ? (
-     <Typography as="p" variant="bodySmall" tone="secondary" lang="vi">
-      {translation}
-     </Typography>
-    ) : null}
-    {translationError ? (
-     <Typography as="p" variant="caption" tone="warning" role="alert">
-      {translationError}
-     </Typography>
-    ) : null}
+    <div className="grid min-w-0 content-start gap-2" aria-live="polite">
+     {isHidden ? (
+      <Typography as="p" variant="body" tone="muted">
+       {t("echo.textHidden")}
+      </Typography>
+     ) : (
+      <>
+       {pinyin ? (
+        <PinyinText as="p" variant="bodySmall" tone="accent" wrapping="breakWords">
+         {pinyin}
+        </PinyinText>
+       ) : null}
+       <HanziText as="p" size="card" wrapping="breakWords">
+        {currentWord ? (
+         <>
+          {segment.text.slice(0, currentWord.startIndex)}
+          <mark className="bg-transparent text-accent-text">
+           {segment.text.slice(currentWord.startIndex, currentWord.endIndex)}
+          </mark>
+          {segment.text.slice(currentWord.endIndex)}
+         </>
+        ) : (
+         segment.text
+        )}
+       </HanziText>
+      </>
+     )}
+     {translationVisible && translation ? (
+      <Typography as="p" variant="bodySmall" tone="secondary" lang="vi">
+       {translation}
+      </Typography>
+     ) : null}
+    </div>
    </div>
 
    <div
     role="group"
     aria-label={t("controls.speedAria")}
-    className="mt-auto flex min-w-0 shrink-0 flex-wrap items-center gap-1.5"
+    className="flex min-w-0 shrink-0 flex-wrap items-center gap-1.5"
    >
     <Typography as="span" variant="bodySmall" tone="muted">
      {t("controls.speedLabel")}

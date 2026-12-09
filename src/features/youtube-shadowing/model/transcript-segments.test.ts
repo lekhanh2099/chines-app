@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
  findActiveSegmentIndex,
+ mergeCaptionPhrases,
  mergeShortSegments,
  estimateWordTimings,
  isCoarseScript,
@@ -29,14 +30,14 @@ describe("normalizeTimedTextSegments", () => {
  it("derives endMs from next startMs or lengthSeconds when duration is missing", () => {
   const result = normalizeTimedTextSegments(
    [
-    { tStartMs: 1000, dDurationMs: 0, segs: [{ utf8: "今天天气很好" }] },
+    { tStartMs: 1000, dDurationMs: 0, segs: [{ utf8: "今天天气很好。" }] },
     { tStartMs: 4500, dDurationMs: 0, segs: [{ utf8: "我们一起去公园" }] },
    ],
    10,
   );
 
   expect(result).toEqual([
-   { startMs: 1000, endMs: 4500, text: "今天天气很好" },
+   { startMs: 1000, endMs: 4500, text: "今天天气很好。" },
    { startMs: 4500, endMs: 10000, text: "我们一起去公园" },
   ]);
  });
@@ -84,6 +85,36 @@ describe("normalizeTimedTextSegments", () => {
    ).toEqual([{ startMs: 1000, endMs: 2500, text: "欢迎回来" }]);
   },
  );
+});
+
+describe("mergeCaptionPhrases", () => {
+ const phrase = (startMs: number, endMs: number, text: string) => ({ startMs, endMs, text });
+
+ it("joins caption phrases into one sentence of about one breath", () => {
+  const result = mergeCaptionPhrases([
+   phrase(47_000, 49_000, "长在普通家庭"),
+   phrase(49_000, 51_000, "一张普通的脸"),
+   phrase(51_000, 53_000, "普通的成绩"),
+   phrase(53_000, 55_000, "想着普通的事情"),
+   phrase(55_000, 57_000, "我就是 这样一个普通的人"),
+  ]);
+
+  expect(result.map((segment) => segment.text)).toEqual([
+   "长在普通家庭，一张普通的脸，普通的成绩，想着普通的事情",
+   "我就是 这样一个普通的人",
+  ]);
+  expect(result[0]).toMatchObject({ startMs: 47_000, endMs: 55_000 });
+ });
+
+ it("ends a sentence at a full stop or a real pause", () => {
+  const result = mergeCaptionPhrases([
+   phrase(0, 1500, "大家好。"),
+   phrase(1500, 3000, "我是张锡峰"),
+   phrase(4500, 6000, "来自河北"),
+  ]);
+
+  expect(result.map((segment) => segment.text)).toEqual(["大家好。", "我是张锡峰", "来自河北"]);
+ });
 });
 
 describe("mergeShortSegments", () => {

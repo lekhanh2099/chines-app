@@ -12,50 +12,79 @@ function joinSegmentTexts(first: string, second: string): string {
  return `${first}${connector}${second}`;
 }
 
-export function mergeShortSegments(segments: TranscriptSegment[]): TranscriptSegment[] {
- if (segments.length <= 1) return segments.slice(0, MAX_TRANSCRIPT_SEGMENTS);
+function combineSegments(current: TranscriptSegment, next: TranscriptSegment): TranscriptSegment {
+ const combinedText = joinSegmentTexts(current.text, next.text);
+ const nextTextIndex = combinedText.length - next.text.length;
+ const wordTimings = [
+  ...(current.wordTimings ?? []),
+  ...(next.wordTimings ?? []).map((word) => ({
+   ...word,
+   startIndex: word.startIndex + nextTextIndex,
+   endIndex: word.endIndex + nextTextIndex,
+  })),
+ ];
+ return {
+  startMs: current.startMs,
+  endMs: Math.max(current.endMs, next.endMs),
+  text: combinedText,
+  ...(wordTimings.length > 0 && { wordTimings }),
+ };
+}
 
- const merged: TranscriptSegment[] = [];
- let current = segments[0];
-
- for (let index = 1; index < segments.length; index += 1) {
-  const next = segments[index];
-  if (!current || !next) continue;
-
-  const currentDurationMs = current.endMs - current.startMs;
-  const isShort =
-   currentDurationMs < SHORT_SEGMENT_DURATION_MS || current.text.length < SHORT_SEGMENT_TEXT_LENGTH;
-  const gapMs = next.startMs - current.endMs;
-  const combinedText = joinSegmentTexts(current.text, next.text);
-
-  if (isShort && gapMs <= MAX_MERGE_GAP_MS && combinedText.length <= MAX_MERGED_TEXT_LENGTH) {
-   const nextTextIndex = combinedText.length - next.text.length;
-   const wordTimings = [
-    ...(current.wordTimings ?? []),
-    ...(next.wordTimings ?? []).map((word) => ({
-     ...word,
-     startIndex: word.startIndex + nextTextIndex,
-     endIndex: word.endIndex + nextTextIndex,
-    })),
-   ];
-   current = {
-    startMs: current.startMs,
-    endMs: Math.max(current.endMs, next.endMs),
-    text: combinedText,
-    ...(wordTimings.length > 0 && { wordTimings }),
-   };
+/** Joins each cue into the one before it while `shouldJoin` allows. */
+function joinSegments(
+ segments: TranscriptSegment[],
+ shouldJoin: (current: TranscriptSegment, next: TranscriptSegment) => boolean,
+): TranscriptSegment[] {
+ const [first, ...rest] = segments;
+ if (!first) return [];
+ const joined: TranscriptSegment[] = [];
+ let current = first;
+ for (const next of rest) {
+  if (shouldJoin(current, next)) {
+   current = combineSegments(current, next);
    continue;
   }
-
-  merged.push(current);
+  joined.push(current);
   current = next;
  }
+ joined.push(current);
+ return joined.slice(0, MAX_TRANSCRIPT_SEGMENTS);
+}
 
- if (current) {
-  merged.push(current);
- }
+export function mergeShortSegments(segments: TranscriptSegment[]): TranscriptSegment[] {
+ return joinSegments(segments, (current, next) => {
+  const isShort =
+   current.endMs - current.startMs < SHORT_SEGMENT_DURATION_MS ||
+   current.text.length < SHORT_SEGMENT_TEXT_LENGTH;
+  return (
+   isShort &&
+   next.startMs - current.endMs <= MAX_MERGE_GAP_MS &&
+   joinSegmentTexts(current.text, next.text).length <= MAX_MERGED_TEXT_LENGTH
+  );
+ });
+}
 
- return merged.slice(0, MAX_TRANSCRIPT_SEGMENTS);
+// Captions arrive a phrase at a time; practice works on whole sentences of about this size.
+const CAPTION_SENTENCE_MAX_CHARACTERS = 26;
+const CAPTION_SENTENCE_MAX_MS = 9_000;
+const CAPTION_PAUSE_MS = 800;
+const CAPTION_SENTENCE_END_PATTERN = /[。！？!?…]["”’」』）》】]*$/u;
+
+/**
+ * Joins caption phrases into sentences: up to a sentence-ending mark, a real pause,
+ * or the length one breath can carry.
+ */
+export function mergeCaptionPhrases(segments: TranscriptSegment[]): TranscriptSegment[] {
+ return joinSegments(segments, (current, next) => {
+  if (CAPTION_SENTENCE_END_PATTERN.test(current.text.trim())) return false;
+  if (next.startMs - current.endMs > CAPTION_PAUSE_MS) return false;
+  if (next.endMs - current.startMs > CAPTION_SENTENCE_MAX_MS) return false;
+  return (
+   countSpokenCharacters(current.text) + countSpokenCharacters(next.text) <=
+   CAPTION_SENTENCE_MAX_CHARACTERS
+  );
+ });
 }
 
 export function normalizeTimedTextSegments(
@@ -127,7 +156,7 @@ export function normalizeTimedTextSegments(
   return wordTimings.length > 1 ? { ...segment, wordTimings } : segment;
  });
 
- return mergeShortSegments(timed).slice(0, MAX_TRANSCRIPT_SEGMENTS);
+ return mergeCaptionPhrases(timed);
 }
 
 /**

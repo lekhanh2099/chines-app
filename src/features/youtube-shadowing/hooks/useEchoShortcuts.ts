@@ -18,11 +18,13 @@ type EchoShortcutActions = {
  previous: () => void;
  next: () => void;
  rate: (rating: EchoRating) => void;
+ markStart: () => void;
+ markEnd: () => void;
 };
 
 /**
  * Keyboard control for the echo loop: Space listens, R records, C compares, L loops,
- * the arrows change sentence and 1 to 3 rate. Typing in a field or a dialog is left alone.
+ * the arrows change sentence, 1 to 3 rate, and [ ] mark a stretch in free practice. Typing in a field or a dialog is left alone.
  */
 export function useEchoShortcuts(enabled: boolean, actions: EchoShortcutActions) {
  // Latest handlers for the window listener, so it is attached once per enabled state.
@@ -59,6 +61,10 @@ export function useEchoShortcuts(enabled: boolean, actions: EchoShortcutActions)
     current.previous();
    } else if (key === "arrowright") {
     current.next();
+   } else if (key === "[") {
+    current.markStart();
+   } else if (key === "]") {
+    current.markEnd();
    } else {
     return;
    }

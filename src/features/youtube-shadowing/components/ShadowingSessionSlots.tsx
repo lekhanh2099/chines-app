@@ -3,18 +3,21 @@
 import type { ComponentProps } from "react";
 import { useTranslations } from "next-intl";
 
-import { AppLoading } from "@/components/ui/feedback/app-loading";
+import { Typography } from "@/components/ui/display/typography";
+import { Card } from "@/components/ui/layout/card";
 
 import type { useChasePractice } from "../hooks/useChasePractice";
 import type { useEchoSession } from "../hooks/useEchoSession";
+import type { useSegmentPlayback } from "../hooks/useSegmentPlayback";
 import type { useVideoDictation } from "../hooks/useVideoDictation";
+import type { YoutubePlayerController } from "../hooks/useYoutubePlayer";
 import type { useShadowingSupport } from "../hooks/useYoutubeTranscript";
 import { measureSpeakingRate } from "../model/practice-review";
 import type { TranscriptSegment } from "../model/youtube-transcript.schemas";
 import { EchoPracticeControls } from "./EchoPracticeControls";
 import { EchoSummaryCard } from "./EchoSummaryCard";
+import { FreePracticeControls } from "./FreePracticeControls";
 import { ChaseRangeControls, MarkedRangeControls } from "./PracticeRangeControls";
-import { ShadowingNoScriptPanel } from "./ShadowingNoScriptPanel";
 import type { PlaybackRateKey } from "./ShadowingPlayerPanel";
 import { ShadowingSubtitleList } from "./ShadowingSubtitleList";
 import { VideoDictationPanel } from "./VideoDictationPanel";
@@ -55,36 +58,45 @@ export function DictationSlot({
  );
 }
 
-/** The echo loop for the current sentence, or the summary once the video is done. */
-export function EchoPracticeSlot({
+/** Beside the video once every sentence is rated: how the video went, and what to redo. */
+export function EchoSummarySlot({
  echoSession,
  title,
  segments,
  isTimed,
- isVideoPlaying,
- shortcutsEnabled,
 }: {
  echoSession: ReturnType<typeof useEchoSession>;
  title: string;
  segments: TranscriptSegment[];
  isTimed: boolean;
+}) {
+ const { echo, summary, startReview } = echoSession;
+ return (
+  <EchoSummaryCard
+   title={title}
+   sentenceCount={segments.length}
+   summary={summary}
+   speakingRate={isTimed ? measureSpeakingRate(segments) : 0}
+   paceDeltaSeconds={echo.paceDeltaSeconds}
+   onReview={startReview}
+  />
+ );
+}
+
+/** The echo loop for the current sentence; nothing while the summary is open. */
+export function EchoPracticeSlot({
+ echoSession,
+ isTimed,
+ isVideoPlaying,
+ shortcutsEnabled,
+}: {
+ echoSession: ReturnType<typeof useEchoSession>;
+ isTimed: boolean;
  isVideoPlaying: boolean;
  shortcutsEnabled: boolean;
 }) {
- const { echo, practice, summary, summaryOpen, startReview } = echoSession;
- if (summaryOpen) {
-  return (
-   <EchoSummaryCard
-    title={title}
-    sentenceCount={segments.length}
-    summary={summary}
-    speakingRate={isTimed ? measureSpeakingRate(segments) : 0}
-    paceDeltaSeconds={echo.paceDeltaSeconds}
-    onReview={startReview}
-   />
-  );
- }
- if (!echo.currentSegment) return null;
+ const { echo, practice, summaryOpen } = echoSession;
+ if (summaryOpen || !echo.currentSegment) return null;
  return (
   <EchoPracticeControls
    echo={echo}
@@ -131,58 +143,48 @@ export function ChaseSlot({
  );
 }
 
-function ShadowingScriptFallback({
- isPending,
- support,
- isLongVideo,
- onOpenManualDialog,
- onRetry,
+/** Listen and repeat before there is a script: on a stretch the learner marks while watching. */
+export function FreeEchoSlot({
+ chase,
+ player,
+ playback,
+ durationMs,
+ shortcutsEnabled,
 }: {
- isPending: boolean;
- support: ReturnType<typeof useShadowingSupport>;
- isLongVideo: boolean;
- onOpenManualDialog: () => void;
- onRetry: () => void;
+ chase: ReturnType<typeof useChasePractice>;
+ player: YoutubePlayerController;
+ playback: ReturnType<typeof useSegmentPlayback>;
+ durationMs: number;
+ shortcutsEnabled: boolean;
 }) {
- const t = useTranslations("YoutubeShadowing");
- if (isPending) {
-  return (
-   <AppLoading
-    variant="section"
-    surface="card"
-    className="h-full min-h-0"
-    label={t("noScript.loadingCaptions")}
-   />
-  );
- }
  return (
-  <div className="h-full min-h-0 overflow-y-auto overscroll-contain scrollbar-soft">
-   <ShadowingNoScriptPanel
-    aiPending={support.transcriptionPending}
-    aiError={support.transcriptionError}
-    isLongVideo={isLongVideo}
-    onOpenManualDialog={onOpenManualDialog}
-    onRetryCaptions={onRetry}
-    onGenerate={support.generate}
-   />
-  </div>
+  <FreePracticeControls
+   range={chase.range}
+   startMs={chase.marks.startMs}
+   endMs={chase.marks.endMs}
+   durationMs={durationMs}
+   isVideoPlaying={player.isPlaying}
+   shortcutsEnabled={shortcutsEnabled}
+   pauseVideo={player.pause}
+   playVideo={player.play}
+   playRange={playback.playRange}
+   cancelAutoStop={playback.cancelAutoStop}
+   onMarkStart={chase.markStart}
+   onMarkEnd={chase.markEnd}
+  />
  );
 }
 
-/** The right-hand column: the subtitles once there are some, otherwise how they are fetched. */
-export function ShadowingSubtitleColumn({
+/** The bottom of the page: the script once there is one, otherwise where it will appear. */
+export function ShadowingScriptSection({
  support,
  activeIndex,
  isTextHidden,
  ratings,
  ratedCount,
  dictationScores,
- isTranscriptPending,
- isLongVideo,
  onSelectSegment,
- onOpenManualDialog,
  onStepManual,
- onRetryTranscript,
 }: {
  support: ReturnType<typeof useShadowingSupport>;
  activeIndex: number;
@@ -190,42 +192,43 @@ export function ShadowingSubtitleColumn({
  ratings: ComponentProps<typeof ShadowingSubtitleList>["ratings"];
  ratedCount: number;
  dictationScores: number[];
- isTranscriptPending: boolean;
- isLongVideo: boolean;
  onSelectSegment: (index: number) => void;
- onOpenManualDialog: () => void;
  onStepManual: (delta: number) => void;
- onRetryTranscript: () => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
+ if (support.effectiveSegments.length === 0) {
+  return (
+   <div
+    aria-label={t("workspace.subtitlesAria")}
+    className="flex min-h-24 min-w-0 flex-1 items-center justify-center rounded-xl border border-dashed border-border-default p-4"
+   >
+    <Typography as="p" variant="bodySmall" tone="muted">
+     {t("script.placeholder")}
+    </Typography>
+   </div>
+  );
+ }
  return (
-  <aside
+  <Card
+   variant="default"
+   padding="none"
    aria-label={t("workspace.subtitlesAria")}
-   className="flex min-w-0 flex-col border-t border-border-subtle px-3 py-4 lg:min-h-0 lg:overflow-hidden lg:border-t-0 lg:border-l"
+   className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
   >
-   {support.effectiveSegments.length > 0 ? (
-    <ShadowingSubtitleList
-     segments={support.effectiveSegments}
-     isTimed={support.isTimed}
-     source={support.source}
-     activeIndex={activeIndex}
-     isTextHidden={isTextHidden}
-     ratings={ratings}
-     ratedCount={ratedCount}
-     dictationScores={dictationScores}
-     statusText={support.transcriptionPending ? t("ai.transcribing") : ""}
-     onSelectSegment={onSelectSegment}
-     onStepManual={onStepManual}
-    />
-   ) : (
-    <ShadowingScriptFallback
-     isPending={isTranscriptPending}
-     support={support}
-     isLongVideo={isLongVideo}
-     onOpenManualDialog={onOpenManualDialog}
-     onRetry={onRetryTranscript}
-    />
-   )}
-  </aside>
+   <ShadowingSubtitleList
+    segments={support.effectiveSegments}
+    translations={support.translationVisible && !isTextHidden ? support.translations : []}
+    isTimed={support.isTimed}
+    source={support.source}
+    activeIndex={activeIndex}
+    isTextHidden={isTextHidden}
+    ratings={ratings}
+    ratedCount={ratedCount}
+    dictationScores={dictationScores}
+    statusText={support.transcriptionPending ? t("ai.transcribing") : ""}
+    onSelectSegment={onSelectSegment}
+    onStepManual={onStepManual}
+   />
+  </Card>
  );
 }

@@ -22,41 +22,31 @@ type ModeSwitchKey = z.infer<typeof modeSwitchKeySchema>;
 
 export function PracticeModeSwitch({
  value,
- canUseEcho,
  canUseDictation,
+ showUpcoming,
  onBeforeChange,
 }: {
  value: PracticeMode;
- canUseEcho: boolean;
  canUseDictation: boolean;
+ /** The coming-soon mode, left out where the header has no room for it. */
+ showUpcoming: boolean;
  onBeforeChange: (nextMode: PracticeMode) => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
 
- const items: SegmentedControlItem<ModeSwitchKey>[] = useMemo(
-  () => [
-   {
-    key: practiceModeSchema.enum.echo,
-    label: t("dictationMode.tabEcho"),
-    disabled: !canUseEcho,
-   },
-   {
-    key: practiceModeSchema.enum.shadowing,
-    label: t("dictationMode.tabShadowing"),
-   },
+ const items = useMemo(() => {
+  const allItems: SegmentedControlItem<ModeSwitchKey>[] = [
+   { key: practiceModeSchema.enum.echo, label: t("dictationMode.tabEcho") },
+   { key: practiceModeSchema.enum.shadowing, label: t("dictationMode.tabShadowing") },
    {
     key: practiceModeSchema.enum.dictation,
     label: t("dictationMode.tabDictation"),
     disabled: !canUseDictation,
    },
-   {
-    key: UPCOMING_MODE_KEY,
-    label: t("dictationMode.tabInterpretingSoon"),
-    disabled: true,
-   },
-  ],
-  [canUseDictation, canUseEcho, t],
- );
+   { key: UPCOMING_MODE_KEY, label: t("dictationMode.tabInterpretingSoon"), disabled: true },
+  ];
+  return allItems.filter((item) => showUpcoming || item.key !== UPCOMING_MODE_KEY);
+ }, [canUseDictation, showUpcoming, t]);
 
  const handleChange = (key: ModeSwitchKey) => {
   const parsed = practiceModeSchema.safeParse(key);
@@ -64,7 +54,6 @@ export function PracticeModeSwitch({
   const nextMode = parsed.data;
   if (nextMode === value) return;
   if (nextMode === practiceModeSchema.enum.dictation && !canUseDictation) return;
-  if (nextMode === practiceModeSchema.enum.echo && !canUseEcho) return;
   onBeforeChange(nextMode);
 
   const url = new URL(window.location.href);

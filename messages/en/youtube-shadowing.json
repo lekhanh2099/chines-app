@@ -34,7 +34,8 @@
   "tapToPlay": "Tap ▶ on the video to start playback — your microphone is still recording."
  },
  "hints": {
-  "headphones": "Wear headphones while shadowing so your mic does not pick up the video audio."
+  "headphones": "Wear headphones while shadowing so your mic does not pick up the video audio.",
+  "playRange": "play stretch"
  },
  "playerErrors": {
   "embedDisabled": "This video does not allow embedded playback outside YouTube.",
@@ -73,11 +74,14 @@
   "nextSentence": "Next",
   "listAria": "Caption transcript lines",
   "hiddenMask": "••••••••••••",
-  "summary": "{count} sentences · {source}",
-  "ratedCount": "{count} practised",
+  "summary": "Script · {count} sentences · {source}",
   "manualSource": "pasted script",
   "geminiSource": "Gemini transcript",
-  "youtubeSource": "YouTube captions"
+  "youtubeSource": "YouTube captions",
+  "summaryShort": "Script · {count} sentences",
+  "ratedCountShort": "{count} practised",
+  "ratedCountHint": "{count} practised · click a line to pick it",
+  "placeholder": "The script shows here once there is one."
  },
  "ai": {
   "transcribing": "Đang chép lời…",
@@ -102,16 +106,16 @@
  },
  "noScript": {
   "pasteScript": "Paste a script",
-  "retry": "Retry",
-  "guideTitle": "How to copy a script from YouTube",
-  "guideSteps": "On YouTube: open the video description → … More → Show transcript → copy and paste it here.",
   "transcribingTitle": "YouTube has no captions, so the app is asking Gemini to transcribe",
   "transcribingDescription": "It runs by itself with your Gemini key and usually takes about a minute. You can watch the video meanwhile.",
-  "failedTitle": "Could not transcribe this video yet",
   "longVideoNote": "Video longer than 30 minutes: Gemini transcribes only the first 30 minutes. YouTube captions have no length limit.",
   "openKeySettings": "Open key settings",
-  "retryCaptions": "Try YouTube captions again",
-  "loadingCaptions": "Loading captions from YouTube"
+  "loadingCaptions": "Loading captions from YouTube",
+  "title": "No script for this video yet",
+  "failedReason": "The video has no YouTube captions, and the AI transcript did not work.",
+  "retryTranscribe": "Transcribe again",
+  "pasteShort": "Paste script",
+  "whileWaiting": "Meanwhile you can practise freely below. Once there is a script, this box turns into the sentence you practise, without a reload."
  },
  "manualDialog": {
   "title": "Paste script manually",
@@ -167,14 +171,6 @@
   "micDenied": "The browser has not allowed the microphone, so recording is not available yet.",
   "allowMic": "Allow microphone",
   "micOptional": "Without a microphone you can still listen, loop and rate. Only recording and comparing are locked.",
-  "recordingHint": "The video is paused while recording. Recording stops by itself after twice the sentence length.",
-  "pace": {
-   "matched": "Take {attempt}. Your pace is close to the video.",
-   "slower": "Take {attempt}. You were {difference} slower than the video.",
-   "faster": "Take {attempt}. You were {difference} faster than the video."
-  },
-  "takeReady": "Take {attempt}.",
-  "untimedHint": "The video does not stop per sentence: press Space to play. Recording, replay and rating work as usual.",
   "compare": "Listen A/B",
   "record": "Record",
   "recordAgain": "Record again",
@@ -187,11 +183,10 @@
    "good": "Good, next"
   },
   "hints": {
-   "listen": "play the sentence",
-   "record": "record, press again to stop",
-   "compare": "video, then you",
+   "listen": "play sentence",
    "navigate": "change sentence"
-  }
+  },
+  "translationFailed": "Translation failed · retry"
  },
  "notifications": {
   "transcribingTitle": "Transcribing with Gemini",
@@ -228,7 +223,12 @@
   "clear": "Clear marks",
   "hint": "Free practice: watch the video and mark a start and an end to loop or speak along with exactly that stretch.",
   "rangeReady": "The stretch is {seconds} seconds long. Speaking along plays exactly this stretch, then stops.",
-  "rangeInvalid": "The end mark must come after the start mark."
+  "rangeInvalid": "The end mark must come after the start mark.",
+  "title": "Free practice",
+  "range": "Clip {start} – {end} · {seconds}",
+  "startOnly": "Start {time} · now mark the end",
+  "hintShort": "Watch the video, then mark a start and an end to practise that stretch.",
+  "playRange": "Play this stretch in the video"
  },
  "summary": {
   "title": "{count} sentences done",

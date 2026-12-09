@@ -25,6 +25,7 @@ const SubtitleRow = memo(function SubtitleRow({
  isActive,
  marker,
  text,
+ meaning,
  rating,
  dictationScore,
  onSelect,
@@ -35,6 +36,8 @@ const SubtitleRow = memo(function SubtitleRow({
  isActive: boolean;
  marker: string;
  text: string;
+ /** The Vietnamese meaning, shown after the sentence on a wide screen; empty to leave out. */
+ meaning: string;
  rating?: EchoRating;
  /** Negative when the sentence has no dictation score to show. */
  dictationScore: number;
@@ -52,8 +55,9 @@ const SubtitleRow = memo(function SubtitleRow({
     }}
     type="button"
     variant={isActive ? "active" : "navigation"}
-    size="tabRail"
+    size="quickSettings"
     align="start"
+    wrap="normal"
     aria-current={isActive ? "true" : undefined}
     className="w-full"
     onClick={() => onSelect(index)}
@@ -78,6 +82,13 @@ const SubtitleRow = memo(function SubtitleRow({
       {text}
      </HanziText>
     </span>
+    {meaning ? (
+     <span className="hidden max-w-105 min-w-0 shrink lg:block">
+      <Typography as="span" variant="caption" tone="muted" clamp="one" lang="vi">
+       {meaning}
+      </Typography>
+     </span>
+    ) : null}
     {dictationScore >= 0 ? (
      <Typography as="span" variant="caption" tone={scoreTone} className="shrink-0">
       {`${dictationScore}%`}
@@ -91,6 +102,7 @@ const SubtitleRow = memo(function SubtitleRow({
 /** The subtitle column: one line per sentence, with how the learner rated it. */
 export function ShadowingSubtitleList({
  segments,
+ translations,
  isTimed,
  source,
  activeIndex,
@@ -103,6 +115,8 @@ export function ShadowingSubtitleList({
  onStepManual,
 }: {
  segments: TranscriptSegment[];
+ /** Meanings by sentence; empty while they are hidden. */
+ translations: string[];
  isTimed: boolean;
  source: ShadowingProgress["source"];
  activeIndex: number;
@@ -165,18 +179,28 @@ export function ShadowingSubtitleList({
      : t("script.youtubeSource");
 
  return (
-  <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-0.5">
-   <div className="flex min-w-0 shrink-0 items-center justify-between gap-3 px-2.5 pb-2.5">
-    <Typography as="span" variant="bodySmall" tone="muted" clamp="one">
-     {t("script.summary", { count: segments.length, source: sourceLabel })}
+  <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+   <div className="flex min-h-9 min-w-0 shrink-0 items-center justify-between gap-3 border-b border-border-default px-3.5">
+    <Typography as="span" variant="caption" tone="muted" clamp="one">
+     <span className="lg:hidden">{t("script.summaryShort", { count: segments.length })}</span>
+     <span className="hidden lg:inline">
+      {t("script.summary", { count: segments.length, source: sourceLabel })}
+     </span>
     </Typography>
-    <Typography as="span" variant="bodySmall" tone="muted" className="shrink-0" aria-live="polite">
-     {statusText || t("script.ratedCount", { count: ratedCount })}
+    <Typography as="span" variant="caption" tone="muted" className="shrink-0" aria-live="polite">
+     {statusText ? (
+      statusText
+     ) : (
+      <>
+       <span className="lg:hidden">{t("script.ratedCountShort", { count: ratedCount })}</span>
+       <span className="hidden lg:inline">{t("script.ratedCountHint", { count: ratedCount })}</span>
+      </>
+     )}
     </Typography>
    </div>
 
    {!isTimed ? (
-    <div className="flex min-w-0 shrink-0 items-center justify-between gap-2 px-2.5 pb-2">
+    <div className="flex min-w-0 shrink-0 items-center justify-between gap-2 border-b border-border-default px-3.5 py-1.5">
      <Typography as="p" variant="caption" tone="muted" className="min-w-0 flex-1">
       {t("script.untimedBanner")}
      </Typography>
@@ -209,7 +233,7 @@ export function ShadowingSubtitleList({
     ref={listPaneRef}
     tabIndex={0}
     aria-label={t("script.listAria")}
-    className="relative grid max-h-96 min-h-0 flex-1 content-start gap-0.5 overflow-y-auto scrollbar-soft lg:max-h-none lg:overscroll-contain"
+    className="relative grid max-h-80 min-h-0 flex-1 content-start gap-0.5 overflow-y-auto p-1.5 scrollbar-soft lg:max-h-none lg:overscroll-contain"
    >
     {segments.map((segment, index) => {
      const dictationScore = dictationScores[index] ?? -1;
@@ -220,6 +244,7 @@ export function ShadowingSubtitleList({
        isActive={index === activeIndex}
        marker={isTimed ? formatTimestampMs(segment.startMs) : `${index + 1}`}
        text={isTextHidden && dictationScore < 0 ? hiddenMask : segment.text}
+       meaning={translations[index] ?? ""}
        rating={ratings[String(index)]}
        dictationScore={dictationScore}
        onSelect={onSelectSegment}
