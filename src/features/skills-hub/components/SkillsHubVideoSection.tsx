@@ -47,7 +47,7 @@ export function SkillsHubVideoSection() {
  const unavailableChannelCount = suggestions.data?.unavailableChannelCount ?? 0;
 
  return (
-  <Card variant="section" padding="lg" className="grid min-w-0 gap-4">
+  <Card variant="section" padding="lg" className="@container grid min-w-0 gap-4">
    <div className="flex min-w-0 items-start gap-3">
     <IconTile tone="accent" size="md">
      <AudioLines aria-hidden="true" />
@@ -62,7 +62,7 @@ export function SkillsHubVideoSection() {
     </div>
    </div>
 
-   <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
+   <div className="grid min-w-0 gap-3 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] @2xl:items-start">
     <div role="group" aria-label={t("topicsAria")} className="flex min-w-0 flex-wrap gap-2">
      {shadowingVideoTopicSchema.options.map((option) => (
       <Chip
@@ -87,9 +87,9 @@ export function SkillsHubVideoSection() {
     <Card variant="subtle" padding="md" asChild>
      <section
       aria-label={t("continue.label")}
-      className="grid min-w-0 gap-3 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center"
+      className="grid min-w-0 gap-3 @lg:grid-cols-[12rem_minmax(0,1fr)] @lg:items-center"
      >
-      <div className="hidden sm:block">
+      <div className="hidden @lg:block">
        <VideoThumbnail videoId={current.videoId} />
       </div>
       <div className="grid min-w-0 gap-2">
@@ -137,14 +137,14 @@ export function SkillsHubVideoSection() {
      />
     ) : freshVideos && freshVideos.length > 0 ? (
      <>
-      <ul className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid min-w-0 gap-3 @md:grid-cols-2 @2xl:grid-cols-3 @5xl:grid-cols-4">
        {freshVideos.map((video) => (
         <li key={video.videoId} className="min-w-0">
          <Card variant="interactive" padding="sm" asChild>
           <Link
            href={{ pathname: "/shadowing", query: { v: video.videoId } }}
            prefetch={false}
-           className="grid h-full min-w-0 grid-cols-[7rem_minmax(0,1fr)] content-start items-start gap-x-3 gap-y-2 sm:grid-cols-1"
+           className="grid h-full min-w-0 grid-cols-[7rem_minmax(0,1fr)] content-start items-start gap-x-3 gap-y-2 @md:grid-cols-1"
           >
            <VideoThumbnail videoId={video.videoId} />
            <span className="grid min-w-0 gap-1">

@@ -84,7 +84,7 @@ export function SkillsHubReadingSection() {
 
  return (
   <Card variant="section" padding="lg" className="grid min-w-0 gap-4">
-   <div className="flex min-w-0 flex-wrap items-start gap-3">
+   <div className="flex min-w-0 items-start gap-3">
     <IconTile tone="warning" size="md">
      <Newspaper aria-hidden="true" />
     </IconTile>
@@ -96,12 +96,6 @@ export function SkillsHubReadingSection() {
       {t("description")}
      </Typography>
     </div>
-    <Button variant="ghost" size="toolbar" asChild>
-     <Link href="/daily-reading" prefetch={false}>
-      <Library data-icon="inline-start" aria-hidden="true" />
-      {t("library")}
-     </Link>
-    </Button>
    </div>
 
    {latest ? (
@@ -195,6 +189,14 @@ export function SkillsHubReadingSection() {
      ))}
     </ul>
    ) : null}
+   <div>
+    <Button variant="ghost" size="toolbar" asChild>
+     <Link href="/daily-reading" prefetch={false}>
+      <Library data-icon="inline-start" aria-hidden="true" />
+      {t("library")}
+     </Link>
+    </Button>
+   </div>
   </Card>
  );
 }

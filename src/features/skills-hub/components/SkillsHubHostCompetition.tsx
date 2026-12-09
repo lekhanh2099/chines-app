@@ -49,7 +49,7 @@ export function SkillsHubHostCompetition({ practiced }: { practiced: ShadowingPr
     ))}
    </div>
 
-   <ul className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+   <ul className="grid min-w-0 gap-3 @md:grid-cols-2 @2xl:grid-cols-3 @5xl:grid-cols-4">
     {hostCompetitionVideosForStage(stage).map((video) => {
      const progress = progressByVideoId.get(video.videoId);
      const duration = formatDurationSeconds(video.durationSeconds);
@@ -59,7 +59,7 @@ export function SkillsHubHostCompetition({ practiced }: { practiced: ShadowingPr
         <Link
          href={{ pathname: "/shadowing", query: { v: video.videoId } }}
          prefetch={false}
-         className="grid h-full min-w-0 grid-cols-[7rem_minmax(0,1fr)] content-start items-start gap-x-3 gap-y-2 sm:grid-cols-1"
+         className="grid h-full min-w-0 grid-cols-[7rem_minmax(0,1fr)] content-start items-start gap-x-3 gap-y-2 @md:grid-cols-1"
         >
          <VideoThumbnail videoId={video.videoId} />
          <span className="grid min-w-0 gap-1">
