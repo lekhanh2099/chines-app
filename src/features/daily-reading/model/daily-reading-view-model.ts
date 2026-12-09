@@ -92,6 +92,21 @@ export function getDailyReadingLearningSummary(reading: DailyReading) {
  };
 }
 
+const INTERNAL_PARAGRAPH_ROLE_PATTERN = /^(?:source[-_]?)?p(?:aragraph)?[-_]?\d+(?:::.+)?$/i;
+const GENERIC_PARAGRAPH_ROLE_PATTERN = /^(?:main|body|paragraph|content|text)$/i;
+
+function normalizeDailyReadingParagraphRole(
+ roleVi: string | undefined,
+ paragraphId: string,
+): string | undefined {
+ const trimmed = roleVi?.trim();
+ if (!trimmed) return undefined;
+ if (trimmed.toLowerCase() === paragraphId.trim().toLowerCase()) return undefined;
+ if (INTERNAL_PARAGRAPH_ROLE_PATTERN.test(trimmed)) return undefined;
+ if (GENERIC_PARAGRAPH_ROLE_PATTERN.test(trimmed)) return undefined;
+ return trimmed;
+}
+
 export function buildDailyReadingReaderDocument(
  reading: DailyReading,
  transientTranslationParagraphs: DailyReadingTranslationProgressEvent["paragraphs"],
@@ -104,12 +119,13 @@ export function buildDailyReadingReaderDocument(
  );
  const segments: ReaderSegment[] = reading.article.paragraphs.map((paragraph) => {
   const translated = translationByParagraphId.get(paragraph.id);
+  const role = normalizeDailyReadingParagraphRole(translated?.roleVi, paragraph.id);
   return {
    id: paragraph.id,
    kind: "paragraph",
    zh: paragraph.zh,
    ...(translated?.vi ? { vi: translated.vi } : {}),
-   ...(translated?.roleVi ? { role: translated.roleVi } : {}),
+   ...(role ? { role } : {}),
   };
  });
  const capabilities: ReaderContentCapability[] = ["pinyin", "translation"];

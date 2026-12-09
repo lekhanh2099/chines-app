@@ -21,7 +21,7 @@ const readerSourceTargetSchema = z
 
 type ReaderSourceTarget = z.output<typeof readerSourceTargetSchema>;
 
-export function buildReaderSourceHref(input: ReaderSourceTarget, baseHref = "/reader") {
+export function buildReaderSourceHref(input: ReaderSourceTarget, baseHref = "/hsk") {
  const target = readerSourceTargetSchema.parse(input);
  const [pathname, search] = baseHref.split("?");
  const params = new URLSearchParams(search);

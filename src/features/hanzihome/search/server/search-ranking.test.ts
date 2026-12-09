@@ -151,10 +151,12 @@ describe("rankSearchHits on the static corpus", async () => {
   expect(search("doan tu", {}, [engine]).results[0]?.item.title).toBe("团聚");
  });
 
- it("finds Studio Reader paragraphs and links to the Reader document", () => {
-  const response = search("鉴湖", { category: "reading" }, [engine]);
+ it("finds Studio Reader paragraphs and links to the active reading route", () => {
+  const response = search("笔记本电脑", { category: "reading" }, [engine]);
   expect(response.results.length).toBeGreaterThan(0);
   expect(response.results.every((result) => result.item.kind === "reader_document")).toBe(true);
-  expect(response.results[0]?.item.href).toMatch(/^\/(reader|hsk|humanities|personal-learning)/u);
+  expect(response.results[0]?.item.href).toMatch(
+   /^\/(hsk|humanities|personal-learning|daily-reading)/u,
+  );
  });
 });

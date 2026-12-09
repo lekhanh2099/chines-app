@@ -3,7 +3,8 @@
 import { useEffect, type ComponentProps } from "react";
 
 import { businessChineseReaderAnnotations } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
-import { formatContextualReadingPinyin } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
+import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
+import { LessonReaderHeaderSettings } from "@/features/hanzihome/reader-adapters/LessonReaderTools";
 import type { useVocabInspector } from "@/features/dictionary/hooks/useVocabInspector";
 import { Reader } from "@/features/reader/components/Reader";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
@@ -11,7 +12,6 @@ import { useReaderCommands } from "@/features/reader/runtime/reader-context";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import type { useReaderSessionPronunciation } from "@/features/reading/hooks/useReaderSessionPronunciation";
 import type { useMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
-import type { analyzeDailyReadingText } from "@/features/daily-reading/components/daily-reading-library-utils";
 import type { useDailyReadingAnnotations } from "@/features/daily-reading/hooks/useDailyReadingAnnotations";
 
 type DailyReadingAnnotations = ReturnType<typeof useDailyReadingAnnotations>;
@@ -20,7 +20,8 @@ type DailyReadingReaderTabProps = {
  readerDocument: ReaderDocumentModel;
  vocabulary: ReaderServices["vocabulary"];
  pronunciation: ReturnType<typeof useReaderSessionPronunciation>;
- titlePronunciation: ReturnType<typeof analyzeDailyReadingText>;
+ displayMode: LessonDisplayMode;
+ onDisplayModeChange: (updates: Partial<LessonDisplayMode>) => void;
  display: NonNullable<ComponentProps<typeof Reader>["display"]>;
  speech: ReturnType<typeof useMandarinReaderSpeechService>;
  annotations: DailyReadingAnnotations["annotationsQuery"]["data"];
@@ -36,7 +37,8 @@ export function DailyReadingReaderTab({
  readerDocument,
  vocabulary,
  pronunciation,
- titlePronunciation,
+ displayMode,
+ onDisplayModeChange,
  display,
  speech,
  annotations,
@@ -45,23 +47,26 @@ export function DailyReadingReaderTab({
  readerTabActive,
  renderLayout,
 }: DailyReadingReaderTabProps) {
+ const { title: _title, titleVi: _titleVi, ...bodyDocument } = readerDocument;
  return (
   <>
    <Reader
     data={{
-     ...readerDocument,
+     ...bodyDocument,
      segments: pronunciation.segments,
-     ...(titlePronunciation
-      ? { titlePinyin: formatContextualReadingPinyin(titlePronunciation) }
-      : {}),
     }}
     display={display}
     services={{
      speech,
      vocabulary,
+     compactContent: true,
      placeToolbarInLayout: readerTabActive,
      renderReader: (layout) => (
       <>
+       <LessonReaderHeaderSettings
+        displayMode={displayMode}
+        onDisplayModeChange={onDisplayModeChange}
+       />
        <StopPlaybackWhenHidden hidden={!readerTabActive} />
        {renderLayout(layout)}
       </>
@@ -69,6 +74,8 @@ export function DailyReadingReaderTab({
      toolbar: {
       hidePinyinToggle: true,
       hideTranslationToggle: true,
+      hideAdvancedTools: true,
+      hideSegmentNavigation: true,
      },
      annotations: {
       items: businessChineseReaderAnnotations(annotations ?? []),

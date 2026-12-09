@@ -14,6 +14,7 @@ function readerDocumentDocuments(
 ): SearchDocument[] {
  const { document, paragraphs } = resource;
  const href = resolveReadingDocumentHref(document);
+ if (href.length === 0) return [];
  const metadata = { source: "reader", readerKind: document.kind, documentId: document.id };
  const subtitle = document.title_vi || undefined;
  return [

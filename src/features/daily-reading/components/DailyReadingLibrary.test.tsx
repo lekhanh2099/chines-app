@@ -193,12 +193,21 @@ vi.mock("@/features/reader/runtime/reader-context", async (importOriginal) => ({
  useReaderCommands: () => ({ stop: vi.fn() }),
 }));
 
+vi.mock("@/features/hanzihome/reader-adapters/LessonReaderTools", () => ({
+ LessonReaderHeaderSettings: () => null,
+}));
+
 vi.mock("@/features/reader/components/Reader", () => ({
  Reader: ({ services }: { services?: ReaderServices }) => {
   const content = (
    <div
     data-testid="reader-mock"
     data-has-annotations={Boolean(services?.annotations) ? "true" : "false"}
+    data-compact-toolbar={
+     services?.toolbar?.hideAdvancedTools && services?.toolbar?.hideSegmentNavigation
+      ? "true"
+      : "false"
+    }
    >
     Reader Mock
    </div>
@@ -254,5 +263,6 @@ describe("DailyReadingLibrary UI enhancements", () => {
   expect(markup).toContain(messages.DailyReading.tabs.reader);
   expect(markup).toContain(`aria-label="${messages.BusinessChinese.moreSectionsLabel}"`);
   expect(markup).toContain('data-has-annotations="true"');
+  expect(markup).toContain('data-compact-toolbar="true"');
  });
 });

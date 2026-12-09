@@ -20,7 +20,10 @@ import { useReaderSessionPronunciation } from "@/features/reading/hooks/useReade
 import { DailyReadingLearningSupportPanel } from "@/features/daily-reading/components/DailyReadingLearningSupportPanel";
 import { DailyReadingReaderTab } from "@/features/daily-reading/components/DailyReadingReaderTab";
 import { DailyReadingQuestions } from "@/features/daily-reading/components/DailyReadingQuestions";
-import { DailyReadingViewHeader } from "@/features/daily-reading/components/DailyReadingViewHeader";
+import {
+ DailyReadingMasthead,
+ DailyReadingViewHeader,
+} from "@/features/daily-reading/components/DailyReadingViewHeader";
 import { DailyReadingVocabPip } from "@/features/daily-reading/components/DailyReadingVocabPip";
 import { DailyReadingVocabularyTab } from "@/features/daily-reading/components/DailyReadingVocabularyTab";
 import {
@@ -46,6 +49,7 @@ import { useDailyReadingLibrary } from "@/features/daily-reading/services/daily-
 import { buildDailyReadingReaderDocument } from "@/features/daily-reading/model/daily-reading-view-model";
 import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
 import { BusinessChineseWorkspaceNavMenu } from "@/features/hanzihome/components/business-chinese/BusinessChineseWorkspaceNavMenu";
+import { useReadingFocusWorkspace } from "@/features/hanzihome/components/business-chinese/useReadingFocusWorkspace";
 import {
  splitWorkspaceTabs,
  useWorkspaceTabCapacity,
@@ -102,6 +106,13 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
    }),
   [locale],
  );
+ const shortDateFormatter = useMemo(
+  () =>
+   new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+   }),
+  [locale],
+ );
 
  const readerVocabulary: ReaderDocumentResource["vocabulary"] =
   reading && reading.enrichment.vocabulary.status === "ready"
@@ -140,6 +151,7 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
  const filteredVocabItems = filterDailyReadingVocabItems(vocabItems, vocabSearchQuery);
 
  useDailyReadingHeaderBreadcrumb(reading);
+ useReadingFocusWorkspace();
 
  if (reading === null || readerDocument === null) {
   return (
@@ -163,21 +175,32 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
  const { visibleTabs, overflowTabs } = splitWorkspaceTabs(tabItems, effectiveTab, tabCapacity);
  return (
   <div className="grid min-w-0 gap-3">
-   <DailyReadingViewHeader
-    reading={reading}
-    showTitle={effectiveTab !== "reader"}
-    displayMode={displayMode}
-    titlePronunciation={titlePronunciation}
-    dateFormatter={dateFormatter}
-    onBack={onBack}
-   />
+   {effectiveTab === "reader" ? (
+    <div className="flex items-center md:hidden">
+     <Button type="button" variant="ghost" size="toolbar" onClick={onBack}>
+      <ArrowLeft />
+      {t("document.back")}
+     </Button>
+    </div>
+   ) : (
+    <DailyReadingViewHeader
+     reading={reading}
+     displayMode={displayMode}
+     titlePronunciation={titlePronunciation}
+     shortDateFormatter={shortDateFormatter}
+     onBack={onBack}
+    />
+   )}
 
    <ReaderPronunciationSessionProvider>
     <DailyReadingReaderTab
      readerDocument={readerDocument}
      vocabulary={readerVocabulary}
      pronunciation={pronunciation}
-     titlePronunciation={titlePronunciation}
+     displayMode={displayMode}
+     onDisplayModeChange={(value) =>
+      learningState.updateSettings({ lessonTextDisplayMode: { ...displayMode, ...value } })
+     }
      display={{
       value: displayMode,
       onChange: (value) =>
@@ -204,10 +227,16 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
         />
        }
        actions={toolbar}
-       listClassName="sticky top-0 z-30 bg-background"
+       listClassName="sticky top-0 z-30 bg-background/95 backdrop-blur-sm"
        aria-label={t("tabs.aria")}
       >
        <TabsContent value="reader" className="grid gap-3 pt-3">
+        <DailyReadingMasthead
+         reading={reading}
+         displayMode={displayMode}
+         titlePronunciation={titlePronunciation}
+         shortDateFormatter={shortDateFormatter}
+        />
         {latestTranslationProgress !== undefined && translation === null ? (
          <DailyReadingTranslationProgressNotice
           failed={translationRun?.status === "failed"}

@@ -50,7 +50,7 @@ import { ReaderDocumentStudyTabs } from "@/features/reading/workspaces/ReaderDoc
 export const ReaderDocumentStudy = memo(function ReaderDocumentStudy({
  resource,
  stateOwner = "reader",
- backHref = "/reader",
+ backHref = "/hsk",
  backLabel,
  navigationDocuments = [],
  stickyParentTabs = false,

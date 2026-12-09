@@ -24,6 +24,13 @@ const fontSizes: Record<ReaderDisplay["hanziSize"], string> = {
  "2xl": "clamp(1.5rem, 4.5vw, 2.125rem)",
  "3xl": "clamp(1.75rem, 5vw, 2.625rem)",
 };
+const titleFontSizes: Record<ReaderDisplay["hanziSize"], string> = {
+ md: "clamp(1.375rem, 2.5vw, 1.625rem)",
+ lg: "clamp(1.5rem, 3vw, 1.875rem)",
+ xl: "clamp(1.75rem, 3.5vw, 2.125rem)",
+ "2xl": "clamp(1.875rem, 4vw, 2.375rem)",
+ "3xl": "clamp(2rem, 4.5vw, 2.625rem)",
+};
 export function getReaderFontFamily(font: ReaderDisplay["hanziFont"]) {
  return fontFamilies[font];
 }
@@ -35,5 +42,14 @@ export function getReaderTypographyStyle(
   fontFamily: getReaderFontFamily(display.hanziFont),
   fontSize: options.size === "inherit" ? undefined : fontSizes[options.size ?? display.hanziSize],
   fontWeight: display.hanziFont === "pinyin" ? 500 : 400,
+ };
+}
+export function getReaderTitleTypographyStyle(
+ display: Pick<ReaderDisplay, "hanziFont" | "hanziSize">,
+): CSSProperties {
+ return {
+  fontFamily: getReaderFontFamily(display.hanziFont),
+  fontSize: titleFontSizes[display.hanziSize],
+  fontWeight: 600,
  };
 }

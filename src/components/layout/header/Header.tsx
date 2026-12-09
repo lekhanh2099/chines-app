@@ -39,7 +39,6 @@ import { ProfileSettingsMenu } from "./ProfileSettingsMenu";
 
 type BreadcrumbMessageKey =
  | "breadcrumbs.study"
- | "breadcrumbs.reader"
  | "breadcrumbs.notebook"
  | "breadcrumbs.settings"
  | "breadcrumbs.radicals"
@@ -116,7 +115,7 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
      <HeaderContextArea toolbarContent={headerToolbarContent} simpleBreadcrumb={simpleBreadcrumb} />
 
      <HeaderUtilityArea
-      hideSearch={pathname === "/reader"}
+      hideSearch={false}
       focusModeEnabled={focusModeEnabled}
       user={user}
       lookupEnabled={lookupEnabled}
@@ -176,12 +175,6 @@ function SimpleRouteBreadcrumb({ breadcrumb }: { breadcrumb: SimpleHeaderBreadcr
 }
 
 function getSimpleHeaderBreadcrumb(pathname: string): SimpleHeaderBreadcrumb | null {
- if (pathname === "/reader") {
-  return {
-   parent: { labelKey: "breadcrumbs.study", href: "/hanzihome" },
-   labelKey: "breadcrumbs.reader",
-  };
- }
  if (pathname === "/notebook") return { labelKey: "breadcrumbs.notebook" };
  if (pathname === "/settings") return { labelKey: "breadcrumbs.settings" };
  if (pathname === "/radicals") return { labelKey: "breadcrumbs.radicals" };

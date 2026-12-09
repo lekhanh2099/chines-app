@@ -11,11 +11,7 @@ describe("navigation configuration", () => {
   const groupedItemIds = navigationGroups.flatMap((group) =>
    group.sections.flatMap((section) => section.itemIds),
   );
-  // Compatibility items stay registered but are intentionally left out of every group.
-  const compatibilityItemIds = new Set(["readerCourse", "readerPractice", "readerMock"]);
-  const primaryItemIds = Object.keys(navigationItems).filter(
-   (itemId) => itemId !== "settings" && !compatibilityItemIds.has(itemId),
-  );
+  const primaryItemIds = Object.keys(navigationItems).filter((itemId) => itemId !== "settings");
 
   expect(new Set(groupedItemIds).size).toBe(groupedItemIds.length);
   expect(groupedItemIds.toSorted()).toEqual(primaryItemIds.toSorted());
@@ -38,12 +34,7 @@ describe("navigation configuration", () => {
  });
 
  it("keeps high-priority notes with the primary learning destinations", () => {
-  expect(navigationGroups[0]?.sections[0]?.itemIds).toEqual([
-   "home",
-   "lessons",
-   "skillsHub",
-   "reader",
-  ]);
+  expect(navigationGroups[0]?.sections[0]?.itemIds).toEqual(["home", "lessons", "skillsHub"]);
   expect(navigationGroups[0]?.sections[1]).toMatchObject({
    id: "learning-reference",
    collapsible: false,
@@ -69,9 +60,12 @@ describe("navigation configuration", () => {
   expect(Object.hasOwn(navigationItems, "examHub")).toBe(false);
  });
 
- it("keeps reading and HSK destinations inside the learning journey", () => {
-  expect(navigationGroups[0]?.sections[0]?.itemIds).toContain("reader");
+ it("keeps skills and HSK destinations inside the learning journey", () => {
   expect(navigationGroups[0]?.sections[0]?.itemIds).toContain("skillsHub");
+  expect(Object.hasOwn(navigationItems, "reader")).toBe(false);
+  expect(Object.hasOwn(navigationItems, "readerCourse")).toBe(false);
+  expect(Object.hasOwn(navigationItems, "readerPractice")).toBe(false);
+  expect(Object.hasOwn(navigationItems, "readerMock")).toBe(false);
   expect(
    navigationGroups[0]?.sections.find((section) => section.id === "hsk-reading")?.itemIds,
   ).toEqual(["hskReading", "hskGrammar"]);
@@ -107,13 +101,8 @@ describe("navigation configuration", () => {
   expect(navigationItems.settings.aliases).toEqual(["/tts", "/data-quality", "/api-docs"]);
  });
 
- it("uses canonical Reader and HSK destinations while retaining the legacy HSK path", () => {
-  expect(navigationItems.reader.href).toBe("/reader");
-  expect(navigationItems.readerCourse.href).toBe("/reader/course");
-  expect(navigationItems.readerPractice.href).toBe("/reader/practice");
-  expect(navigationItems.readerMock.href).toBe("/reader/mock");
+ it("uses canonical HSK and textbook destinations", () => {
   expect(navigationItems.hskReading.href).toBe("/hsk");
-  expect(navigationItems.hskReading.aliases).toContain("/reader/hsk");
   expect(navigationItems.hskGrammar.href).toBe("/hsk/grammar");
   expect(navigationItems.businessChinese.href).toBe("/hsk/han-thuong-mai");
   expect(navigationItems.chineseBridge.href).toBe("/hsk/nhip-cau-han-ngu");

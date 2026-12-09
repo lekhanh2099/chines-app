@@ -20,7 +20,7 @@ vi.mock("next/navigation", () => ({
  useSearchParams: () => currentSearchParams,
 }));
 
-let currentPathname = "/reader";
+let currentPathname = "/skills";
 let currentSearchParams = new URLSearchParams();
 
 vi.mock("@/i18n/navigation", () => ({
@@ -77,7 +77,7 @@ const localeCases = [
 describe("Sidebar translations", () => {
  afterEach(() => {
   sidebarStore.actions.setCollapsed(false);
-  currentPathname = "/reader";
+  currentPathname = "/skills";
   currentSearchParams = new URLSearchParams();
  });
 
@@ -245,7 +245,7 @@ describe("Sidebar translations", () => {
     `href="${pathname}"`,
    );
    expect(markup).not.toContain(messages.Shell.search.quickAccess);
-   currentPathname = "/reader";
+   currentPathname = "/skills";
   },
  );
 
@@ -265,7 +265,7 @@ describe("Sidebar translations", () => {
 
    expect(activeLinks).toHaveLength(1);
    expect(activeLinks[0]).toContain('href="/hanzihome"');
-   currentPathname = "/reader";
+   currentPathname = "/skills";
   },
  );
 
@@ -306,7 +306,7 @@ describe("Sidebar translations", () => {
 
   expect(activeLinks).toHaveLength(1);
   expect(activeLinks[0]).toContain('href="/hanzihome"');
-  currentPathname = "/reader";
+  currentPathname = "/skills";
   currentSearchParams = new URLSearchParams();
  });
 
@@ -343,7 +343,7 @@ describe("Sidebar translations", () => {
   expect(activeDesktopLinks[0]).toContain('href="/skills"');
   expect(activeMobileLinks).toHaveLength(1);
   expect(activeMobileLinks[0]).toContain('href="/skills"');
-  currentPathname = "/reader";
+  currentPathname = "/skills";
   currentSearchParams = new URLSearchParams();
  });
 
@@ -393,7 +393,7 @@ describe("Sidebar translations", () => {
 
   expect(activeLinks).toHaveLength(1);
   expect(activeLinks[0]).toContain(`href="${pathname}"`);
-  currentPathname = "/reader";
+  currentPathname = "/skills";
  });
 
  it.each([
@@ -432,7 +432,7 @@ describe("Sidebar translations", () => {
    /<button(?=[^>]*data-variant="navigationRail")(?=[^>]*aria-controls="sidebar-group-learning")/,
   );
   expect(markup).toContain('id="sidebar-section-hsk-reading"');
-  expect(activeLink).toContain('href="/reader"');
+  expect(activeLink).toContain('href="/skills"');
   expect(activeLink).toContain("h-9");
   expect(activeLink).toContain("min-h-9");
   expect(activeLink).not.toContain("min-h-12");
@@ -452,7 +452,7 @@ describe("Tactile sidebar", () => {
  afterEach(() => {
   vi.restoreAllMocks();
   sidebarStore.actions.setCollapsed(false);
-  currentPathname = "/reader";
+  currentPathname = "/skills";
  });
 
  it.each([false, true])("renders one navigation rail with collapsed = %s", async (collapsed) => {
