@@ -1,12 +1,6 @@
 "use client";
 
-import {
- useState,
- useSyncExternalStore,
- type ComponentProps,
- type ReactNode,
- type Ref,
-} from "react";
+import { useState, type ComponentProps, type ReactNode, type Ref } from "react";
 import {
  ExternalLink,
  Headphones,
@@ -26,32 +20,13 @@ import {
  SegmentedControl,
  type SegmentedControlItem,
 } from "@/components/ui/forms/segmented-control";
-import { Separator } from "@/components/ui/layout/separator";
 
+import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import type { ShadowingRecordingItem } from "../hooks/useShadowingSession";
 import { formatDurationSeconds } from "../model/time-format";
-import { ShadowingRecordings } from "./ShadowingRecordings";
 
 export const playbackRateKeySchema = z.enum(["0.5", "0.75", "1"]);
 export type PlaybackRateKey = z.infer<typeof playbackRateKeySchema>;
-
-const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
-
-function subscribeDesktopMedia(callback: () => void) {
- if (typeof window === "undefined") return () => {};
- const query = window.matchMedia(DESKTOP_MEDIA_QUERY);
- query.addEventListener("change", callback);
- return () => query.removeEventListener("change", callback);
-}
-
-function getDesktopSnapshot() {
- if (typeof window === "undefined") return false;
- return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
-}
-
-function getServerDesktopSnapshot() {
- return false;
-}
 
 function ShadowingStatusLine({
  isRecording,
@@ -149,17 +124,17 @@ export function ShadowingPlayerPanel({
  loopEnabled,
  playbackRate,
  modeSwitchSlot,
- dictationSlot,
- isDictationMode = false,
- sentenceSlot,
+ isDictationMode,
+ hasSentenceCard,
+ sideSlot,
  practiceSlot,
  rangeSlot,
+ scriptSlot,
  onStartShadowing,
  onStopShadowing,
  onReplaySentence,
  onToggleLoop,
  onPlaybackRateChange,
- onDeleteRecording,
  onOpenRecordingsDialog,
 }: {
  videoId: string;
@@ -176,29 +151,29 @@ export function ShadowingPlayerPanel({
  canNavigateTimed: boolean;
  loopEnabled: boolean;
  playbackRate: PlaybackRateKey;
- modeSwitchSlot?: ReactNode;
- dictationSlot?: ReactNode;
- isDictationMode?: boolean;
- /** Shown beside the video on wide screens: the sentence being practised or playing. */
- sentenceSlot?: ReactNode;
- /** Shown under the video in place of the speak-along controls and the recordings list. */
- practiceSlot?: ReactNode;
+ /** Narrow screens only; a wide one has the switch in the page header. */
+ modeSwitchSlot: ReactNode;
+ isDictationMode: boolean;
+ /** The sentence card carries the speed buttons, so the speak-along row leaves them out. */
+ hasSentenceCard: boolean;
+ /** Beside the video on a wide screen, under it on a narrow one: the sentence, the dictation
+  * form, or how the script is being fetched. */
+ sideSlot: ReactNode;
+ /** Under the video, in place of the speak-along controls. */
+ practiceSlot: ReactNode;
  /** Speak-along only: which stretch of the video the next recording covers. */
- rangeSlot?: ReactNode;
+ rangeSlot: ReactNode;
+ /** At the bottom: the script, or where it will appear. */
+ scriptSlot: ReactNode;
  onStartShadowing: () => void;
  onStopShadowing: () => void;
  onReplaySentence: () => void;
  onToggleLoop: () => void;
  onPlaybackRateChange: (rate: PlaybackRateKey) => void;
- onDeleteRecording: (id: string) => void;
  onOpenRecordingsDialog: () => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
- const isDesktop = useSyncExternalStore(
-  subscribeDesktopMedia,
-  getDesktopSnapshot,
-  getServerDesktopSnapshot,
- );
+ const isDesktop = useDesktopLayout();
  const [playingLatestId, setPlayingLatestId] = useState("");
 
  const buttonSize = isDesktop ? "toolbar" : "touch";
@@ -208,12 +183,7 @@ export function ShadowingPlayerPanel({
 
  const latestRecording = recordings[0];
  const showLatestBanner =
-  !isDesktop &&
-  !isDictationMode &&
-  !practiceSlot &&
-  !isShadowing &&
-  !isRecording &&
-  Boolean(latestRecording);
+  !isDictationMode && !practiceSlot && !isShadowing && !isRecording && Boolean(latestRecording);
  const isPlayingLatest = Boolean(latestRecording && playingLatestId === latestRecording.id);
 
  const speedItems: SegmentedControlItem<PlaybackRateKey>[] = [
@@ -327,14 +297,13 @@ export function ShadowingPlayerPanel({
      variant="outline"
      size={buttonSize}
      disabled={recordings.length === 0}
-     className="lg:hidden"
      onClick={onOpenRecordingsDialog}
     >
      <Volume2 data-icon="inline-start" aria-hidden="true" />
      {t("controls.recordingsButton", { count: recordings.length })}
     </Button>
 
-    {sentenceSlot ? null : (
+    {hasSentenceCard ? null : (
      <div className="min-w-0">
       <SegmentedControl
        value={playbackRate}
@@ -373,31 +342,24 @@ export function ShadowingPlayerPanel({
  );
 
  const usesSpeakAlong = !practiceSlot && !isDictationMode;
- // Beside the video: the sentence, the dictation form, or the controls while there is no script.
- const sideContent = isDictationMode
-  ? dictationSlot
-  : (sentenceSlot ?? (usesSpeakAlong ? speakAlongControls : null));
 
+ // One column: the video and what goes with it on top, the practice controls under them,
+ // and the script at the bottom, filling what is left of a wide screen.
  return (
   <section
    aria-label={t("workspace.practiceAria")}
-   className="flex min-w-0 flex-col gap-3.5 px-3 py-3 sm:px-4 lg:min-h-0 lg:overflow-y-auto lg:scrollbar-soft lg:px-7 lg:pt-5 lg:pb-4"
+   className="flex min-w-0 flex-col gap-4 px-3 py-3 sm:px-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:scrollbar-soft lg:px-7 lg:pt-5 lg:pb-4"
   >
-   {modeSwitchSlot}
-   <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,480px)_minmax(18rem,1fr)] lg:gap-5">
+   <div className="lg:hidden">{modeSwitchSlot}</div>
+   <div className="grid min-w-0 shrink-0 gap-4 lg:grid-cols-[minmax(0,512px)_minmax(0,1fr)] lg:gap-6 @7xl:grid-cols-[minmax(0,640px)_minmax(0,1fr)]">
     {video}
-    {sideContent}
+    {sideSlot}
    </div>
 
-   {practiceSlot}
-   {usesSpeakAlong && sentenceSlot ? speakAlongControls : null}
+   {practiceSlot ? <div className="min-w-0 shrink-0">{practiceSlot}</div> : null}
+   {usesSpeakAlong ? <div className="min-w-0 shrink-0">{speakAlongControls}</div> : null}
 
-   {usesSpeakAlong && isDesktop ? (
-    <div className="grid min-w-0 gap-3">
-     <Separator />
-     <ShadowingRecordings recordings={recordings} onDelete={onDeleteRecording} />
-    </div>
-   ) : null}
+   <div className="flex min-w-0 flex-col lg:min-h-56 lg:flex-1">{scriptSlot}</div>
 
    {isPlayingLatest && latestRecording ? (
     <audio

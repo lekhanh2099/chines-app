@@ -34,7 +34,8 @@
   "tapToPlay": "Chạm ▶ trên video để bắt đầu phát — micro vẫn đang ghi âm."
  },
  "hints": {
-  "headphones": "Nên đeo tai nghe khi shadowing để tránh micro thu lẫn tiếng video."
+  "headphones": "Nên đeo tai nghe khi shadowing để tránh micro thu lẫn tiếng video.",
+  "playRange": "phát đoạn"
  },
  "playerErrors": {
   "embedDisabled": "Video này không cho phép phát nhúng ngoài YouTube.",
@@ -73,11 +74,14 @@
   "nextSentence": "Câu sau",
   "listAria": "Danh sách câu phụ đề",
   "hiddenMask": "••••••••••••",
-  "summary": "{count} câu · {source}",
-  "ratedCount": "{count} câu đã luyện",
+  "summary": "Script · {count} câu · {source}",
   "manualSource": "lời dán tay",
   "geminiSource": "lời Gemini chép",
-  "youtubeSource": "phụ đề YouTube"
+  "youtubeSource": "phụ đề YouTube",
+  "summaryShort": "Script · {count} câu",
+  "ratedCountShort": "{count} đã luyện",
+  "ratedCountHint": "{count} câu đã luyện · bấm dòng để chọn câu",
+  "placeholder": "Script hiện ở đây khi có lời."
  },
  "ai": {
   "transcribing": "Đang chép lời…",
@@ -102,16 +106,16 @@
  },
  "noScript": {
   "pasteScript": "Dán lời thoại",
-  "retry": "Thử lại",
-  "guideTitle": "Cách lấy script từ YouTube",
-  "guideSteps": "Trên YouTube: mở mô tả video → … Thêm → Hiện bản chép lời → copy toàn bộ và dán vào đây.",
   "transcribingTitle": "YouTube không có phụ đề nên app đang nhờ Gemini chép lời",
   "transcribingDescription": "Tự chạy bằng khoá Gemini của bạn, thường mất khoảng một phút. Trong lúc chờ bạn vẫn xem video được.",
-  "failedTitle": "Chưa chép được lời cho video này",
   "longVideoNote": "Video dài hơn 30 phút: Gemini chỉ chép 30 phút đầu. Phụ đề YouTube thì không giới hạn độ dài.",
   "openKeySettings": "Mở cài đặt khoá",
-  "retryCaptions": "Thử lấy phụ đề YouTube lại",
-  "loadingCaptions": "Đang lấy phụ đề từ YouTube"
+  "loadingCaptions": "Đang lấy phụ đề từ YouTube",
+  "title": "Chưa có lời cho video này",
+  "failedReason": "Video không có phụ đề YouTube, AI chép lời chưa được.",
+  "retryTranscribe": "Thử chép lại",
+  "pasteShort": "Dán lời",
+  "whileWaiting": "Trong lúc chờ vẫn luyện tự do được ngay bên dưới. Có lời thì khung này đổi thành câu đang luyện, không phải tải lại trang."
  },
  "manualDialog": {
   "title": "Dán script thủ công",
@@ -167,14 +171,6 @@
   "micDenied": "Trình duyệt chưa cho app dùng micro nên chưa ghi âm được.",
   "allowMic": "Cho phép micro",
   "micOptional": "Không có micro vẫn nghe, lặp câu và tự chấm được. Chỉ bước ghi và so sánh bị khoá.",
-  "recordingHint": "Video tạm dừng trong lúc ghi. Ghi tự dừng sau 2 lần độ dài câu.",
-  "pace": {
-   "matched": "Lần ghi thứ {attempt}. Bạn nói gần bằng nhịp video.",
-   "slower": "Lần ghi thứ {attempt}. Bạn nói chậm hơn video {difference}.",
-   "faster": "Lần ghi thứ {attempt}. Bạn nói nhanh hơn video {difference}."
-  },
-  "takeReady": "Lần ghi thứ {attempt}.",
-  "untimedHint": "Video không tự dừng theo câu: bạn tự bấm Space để phát. Ghi âm, nghe lại, tự chấm vẫn như thường.",
   "compare": "Nghe A/B",
   "record": "Ghi âm",
   "recordAgain": "Ghi lại",
@@ -187,11 +183,10 @@
    "good": "Tốt, câu tiếp"
   },
   "hints": {
-   "listen": "phát câu trong video",
-   "record": "ghi âm, bấm lần nữa để dừng",
-   "compare": "video rồi tới bạn",
+   "listen": "phát câu",
    "navigate": "đổi câu"
-  }
+  },
+  "translationFailed": "Chưa dịch được · thử lại"
  },
  "notifications": {
   "transcribingTitle": "Đang chép lời bằng Gemini",
@@ -228,7 +223,12 @@
   "clear": "Xoá điểm đánh dấu",
   "hint": "Luyện tự do: xem video, bấm đặt điểm đầu và điểm cuối để lặp hoặc nói đuổi đúng đoạn đó.",
   "rangeReady": "Đoạn dài {seconds} giây. Bắt đầu nhại sẽ phát đúng đoạn này rồi tự dừng.",
-  "rangeInvalid": "Điểm cuối phải nằm sau điểm đầu."
+  "rangeInvalid": "Điểm cuối phải nằm sau điểm đầu.",
+  "title": "Luyện tự do",
+  "range": "Đoạn {start} – {end} · {seconds}",
+  "startOnly": "Điểm đầu {time} · giờ đặt điểm cuối",
+  "hintShort": "Xem video, đặt điểm đầu và điểm cuối để luyện một đoạn.",
+  "playRange": "Phát đoạn này trong video"
  },
  "summary": {
   "title": "Xong {count} câu",

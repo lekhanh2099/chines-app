@@ -1,7 +1,6 @@
 {
  "header": {
   "title": "技能练习",
-  "description": "把听力、口语、每日阅读和听写集中在同一处。",
   "breadcrumbAria": "技能练习导航",
   "switchSectionAria": "切换技能练习栏目"
  },
@@ -35,7 +34,6 @@
  "otherSkills": "其他技能",
  "video": {
   "title": "视频跟读",
-  "description": "选一个真人发音的视频逐句跟读，或粘贴你自己的 YouTube 链接。",
   "topicsAria": "推荐视频主题",
   "topics": {
    "broadcast": "播音腔",
@@ -60,14 +58,31 @@
    "emptyTitle": "这个主题的新视频都练过了",
    "emptyDescription": "换个主题、粘贴自己的链接，或重练以前的视频。"
   },
-  "practiced": {
-   "title": "练过的视频",
-   "meta": "{saved} · {current}/{total} 句"
+  "hostCompetition": {
+   "chip": "2019 主持人大赛",
+   "title": "中央广播电视总台2019主持人大赛",
+   "stagesAria": "赛段",
+   "stages": {
+    "selfIntroduction": "自我展示 ({count})",
+    "guestHost": "代班主持 ({count})",
+    "hostDuel": "对决名嘴 ({count})",
+    "classicShow": "经典节目 ({count})",
+    "fieldReport": "现场报道 ({count})",
+    "artsFinal": "文艺决赛 ({count})",
+    "newsFinal": "新闻决赛 ({count})"
+   },
+   "meta": "{duration}",
+   "metaOpened": "{duration} · 已打开",
+   "metaStarted": "{duration} · 已练 {current}/{total} 句"
+  },
+  "pager": {
+   "page": "第 {current}/{total} 页",
+   "previous": "上一页",
+   "next": "下一页"
   }
  },
  "reading": {
   "title": "读新闻",
-  "description": "中文新闻文章，附翻译、词汇和问题。",
   "library": "文章库",
   "latest": "最新文章",
   "status": {

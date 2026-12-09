@@ -34,7 +34,8 @@
   "tapToPlay": "请轻点视频上的 ▶ 开始播放，麦克风仍在录音中。"
  },
  "hints": {
-  "headphones": "跟读时建议佩戴耳机，避免麦克风录进视频声音。"
+  "headphones": "跟读时建议佩戴耳机，避免麦克风录进视频声音。",
+  "playRange": "播放片段"
  },
  "playerErrors": {
   "embedDisabled": "该视频禁止在 YouTube 站外嵌入播放。",
@@ -73,11 +74,14 @@
   "nextSentence": "下一句",
   "listAria": "字幕文稿列表",
   "hiddenMask": "••••••••••••",
-  "summary": "{count} 句 · {source}",
-  "ratedCount": "已练 {count} 句",
+  "summary": "台词 · {count} 句 · {source}",
   "manualSource": "手动粘贴",
   "geminiSource": "Gemini 转写",
-  "youtubeSource": "YouTube 字幕"
+  "youtubeSource": "YouTube 字幕",
+  "summaryShort": "台词 · {count} 句",
+  "ratedCountShort": "已练 {count}",
+  "ratedCountHint": "已练 {count} 句 · 点击一行选句",
+  "placeholder": "有台词后会显示在这里。"
  },
  "ai": {
   "transcribing": "Đang chép lời…",
@@ -102,16 +106,16 @@
  },
  "noScript": {
   "pasteScript": "粘贴文本",
-  "retry": "重试",
-  "guideTitle": "如何从 YouTube 复制文稿",
-  "guideSteps": "在 YouTube 上：展开视频简介 → … 更多 → 显示文稿 → 复制后粘贴到这里。",
   "transcribingTitle": "YouTube 没有字幕，应用正在请 Gemini 听写",
   "transcribingDescription": "使用你的 Gemini 密钥自动运行，通常约一分钟。等待时可以先看视频。",
-  "failedTitle": "暂时无法听写这个视频",
   "longVideoNote": "视频超过 30 分钟：Gemini 只听写前 30 分钟。YouTube 字幕不限时长。",
   "openKeySettings": "打开密钥设置",
-  "retryCaptions": "重新获取 YouTube 字幕",
-  "loadingCaptions": "正在从 YouTube 获取字幕"
+  "loadingCaptions": "正在从 YouTube 获取字幕",
+  "title": "这个视频还没有台词",
+  "failedReason": "视频没有 YouTube 字幕，AI 转写也没有成功。",
+  "retryTranscribe": "重新转写",
+  "pasteShort": "粘贴台词",
+  "whileWaiting": "等待期间可以在下方自由练习。有了台词后，这里会变成当前练习的句子，无需刷新。"
  },
  "manualDialog": {
   "title": "手动粘贴文稿",
@@ -167,14 +171,6 @@
   "micDenied": "浏览器尚未允许使用麦克风，暂时无法录音。",
   "allowMic": "允许麦克风",
   "micOptional": "没有麦克风也可以听、循环和自评，只有录音和对比不可用。",
-  "recordingHint": "录音时视频暂停。录音会在句子时长的两倍后自动停止。",
-  "pace": {
-   "matched": "第 {attempt} 次录音。你的语速和视频接近。",
-   "slower": "第 {attempt} 次录音。你比视频慢 {difference}。",
-   "faster": "第 {attempt} 次录音。你比视频快 {difference}。"
-  },
-  "takeReady": "第 {attempt} 次录音。",
-  "untimedHint": "视频不会按句自动停止：按空格键播放。录音、回放和自评照常使用。",
   "compare": "A/B 对比",
   "record": "录音",
   "recordAgain": "重录",
@@ -188,10 +184,9 @@
   },
   "hints": {
    "listen": "播放本句",
-   "record": "录音，再按一次停止",
-   "compare": "先视频后你",
    "navigate": "换句"
-  }
+  },
+  "translationFailed": "翻译失败 · 重试"
  },
  "notifications": {
   "transcribingTitle": "正在用 Gemini 转写",
@@ -228,7 +223,12 @@
   "clear": "清除标记",
   "hint": "自由练习：看视频时标记起点和终点，就能循环或跟读这一段。",
   "rangeReady": "片段长 {seconds} 秒。开始跟读会只播放这一段，然后自动停止。",
-  "rangeInvalid": "终点必须在起点之后。"
+  "rangeInvalid": "终点必须在起点之后。",
+  "title": "自由练习",
+  "range": "片段 {start} – {end} · {seconds}",
+  "startOnly": "起点 {time} · 请标记终点",
+  "hintShort": "边看视频边标记起点和终点，练习这一段。",
+  "playRange": "在视频中播放这一段"
  },
  "summary": {
   "title": "完成 {count} 句",

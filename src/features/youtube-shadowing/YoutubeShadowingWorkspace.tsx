@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useRef, useState, type ComponentProps } from "react";
+import { useCallback, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { ArrowRight, AudioLines, Bookmark, Headphones, Link2, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
@@ -35,11 +35,14 @@ import {
  type PlaybackRateKey,
 } from "./components/ShadowingPlayerPanel";
 import { ShadowingRecordings } from "./components/ShadowingRecordings";
+import { ShadowingNoScriptPanel } from "./components/ShadowingNoScriptPanel";
 import {
  ChaseSlot,
  DictationSlot,
  EchoPracticeSlot,
- ShadowingSubtitleColumn,
+ EchoSummarySlot,
+ FreeEchoSlot,
+ ShadowingScriptSection,
 } from "./components/ShadowingSessionSlots";
 import { YoutubeLinkForm } from "./components/YoutubeLinkForm";
 import { useChasePractice } from "./hooks/useChasePractice";
@@ -99,13 +102,76 @@ function ShadowingRecordingsDialog({
  );
 }
 
+/** Beside the video: the dictation form, the video's summary, the sentence, or the script status. */
+function ShadowingSideSlot({
+ isDictationMode,
+ isEchoMode,
+ echoSession,
+ dictation,
+ support,
+ title,
+ sentenceCard,
+ playbackRate,
+ hasPlayerError,
+ isLoadingCaptions,
+ isLongVideo,
+ onPlaybackRateChange,
+ onOpenManualDialog,
+}: {
+ isDictationMode: boolean;
+ isEchoMode: boolean;
+ echoSession: ReturnType<typeof useEchoSession>;
+ dictation: ReturnType<typeof useVideoDictation>;
+ support: ReturnType<typeof useShadowingSupport>;
+ title: string;
+ sentenceCard: ReactNode;
+ playbackRate: PlaybackRateKey;
+ hasPlayerError: boolean;
+ isLoadingCaptions: boolean;
+ isLongVideo: boolean;
+ onPlaybackRateChange: (rate: PlaybackRateKey) => void;
+ onOpenManualDialog: () => void;
+}) {
+ if (isDictationMode) {
+  return (
+   <DictationSlot
+    dictation={dictation}
+    totalSegments={support.effectiveSegments.length}
+    playbackRate={playbackRate}
+    hasPlayerError={hasPlayerError}
+    onPlaybackRateChange={onPlaybackRateChange}
+   />
+  );
+ }
+ if (isEchoMode && echoSession.summaryOpen) {
+  return (
+   <EchoSummarySlot
+    echoSession={echoSession}
+    title={title}
+    segments={support.effectiveSegments}
+    isTimed={support.isTimed}
+   />
+  );
+ }
+ if (support.effectiveSegments.length > 0) return sentenceCard;
+ return (
+  <ShadowingNoScriptPanel
+   isLoadingCaptions={isLoadingCaptions}
+   aiPending={support.transcriptionPending}
+   aiError={support.transcriptionError}
+   isLongVideo={isLongVideo}
+   onOpenManualDialog={onOpenManualDialog}
+   onGenerate={support.generate}
+  />
+ );
+}
+
 function ShadowingActiveSession({
  videoId,
  requestedMode,
  transcriptData,
  isTranscriptPending,
  isTranscriptError,
- onRetryTranscript,
  savedProgress,
  onSaveProgress,
  onChangeVideo,
@@ -115,7 +181,6 @@ function ShadowingActiveSession({
  transcriptData?: YoutubeTranscriptResponse;
  isTranscriptPending: boolean;
  isTranscriptError: boolean;
- onRetryTranscript: () => void;
  savedProgress?: ShadowingProgress;
  onSaveProgress: (progress: ShadowingProgress) => boolean;
  onChangeVideo: () => void;
@@ -138,12 +203,14 @@ function ShadowingActiveSession({
  const [playbackRate, setPlaybackRate] = useState<PlaybackRateKey>(playbackRateKeySchema.enum["1"]);
  const [manualDialogOpen, setManualDialogOpen] = useState(false);
  const [recordingsDialogOpen, setRecordingsDialogOpen] = useState(false);
- const canUseEcho = effectiveSegments.length > 0;
- const canUseDictation = isTimed && effectiveSegments.length > 0;
+ const hasScript = effectiveSegments.length > 0;
+ const canUseDictation = isTimed && hasScript;
  const isDictationMode = requestedMode === practiceModeSchema.enum.dictation && canUseDictation;
- const isEchoMode = requestedMode === practiceModeSchema.enum.echo && canUseEcho;
+ const wantsEcho = requestedMode === practiceModeSchema.enum.echo;
+ // Listen and repeat runs on sentences; before there are any, on a stretch the learner marks.
+ const isEchoMode = wantsEcho && hasScript;
  const effectiveMode =
-  isDictationMode || isEchoMode ? requestedMode : practiceModeSchema.enum.shadowing;
+  isDictationMode || wantsEcho ? requestedMode : practiceModeSchema.enum.shadowing;
  const playback = useSegmentPlayback({
   player,
   segments: effectiveSegments,
@@ -269,20 +336,38 @@ function ShadowingActiveSession({
 
  const isLongVideo = videoDurationMs > MAX_SHADOWING_VIDEO_SECONDS * 1000;
 
- const isTextHidden = displayMode === scriptDisplayModeSchema.enum.hidden;
- // Beside the video: the sentence being repeated, or the one the video is on when speaking along.
+ // The sentence being repeated, or the one the video is on when speaking along.
  const shownSentenceIndex = isEchoMode ? echo.currentIndex : Math.max(0, playback.activeIndex);
  const shownSegment = isEchoMode ? echo.currentSegment : effectiveSegments[shownSentenceIndex];
  const showSentence =
   !isDictationMode && shownSegment !== undefined && !(isEchoMode && echoSession.summaryOpen);
 
+ const shortcutsEnabled = !manualDialogOpen && player.errorCode === 0;
+ const selectSentence = isDictationMode
+  ? dictation.goTo
+  : isEchoMode
+    ? echoSession.selectSentence
+    : playback.selectSegment;
+ const sentenceCard = showSentence ? (
+  <PracticeSentenceCard
+   sentenceIndex={shownSentenceIndex}
+   sentenceCount={effectiveSegments.length}
+   segment={shownSegment}
+   isTimed={isTimed}
+   support={support}
+   displayMode={displayMode}
+   playbackRate={playbackRate}
+   player={player}
+   onDisplayModeChange={setDisplayMode}
+   onPlaybackRateChange={handlePlaybackRateChange}
+  />
+ ) : null;
  return (
   <>
    <ShadowingHeaderContext
     title={title}
     channelName={player.channelName}
     mode={effectiveMode}
-    canUseEcho={canUseEcho}
     canUseDictation={canUseDictation}
     savedProgress={isTimed && !player.isReady ? undefined : savedProgress}
     canSave={effectiveSegments.length > 0}
@@ -298,106 +383,88 @@ function ShadowingActiveSession({
      openRecordings: openRecordingsDialog,
     }}
    />
-   <div className="grid min-w-0 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-1 @7xl:grid-cols-[minmax(0,1fr)_400px]">
-    <ShadowingPlayerPanel
-     videoId={videoId}
-     playerContainerRef={player.containerRef}
-     playerErrorCode={player.errorCode}
-     isShadowing={session.isShadowing}
-     isRecording={session.isRecording}
-     isRequestingMic={session.isRequestingMic}
-     isRecorderSupported={session.isRecorderSupported}
-     recordingDurationSeconds={session.recordingDurationSeconds}
-     recorderErrorCode={session.recorderErrorCode}
-     needsTapToPlay={session.needsTapToPlay}
-     recordings={session.recordings}
-     canNavigateTimed={canUseDictation}
-     loopEnabled={playback.loopEnabled}
-     playbackRate={playbackRate}
-     isDictationMode={isDictationMode}
-     modeSwitchSlot={
-      <div className="lg:hidden">
-       <PracticeModeSwitch
-        value={effectiveMode}
-        canUseEcho={canUseEcho}
-        canUseDictation={canUseDictation}
-        onBeforeChange={handleBeforeModeChange}
-       />
-      </div>
-     }
-     dictationSlot={
-      isDictationMode ? (
-       <DictationSlot
-        dictation={dictation}
-        totalSegments={effectiveSegments.length}
-        playbackRate={playbackRate}
-        hasPlayerError={player.errorCode !== 0}
-        onPlaybackRateChange={handlePlaybackRateChange}
-       />
-      ) : null
-     }
-     sentenceSlot={
-      showSentence ? (
-       <PracticeSentenceCard
-        sentenceIndex={shownSentenceIndex}
-        sentenceCount={effectiveSegments.length}
-        segment={shownSegment}
-        isTimed={isTimed}
-        support={support}
-        displayMode={displayMode}
-        playbackRate={playbackRate}
-        getCurrentMs={player.getCurrentMs}
-        subscribeTime={player.subscribeTime}
-        onDisplayModeChange={setDisplayMode}
-        onPlaybackRateChange={handlePlaybackRateChange}
-       />
-      ) : null
-     }
-     practiceSlot={
-      isEchoMode ? (
-       <EchoPracticeSlot
-        echoSession={echoSession}
-        title={title}
-        segments={effectiveSegments}
-        isTimed={isTimed}
-        isVideoPlaying={player.isPlaying}
-        shortcutsEnabled={!manualDialogOpen && player.errorCode === 0}
-       />
-      ) : null
-     }
-     rangeSlot={
-      <ChaseSlot chase={chase} isBusy={isShadowingOrRecording || session.isRequestingMic} />
-     }
-     onStartShadowing={chase.start}
-     onStopShadowing={session.stopShadowing}
-     onReplaySentence={playback.replayActive}
-     onToggleLoop={playback.toggleLoop}
-     onPlaybackRateChange={handlePlaybackRateChange}
-     onDeleteRecording={session.deleteRecording}
-     onOpenRecordingsDialog={openRecordingsDialog}
-    />
-
-    <ShadowingSubtitleColumn
-     support={support}
-     activeIndex={scriptActiveIndex}
-     isTextHidden={isDictationMode || isTextHidden}
-     ratings={practice.ratings}
-     ratedCount={practice.ratedCount}
-     dictationScores={isDictationMode ? dictation.scores : []}
-     isTranscriptPending={isTranscriptPending}
-     isLongVideo={isLongVideo}
-     onSelectSegment={
-      isDictationMode
-       ? dictation.goTo
-       : isEchoMode
-         ? echoSession.selectSentence
-         : playback.selectSegment
-     }
-     onOpenManualDialog={openManualDialog}
-     onStepManual={playback.stepManual}
-     onRetryTranscript={onRetryTranscript}
-    />
-   </div>
+   <ShadowingPlayerPanel
+    videoId={videoId}
+    playerContainerRef={player.containerRef}
+    playerErrorCode={player.errorCode}
+    isShadowing={session.isShadowing}
+    isRecording={session.isRecording}
+    isRequestingMic={session.isRequestingMic}
+    isRecorderSupported={session.isRecorderSupported}
+    recordingDurationSeconds={session.recordingDurationSeconds}
+    recorderErrorCode={session.recorderErrorCode}
+    needsTapToPlay={session.needsTapToPlay}
+    recordings={session.recordings}
+    canNavigateTimed={canUseDictation}
+    loopEnabled={playback.loopEnabled}
+    playbackRate={playbackRate}
+    isDictationMode={isDictationMode}
+    hasSentenceCard={sentenceCard !== null}
+    modeSwitchSlot={
+     <PracticeModeSwitch
+      value={effectiveMode}
+      canUseDictation={canUseDictation}
+      showUpcoming={false}
+      onBeforeChange={handleBeforeModeChange}
+     />
+    }
+    sideSlot={
+     <ShadowingSideSlot
+      isDictationMode={isDictationMode}
+      isEchoMode={isEchoMode}
+      echoSession={echoSession}
+      dictation={dictation}
+      support={support}
+      title={title}
+      sentenceCard={sentenceCard}
+      playbackRate={playbackRate}
+      hasPlayerError={player.errorCode !== 0}
+      isLoadingCaptions={isTranscriptPending}
+      isLongVideo={isLongVideo}
+      onPlaybackRateChange={handlePlaybackRateChange}
+      onOpenManualDialog={openManualDialog}
+     />
+    }
+    practiceSlot={
+     isEchoMode ? (
+      <EchoPracticeSlot
+       echoSession={echoSession}
+       isTimed={isTimed}
+       isVideoPlaying={player.isPlaying}
+       shortcutsEnabled={shortcutsEnabled}
+      />
+     ) : wantsEcho ? (
+      <FreeEchoSlot
+       chase={chase}
+       player={player}
+       playback={playback}
+       durationMs={videoDurationMs}
+       shortcutsEnabled={shortcutsEnabled}
+      />
+     ) : null
+    }
+    rangeSlot={
+     <ChaseSlot chase={chase} isBusy={isShadowingOrRecording || session.isRequestingMic} />
+    }
+    scriptSlot={
+     <ShadowingScriptSection
+      support={support}
+      activeIndex={scriptActiveIndex}
+      isTextHidden={isDictationMode || displayMode === scriptDisplayModeSchema.enum.hidden}
+      ratings={practice.ratings}
+      ratedCount={practice.ratedCount}
+      dictationScores={isDictationMode ? dictation.scores : []}
+      onSelectSegment={selectSentence}
+      onStepManual={playback.stepManual}
+     />
+    }
+    onStartShadowing={chase.start}
+    onStopShadowing={session.stopShadowing}
+    onReplaySentence={playback.replayActive}
+    onToggleLoop={playback.toggleLoop}
+    onPlaybackRateChange={handlePlaybackRateChange}
+    onOpenRecordingsDialog={openRecordingsDialog}
+   />
 
    <ManualScriptDialog
     open={manualDialogOpen}
@@ -533,7 +600,6 @@ export function YoutubeShadowingWorkspace() {
       transcriptData={transcriptQuery.data}
       isTranscriptPending={transcriptQuery.isPending}
       isTranscriptError={transcriptQuery.isError}
-      onRetryTranscript={() => void transcriptQuery.refetch()}
       onChangeVideo={() => setChangeVideoOpen(true)}
      />
     )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Headphones } from "lucide-react";
+import { Headphones } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { PageContainer } from "@/components/layout/workspace/page-container";
@@ -28,50 +28,46 @@ export function SkillsHubPage() {
 
  return (
   <PageContainer>
-   <div className="grid min-w-0 gap-4">
-    <div className="flex min-w-0 flex-wrap items-start gap-3 border-b border-border-default pb-4">
-     <IconTile tone="accent" size="md">
+   <div className="grid min-w-0 gap-3">
+    <div className="flex min-w-0 flex-wrap items-center gap-3">
+     <IconTile tone="accent" size="sm">
       <Headphones aria-hidden="true" />
      </IconTile>
-     <PageHeader
-      title={t("header.title")}
-      description={t("header.description")}
-      className="min-w-0 flex-1"
-     />
+     <PageHeader title={t("header.title")} density="compact" className="min-w-0 flex-[1_1_10rem]" />
      <SkillsHubWeekStrip />
     </div>
 
-    <div className="grid min-w-0 gap-3">
-     <SkillsHubVideoSection />
-     <SkillsHubReadingSection />
+    <SkillsHubVideoSection />
+    <SkillsHubReadingSection />
 
-     <Typography as="h2" variant="sectionTitle">
-      {t("otherSkills")}
-     </Typography>
-     <div className="grid min-w-0 gap-3 lg:grid-cols-2">
+    <nav aria-label={t("otherSkills")} className="@container min-w-0">
+     <ul className="grid min-w-0 grid-cols-2 gap-2 @3xl:grid-cols-4">
       {otherSections.map((section) => {
        const SectionIcon = section.icon;
        return (
-        <Card key={section.id} variant="interactive" padding="md" asChild>
-         <Link href={section.href} prefetch={false} className="flex min-w-0 items-center gap-3">
-          <IconTile tone={section.tone} size="md">
-           <SectionIcon aria-hidden="true" />
-          </IconTile>
-          <div className="grid min-w-0 flex-1 gap-1">
-           <Typography as="h3" variant="cardTitle">
-            {tShell(`navigation.items.${section.id}`)}
-           </Typography>
-           <Typography as="p" variant="bodySmall" tone="secondary" clamp="two">
-            {t(`sections.${section.id}.description`)}
-           </Typography>
-          </div>
-          <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-accent-text" />
-         </Link>
-        </Card>
+        <li key={section.id} className="min-w-0">
+         <Card variant="interactive" padding="sm" asChild>
+          <Link
+           href={section.href}
+           prefetch={false}
+           title={t(`sections.${section.id}.description`)}
+           className="flex min-w-0 items-center gap-2"
+          >
+           <IconTile tone={section.tone} size="sm">
+            <SectionIcon aria-hidden="true" />
+           </IconTile>
+           <span className="min-w-0 flex-1 truncate">
+            <Typography as="span" variant="label">
+             {tShell(`navigation.items.${section.id}`)}
+            </Typography>
+           </span>
+          </Link>
+         </Card>
+        </li>
        );
       })}
-     </div>
-    </div>
+     </ul>
+    </nav>
    </div>
   </PageContainer>
  );

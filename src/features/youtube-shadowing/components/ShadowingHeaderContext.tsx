@@ -35,6 +35,7 @@ import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 import type { PracticeMode } from "../model/practice-mode";
 import { formatTimestampMs } from "../model/time-format";
 import type { ShadowingProgress } from "../model/youtube-transcript.schemas";
+import { useWideScreen } from "../hooks/useWideScreen";
 import { PracticeModeSwitch } from "./PracticeModeSwitch";
 
 const HEADER_OWNER_ID = "youtube-shadowing-session";
@@ -57,7 +58,6 @@ export function ShadowingHeaderContext({
  title,
  channelName,
  mode,
- canUseEcho,
  canUseDictation,
  savedProgress,
  canSave,
@@ -68,7 +68,6 @@ export function ShadowingHeaderContext({
  title: string;
  channelName: string;
  mode: PracticeMode;
- canUseEcho: boolean;
  canUseDictation: boolean;
  /** The saved position to offer going back to, when there is one and the player can seek. */
  savedProgress?: ShadowingProgress;
@@ -94,12 +93,13 @@ export function ShadowingHeaderContext({
   actionsRef.current = actions;
  });
 
+ const isWideScreen = useWideScreen();
  useEffect(() => {
   const content = (
    <>
     <AppHeaderBreadcrumb
      aria-label={t("workspace.breadcrumbAria")}
-     className="min-w-0 flex-1 basis-0"
+     className="min-w-40 flex-1 basis-0"
     >
      <AppHeaderBreadcrumbItem className="hidden shrink-0 sm:inline-flex">
       <AppHeaderBreadcrumbLink href="/skills" className="shrink-0">
@@ -108,12 +108,12 @@ export function ShadowingHeaderContext({
      </AppHeaderBreadcrumbItem>
      <AppHeaderBreadcrumbSeparator className="hidden sm:inline-flex" />
      <AppHeaderBreadcrumbItem className="min-w-0">
-      <AppHeaderBreadcrumbPage title={title} className="max-w-none">
+      <AppHeaderBreadcrumbPage title={title} className="max-w-none min-w-0">
        <span lang="zh-CN">{title}</span>
       </AppHeaderBreadcrumbPage>
      </AppHeaderBreadcrumbItem>
      {channelName ? (
-      <AppHeaderBreadcrumbItem className="hidden shrink-0 xl:inline-flex">
+      <AppHeaderBreadcrumbItem className="hidden max-w-40 shrink lg:inline-flex">
        <Typography as="span" variant="bodySmall" tone="muted" clamp="one">
         {channelName}
        </Typography>
@@ -124,8 +124,8 @@ export function ShadowingHeaderContext({
     <div className="hidden shrink-0 lg:block">
      <PracticeModeSwitch
       value={mode}
-      canUseEcho={canUseEcho}
       canUseDictation={canUseDictation}
+      showUpcoming={isWideScreen}
       onBeforeChange={(nextMode) => actionsRef.current.beforeModeChange(nextMode)}
      />
     </div>
@@ -190,8 +190,8 @@ export function ShadowingHeaderContext({
   canSave,
   canTranscribeAgain,
   canUseDictation,
-  canUseEcho,
   channelName,
+  isWideScreen,
   mode,
   recordingCount,
   resumeLabel,
