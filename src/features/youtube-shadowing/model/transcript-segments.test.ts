@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
  findActiveSegmentIndex,
- mergeShortSegments,
+ mergeIntoSentences,
  estimateWordTimings,
  isCoarseScript,
  normalizeGeminiTranscriptSegments,
@@ -29,14 +29,14 @@ describe("normalizeTimedTextSegments", () => {
  it("derives endMs from next startMs or lengthSeconds when duration is missing", () => {
   const result = normalizeTimedTextSegments(
    [
-    { tStartMs: 1000, dDurationMs: 0, segs: [{ utf8: "今天天气很好" }] },
+    { tStartMs: 1000, dDurationMs: 0, segs: [{ utf8: "今天天气很好。" }] },
     { tStartMs: 4500, dDurationMs: 0, segs: [{ utf8: "我们一起去公园" }] },
    ],
    10,
   );
 
   expect(result).toEqual([
-   { startMs: 1000, endMs: 4500, text: "今天天气很好" },
+   { startMs: 1000, endMs: 4500, text: "今天天气很好。" },
    { startMs: 4500, endMs: 10000, text: "我们一起去公园" },
   ]);
  });
@@ -86,32 +86,43 @@ describe("normalizeTimedTextSegments", () => {
  );
 });
 
-describe("mergeShortSegments", () => {
- it("merges short duration or short text segments when gap <= 400ms and combined <= 40 chars", () => {
-  const result = mergeShortSegments([
-   { startMs: 0, endMs: 200, text: "哎" },
-   { startMs: 300, endMs: 500, text: "啊" },
-   { startMs: 700, endMs: 2500, text: "大家好欢迎回来" },
-   { startMs: 4000, endMs: 6000, text: "今天我们聊一聊日常" },
+describe("mergeIntoSentences", () => {
+ it("joins subtitle lines into one sentence until a pause", () => {
+  // Real YouTube caption lines from a speech, two seconds each.
+  const result = mergeIntoSentences([
+   { startMs: 42278, endMs: 44278, text: "村上春树说" },
+   { startMs: 44278, endMs: 46278, text: "普通人啊 生在普通家庭" },
+   { startMs: 47342, endMs: 49342, text: "长在普通家庭" },
+   { startMs: 49342, endMs: 51342, text: "一张普通的脸" },
+   { startMs: 51342, endMs: 53342, text: "普通的成绩" },
   ]);
 
   expect(result).toEqual([
-   { startMs: 0, endMs: 2500, text: "哎，啊，大家好欢迎回来" },
-   { startMs: 4000, endMs: 6000, text: "今天我们聊一聊日常" },
+   { startMs: 42278, endMs: 46278, text: "村上春树说，普通人啊 生在普通家庭" },
+   { startMs: 47342, endMs: 53342, text: "长在普通家庭，一张普通的脸，普通的成绩" },
   ]);
  });
 
- it("does not add duplicate punctuation when first segment already ends with punctuation", () => {
-  const result = mergeShortSegments([
+ it("does not add a comma after a line that already ends with one", () => {
+  const result = mergeIntoSentences([
+   { startMs: 0, endMs: 1500, text: "到了傍晚，" },
+   { startMs: 1500, endMs: 3500, text: "就搬着小凳子在自家门口" },
+  ]);
+
+  expect(result).toEqual([{ startMs: 0, endMs: 3500, text: "到了傍晚，就搬着小凳子在自家门口" }]);
+ });
+
+ it("ends the sentence at a full stop, question or exclamation mark", () => {
+  const result = mergeIntoSentences([
    { startMs: 0, endMs: 500, text: "好！" },
-   { startMs: 600, endMs: 2500, text: "我们现在开始练习" },
+   { startMs: 500, endMs: 2500, text: "我们现在开始练习" },
   ]);
 
-  expect(result).toEqual([{ startMs: 0, endMs: 2500, text: "好！我们现在开始练习" }]);
+  expect(result.map((segment) => segment.text)).toEqual(["好！", "我们现在开始练习"]);
  });
 
- it("does not merge when gap exceeds 400ms", () => {
-  const result = mergeShortSegments([
+ it("does not join across a pause longer than 400ms", () => {
+  const result = mergeIntoSentences([
    { startMs: 0, endMs: 300, text: "嗨" },
    { startMs: 800, endMs: 2800, text: "今天我们一起学习" },
   ]);
@@ -119,16 +130,30 @@ describe("mergeShortSegments", () => {
   expect(result).toHaveLength(2);
  });
 
- it("does not merge when combined length exceeds 40 characters", () => {
-  const longNext = "一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九";
-  const result = mergeShortSegments([
-   { startMs: 0, endMs: 300, text: "你好" },
-   { startMs: 400, endMs: 3000, text: longNext },
+ it("stops at about one breath of speech", () => {
+  const lines = [
+   "我像大多数农村的孩子一样",
+   "白天和小伙伴一起奔跑",
+   "一起爬树",
+   "一起在麦地里打滚",
+  ];
+  const result = mergeIntoSentences(
+   lines.map((text, index) => ({ startMs: index * 2000, endMs: (index + 1) * 2000, text })),
+  );
+
+  expect(result.map((segment) => segment.text)).toEqual([
+   "我像大多数农村的孩子一样，白天和小伙伴一起奔跑，一起爬树",
+   "一起在麦地里打滚",
+  ]);
+ });
+
+ it("does not join lines that together run longer than ten seconds", () => {
+  const result = mergeIntoSentences([
+   { startMs: 0, endMs: 6000, text: "我们" },
+   { startMs: 6000, endMs: 12000, text: "慢慢来" },
   ]);
 
   expect(result).toHaveLength(2);
-  expect(result[0]?.text).toBe("你好");
-  expect(result[1]?.text).toBe(longNext);
  });
 });
 
@@ -158,8 +183,8 @@ describe("normalizeGeminiTranscriptSegments", () => {
  it("sorts segments, repairs slight timestamp overlaps, and clamps to maxEndMs", () => {
   const result = normalizeGeminiTranscriptSegments(
    [
-    { startMs: 3000, endMs: 5500, text: "第二句" },
-    { startMs: 1000, endMs: 3200, text: "第一句\n" },
+    { startMs: 3000, endMs: 5500, text: "第二句。" },
+    { startMs: 1000, endMs: 3200, text: "第一句。\n" },
     { startMs: 5400, endMs: 12000, text: "第三句" },
     { startMs: 6000, endMs: 6000, text: "无效" },
     { startMs: 7000, endMs: 8000, text: "   " },
@@ -168,8 +193,8 @@ describe("normalizeGeminiTranscriptSegments", () => {
   );
 
   expect(result).toEqual([
-   { startMs: 1000, endMs: 3000, text: "第一句" },
-   { startMs: 3000, endMs: 5400, text: "第二句" },
+   { startMs: 1000, endMs: 3000, text: "第一句。" },
+   { startMs: 3000, endMs: 5400, text: "第二句。" },
    { startMs: 5400, endMs: 10000, text: "第三句" },
   ]);
  });

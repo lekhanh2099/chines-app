@@ -1,18 +1,31 @@
 import type { TimedTextJson3, TranscriptSegment } from "./youtube-transcript.schemas";
 
 export const MAX_TRANSCRIPT_SEGMENTS = 2000;
-const SHORT_SEGMENT_DURATION_MS = 1200;
-const SHORT_SEGMENT_TEXT_LENGTH = 4;
+// A sentence to repeat after the video: about one breath. Short cues are joined up to this
+// size and longer cues are cut down to it.
+const SENTENCE_TARGET_CHARACTERS = 28;
+const SENTENCE_TARGET_MS = 10_000;
+/** A pause at least this long ends a sentence, even without punctuation. */
 const MAX_MERGE_GAP_MS = 400;
-const MAX_MERGED_TEXT_LENGTH = 40;
 const TRAILING_PUNCTUATION_PATTERN = /[，。！？、；：,.!?;:…—–\-）》」』】"'\s]$/u;
+const SENTENCE_END_MARK_PATTERN = /[。！？!?…][”’」』）》】"']*\s*$/u;
+const SPOKEN_CHARACTER_PATTERN = /[\p{L}\p{N}]/gu;
+
+function countSpokenCharacters(text: string) {
+ return text.match(SPOKEN_CHARACTER_PATTERN)?.length ?? 0;
+}
 
 function joinSegmentTexts(first: string, second: string): string {
  const connector = TRAILING_PUNCTUATION_PATTERN.test(first) ? "" : "，";
  return `${first}${connector}${second}`;
 }
 
-export function mergeShortSegments(segments: TranscriptSegment[]): TranscriptSegment[] {
+/**
+ * Joins caption lines into sentences to repeat. Subtitles break a sentence into screen-sized
+ * lines; consecutive lines are joined until a sentence-ending mark, a pause, or one breath of
+ * speech, whichever comes first.
+ */
+export function mergeIntoSentences(segments: TranscriptSegment[]): TranscriptSegment[] {
  if (segments.length <= 1) return segments.slice(0, MAX_TRANSCRIPT_SEGMENTS);
 
  const merged: TranscriptSegment[] = [];
@@ -22,13 +35,13 @@ export function mergeShortSegments(segments: TranscriptSegment[]): TranscriptSeg
   const next = segments[index];
   if (!current || !next) continue;
 
-  const currentDurationMs = current.endMs - current.startMs;
-  const isShort =
-   currentDurationMs < SHORT_SEGMENT_DURATION_MS || current.text.length < SHORT_SEGMENT_TEXT_LENGTH;
   const gapMs = next.startMs - current.endMs;
   const combinedText = joinSegmentTexts(current.text, next.text);
+  const fitsOneBreath =
+   countSpokenCharacters(combinedText) <= SENTENCE_TARGET_CHARACTERS &&
+   Math.max(current.endMs, next.endMs) - current.startMs <= SENTENCE_TARGET_MS;
 
-  if (isShort && gapMs <= MAX_MERGE_GAP_MS && combinedText.length <= MAX_MERGED_TEXT_LENGTH) {
+  if (!SENTENCE_END_MARK_PATTERN.test(current.text) && gapMs <= MAX_MERGE_GAP_MS && fitsOneBreath) {
    const nextTextIndex = combinedText.length - next.text.length;
    const wordTimings = [
     ...(current.wordTimings ?? []),
@@ -127,7 +140,7 @@ export function normalizeTimedTextSegments(
   return wordTimings.length > 1 ? { ...segment, wordTimings } : segment;
  });
 
- return mergeShortSegments(timed).slice(0, MAX_TRANSCRIPT_SEGMENTS);
+ return mergeIntoSentences(timed);
 }
 
 /**
@@ -174,22 +187,13 @@ export function normalizeGeminiTranscriptSegments(
   if (normalized.length >= MAX_TRANSCRIPT_SEGMENTS) break;
  }
 
- return normalized.flatMap(splitLongSegment).slice(0, MAX_TRANSCRIPT_SEGMENTS);
+ return mergeIntoSentences(normalized.flatMap(splitLongSegment));
 }
 
-// A sentence to repeat after the video: about one breath. Longer cues are cut down to this.
-const SENTENCE_TARGET_CHARACTERS = 28;
-const SENTENCE_TARGET_MS = 10_000;
 /** A saved script with a cue this long was made before cues were cut to sentence length. */
 const COARSE_SEGMENT_MS = 20_000;
 const SENTENCE_END_PATTERN = /[^。！？；!?;…]+[。！？；!?;…]*[”’」』）》】"']*/gu;
 const CLAUSE_END_PATTERN = /[^，、：,:]+[，、：,:]*/gu;
-const SPOKEN_CHARACTER_PATTERN = /[\p{L}\p{N}]/gu;
-
-function countSpokenCharacters(text: string) {
- return text.match(SPOKEN_CHARACTER_PATTERN)?.length ?? 0;
-}
-
 function cutEvenly(text: string, maxCharacters: number) {
  const characters = Array.from(text);
  const partCount = Math.ceil(characters.length / maxCharacters);

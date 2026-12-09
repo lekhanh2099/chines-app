@@ -1,12 +1,6 @@
 "use client";
 
-import {
- useState,
- useSyncExternalStore,
- type ComponentProps,
- type ReactNode,
- type Ref,
-} from "react";
+import { useState, type ComponentProps, type ReactNode, type Ref } from "react";
 import {
  ExternalLink,
  Headphones,
@@ -28,30 +22,13 @@ import {
 } from "@/components/ui/forms/segmented-control";
 import { Separator } from "@/components/ui/layout/separator";
 
+import { useIsDesktopLayout } from "../hooks/useIsDesktopLayout";
 import type { ShadowingRecordingItem } from "../hooks/useShadowingSession";
 import { formatDurationSeconds } from "../model/time-format";
 import { ShadowingRecordings } from "./ShadowingRecordings";
 
 export const playbackRateKeySchema = z.enum(["0.5", "0.75", "1"]);
 export type PlaybackRateKey = z.infer<typeof playbackRateKeySchema>;
-
-const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
-
-function subscribeDesktopMedia(callback: () => void) {
- if (typeof window === "undefined") return () => {};
- const query = window.matchMedia(DESKTOP_MEDIA_QUERY);
- query.addEventListener("change", callback);
- return () => query.removeEventListener("change", callback);
-}
-
-function getDesktopSnapshot() {
- if (typeof window === "undefined") return false;
- return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
-}
-
-function getServerDesktopSnapshot() {
- return false;
-}
 
 function ShadowingStatusLine({
  isRecording,
@@ -194,11 +171,7 @@ export function ShadowingPlayerPanel({
  onOpenRecordingsDialog: () => void;
 }) {
  const t = useTranslations("YoutubeShadowing");
- const isDesktop = useSyncExternalStore(
-  subscribeDesktopMedia,
-  getDesktopSnapshot,
-  getServerDesktopSnapshot,
- );
+ const isDesktop = useIsDesktopLayout();
  const [playingLatestId, setPlayingLatestId] = useState("");
 
  const buttonSize = isDesktop ? "toolbar" : "touch";
@@ -373,10 +346,13 @@ export function ShadowingPlayerPanel({
  );
 
  const usesSpeakAlong = !practiceSlot && !isDictationMode;
- // Beside the video: the sentence, the dictation form, or the controls while there is no script.
+ // On desktop the sentence sits above the script instead (ShadowingSubtitleColumn).
+ const sentenceBesideVideo = isDesktop ? null : sentenceSlot;
+ // Beside the video: the sentence (phones; desktop shows it above the script), the dictation
+ // form, or the speak-along controls.
  const sideContent = isDictationMode
   ? dictationSlot
-  : (sentenceSlot ?? (usesSpeakAlong ? speakAlongControls : null));
+  : (sentenceBesideVideo ?? (usesSpeakAlong ? speakAlongControls : null));
 
  return (
   <section
@@ -384,13 +360,17 @@ export function ShadowingPlayerPanel({
    className="flex min-w-0 flex-col gap-3.5 px-3 py-3 sm:px-4 lg:min-h-0 lg:overflow-y-auto lg:scrollbar-soft lg:px-7 lg:pt-5 lg:pb-4"
   >
    {modeSwitchSlot}
-   <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,480px)_minmax(18rem,1fr)] lg:gap-5">
-    {video}
-    {sideContent}
-   </div>
+   {sideContent ? (
+    <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,480px)_minmax(18rem,1fr)] lg:gap-5">
+     {video}
+     {sideContent}
+    </div>
+   ) : (
+    <div className="min-w-0 lg:max-w-2xl">{video}</div>
+   )}
 
    {practiceSlot}
-   {usesSpeakAlong && sentenceSlot ? speakAlongControls : null}
+   {usesSpeakAlong && sentenceBesideVideo ? speakAlongControls : null}
 
    {usesSpeakAlong && isDesktop ? (
     <div className="grid min-w-0 gap-3">

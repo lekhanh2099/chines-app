@@ -54,8 +54,9 @@ const SubtitleRow = memo(function SubtitleRow({
     variant={isActive ? "active" : "navigation"}
     size="tabRail"
     align="start"
+    wrap="normal"
     aria-current={isActive ? "true" : undefined}
-    className="w-full"
+    className="h-auto w-full py-2 [@media(pointer:coarse)]:h-auto"
     onClick={() => onSelect(index)}
    >
     <span
@@ -73,8 +74,8 @@ const SubtitleRow = memo(function SubtitleRow({
       {marker}
      </Typography>
     </span>
-    <span className="min-w-0 flex-1 truncate">
-     <HanziText as="span" size="medium">
+    <span className="min-w-0 flex-1">
+     <HanziText as="span" size="medium" wrapping="breakWords" clamp="two">
       {text}
      </HanziText>
     </span>
@@ -88,7 +89,7 @@ const SubtitleRow = memo(function SubtitleRow({
  );
 });
 
-/** The subtitle column: one line per sentence, with how the learner rated it. */
+/** The subtitle column: one row per sentence, with how the learner rated it. */
 export function ShadowingSubtitleList({
  segments,
  isTimed,

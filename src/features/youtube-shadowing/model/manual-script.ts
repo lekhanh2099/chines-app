@@ -1,4 +1,4 @@
-import { MAX_TRANSCRIPT_SEGMENTS, mergeShortSegments } from "./transcript-segments";
+import { MAX_TRANSCRIPT_SEGMENTS, mergeIntoSentences } from "./transcript-segments";
 import type { TranscriptSegment } from "./youtube-transcript.schemas";
 
 export const MAX_MANUAL_SCRIPT_CHARS = 200_000;
@@ -119,7 +119,7 @@ export function parseManualScript(rawText: string, durationMs = 0): ParsedManual
   };
  });
 
- const merged = mergeShortSegments(timedSegments).slice(0, MAX_TRANSCRIPT_SEGMENTS);
+ const merged = mergeIntoSentences(timedSegments);
  return {
   segments: merged,
   isTimed: true,
