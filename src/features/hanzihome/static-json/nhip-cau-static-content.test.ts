@@ -36,11 +36,11 @@ const expectedSectionHashes = [
  "3e1794aa728c125d2ce543d1baa7ecd35965548e7820968738c5fd3734e4108c",
  "8ccbb888544ee5286594a9c23053010cb53406b83afd39eb98dd9c1e41e4046c",
  "f58d70f3f4a033f0b6fbae01c8117f2241ce8e2ae8c4062d823cbde8e3df0dd1",
- "efb89733c525ec6ced1459080dee13b16c0809ef68869a77d3e367f5985ae703",
- "b835fcafd9c40f0ce158a5a682ba86430bf7b4441c1a4ef05a36519d6b69d827",
- "cffe8bd13e424172d228706a825cb87c566867a30b6f07c96f5d90d38767e595",
- "113b11966fa9bacd6fa8047d27487ed5e616ba4e8bd37c9850857d6bbcf2db92",
- "840f25bf660f600c468b7d8431a7fba20f9ca9f3db772321c4e1e06a29bcd696",
+ "66f7160e07de2d5a09de6990668f8789244855d662ec563b906fdaa413fcbd57",
+ "b19ff657e7704742157330ae1ae212e7ff1afead781da848cd8f0cc654b8a5fb",
+ "5123bf1f36094140c089c3652f40f6082175e9ccba9955a071fbd245e415674f",
+ "8eadf8c4f3e43a1399171f0b1397a273a7a5a3fe288afceadacbc7fb7ee6d7f2",
+ "953658657d152b18ad6d5e2678275001d731a43b0831ecf336613eebd136d770",
 ];
 
 const lessons = Array.from({ length: 15 }, (_, index) => {
@@ -107,7 +107,7 @@ describe("Nhịp cầu static content", () => {
     .flatMap((section) => section.blocks),
   );
   expect(reading).toHaveLength(811);
-  expect(reading.filter((block) => block.translation)).toHaveLength(437);
+  expect(reading.filter((block) => block.translation)).toHaveLength(720);
   expect(reading.filter((block) => block.speaker)).toHaveLength(260);
   for (const block of reading) {
    expect(typeof block.translation).toBe("string");
