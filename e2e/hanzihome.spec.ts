@@ -67,8 +67,10 @@ async function logout(page: Page) {
 }
 
 async function openFirstCoreReading(page: Page) {
- await page.goto("/vi/hsk");
- const firstReading = page.locator('a[href*="/hsk/"]').first();
+ await page.goto("/vi/humanities");
+ const firstReading = page
+  .locator('main a[href*="hanzihome-studio-humanities%3Apoetry-01"]')
+  .first();
  await expect(firstReading).toBeVisible();
  await firstReading.click();
  await expect(page.getByRole("button", { name: "Đánh dấu đã học xong" })).toBeVisible();
