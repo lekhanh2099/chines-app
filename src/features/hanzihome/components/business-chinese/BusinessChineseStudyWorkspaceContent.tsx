@@ -67,6 +67,7 @@ export function BusinessChineseStudyWorkspaceContent({
  books,
  lesson,
  activeView,
+ initialReviewMode = "flashcard",
  onActiveViewChange,
  tabs,
  isLessonBookmarked,
@@ -80,6 +81,7 @@ export function BusinessChineseStudyWorkspaceContent({
  books: TextbookBookSummary[];
  lesson: TextbookLesson;
  activeView: string;
+ initialReviewMode?: BusinessChineseReviewMode;
  onActiveViewChange: (value: string) => void;
  tabs: SegmentedControlItem<string>[];
  isLessonBookmarked: boolean;
@@ -93,7 +95,10 @@ export function BusinessChineseStudyWorkspaceContent({
  const t = useTranslations("BusinessChinese");
  const pip = useBusinessChinesePip();
  const { isPipOpen, isInAppFloatingOpen, pipMode, handleTogglePip } = pip;
- const [reviewMode, setReviewMode] = useState<BusinessChineseReviewMode>("flashcard");
+ const [selectedReviewMode, setSelectedReviewMode] = useState<BusinessChineseReviewMode | null>(
+  null,
+ );
+ const reviewMode = selectedReviewMode ?? initialReviewMode;
  const [isInteractivePracticeOpen, setIsInteractivePracticeOpen] = useState(false);
  const [revealedSectionIds, setRevealedSectionIds] = useState<ReadonlySet<string>>(() => new Set());
  const {
@@ -297,7 +302,7 @@ export function BusinessChineseStudyWorkspaceContent({
            textReaderDocument={textReaderDocument}
            pip={pip}
            reviewMode={reviewMode}
-           onReviewModeChange={setReviewMode}
+           onReviewModeChange={setSelectedReviewMode}
            onSelectSection={selectSection}
            revealedSectionIds={revealedSectionIds}
            onRevealSection={revealSection}
@@ -327,6 +332,7 @@ export function BusinessChineseStudyWorkspaceContent({
          pip={pip}
          lessonTitle={lesson.title}
          vocabItems={practice.reviewLesson.vocab}
+         sentenceDictationItems={practice.sentenceDictationItems}
          grammarItems={practice.textbookGrammarPoints}
          practiceItems={practice.universalTextbookPracticeItems}
         />

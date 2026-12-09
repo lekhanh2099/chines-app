@@ -8,9 +8,16 @@ import { StudyInstructionText } from "@/features/hanzihome/components/lesson-ove
 import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession";
 
 /** Completion summary with accuracy / speed badges and retry actions. */
-export function AmbientPipDictationSummary({ session }: { session: AmbientPipDictationSession }) {
+export function AmbientPipDictationSummary({
+ session,
+ isSentenceDictation = false,
+}: {
+ session: AmbientPipDictationSession;
+ isSentenceDictation?: boolean;
+}) {
  const { isRetryingMistakes, activeItems, summaryStats, handleRetryMistakes, handleRestartAll } =
   session;
+ const unitLabel = isSentenceDictation ? "câu" : "từ";
  return (
   <div className="grid gap-3 rounded-xl border border-border-default/60 bg-bg-subtle p-3.5 text-center">
    <div className="flex flex-col items-center justify-center gap-1">
@@ -21,7 +28,7 @@ export function AmbientPipDictationSummary({ session }: { session: AmbientPipDic
      {isRetryingMistakes ? "Hoàn thành phần luyện lại!" : "Hoàn thành bài luyện!"}
     </Typography>
     <StudyInstructionText variant="caption" tone="muted">
-     {`Đã hoàn thành ${activeItems.length} từ vựng`}
+     {`Đã hoàn thành ${activeItems.length} ${isSentenceDictation ? "câu" : "từ vựng"}`}
     </StudyInstructionText>
    </div>
 
@@ -38,7 +45,7 @@ export function AmbientPipDictationSummary({ session }: { session: AmbientPipDic
     <Badge variant={summaryStats.mistakes.length === 0 ? "success" : "default"} casing="natural">
      {summaryStats.mistakes.length === 0
       ? "Đúng 100% tất cả"
-      : `${summaryStats.mistakes.length} từ cần ôn`}
+      : `${summaryStats.mistakes.length} ${unitLabel} cần ôn`}
     </Badge>
    </div>
 
@@ -46,7 +53,7 @@ export function AmbientPipDictationSummary({ session }: { session: AmbientPipDic
     {summaryStats.mistakes.length > 0 ? (
      <Button type="button" variant="default" size="compact" onClick={handleRetryMistakes}>
       <RotateCcw className="size-3.5" />
-      <span>{`Luyện lại ${summaryStats.mistakes.length} từ sai`}</span>
+      <span>{`Luyện lại ${summaryStats.mistakes.length} ${unitLabel} sai`}</span>
      </Button>
     ) : null}
 

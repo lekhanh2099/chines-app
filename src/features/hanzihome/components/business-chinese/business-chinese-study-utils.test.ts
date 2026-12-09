@@ -444,8 +444,11 @@ describe("Business Chinese study policies", () => {
   expect(businessChineseVisibleSections(content, "grammar")).toEqual([]);
   expect(businessChineseVisibleSections(content, "all")).toEqual(content);
   expect(businessChineseTabAvailable("notes", [], 0, 0)).toBe(true);
-  expect(businessChineseTabAvailable("dictation", content, 0, 0)).toBe(false);
-  expect(businessChineseTabAvailable("dictation", content, 1, 0)).toBe(true);
+  expect(businessChineseTabAvailable("dictation", content, 1, 0)).toBe(false);
+  expect(businessChineseTabAvailable("translation", content, 1, 0)).toBe(false);
+  expect(businessChineseTabAvailable("review", [], 0, 0)).toBe(false);
+  expect(businessChineseTabAvailable("review", [], 1, 0)).toBe(true);
+  expect(businessChineseTabAvailable("review", content, 0, 0)).toBe(true);
   expect(businessChineseTabAvailable("text", content, 0, 0)).toBe(true);
   expect(businessChineseTabAvailable("vocab", content, 0, 1)).toBe(true);
   const vocab: TextbookLesson["vocab"] = [

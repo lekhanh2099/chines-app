@@ -287,13 +287,12 @@ export function businessChineseTabAvailable(
  dictationCount: number,
  vocabularyCount: number,
 ) {
+ const hasTextSection = sections.some((section) => section.category === "text");
  return (
   key === "all" ||
   key === "notes" ||
-  key === "translation" ||
-  (key === "dictation" && dictationCount > 0) ||
   (key === "vocab" && vocabularyCount > 0) ||
-  (key === "review" && vocabularyCount > 0) ||
+  (key === "review" && (vocabularyCount > 0 || dictationCount > 0 || hasTextSection)) ||
   sections.some((section) => section.category === key)
  );
 }

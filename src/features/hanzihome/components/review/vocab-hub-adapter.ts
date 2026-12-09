@@ -10,8 +10,9 @@ import { adaptAllLessonExercises } from "@/features/hanzihome/components/practic
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 import { wordPinyinKey } from "@/features/hanzihome/vocabulary-index/word-key";
+import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { adaptTextbookGrammarToPip, type PipGrammarPoint } from "./pip-grammar-adapter";
-import { buildExercisesFromVocabItems } from "./vocab-hub-custom";
+import { buildExercisesFromVocabItems, dictationSourcesToPipItems } from "./vocab-hub-custom";
 
 export type BookmarkedLessonEntry = {
  readonly id: string;
@@ -32,6 +33,7 @@ export type BookmarkedTextbookGroup = {
 export type StudyBundle = {
  readonly title: string;
  readonly vocabItems: readonly HanziHomeVocabItem[];
+ readonly sentenceDictationItems: readonly HanziHomeVocabItem[];
  readonly grammarItems: readonly PipGrammarPoint[];
  readonly practiceItems: readonly UniversalExerciseItem[];
 };
@@ -93,6 +95,7 @@ export async function buildStudyBundleFromBookmarkedLessons(
   selectedLessonEntries.map((entry) => fetchTextbookLesson(entry.bookKey, entry.number)),
  );
  const vocabItems: HanziHomeVocabItem[] = [];
+ const sentenceDictationItems: HanziHomeVocabItem[] = [];
  const grammarItems: PipGrammarPoint[] = [];
  const practiceItems: UniversalExerciseItem[] = [];
  const seenVocabKeys = new Set<string>();
@@ -116,6 +119,10 @@ export async function buildStudyBundleFromBookmarkedLessons(
    vocabItems.push(word);
   }
 
+  sentenceDictationItems.push(
+   ...dictationSourcesToPipItems(extractTextbookDictationSections(fullLesson)),
+  );
+
   const lessonGrammar = adaptTextbookGrammarToPip(fullLesson.sections);
   grammarItems.push(...lessonGrammar);
 
@@ -134,6 +141,7 @@ export async function buildStudyBundleFromBookmarkedLessons(
  return {
   title,
   vocabItems,
+  sentenceDictationItems,
   grammarItems,
   practiceItems: fallbackExercises,
  };

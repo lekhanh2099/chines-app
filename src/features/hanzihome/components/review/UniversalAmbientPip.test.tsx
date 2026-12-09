@@ -6,8 +6,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { UniversalAmbientPip } from "./UniversalAmbientPip";
 import type { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { adaptTextbookGrammarToPip } from "./pip-grammar-adapter";
+import { dictationSourcesToPipItems } from "./vocab-hub-custom";
 import { adaptTextbookPracticeToUniversal } from "@/features/hanzihome/components/practice/universal-exercise-adapter";
 import { textbookLessonToReviewLesson } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
+import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { getTextbookLesson } from "@/features/hanzihome/static-json/business-chinese-static-content";
 
 const { mockLearningState } = vi.hoisted(() => ({
@@ -71,27 +73,51 @@ describe("UniversalAmbientPip", () => {
  const lesson = getTextbookLesson("nhip-cau", 5);
  if (!lesson) throw new Error("Lesson not found");
  const reviewLesson = textbookLessonToReviewLesson(lesson);
+ const sentenceDictationItems = dictationSourcesToPipItems(
+  extractTextbookDictationSections(lesson),
+ );
  const grammarPoints = adaptTextbookGrammarToPip(lesson.sections);
  const practiceBlocks = lesson.sections
   .filter((sec) => sec.category === "practice")
   .flatMap((sec) => sec.blocks);
  const practiceItems = adaptTextbookPracticeToUniversal(practiceBlocks);
 
- it("renders mode switcher with counts for vocab, grammar, and practice", () => {
+ it("uses the app Select component instead of NativeSelect for the PiP mode switcher", () => {
   const html = renderPipMarkup(
    createElement(UniversalAmbientPip, {
     initialMode: "vocab",
     vocabItems: reviewLesson.vocab,
+    sentenceDictationItems,
     grammarItems: grammarPoints,
     practiceItems: practiceItems,
     lessonTitle: "BÀI 5: 话说'面的'",
    }),
   );
 
+  expect(html).toContain('data-slot="select-trigger"');
+  expect(html).toContain('aria-label="Chọn phần học"');
+  expect(html).not.toContain('data-slot="native-select"');
   expect(html).toContain(`Từ vựng (${reviewLesson.vocab.length})`);
-  expect(html).toContain(`Chép từ (${reviewLesson.vocab.length})`);
-  expect(html).toContain(`Ngữ pháp (${grammarPoints.length})`);
-  expect(html).toContain(`Bài tập (${practiceItems.length})`);
+ });
+
+ it("renders sentence dictation mode directly when requested as initialMode", () => {
+  const html = renderPipMarkup(
+   createElement(UniversalAmbientPip, {
+    initialMode: "sentence-dictation",
+    vocabItems: reviewLesson.vocab,
+    sentenceDictationItems,
+    grammarItems: grammarPoints,
+    practiceItems: practiceItems,
+    lessonTitle: "BÀI 5: 话说'面的'",
+   }),
+  );
+
+  expect(sentenceDictationItems.length).toBeGreaterThan(0);
+  expect(html).toContain(`Chép chính tả (${sentenceDictationItems.length})`);
+  expect(html).toContain(`1/${sentenceDictationItems.length}`);
+  expect(html).toContain("Gõ câu tiếng Trung rồi bấm Enter...");
+  expect(html).toContain("Nghe lại (Ctrl+R)");
+  expect(html).not.toContain("Trung ➔ Hán");
  });
 
  it("renders dictation mode directly when requested as initialMode", () => {

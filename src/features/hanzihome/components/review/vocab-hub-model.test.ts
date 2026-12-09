@@ -78,6 +78,7 @@ describe("buildCustomVaultBundle", () => {
   expect(buildCustomVaultBundle([])).toEqual({
    title: "Kho từ vựng riêng",
    vocabItems: [],
+   sentenceDictationItems: [],
    grammarItems: [],
    practiceItems: [],
   });

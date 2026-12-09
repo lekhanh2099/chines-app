@@ -11,11 +11,13 @@ import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession
 export function AmbientPipDictationHeader({
  session,
  lessonTitle,
+ isSentenceDictation = false,
  onClose,
  extraHeaderActions,
 }: {
  session: AmbientPipDictationSession;
  lessonTitle: string;
+ isSentenceDictation?: boolean;
  onClose: AmbientPipDictationCardProps["onClose"];
  extraHeaderActions: AmbientPipDictationCardProps["extraHeaderActions"];
 }) {
@@ -33,6 +35,13 @@ export function AmbientPipDictationHeader({
   handleToggleAutoSpeak,
   isAutoSpeak,
  } = session;
+ const modeTitleLabel = isSentenceDictation
+  ? isRetryingMistakes
+   ? `${lessonTitle} (Luyện câu sai)`
+   : lessonTitle
+  : isRetryingMistakes
+    ? `${lessonTitle} (${dictationMode === "vi-to-zh" ? "Việt ➔ Hán" : "Trung ➔ Hán"}, Luyện từ sai)`
+    : `${lessonTitle} (${dictationMode === "vi-to-zh" ? "Việt ➔ Hán" : "Trung ➔ Hán"})`;
  return (
   <div className="border-b border-border-default/40 bg-surface-muted/30 px-3 py-1.5">
    <div className="flex flex-wrap items-center justify-between gap-2">
@@ -41,31 +50,31 @@ export function AmbientPipDictationHeader({
       {isCompleted ? "Xong" : `${currentIndex + 1}/${totalCount}`}
      </Badge>
      <StudyInstructionText tone="secondary" weight="bold" clamp="one" className="min-w-0">
-      {isRetryingMistakes
-       ? `${lessonTitle} (${dictationMode === "vi-to-zh" ? "Việt ➔ Hán" : "Trung ➔ Hán"}, Luyện từ sai)`
-       : `${lessonTitle} (${dictationMode === "vi-to-zh" ? "Việt ➔ Hán" : "Trung ➔ Hán"})`}
+      {modeTitleLabel}
      </StudyInstructionText>
     </div>
 
     <div className="flex min-w-0 flex-wrap items-center gap-1">
      {extraHeaderActions}
 
-     <Button
-      type="button"
-      variant={dictationMode === "vi-to-zh" ? "active" : "ghost"}
-      size="compact"
-      onClick={handleToggleDictationMode}
-      title={
-       dictationMode === "vi-to-zh"
-        ? "Đang chế độ: Nghe nghĩa tiếng Việt ➔ Chép chữ Hán (Bấm để đổi sang Nghe tiếng Trung)"
-        : "Đang chế độ: Nghe tiếng Trung ➔ Chép chữ Hán (Bấm để đổi sang Nghe tiếng Việt)"
-      }
-      aria-label={`Chế độ nghe chép: ${dictationMode === "vi-to-zh" ? "Việt sang Hán" : "Trung sang Hán"}`}
-     >
-      <span className="text-xs font-semibold">
-       {dictationMode === "vi-to-zh" ? "🇻🇳 Việt ➔ Hán" : "🇨🇳 Trung ➔ Hán"}
-      </span>
-     </Button>
+     {!isSentenceDictation ? (
+      <Button
+       type="button"
+       variant={dictationMode === "vi-to-zh" ? "active" : "ghost"}
+       size="compact"
+       onClick={handleToggleDictationMode}
+       title={
+        dictationMode === "vi-to-zh"
+         ? "Đang chế độ: Nghe nghĩa tiếng Việt ➔ Chép chữ Hán (Bấm để đổi sang Nghe tiếng Trung)"
+         : "Đang chế độ: Nghe tiếng Trung ➔ Chép chữ Hán (Bấm để đổi sang Nghe tiếng Việt)"
+       }
+       aria-label={`Chế độ nghe chép: ${dictationMode === "vi-to-zh" ? "Việt sang Hán" : "Trung sang Hán"}`}
+      >
+       <span className="text-xs font-semibold">
+        {dictationMode === "vi-to-zh" ? "🇻🇳 Việt ➔ Hán" : "🇨🇳 Trung ➔ Hán"}
+       </span>
+      </Button>
+     ) : null}
 
      <Button
       type="button"
@@ -83,8 +92,22 @@ export function AmbientPipDictationHeader({
       variant={isShuffled ? "active" : "ghost"}
       size="toolbar"
       onClick={handleToggleShuffle}
-      title={isShuffled ? "Đang xáo trộn (Bấm để theo thứ tự sách)" : "Xáo trộn từ vựng (Shuffle)"}
-      aria-label={isShuffled ? "Tắt xáo trộn từ" : "Bật xáo trộn từ"}
+      title={
+       isShuffled
+        ? "Đang xáo trộn (Bấm để theo thứ tự sách)"
+        : isSentenceDictation
+          ? "Xáo trộn câu (Shuffle)"
+          : "Xáo trộn từ vựng (Shuffle)"
+      }
+      aria-label={
+       isShuffled
+        ? isSentenceDictation
+         ? "Tắt xáo trộn câu"
+         : "Tắt xáo trộn từ"
+        : isSentenceDictation
+          ? "Bật xáo trộn câu"
+          : "Bật xáo trộn từ"
+      }
      >
       <Shuffle className="size-3.5" />
      </Button>
@@ -94,7 +117,15 @@ export function AmbientPipDictationHeader({
       variant="ghost"
       size="toolbar"
       onClick={handleToggleAutoSpeak}
-      aria-label={isAutoSpeak ? "Tắt tự động đọc từ" : "Bật tự động đọc từ"}
+      aria-label={
+       isAutoSpeak
+        ? isSentenceDictation
+         ? "Tắt tự động đọc câu"
+         : "Tắt tự động đọc từ"
+        : isSentenceDictation
+          ? "Bật tự động đọc câu"
+          : "Bật tự động đọc từ"
+      }
      >
       {isAutoSpeak ? (
        <Volume2 className="size-3.5 text-primary" />
@@ -121,7 +152,13 @@ export function AmbientPipDictationHeader({
 }
 
 /** Previous / check-or-edit / next navigation and the progress counter. */
-export function AmbientPipDictationFooter({ session }: { session: AmbientPipDictationSession }) {
+export function AmbientPipDictationFooter({
+ session,
+ isSentenceDictation = false,
+}: {
+ session: AmbientPipDictationSession;
+ isSentenceDictation?: boolean;
+}) {
  const {
   currentIndex,
   isCompleted,
@@ -142,7 +179,7 @@ export function AmbientPipDictationFooter({ session }: { session: AmbientPipDict
      size="compact"
      disabled={currentIndex === 0 && !isCompleted}
      onClick={handlePrev}
-     aria-label="Từ trước đó"
+     aria-label={isSentenceDictation ? "Câu trước đó" : "Từ trước đó"}
     >
      <ChevronLeft className="size-3.5" />
      <span className="hidden sm:inline">Trước</span>
@@ -155,7 +192,7 @@ export function AmbientPipDictationFooter({ session }: { session: AmbientPipDict
        variant="outline"
        size="compact"
        onClick={handleEditAgain}
-       aria-label="Sửa lại từ này"
+       aria-label={isSentenceDictation ? "Sửa lại câu này" : "Sửa lại từ này"}
       >
        <RotateCcw className="size-3" />
        <span>Sửa lại (Esc)</span>
@@ -180,7 +217,7 @@ export function AmbientPipDictationFooter({ session }: { session: AmbientPipDict
      size="compact"
      disabled={isCompleted}
      onClick={handleNext}
-     aria-label="Từ tiếp theo"
+     aria-label={isSentenceDictation ? "Câu tiếp theo" : "Từ tiếp theo"}
     >
      <span className="hidden sm:inline">Tiếp</span>
      <ChevronRight className="size-3.5" />

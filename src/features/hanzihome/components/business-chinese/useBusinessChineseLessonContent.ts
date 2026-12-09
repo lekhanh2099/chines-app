@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { adaptAllLessonExercises } from "@/features/hanzihome/components/practice/universal-exercise-adapter";
 import { adaptTextbookGrammarToPip } from "@/features/hanzihome/components/review/pip-grammar-adapter";
+import { dictationSourcesToPipItems } from "@/features/hanzihome/components/review/vocab-hub-custom";
 import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import {
  dictationSourcesFromTextbook,
@@ -59,9 +60,10 @@ export function useBusinessChinesePracticeMaterials({
 }) {
  const isReviewView = activeView === "review";
  const needsReviewVocab = activeView === "vocab" || isReviewView || isPipActive;
- const needsTranslation = activeView === "translation" || activeView === "practice";
- const needsDictationSources = activeView === "dictation";
- const needsDictationCount = activeView === "practice";
+ const needsTranslation = isReviewView || activeView === "practice";
+ const needsDictationSources = isReviewView;
+ const needsSentenceDictationPip = isReviewView || isPipActive;
+ const needsDictationCount = activeView === "practice" || isReviewView;
  const needsPracticeItems = activeView === "practice" || isReviewView || isPipActive;
  const needsGrammarPoints = activeView === "grammar" || isReviewView || isPipActive;
 
@@ -80,6 +82,15 @@ export function useBusinessChinesePracticeMaterials({
  const dictationSources = useMemo(
   () => (needsDictationSources ? dictationSourcesFromTextbook(lesson) : []),
   [lesson, needsDictationSources],
+ );
+ const sentenceDictationItems = useMemo(
+  () =>
+   needsSentenceDictationPip
+    ? dictationSourcesToPipItems(
+       dictationSources.length > 0 ? dictationSources : extractTextbookDictationSections(lesson),
+      )
+    : [],
+  [dictationSources, lesson, needsSentenceDictationPip],
  );
  const dictationEntryCount = useMemo(() => {
   if (!needsDictationCount) return 0;
@@ -103,6 +114,7 @@ export function useBusinessChinesePracticeMaterials({
   contextualDrills,
   translationSegments,
   dictationSources,
+  sentenceDictationItems,
   dictationEntryCount,
   universalTextbookPracticeItems,
   textbookGrammarPoints,

@@ -65,8 +65,14 @@ describe("Daily Reading library utils", () => {
   expect(findDailyReading([reading], "missing")).toBeNull();
  });
 
- it("only offers enrichment tabs whose module is ready", () => {
-  expect(availableTabs(readingFixture())).toEqual(["reader", "notes", "support", "source"]);
+ it("only offers enrichment tabs whose module is ready alongside review", () => {
+  expect(availableTabs(readingFixture())).toEqual([
+   "reader",
+   "notes",
+   "support",
+   "review",
+   "source",
+  ]);
  });
 
  it("filters articles by Chinese title, publisher or Vietnamese title", () => {

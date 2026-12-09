@@ -12,12 +12,14 @@ export function BusinessChinesePipWindows({
  pip,
  lessonTitle,
  vocabItems,
+ sentenceDictationItems,
  grammarItems,
  practiceItems,
 }: {
  pip: BusinessChinesePipControls;
  lessonTitle: string;
  vocabItems: UniversalAmbientPipProps["vocabItems"];
+ sentenceDictationItems: UniversalAmbientPipProps["sentenceDictationItems"];
  grammarItems: UniversalAmbientPipProps["grammarItems"];
  practiceItems: UniversalAmbientPipProps["practiceItems"];
 }) {
@@ -32,9 +34,11 @@ export function BusinessChinesePipWindows({
         initialMode={pipMode}
         lessonTitle={lessonTitle}
         vocabItems={vocabItems}
+        sentenceDictationItems={sentenceDictationItems}
         grammarItems={grammarItems}
         practiceItems={practiceItems}
         onClose={closePip}
+        portalContainer={pipWindow.document.body}
        />,
        pipWindow.document.body,
       )
@@ -45,6 +49,7 @@ export function BusinessChinesePipWindows({
      initialMode={pipMode}
      lessonTitle={lessonTitle}
      vocabItems={vocabItems}
+     sentenceDictationItems={sentenceDictationItems}
      grammarItems={grammarItems}
      practiceItems={practiceItems}
      onClose={() => setIsInAppFloatingOpen(false)}

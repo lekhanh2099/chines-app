@@ -1543,8 +1543,8 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
  it.each([
   { view: "notes", label: "Ghi chú" },
-  { view: "translation", label: "Luyện dịch" },
-  { view: "dictation", label: "Nghe chép" },
+  { view: "translation", label: "Ôn tập" },
+  { view: "dictation", label: "Ôn tập" },
   { view: "review", label: "Ôn tập" },
  ])("keeps the current $label module visible in compact navigation", ({ view, label }) => {
   const lesson = getTextbookLesson("nhip-cau", 1);

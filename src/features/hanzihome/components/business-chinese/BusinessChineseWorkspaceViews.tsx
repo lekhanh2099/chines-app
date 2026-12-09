@@ -1,9 +1,7 @@
 "use client";
 
 import type { Dispatch, ReactNode, SetStateAction } from "react";
-import dynamic from "next/dynamic";
 import { Typography } from "@/components/ui/display/typography";
-import { AppLoading } from "@/components/ui/feedback/app-loading";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
@@ -26,22 +24,6 @@ import type {
 } from "./useBusinessChineseLessonContent";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
 import type { useBusinessChineseSectionReaderServices } from "./useBusinessChineseSectionReaderServices";
-
-const LessonDictationWorkspace = dynamic(
- () =>
-  import("@/features/hanzihome/practice/LessonDictationWorkspace").then(
-   (module) => module.LessonDictationWorkspace,
-  ),
- { loading: () => <AppLoading variant="section" /> },
-);
-
-const LessonTranslationWorkspace = dynamic(
- () =>
-  import("@/features/hanzihome/practice/LessonTranslationWorkspace").then(
-   (module) => module.LessonTranslationWorkspace,
-  ),
- { loading: () => <AppLoading variant="section" /> },
-);
 
 type AnnotationServices = ReturnType<typeof useBusinessChineseAnnotationServices>;
 
@@ -101,7 +83,6 @@ export function BusinessChineseWorkspaceViews({
 }) {
  const { pairedTranslations, contentSections, canonicalVocabularyTableIds, visibleSections } =
   lessonSections;
- const { isPipOpen, isInAppFloatingOpen, pipMode, handleTogglePip } = pip;
 
  return (
   <div className={cn("grid min-w-0 gap-3 pb-4", focusMode && "mx-auto w-full max-w-5xl")}>
@@ -126,28 +107,19 @@ export function BusinessChineseWorkspaceViews({
 
    {activeView === "notes" ? <TextbookNoteAccessCard lesson={lesson} /> : null}
 
-   {activeView === "translation" ? (
-    <LessonTranslationWorkspace segments={practice.translationSegments} displayMode={displayMode} />
-   ) : null}
-
-   {activeView === "dictation" ? (
-    <LessonDictationWorkspace
-     sources={practice.dictationSources}
-     titleVi={lesson.title}
-     titleZh={lesson.bookLabel}
-     onOpenPip={() => handleTogglePip("dictation")}
-     isPipActive={(isPipOpen || isInAppFloatingOpen) && pipMode === "dictation"}
-    />
-   ) : null}
-
    {activeView === "review" ? (
     <BusinessChineseReviewView
      lesson={lesson}
+     displayMode={displayMode}
      reviewMode={reviewMode}
      onReviewModeChange={onReviewModeChange}
      contextualDrills={practice.contextualDrills}
+     translationSegments={practice.translationSegments}
+     dictationSources={practice.dictationSources}
+     dictationEntryCount={practice.dictationEntryCount}
      pip={pip}
      vocabItems={practice.reviewLesson.vocab}
+     sentenceDictationItems={practice.sentenceDictationItems}
      grammarItems={practice.textbookGrammarPoints}
      practiceItems={practice.universalTextbookPracticeItems}
     />
@@ -173,14 +145,16 @@ export function BusinessChineseWorkspaceViews({
 
    {activeView !== "text" &&
    activeView !== "notes" &&
-   activeView !== "translation" &&
-   activeView !== "dictation" &&
    activeView !== "review" &&
    activeView !== "vocab" ? (
     <BusinessChineseSectionsView
      lesson={lesson}
      activeView={activeView}
      onActiveViewChange={onActiveViewChange}
+     onOpenReviewMode={(nextMode) => {
+      onReviewModeChange(nextMode);
+      onActiveViewChange("review");
+     }}
      displayMode={displayMode}
      visibleSections={visibleSections}
      onSelectSection={onSelectSection}

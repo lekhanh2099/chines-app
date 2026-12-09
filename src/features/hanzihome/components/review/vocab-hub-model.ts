@@ -77,6 +77,7 @@ export function buildItQuickBundle(itSelection: string, itCorpus: ItWebVocabCorp
  return {
   title: `IT / Làm Web · ${groupLabel}`,
   vocabItems,
+  sentenceDictationItems: [],
   grammarItems: [],
   practiceItems,
  };
@@ -91,6 +92,7 @@ export function buildCustomVaultBundle(
  return {
   title: "Kho từ vựng riêng",
   vocabItems,
+  sentenceDictationItems: [],
   grammarItems: [],
   practiceItems,
  };

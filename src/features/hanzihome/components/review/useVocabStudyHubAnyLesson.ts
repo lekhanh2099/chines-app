@@ -65,7 +65,13 @@ export function useVocabStudyHubAnyLesson({ enabled }: { enabled: boolean }) {
  });
 
  const emptyBundle = useMemo<StudyBundle>(
-  () => ({ title: t("source"), vocabItems: [], grammarItems: [], practiceItems: [] }),
+  () => ({
+   title: t("source"),
+   vocabItems: [],
+   sentenceDictationItems: [],
+   grammarItems: [],
+   practiceItems: [],
+  }),
   [t],
  );
 

@@ -1,14 +1,18 @@
 "use client";
 
 import { ArrowLeft } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/actions/button";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
 import { DEFAULT_LESSON_DISPLAY_MODE } from "@/features/hanzihome/components/lesson-overview/types";
+import { LessonReviewHub } from "@/features/hanzihome/components/review/LessonReviewHub";
+import { dictationSourcesToPipItems } from "@/features/hanzihome/components/review/vocab-hub-custom";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { ReaderNotes } from "@/features/reading/components/ReaderStudyModules";
 import { businessChinesePronunciationAnalyses } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
@@ -24,7 +28,10 @@ import {
  DailyReadingMasthead,
  DailyReadingViewHeader,
 } from "@/features/daily-reading/components/DailyReadingViewHeader";
-import { DailyReadingVocabPip } from "@/features/daily-reading/components/DailyReadingVocabPip";
+import {
+ buildDailyReadingPipVocabItems,
+ DailyReadingVocabPip,
+} from "@/features/daily-reading/components/DailyReadingVocabPip";
 import { DailyReadingVocabularyTab } from "@/features/daily-reading/components/DailyReadingVocabularyTab";
 import {
  DailyReadingGrammarList,
@@ -34,6 +41,8 @@ import {
 import {
  analyzeDailyReadingText,
  availableTabs,
+ dailyReadingDictationSources,
+ dailyReadingTranslationSegments,
  type DailyReadingTab,
  emptyReaderDocument,
  fallbackTabs,
@@ -54,6 +63,22 @@ import {
  splitWorkspaceTabs,
  useWorkspaceTabCapacity,
 } from "@/features/hanzihome/components/business-chinese/useWorkspaceTabOverflow";
+
+const LessonDictationWorkspace = dynamic(
+ () =>
+  import("@/features/hanzihome/practice/LessonDictationWorkspace").then(
+   (module) => module.LessonDictationWorkspace,
+  ),
+ { loading: () => <AppLoading variant="section" /> },
+);
+
+const LessonTranslationWorkspace = dynamic(
+ () =>
+  import("@/features/hanzihome/practice/LessonTranslationWorkspace").then(
+   (module) => module.LessonTranslationWorkspace,
+  ),
+ { loading: () => <AppLoading variant="section" /> },
+);
 
 export function DailyReadingView({ id, onBack }: { id: string; onBack(): void }) {
  const t = useTranslations("DailyReading");
@@ -149,6 +174,19 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
    : null;
  const vocabItems = rawVocabItems ?? [];
  const filteredVocabItems = filterDailyReadingVocabItems(vocabItems, vocabSearchQuery);
+ const isPipActive = pip.isPipOpen || pip.isInAppFloatingOpen;
+ const isReviewTabActive = tab === "review";
+ const reviewVocabItems =
+  reading && isReviewTabActive ? buildDailyReadingPipVocabItems(reading, vocabItems) : [];
+ const reviewTranslationSegments =
+  reading && isReviewTabActive ? dailyReadingTranslationSegments(reading) : [];
+ const reviewDictationSources =
+  reading && (isReviewTabActive || isPipActive) ? dailyReadingDictationSources(reading) : [];
+ const reviewSentenceDictationItems = dictationSourcesToPipItems(reviewDictationSources);
+ const reviewDictationCount = reviewDictationSources.reduce(
+  (sum, source) => sum + source.entries.length,
+  0,
+ );
 
  useDailyReadingHeaderBreadcrumb(reading);
  useReadingFocusWorkspace();
@@ -269,11 +307,54 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
           vocabSearchQuery={vocabSearchQuery}
           onVocabSearchQueryChange={setVocabSearchQuery}
           displayMode={displayMode}
-          isPipActive={pip.isPipOpen || pip.isInAppFloatingOpen}
+          isPipActive={isPipActive}
           pipMode={pip.pipMode}
           onTogglePip={(mode) => void pip.handleTogglePip(mode)}
          />
         ) : null}
+       </TabsContent>
+
+       <TabsContent value="review" className="pt-3">
+        <LessonReviewHub
+         lessonTitle={reading.article.titleZh}
+         vocabItems={reviewVocabItems}
+         sentenceDictationItems={reviewSentenceDictationItems}
+         translationCount={reviewTranslationSegments.length}
+         dictationCount={reviewDictationCount}
+         translationContent={
+          reviewTranslationSegments.length > 0 ? (
+           <LessonTranslationWorkspace
+            segments={reviewTranslationSegments}
+            displayMode={displayMode}
+           />
+          ) : undefined
+         }
+         dictationContent={
+          reviewDictationSources.length > 0 ? (
+           <LessonDictationWorkspace
+            sources={reviewDictationSources}
+            titleVi={translation?.titleVi || reading.article.titleZh}
+            titleZh={reading.article.titleZh}
+            onOpenPip={() =>
+             void pip.handleTogglePip(
+              reviewSentenceDictationItems.length > 0 ? "sentence-dictation" : "dictation",
+             )
+            }
+            isPipActive={
+             isPipActive && (pip.pipMode === "sentence-dictation" || pip.pipMode === "dictation")
+            }
+           />
+          ) : undefined
+         }
+         pip={{
+          isOpen: isPipActive,
+          onToggle: (mode) => void pip.handleTogglePip(mode),
+          onClose: () => {
+           if (pip.isPipOpen) pip.closePip();
+           if (pip.isInAppFloatingOpen) pip.setIsInAppFloatingOpen(false);
+          },
+         }}
+        />
        </TabsContent>
 
        <TabsContent value="grammar" className="pt-3">
@@ -287,7 +368,12 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
      )}
     />
    </ReaderPronunciationSessionProvider>
-   <DailyReadingVocabPip reading={reading} vocabItems={vocabItems} pip={pip} />
+   <DailyReadingVocabPip
+    reading={reading}
+    vocabItems={vocabItems}
+    sentenceDictationItems={reviewSentenceDictationItems}
+    pip={pip}
+   />
   </div>
  );
 }
