@@ -34,8 +34,6 @@ export async function updateSession(request: NextRequest, initialResponse?: Next
  if (!supabaseResponse.ok) return withSecurityHeaders(supabaseResponse);
 
  const isPublicReaderRoute =
-  logicalPathname === "/reader" ||
-  logicalPathname.startsWith("/reader/") ||
   logicalPathname === "/hsk" ||
   logicalPathname.startsWith("/hsk/") ||
   logicalPathname.startsWith("/textbooks/");

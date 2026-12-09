@@ -14,10 +14,8 @@ import {
  ListTree,
  NotebookPen,
  NotebookTabs,
- RefreshCcw,
  SearchCheck,
  Settings,
- Target,
 } from "lucide-react";
 import type { AppMessages } from "@/i18n/messages";
 
@@ -56,28 +54,11 @@ export const navigationItems = {
    "/exam-hub",
   ],
  },
- reader: { messageKey: "navigation.items.reader", icon: BookOpenText, href: "/reader" },
- readerCourse: {
-  messageKey: "navigation.items.readerCourse",
-  icon: BookOpenText,
-  href: "/reader/course",
- },
- readerPractice: {
-  messageKey: "navigation.items.readerPractice",
-  icon: RefreshCcw,
-  href: "/reader/practice",
- },
- readerMock: {
-  messageKey: "navigation.items.readerMock",
-  icon: Target,
-  href: "/reader/mock",
- },
  hskReading: {
   messageKey: "navigation.items.hskReading",
   icon: BookMarked,
   href: "/hsk",
   match: "prefix",
-  aliases: ["/reader/hsk"],
  },
  hskGrammar: {
   messageKey: "navigation.items.hskGrammar",
@@ -150,10 +131,6 @@ export const navigationItems = {
  home: NavigationItemConfig;
  lessons: NavigationItemConfig;
  skillsHub: NavigationItemConfig;
- reader: NavigationItemConfig;
- readerCourse: NavigationItemConfig;
- readerPractice: NavigationItemConfig;
- readerMock: NavigationItemConfig;
  hskReading: NavigationItemConfig;
  hskGrammar: NavigationItemConfig;
  businessChinese: NavigationItemConfig;
@@ -205,7 +182,7 @@ export const navigationGroups = [
     icon: GraduationCap,
     collapsible: false,
     labelled: false,
-    itemIds: ["home", "lessons", "skillsHub", "reader"],
+    itemIds: ["home", "lessons", "skillsHub"],
    },
    {
     id: "learning-reference",

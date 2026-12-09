@@ -13,7 +13,6 @@ const dockItems: readonly NavigationItemId[] = [
  "home",
  "lessons",
  "skillsHub",
- "reader",
  "notes",
  "radicals",
  "inspector",

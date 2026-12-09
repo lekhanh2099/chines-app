@@ -235,7 +235,7 @@ export function useSearchParams() {
 export function usePathname() {
  return window.location.pathname.startsWith("/hsk") || window.location.pathname === "/hanzihome"
   ? window.location.pathname
-  : "/reader";
+  : "/hsk";
 }
 export function useRouter() {
  return {

@@ -96,6 +96,23 @@ describe("Daily Reading presentation model", () => {
   expect(document.capabilities).toEqual(["pinyin", "translation"]);
  });
 
+ it("omits raw internal paragraph IDs and generic placeholders from segment roles while keeping real Vietnamese roles", () => {
+  const reading = readingFixture();
+  if (reading.enrichment.translation.status === "ready") {
+   reading.enrichment.translation.data.paragraphs = [
+    { paragraphId: "source-p1", vi: "Đoạn 1.", roleVi: "source-p1" },
+    { paragraphId: "source-p2", vi: "Đoạn 2.", roleVi: "main" },
+    { paragraphId: "source-p3", vi: "Đoạn 3.", roleVi: "Kết luận" },
+   ];
+  }
+
+  const document = buildDailyReadingReaderDocument(reading, []);
+
+  expect(document.segments[0]?.role).toBeUndefined();
+  expect(document.segments[1]?.role).toBeUndefined();
+  expect(document.segments[2]?.role).toBe("Kết luận");
+ });
+
  it("derives one compact learning status without hiding partial success", () => {
   expect(getDailyReadingLearningSummary(readingFixture())).toEqual({
    ready: 1,

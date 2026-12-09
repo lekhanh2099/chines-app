@@ -7,7 +7,7 @@ import { LearnerHanziText } from "@/components/patterns/learner-text";
 import { Typography } from "@/components/ui/display/typography";
 import { useReaderDisplay, useReaderSelector, useReaderServices } from "../runtime/reader-context";
 import { ReaderSegment } from "./ReaderSegment";
-import { getReaderTypographyStyle } from "./reader-typography";
+import { getReaderTitleTypographyStyle } from "./reader-typography";
 import { useReaderContentPositionSync } from "../runtime/use-reader-position-sync";
 
 export const ReaderContent = memo(function ReaderContent() {
@@ -23,24 +23,31 @@ export const ReaderContent = memo(function ReaderContent() {
  return (
   <div className="grid min-w-0 gap-6" data-reader-content>
    {content.title ? (
-    <header className="grid min-w-0 gap-1 border-b border-border-subtle pb-3">
+    <header className="grid min-w-0 gap-2 border-b border-border-subtle pb-5">
      {content.title.zh ? (
-      <LearnerHanziText
-       as="h2"
-       size="title"
-       wrapping="breakWords"
-       style={getReaderTypographyStyle(display, { size: "lg" })}
-      >
-       {content.title.zh}
-      </LearnerHanziText>
+      <div className="text-balance">
+       <LearnerHanziText
+        as="h2"
+        size="title"
+        leading="snug"
+        wrapping="breakWords"
+        style={getReaderTitleTypographyStyle(display)}
+       >
+        {content.title.zh}
+       </LearnerHanziText>
+      </div>
      ) : null}
      {display.showPinyin && content.title.pinyin ? (
-      <Typography lang="zh-Latn-pinyin" tone="muted" wrapping="breakWords">
+      <Typography lang="zh-Latn-pinyin" variant="bodySmall" tone="accent" wrapping="breakWords">
        {content.title.pinyin}
       </Typography>
      ) : null}
      {display.showMeaning && content.title.vi ? (
-      <Typography wrapping="breakWords">{content.title.vi}</Typography>
+      <div className="text-pretty">
+       <Typography variant="bodySmall" tone="secondary" leading="relaxed" wrapping="breakWords">
+        {content.title.vi}
+       </Typography>
+      </div>
      ) : null}
     </header>
    ) : null}

@@ -5,10 +5,7 @@ import { createServer } from "node:http";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "../src/types/supabase.generated";
-import {
- pdfAnnotationPayloadSchema,
- pdfStrokePath,
-} from "../src/features/reading/pdf/pdf-annotations";
+import { pdfAnnotationPayloadSchema } from "../src/features/reading/pdf/pdf-annotations";
 import {
  annotationPayloadSchema,
  annotationResponseSchema,
@@ -70,8 +67,8 @@ async function logout(page: Page) {
 }
 
 async function openFirstCoreReading(page: Page) {
- await page.goto("/vi/reader/course");
- const firstReading = page.locator('a[href*="/reader/course/"]').first();
+ await page.goto("/vi/hsk");
+ const firstReading = page.locator('a[href*="/hsk/"]').first();
  await expect(firstReading).toBeVisible();
  await firstReading.click();
  await expect(page.getByRole("button", { name: "Đánh dấu đã học xong" })).toBeVisible();
@@ -343,117 +340,6 @@ test("keeps Reader completion explicit and exercises microphone shadowing", asyn
   releaseSpeechRequest();
   await page.unrouteAll({ behavior: "wait" });
  }
-});
-
-test("retains failed PDF strokes and persists the retried snapshot across reload and page switches", async ({
- page,
-}) => {
- const admin = createAdminClient();
- const { data: users, error: usersError } = await admin.auth.admin.listUsers({
-  page: 1,
-  perPage: 1_000,
- });
- if (usersError) throw usersError;
- const user = users.users.find((candidate) => candidate.email === accountB.email);
- if (!user) throw new Error(`Fixture user ${accountB.email} is missing`);
- const assetId = "hanzihome-studio-asset:public/resources/hanyu-series-reading-book-1.pdf";
- const { error: resetError } = await admin
-  .from("hanzihome_pdf_annotations")
-  .delete()
-  .eq("user_id", user.id)
-  .eq("asset_id", assetId)
-  .in("page_number", [21, 25]);
- if (resetError) throw resetError;
-
- await login(page, accountB);
- const loaded = page.waitForResponse(
-  (response) =>
-   response.url().includes("/api/reading/pdf/annotations?") &&
-   response.request().method() === "GET",
- );
- await page.goto("/vi/reader?surface=pdf");
- expect((await loaded).ok()).toBe(true);
- const layer = page.getByRole("img", { name: "Lớp ghi chú PDF", exact: true });
- const paths = layer.locator("path");
- await expect(paths).toHaveCount(0);
- await page.getByRole("button", { name: "Bút vẽ", exact: true }).click();
- await layer.scrollIntoViewIfNeeded();
- const canvas = await layer.boundingBox();
- if (!canvas) throw new Error("PDF annotation canvas is missing");
- await page.route("**/api/reading/pdf/annotations", async (route) => {
-  if (route.request().method() === "PUT") {
-   await route.fulfill({ status: 503, json: { error: "Controlled PDF save failure" } });
-  } else {
-   await route.continue();
-  }
- });
- const startX = canvas.x + canvas.width / 4;
- const startY = Math.max(canvas.y, 120) + 40;
- await page.mouse.move(startX, startY);
- await page.mouse.down();
- await page.mouse.move(startX + 100, startY + 40, { steps: 10 });
- await page.mouse.up();
- const unsaved = page.getByText(
-  "Chưa lưu được ghi chú PDF. Nét vẽ vẫn còn trong phiên này; hãy thử lưu lại.",
-  { exact: true },
- );
- await expect(unsaved).toBeVisible();
- await expect(paths).toHaveCount(1);
- await page.getByRole("button", { name: "Hoàn tác", exact: true }).click();
- await expect(paths).toHaveCount(0);
- await page.getByRole("button", { name: "Làm lại", exact: true }).click();
- await expect(paths).toHaveCount(1);
- const intendedPath = await paths.getAttribute("d");
- if (!intendedPath) throw new Error("PDF stroke has no path");
-
- await page.unroute("**/api/reading/pdf/annotations");
- const acknowledgements: Promise<ReturnType<typeof annotationResponseSchema.parse>>[] = [];
- page.on("response", (response) => {
-  if (
-   response.url().endsWith("/api/reading/pdf/annotations") &&
-   response.request().method() === "PUT" &&
-   response.ok()
-  ) {
-   acknowledgements.push(response.json().then((value) => annotationResponseSchema.parse(value)));
-  }
- });
- const acknowledged = page.waitForResponse(
-  (response) =>
-   response.url().endsWith("/api/reading/pdf/annotations") &&
-   response.request().method() === "PUT" &&
-   response.ok() &&
-   annotationPayloadSchema.parse(response.request().postDataJSON()).payload.strokes.length === 1,
- );
- await page.getByRole("button", { name: "Thử lại", exact: true }).click();
- expect((await acknowledged).ok()).toBe(true);
- await expect(unsaved).toBeHidden();
- const acknowledgedRow = (await Promise.all(acknowledgements)).at(-1)?.annotation;
- if (!acknowledgedRow) throw new Error("PDF save has no acknowledged row");
- const { data: saved, error: savedError } = await admin
-  .from("hanzihome_pdf_annotations")
-  .select("revision, payload")
-  .eq("user_id", user.id)
-  .eq("asset_id", assetId)
-  .eq("page_number", 21)
-  .single();
- if (savedError) throw savedError;
- const payload = pdfAnnotationPayloadSchema.parse(saved.payload);
- expect(saved.revision).toBe(acknowledgedRow.revision);
- expect(payload).toEqual(acknowledgedRow.payload);
- expect(payload.strokes).toHaveLength(1);
- expect(payload.strokes[0]?.points.length).toBeGreaterThan(1);
- const savedStroke = payload.strokes[0];
- if (!savedStroke) throw new Error("PDF save has no stroke");
- expect(pdfStrokePath(savedStroke)).toBe(intendedPath);
- await page.reload();
- await expect(paths).toHaveCount(1);
- await expect(paths).toHaveAttribute("d", intendedPath);
- await page.getByRole("button", { name: "Quyển 1 · trang 25", exact: true }).click();
- await expect(paths).toHaveCount(0);
- await expect(page.getByRole("button", { name: "Hoàn tác", exact: true })).toBeDisabled();
- await page.getByRole("button", { name: "Quyển 1 · trang 21", exact: true }).click();
- await expect(paths).toHaveCount(1);
- await expect(paths).toHaveAttribute("d", intendedPath);
 });
 
 test("serializes two PDF first creators and keeps revision-zero updates distinct from absence", async ({

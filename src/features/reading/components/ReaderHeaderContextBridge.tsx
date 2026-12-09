@@ -32,9 +32,6 @@ import type { ReaderDocumentRow } from "@/features/reading/model/reading-resourc
 const HEADER_OWNER_ID = "hanzihome-reader";
 
 function readerRouteHref(backHref: string, document: ReaderDocumentRow) {
- if (backHref === "/reader") {
-  return `/reader?collection=${document.kind}&document=${encodeURIComponent(document.id)}`;
- }
  const slug = document.kind === "hsk" ? document.slug.replace(/^hsk-/u, "") : document.slug;
  return `${backHref}/${slug}`;
 }
@@ -100,7 +97,7 @@ export function ReaderHeaderContextBridge({
     className="min-w-0 max-w-[min(44rem,78vw)] justify-self-start md:max-w-[min(64rem,78vw)]"
    >
     <AppHeaderBreadcrumbItem className="hidden md:flex">
-     <AppHeaderBreadcrumbLink href="/reader" disabled={focusModeEnabled} icon={<BookOpen />}>
+     <AppHeaderBreadcrumbLink href="/hanzihome" disabled={focusModeEnabled} icon={<BookOpen />}>
       {t("study")}
      </AppHeaderBreadcrumbLink>
     </AppHeaderBreadcrumbItem>
