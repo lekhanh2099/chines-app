@@ -17,6 +17,7 @@ import {
  markBookStudied,
  mostRecentStudiedBookKey,
 } from "@/features/hanzihome/utils/learning-state";
+import type { LessonReviewMode } from "@/features/hanzihome/components/review/LessonReviewHub";
 import { parseReaderSourceTarget } from "@/features/reading/model/reading-source-target";
 import { useRouter as useLocalizedRouter } from "@/i18n/navigation";
 import {
@@ -94,8 +95,6 @@ export function useBusinessChineseLessonView({
     { key: "core", label: t("tabs.core") },
     { key: "text", label: t("tabs.text") },
     { key: "notes", label: t("tabs.notes") },
-    { key: "translation", label: t("tabs.translation") },
-    { key: "dictation", label: t("tabs.dictation") },
     { key: "vocab", label: t("tabs.vocab") },
     { key: "review", label: t("tabs.review") },
     { key: "grammar", label: t("tabs.grammar") },
@@ -112,13 +111,25 @@ export function useBusinessChineseLessonView({
  );
 
  const [optimisticTab, setOptimisticTab] = useState<string | null>(null);
- const activeTabParam = optimisticTab ?? searchParams.get("tab");
+ const rawActiveTabParam = optimisticTab ?? searchParams.get("tab");
+ const initialReviewMode: LessonReviewMode =
+  rawActiveTabParam === "translation"
+   ? "translation"
+   : rawActiveTabParam === "dictation"
+     ? "dictation"
+     : "flashcard";
+ const activeTabParam =
+  rawActiveTabParam === "translation" || rawActiveTabParam === "dictation"
+   ? "review"
+   : rawActiveTabParam;
  const requestedView =
   activeTabParam ??
   (sourceTarget?.documentId === `${lesson.id}:text`
    ? "text"
    : !searchParams.has("lesson") && resume?.lessonId === lesson.id
-     ? resume.module
+     ? resume.module === "translation" || resume.module === "dictation"
+      ? "review"
+      : resume.module
      : "all");
  const activeView = tabs.find((item) => item.key === requestedView)?.key ?? "all";
  const setActiveView = useCallback(
@@ -149,6 +160,7 @@ export function useBusinessChineseLessonView({
   handleToggleCurrentLessonBookmark,
   tabs,
   activeView,
+  initialReviewMode,
   setActiveView,
  };
 }

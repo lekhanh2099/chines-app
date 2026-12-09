@@ -289,9 +289,11 @@ export function UnifiedVocabStudyHub({
          initialMode={activeFlowMode}
          lessonTitle={activeBundle.title}
          vocabItems={activeBundle.vocabItems}
+         sentenceDictationItems={activeBundle.sentenceDictationItems}
          grammarItems={activeBundle.grammarItems}
          practiceItems={activeBundle.practiceItems}
          onClose={closePip}
+         portalContainer={pipWindow.document.body}
         />
        ),
        pipWindow.document.body,
@@ -310,6 +312,7 @@ export function UnifiedVocabStudyHub({
       initialMode={activeFlowMode}
       lessonTitle={activeBundle.title}
       vocabItems={activeBundle.vocabItems}
+      sentenceDictationItems={activeBundle.sentenceDictationItems}
       grammarItems={activeBundle.grammarItems}
       practiceItems={activeBundle.practiceItems}
       onClose={() => setIsInAppFloatingOpen(false)}

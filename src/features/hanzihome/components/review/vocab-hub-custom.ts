@@ -97,6 +97,87 @@ export function customVocabListToHanziHomeVocabItems(
  return items.map((item, idx) => customVocabToHanziHomeVocabItem(item, idx + 1));
 }
 
+export function dictationSourcesToPipItems(
+ sources: readonly {
+  readonly id: string;
+  readonly label?: string;
+  readonly entries: readonly {
+   readonly id: string;
+   readonly zh: string;
+   readonly pinyin?: string;
+   readonly vi?: string;
+  }[];
+ }[],
+): HanziHomeVocabItem[] {
+ const items: HanziHomeVocabItem[] = [];
+ let order = 1;
+ for (const source of sources) {
+  if (source.id === "vocab") continue;
+  const label = source.label ?? "Chép chính tả";
+  for (const entry of source.entries) {
+   const hanzi = entry.zh.trim();
+   if (!hanzi) continue;
+   const id = `${source.id}:${entry.id}`;
+   const meaning = entry.vi?.trim() ?? "";
+   const pinyin = entry.pinyin?.trim() ?? "";
+   items.push({
+    id,
+    type: "deep_vocabulary_item",
+    order: order++,
+    hanzi,
+    pinyin,
+    pos: {
+     raw_vi: label,
+     raw_cn: "",
+     normalized: "unknown",
+     notes: [],
+    },
+    level_tag: "unknown",
+    tags: ["sentence-dictation"],
+    meaning: {
+     hanviet: "",
+     meaning_vi: meaning,
+     meaning_en: "",
+     natural_translations_vi: meaning ? [meaning] : [],
+     short_definition_vi: meaning,
+     textbook_focus_vi: "",
+     register_vi: "",
+     usage_domain_vi: "",
+     notes: [],
+    },
+    word_formation: {
+     characters: [],
+     word_logic_vi: "",
+     memory_tip_vi: "",
+     warning_vi: "",
+     notes: [],
+     check_needed: false,
+    },
+    comparison: {
+     near_synonyms: [],
+     antonyms: [],
+     contrast_pairs: [],
+     usage_rules: [],
+     notes: [],
+    },
+    collocations: [],
+    examples: [],
+    warnings: [],
+    audio_key: "",
+    raw_markdown: "",
+    notes: [],
+    check_needed: false,
+    runtimeId: id,
+    lessonId: "sentence-dictation",
+    category: label,
+    tone: "",
+    detailSections: [],
+   });
+  }
+ }
+ return items;
+}
+
 const HANZI_REGEX = /[\u4e00-\u9fff]/u;
 
 export function parseBulkCustomVocabInput(

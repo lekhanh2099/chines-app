@@ -416,6 +416,7 @@ describe("PiP any-lesson source", () => {
  const emptyBundle: StudyBundle = {
   title: "Chọn bài bất kỳ",
   vocabItems: [],
+  sentenceDictationItems: [],
   grammarItems: [],
   practiceItems: [],
  };

@@ -53,6 +53,7 @@ export function BusinessChineseStudyWorkspace({
   handleToggleCurrentLessonBookmark,
   tabs,
   activeView,
+  initialReviewMode,
   setActiveView,
  } = lessonView;
  const hasWideToolbar = useBusinessChineseWideToolbar();
@@ -84,6 +85,7 @@ export function BusinessChineseStudyWorkspace({
      books={books}
      lesson={lesson}
      activeView={activeView}
+     initialReviewMode={initialReviewMode}
      onActiveViewChange={setActiveView}
      tabs={tabs}
      isLessonBookmarked={isLessonBookmarked}
@@ -101,6 +103,7 @@ export function BusinessChineseStudyWorkspace({
    books,
    lesson,
    activeView,
+   initialReviewMode,
    setActiveView,
    tabs,
    isLessonBookmarked,

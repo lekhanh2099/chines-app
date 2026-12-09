@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Separator } from "@/components/ui/layout/separator";
+import type { LessonReviewMode } from "@/features/hanzihome/components/review/LessonReviewHub";
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { TranslationSegment } from "@/features/hanzihome/practice/translation-practice";
@@ -108,14 +109,14 @@ function BusinessChinesePracticeToolbar({
  isInteractivePracticeOpen,
  onInteractivePracticeOpenChange,
  pip,
- onActiveViewChange,
+ onOpenReviewMode,
 }: PracticeMaterials & {
  practiceSubheadings: readonly PracticeJumpTarget[];
  onSelectSection: (sectionId: string) => void;
  isInteractivePracticeOpen: boolean;
  onInteractivePracticeOpenChange: Dispatch<SetStateAction<boolean>>;
  pip: BusinessChinesePipControls;
- onActiveViewChange: (value: string) => void;
+ onOpenReviewMode: (mode: LessonReviewMode) => void;
 }) {
  const t = useTranslations("BusinessChinese");
  const { isPipOpen, isInAppFloatingOpen, pipMode, handleTogglePip } = pip;
@@ -161,7 +162,7 @@ function BusinessChinesePracticeToolbar({
      size="toolbar"
      variant="ghost"
      title={t("practice.translation.description")}
-     onClick={() => onActiveViewChange("translation")}
+     onClick={() => onOpenReviewMode("translation")}
     >
      <span className="sm:hidden">{t("tabs.translation")}</span>
      <span className="hidden sm:inline">
@@ -175,7 +176,7 @@ function BusinessChinesePracticeToolbar({
      size="toolbar"
      variant="ghost"
      title={t("practice.dictation.description")}
-     onClick={() => onActiveViewChange("dictation")}
+     onClick={() => onOpenReviewMode("dictation")}
     >
      <span className="sm:hidden">{t("tabs.dictation")}</span>
      <span className="hidden sm:inline">
@@ -216,10 +217,12 @@ export function BusinessChineseSectionsView({
  isInteractivePracticeOpen,
  onInteractivePracticeOpenChange,
  pip,
+ onOpenReviewMode,
 }: PracticeMaterials & {
  lesson: TextbookLesson;
  activeView: string;
  onActiveViewChange: (value: string) => void;
+ onOpenReviewMode: (mode: LessonReviewMode) => void;
  displayMode: LessonDisplayMode;
  visibleSections: TextbookLesson["sections"];
  onSelectSection: (sectionId: string) => void;
@@ -283,7 +286,7 @@ export function BusinessChineseSectionsView({
       isInteractivePracticeOpen={isInteractivePracticeOpen}
       onInteractivePracticeOpenChange={onInteractivePracticeOpenChange}
       pip={pip}
-      onActiveViewChange={onActiveViewChange}
+      onOpenReviewMode={onOpenReviewMode}
      />
     ) : null}
     {activeView === "practice" && isInteractivePracticeOpen && practiceItems.length > 0 ? (

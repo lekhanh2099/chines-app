@@ -21,6 +21,7 @@ const NO_BOOKMARKED_GROUPS: readonly BookmarkedTextbookGroup[] = [];
 const EMPTY_BOOKMARKED_BUNDLE: StudyBundle = {
  title: "Bài đã đánh dấu",
  vocabItems: [],
+ sentenceDictationItems: [],
  grammarItems: [],
  practiceItems: [],
 };

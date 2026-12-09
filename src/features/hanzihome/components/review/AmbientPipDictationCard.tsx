@@ -22,6 +22,7 @@ export type AmbientPipDictationCardProps = {
  readonly items: readonly HanziHomeVocabItem[];
  readonly lessonTitle?: string;
  readonly initialMode?: DictationMode;
+ readonly isSentenceDictation?: boolean;
  readonly onClose?: () => void;
  readonly isFloatingInApp?: boolean;
  readonly isInline?: boolean;
@@ -32,12 +33,16 @@ export function AmbientPipDictationCard({
  items,
  lessonTitle = "Nghe chép từ vựng",
  initialMode,
+ isSentenceDictation = false,
  onClose,
  isFloatingInApp = false,
  isInline = false,
  extraHeaderActions,
 }: AmbientPipDictationCardProps) {
- const session = useAmbientPipDictationSession({ items, initialMode });
+ const session = useAmbientPipDictationSession({
+  items,
+  initialMode: isSentenceDictation ? "zh-to-zh" : initialMode,
+ });
  const rootRef = useAmbientPipDictationKeyboard(session);
  useAmbientPipDictationSpeech(session);
  const { currentItem, isCompleted } = session;
@@ -52,21 +57,22 @@ export function AmbientPipDictationCard({
    <AmbientPipDictationHeader
     session={session}
     lessonTitle={lessonTitle}
+    isSentenceDictation={isSentenceDictation}
     onClose={onClose}
     extraHeaderActions={extraHeaderActions}
    />
 
    {/* Main Interactive Practice Surface */}
-   <div className="relative flex flex-1 flex-col justify-center px-4 py-2">
+   <div className="relative flex flex-1 flex-col justify-center overflow-y-auto px-4 py-2">
     {isCompleted ? (
-     <AmbientPipDictationSummary session={session} />
+     <AmbientPipDictationSummary session={session} isSentenceDictation={isSentenceDictation} />
     ) : (
-     <AmbientPipDictationPractice session={session} />
+     <AmbientPipDictationPractice session={session} isSentenceDictation={isSentenceDictation} />
     )}
    </div>
 
    {/* Bottom Navigation Toolbar */}
-   <AmbientPipDictationFooter session={session} />
+   <AmbientPipDictationFooter session={session} isSentenceDictation={isSentenceDictation} />
   </>
  );
 
