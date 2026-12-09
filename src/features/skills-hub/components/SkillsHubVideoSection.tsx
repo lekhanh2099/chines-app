@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { AudioLines, Play, RefreshCw } from "lucide-react";
-import Image from "next/image";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -22,33 +21,19 @@ import {
 } from "@/features/youtube-shadowing/model/video-suggestions.schemas";
 import { Link } from "@/i18n/navigation";
 
+import { SkillsHubHostCompetition } from "./SkillsHubHostCompetition";
+import { VideoThumbnail } from "./VideoThumbnail";
+
 const MAX_PRACTICED_VIDEOS = 4;
 const NOW_UPDATE_INTERVAL_MS = 60_000;
-
-function videoThumbnailUrl(videoId: string) {
- return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
-}
-
-function VideoThumbnail({ videoId }: { videoId: string }) {
- return (
-  <span className="relative block aspect-video w-full overflow-hidden rounded-lg bg-surface-muted">
-   <Image
-    src={videoThumbnailUrl(videoId)}
-    alt=""
-    fill
-    unoptimized
-    sizes="(min-width: 1024px) 18rem, (min-width: 640px) 50vw, 100vw"
-    className="object-cover"
-   />
-  </span>
- );
-}
 
 export function SkillsHubVideoSection() {
  const t = useTranslations("SkillsHub.video");
  const format = useFormatter();
  const now = useNow({ updateInterval: NOW_UPDATE_INTERVAL_MS });
  const [topic, setTopic] = useState<ShadowingVideoTopic>(shadowingVideoTopicSchema.enum.broadcast);
+ // The fixed practice set replaces the topic suggestions while it is open.
+ const [collectionOpen, setCollectionOpen] = useState(false);
  const { history } = useShadowingProgressHistory();
  const suggestions = useShadowingVideoSuggestions(topic);
 
@@ -80,10 +65,20 @@ export function SkillsHubVideoSection() {
    <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
     <div role="group" aria-label={t("topicsAria")} className="flex min-w-0 flex-wrap gap-2">
      {shadowingVideoTopicSchema.options.map((option) => (
-      <Chip key={option} pressed={option === topic} onClick={() => setTopic(option)}>
+      <Chip
+       key={option}
+       pressed={!collectionOpen && option === topic}
+       onClick={() => {
+        setTopic(option);
+        setCollectionOpen(false);
+       }}
+      >
        {t(`topics.${option}`)}
       </Chip>
      ))}
+     <Chip pressed={collectionOpen} onClick={() => setCollectionOpen(true)}>
+      {t("hostCompetition.chip")}
+     </Chip>
     </div>
     <YoutubeLinkForm density="compact" />
    </div>
@@ -126,7 +121,9 @@ export function SkillsHubVideoSection() {
    ) : null}
 
    <div className="grid min-w-0 gap-3" aria-live="polite">
-    {suggestions.isPending ? (
+    {collectionOpen ? (
+     <SkillsHubHostCompetition practiced={practiced} />
+    ) : suggestions.isPending ? (
      <AppLoading
       variant="section"
       label={t("suggestions.loading", { topic: t(`topics.${topic}`) })}

@@ -63,6 +63,24 @@
   "practiced": {
    "title": "练过的视频",
    "meta": "{saved} · {current}/{total} 句"
+  },
+  "hostCompetition": {
+   "chip": "2019 主持人大赛",
+   "title": "中央广播电视总台2019主持人大赛",
+   "description": "{total} 段选手片段，来自 CCTV 官方 YouTube 频道。你已打开 {started} 段。",
+   "stagesAria": "赛段",
+   "stages": {
+    "selfIntroduction": "三分钟自我展示（{count}）",
+    "guestHost": "代班主持（{count}）",
+    "hostDuel": "请听题（{count}）",
+    "classicShow": "经典节目实战（{count}）",
+    "fieldReport": "外景考核（{count}）",
+    "artsFinal": "文艺类总决赛（{count}）",
+    "newsFinal": "新闻类总决赛（{count}）"
+   },
+   "meta": "{duration}",
+   "metaOpened": "{duration} · 已打开",
+   "metaStarted": "{duration} · 已练 {current}/{total} 句"
   }
  },
  "reading": {
