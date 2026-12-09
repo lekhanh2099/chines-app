@@ -108,7 +108,7 @@ export function ShadowingHeaderContext({
      </AppHeaderBreadcrumbItem>
      <AppHeaderBreadcrumbSeparator className="hidden sm:inline-flex" />
      <AppHeaderBreadcrumbItem className="min-w-0">
-      <AppHeaderBreadcrumbPage title={title} className="max-w-none">
+      <AppHeaderBreadcrumbPage title={title} className="max-w-none min-w-0">
        <span lang="zh-CN">{title}</span>
       </AppHeaderBreadcrumbPage>
      </AppHeaderBreadcrumbItem>
