@@ -83,16 +83,12 @@ export function SkillsHubReadingSection() {
  const questions = latest?.enrichment.questions;
 
  return (
-  <Card
-   variant="section"
-   padding="lg"
-   className="flex min-w-0 flex-col gap-4 xl:min-h-0 xl:overflow-y-auto"
-  >
+  <Card variant="section" padding="lg" className="flex min-w-0 flex-col gap-4">
    <div className="flex min-w-0 flex-wrap items-start gap-3">
     <IconTile tone="warning" size="md">
      <Newspaper aria-hidden="true" />
     </IconTile>
-    <div className="grid min-w-0 flex-1 gap-1">
+    <div className="grid min-w-48 flex-1 gap-1">
      <Typography as="h2" variant="sectionTitle">
       {t("title")}
      </Typography>

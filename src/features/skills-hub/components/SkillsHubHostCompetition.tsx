@@ -41,7 +41,11 @@ export function SkillsHubHostCompetition({ practiced }: { practiced: ShadowingPr
     </Typography>
    </div>
 
-   <div role="group" aria-label={t("stagesAria")} className="flex min-w-0 flex-wrap gap-2">
+   <div
+    role="group"
+    aria-label={t("stagesAria")}
+    className="flex min-w-0 gap-2 overflow-x-auto pb-1 scrollbar-soft sm:flex-wrap sm:overflow-visible sm:pb-0"
+   >
     {hostCompetitionStageSchema.options.map((option) => (
      <Chip key={option} size="sm" pressed={option === stage} onClick={() => setStage(option)}>
       {t(`stages.${option}`, { count: hostCompetitionVideosForStage(option).length })}
@@ -49,7 +53,7 @@ export function SkillsHubHostCompetition({ practiced }: { practiced: ShadowingPr
     ))}
    </div>
 
-   <ul className="grid max-h-[26rem] min-w-0 content-start gap-3 overflow-y-auto overscroll-contain p-0.5 scrollbar-soft sm:grid-cols-2 lg:grid-cols-3 xl:max-h-none xl:min-h-0 xl:flex-1">
+   <ul className="grid max-h-[26rem] min-w-0 content-start gap-3 overflow-y-auto overscroll-contain p-0.5 scrollbar-soft sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 xl:max-h-none xl:min-h-0 xl:flex-1">
     {hostCompetitionVideosForStage(stage).map((video) => {
      const progress = progressByVideoId.get(video.videoId);
      const duration = formatDurationSeconds(video.durationSeconds);

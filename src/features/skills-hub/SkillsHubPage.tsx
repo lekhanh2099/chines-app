@@ -1,34 +1,28 @@
 "use client";
 
-import { ChevronRight, Headphones } from "lucide-react";
+import { Headphones } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { IconTile } from "@/components/ui/display/icon-tile";
-import { Typography } from "@/components/ui/display/typography";
-import { Card } from "@/components/ui/layout/card";
 import { PageHeader } from "@/components/ui/layout/page-header";
-import { Link } from "@/i18n/navigation";
 
+import { SkillsHubOtherSkills } from "./components/SkillsHubOtherSkills";
 import { SkillsHubReadingSection } from "./components/SkillsHubReadingSection";
 import { SkillsHubVideoSection } from "./components/SkillsHubVideoSection";
 import { SkillsHubWeekStrip } from "./components/SkillsHubWeekStrip";
-import { skillsHubSectionIdSchema, skillsHubSections } from "./skills-hub-sections";
 
+/**
+ * On wide screens the hub fills the shell: shadowing takes the main column and
+ * daily reading plus the other skills sit in a rail beside it, so everything is
+ * in view at once and only the video list scrolls. Narrower screens stack them.
+ */
 export function SkillsHubPage() {
  const t = useTranslations("SkillsHub");
- const tShell = useTranslations("Shell");
-
- // Shadowing and daily reading have their own panels above.
- const otherSections = skillsHubSections.filter(
-  (section) =>
-   section.id !== skillsHubSectionIdSchema.enum.shadowing &&
-   section.id !== skillsHubSectionIdSchema.enum.dailyReading,
- );
 
  return (
-  <PageContainer>
-   <div className="grid min-w-0 gap-4">
+  <PageContainer className="xl:h-full" contentClassName="xl:h-full">
+   <div className="grid min-w-0 gap-4 xl:h-full xl:min-h-0 xl:grid-rows-[auto_minmax(0,1fr)]">
     <div className="flex min-w-0 flex-wrap items-start gap-3 border-b border-border-default pb-4">
      <IconTile tone="accent" size="md">
       <Headphones aria-hidden="true" />
@@ -36,43 +30,16 @@ export function SkillsHubPage() {
      <PageHeader
       title={t("header.title")}
       description={t("header.description")}
-      className="min-w-0 flex-1"
+      className="min-w-0 flex-1 basis-56"
      />
      <SkillsHubWeekStrip />
     </div>
 
-    <div className="grid min-w-0 gap-3">
-     {/* Side by side and one screen tall on wide screens, so both stay in view. */}
-     <div className="grid min-w-0 gap-3 xl:h-[calc(100dvh-12rem)] xl:min-h-[34rem] xl:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)]">
-      <SkillsHubVideoSection />
+    <div className="grid min-w-0 gap-3 xl:min-h-0 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,24rem)]">
+     <SkillsHubVideoSection />
+     <div className="grid min-w-0 content-start gap-3 xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain scrollbar-soft">
       <SkillsHubReadingSection />
-     </div>
-
-     <Typography as="h2" variant="sectionTitle">
-      {t("otherSkills")}
-     </Typography>
-     <div className="grid min-w-0 gap-3 lg:grid-cols-2">
-      {otherSections.map((section) => {
-       const SectionIcon = section.icon;
-       return (
-        <Card key={section.id} variant="interactive" padding="md" asChild>
-         <Link href={section.href} prefetch={false} className="flex min-w-0 items-center gap-3">
-          <IconTile tone={section.tone} size="md">
-           <SectionIcon aria-hidden="true" />
-          </IconTile>
-          <div className="grid min-w-0 flex-1 gap-1">
-           <Typography as="h3" variant="cardTitle">
-            {tShell(`navigation.items.${section.id}`)}
-           </Typography>
-           <Typography as="p" variant="bodySmall" tone="secondary" clamp="two">
-            {t(`sections.${section.id}.description`)}
-           </Typography>
-          </div>
-          <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-accent-text" />
-         </Link>
-        </Card>
-       );
-      })}
+      <SkillsHubOtherSkills />
      </div>
     </div>
    </div>

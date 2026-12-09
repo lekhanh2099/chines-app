@@ -63,7 +63,11 @@ export function SkillsHubVideoSection() {
    </div>
 
    <div className="grid min-w-0 gap-3 2xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] 2xl:items-start">
-    <div role="group" aria-label={t("topicsAria")} className="flex min-w-0 flex-wrap gap-2">
+    <div
+     role="group"
+     aria-label={t("topicsAria")}
+     className="flex min-w-0 gap-2 overflow-x-auto pb-1 scrollbar-soft sm:flex-wrap sm:overflow-visible sm:pb-0"
+    >
      {shadowingVideoTopicSchema.options.map((option) => (
       <Chip
        key={option}
@@ -137,7 +141,7 @@ export function SkillsHubVideoSection() {
      />
     ) : freshVideos && freshVideos.length > 0 ? (
      <>
-      <ul className="grid max-h-[26rem] min-w-0 content-start gap-3 overflow-y-auto overscroll-contain p-0.5 scrollbar-soft sm:grid-cols-2 lg:grid-cols-3 xl:max-h-none xl:min-h-0 xl:flex-1">
+      <ul className="grid max-h-[26rem] min-w-0 content-start gap-3 overflow-y-auto overscroll-contain p-0.5 scrollbar-soft sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 xl:max-h-none xl:min-h-0 xl:flex-1">
        {freshVideos.map((video) => (
         <li key={video.videoId} className="min-w-0">
          <Card variant="interactive" padding="sm" asChild>
