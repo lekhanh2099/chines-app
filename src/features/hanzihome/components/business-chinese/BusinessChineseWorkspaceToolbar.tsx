@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Bookmark, BookOpen, MoreHorizontal } from "lucide-react";
+import { Bookmark, MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import {
  DropdownMenu,
@@ -11,7 +11,6 @@ import {
  DropdownMenuLabel,
  DropdownMenuTrigger,
 } from "@/components/ui/overlays/dropdown-menu";
-import type { BusinessChineseGrammarNavigationControls } from "./BusinessChineseGrammarNavigation";
 
 /** Lesson utilities stay with the lesson header, separate from module and audio controls. */
 export function BusinessChineseLessonActions({
@@ -45,35 +44,15 @@ export function BusinessChineseLessonActions({
 /** Reader commands and contextual section navigation share the module row. */
 export function BusinessChineseDesktopTabActions({
  readerToolbar,
- showCompactGrammarToolbar,
- grammarNavigationTriggerRef,
- isGrammarNavigationOpen,
- onOpenGrammarNavigation,
+ grammarNavigationMenu,
 }: {
  readerToolbar: ReactNode;
- showCompactGrammarToolbar: boolean;
- grammarNavigationTriggerRef: BusinessChineseGrammarNavigationControls["triggerRef"];
- isGrammarNavigationOpen: boolean;
- onOpenGrammarNavigation: () => void;
+ grammarNavigationMenu?: ReactNode;
 }) {
- const t = useTranslations("BusinessChinese");
  return (
   <>
    {readerToolbar}
-   {showCompactGrammarToolbar ? (
-    <Button
-     ref={grammarNavigationTriggerRef}
-     variant="outline"
-     size="toolbar"
-     aria-label={t("tocLabel")}
-     aria-haspopup="dialog"
-     aria-expanded={isGrammarNavigationOpen}
-     onClick={onOpenGrammarNavigation}
-    >
-     <BookOpen data-icon="inline-start" />
-     {t("tocLabel")}
-    </Button>
-   ) : null}
+   {grammarNavigationMenu}
   </>
  );
 }

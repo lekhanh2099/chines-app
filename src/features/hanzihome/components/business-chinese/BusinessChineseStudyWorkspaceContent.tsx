@@ -18,8 +18,8 @@ import { cn } from "@/lib/utils";
 import { readingFocusStore } from "@/stores/shell/reading-focus-store";
 import { BusinessChineseAnnotationsContext } from "./business-chinese-annotations-context";
 import {
+ BusinessChineseGrammarNavigationMenu,
  BusinessChineseGrammarNavigationPanel,
- BusinessChineseGrammarNavigationSheet,
  BusinessChineseGrammarNavigationSummary,
  useBusinessChineseGrammarNavigation,
 } from "./BusinessChineseGrammarNavigation";
@@ -258,10 +258,18 @@ export function BusinessChineseStudyWorkspaceContent({
         actions={
          <BusinessChineseDesktopTabActions
           readerToolbar={readerToolbar}
-          showCompactGrammarToolbar={showCompactGrammarToolbar}
-          grammarNavigationTriggerRef={grammarNavigationTriggerRef}
-          isGrammarNavigationOpen={isGrammarNavigationOpen}
-          onOpenGrammarNavigation={() => setIsGrammarNavigationOpen(true)}
+          grammarNavigationMenu={
+           showCompactGrammarToolbar ? (
+            <BusinessChineseGrammarNavigationMenu
+             isOpen={isGrammarNavigationOpen}
+             setIsOpen={setIsGrammarNavigationOpen}
+             triggerRef={grammarNavigationTriggerRef}
+             summary={grammarNavigationSummary}
+             sections={visibleSections}
+             onSelect={selectSection}
+            />
+           ) : null
+          }
          />
         }
         itemMenu={tabSectionMenu}
@@ -315,17 +323,6 @@ export function BusinessChineseStudyWorkspaceContent({
          </div>
         </TabsContent>
        </Tabs>
-       {showCompactGrammarToolbar ? (
-        <BusinessChineseGrammarNavigationSheet
-         isOpen={isGrammarNavigationOpen}
-         setIsOpen={setIsGrammarNavigationOpen}
-         triggerRef={grammarNavigationTriggerRef}
-         panelRef={grammarNavigationPanelRef}
-         summary={grammarNavigationSummary}
-         sections={visibleSections}
-         onSelect={selectSection}
-        />
-       ) : null}
        {selectionPopover}
        {isPipOpen || isInAppFloatingOpen ? (
         <BusinessChinesePipWindows

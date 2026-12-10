@@ -193,7 +193,7 @@ export function AmbientPipFlashcardSurface({
      /* Front: Hanzi Hero + Context Sentence */
      <div className="grid gap-2">
       <div className="flex items-center justify-center gap-2">
-       <HanziText as="h3" size="card" weight="black" tracking="normal">
+       <HanziText as="h2" size="card" weight="black" tracking="normal">
         <ContextualHanzi
          text={currentItem.hanzi}
          pinyin={currentItem.pinyin}
@@ -203,7 +203,7 @@ export function AmbientPipFlashcardSurface({
       </div>
 
       {example ? (
-       <div className="mx-auto flex max-w-xs items-start gap-1.5 rounded-xl border border-border-default/50 bg-bg-subtle p-2 text-left tactile:border-transparent tactile:bg-surface-muted/75 tactile:shadow-tactile-inset">
+       <div className="mx-auto flex max-w-xs items-start gap-1.5 border-l border-primary/40 pl-3 text-left">
         <div className="flex-1">
          <HanziText as="p" size="inherit" weight="semibold" leading="relaxed">
           <ContextualHanzi
@@ -244,7 +244,7 @@ export function AmbientPipFlashcardSurface({
       </StudyInstructionText>
 
       {example ? (
-       <div className="mx-auto flex max-w-xs items-start gap-1.5 rounded-xl border border-border-default/50 bg-bg-subtle p-2 text-left tactile:border-transparent tactile:bg-surface-muted/75 tactile:shadow-tactile-inset">
+       <div className="mx-auto flex max-w-xs items-start gap-1.5 border-l border-primary/40 pl-3 text-left">
         <div className="grid flex-1 gap-1">
          {exampleSource === "Ngữ pháp" || exampleSource === "Bài tập" ? (
           <Typography variant="bodySmall" tone="muted">

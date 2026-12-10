@@ -2297,8 +2297,8 @@ hr.editor-hr.selected {
 @theme inline {
  --font-heading: var(--font-sans);
  --font-sans:
-  ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-  Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+  ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+  "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
   "Noto Color Emoji";
  --color-sidebar-ring: var(--sidebar-ring);
  --color-sidebar-border: var(--sidebar-border);
@@ -2421,7 +2421,9 @@ hr.editor-hr.selected {
    ============================================= */
 
 :root {
- --font-vietnamese: Roboto, "Noto Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+ --font-vietnamese:
+  ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+  "Helvetica Neue", Arial, sans-serif;
  --font-chinese: var(
   --font-hanzi,
   "Segoe UI",
