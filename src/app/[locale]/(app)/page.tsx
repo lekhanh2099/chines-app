@@ -3,6 +3,7 @@ import { HomeDashboard } from "@/features/home/HomeDashboard";
 import {
  getCourseTextbookCatalog,
  getTextbookCatalog,
+ isListeningSkillBookKey,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 
 export default function HomePage() {
@@ -10,7 +11,9 @@ export default function HomePage() {
   <HomeDashboard
    textbooks={[
     ...getCourseTextbookCatalog(),
-    ...getTextbookCatalog().filter((book) => book.key !== "tm2"),
+    ...getTextbookCatalog().filter(
+     (book) => book.key !== "tm2" && !isListeningSkillBookKey(book.key),
+    ),
    ]}
   />
  );

@@ -72,7 +72,22 @@
    "correct": "Lần trước: đúng",
    "incorrect": "Lần trước: chưa đúng"
   },
+  "itemNumber": "Câu {number}",
+  "questionLabel": "Câu hỏi",
   "saveFailed": "Không lưu được kết quả bài tập."
+ },
+ "audio": {
+  "play": "Phát audio",
+  "pause": "Tạm dừng",
+  "rewind": "Tua lùi 5 giây",
+  "forward": "Tua tới 5 giây",
+  "seek": "Tua vị trí phát",
+  "speed": "Tốc độ phát {rate}x",
+  "playCue": "Nghe băng",
+  "stopCue": "Dừng băng",
+  "defaultLabel": "Băng nghe bài học",
+  "tracksLabel": "Chọn đoạn băng nghe",
+  "loadError": "Không phát được tệp âm thanh."
  },
  "vocabReview": {
   "eyebrow": "Ôn tập từ vựng",

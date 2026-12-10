@@ -1,22 +1,148 @@
 "use client";
 
 import { useState } from "react";
+import { Check, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
+import { Typography } from "@/components/ui/display/typography";
 import { Input } from "@/components/ui/forms/input";
 import { TranslationText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import { splitTrailingTranslation } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
+import { AudioCueButton } from "@/features/hanzihome/listening/LessonAudioPlayer";
+import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import {
+ getChineseSpeechSegments,
+ splitTrailingTranslation,
+} from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import { BusinessChineseText, SpeakableBusinessChineseText } from "./BusinessChineseText";
 import { useLessonExerciseResults } from "./LessonExerciseResults";
 import {
  evaluatePracticeAnswer,
+ parseExercisePromptTurns,
  parsePracticeExerciseItem,
  splitBusinessChineseExercise,
  type PracticeAnswerEvaluation,
 } from "./business-chinese-study-utils";
+
+function ExercisePromptHeader({
+ blockId,
+ displayPrompt,
+ promptTranslation,
+ promptSpeechSegments,
+ audioCue,
+ displayMode,
+}: {
+ blockId: string;
+ displayPrompt: string;
+ promptTranslation: string;
+ promptSpeechSegments: readonly string[];
+ audioCue?: TextbookLesson["sections"][number]["blocks"][number]["audioCue"];
+ displayMode: LessonDisplayMode;
+}) {
+ const t = useTranslations("BusinessChinese");
+ const promptTurns = parseExercisePromptTurns(displayPrompt, promptTranslation);
+
+ if (promptTurns.turns.length === 0) {
+  return (
+   <div className="flex min-w-0 items-start gap-2">
+    <div className="grid min-w-0 flex-1 gap-1.5">
+     <SpeakableBusinessChineseText
+      pronunciationId={`${blockId}:prompt`}
+      text={displayPrompt}
+      displayMode={displayMode}
+      compactHanzi
+      learnerContent
+      variant="body"
+     />
+     {promptTranslation && displayMode.showMeaning ? (
+      <div className="border-l border-border-default pl-3">
+       <TranslationText variant="bodySmall" tone="muted" leading="standard" wrapping="preWrap">
+        {promptTranslation}
+       </TranslationText>
+      </div>
+     ) : null}
+    </div>
+    {audioCue || promptSpeechSegments.length > 0 ? (
+     <div className="flex shrink-0 items-center gap-1">
+      {audioCue ? <AudioCueButton cue={audioCue} /> : null}
+      {promptSpeechSegments.length > 0 ? (
+       <MandarinSpeakButton
+        text={promptSpeechSegments.join(" ")}
+        segments={promptSpeechSegments}
+        touchTarget
+       />
+      ) : null}
+     </div>
+    ) : null}
+   </div>
+  );
+ }
+
+ return (
+  <div className="grid min-w-0 gap-2">
+   <div className="flex min-w-0 items-center justify-between gap-2">
+    {promptTurns.itemNumber ? (
+     <Typography variant="label" tone="secondary" weight="semibold">
+      {t("practice.itemNumber", { number: promptTurns.itemNumber.replace(/\.$/u, "") })}
+     </Typography>
+    ) : (
+     <span />
+    )}
+    {audioCue || promptSpeechSegments.length > 0 ? (
+     <div className="flex shrink-0 items-center gap-1">
+      {audioCue ? <AudioCueButton cue={audioCue} /> : null}
+      {promptSpeechSegments.length > 0 ? (
+       <MandarinSpeakButton
+        text={promptSpeechSegments.join(" ")}
+        segments={promptSpeechSegments}
+        touchTarget
+       />
+      ) : null}
+     </div>
+    ) : null}
+   </div>
+   <div className="grid min-w-0 gap-1.5">
+    {promptTurns.turns.map((turn, index) => (
+     <div
+      key={`${blockId}:turn:${index}`}
+      className={
+       turn.isQuestion
+        ? "grid min-w-0 gap-1.5 px-2.5 pt-1 sm:px-3.5"
+        : "grid min-w-0 gap-1.5 rounded-lg border border-border-subtle/70 bg-surface/40 px-2.5 py-2.5 sm:px-3.5 sm:py-3"
+      }
+     >
+      {turn.speaker ? (
+       <Typography
+        variant="caption"
+        tone={turn.isQuestion ? "accent" : "secondary"}
+        weight="semibold"
+       >
+        {turn.isQuestion ? t("practice.questionLabel") : turn.speaker}
+       </Typography>
+      ) : null}
+      <SpeakableBusinessChineseText
+       pronunciationId={index === 0 ? `${blockId}:prompt` : `${blockId}:prompt:${index}`}
+       text={turn.content}
+       displayMode={displayMode}
+       compactHanzi
+       learnerContent
+       variant="body"
+      />
+      {turn.translation && displayMode.showMeaning ? (
+       <div className="border-l border-border-default pl-3">
+        <TranslationText variant="bodySmall" tone="muted" leading="standard" wrapping="preWrap">
+         {turn.translation}
+        </TranslationText>
+       </div>
+      ) : null}
+     </div>
+    ))}
+   </div>
+  </div>
+ );
+}
 
 export function BusinessChineseExercise({
  block,
@@ -40,6 +166,12 @@ export function BusinessChineseExercise({
   evaluatePracticeAnswer("", parsed),
  );
  const answerVisible = displayMode.showAnswers || revealed;
+ const promptSpeechSegments = getChineseSpeechSegments(parsed.displayPrompt);
+ const promptTranslation = block.translation?.trim() ?? "";
+ const isTrueFalseChoice =
+  parsed.choices.length === 2 &&
+  parsed.choices[0]?.text.startsWith("正确") &&
+  parsed.choices[1]?.text.startsWith("错误");
  const answerLines = answerVisible
   ? answer.split("\n").map((line) => splitTrailingTranslation(line))
   : [];
@@ -74,13 +206,13 @@ export function BusinessChineseExercise({
    data-textbook-block={block.id}
    className="grid min-w-0 scroll-mt-24 gap-2 border-t border-border-subtle pt-2"
   >
-   <SpeakableBusinessChineseText
-    pronunciationId={`${block.id}:prompt`}
-    text={parsed.displayPrompt}
+   <ExercisePromptHeader
+    blockId={block.id}
+    displayPrompt={parsed.displayPrompt}
+    promptTranslation={promptTranslation}
+    promptSpeechSegments={promptSpeechSegments}
+    audioCue={block.audioCue}
     displayMode={displayMode}
-    compactHanzi
-    learnerContent
-    variant="body"
    />
    {previousCorrect !== undefined ? (
     <Badge variant={previousCorrect ? "success" : "warning"} size="md" casing="natural">
@@ -92,11 +224,14 @@ export function BusinessChineseExercise({
      {t("practice.keywordHint", { keyword: parsed.keywordHint })}
     </Badge>
    ) : null}
-   {parsed.choices.length > 0 ? (
-    <div className="grid min-w-0 gap-2">
-     {parsed.choices.map((choice) => (
-      <div key={choice.key} className="flex min-w-0 items-start gap-2">
+   {isTrueFalseChoice ? (
+    <div className="flex min-w-0 flex-wrap items-center gap-2">
+     {parsed.choices.map((choice) => {
+      const choiceText = splitTrailingTranslation(choice.text);
+      const isTrueOption = choiceText.source === "正确";
+      return (
        <Button
+        key={choice.key}
         type="button"
         size="compact"
         variant={
@@ -108,18 +243,78 @@ export function BusinessChineseExercise({
         }
         aria-pressed={selectedChoice === choice.key}
         onClick={() => handleChoice(choice.key)}
-       >{`${choice.key}.`}</Button>
-       <div className="min-w-0 flex-1">
-        <BusinessChineseText
-         pronunciationId={`${block.id}:choice:${choice.key}`}
-         text={choice.text}
-         displayMode={displayMode}
-         learnerContent
-         variant="body"
-        />
+       >
+        {isTrueOption ? (
+         <Check className="size-3.5" aria-hidden="true" />
+        ) : (
+         <X className="size-3.5" aria-hidden="true" />
+        )}
+        <span>{choiceText.translation || choiceText.source}</span>
+       </Button>
+      );
+     })}
+     {selectedChoice ? (
+      <Badge
+       variant={selectedChoice === parsed.correctChoice ? "success" : "warning"}
+       size="md"
+       casing="natural"
+       role="status"
+      >
+       {t(
+        selectedChoice === parsed.correctChoice
+         ? "practice.feedback.correct"
+         : "practice.feedback.incorrect",
+       )}
+      </Badge>
+     ) : null}
+     {!displayMode.showAnswers ? (
+      <Button
+       type="button"
+       variant="ghost"
+       size="compact"
+       aria-expanded={revealed}
+       onClick={() => setRevealed((current) => !current)}
+      >
+       {revealed ? t("actions.hideAnswer") : t("actions.showAnswer")}
+      </Button>
+     ) : null}
+    </div>
+   ) : parsed.choices.length > 0 ? (
+    <div className="grid min-w-0 gap-2">
+     {parsed.choices.map((choice) => {
+      const choiceText = splitTrailingTranslation(choice.text);
+      return (
+       <div key={choice.key} className="flex min-w-0 items-start gap-2">
+        <Button
+         type="button"
+         size="compact"
+         variant={
+          selectedChoice === choice.key
+           ? choice.key === parsed.correctChoice
+            ? "success"
+            : "destructive"
+           : "outline"
+         }
+         aria-pressed={selectedChoice === choice.key}
+         onClick={() => handleChoice(choice.key)}
+        >{`${choice.key}.`}</Button>
+        <div className="grid min-w-0 flex-1 gap-0.5">
+         <BusinessChineseText
+          pronunciationId={`${block.id}:choice:${choice.key}`}
+          text={choiceText.source}
+          displayMode={displayMode}
+          learnerContent
+          variant="body"
+         />
+         {choiceText.translation && displayMode.showMeaning ? (
+          <TranslationText variant="bodySmall" tone="muted" leading="relaxed">
+           {choiceText.translation}
+          </TranslationText>
+         ) : null}
+        </div>
        </div>
-      </div>
-     ))}
+      );
+     })}
      {selectedChoice ? (
       <Badge
        variant={selectedChoice === parsed.correctChoice ? "success" : "warning"}
@@ -208,7 +403,7 @@ export function BusinessChineseExercise({
      ) : null}
     </div>
    ) : null}
-   {!displayMode.showAnswers ? (
+   {!displayMode.showAnswers && !isTrueFalseChoice ? (
     <Button
      type="button"
      variant="ghost"

@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import {
  AudioLines,
  ClipboardCheck,
+ Headphones,
  Keyboard,
  MessageCircle,
  Mic,
@@ -14,6 +15,7 @@ import type { IconTile } from "@/components/ui/display/icon-tile";
 
 export const skillsHubSectionIdSchema = z.enum([
  "shadowing",
+ "listeningQ3",
  "speakingDrills",
  "conversation",
  "dailyReading",
@@ -36,6 +38,12 @@ export const skillsHubSections = [
   href: "/shadowing",
   icon: AudioLines,
   tone: "accent",
+ },
+ {
+  id: "listeningQ3",
+  href: "/skills/nghe-han-ngu-3",
+  icon: Headphones,
+  tone: "info",
  },
  {
   id: "speakingDrills",

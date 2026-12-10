@@ -105,6 +105,7 @@ export function adaptTextbookPracticeToUniversal(
     category: "practice_choice",
     title: currentSubheading || parsed.keywordHint || "Chọn đáp án đúng",
     prompt: finalPrompt,
+    promptTranslation: block.translation?.trim() || undefined,
     explanation: explanation || undefined,
     hint: parsed.keywordHint || undefined,
     audioText: finalPrompt,
@@ -175,6 +176,7 @@ export function adaptTextbookPracticeToUniversal(
    category: "practice_open",
    title: currentSubheading || "Câu hỏi luyện tập",
    prompt: parsed.displayPrompt,
+   promptTranslation: block.translation?.trim() || undefined,
    explanation: explanation || undefined,
    audioText: parsed.displayPrompt,
    interaction: {

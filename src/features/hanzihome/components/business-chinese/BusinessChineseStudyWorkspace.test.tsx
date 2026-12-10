@@ -1175,7 +1175,9 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   );
  });
 
- it.each(getTextbookCatalog())(
+ it.each(
+  getTextbookCatalog().filter((book) => book.lessons.some((lesson) => lesson.vocabCount > 0)),
+ )(
   "renders $label vocabulary from the canonical lesson list as cards",
   (book) => {
    const lesson = getTextbookLesson(book.key, 1);
@@ -1215,7 +1217,9 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   15_000,
  );
 
- it.each(getTextbookCatalog())(
+ it.each(
+  getTextbookCatalog().filter((book) => book.lessons.some((lesson) => lesson.vocabCount > 0)),
+ )(
   "uses vocabulary cards for every vocabulary table in $label",
   (book) => {
    const lessonNumber =
@@ -1253,6 +1257,37 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   },
   15_000,
  );
+
+ it("shows dictation-only review and hides vocab/grammar tabs for Nghe Hán ngữ 3", () => {
+  const lesson = getTextbookLesson("nghe-han-ngu-3", 1);
+  if (!lesson) throw new Error("Expected Lesson 1 of nghe-han-ngu-3.");
+  const books = getTextbookCatalog().filter((book) => book.key === "nghe-han-ngu-3");
+
+  mockParams = new URLSearchParams("lesson=1&tab=review");
+  const reviewMarkup = renderWorkspace(
+   <BusinessChineseStudyWorkspace books={books} lesson={lesson} />,
+  );
+
+  expect(reviewMarkup).toContain("Ôn tập");
+  expect(reviewMarkup).toContain("Nghe chép");
+  expect(reviewMarkup).not.toContain("Luyện dịch");
+  expect(reviewMarkup).not.toContain("Thẻ Flashcard");
+  expect(reviewMarkup).not.toContain("Chép từ");
+
+  mockParams = new URLSearchParams("lesson=1&tab=vocab");
+  const vocabFallbackMarkup = renderWorkspace(
+   <BusinessChineseStudyWorkspace books={books} lesson={lesson} />,
+  );
+  expect(vocabFallbackMarkup).toContain("Toàn bài");
+  expect(vocabFallbackMarkup).not.toContain("Từ vựng");
+
+  mockParams = new URLSearchParams("lesson=1&tab=grammar");
+  const grammarFallbackMarkup = renderWorkspace(
+   <BusinessChineseStudyWorkspace books={books} lesson={lesson} />,
+  );
+  expect(grammarFallbackMarkup).toContain("Toàn bài");
+  expect(grammarFallbackMarkup).not.toContain("Ngữ pháp");
+ });
 
  it.each([true, false])(
   "preserves vocabulary card display settings and audio (%s)",

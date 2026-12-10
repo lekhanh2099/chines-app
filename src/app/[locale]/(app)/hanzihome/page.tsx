@@ -6,6 +6,7 @@ import { HanziHomePage as HanziHomeFeaturePage } from "@/features/hanzihome/Hanz
 import {
  getCourseTextbookCatalog,
  getTextbookCatalog,
+ isListeningSkillBookKey,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { legacyCourseLessonHref } from "@/features/hanzihome/static-json/course-legacy-routes";
 import { isAppLocale, localizePathname } from "@/i18n/config";
@@ -50,7 +51,9 @@ export default async function HanziHomePage({
   <HanziHomeFeaturePage
    textbooks={[
     ...getCourseTextbookCatalog(),
-    ...getTextbookCatalog().filter((book) => book.key !== "tm2"),
+    ...getTextbookCatalog().filter(
+     (book) => book.key !== "tm2" && !isListeningSkillBookKey(book.key),
+    ),
    ]}
   />
  );

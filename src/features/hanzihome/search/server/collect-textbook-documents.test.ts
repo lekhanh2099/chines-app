@@ -21,7 +21,7 @@ function requireLesson(bookKey: Parameters<typeof getTextbookLesson>[0], lessonN
 describe("collectTextbookDocuments", () => {
  it("indexes every lesson and every vocabulary entry of every book in the catalog", () => {
   expect(catalog.map((book) => book.key).sort()).toEqual(
-   ["doc-hieu", "khau-ngu", "nhip-cau", "tm2", "tm3"].sort(),
+   ["doc-hieu", "khau-ngu", "nghe-han-ngu-3", "nhip-cau", "tm2", "tm3"].sort(),
   );
   for (const book of catalog) {
    for (const summary of book.lessons) {

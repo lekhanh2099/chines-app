@@ -12,6 +12,7 @@ const books = [
  read("nhip-cau.json"),
  read("doc-hieu.json"),
  read("khau-ngu.json"),
+ read("nghe-han-ngu-3.json"),
 ];
 const catalog = books.map((book) => ({
  id: book.id,

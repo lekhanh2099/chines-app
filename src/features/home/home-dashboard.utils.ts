@@ -1,7 +1,10 @@
 import { groupLibraryCourses } from "@/features/hanzihome/components/library/library-course-groups";
 import { buildHanziHomeLessonHref } from "@/features/hanzihome/utils/lesson-route";
 import type { HanziHomeCatalogData, UserLearningState } from "@/features/hanzihome/types";
-import type { TextbookBookSummary } from "@/features/hanzihome/static-json/textbook-catalog";
+import {
+ isListeningSkillBookKey,
+ type TextbookBookSummary,
+} from "@/features/hanzihome/static-json/textbook-catalog";
 import type { HomeCourseGroup, HomeResumeBook } from "@/features/home/types";
 import { bookStudiedAtMs, lessonBookKey } from "@/features/hanzihome/utils/learning-state";
 import { sortLessonsByCourseBookOrder } from "@/features/hanzihome/courses/course-catalog";
@@ -129,7 +132,7 @@ export function buildHomeCourseGroups(
  );
 
  for (const book of textbooks) {
-  if (book.key === "tm2") continue;
+  if (book.key === "tm2" || isListeningSkillBookKey(book.key)) continue;
   const key = `static:${book.id}`;
   const resume = settings.bookResume?.[key];
   const recent = book.lessons.find((lesson) => lesson.id === resume?.lessonId);

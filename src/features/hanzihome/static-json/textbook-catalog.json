@@ -572,5 +572,96 @@
     "vocabCount": 9
    }
   ]
+ },
+ {
+  "id": "nghe-han-ngu-3",
+  "key": "nghe-han-ngu-3",
+  "label": "Nghe Hán ngữ 3",
+  "lessons": [
+   {
+    "id": "nghe-han-ngu-3-lesson-1",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 1,
+    "title": "BÀI 1: 迎来送往 (Đón khách, tiễn khách)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-2",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 2,
+    "title": "BÀI 2: 左邻右舍 (Hàng xóm láng giềng)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-3",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 3,
+    "title": "BÀI 3: 跟中国不一样 (Không giống Trung Quốc)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-4",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 4,
+    "title": "BÀI 4: 送什么礼物好 (Tặng quà gì thì tốt?)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-5",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 5,
+    "title": "BÀI 5: 谢谢你的“生日” (Cảm ơn “sinh nhật” của anh)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-6",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 6,
+    "title": "BÀI 6: 谈婚论嫁 (Bàn chuyện hôn nhân)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-7",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 7,
+    "title": "BÀI 7: 男人和女人 (Đàn ông và phụ nữ)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-8",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 8,
+    "title": "BÀI 8: “二人世界”的家庭 (Gia đình “thế giới hai người”)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-9",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 9,
+    "title": "BÀI 9: 望子成龙 (Mong con thành tài)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-10",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 10,
+    "title": "BÀI 10: 妈妈和儿子 (Mẹ và con trai)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-11",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 11,
+    "title": "BÀI 11: 命都不要了 (Đến mạng cũng không cần nữa)",
+    "vocabCount": 0
+   },
+   {
+    "id": "nghe-han-ngu-3-lesson-12",
+    "bookKey": "nghe-han-ngu-3",
+    "number": 12,
+    "title": "BÀI 12: 充电 (Nạp thêm kiến thức)",
+    "vocabCount": 0
+   }
+  ]
  }
 ]

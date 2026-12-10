@@ -3,7 +3,7 @@ import { z } from "zod";
 export const libraryCollectionIdSchema = z
  .string()
  .regex(
-  /^(?:group:(?:hanyu|boya|boyaSecondEdition|listening|other)|static:(?:business-chinese-tm2|business-chinese-tm3|nhip-cau|doc-hieu|khau-ngu))$/,
+  /^(?:group:(?:hanyu|boya|boyaSecondEdition|listening|other)|static:(?:business-chinese-tm2|business-chinese-tm3|nhip-cau|doc-hieu|khau-ngu|nghe-han-ngu-3))$/,
  );
 const coverUrlSchema = z
  .string()

@@ -4,6 +4,7 @@ import businessChineseSeed from "./business-chinese.json";
 import chineseBridgeSeed from "./nhip-cau.json";
 import readingComprehensionSeed from "./doc-hieu.json";
 import spokenChineseSeed from "./khau-ngu.json";
+import listeningQ3Seed from "./nghe-han-ngu-3.json";
 import {
  businessChineseBookSchema,
  textbookBookSchema,
@@ -74,6 +75,21 @@ function getSpokenChineseBook(): TextbookBook {
  return _spokenChineseBook;
 }
 
+let _listeningQ3Book: TextbookBook | null = null;
+function getListeningQ3Book(): TextbookBook {
+ if (!_listeningQ3Book) {
+  _listeningQ3Book = textbookBookSchema
+   .extend({
+    key: z.literal("nghe-han-ngu-3"),
+    lessons: z
+     .array(textbookLessonSchema.extend({ bookKey: z.literal("nghe-han-ngu-3") }))
+     .length(12),
+   })
+   .parse(listeningQ3Seed);
+ }
+ return _listeningQ3Book;
+}
+
 /** The bundled book for `key`; `null` for a course book, whose lessons live on the server. */
 function getBookByKey(key: TextbookLesson["bookKey"]): TextbookBook | null {
  switch (key) {
@@ -86,6 +102,8 @@ function getBookByKey(key: TextbookLesson["bookKey"]): TextbookBook | null {
    return getReadingComprehensionBook();
   case "khau-ngu":
    return getSpokenChineseBook();
+  case "nghe-han-ngu-3":
+   return getListeningQ3Book();
   default:
    return null;
  }
