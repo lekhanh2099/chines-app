@@ -83,7 +83,7 @@ export function useBusinessChineseLessonView({
  );
 
  const dictationSourceCount = useMemo(
-  () => extractTextbookDictationSections(lesson).length + (lesson.vocab.length > 0 ? 1 : 0),
+  () => extractTextbookDictationSections(lesson).length,
   [lesson],
  );
 

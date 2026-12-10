@@ -287,30 +287,6 @@ describe("HanziHome translation practice", () => {
      },
     ],
    },
-   {
-    id: "exercise-1:exercise-item-1",
-    label: "Bài tập 1 · Điền từ",
-    entries: [
-     {
-      id: "exercise-1:exercise-item-1:exercise-question-1",
-      zh: "他是学生。",
-      pinyin: "",
-      vi: "",
-     },
-    ],
-   },
-   {
-    id: "exercise-1:exercise-item-2",
-    label: "Bài tập 2 · Chọn đáp án",
-    entries: [
-     {
-      id: "exercise-1:exercise-item-2:exercise-question-2",
-      zh: "正确答案",
-      pinyin: "",
-      vi: "",
-     },
-    ],
-   },
   ]);
  });
 
@@ -355,27 +331,36 @@ describe("HanziHome translation practice", () => {
   expect(translationSegmentsFromTextbook(undefined)).toEqual([]);
  });
 
- it("extracts dictation sources and splits into short sentences for textbook lessons", () => {
+ it("extracts dictation sources strictly from text and reading sections for textbook lessons", () => {
   const nhipCauLesson = getTextbookLesson("nhip-cau", 1);
+  if (!nhipCauLesson) throw new Error("nhipCauLesson missing");
   const nhipCauSources = dictationSourcesFromTextbook(nhipCauLesson);
   expect(nhipCauSources.length).toBeGreaterThan(0);
   expect(nhipCauSources[0]?.entries.length).toBeGreaterThan(0);
   expect(nhipCauSources[0]?.entries[0]?.zh).toBeTruthy();
   expect(nhipCauSources[0]?.entries[0]?.pinyin).toBeTruthy();
+  expect(nhipCauSources.some((s) => s.id === "vocab")).toBe(false);
+  const nhipCauTextIds = new Set(
+   nhipCauLesson.sections
+    .filter((s) => s.category === "text" && !s.title.includes("DỊCH BÀI KHÓA"))
+    .map((s) => s.id),
+  );
+  expect(nhipCauSources.every((s) => nhipCauTextIds.has(s.id))).toBe(true);
 
   const tm2Lesson = getTextbookLesson("tm2", 1);
   const tm2Sources = dictationSourcesFromTextbook(tm2Lesson);
-  expect(tm2Sources.length).toBeGreaterThan(0);
+  expect(tm2Sources.length).toBe(2);
   expect(tm2Sources[0]?.entries[0]?.zh).toBe("订购真丝面料");
   expect(tm2Sources[0]?.entries[0]?.pinyin).toBe("dìnggòu zhēn sī miàn liào");
 
-  const vocabSource = nhipCauSources.find((s) => s.id === "vocab");
-  expect(vocabSource).toBeDefined();
-  if (!nhipCauLesson) throw new Error("nhipCauLesson missing");
-  expect(vocabSource?.entries.length).toBe(nhipCauLesson.vocab.length);
-  expect(vocabSource?.entries[0]?.zh).toBe(nhipCauLesson.vocab[0]?.hanzi);
-  expect(vocabSource?.entries[0]?.pinyin).toBe(nhipCauLesson.vocab[0]?.pinyin);
-  expect(vocabSource?.entries[0]?.vi).toBe(nhipCauLesson.vocab[0]?.meaning);
+  const tm3Lesson4 = getTextbookLesson("tm3", 4);
+  if (!tm3Lesson4) throw new Error("tm3Lesson4 missing");
+  const tm3Lesson4Sources = dictationSourcesFromTextbook(tm3Lesson4);
+  expect(tm3Lesson4Sources.map((s) => s.label)).toEqual([
+   "BÀI KHÓA CHÍNH (主课文)",
+   "BÀI ĐỌC THÊM (副课文)",
+  ]);
+  expect(tm3Lesson4Sources[1]?.entries[0]?.zh).toBe("拾金不昧的管理员");
 
   expect(dictationSourcesFromTextbook(undefined)).toEqual([]);
  });

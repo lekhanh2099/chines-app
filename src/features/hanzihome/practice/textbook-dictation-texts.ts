@@ -48,7 +48,7 @@ export function extractTextbookDictationSections(
 
  for (const section of lesson.sections) {
   if (section.title.includes("DỊCH BÀI KHÓA")) continue;
-  if (section.category === "vocab") continue;
+  if (section.category !== "text") continue;
   const label = stripLeadingEmoji(section.title) || section.title || "Bài khóa";
   const entries: Array<{ id: string; zh: string; vi: string }> = [];
 
@@ -77,7 +77,7 @@ export function extractTextbookDictationSections(
     block.translation !== undefined
      ? { speaker: block.speaker ?? "", content: rawZh }
      : splitDialogueTurn(rawZh);
-   const cleanZh = (zhTurn.content || rawZh).trim();
+   const cleanZh = stripLeadingEmoji(zhTurn.content || rawZh).trim();
    if (!cleanZh || !containsHanziText(cleanZh)) continue;
 
    const viTurn = splitDialogueTurn(rawVi);

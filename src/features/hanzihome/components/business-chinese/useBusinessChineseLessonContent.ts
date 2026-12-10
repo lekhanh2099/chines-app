@@ -94,11 +94,9 @@ export function useBusinessChinesePracticeMaterials({
  );
  const dictationEntryCount = useMemo(() => {
   if (!needsDictationCount) return 0;
-  return (
-   extractTextbookDictationSections(lesson).reduce(
-    (sum, section) => sum + section.entries.length,
-    0,
-   ) + lesson.vocab.length
+  return extractTextbookDictationSections(lesson).reduce(
+   (sum, section) => sum + section.entries.length,
+   0,
   );
  }, [lesson, needsDictationCount]);
  const universalTextbookPracticeItems = useMemo(

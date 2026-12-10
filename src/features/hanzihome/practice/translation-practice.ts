@@ -135,8 +135,12 @@ type LessonPracticeSegment = {
  vi: string;
 };
 
-function lessonPracticeSegmentsFromLesson(sourceLesson: HanyuLesson | undefined) {
+function lessonPracticeSegmentsFromLesson(
+ sourceLesson: HanyuLesson | undefined,
+ options?: { includeExercises?: boolean },
+) {
  if (!sourceLesson) return [];
+ const includeExercises = options?.includeExercises ?? true;
 
  const segments: LessonPracticeSegment[] = [];
  let order = 1;
@@ -241,7 +245,7 @@ function lessonPracticeSegmentsFromLesson(sourceLesson: HanyuLesson | undefined)
    continue;
   }
 
-  if (section.type !== "exercises") continue;
+  if (!includeExercises || section.type !== "exercises") continue;
 
   for (const exercise of section.items.toSorted(
    (left, right) => left.order - right.order || left.id.localeCompare(right.id),
@@ -408,7 +412,9 @@ export function dictationSourcesFromLesson(
 ): DictationSource[] {
  const sources = new Map<string, DictationSource>();
 
- for (const segment of lessonPracticeSegmentsFromLesson(sourceLesson)) {
+ for (const segment of lessonPracticeSegmentsFromLesson(sourceLesson, {
+  includeExercises: false,
+ })) {
   const source = sources.get(segment.sourceKey) ?? {
    id: segment.sourceKey,
    label: segment.sourceLabel,
@@ -430,7 +436,7 @@ export function dictationSourcesFromTextbook(
  lesson: TextbookLesson | null | undefined,
 ): DictationSource[] {
  if (!lesson) return [];
- const sources: DictationSource[] = extractTextbookDictationSections(lesson).map((section) => ({
+ return extractTextbookDictationSections(lesson).map((section) => ({
   id: section.id,
   label: section.label,
   entries: section.entries.map((entry) => ({
@@ -440,21 +446,6 @@ export function dictationSourcesFromTextbook(
    ),
   })),
  }));
-
- if (lesson.vocab && lesson.vocab.length > 0) {
-  sources.push({
-   id: "vocab",
-   label: `生词 (Từ vựng · ${lesson.vocab.length} từ)`,
-   entries: lesson.vocab.map((v, i) => ({
-    id: `vocab-${v.id || i + 1}`,
-    zh: v.hanzi,
-    pinyin: v.pinyin,
-    vi: v.meaning,
-   })),
-  });
- }
-
- return sources;
 }
 
 export function translationSegmentsFromTextbook(
