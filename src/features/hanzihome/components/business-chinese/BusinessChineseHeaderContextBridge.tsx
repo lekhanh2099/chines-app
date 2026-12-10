@@ -10,9 +10,10 @@ import {
  AppHeaderBreadcrumbSeparator,
 } from "@/components/layout/header/app-header-breadcrumb";
 import { buildTextbookHref } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
-import type {
- TextbookBookSummary,
- TextbookLesson,
+import {
+ isListeningSkillBookKey,
+ type TextbookBookSummary,
+ type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
@@ -34,7 +35,9 @@ export function BusinessChineseHeaderContextBridge({
 }) {
  const t = useTranslations("BusinessChinese");
  const tNavigation = useTranslations("Shell.navigation.items");
- const libraryLabel = tNavigation("lessons");
+ const isSkillsHubBook = isListeningSkillBookKey(lesson.bookKey);
+ const parentHref = isSkillsHubBook ? "/skills" : "/hanzihome";
+ const libraryLabel = tNavigation(isSkillsHubBook ? "skillsHub" : "lessons");
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const selectedBook = books.find((book) => book.key === lesson.bookKey);
 
@@ -47,7 +50,7 @@ export function BusinessChineseHeaderContextBridge({
     >
      <AppHeaderBreadcrumbItem className="hidden 2xl:inline-flex shrink-0">
       <AppHeaderBreadcrumbLink
-       href="/hanzihome"
+       href={parentHref}
        disabled={focusModeEnabled}
        className="shrink-0"
        title={libraryLabel}
@@ -85,6 +88,7 @@ export function BusinessChineseHeaderContextBridge({
    books,
    focusModeEnabled,
    lesson,
+   parentHref,
    selectedBook,
    t,
    libraryLabel,

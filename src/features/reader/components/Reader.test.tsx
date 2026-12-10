@@ -149,7 +149,7 @@ describe("standalone Reader facade", () => {
    `aria-description="${messages.Reader.document.text.playFromCharacterDoubleClick.replace("{character}", "你")}"`,
   );
   expect(firstArticle).toMatch(
-   /<div class="max-w-prose border-l border-border-default pl-3"><p[^>]*data-variant="bodySmall"[^>]*text-text-muted[^>]*>Xin chào\.<\/p><\/div>/,
+   /<div class="border-l border-border-default pl-3"><p[^>]*data-variant="bodySmall"[^>]*text-text-muted[^>]*>Xin chào\.<\/p><\/div>/,
   );
   expect(firstArticle).not.toContain("Tạm biệt.");
   const firstText = Array.from(firstArticle.matchAll(/>([^<>]*)</g), (match) => match[1]).join("");

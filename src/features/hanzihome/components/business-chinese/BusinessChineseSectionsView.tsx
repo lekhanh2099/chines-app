@@ -19,6 +19,7 @@ import type { LessonReviewMode } from "@/features/hanzihome/components/review/Le
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { TranslationSegment } from "@/features/hanzihome/practice/translation-practice";
+import { LessonAudioPlayer } from "@/features/hanzihome/listening/LessonAudioPlayer";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
@@ -329,7 +330,8 @@ export function BusinessChineseSectionsView({
      return (
       <Fragment key={section.id}>
        {section.category === "text" ? (
-        <div className="min-w-0 content-auto">
+        <div className={cn("grid min-w-0 gap-2", !section.audio && "content-auto")}>
+         {section.audio ? <LessonAudioPlayer audio={section.audio} /> : null}
          <BusinessChineseReader
           bookKey={bookKey}
           document={sectionDocuments.get(section.id) ?? textReaderDocument}

@@ -2,6 +2,7 @@ import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 import {
  getCourseTextbookCatalog,
  getTextbookCatalog,
+ isListeningSkillBookKey,
  type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { fetchTextbookLesson } from "@/features/hanzihome/static-json/textbook-lesson-client";
@@ -50,7 +51,9 @@ export function getBookmarkedTextbookGroups(
  * hidden), grouped by book, for the PiP "any lesson" picker. Summaries only.
  */
 export function getSelectableTextbookGroups(): BookmarkedTextbookGroup[] {
- return buildTextbookGroups((lesson) => lesson.bookKey !== "tm2");
+ return buildTextbookGroups(
+  (lesson) => lesson.bookKey !== "tm2" && !isListeningSkillBookKey(lesson.bookKey),
+ );
 }
 
 function buildTextbookGroups(

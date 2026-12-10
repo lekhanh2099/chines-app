@@ -8,9 +8,10 @@ import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-o
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { buildTextbookHref } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
-import type {
- TextbookBookSummary,
- TextbookLesson,
+import {
+ isListeningSkillBookKey,
+ type TextbookBookSummary,
+ type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import {
  defaultTextbookDisplaySettings,
@@ -113,9 +114,9 @@ export function useBusinessChineseLessonView({
  const [optimisticTab, setOptimisticTab] = useState<string | null>(null);
  const rawActiveTabParam = optimisticTab ?? searchParams.get("tab");
  const initialReviewMode: LessonReviewMode =
-  rawActiveTabParam === "translation"
+  rawActiveTabParam === "translation" && !isListeningSkillBookKey(lesson.bookKey)
    ? "translation"
-   : rawActiveTabParam === "dictation"
+   : rawActiveTabParam === "dictation" || isListeningSkillBookKey(lesson.bookKey)
      ? "dictation"
      : "flashcard";
  const activeTabParam =

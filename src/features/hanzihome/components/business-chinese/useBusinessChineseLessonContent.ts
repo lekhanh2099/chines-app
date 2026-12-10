@@ -9,7 +9,10 @@ import {
  dictationSourcesFromTextbook,
  translationSegmentsFromTextbook,
 } from "@/features/hanzihome/practice/translation-practice";
-import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import {
+ isListeningSkillBookKey,
+ type TextbookLesson,
+} from "@/features/hanzihome/static-json/textbook-catalog";
 import {
  generateContextualVocabDrills,
  textbookLessonToReviewLesson,
@@ -58,9 +61,10 @@ export function useBusinessChinesePracticeMaterials({
  activeView: string;
  isPipActive: boolean;
 }) {
+ const isDictationOnlyReview = isListeningSkillBookKey(lesson.bookKey);
  const isReviewView = activeView === "review";
  const needsReviewVocab = activeView === "vocab" || isReviewView || isPipActive;
- const needsTranslation = isReviewView || activeView === "practice";
+ const needsTranslation = !isDictationOnlyReview && (isReviewView || activeView === "practice");
  const needsDictationSources = isReviewView;
  const needsSentenceDictationPip = isReviewView || isPipActive;
  const needsDictationCount = activeView === "practice" || isReviewView;

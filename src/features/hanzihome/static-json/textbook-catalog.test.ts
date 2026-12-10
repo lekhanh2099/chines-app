@@ -15,6 +15,7 @@ describe("textbook catalog", () => {
    "nhip-cau",
    "doc-hieu",
    "khau-ngu",
+   "nghe-han-ngu-3",
   ]);
   for (const book of catalog) {
    for (const summary of book.lessons) {

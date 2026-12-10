@@ -9,6 +9,19 @@ import textbookCatalogSeed from "./textbook-catalog.json";
  * on the server (`course-textbooks.server.ts`) and reach the client as route
  * props or through `/api/hanzihome/textbooks/[book]/lessons/[number]`.
  */
+const businessChineseAudioTrackSchema = z.object({
+ src: z.string().min(1),
+ label: z.string().min(1).optional(),
+ durationSec: z.number().positive().optional(),
+});
+
+const businessChineseAudioCueSchema = z.object({
+ src: z.string().min(1),
+ startSec: z.number().nonnegative(),
+ endSec: z.number().positive(),
+ label: z.string().min(1).optional(),
+});
+
 const businessChineseBlockSchema = z.object({
  id: z.string().min(1),
  type: z.enum(["paragraph", "subheading", "table"]),
@@ -17,6 +30,7 @@ const businessChineseBlockSchema = z.object({
  translation: z.string().optional(),
  speaker: z.string().optional(),
  answerColumnIndexes: z.array(z.number().int().nonnegative()).optional(),
+ audioCue: businessChineseAudioCueSchema.optional(),
  image: z
   .object({
    src: z.string().min(1),
@@ -31,6 +45,7 @@ const businessChineseSectionSchema = z.object({
  id: z.string().min(1),
  title: z.string().min(1),
  category: z.enum(["overview", "core", "text", "vocab", "grammar", "practice"]),
+ audio: businessChineseAudioTrackSchema.optional(),
  blocks: z.array(businessChineseBlockSchema),
 });
 
@@ -84,10 +99,16 @@ export const textbookLessonSchema = businessChineseLessonSchema.extend({
   "nhip-cau",
   "doc-hieu",
   "khau-ngu",
+  "nghe-han-ngu-3",
   ...courseBookKeySchema.options,
  ]),
  number: z.number().int().positive(),
 });
+
+/** Skill-hub listening textbooks: dictation-only review, linked under `/skills`. */
+export function isListeningSkillBookKey(bookKey: z.output<typeof textbookLessonSchema>["bookKey"]) {
+ return bookKey === "nghe-han-ngu-3";
+}
 
 export const textbookBookSchema = businessChineseBookSchema.extend({
  key: textbookLessonSchema.shape.bookKey,

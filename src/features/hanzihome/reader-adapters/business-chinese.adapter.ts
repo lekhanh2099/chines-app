@@ -21,6 +21,7 @@ export function buildTextbookHref(book: TextbookLesson["bookKey"], lessonNumber:
  if (book === "nhip-cau") return `/hsk/nhip-cau-han-ngu?lesson=${lessonNumber}`;
  if (book === "doc-hieu") return `/hsk/doc-hieu?lesson=${lessonNumber}`;
  if (book === "khau-ngu") return `/hsk/khau-ngu-tc1?lesson=${lessonNumber}`;
+ if (book === "nghe-han-ngu-3") return `/skills/nghe-han-ngu-3?lesson=${lessonNumber}`;
  return `/hsk/han-thuong-mai?book=${book}&lesson=${lessonNumber}`;
 }
 

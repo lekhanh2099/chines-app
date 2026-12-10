@@ -5,7 +5,10 @@ import type { ReaderAnnotation } from "@/features/reader/runtime/reader-services
 import type { ReaderAnnotationRow } from "@/features/reading/model/reading-annotation.schemas";
 import { analyzeContextualPronunciation } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
 import type { DictationSource } from "@/features/hanzihome/practice/translation-practice";
-import { splitTrailingTranslation } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
+import {
+ splitDialogueTurn,
+ splitTrailingTranslation,
+} from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type { HanziHomeLesson, HanziHomeVocabItem } from "@/features/hanzihome/types";
 import {
  DeepVocabularyItemSchema,
@@ -130,6 +133,82 @@ type ParsedPracticeChoice = {
  key: string;
  text: string;
 };
+
+export type ParsedExercisePromptTurn = {
+ speaker: string;
+ content: string;
+ translation: string;
+ isQuestion: boolean;
+};
+
+export type ParsedExercisePromptTurns = {
+ itemNumber: string;
+ turns: readonly ParsedExercisePromptTurn[];
+};
+
+const questionTurnSpeakerPattern = /^(?:问|問題|问题)$/u;
+
+/**
+ * Splits a multi-line dialogue/listening exercise prompt (e.g. `1. 女：...\n男：...\n问：...`)
+ * and its aligned Vietnamese translation lines into per-turn speaker rows so they can
+ * render with the same speaker + left-bordered translation layout as Reader dialogue turns.
+ */
+export function parseExercisePromptTurns(
+ promptText: string,
+ translationText: string,
+): ParsedExercisePromptTurns {
+ const rawLines = promptText
+  .split("\n")
+  .map((line) => line.trim())
+  .filter(Boolean);
+ if (rawLines.length < 2) {
+  return { itemNumber: "", turns: [] };
+ }
+
+ const firstLine = rawLines[0] ?? "";
+ const leadingNumberMatch = firstLine.match(/^(\d+\.)\s*([\s\S]+)$/u);
+ const itemNumber = leadingNumberMatch?.[1] ?? "";
+ const normalizedLines = leadingNumberMatch
+  ? [leadingNumberMatch[2].trim(), ...rawLines.slice(1)]
+  : rawLines;
+
+ const parsedLines = normalizedLines.map((line) => splitDialogueTurn(line));
+ const hasDialogueSpeaker = parsedLines.some(
+  (turn) => turn.speaker.length > 0 && !questionTurnSpeakerPattern.test(turn.speaker),
+ );
+ if (
+  !hasDialogueSpeaker &&
+  !parsedLines.some((turn) => questionTurnSpeakerPattern.test(turn.speaker))
+ ) {
+  return { itemNumber: "", turns: [] };
+ }
+
+ const translationLines = translationText
+  .split("\n")
+  .map((line) => line.trim())
+  .filter(Boolean);
+ const alignedTranslations = translationLines.length === parsedLines.length;
+
+ const turns: ParsedExercisePromptTurn[] = parsedLines.map((turn, index) => {
+  const isQuestion = questionTurnSpeakerPattern.test(turn.speaker);
+  const rawTranslation = alignedTranslations ? (translationLines[index] ?? "") : "";
+  const parsedTranslation = rawTranslation
+   ? splitDialogueTurn(rawTranslation)
+   : { speaker: "", content: "" };
+  const cleanTranslation =
+   parsedTranslation.speaker && (turn.speaker || isQuestion)
+    ? parsedTranslation.content
+    : rawTranslation;
+  return {
+   speaker: turn.speaker,
+   content: turn.content,
+   translation: cleanTranslation,
+   isQuestion,
+  };
+ });
+
+ return { itemNumber, turns };
+}
 
 type ParsedPracticeExerciseItem = {
  prompt: string;

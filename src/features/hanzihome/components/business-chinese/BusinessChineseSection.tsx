@@ -7,6 +7,10 @@ import { Typography } from "@/components/ui/display/typography";
 import { Separator } from "@/components/ui/layout/separator";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import {
+ AudioCueButton,
+ LessonAudioPlayer,
+} from "@/features/hanzihome/listening/LessonAudioPlayer";
+import {
  splitTrailingTranslation,
  stripLeadingEmoji,
 } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
@@ -72,7 +76,7 @@ export function BusinessChineseSection({
  return (
   <section
    id={section.id}
-   className={cn("grid min-w-0 scroll-mt-3 gap-3", deferLayout && "content-auto")}
+   className={cn("grid min-w-0 scroll-mt-3 gap-3", deferLayout && !section.audio && "content-auto")}
   >
    {visibleBlocks.length > 0 &&
    !(section.category === "grammar" && visibleBlocks[0]?.type === "subheading") ? (
@@ -89,6 +93,7 @@ export function BusinessChineseSection({
      />
     </header>
    ) : null}
+   {section.audio ? <LessonAudioPlayer audio={section.audio} /> : null}
    <div className="grid min-w-0 gap-3">
     {vocabularyPreview}
     {blockGroups.map((blocks, groupIndex) => {
@@ -139,7 +144,7 @@ export function BusinessChineseSection({
        );
       }
       if (block.type === "subheading") {
-       return (
+       const subheadingNode = (
         <BusinessChineseTextBlock
          key={block.id}
          pronunciationId={block.id}
@@ -157,6 +162,13 @@ export function BusinessChineseSection({
          practice={section.category === "practice"}
          speakable={section.category !== "practice"}
         />
+       );
+       if (!block.audioCue) return subheadingNode;
+       return (
+        <div key={block.id} className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+         <div className="min-w-0 flex-1">{subheadingNode}</div>
+         <AudioCueButton cue={block.audioCue} />
+        </div>
        );
       }
       if (
