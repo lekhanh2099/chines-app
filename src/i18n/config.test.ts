@@ -5,13 +5,15 @@ import { getLocaleFromPathname, localizePathname, stripLocaleFromPathname } from
 describe("locale path helpers", () => {
  it("detects supported locale prefixes", () => {
   expect(getLocaleFromPathname("/vi/settings")).toBe("vi");
-  expect(getLocaleFromPathname("/en/reader?day=1")).toBe("en");
-  expect(getLocaleFromPathname("/zh-CN")).toBe("zh-CN");
+  expect(getLocaleFromPathname("/vi/reader?day=1")).toBe("vi");
+  expect(getLocaleFromPathname("/vi")).toBe("vi");
+  expect(getLocaleFromPathname("/en/settings")).toBeNull();
+  expect(getLocaleFromPathname("/zh-CN")).toBeNull();
   expect(getLocaleFromPathname("/settings")).toBeNull();
  });
 
  it("strips only the leading supported locale and preserves suffixes", () => {
-  expect(stripLocaleFromPathname("/en/settings?section=app#reader")).toBe(
+  expect(stripLocaleFromPathname("/vi/settings?section=app#reader")).toBe(
    "/settings?section=app#reader",
   );
   expect(stripLocaleFromPathname("/settings?section=app")).toBe("/settings?section=app");
@@ -19,7 +21,7 @@ describe("locale path helpers", () => {
 
  it("localizes logical and already-localized paths idempotently", () => {
   expect(localizePathname("/settings?section=app", "vi")).toBe("/vi/settings?section=app");
-  expect(localizePathname("/en/settings?section=app", "zh-CN")).toBe("/zh-CN/settings?section=app");
-  expect(localizePathname("/", "en")).toBe("/en");
+  expect(localizePathname("/vi/settings?section=app", "vi")).toBe("/vi/settings?section=app");
+  expect(localizePathname("/", "vi")).toBe("/vi");
  });
 });

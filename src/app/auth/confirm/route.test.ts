@@ -82,10 +82,10 @@ describe("GET /auth/confirm", () => {
  it("preserves the session-limit reason after email verification", async () => {
   verifyOtp.mockResolvedValue({ error: new Error("HANZIHOME_SESSION_LIMIT_REACHED") });
   const response = await GET(
-   new Request("https://app.example/auth/confirm?token_hash=limited&type=magiclink&next=%2Fzh-CN"),
+   new Request("https://app.example/auth/confirm?token_hash=limited&type=magiclink&next=%2Fvi"),
   );
   expect(response.headers.get("location")).toBe(
-   "https://app.example/zh-CN/login?authError=session_limit",
+   "https://app.example/vi/login?authError=session_limit",
   );
  });
 });

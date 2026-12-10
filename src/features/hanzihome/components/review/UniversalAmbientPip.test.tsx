@@ -116,7 +116,8 @@ describe("UniversalAmbientPip", () => {
   expect(html).toContain(`Chép chính tả (${sentenceDictationItems.length})`);
   expect(html).toContain(`1/${sentenceDictationItems.length}`);
   expect(html).toContain("Gõ câu tiếng Trung rồi bấm Enter...");
-  expect(html).toContain("Nghe lại (Ctrl+R)");
+  expect(html).toContain("Nghe lại");
+  expect(html).toContain("(Ctrl+R)");
   expect(html).not.toContain("Trung ➔ Hán");
  });
 

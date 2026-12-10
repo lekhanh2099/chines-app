@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { ThemeProvider } from "@/components/layout/theme/ThemeProvider";
-import { dictionaryLookupStore } from "@/stores/dictionary/dictionary-lookup-store";
 import type { AppLocale } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 
@@ -23,20 +22,6 @@ const managementLocaleCases = [
   dataQuality: "Chất lượng dữ liệu",
   api: "API & tích hợp",
  },
- {
-  locale: "en",
-  tab: "Administration",
-  title: "Data and integrations",
-  dataQuality: "Data quality",
-  api: "API & integrations",
- },
- {
-  locale: "zh-CN",
-  tab: "管理",
-  title: "数据与集成",
-  dataQuality: "数据质量",
-  api: "API 与集成",
- },
 ] satisfies ReadonlyArray<{
  locale: AppLocale;
  tab: string;
@@ -50,17 +35,6 @@ const voiceStudioLocaleCases = [
   locale: "vi",
   label: "Giọng đọc",
   description: "Soạn nội dung, nghe thử, quản lý audio đã lưu và xuất MP3 trong workspace riêng.",
- },
- {
-  locale: "en",
-  label: "Text to speech",
-  description:
-   "Compose text, preview speech, manage saved audio, and export MP3 in a dedicated workspace.",
- },
- {
-  locale: "zh-CN",
-  label: "语音",
-  description: "在独立工作区中编辑文本、试听语音、管理已保存的音频并导出 MP3。",
  },
 ] satisfies ReadonlyArray<{
  locale: AppLocale;
@@ -135,31 +109,23 @@ describe("resolveSettingsSection", () => {
  );
 });
 
-it("keeps the initial switch markup stable when the browser store already has preferences", async () => {
+it("keeps the initial switch markup stable before client hydration", async () => {
  const messages = await loadAppMessages("vi");
- const lookup = vi
-  .spyOn(dictionaryLookupStore.actions, "isEnabled")
-  .mockImplementation((pathname) => pathname === "/notes");
- try {
-  const markup = renderToStaticMarkup(
-   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <ThemeProvider>
-     <SettingsPageContent
-      sectionValue="app"
-      canManageContent={false}
-      readingSettings={null}
-      dailyReadingSettings={null}
-     />
-    </ThemeProvider>
-   </NextIntlClientProvider>,
-  );
+ const markup = renderToStaticMarkup(
+  <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+   <ThemeProvider>
+    <SettingsPageContent
+     sectionValue="app"
+     canManageContent={false}
+     readingSettings={null}
+     dailyReadingSettings={null}
+    />
+   </ThemeProvider>
+  </NextIntlClientProvider>,
+ );
 
-  expect(markup).toMatch(/<button[^>]*aria-checked="true"[^>]*id="global-dictionary-lookup"/);
-  expect(markup).toMatch(/<button[^>]*aria-checked="false"[^>]*id="notes-dictionary-lookup"/);
-  expect(markup).toMatch(/<button[^>]*aria-checked="false"[^>]*id="tactile-ui"/);
-  expect(markup).toContain('for="tactile-ui"');
-  expect(markup).toContain('aria-describedby="tactile-ui-description"');
- } finally {
-  lookup.mockRestore();
- }
+ expect(markup).toMatch(/<button[^>]*aria-checked="false"[^>]*id="focus-mode"/);
+ expect(markup).toMatch(/<button[^>]*aria-checked="false"[^>]*id="tactile-ui"/);
+ expect(markup).toContain('for="tactile-ui"');
+ expect(markup).toContain('aria-describedby="tactile-ui-description"');
 });

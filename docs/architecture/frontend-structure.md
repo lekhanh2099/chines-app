@@ -187,7 +187,7 @@ shell.
 
 | Folder        | Responsibility                                                 |
 | ------------- | -------------------------------------------------------------- |
-| `header/`     | Header, breadcrumb, profile menu and locale switcher.          |
+| `header/`     | Header, breadcrumb and profile menu.                           |
 | `navigation/` | Sidebar/mobile navigation, route map, logo and focus guard.    |
 | `scroll/`     | AppScrollViewport, scroll positioning and chrome scroll state. |
 | `theme/`      | ThemeProvider and the persisted theme contract.                |

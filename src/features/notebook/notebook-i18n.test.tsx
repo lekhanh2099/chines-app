@@ -17,8 +17,6 @@ import { loadAppMessages } from "@/i18n/messages";
 
 const localeCases = [
  { locale: "vi", empty: "Không tìm thấy mục phù hợp", term: "Từ", avoid: "Tránh" },
- { locale: "en", empty: "No matching items", term: "Term", avoid: "Avoid" },
- { locale: "zh-CN", empty: "没有匹配的项目", term: "词语", avoid: "避免" },
 ] satisfies ReadonlyArray<{
  locale: AppLocale;
  empty: string;

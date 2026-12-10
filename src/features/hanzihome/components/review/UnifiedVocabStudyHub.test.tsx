@@ -366,20 +366,6 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
     "Thẻ ôn tập đang chạy trong cửa sổ Picture-in-Picture. Bạn có thể duyệt bài học hoặc chuyển sang ứng dụng khác trong khi học.",
    returnLabel: "Đưa về trang này (Đóng cửa sổ nổi)",
   },
-  {
-   locale: appLocales[1],
-   title: "Reviewing in floating window",
-   description:
-    "Review session is currently running in the Picture-in-Picture window. You can browse other lesson sections or switch to other apps.",
-   returnLabel: "Bring back to page (Close floating window)",
-  },
-  {
-   locale: appLocales[2],
-   title: "正在画中画浮窗中复习",
-   description:
-    "复习会话当前正在画中画独立浮窗中运行。你可以浏览其他内容或在切换其他应用时继续学习。",
-   returnLabel: "收回至本页（关闭浮窗）",
-  },
  ])(
   "renders the PiP notice in $locale and keeps the inline session mounted",
   async ({ locale, title, description, returnLabel }) => {

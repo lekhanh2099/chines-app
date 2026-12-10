@@ -29,9 +29,6 @@ vi.mock("@/features/hanzihome/hooks/useHanziHomeLessonResources", () => ({
 vi.mock("next/navigation", () => ({
  useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock("@/features/dictionary/hooks/useVocabInspector", () => ({
- useVocabInspector: () => ({ openInspector: vi.fn() }),
-}));
 vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
  useLearningState: () => ({
   state: { settings: { lessonTextDisplayMode: DEFAULT_LESSON_DISPLAY_MODE } },
@@ -51,7 +48,7 @@ function renderToStaticMarkup(element: ReactNode) {
 }
 
 describe("ExerciseCard", () => {
- it.each(["vi", "en", "zh-CN"] satisfies AppLocale[])(
+ it.each(["vi"] satisfies AppLocale[])(
   "renders the shared sample reader with loaded %s messages",
   async (locale) => {
    const messages = await loadAppMessages(locale);

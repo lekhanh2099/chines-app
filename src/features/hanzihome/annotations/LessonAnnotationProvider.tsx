@@ -12,7 +12,6 @@ import {
 } from "react";
 import { toast } from "sonner";
 
-import { useVocabInspector } from "@/features/dictionary/hooks/useVocabInspector";
 import { LessonAnnotationConflictError } from "./lesson-annotation-api";
 
 import { resolveAnnotationAnchor } from "./annotation-anchor";
@@ -55,7 +54,6 @@ export function LessonAnnotationProvider({
 }) {
  const annotationState = useLessonAnnotations(lessonId);
  const disposedRef = useRef(false);
- const { openInspector } = useVocabInspector();
  const [noteDialog, setNoteDialog] = useState<Nullable<NoteDialogState>>(null);
  const [noteText, setNoteText] = useState("");
  const [noteConflict, setNoteConflict] = useState<Nullable<LessonTextAnnotation>>(null);
@@ -90,17 +88,6 @@ export function LessonAnnotationProvider({
     anchor.startOffset < annotation.resolvedEndOffset &&
     anchor.endOffset > annotation.resolvedStartOffset,
   );
-
- const lookUpSelection = () => {
-  if (!selectionDraft) return;
-  const { anchor, rect } = selectionDraft;
-  closeSelectionMenu();
-  window.getSelection()?.removeAllRanges();
-  void openInspector(anchor.selectedText, {
-   lessonId,
-   anchorRect: rect,
-  });
- };
 
  const handleHighlight = async () => {
   if (!selectionDraft) return;
@@ -213,7 +200,6 @@ export function LessonAnnotationProvider({
     open={!!selectionDraft}
     anchor={selectionAnchor}
     onClose={closeSelectionMenu}
-    onLookup={lookUpSelection}
     onHighlight={handleHighlight}
     onNote={openNewNote}
    />

@@ -40,28 +40,6 @@ const localeCases = [
   apiDocs: "API & tích hợp",
   tts: "Giọng đọc",
  },
- {
-  locale: "en",
-  personalGroup: "Personal",
-  moreCluster: "More",
-  chineseBridge: "Chinese Bridge",
-  readingComprehension: "Reading comprehension",
-  spokenChinese: "Intermediate Spoken Chinese 1",
-  dataQuality: "Data quality",
-  apiDocs: "API & integrations",
-  tts: "Text to speech",
- },
- {
-  locale: "zh-CN",
-  personalGroup: "个人",
-  moreCluster: "更多",
-  chineseBridge: "桥梁",
-  readingComprehension: "阅读理解",
-  spokenChinese: "中级汉语口语 1",
-  dataQuality: "数据质量",
-  apiDocs: "API 与集成",
-  tts: "语音",
- },
 ] satisfies ReadonlyArray<{
  locale: AppLocale;
  personalGroup: string;

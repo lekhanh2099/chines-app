@@ -14,7 +14,7 @@ vi.mock("@/i18n/navigation", () => ({
 
 import { AiActivitySettings } from "./AiActivitySettings";
 
-const appLocales = ["vi", "en", "zh-CN"] satisfies readonly AppLocale[];
+const appLocales = ["vi"] satisfies readonly AppLocale[];
 
 function activityEvent(taskIndex: number): AiActivityEvent {
  const task = AI_TASK_REGISTRY[taskIndex];

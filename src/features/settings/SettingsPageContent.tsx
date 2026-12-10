@@ -17,7 +17,6 @@ import { Switch } from "@/components/ui/forms/switch";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
 import { Link, useRouter } from "@/i18n/navigation";
-import { dictionaryLookupStore } from "@/stores/dictionary/dictionary-lookup-store";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 
 import { AiSettingsWorkspace } from "./AiSettingsWorkspace";
@@ -73,10 +72,6 @@ export function SettingsPageContent({
  const section = resolveSettingsSection(sectionValue, canManageContent);
  const router = useRouter();
  const isHydrated = useSyncExternalStore(subscribeHydration, getClientHydrated, getServerHydrated);
- useSelector(dictionaryLookupStore, (state) => state.overrides);
- const globalLookupEnabled = dictionaryLookupStore.actions.isEnabled("/");
- const notesLookupEnabled = dictionaryLookupStore.actions.isEnabled("/notes");
- const { setEnabled: setLookupEnabled } = dictionaryLookupStore.actions;
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const { setEnabled: setFocusModeEnabled } = focusModeStore.actions;
 
@@ -121,24 +116,6 @@ export function SettingsPageContent({
        />
 
        <div className="grid">
-        <SettingsToggleRow
-         id="global-dictionary-lookup"
-         label={t("learningBehavior.globalLookup")}
-         description={t("learningBehavior.globalLookupDescription")}
-         checked={!isHydrated || globalLookupEnabled}
-         onCheckedChange={(enabled) => setLookupEnabled("/", enabled)}
-         tone="accent"
-        />
-        <Separator />
-        <SettingsToggleRow
-         id="notes-dictionary-lookup"
-         label={t("learningBehavior.notesLookup")}
-         description={t("learningBehavior.notesLookupDescription")}
-         checked={isHydrated && notesLookupEnabled}
-         onCheckedChange={(enabled) => setLookupEnabled("/notes", enabled)}
-         tone="accent"
-        />
-        <Separator />
         <SettingsToggleRow
          id="focus-mode"
          label={t("learningBehavior.focusMode")}

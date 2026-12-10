@@ -869,16 +869,12 @@ it
       expect(snapshot.listReads).toBe(beforeRefetch.listReads + 2);
       expect(snapshot.folderReads).toBe(beforeRefetch.folderReads + 2);
       for (const locale of appLocales) {
-       const nextLabel = locale === "en" ? "Next" : locale === "zh-CN" ? "下一页" : "Trang sau";
-       const previousLabel =
-        locale === "en" ? "Previous" : locale === "zh-CN" ? "上一页" : "Trang trước";
-       const paginationLabel =
-        locale === "en" ? "Notes pages" : locale === "zh-CN" ? "笔记分页" : "Phân trang ghi chú";
-       const firstPageLabel =
-        locale === "en" ? "Page 1 of 2" : locale === "zh-CN" ? "第 1/2 页" : "Trang 1/2";
-       const retryLabel = locale === "en" ? "Retry" : locale === "zh-CN" ? "重试" : "Thử lại";
-       const openLibraryLabel =
-        locale === "en" ? "Open library" : locale === "zh-CN" ? "打开笔记库" : "Mở thư viện";
+       const nextLabel = "Trang sau";
+       const previousLabel = "Trang trước";
+       const paginationLabel = "Phân trang ghi chú";
+       const firstPageLabel = "Trang 1/2";
+       const retryLabel = "Thử lại";
+       const openLibraryLabel = "Mở thư viện";
        for (const viewport of [
         { width: 1440, height: 900 },
         { width: 820, height: 1180 },

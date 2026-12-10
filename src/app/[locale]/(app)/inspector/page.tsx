@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { AppLoading } from "@/components/ui/feedback/app-loading";
-import { HanziInspectorWorkspace } from "@/features/hanzihome/inspector/HanziInspectorWorkspace";
 import { VocabularyStoreWorkspace } from "@/features/hanzihome/vocabulary-index/VocabularyStoreWorkspace";
 import { getVocabularyPage } from "@/features/hanzihome/vocabulary-index/vocabulary-index.server";
 import { requireAuthenticatedRoute } from "@/lib/api/authenticated-route";
@@ -28,7 +27,6 @@ async function VocabularyStore({ searchParams }: { searchParams: StoreSearchPara
    storeTotal={result.storeTotal}
    page={result.page}
    pageCount={result.pageCount}
-   lookup={<HanziInspectorWorkspace />}
   />
  );
 }

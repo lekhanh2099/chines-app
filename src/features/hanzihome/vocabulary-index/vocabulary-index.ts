@@ -3,9 +3,6 @@ import { z } from "zod";
 import { normalizeSearchText } from "@/features/hanzihome/search/normalize";
 import { wordPinyinKey } from "./word-key";
 
-const vocabularyStoreTabSchema = z.enum(["store", "lookup"]);
-export type VocabularyStoreTab = z.output<typeof vocabularyStoreTabSchema>;
-
 const vocabularySourceSchema = z.object({ label: z.string(), href: z.string() });
 export type VocabularySource = z.output<typeof vocabularySourceSchema>;
 

@@ -3,39 +3,15 @@ import { createTranslator } from "next-intl";
 
 import { AI_TASK_REGISTRY } from "@/lib/ai/ai-task-contract";
 
-import type { AppLocale } from "./config";
+import { appLocales } from "./config";
 import { loadAppMessages } from "./messages";
-
-function collectLeafKeys(value: object, prefix = ""): string[] {
- return Object.entries(value).flatMap(([key, nestedValue]) => {
-  const path = prefix ? `${prefix}.${key}` : key;
-  if (nestedValue && typeof nestedValue === "object" && !Array.isArray(nestedValue)) {
-   return collectLeafKeys(nestedValue, path);
-  }
-  return [path];
- });
-}
-
-const translatedLocales = ["en", "zh-CN"] satisfies readonly AppLocale[];
-const appLocales = ["vi", ...translatedLocales] satisfies readonly AppLocale[];
 
 describe("i18n message contracts", () => {
  it.each(appLocales)("%s composes the soft-delete item title", async (locale) => {
   const messages = await loadAppMessages(locale);
   const t = createTranslator({ locale, messages, namespace: "Common.softDelete" });
 
-  expect(t("title", { type: t("itemTypes.memoryTip") })).toBe(
-   { vi: "Xóa nhắc nhanh?", en: "Delete quick tip?", "zh-CN": "删除速记提示？" }[locale],
-  );
- });
-
- it.each(translatedLocales)("%s exposes the same semantic keys as Vietnamese", async (locale) => {
-  const [baseMessages, translatedMessages] = await Promise.all([
-   loadAppMessages("vi"),
-   loadAppMessages(locale),
-  ]);
-
-  expect(collectLeafKeys(translatedMessages).sort()).toEqual(collectLeafKeys(baseMessages).sort());
+  expect(t("title", { type: t("itemTypes.memoryTip") })).toBe("Xóa nhắc nhanh?");
  });
 
  it.each(appLocales)("%s keeps the AI settings navigation contract", async (locale) => {

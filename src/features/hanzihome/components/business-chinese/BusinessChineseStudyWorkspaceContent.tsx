@@ -204,7 +204,7 @@ export function BusinessChineseStudyWorkspaceContent({
   );
  };
 
- const tabCapacity = useWorkspaceTabCapacity();
+ const tabCapacity = useWorkspaceTabCapacity({ hasInlineToolbar: activeView === "text" });
  const { visibleTabs, overflowTabs } = splitWorkspaceTabs(
   tabs,
   activeView,

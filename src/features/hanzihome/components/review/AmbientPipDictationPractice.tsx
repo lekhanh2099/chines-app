@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { Eye, EyeOff, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
@@ -13,7 +14,7 @@ import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 import { cn } from "@/lib/utils";
 import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession";
 
-/** Active word: audio and hint controls, then either the answer input or the checked result. */
+/** Active word: audio and hint controls, checked feedback, and a persistently mounted input. */
 export function AmbientPipDictationPractice({
  session,
  isSentenceDictation = false,
@@ -38,22 +39,32 @@ export function AmbientPipDictationPractice({
   handleNext,
   handleEditAgain,
  } = session;
+ const isComposingRef = useRef(false);
  const displayMeaning = getVocabDisplayMeaning(currentItem);
  const hasHintContent = Boolean(
   currentItem.pinyin || currentItem.meaning.hanviet || displayMeaning,
  );
 
- const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-  if (event.nativeEvent.isComposing) return;
-  if (event.key === "Enter") {
-   event.preventDefault();
-   if (isChecked) {
-    handleNext();
-   } else {
-    handleCheck();
-   }
-   return;
+ const keepInputFocusOnMouseDown = (event: React.MouseEvent<HTMLButtonElement>) => {
+  event.preventDefault();
+ };
+
+ const submitCurrent = () => {
+  if (isChecked) {
+   handleNext();
+  } else {
+   handleCheck();
   }
+ };
+
+ const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+  if (isComposingRef.current) return;
+  submitCurrent();
+ };
+
+ const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  if (event.nativeEvent.isComposing || isComposingRef.current) return;
   if (event.key === "Escape" && isChecked) {
    event.preventDefault();
    handleEditAgain();
@@ -74,6 +85,7 @@ export function AmbientPipDictationPractice({
       type="button"
       variant="outline"
       size="compact"
+      onMouseDown={keepInputFocusOnMouseDown}
       onClick={playCurrentAudio}
       title={
        dictationMode === "vi-to-zh"
@@ -82,7 +94,17 @@ export function AmbientPipDictationPractice({
       }
      >
       <Volume2 className={cn("size-3.5", dictationMode === "vi-to-zh" && "text-primary")} />
-      <span>{dictationMode === "vi-to-zh" ? "Nghe tiếng Việt (Ctrl+R)" : "Nghe lại (Ctrl+R)"}</span>
+      <span>
+       {dictationMode === "vi-to-zh" ? (
+        <>
+         Nghe tiếng Việt<span className="hidden sm:inline"> (Ctrl+R)</span>
+        </>
+       ) : (
+        <>
+         Nghe lại<span className="hidden sm:inline"> (Ctrl+R)</span>
+        </>
+       )}
+      </span>
      </Button>
 
      {!isSentenceDictation || displayMeaning ? (
@@ -90,6 +112,7 @@ export function AmbientPipDictationPractice({
        type="button"
        variant="ghost"
        size="compact"
+       onMouseDown={keepInputFocusOnMouseDown}
        onClick={playSecondaryAudio}
        title={
         dictationMode === "vi-to-zh"
@@ -114,6 +137,7 @@ export function AmbientPipDictationPractice({
       type="button"
       variant="ghost"
       size="compact"
+      onMouseDown={keepInputFocusOnMouseDown}
       onClick={handleToggleHint}
       aria-label={showHint ? "Ẩn gợi ý nghĩa" : "Hiện gợi ý nghĩa"}
      >
@@ -123,7 +147,7 @@ export function AmbientPipDictationPractice({
     ) : null}
    </div>
 
-   {/* Hint Display (if toggled or if checked) */}
+   {/* Hint Display (if toggled before checking) */}
    {showHint && !isChecked && hasHintContent ? (
     <div className="max-h-24 overflow-y-auto rounded-lg border border-border-default/50 bg-bg-subtle p-2 text-center">
      <div className="flex flex-wrap items-center justify-center gap-2">
@@ -154,43 +178,54 @@ export function AmbientPipDictationPractice({
     </div>
    ) : null}
 
-   {/* Checked Result Diff & Speed */}
+   {/* Checked Result Diff & Speed (rendered above the persistent input so mobile keyboards stay open) */}
    {isChecked && attempt !== null ? (
     <AmbientPipDictationResult session={session} isSentenceDictation={isSentenceDictation} />
-   ) : (
-    /* Input Field */
-    <div className="grid gap-1.5">
-     <Input
-      ref={inputRef}
-      type="text"
-      value={answer}
-      density="compact"
-      surface="field"
-      autoCapitalize="off"
-      autoCorrect="off"
-      spellCheck={false}
-      placeholder={
-       isSentenceDictation
-        ? "Gõ câu tiếng Trung rồi bấm Enter..."
-        : dictationMode === "vi-to-zh"
-          ? "Nghe nghĩa tiếng Việt, gõ chữ Hán..."
-          : "Gõ chữ Hán rồi bấm Enter..."
-      }
-      aria-label={
-       isSentenceDictation
-        ? `Gõ câu tiếng Trung số ${currentIndex + 1}`
-        : `Gõ chữ Hán cho từ số ${currentIndex + 1}`
-      }
-      onChange={(e) => handleAnswerChange(e.target.value)}
-      onKeyDown={handleKeyDown}
-     />
-     <StudyInstructionText variant="caption" tone="muted" className="text-center">
-      {dictationMode === "vi-to-zh"
-       ? "Bấm Enter để kiểm tra · Ctrl+R nghe tiếng Việt"
-       : "Bấm Enter để kiểm tra · Ctrl+R để nghe lại"}
-     </StudyInstructionText>
-    </div>
-   )}
+   ) : null}
+
+   {/* Persistent Input Form */}
+   <form onSubmit={handleSubmit} className="grid gap-1.5">
+    <Input
+     ref={inputRef}
+     type="text"
+     value={answer}
+     density="compact"
+     surface="field"
+     enterKeyHint={isChecked ? "next" : "done"}
+     autoCapitalize="off"
+     autoCorrect="off"
+     spellCheck={false}
+     placeholder={
+      isChecked
+       ? "Bấm Enter để qua phần tiếp theo hoặc gõ để sửa..."
+       : isSentenceDictation
+         ? "Gõ câu tiếng Trung rồi bấm Enter..."
+         : dictationMode === "vi-to-zh"
+           ? "Nghe nghĩa tiếng Việt, gõ chữ Hán..."
+           : "Gõ chữ Hán rồi bấm Enter..."
+     }
+     aria-label={
+      isSentenceDictation
+       ? `Gõ câu tiếng Trung số ${currentIndex + 1}`
+       : `Gõ chữ Hán cho từ số ${currentIndex + 1}`
+     }
+     onCompositionStart={() => {
+      isComposingRef.current = true;
+     }}
+     onCompositionEnd={() => {
+      isComposingRef.current = false;
+     }}
+     onChange={(e) => handleAnswerChange(e.target.value)}
+     onKeyDown={handleKeyDown}
+    />
+    <StudyInstructionText variant="caption" tone="muted" className="hidden text-center sm:block">
+     {isChecked
+      ? "Enter để sang phần tiếp theo · Gõ tiếp để sửa lại · Esc để sửa"
+      : dictationMode === "vi-to-zh"
+        ? "Bấm Enter để kiểm tra · Ctrl+R nghe tiếng Việt"
+        : "Bấm Enter để kiểm tra · Ctrl+R để nghe lại"}
+    </StudyInstructionText>
+   </form>
   </div>
  );
 }

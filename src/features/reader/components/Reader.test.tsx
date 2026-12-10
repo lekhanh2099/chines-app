@@ -15,7 +15,7 @@ import { ReaderStoreContext, useReaderSelector } from "../runtime/reader-context
 import { createReaderStore } from "../runtime/reader-store";
 import type { ReactNode } from "react";
 
-const locales = ["vi", "en", "zh-CN"] satisfies readonly AppLocale[];
+const locales = ["vi"] satisfies readonly AppLocale[];
 
 function IntegratedWorkspace({ children }: { children: ReactNode }) {
  const activeId = useReaderSelector((state) => state.navigation.activeSegmentId);

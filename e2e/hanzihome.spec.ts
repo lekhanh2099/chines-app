@@ -148,14 +148,14 @@ test.describe("retired offline study", () => {
  test.use({ serviceWorkers: "allow" });
 
  test("opens Studio and textbooks online after retiring offline study", async ({ page }) => {
-  for (const locale of ["vi", "en", "zh-CN"]) {
+  for (const locale of ["vi"]) {
    const guest = await page.request.get(`/${locale}/offline`, { maxRedirects: 0 });
    expect(guest.status()).toBe(307);
    expect(new URL(guest.headers()["location"], baseURL).pathname).toBe(`/${locale}/login`);
   }
 
   await login(page, accountA);
-  for (const locale of ["vi", "en", "zh-CN"]) {
+  for (const locale of ["vi"]) {
    const response = await page.request.get(`/${locale}/offline`, { maxRedirects: 0 });
    expect(response.status()).toBe(404);
   }

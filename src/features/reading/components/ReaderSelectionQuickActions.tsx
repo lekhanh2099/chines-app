@@ -1,6 +1,6 @@
 "use client";
 
-import { Languages, MoreHorizontal, StickyNote, Trash2, Volume2, X } from "lucide-react";
+import { MoreHorizontal, StickyNote, Trash2, Volume2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -17,7 +17,6 @@ export function ReaderSelectionQuickActions({
  onClear,
  onSaveAnnotation,
  onRemoveAnnotation,
- onLookup,
  onListen,
 }: ReaderSelectionPopoverContentProps) {
  const t = useTranslations("Reader.study.chrome.selection");
@@ -69,18 +68,6 @@ export function ReaderSelectionQuickActions({
     onClick={() => onModeChange("note")}
    >
     <StickyNote className="size-3.5" />
-   </Button>
-
-   {/* Nút Tra từ */}
-   <Button
-    type="button"
-    size="icon-xs"
-    variant="ghost"
-    title={t("lookup")}
-    aria-label={t("lookup")}
-    onClick={() => onLookup(selection)}
-   >
-    <Languages className="size-3.5" />
    </Button>
 
    {/* Nút Nghe phát âm */}

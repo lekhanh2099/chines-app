@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { Chip } from "@/components/ui/actions/chip";
 import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
-import { CharacterWriterCard } from "@/features/dictionary/components/CharacterWriterCard";
-import { getUniqueChineseCharacters } from "@/features/dictionary/utils";
+import { CharacterWriterCard } from "./CharacterWriterCard";
+import { getUniqueChineseCharacters } from "./hanzi-characters";
 import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 
 /** Stroke order and writing practice for each character of a store word. */

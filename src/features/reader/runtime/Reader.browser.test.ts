@@ -439,7 +439,7 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
      isMobile: true,
     });
     touch.on("pageerror", (error) => errors.push(error.message));
-    const locales: AppLocale[] = ["vi", "en", "zh-CN"];
+    const locales: AppLocale[] = ["vi"];
     for (const locale of locales) {
      const messages = await loadAppMessages(locale);
      const labels = messages.Reader.study.chrome.tools;

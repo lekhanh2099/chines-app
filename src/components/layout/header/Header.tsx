@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
-import { Languages, LockKeyhole, Search, SlidersHorizontal, WifiOff } from "lucide-react";
+import { LockKeyhole, Search, SlidersHorizontal, WifiOff } from "lucide-react";
 import { type User } from "@supabase/supabase-js";
 import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
@@ -21,7 +21,6 @@ import { Typography } from "@/components/ui/display/typography";
 import { useSearchParams } from "next/navigation";
 import { usePathname } from "@/i18n/navigation";
 import { appShellStore } from "@/stores/shell/app-shell-store";
-import { dictionaryLookupStore } from "@/stores/dictionary/dictionary-lookup-store";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { globalSearchStore } from "@/stores/search/global-search-store";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
@@ -68,10 +67,6 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
  const pathname = usePathname();
  const searchParams = useSearchParams();
  const isNavPending = useSelector(navigationPendingStore, (state) => state.isPending);
- useSelector(dictionaryLookupStore, (state) => state.overrides);
- const lookupEnabled = dictionaryLookupStore.actions.isEnabled(pathname);
- const { setEnabled: setLookupEnabled, hydrate: hydrateLookupSettings } =
-  dictionaryLookupStore.actions;
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const { setEnabled: setFocusModeEnabled } = focusModeStore.actions;
  const headerToolbarContent = useSelector(headerToolbarStore, (state) => state.content);
@@ -80,10 +75,6 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
  useEffect(() => {
   navigationPendingStore.actions.finishNavigation();
  }, [pathname, searchParams]);
-
- useEffect(() => {
-  hydrateLookupSettings();
- }, [hydrateLookupSettings]);
 
  useEffect(() => {
   const handleKeyDown = (event: KeyboardEvent) => {
@@ -118,9 +109,7 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
       hideSearch={false}
       focusModeEnabled={focusModeEnabled}
       user={user}
-      lookupEnabled={lookupEnabled}
       onOpenSearch={globalSearchStore.actions.openSearch}
-      onLookupEnabledChange={(enabled) => setLookupEnabled(pathname, enabled)}
       onFocusModeEnabledChange={setFocusModeEnabled}
       actions={actions}
       quickSettingsExtras={quickSettingsExtras}
@@ -194,9 +183,7 @@ function HeaderUtilityArea({
  hideSearch,
  focusModeEnabled,
  user,
- lookupEnabled,
  onOpenSearch,
- onLookupEnabledChange,
  onFocusModeEnabledChange,
  actions,
  quickSettingsExtras,
@@ -205,9 +192,7 @@ function HeaderUtilityArea({
  hideSearch: boolean;
  focusModeEnabled: boolean;
  user?: User | null;
- lookupEnabled: boolean;
  onOpenSearch: () => void;
- onLookupEnabledChange: (enabled: boolean) => void;
  onFocusModeEnabledChange: (enabled: boolean) => void;
  actions?: ReactNode;
  quickSettingsExtras?: ReactNode;
@@ -280,17 +265,6 @@ function HeaderUtilityArea({
          {listeningSettings ? null : quickListeningExtras}
         </TabsContent>
         <TabsContent value="general" className="grid">
-         <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
-          <Typography as="span" variant="bodySmall" className="flex items-center gap-2">
-           <Languages className="size-4" />
-           {t("header.pageLookup")}
-          </Typography>
-          <Switch
-           checked={lookupEnabled}
-           onCheckedChange={onLookupEnabledChange}
-           aria-label={t("header.pageLookup")}
-          />
-         </label>
          <label className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11">
           <Typography as="span" variant="bodySmall" className="flex items-center gap-2">
            <LockKeyhole className="size-4" />

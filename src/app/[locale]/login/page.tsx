@@ -13,7 +13,6 @@ import { AppLogoMark } from "@/components/layout/navigation/AppLogoMark";
 import { FieldGroup } from "@/components/ui/forms/field";
 import { Spinner } from "@/components/ui/feedback/spinner";
 import { Card } from "@/components/ui/layout/card";
-import { LocaleSwitcher } from "@/components/layout/header/LocaleSwitcher";
 import {
  defaultAppLocale,
  isAppLocale,
@@ -235,7 +234,6 @@ export default function LoginPage() {
     <Typography as="p" tone="secondary" align="center" leading="standard" className="max-w-sm">
      {isLogin ? t("description.login") : t("description.signup")}
     </Typography>
-    <LocaleSwitcher />
    </div>
 
    <div className="sm:mx-auto sm:w-full sm:max-w-md">

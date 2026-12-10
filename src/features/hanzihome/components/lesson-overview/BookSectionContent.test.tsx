@@ -33,9 +33,6 @@ function renderToStaticMarkup(element: ReactNode) {
  );
 }
 
-vi.mock("@/features/dictionary/hooks/useVocabInspector", () => ({
- useVocabInspector: () => ({ openInspector: vi.fn() }),
-}));
 vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
  useLearningState: () => ({
   state: { settings: { lessonTextDisplayMode: DEFAULT_LESSON_DISPLAY_MODE } },

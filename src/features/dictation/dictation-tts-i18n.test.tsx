@@ -30,22 +30,6 @@ const cases = [
   settings: "Cài đặt",
   voice: "Tùy chỉnh giọng đọc",
  },
- {
-  locale: "en",
-  heading: "Dictation studio",
-  compose: "Compose, preview, and export MP3",
-  prompt: "What did you hear?",
-  settings: "Settings",
-  voice: "Voice settings",
- },
- {
-  locale: "zh-CN",
-  heading: "听写工作室",
-  compose: "编写内容、试听并导出 MP3",
-  prompt: "您听到了什么？",
-  settings: "设置",
-  voice: "语音设置",
- },
 ] satisfies ReadonlyArray<{
  locale: AppLocale;
  heading: string;

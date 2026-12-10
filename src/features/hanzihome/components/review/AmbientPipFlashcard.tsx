@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Play, Pause, X, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
@@ -38,10 +38,12 @@ export function AmbientPipFlashcard({
  extraHeaderActions,
 }: AmbientPipFlashcardProps) {
  const [currentIndex, setCurrentIndex] = useState(0);
+ const [transitionDirection, setTransitionDirection] = useState(0);
  const [isFlipped, setIsFlipped] = useState(false);
  const [isAutoPlay, setIsAutoPlay] = useState(true);
  const [isAutoSpeak, setIsAutoSpeak] = useState(true);
  const [intervalSeconds, setIntervalSeconds] = useState<number>(15);
+ const rootRef = useRef<HTMLDivElement>(null);
 
  const { speak, stop } = useFastMandarinSpeech();
  const learning = useLearningState();
@@ -76,6 +78,7 @@ export function AmbientPipFlashcard({
 
  const handleNext = useCallback(() => {
   if (totalCount === 0) return;
+  setTransitionDirection(1);
   setCurrentIndex((prev) => (prev + 1) % totalCount);
   setIsFlipped(false);
   resetRemaining(intervalSeconds);
@@ -83,10 +86,18 @@ export function AmbientPipFlashcard({
 
  const handlePrev = useCallback(() => {
   if (totalCount === 0) return;
+  setTransitionDirection(-1);
   setCurrentIndex((prev) => (prev - 1 + totalCount) % totalCount);
   setIsFlipped(false);
   resetRemaining(intervalSeconds);
  }, [totalCount, intervalSeconds, resetRemaining]);
+
+ const handleReplayAudio = useCallback(() => {
+  if (!currentItem?.hanzi) return;
+  const exampleZh = currentItem.examples[0]?.zh;
+  const segments = exampleZh ? [currentItem.hanzi, exampleZh] : [currentItem.hanzi];
+  speakTracked(segments);
+ }, [currentItem, speakTracked]);
 
  const handleToggleFlip = useCallback(() => {
   setIsFlipped((prev) => !prev);
@@ -131,6 +142,58 @@ export function AmbientPipFlashcard({
   };
  }, [stopTracked]);
 
+ // Desktop keyboard shortcuts: Space/Enter flip, Left/Right navigate, R replay audio, P toggle auto-play
+ useEffect(() => {
+  const targetWindow = rootRef.current?.ownerDocument.defaultView;
+  if (!targetWindow) return;
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+   if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return;
+   if (
+    event.target instanceof targetWindow.HTMLInputElement ||
+    event.target instanceof targetWindow.HTMLTextAreaElement ||
+    event.target instanceof targetWindow.HTMLSelectElement ||
+    (event.target instanceof targetWindow.HTMLElement && event.target.isContentEditable)
+   ) {
+    return;
+   }
+
+   if (event.key === "ArrowRight") {
+    event.preventDefault();
+    handleNext();
+    return;
+   }
+   if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    handlePrev();
+    return;
+   }
+   if (event.key === " " || event.key === "Spacebar") {
+    if (
+     event.target instanceof targetWindow.HTMLButtonElement ||
+     event.target instanceof targetWindow.HTMLAnchorElement
+    ) {
+     return;
+    }
+    event.preventDefault();
+    handleToggleFlip();
+    return;
+   }
+   if (event.key.toLowerCase() === "r") {
+    event.preventDefault();
+    handleReplayAudio();
+    return;
+   }
+   if (event.key.toLowerCase() === "p") {
+    event.preventDefault();
+    handleToggleAuto();
+   }
+  };
+
+  targetWindow.addEventListener("keydown", handleKeyDown);
+  return () => targetWindow.removeEventListener("keydown", handleKeyDown);
+ }, [handleNext, handlePrev, handleReplayAudio, handleToggleAuto, handleToggleFlip]);
+
  if (!currentItem) {
   return null;
  }
@@ -146,7 +209,12 @@ export function AmbientPipFlashcard({
       <Badge variant="accent" size="sm" casing="natural" className="shrink-0">
        {`${currentIndex + 1}/${totalCount}`}
       </Badge>
-      <StudyInstructionText tone="secondary" weight="bold" clamp="one">
+      <StudyInstructionText
+       tone="secondary"
+       weight="bold"
+       clamp="one"
+       className={isInline ? "hidden sm:block" : undefined}
+      >
        {lessonTitle}
       </StudyInstructionText>
      </div>
@@ -208,7 +276,10 @@ export function AmbientPipFlashcard({
    <AmbientPipFlashcardSurface
     currentItem={currentItem}
     isFlipped={isFlipped}
+    transitionDirection={transitionDirection}
     onToggleFlip={handleToggleFlip}
+    onPrev={handlePrev}
+    onNext={handleNext}
     speakTracked={speakTracked}
    />
 
@@ -228,6 +299,7 @@ export function AmbientPipFlashcard({
  if (isFloatingInApp) {
   return (
    <Card
+    ref={rootRef}
     variant="elevated"
     padding="none"
     className="fixed bottom-5 right-5 z-50 flex h-72 w-92 max-w-[calc(100vw-2.5rem)] flex-col justify-between overflow-hidden select-none"
@@ -239,14 +311,20 @@ export function AmbientPipFlashcard({
 
  if (isInline) {
   return (
-   <div className="flex h-96 w-full flex-col justify-between overflow-hidden rounded-xl border border-border-default/60 bg-surface select-none">
+   <div
+    ref={rootRef}
+    className="flex min-h-72 w-full flex-col justify-between overflow-hidden rounded-xl border border-border-default/60 bg-surface select-none sm:h-96"
+   >
     {content}
    </div>
   );
  }
 
  return (
-  <div className="flex h-screen w-screen flex-col justify-between overflow-hidden select-none bg-surface">
+  <div
+   ref={rootRef}
+   className="flex h-screen w-screen flex-col justify-between overflow-hidden select-none bg-surface"
+  >
    {content}
   </div>
  );
