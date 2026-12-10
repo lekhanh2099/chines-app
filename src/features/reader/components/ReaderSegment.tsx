@@ -243,7 +243,7 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
      </Typography>
     ) : null}
     {(tapMode ? stage === 2 : display.showMeaning) && segment.vi ? (
-     <div className="border-l border-border-default pl-3">
+     <div className="max-w-prose border-l border-border-default pl-3">
       <Typography variant="bodySmall" tone="muted" leading="standard" wrapping="preWrap">
        {segment.vi}
       </Typography>

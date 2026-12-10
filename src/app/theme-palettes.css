@@ -248,9 +248,9 @@
  --theme-border: oklch(0.305 0.034 221);
  --theme-border-subtle: oklch(0.255 0.025 221);
  --theme-border-strong: oklch(0.49 0.068 221);
- --theme-primary: oklch(0.78 0.121 192);
- --theme-primary-hover: oklch(0.83 0.103 192);
- --theme-primary-soft: oklch(0.31 0.059 198);
+ --theme-primary: oklch(0.73 0.088 205);
+ --theme-primary-hover: oklch(0.79 0.075 205);
+ --theme-primary-soft: oklch(0.3 0.05 208);
  --theme-accent: oklch(0.76 0.115 236);
  --theme-accent-soft: oklch(0.302 0.06 233);
 }

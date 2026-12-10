@@ -136,6 +136,7 @@ export function BusinessChineseTextBlock({
     data-textbook-formula={grammarFormula && variant === "body" ? "true" : undefined}
     className={cn(
      "min-w-0",
+     inlineGrammarLabel && "max-w-prose",
      grammarFormula && variant === "body" && "rounded-lg bg-surface-muted/50 px-3 py-2",
     )}
    >
