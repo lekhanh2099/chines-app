@@ -56,22 +56,22 @@ describe("HanziHomeDeveloperToolsSheetContent", () => {
  });
 
  it.each([
-  { locale: "en", split: "Split screen", audit: "Data audit" },
-  { locale: "zh-CN", split: "分屏", audit: "数据检查" },
- ] satisfies ReadonlyArray<{ locale: AppLocale; split: string; audit: string }>)(
-  "renders workspace chrome in $locale",
-  async ({ locale, split, audit }) => {
-   const messages = await loadAppMessages(locale);
-   canEdit = true;
-   const html = renderToStaticMarkup(
-    <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
-     <HanziHomeDeveloperToolsSheetContent splitEnabled={false} onToggleSplit={() => {}} />
-    </NextIntlClientProvider>,
-   );
+  { locale: "vi", split: "Chia đôi màn hình", audit: "Kiểm tra dữ liệu" },
+ ] satisfies ReadonlyArray<{
+  locale: AppLocale;
+  split: string;
+  audit: string;
+ }>)("renders workspace chrome in $locale", async ({ locale, split, audit }) => {
+  const messages = await loadAppMessages(locale);
+  canEdit = true;
+  const html = renderToStaticMarkup(
+   <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <HanziHomeDeveloperToolsSheetContent splitEnabled={false} onToggleSplit={() => {}} />
+   </NextIntlClientProvider>,
+  );
 
-   expect(html).toContain(split);
-   expect(html).toContain(audit);
-   expect(html).not.toContain("Shell.studyModules");
-  },
- );
+  expect(html).toContain(split);
+  expect(html).toContain(audit);
+  expect(html).not.toContain("Shell.studyModules");
+ });
 });

@@ -10,9 +10,6 @@ vi.mock("@/features/hanzihome/hooks/useHanziHomeLessonResources", () => ({
  useHanziHomeLessonDetailResource: () => ({ data: undefined }),
 }));
 
-vi.mock("@/features/dictionary/hooks/useVocabInspector", () => ({
- useVocabInspector: () => ({ openInspector: vi.fn() }),
-}));
 vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
  useLearningState: () => ({
   state: { settings: { lessonTextDisplayMode: DEFAULT_LESSON_DISPLAY_MODE } },

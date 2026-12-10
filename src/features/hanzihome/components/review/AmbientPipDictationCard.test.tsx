@@ -31,9 +31,11 @@ describe("AmbientPipDictationCard", () => {
   expect(html).toContain("Nhịp cầu Bài 5");
   expect(html).toContain(`1/${reviewLesson.vocab.length}`);
   expect(html).toContain("Gõ chữ Hán rồi bấm Enter...");
-  expect(html).toContain("Nghe lại (Ctrl+R)");
+  expect(html).toContain('enterKeyHint="done"');
+  expect(html).toContain("Nghe lại");
+  expect(html).toContain("(Ctrl+R)");
   expect(html).not.toContain('aria-label="Nghe lại');
-  expect(html).toContain("Kiểm tra (↵)");
+  expect(html).toContain("Kiểm tra");
  });
 
  it("renders rate cycle and shuffle toolbar actions", () => {
@@ -73,7 +75,8 @@ describe("AmbientPipDictationCard", () => {
   );
 
   expect(html).toContain("Việt ➔ Hán");
-  expect(html).toContain("Nghe tiếng Việt (Ctrl+R)");
+  expect(html).toContain("Nghe tiếng Việt");
+  expect(html).toContain("(Ctrl+R)");
   expect(html).toContain("Nghe nghĩa tiếng Việt, gõ chữ Hán...");
   expect(html).toContain("🇨🇳 Trung");
  });

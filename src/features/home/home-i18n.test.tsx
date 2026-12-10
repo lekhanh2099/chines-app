@@ -28,8 +28,6 @@ const lesson = {
 
 const localeCases = [
  { locale: "vi", heading: "Học tiếp", module: "Từ vựng", lesson: "Bài 1: 你好" },
- { locale: "en", heading: "Continue learning", module: "Vocabulary", lesson: "Lesson 1: 你好" },
- { locale: "zh-CN", heading: "继续学习", module: "词汇", lesson: "第 1 课：你好" },
 ] satisfies ReadonlyArray<{
  locale: AppLocale;
  heading: string;
@@ -247,8 +245,6 @@ describe("Home messages", () => {
    empty: "Chưa có ghi chú gần đây",
    retry: "Thử lại",
   },
-  { locale: "en", error: "Could not load recent notes", empty: "No recent notes", retry: "Retry" },
-  { locale: "zh-CN", error: "无法加载最近的笔记", empty: "没有最近笔记", retry: "重试" },
  ] satisfies ReadonlyArray<{ locale: AppLocale; error: string; empty: string; retry: string }>)(
   "keeps failed recent-notes reads separate from a valid empty list for $locale",
   async (testCase) => {

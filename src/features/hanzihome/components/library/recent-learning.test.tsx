@@ -392,8 +392,6 @@ describe("RecentLearningCard", () => {
 
  it.each([
   { locale: "vi", heading: "Tiếp tục học", resume: "Tiếp tục", grammar: "Ngữ pháp" },
-  { locale: "en", heading: "Continue learning", resume: "Continue", grammar: "Grammar" },
-  { locale: "zh-CN", heading: "继续学习", resume: "继续学习", grammar: "语法" },
  ] satisfies { locale: AppLocale; heading: string; resume: string; grammar: string }[])(
   "renders real recent-learning messages for $locale",
   async ({ locale, heading, resume, grammar }) => {

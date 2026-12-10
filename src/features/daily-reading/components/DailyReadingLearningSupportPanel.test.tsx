@@ -48,7 +48,7 @@ vi.mock("@/features/daily-reading/services/daily-reading.client", () => ({
 
 import { DailyReadingLearningSupportPanel } from "@/features/daily-reading/components/DailyReadingLearningSupportPanel";
 
-const locales = ["vi", "en", "zh-CN"] satisfies readonly AppLocale[];
+const locales = ["vi"] satisfies readonly AppLocale[];
 const reading = dailyReadingSchema.parse({
  schemaVersion: "2.0.0",
  id: "daily:2026-08-28:1234abcd",

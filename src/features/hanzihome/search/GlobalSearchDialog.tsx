@@ -15,13 +15,11 @@ import {
 import { Input } from "@/components/ui/forms/input";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
 import { Typography } from "@/components/ui/display/typography";
-import { containsChinese } from "@/lib/text/chinese-utils";
 
 import {
  CATEGORIES,
  SearchCategoryTabs,
  SearchCommandFooter,
- SearchDirectLookupAction,
  SearchQuickAccessShortcuts,
  useSearchQuickAccessItems,
 } from "./GlobalSearchDialogParts";
@@ -38,7 +36,6 @@ type GlobalSearchDialogProps = {
  onOpenChange: (open: boolean) => void;
  onQueryChange: (query: string) => void;
  onOpenResult: (item: HanziHomeSearchResultItem) => void;
- onDirectLookup: (query: string) => void;
 };
 
 export function GlobalSearchDialog({
@@ -49,7 +46,6 @@ export function GlobalSearchDialog({
  onOpenChange,
  onQueryChange,
  onOpenResult,
- onDirectLookup,
 }: GlobalSearchDialogProps) {
  const t = useTranslations("Shell.search");
  const [selectedIndex, setSelectedIndex] = useState(0);
@@ -73,7 +69,6 @@ export function GlobalSearchDialog({
  const safeSelectedIndex = Math.min(selectedIndex, Math.max(displayItemsCount - 1, 0));
  const activeOptionId =
   displayItemsCount > 0 ? `${listboxId}-option-${safeSelectedIndex}` : undefined;
- const canLookupDirectly = containsChinese(trimmedQuery);
 
  const handleQueryChange = (nextQuery: string) => {
   setSelectedIndex(0);
@@ -113,7 +108,6 @@ export function GlobalSearchDialog({
    if (isSearching) {
     const selected = visibleResults[safeSelectedIndex];
     if (selected) onOpenResult(selected.item);
-    else if (canLookupDirectly) onDirectLookup(trimmedQuery);
    } else {
     const selected = initialNavigationItems[safeSelectedIndex];
     if (selected) onOpenResult(selected);
@@ -187,11 +181,6 @@ export function GlobalSearchDialog({
       setSelectedIndex(0);
      }}
     />
-
-    {/* Direct Dictionary Lookup Quick Action */}
-    {canLookupDirectly ? (
-     <SearchDirectLookupAction term={trimmedQuery} onLookup={onDirectLookup} />
-    ) : null}
 
     {isSearching && search.isError ? (
      <QueryErrorCard

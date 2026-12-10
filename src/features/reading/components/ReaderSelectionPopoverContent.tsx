@@ -33,7 +33,6 @@ export type ReaderSelectionPopoverContentProps = {
   color?: HighlightColor,
  ) => void;
  onRemoveAnnotation: (annotationId: string, revision: number) => void;
- onLookup: (selection: ReaderSurfaceSelection) => void;
  onListen: (selection: ReaderSurfaceSelection) => void;
  /** Contextual Pinyin of the selected range; empty when it cannot be resolved. */
  onPlayFromHere?: (selection: ReaderSurfaceSelection) => void;

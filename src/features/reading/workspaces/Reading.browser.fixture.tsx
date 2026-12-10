@@ -219,9 +219,6 @@ export function useMandarinTtsControls() {
 export function useOptionalMandarinTtsControls() {
  return useMandarinTtsControls();
 }
-export function useVocabInspector() {
- return { openInspector: () => {} };
-}
 export function useSearchParams() {
  const search = useSyncExternalStore(
   (listener) => {

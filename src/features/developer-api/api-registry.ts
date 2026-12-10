@@ -744,97 +744,6 @@ export const publicV1Endpoints = [
  }),
  endpoint({
   group: "Tra cứu và AI",
-  methods: ["POST"],
-  path: "/api/v1/lookup",
-  scope: "ai:generate",
-  summary: "Tra cứu từ/câu theo flow lookup chuẩn chỉ bằng BYOK của owner.",
-  operations: [
-   {
-    method: "POST",
-    query: null,
-    requestBody: '{\n  "text": "尽量",\n  "type": "word"\n}',
-    responseStatus: 200,
-    responseContentType: "application/json",
-    responseBody:
-     '{\n  "cached": false,\n  "data": { "hanzi": "尽量", "pinyin": "jǐnliàng", "meaning": "cố gắng hết mức có thể", "analysis": {} }\n}',
-   },
-  ],
- }),
- endpoint({
-  group: "Tra cứu và AI",
-  methods: ["POST"],
-  path: "/api/v1/lookup/basic",
-  scope: "lookup:read",
-  summary: "Tra cứu cơ bản không yêu cầu provider credential platform.",
-  operations: [
-   {
-    method: "POST",
-    query: null,
-    requestBody: '{\n  "text": "尽量",\n  "lessonId": "LESSON_ID"\n}',
-    responseStatus: 200,
-    responseContentType: "application/json",
-    responseBody:
-     '{\n  "cached": true,\n  "source": "lesson_vocab",\n  "data": { "hanzi": "尽量", "pinyin": "jǐnliàng", "meaning": "cố gắng hết mức có thể", "analysis": {} }\n}',
-   },
-  ],
- }),
- endpoint({
-  group: "Tra cứu và AI",
-  methods: ["POST"],
-  path: "/api/v1/lookup/deep",
-  scope: "ai:generate",
-  summary: "Tra cứu sâu chỉ bằng BYOK của chính owner.",
-  operations: [
-   {
-    method: "POST",
-    query: null,
-    requestBody: '{\n  "text": "尽量"\n}',
-    responseStatus: 200,
-    responseContentType: "application/json",
-    responseBody:
-     '{\n  "cached": false,\n  "data": { "hanzi": "尽量", "pinyin": "jǐnliàng", "meaning": "cố gắng hết mức có thể", "analysis": { "mnemonic_story": "..." } }\n}',
-   },
-  ],
- }),
- endpoint({
-  group: "Tra cứu và AI",
-  methods: ["POST"],
-  path: "/api/v1/ai/generate-vocab",
-  scope: "ai:generate",
-  summary: "Tạo phân tích từ vựng chỉ bằng BYOK của owner.",
-  operations: [
-   {
-    method: "POST",
-    query: null,
-    requestBody: '{\n  "hanzi": "尽量"\n}',
-    responseStatus: 200,
-    responseContentType: "application/json",
-    responseBody:
-     '{\n  "cached": false,\n  "data": { "hanzi": "尽量", "pinyin": "jǐnliàng", "meaning": "cố gắng hết mức có thể" }\n}',
-   },
-  ],
- }),
- endpoint({
-  group: "Tra cứu và AI",
-  methods: ["POST"],
-  path: "/api/v1/editor/context",
-  scope: "ai:generate",
-  summary: "Sinh context editor chỉ bằng BYOK của owner.",
-  operations: [
-   {
-    method: "POST",
-    query: null,
-    requestBody:
-     '{\n  "selection": "尽量",\n  "contextSentence": "请尽量早点来。",\n  "mode": "word"\n}',
-    responseStatus: 200,
-    responseContentType: "application/json",
-    responseBody:
-     '{\n  "mode": "word",\n  "selection": "尽量",\n  "entry": { "hanzi": "尽量", "pinyin": "jǐnliàng", "meaning": "cố gắng hết mức có thể" },\n  "found": true\n}',
-   },
-  ],
- }),
- endpoint({
-  group: "Tra cứu và AI",
   methods: ["GET"],
   path: "/api/v1/settings/ai-prompts",
   scope: "ai-settings:read",
@@ -926,24 +835,6 @@ export function filterPublicApiEndpoints({
 }
 
 export const currentApiInventory = [
- inventoryEntry({
-  currentPath: "/api/ai/generate-vocab",
-  methods: ["POST"],
-  source: "route",
-  group: "AI",
-  exposure: "public-v1",
-  v1Path: "/api/v1/ai/generate-vocab",
-  internalReason: null,
- }),
- inventoryEntry({
-  currentPath: "/api/editor/context",
-  methods: ["POST"],
-  source: "route",
-  group: "AI",
-  exposure: "public-v1",
-  v1Path: "/api/v1/editor/context",
-  internalReason: null,
- }),
  inventoryEntry({
   currentPath: "/api/hanzihome/aggregate/[kind]",
   methods: ["GET"],
@@ -1383,33 +1274,6 @@ export const currentApiInventory = [
   group: "Học tập",
   exposure: "public-v1",
   v1Path: "/api/v1/learning-state",
-  internalReason: null,
- }),
- inventoryEntry({
-  currentPath: "/api/lookup/basic",
-  methods: ["POST"],
-  source: "route",
-  group: "Tra cứu",
-  exposure: "public-v1",
-  v1Path: "/api/v1/lookup/basic",
-  internalReason: null,
- }),
- inventoryEntry({
-  currentPath: "/api/lookup/deep",
-  methods: ["POST"],
-  source: "route",
-  group: "Tra cứu",
-  exposure: "public-v1",
-  v1Path: "/api/v1/lookup/deep",
-  internalReason: null,
- }),
- inventoryEntry({
-  currentPath: "/api/lookup",
-  methods: ["POST"],
-  source: "route",
-  group: "Tra cứu",
-  exposure: "public-v1",
-  v1Path: "/api/v1/lookup",
   internalReason: null,
  }),
  inventoryEntry({

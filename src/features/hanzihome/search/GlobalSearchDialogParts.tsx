@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { BookOpenCheck, GraduationCap, Languages, NotebookPen, Shapes } from "lucide-react";
+import { GraduationCap, Languages, NotebookPen, Shapes } from "lucide-react";
 
 import {
  navigationItems,
@@ -9,8 +9,6 @@ import {
 } from "@/components/layout/navigation/navigation-config";
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
-import { IconTile } from "@/components/ui/display/icon-tile";
-import { Typography } from "@/components/ui/display/typography";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 
 import { HANZIHOME_SEARCH_CATEGORIES } from "./search-results";
@@ -77,52 +75,6 @@ export function SearchCategoryTabs({
       ) : null,
     }))}
    />
-  </div>
- );
-}
-
-export function SearchDirectLookupAction({
- term,
- onLookup,
-}: {
- term: string;
- onLookup: (query: string) => void;
-}) {
- const t = useTranslations("Shell.search");
-
- return (
-  <div className="border-b border-border-default p-2">
-   <Button
-    type="button"
-    onClick={() => onLookup(term)}
-    variant="ghost"
-    align="start"
-    layout="grid"
-    className="w-full grid-cols-[2.25rem_minmax(0,1fr)_auto]"
-   >
-    <IconTile tone="accent" size="sm">
-     <BookOpenCheck />
-    </IconTile>
-    <span className="grid min-w-0 gap-0.5">
-     <span className="flex items-center gap-2">
-      <Typography as="span" variant="label" tone="default" weight="bold">
-       {t.rich("lookupTitle", {
-        term,
-        hanzi: (chunks) => <span className="font-hanzi text-primary">{chunks}</span>,
-       })}
-      </Typography>
-      <Badge size="sm" variant="accent">
-       {t("dictionary")}
-      </Badge>
-     </span>
-     <Typography as="span" variant="bodySmall" tone="muted" weight="medium">
-      {t("lookupDescription")}
-     </Typography>
-    </span>
-    <kbd className="rounded border border-border-default bg-bg-subtle px-2 py-0.5 font-mono text-[0.65rem] font-semibold text-text-secondary">
-     ↵ Enter
-    </kbd>
-   </Button>
   </div>
  );
 }

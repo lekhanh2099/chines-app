@@ -78,12 +78,16 @@ export function useAmbientPipDictationKeyboard({
   return () => targetWindow.removeEventListener("keydown", handleWindowKeyDown);
  }, [handleCheck, handleEditAgain, handleNext, isChecked, isCompleted, playCurrentAudio]);
 
- // Focus input when card changes or when editing again
+ // Keep input focused without scrolling when card changes or editing resumes
  useEffect(() => {
-  if (!isChecked && !isCompleted) {
-   inputRef.current?.focus();
+  if (
+   !isCompleted &&
+   inputRef.current &&
+   inputRef.current.ownerDocument.activeElement !== inputRef.current
+  ) {
+   inputRef.current.focus({ preventScroll: true });
   }
- }, [currentIndex, isChecked, isCompleted, inputRef]);
+ }, [currentIndex, isCompleted, inputRef]);
 
  return rootRef;
 }

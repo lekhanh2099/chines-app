@@ -13,7 +13,6 @@ import {
  ShieldCheck,
 } from "lucide-react";
 
-import { LocaleSwitcher } from "@/components/layout/header/LocaleSwitcher";
 import {
  getAccountProfile,
  signOutLocalSession,
@@ -288,7 +287,6 @@ export function SidebarSettingsMenu({
          </label>
         </div>
        ) : null}
-       <LocaleSwitcher inProfileMenu />
        <Popover.Close
         nativeButton={false}
         render={

@@ -178,12 +178,6 @@ vi.mock("@/features/speech/MandarinTtsProvider", () => ({
  }),
 }));
 
-vi.mock("@/features/dictionary/hooks/useVocabInspector", () => ({
- useVocabInspector: () => ({
-  openInspector: vi.fn(),
- }),
-}));
-
 vi.mock("@/features/reading/hooks/useReaderSessionPronunciation", () => ({
  useReaderSessionPronunciation: () => new Map(),
 }));

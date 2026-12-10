@@ -60,5 +60,10 @@
   "breadcrumbAria": "Điều hướng kho từ vựng",
   "reuseHintAria": "{hanzi} xuất hiện ở nhiều bài",
   "reuseLoadError": "Không tải được các nơi xuất hiện."
+ },
+ "writer": {
+  "correct": "Viết đúng rồi!",
+  "strokes": "Nét viết",
+  "practice": "Tập viết"
  }
 }

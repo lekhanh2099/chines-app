@@ -65,7 +65,6 @@ it
       "../hooks/useLearningState",
       "@/components/providers/QueryProvider",
       "@/features/speech/MandarinTtsProvider",
-      "@/features/dictionary/hooks/useVocabInspector",
       "@/features/reader/components/Reader",
       "../model/cook-reader-data",
       "@/features/hanzihome/pronunciation/contextual-pronunciation",
@@ -510,7 +509,7 @@ it
       await page.getByRole("alert").getByRole("button").click();
       await browserExpect(page.getByRole("alert")).toHaveCount(0);
       expect(catalogReads).toBe(4);
-      const locales: AppLocale[] = ["vi", "en", "zh-CN"];
+      const locales: AppLocale[] = ["vi"];
       for (const locale of locales) {
        const messages = await loadAppMessages(locale);
        const copy = messages.Common.library;
@@ -794,7 +793,7 @@ it
        await exitEdit.focus();
        await page.keyboard.press("Enter");
        await browserExpect(edit).toBeFocused();
-       if (locale === "zh-CN") {
+       if (locale === "vi") {
         editable = false;
         await page.evaluate(() => window.readingHarness.refreshLibrary(true));
         await browserExpect(htmlFiles).toHaveCount(0);
@@ -1880,7 +1879,7 @@ it
      (count, source) => count + source.entries.length,
      0,
     );
-    const textbookLocales: AppLocale[] = ["en", "zh-CN", "vi"];
+    const textbookLocales: AppLocale[] = ["vi"];
     for (const locale of textbookLocales) {
      const localized = await loadAppMessages(locale);
      const labels = localized.BusinessChinese;

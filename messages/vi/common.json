@@ -10,6 +10,14 @@
   "stop": "Dừng",
   "close": "Đóng"
  },
+ "errorBoundary": {
+  "title": "Không thể tải trang này",
+  "description": "Đã có sự cố xảy ra khi tải nội dung. Hãy thử tải lại hoặc quay về trang trước.",
+  "retry": "Tải lại",
+  "back": "Quay lại",
+  "home": "Về trang chủ",
+  "digestLabel": "Mã lỗi: {digest}"
+ },
  "softDelete": {
   "title": "Xóa {type}?",
   "description": "“{label}” sẽ được chuyển vào mục đã xóa và có thể khôi phục sau.",
@@ -26,9 +34,7 @@
   "hide": "Ẩn mật khẩu"
  },
  "locales": {
-  "vi": "Tiếng Việt",
-  "en": "English",
-  "zh-CN": "简体中文"
+  "vi": "Tiếng Việt"
  },
  "syncStatus": {
   "reconnectSyncSuccess": "Đã kết nối lại. Đã đồng bộ {count} kết quả học.",

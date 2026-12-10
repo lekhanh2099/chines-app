@@ -58,12 +58,19 @@ export function AmbientPipDictationCard({
     session={session}
     lessonTitle={lessonTitle}
     isSentenceDictation={isSentenceDictation}
+    isInline={isInline}
     onClose={onClose}
     extraHeaderActions={extraHeaderActions}
    />
 
    {/* Main Interactive Practice Surface */}
-   <div className="relative flex flex-1 flex-col justify-center overflow-y-auto px-4 py-2">
+   <div
+    className={
+     isInline
+      ? "relative flex flex-1 flex-col justify-start overflow-y-auto px-3 py-3 sm:justify-center sm:px-4 sm:py-2"
+      : "relative flex flex-1 flex-col justify-center overflow-y-auto px-4 py-2"
+    }
+   >
     {isCompleted ? (
      <AmbientPipDictationSummary session={session} isSentenceDictation={isSentenceDictation} />
     ) : (
@@ -94,7 +101,7 @@ export function AmbientPipDictationCard({
   return (
    <div
     ref={rootRef}
-    className="flex h-96 w-full flex-col justify-between overflow-hidden rounded-xl border border-border-default/60 bg-surface select-none"
+    className="flex min-h-56 w-full flex-col justify-between overflow-hidden rounded-xl border border-border-default/60 bg-surface select-none sm:h-96"
    >
     {content}
    </div>

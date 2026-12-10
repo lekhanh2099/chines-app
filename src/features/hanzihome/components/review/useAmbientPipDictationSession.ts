@@ -73,6 +73,10 @@ export function useAmbientPipDictationSession({
   }
  }, []);
 
+ const focusInput = useCallback(() => {
+  inputRef.current?.focus({ preventScroll: true });
+ }, []);
+
  const handleToggleDictationMode = useCallback(() => {
   cancelAutoNext();
   setDictationMode(togglePipDictationMode);
@@ -81,7 +85,8 @@ export function useAmbientPipDictationSession({
   setAttempt(null);
   setShowHint(false);
   startTimeRef.current = null;
- }, [cancelAutoNext]);
+  focusInput();
+ }, [cancelAutoNext, focusInput]);
 
  const playCurrentAudio = useCallback(() => {
   if (!currentItem) return;
@@ -126,7 +131,8 @@ export function useAmbientPipDictationSession({
   setAttempt(null);
   setShowHint(false);
   startTimeRef.current = null;
- }, [cancelAutoNext, currentIndex, totalCount]);
+  focusInput();
+ }, [cancelAutoNext, currentIndex, focusInput, totalCount]);
 
  const handlePrev = useCallback(() => {
   if (totalCount === 0) return;
@@ -144,10 +150,16 @@ export function useAmbientPipDictationSession({
   setAttempt(null);
   setShowHint(false);
   startTimeRef.current = null;
- }, [cancelAutoNext, isCompleted, totalCount]);
+  focusInput();
+ }, [cancelAutoNext, focusInput, isCompleted, totalCount]);
 
  const handleAnswerChange = (value: string) => {
-  if (!isChecked && startTimeRef.current === null && value.trim().length > 0) {
+  if (isChecked) {
+   cancelAutoNext();
+   setIsChecked(false);
+   setAttempt(null);
+   startTimeRef.current = Date.now();
+  } else if (startTimeRef.current === null && value.trim().length > 0) {
    startTimeRef.current = Date.now();
   }
   setAnswer(value);
@@ -172,19 +184,21 @@ export function useAmbientPipDictationSession({
    return next;
   });
 
+  focusInput();
+
   if (score === 100 && totalCount > 1) {
    cancelAutoNext();
-   autoNextTimerRef.current = setTimeout(handleNext, 1500);
+   autoNextTimerRef.current = setTimeout(handleNext, 1200);
   }
- }, [answer, cancelAutoNext, currentItem, currentIndex, handleNext, totalCount]);
+ }, [answer, cancelAutoNext, currentItem, currentIndex, focusInput, handleNext, totalCount]);
 
  const handleEditAgain = useCallback(() => {
   cancelAutoNext();
   setIsChecked(false);
   setAttempt(null);
   startTimeRef.current = Date.now();
-  setTimeout(() => inputRef.current?.focus(), 50);
- }, [cancelAutoNext]);
+  focusInput();
+ }, [cancelAutoNext, focusInput]);
 
  const handleCycleRate = useCallback(() => {
   setSpeechRate(nextPipDictationSpeechRate);

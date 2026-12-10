@@ -104,7 +104,7 @@ describe("ContextualReaderText", () => {
   resolvedEndOffset: 4,
   stale: false,
  };
- const locales = ["vi", "en", "zh-CN"] satisfies AppLocale[];
+ const locales = ["vi"] satisfies AppLocale[];
 
  it.each(locales)(
   "%s restores saved lesson annotations in ruby and Hanzi-only modes",

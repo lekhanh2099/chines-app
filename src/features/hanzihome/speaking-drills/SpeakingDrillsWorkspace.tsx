@@ -10,7 +10,6 @@ import { Separator } from "@/components/ui/layout/separator";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
-import { useVocabInspector } from "@/features/dictionary/hooks/useVocabInspector";
 import { BusinessChineseWorkspaceNavMenu } from "@/features/hanzihome/components/business-chinese/BusinessChineseWorkspaceNavMenu";
 import {
  splitWorkspaceTabs,
@@ -51,7 +50,6 @@ export function SpeakingDrillsWorkspace({
  const t = useTranslations("SpeakingDrills");
  const router = useRouter();
  const learningState = useLearningState();
- const { openInspector } = useVocabInspector();
  const tabCapacity = useWorkspaceTabCapacity();
  const wideLayout = useWideSpeakingDrillsLayout();
  const [tab, setTab] = useState<SpeakingDrillsTab>("dialogue");
@@ -131,9 +129,6 @@ export function SpeakingDrillsWorkspace({
       toolbar: {
        hidePinyinToggle: true,
        hideTranslationToggle: true,
-      },
-      lookup: (target) => {
-       void openInspector(target.text, { anchorRect: target.rect });
       },
       pronunciationReview: pronunciation.service,
       renderReader: ({ content, toolbar }) => (

@@ -87,10 +87,6 @@ function SearchProbe() {
      setOpenedResult(item.id);
      setOpen(false);
     }}
-    onDirectLookup={(text) => {
-     setOpenedResult(text);
-     setOpen(false);
-    }}
    />
   </>
  );

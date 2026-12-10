@@ -2348,6 +2348,10 @@ hr.editor-hr.selected {
  * {
   @apply border-border outline-ring/50;
  }
+ :focus:not(:focus-visible),
+ [role="tabpanel"]:focus {
+  outline: none;
+ }
  body {
   @apply bg-background text-foreground;
  }

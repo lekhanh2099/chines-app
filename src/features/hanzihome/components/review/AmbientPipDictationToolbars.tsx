@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, RotateCcw, Shuffle, Volume2, VolumeX, X } fr
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import { cn } from "@/lib/utils";
 import type { AmbientPipDictationCardProps } from "./AmbientPipDictationCard";
 import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession";
 
@@ -12,12 +13,14 @@ export function AmbientPipDictationHeader({
  session,
  lessonTitle,
  isSentenceDictation = false,
+ isInline = false,
  onClose,
  extraHeaderActions,
 }: {
  session: AmbientPipDictationSession;
  lessonTitle: string;
  isSentenceDictation?: boolean;
+ isInline?: boolean;
  onClose: AmbientPipDictationCardProps["onClose"];
  extraHeaderActions: AmbientPipDictationCardProps["extraHeaderActions"];
 }) {
@@ -49,7 +52,12 @@ export function AmbientPipDictationHeader({
      <Badge variant="accent" size="sm" casing="natural" className="shrink-0">
       {isCompleted ? "Xong" : `${currentIndex + 1}/${totalCount}`}
      </Badge>
-     <StudyInstructionText tone="secondary" weight="bold" clamp="one" className="min-w-0">
+     <StudyInstructionText
+      tone="secondary"
+      weight="bold"
+      clamp="one"
+      className={cn("min-w-0", isInline && "hidden sm:block")}
+     >
       {modeTitleLabel}
      </StudyInstructionText>
     </div>
@@ -170,6 +178,9 @@ export function AmbientPipDictationFooter({
   handleNext,
   totalCount,
  } = session;
+ const keepFocusOnMouseDown = (event: React.MouseEvent<HTMLButtonElement>) => {
+  event.preventDefault();
+ };
  return (
   <div className="flex items-center justify-between border-t border-border-default/40 bg-surface-muted/20 px-3 py-1.5 text-xs">
    <div className="flex items-center gap-1">
@@ -178,6 +189,7 @@ export function AmbientPipDictationFooter({
      variant="ghost"
      size="compact"
      disabled={currentIndex === 0 && !isCompleted}
+     onMouseDown={keepFocusOnMouseDown}
      onClick={handlePrev}
      aria-label={isSentenceDictation ? "Câu trước đó" : "Từ trước đó"}
     >
@@ -187,41 +199,65 @@ export function AmbientPipDictationFooter({
 
     {!isCompleted ? (
      isChecked ? (
-      <Button
-       type="button"
-       variant="outline"
-       size="compact"
-       onClick={handleEditAgain}
-       aria-label={isSentenceDictation ? "Sửa lại câu này" : "Sửa lại từ này"}
-      >
-       <RotateCcw className="size-3" />
-       <span>Sửa lại (Esc)</span>
-      </Button>
+      <>
+       <Button
+        type="button"
+        variant="default"
+        size="compact"
+        onMouseDown={keepFocusOnMouseDown}
+        onClick={handleNext}
+        aria-label={isSentenceDictation ? "Câu tiếp theo" : "Từ tiếp theo"}
+       >
+        <span>
+         Tiếp<span className="hidden sm:inline"> (↵)</span>
+        </span>
+        <ChevronRight className="size-3.5" />
+       </Button>
+       <Button
+        type="button"
+        variant="outline"
+        size="compact"
+        onMouseDown={keepFocusOnMouseDown}
+        onClick={handleEditAgain}
+        aria-label={isSentenceDictation ? "Sửa lại câu này" : "Sửa lại từ này"}
+       >
+        <RotateCcw className="size-3" />
+        <span>
+         Sửa lại<span className="hidden sm:inline"> (Esc)</span>
+        </span>
+       </Button>
+      </>
      ) : (
       <Button
        type="button"
        variant="default"
        size="compact"
        disabled={!answer.trim()}
+       onMouseDown={keepFocusOnMouseDown}
        onClick={handleCheck}
        aria-label="Kiểm tra kết quả"
       >
-       <span>Kiểm tra (↵)</span>
+       <span>
+        Kiểm tra<span className="hidden sm:inline"> (↵)</span>
+       </span>
       </Button>
      )
     ) : null}
 
-    <Button
-     type="button"
-     variant="ghost"
-     size="compact"
-     disabled={isCompleted}
-     onClick={handleNext}
-     aria-label={isSentenceDictation ? "Câu tiếp theo" : "Từ tiếp theo"}
-    >
-     <span className="hidden sm:inline">Tiếp</span>
-     <ChevronRight className="size-3.5" />
-    </Button>
+    {!isChecked ? (
+     <Button
+      type="button"
+      variant="ghost"
+      size="compact"
+      disabled={isCompleted}
+      onMouseDown={keepFocusOnMouseDown}
+      onClick={handleNext}
+      aria-label={isSentenceDictation ? "Câu tiếp theo" : "Từ tiếp theo"}
+     >
+      <span className="hidden sm:inline">Tiếp</span>
+      <ChevronRight className="size-3.5" />
+     </Button>
+    ) : null}
    </div>
 
    <div className="flex items-center gap-1">

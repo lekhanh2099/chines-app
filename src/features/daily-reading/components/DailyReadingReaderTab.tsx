@@ -5,7 +5,6 @@ import { useEffect, type ComponentProps } from "react";
 import { businessChineseReaderAnnotations } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import { LessonReaderHeaderSettings } from "@/features/hanzihome/reader-adapters/LessonReaderTools";
-import type { useVocabInspector } from "@/features/dictionary/hooks/useVocabInspector";
 import { Reader } from "@/features/reader/components/Reader";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import { useReaderCommands } from "@/features/reader/runtime/reader-context";
@@ -26,7 +25,6 @@ type DailyReadingReaderTabProps = {
  speech: ReturnType<typeof useMandarinReaderSpeechService>;
  annotations: DailyReadingAnnotations["annotationsQuery"]["data"];
  selection: DailyReadingAnnotations["selection"];
- openInspector: ReturnType<typeof useVocabInspector>["openInspector"];
  /** The reader tab is showing: its toolbar sits in the tab row; otherwise playback stops. */
  readerTabActive: boolean;
  /** Lays out the article tabs around the Reader content and its inline toolbar. */
@@ -43,7 +41,6 @@ export function DailyReadingReaderTab({
  speech,
  annotations,
  selection,
- openInspector,
  readerTabActive,
  renderLayout,
 }: DailyReadingReaderTabProps) {
@@ -89,9 +86,6 @@ export function DailyReadingReaderTab({
        const segment = readerDocument.segments[index];
        if (segment) selection.handleSelection({ ...target, segment, index });
       },
-     },
-     lookup: (selection) => {
-      void openInspector(selection.text, { anchorRect: selection.rect });
      },
      pronunciationReview: pronunciation.service,
     }}

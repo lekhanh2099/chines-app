@@ -22,9 +22,6 @@ vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
   updateSettings: vi.fn(),
  }),
 }));
-vi.mock("@/features/dictionary/hooks/useVocabInspector", () => ({
- useVocabInspector: () => ({ openInspector: vi.fn() }),
-}));
 vi.mock("@/features/speech/MandarinTtsProvider", () => ({
  useMandarinReaderSpeechService: () => ({ speak: vi.fn(), stop: vi.fn() }),
 }));
@@ -231,7 +228,7 @@ function renderWorkspace(element: ReactNode, shellMessages = shellVi, locale: Ap
 beforeEach(() => vi.clearAllMocks());
 
 describe("LessonTextInlineEditor module filtering", () => {
- it.each(["vi", "en", "zh-CN"] satisfies AppLocale[])(
+ it.each(["vi"] satisfies AppLocale[])(
   "renders the localized module title in %s",
   async (locale) => {
    const messages = await loadAppMessages(locale);
@@ -243,9 +240,7 @@ describe("LessonTextInlineEditor module filtering", () => {
     messages.Shell,
     locale,
    );
-   expect(frameMock.mock.calls[0]?.[0].title).toBe(
-    { vi: "Bài khóa", en: "Lesson text", "zh-CN": "课文" }[locale],
-   );
+   expect(frameMock.mock.calls[0]?.[0].title).toBe("Bài khóa");
   },
  );
 

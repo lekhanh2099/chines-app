@@ -217,7 +217,7 @@ export function TabsContent({
    role="tabpanel"
    aria-labelledby={`${context.baseId}-tab-${index}`}
    tabIndex={0}
-   className={className}
+   className={cn("outline-none", className)}
   >
    {children}
   </div>

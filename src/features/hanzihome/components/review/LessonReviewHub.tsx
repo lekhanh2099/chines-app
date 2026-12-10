@@ -14,6 +14,14 @@ import {
  SegmentedControl,
  type SegmentedControlItem,
 } from "@/components/ui/forms/segmented-control";
+import {
+ Select,
+ SelectContent,
+ SelectGroup,
+ SelectItem,
+ SelectTrigger,
+ SelectValue,
+} from "@/components/ui/forms/select";
 import { Card } from "@/components/ui/layout/card";
 import { FastSpeechSuspendedContext } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
 import type { UniversalAmbientPipProps, UniversalPipMode } from "./UniversalAmbientPip";
@@ -157,22 +165,58 @@ export function LessonReviewHub({
        ? `${translationCount} đoạn`
        : t("tabs.review");
 
- return (
-  <div data-textbook-document className="grid w-full min-w-0 gap-4">
-   <Card
-    variant="subtle"
-    padding="sm"
-    className="flex min-w-0 flex-wrap items-center justify-between gap-2.5"
-   >
-    <div className="flex min-w-0 items-center gap-2">
-     <Typography variant="overline" tone="muted" weight="black" tracking="wide">
-      {t("tabs.review")}
-     </Typography>
-     <Badge variant="accent" size="sm" casing="natural">
-      {summaryBadgeLabel}
-     </Badge>
-    </div>
+ const activeModeLabel =
+  availableModes.find((item) => item.key === activeMode)?.label ?? t("tabs.review");
+ const compactCountLabel =
+  vocabItems.length > 0
+   ? `${vocabItems.length} từ`
+   : dictationCount > 0
+     ? `${dictationCount} câu`
+     : translationCount > 0
+       ? `${translationCount} đoạn`
+       : null;
 
+ return (
+  <div data-textbook-document className="grid w-full min-w-0 gap-2.5 sm:gap-4">
+   {/* Compact single-row mobile mode switcher */}
+   <div className="flex min-w-0 items-center justify-between gap-2 sm:hidden">
+    {availableModes.length > 1 ? (
+     <div className="min-w-0 flex-1">
+      <Select
+       value={activeMode}
+       onValueChange={(value) => {
+        const parsed = lessonReviewModeSchema.safeParse(value);
+        if (parsed.success) handleSelectMode(parsed.data);
+       }}
+      >
+       <SelectTrigger size="sm" width="full" aria-label={t("tabs.review")}>
+        <SelectValue placeholder={activeModeLabel}>{activeModeLabel}</SelectValue>
+       </SelectTrigger>
+       <SelectContent align="start">
+        <SelectGroup>
+         {availableModes.map((item) => (
+          <SelectItem key={item.key} value={item.key}>
+           {item.label}
+          </SelectItem>
+         ))}
+        </SelectGroup>
+       </SelectContent>
+      </Select>
+     </div>
+    ) : (
+     <Typography variant="label" weight="bold" clamp="one" className="min-w-0">
+      {activeModeLabel}
+     </Typography>
+    )}
+    {compactCountLabel ? (
+     <Badge variant="accent" size="sm" casing="natural" className="shrink-0">
+      {compactCountLabel}
+     </Badge>
+    ) : null}
+   </div>
+
+   {/* Full tablet / desktop review bar (single unified unframed toolbar language) */}
+   <div className="hidden min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-2 sm:flex">
     <div className="flex min-w-0 flex-wrap items-center gap-2">
      {availableModes.length > 1 ? (
       <SegmentedControl<LessonReviewMode>
@@ -180,15 +224,25 @@ export function LessonReviewHub({
        items={availableModes}
        onChange={handleSelectMode}
        layout="wrap"
+       unframed
        className="w-auto"
        aria-label={t("tabs.review")}
       />
-     ) : null}
+     ) : (
+      <Typography variant="label" weight="bold">
+       {activeModeLabel}
+      </Typography>
+     )}
+    </div>
 
+    <div className="flex shrink-0 items-center gap-2">
+     <Typography variant="caption" tone="muted" className="hidden lg:inline">
+      {summaryBadgeLabel}
+     </Typography>
      {canOpenPip && pip ? (
       <Button
        type="button"
-       variant={isPipOpen ? "active" : "outline"}
+       variant={isPipOpen ? "secondary" : "ghost"}
        size="toolbar"
        onClick={() => pip.onToggle(resolvedPipMode())}
        title={t("vocabReview.pipTooltip")}
@@ -198,7 +252,7 @@ export function LessonReviewHub({
       </Button>
      ) : null}
     </div>
-   </Card>
+   </div>
 
    {activeMode === "drills" && hasDrills ? drillsContent : null}
    {activeMode === "translation" && hasTranslation ? translationContent : null}

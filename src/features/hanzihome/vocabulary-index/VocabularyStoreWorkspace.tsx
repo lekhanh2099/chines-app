@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { Input } from "@/components/ui/forms/input";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
-import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
 import type { RadicalCharacterView } from "@/features/hanzihome/radical-characters/radical-characters.schemas";
 import { UnifiedVocabStudyHub } from "@/features/hanzihome/components/review/UnifiedVocabStudyHub";
@@ -17,7 +16,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { VocabularyEntryCard } from "./VocabularyEntryCard";
-import type { VocabularyEntry, VocabularyStoreTab } from "./vocabulary-index";
+import type { VocabularyEntry } from "./vocabulary-index";
 import { wordPinyinKey } from "./word-key";
 
 function storeHref(pathname: string, query: string, page: number) {
@@ -28,7 +27,7 @@ function storeHref(pathname: string, query: string, page: number) {
  return search ? `${pathname}?${search}` : pathname;
 }
 
-/** "Tra Hán tự": the unified vocabulary store plus the contextual lookup tool. */
+/** Unified vocabulary store and study hub. */
 export function VocabularyStoreWorkspace({
  query,
  items,
@@ -36,7 +35,6 @@ export function VocabularyStoreWorkspace({
  storeTotal,
  page,
  pageCount,
- lookup,
 }: {
  query: string;
  items: VocabularyEntry[];
@@ -44,12 +42,10 @@ export function VocabularyStoreWorkspace({
  storeTotal: number;
  page: number;
  pageCount: number;
- lookup: ReactNode;
 }) {
  const t = useTranslations("Inspector.store");
  const router = useRouter();
  const pathname = usePathname();
- const [tab, setTab] = useState<VocabularyStoreTab>("store");
  const [isStudyOpen, setIsStudyOpen] = useState(false);
  const [view, setView] = useState<RadicalCharacterView>("grid");
  const [draft, setDraft] = useState(query);
@@ -83,43 +79,30 @@ export function VocabularyStoreWorkspace({
   );
 
  return (
-  <Tabs
-   value={tab}
-   items={[
-    { key: "store", label: t("storeTab") },
-    { key: "lookup", label: t("lookupTab"), compactLabel: t("lookupTabShort") },
-   ]}
-   onValueChange={(value) => {
-    setTab(value);
-    setIsStudyOpen(false);
-   }}
-   aria-label={t("tabsAria")}
-   actions={
-    tab === "store" ? (
-     <Button
-      type="button"
-      size="toolbar"
-      variant={isStudyOpen ? "active" : "outline"}
-      aria-expanded={isStudyOpen}
-      onClick={() => setIsStudyOpen((open) => !open)}
-     >
-      <BookOpen />
-      {t(isStudyOpen ? "studyClose" : "studyOpen")}
-     </Button>
-    ) : undefined
-   }
-   className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-2"
-  >
+  <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-2">
+   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-2">
+    <Typography as="h1" variant="sectionTitle" tone="default" weight="bold">
+     {t("storeTab")}
+    </Typography>
+    <Button
+     type="button"
+     size="toolbar"
+     variant={isStudyOpen ? "active" : "outline"}
+     aria-expanded={isStudyOpen}
+     onClick={() => setIsStudyOpen((open) => !open)}
+    >
+     <BookOpen />
+     {t(isStudyOpen ? "studyClose" : "studyOpen")}
+    </Button>
+   </div>
+
    {isStudyOpen ? (
-    <TabsContent value="store" className="min-h-0 min-w-0 overflow-y-auto scrollbar-soft">
+    <div className="min-h-0 min-w-0 overflow-y-auto scrollbar-soft">
      <UnifiedVocabStudyHub defaultOpenInline />
-    </TabsContent>
+    </div>
    ) : (
-    <TabsContent value="store" className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-2">
+    <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-2">
      <div className="grid gap-1.5">
-      <Typography as="h1" variant="pageTitle" className="sr-only">
-       {t("title")}
-      </Typography>
       <div className="flex flex-wrap items-center gap-2">
        <div className="relative min-w-40 flex-1">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-muted" />
@@ -183,12 +166,8 @@ export function VocabularyStoreWorkspace({
        </Card>
       )}
      </div>
-    </TabsContent>
+    </div>
    )}
-
-   <TabsContent value="lookup" className="min-h-0 overflow-y-auto scrollbar-soft">
-    {tab === "lookup" ? lookup : null}
-   </TabsContent>
-  </Tabs>
+  </div>
  );
 }

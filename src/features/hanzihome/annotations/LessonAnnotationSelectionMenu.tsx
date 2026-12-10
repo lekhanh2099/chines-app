@@ -1,6 +1,6 @@
 "use client";
 
-import { Highlighter, Languages, StickyNote } from "lucide-react";
+import { Highlighter, StickyNote } from "lucide-react";
 
 import {
  BasePopover as Popover,
@@ -15,14 +15,12 @@ export function LessonAnnotationSelectionMenu({
  open,
  anchor,
  onClose,
- onLookup,
  onHighlight,
  onNote,
 }: {
  open: boolean;
  anchor: ReturnType<typeof useLessonAnnotationSelection>["selectionAnchor"];
  onClose: () => void;
- onLookup: () => void;
  onHighlight: () => Promise<void>;
  onNote: () => void;
 }) {
@@ -37,11 +35,7 @@ export function LessonAnnotationSelectionMenu({
      collisionPadding={8}
      positionMethod="fixed"
     >
-     <BasePopoverPopup variant="actions" initialFocus={false} finalFocus={false} data-no-inspector>
-      <Button size="sm" variant="ghost" onClick={onLookup}>
-       <Languages />
-       Tra từ
-      </Button>
+     <BasePopoverPopup variant="actions" initialFocus={false} finalFocus={false}>
       <Button size="sm" variant="ghost" onClick={onHighlight}>
        <Highlighter />
        Highlight

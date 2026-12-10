@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, Info, Play, Trash2, X } from "lucide-react";
+import { ChevronLeft, Play, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -14,7 +14,6 @@ export function ReaderSelectionMoreActions({
  onModeChange,
  onClear,
  onRemoveAnnotation,
- onLookup,
  onPlayFromHere,
 }: ReaderSelectionPopoverContentProps) {
  const t = useTranslations("Reader.study.chrome.selection");
@@ -62,17 +61,6 @@ export function ReaderSelectionMoreActions({
       {t("playFromHere")}
      </Button>
     ) : null}
-
-    <Button
-     type="button"
-     size="compact"
-     variant="ghost"
-     align="start"
-     onClick={() => onLookup(selection)}
-    >
-     <Info className="size-3.5" />
-     {t("understand")}
-    </Button>
 
     {openedAnnotation ? (
      <Button

@@ -19,7 +19,6 @@ import { businessChinesePronunciationAnalyses } from "@/features/hanzihome/compo
 import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
 import { DailyReadingNoteCard } from "@/features/daily-reading/components/DailyReadingNoteCard";
 import { useMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
-import { useVocabInspector } from "@/features/dictionary/hooks/useVocabInspector";
 import { useReaderSessionPronunciation } from "@/features/reading/hooks/useReaderSessionPronunciation";
 import { DailyReadingLearningSupportPanel } from "@/features/daily-reading/components/DailyReadingLearningSupportPanel";
 import { DailyReadingReaderTab } from "@/features/daily-reading/components/DailyReadingReaderTab";
@@ -86,14 +85,13 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
  const library = useDailyReadingLibrary();
  const learningState = useLearningState();
  const speech = useMandarinReaderSpeechService();
- const { openInspector } = useVocabInspector();
  const displayMode =
   learningState.state.settings.lessonTextDisplayMode ?? DEFAULT_LESSON_DISPLAY_MODE;
  const reading = findDailyReading(library.items, id);
  const [tab, setTab] = useState<DailyReadingTab>("reader");
  const tabs = reading === null ? fallbackTabs : availableTabs(reading);
  const tabItems = tabs.map((key) => ({ key, label: t(tabLabelKey(key)) }));
- const tabCapacity = useWorkspaceTabCapacity();
+ const tabCapacity = useWorkspaceTabCapacity({ hasInlineToolbar: tab === "reader" });
  const translation =
   reading?.enrichment.translation.status === "ready" ? reading.enrichment.translation.data : null;
  const translationRun = library.enrichmentRuns.find(
@@ -247,7 +245,6 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
      speech={speech}
      annotations={annotationsQuery.data}
      selection={selection}
-     openInspector={openInspector}
      readerTabActive={effectiveTab === "reader"}
      renderLayout={({ content, toolbar }) => (
       <Tabs

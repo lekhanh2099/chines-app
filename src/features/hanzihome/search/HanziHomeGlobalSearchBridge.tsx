@@ -7,7 +7,6 @@ import { useSelector } from "@tanstack/react-store";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { useVocabInspector } from "@/features/dictionary/hooks/useVocabInspector";
 import { useHanziHomeCatalogData } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
 import { useHanziHomeCourseLessons } from "@/features/hanzihome/hooks/useHanziHomeCourseLessons";
 import { GlobalSearchDialog } from "@/features/hanzihome/search/GlobalSearchDialog";
@@ -18,7 +17,6 @@ import {
 import type { HanziHomeSearchResultItem } from "@/features/hanzihome/search/types";
 import { findLessonByRouteParam } from "@/features/hanzihome/utils/lesson-route";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { containsChinese } from "@/lib/text/chinese-utils";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { globalSearchStore } from "@/stores/search/global-search-store";
 
@@ -31,7 +29,6 @@ export function HanziHomeGlobalSearchBridge() {
  const open = useSelector(globalSearchStore, (state) => state.open);
  const query = useSelector(globalSearchStore, (state) => state.query);
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
- const { openInspector } = useVocabInspector();
  const isLessonWorkspace =
   pathname === "/hanzihome" &&
   (searchParams.has("courseId") ||
@@ -66,14 +63,6 @@ export function HanziHomeGlobalSearchBridge() {
   globalSearchStore.actions.clearQuery();
  };
 
- const handleDirectLookup = (value: string) => {
-  const trimmed = value.trim();
-  if (!containsChinese(trimmed)) return;
-
-  openInspector(trimmed);
-  closeAndClear();
- };
-
  const handleOpenSearchResult = (item: HanziHomeSearchResultItem) => {
   if (focusModeEnabled && item.lessonId && item.lessonId !== selectedLesson?.id) {
    toast.warning(tHeader("focusModeLessonBlocked"));
@@ -106,7 +95,6 @@ export function HanziHomeGlobalSearchBridge() {
    onOpenChange={globalSearchStore.actions.setOpen}
    onQueryChange={globalSearchStore.actions.setQuery}
    onOpenResult={handleOpenSearchResult}
-   onDirectLookup={handleDirectLookup}
   />
  );
 }

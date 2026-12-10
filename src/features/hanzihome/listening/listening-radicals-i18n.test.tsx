@@ -49,22 +49,6 @@ const cases = [
   script: "Script đáp án",
   question: "Câu 1",
  },
- {
-  locale: "en",
-  filter: "Filter by stroke count",
-  details: "Core meaning",
-  exercise: "Choose answer",
-  script: "Answer transcript",
-  question: "Question 1",
- },
- {
-  locale: "zh-CN",
-  filter: "按笔画筛选",
-  details: "核心含义",
-  exercise: "选择答案",
-  script: "答案原文",
-  question: "第 1 题",
- },
 ] satisfies ReadonlyArray<{
  locale: AppLocale;
  filter: string;

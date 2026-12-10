@@ -71,9 +71,6 @@ vi.mock("@/features/reader/components/Reader", async (importOriginal) => {
  };
 });
 
-vi.mock("@/features/dictionary/hooks/useVocabInspector", () => ({
- useVocabInspector: () => ({ openInspector: vi.fn() }),
-}));
 const toggleBookmarkMock = vi.fn();
 const mockBookmarkedLessonIds: string[] = [];
 let mockIsLoading = false;

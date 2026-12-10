@@ -18,9 +18,6 @@ vi.mock("@/components/layout/runtime/PwaServiceWorkerRetirement", () => ({
 vi.mock("@/components/layout/theme/ThemeProvider", () => ({ ThemeProvider: vi.fn() }));
 vi.mock("@/components/providers/QueryProvider", () => ({ QueryProvider: vi.fn() }));
 vi.mock("@/components/ui/overlays/tooltip", () => ({ TooltipProvider: vi.fn() }));
-vi.mock("@/features/dictionary/components/VocabInspectorProvider", () => ({
- VocabInspectorProvider: vi.fn(),
-}));
 vi.mock("@/features/hanzihome/components/layout/AutoSyncReconnectBridge", () => ({
  AutoSyncReconnectBridge: vi.fn(),
 }));

@@ -111,24 +111,14 @@ describe("LoginPage session admission", () => {
  });
 });
 
-it.each(appLocales)(
- "%s offers only a return to Vietnamese on login when needed",
- async (locale) => {
-  const messages = await loadAppMessages(locale);
-  const markup = renderToStaticMarkup(
-   <NextIntlClientProvider locale={locale} messages={messages}>
-    <LoginPage />
-   </NextIntlClientProvider>,
-  );
+it.each(appLocales)("%s renders login without a language switcher", async (locale) => {
+ const messages = await loadAppMessages(locale);
+ const markup = renderToStaticMarkup(
+  <NextIntlClientProvider locale={locale} messages={messages}>
+   <LoginPage />
+  </NextIntlClientProvider>,
+ );
 
-  const languageButtonText = `>${messages.Common.locales.vi}</button>`;
-  if (locale === defaultAppLocale) {
-   expect(markup).not.toContain(languageButtonText);
-  } else {
-   expect(markup).toContain(languageButtonText);
-  }
-  expect(markup).not.toContain(`>${messages.Common.locales.en}</button>`);
-  expect(markup).not.toContain(`>${messages.Common.locales["zh-CN"]}</button>`);
-  expect(markup).not.toContain('role="combobox"');
- },
-);
+ expect(markup).not.toContain(`>${messages.Common.locales.vi}</button>`);
+ expect(markup).not.toContain('role="combobox"');
+});

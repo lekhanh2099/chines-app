@@ -4,7 +4,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
-import { useVocabInspector } from "@/features/dictionary/hooks/useVocabInspector";
 import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
 import {
@@ -58,7 +57,6 @@ export function useReaderSelectionActions({
 }) {
  const queryClient = useQueryClient();
  const tts = useSharedMandarinTts();
- const { openInspector } = useVocabInspector();
  const { userId } = useClientSession();
  const [selection, setSelection] = useState<ReaderSurfaceSelection | null>(null);
  const [mode, setMode] = useState<ReaderSelectionMode>("quick");
@@ -175,10 +173,6 @@ export function useReaderSelectionActions({
    .catch((annotationError: Error) => setSaveError(annotationError.message))
    .finally(() => setSaving(false));
  };
- const lookup = (current: ReaderSurfaceSelection) => {
-  openInspector(current.text, { anchorRect: current.rect });
-  clear();
- };
  const listen = (current: ReaderSurfaceSelection) => {
   stop();
   tts.speakSequence([current.text]);
@@ -208,7 +202,6 @@ export function useReaderSelectionActions({
      onClear={clear}
      onSaveAnnotation={saveAnnotation}
      onRemoveAnnotation={removeAnnotation}
-     onLookup={lookup}
      onListen={listen}
      onPlayFromHere={playFromHere}
     />
