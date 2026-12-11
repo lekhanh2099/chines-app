@@ -4443,6 +4443,42 @@ describe("HanziHome contextual pronunciation", () => {
   expect(formatContextualReadingPinyin(analysis)).toBe(pinyin);
  });
 
+ it.each([
+  ["他昨天没睡好觉。", "tā zuótiān méi shuì hǎo jiào。"],
+  ["我请了三天假。", "wǒ qǐng le sāntiān jià。"],
+  ["他去理了个发。", "tā qù lǐ le gè fà。"],
+  ["觉得很好。", "juéde hěn hǎo。"],
+ ])("keeps the word reading on a split separable verb: %s", (text, pinyin) => {
+  expect(formatContextualReadingPinyin(analyzeContextualPronunciation({ text }))).toBe(pinyin);
+ });
+
+ it.each([
+  ["黄瓜还带着刺儿", ["黄瓜", "还带", "着", "刺儿"], "huángguā háidài zhe cìr"],
+  [
+   "卖菜的是个郊区农民",
+   ["卖", "菜", "的", "是", "个", "郊区", "农民"],
+   "mài cài de shì gè jiāoqū nóngmín",
+  ],
+  [
+   "谁也不知道他想买什么菜",
+   ["谁", "也", "不", "知道", "他", "想", "买", "什么", "菜"],
+   "shuí yě bù zhīdào tā xiǎng mǎi shénme cài",
+  ],
+  [
+   "老人对这些似乎是都不感兴趣",
+   ["老人", "对", "这些", "似乎", "是", "都", "不感兴趣"],
+   "lǎorén duì zhèxiē sìhū shì dōu bùgǎnxìngqù",
+  ],
+  ["自己种的", ["自己", "种", "的"], "zìjǐ zhòng de"],
+ ])(
+  "groups rhotic 儿 with its syllable and splits fused function words: %s",
+  (text, units, pinyin) => {
+   const analysis = analyzeContextualPronunciation({ text });
+   expect(getContextualReadingUnits(analysis).map((unit) => unit.text)).toEqual(units);
+   expect(formatContextualReadingPinyin(analysis)).toBe(pinyin);
+  },
+ );
+
  it("keeps textbook compound words together when ICU splits their characters", () => {
   const analysis = analyzeContextualPronunciation({ text: "下班骑自行车回家，冰激凌" });
   const units = getContextualReadingUnits(analysis);

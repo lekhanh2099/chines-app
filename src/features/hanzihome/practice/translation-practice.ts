@@ -21,7 +21,10 @@ import {
  formatContextualReadingPinyin,
 } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
 import { calculateChineseAccuracy, calculateTranslationSimilarity } from "./text-comparison";
-import { extractTextbookDictationSections } from "./textbook-dictation-texts";
+import {
+ type DictationAudioClip,
+ extractTextbookDictationSections,
+} from "./textbook-dictation-texts";
 
 const lessonPracticeReadingTextSchema = ReadingTextItemSchema.pick({
  id: true,
@@ -404,7 +407,7 @@ export function translationSegmentsFromLesson(sourceLesson: HanyuLesson | undefi
 export type DictationSource = {
  id: string;
  label: string;
- entries: Array<{ id: string; zh: string; pinyin: string; vi: string }>;
+ entries: Array<{ id: string; zh: string; pinyin: string; vi: string; audio?: DictationAudioClip }>;
 };
 
 export function dictationSourcesFromLesson(

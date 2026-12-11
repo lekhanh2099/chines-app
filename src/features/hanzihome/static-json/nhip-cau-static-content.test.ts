@@ -310,9 +310,10 @@ describe("Nhịp cầu static content", () => {
  it("locks the reconciled source sections and excludes only export chatter and progress", () => {
   expect(
    lessons.map((lesson) => {
-    const sections = lesson.sections.map((section) => ({
+    // Recording metadata is locked by the dictation audio tests; this hash locks the text.
+    const sections = lesson.sections.map(({ audio: _audio, ...section }) => ({
      ...section,
-     blocks: section.blocks.map((block) =>
+     blocks: section.blocks.map(({ sentenceAudioCues: _cues, ...block }) =>
       block.id === `${lesson.id}-workbook-vocab`
        ? {
           ...block,

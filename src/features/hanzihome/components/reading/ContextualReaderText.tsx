@@ -13,6 +13,7 @@ import { useLessonAnnotationContext } from "@/features/hanzihome/annotations/Les
 import type { ProgressiveStudyText } from "@/features/hanzihome/components/lesson-overview/ProgressiveStudyText";
 import type { ReaderAnnotationRow } from "@/features/reading/model/reading-annotation.schemas";
 import {
+ indexSeparableVerbs,
  renderLearnerGrapheme,
  renderLearnerReadingUnit,
  useLearnerPinyinPeek,
@@ -87,6 +88,14 @@ export function ContextualReaderText({
   () => [...readerGraphemeSegmenter.segment(analysis.normalizedText)],
   [analysis.normalizedText],
  );
+ const separableVerbByStart = useMemo(
+  // Inline word headings stay plain; separable verbs are marked in running text.
+  () =>
+   inline || !displayMode.showSeparableVerbs
+    ? undefined
+    : indexSeparableVerbs(analysis.normalizedText),
+  [analysis.normalizedText, displayMode.showSeparableVerbs, inline],
+ );
  const emphasis = useMemo(() => {
   const ranges = new Set<number>();
   if (!keyword) return ranges;
@@ -118,6 +127,7 @@ export function ContextualReaderText({
   rubyPinyin: !inline && resolvedPinyinPresentation !== "paragraph" && showPinyin,
   pinyinVisible: showPinyin,
   pinyinPeek,
+  separableVerbByStart,
   pinyinInspectable: Boolean(onGlyphInspect),
   onInspectPinyin: (glyph, element) => onGlyphInspect?.(glyph, element.getBoundingClientRect()),
   labels: t,

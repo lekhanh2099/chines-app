@@ -12,6 +12,7 @@ import type { ResolvedLessonTextAnnotation } from "@/features/hanzihome/annotati
 import { loadAppMessages } from "@/i18n/messages";
 import type { AppLocale } from "@/i18n/config";
 import type { ReaderAnnotationRow } from "@/features/reading/model/reading-annotation.schemas";
+import { TooltipProvider } from "@/components/ui/overlays/tooltip";
 import { ProgressiveStudyText } from "@/features/hanzihome/components/lesson-overview/ProgressiveStudyText";
 
 afterEach(() => vi.restoreAllMocks());
@@ -19,7 +20,7 @@ afterEach(() => vi.restoreAllMocks());
 function renderReaderText(element: ReactNode) {
  return renderToStaticMarkup(
   <NextIntlClientProvider locale="vi" messages={{ Reader: { document: readerDocumentMessages } }}>
-   {element}
+   <TooltipProvider>{element}</TooltipProvider>
   </NextIntlClientProvider>,
  );
 }
@@ -317,6 +318,23 @@ describe("ContextualReaderText", () => {
   expect(markup).toContain('aria-label="Đọc từ chữ 伤"');
   expect(markup).toContain('aria-label="Kiểm tra pinyin chữ 心"');
   expect(markup.match(/<ruby class="whitespace-nowrap"/g)).toHaveLength(4);
+ });
+
+ it("marks both parts of joined and split separable verbs", () => {
+  const markup = renderReaderText(
+   <ContextualReaderText
+    analysis={analyzeContextualPronunciation({ text: "他们见了面就聊天。" })}
+    displayMode={{ ...DEFAULT_LESSON_DISPLAY_MODE, autoDetectPinyin: true }}
+    onGlyphInspect={() => undefined}
+   />,
+  );
+
+  // 见…面 split by 了 (offsets 2–5) and joined 聊天 (offsets 6–8).
+  expect(markup.match(/data-separable-verb="2:5"/g)).toHaveLength(2);
+  expect(markup.match(/data-separable-verb="6:8"/g)).toHaveLength(2);
+  expect(markup).toMatch(/>liáo<\/span>.*> tiān<\/span>/u);
+  expect(markup.match(/text-info-text/g)).toHaveLength(4);
+  expect(markup).not.toMatch(/data-separable-verb="[^"]*"[^>]*>了</u);
  });
 
  it("uses grouped pinyin when auto detection renders the paragraph presentation", () => {

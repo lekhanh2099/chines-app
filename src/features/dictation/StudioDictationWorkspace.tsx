@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 
 import { useSearchParams } from "next/navigation";
@@ -26,7 +27,6 @@ import {
  recentSourceResumeSearch,
  recentSourceStoragePrefix,
 } from "./studio-dictation-source-utils";
-import { useDictationPlayback } from "./useDictationPlayback";
 import {
  useStudioDictationPracticeFlow,
  useStudioDictationRecentSource,
@@ -88,20 +88,10 @@ export function StudioDictationWorkspace({
   t,
  });
  const { currentReaderResource, selectedSection, selectedClip, sourceEntries } = source;
- const playback = useDictationPlayback({
-  entries: sourceEntries,
-  enabled: practiceStarted && ownerReady,
-  playWholePassage: playbackMode === "passage",
-  loadVoices: tts.loadVoices,
-  stop: tts.stop,
-  speakSequence: tts.speakSequence,
-  pause: tts.pause,
-  resume: tts.resume,
-  isLoading: tts.isLoading,
-  isPaused: tts.isPaused,
-  isSpeaking: tts.isSpeaking,
- });
- const { resetPlayback } = playback;
+ const { loadVoices, stop: resetPlayback } = tts;
+ useEffect(() => {
+  void loadVoices();
+ }, [loadVoices]);
  const resetPracticeFlow = () => {
   resetPlayback();
   flow.setScriptMode("hidden");
@@ -251,8 +241,6 @@ export function StudioDictationWorkspace({
     <StudioDictationPracticeView
      source={source}
      flow={flow}
-     playback={playback}
-     tts={tts}
      titleZh={titleZh}
      titleVi={titleVi}
      playbackModeLabel={playbackModeLabel}

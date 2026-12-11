@@ -49,6 +49,7 @@ const lessonTextDisplayModeSchema = z.object({
  autoDetectPinyin: z.boolean().optional().default(false),
  showMeaning: z.boolean(),
  showAnswers: z.boolean(),
+ showSeparableVerbs: z.boolean().optional().default(true),
  hanziFont: hanziReaderFontSchema,
  hanziSize: hanziReaderSizeSchema,
  revealMode: lessonTextRevealModeSchema.optional().default("always"),

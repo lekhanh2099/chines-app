@@ -5,6 +5,7 @@ import {
 } from "@/features/hanzihome/practice/dictation-comparison";
 import type { ListeningTranscriptEntry } from "@/features/hanzihome/listening/listening.view-model";
 import type { HanziHomeLesson } from "@/features/hanzihome/types";
+import type { LessonDictationEntry } from "@/features/hanzihome/practice/lesson-dictation/lesson-dictation-model";
 import type { DictationAttempt } from "./dictation-session";
 import type { PracticeAttemptPayload } from "@/features/hanzihome/practice/practice-attempt-api";
 import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
@@ -35,6 +36,16 @@ export function dictationEntryText(entry: ListeningTranscriptEntry) {
 export function dictationEntryPinyin(entry: ListeningTranscriptEntry) {
  const lines = entry.transcript.lines.map((line) => line.pinyin.trim()).filter(Boolean);
  return lines.length > 0 ? lines.join("\n") : entry.transcript.full.pinyin;
+}
+
+/** A transcript entry as an entry of the dictation practice surface (spoken through TTS). */
+export function practiceEntryFromTranscript(entry: ListeningTranscriptEntry): LessonDictationEntry {
+ return {
+  id: entry.id,
+  zh: dictationEntryText(entry),
+  pinyin: dictationEntryPinyin(entry),
+  vi: dictationEntryMeaning(entry),
+ };
 }
 
 export function dictationEntryMeaning(entry: ListeningTranscriptEntry) {

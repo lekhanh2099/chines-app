@@ -84,12 +84,13 @@ describe("HanziHomeReadingSettingsTrigger", () => {
   expect(markup).toContain("xl:hidden");
   expect(markup).toContain('aria-haspopup="dialog"');
   expect(markup).toContain("Phông chữ");
-  expect(markup).toContain("Khải thư · 楷体");
+  expect(markup).toContain('aria-label="Phông chữ"');
+  expect(markup).toContain('aria-label="Cỡ chữ"');
   expect(markup).toContain("Cỡ chữ");
   expect(markup).toContain("Cách mở nội dung");
   expect(markup).toContain("Hiển thị");
   expect(markup).toContain("Tự nhận diện pinyin");
-  expect(markup).toContain("Ưu tiên pinyin có sẵn nếu căn được");
+  expect(markup).toContain("Từ ly hợp");
   expect(markup).not.toContain("Reader.study.chrome.tools.autoPinyin");
   expect(markup).toContain("Mở cài đặt đọc đầy đủ");
   expect(markup).toContain("hidden xl:block");

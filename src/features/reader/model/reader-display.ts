@@ -15,6 +15,7 @@ export const readerRevealModeSchema = z.enum(["always", "tap"]);
 const readerDisplaySchema = z.strictObject({
  showPinyin: z.boolean(),
  showMeaning: z.boolean(),
+ showSeparableVerbs: z.boolean(),
  hanziFont: readerFontSchema,
  hanziSize: readerSizeSchema,
  revealMode: readerRevealModeSchema,
@@ -27,6 +28,7 @@ export type ReaderDisplayAdapter = {
 export const defaultReaderDisplay: ReaderDisplay = {
  showPinyin: true,
  showMeaning: true,
+ showSeparableVerbs: true,
  hanziFont: "kaiti",
  hanziSize: "lg",
  revealMode: "always",

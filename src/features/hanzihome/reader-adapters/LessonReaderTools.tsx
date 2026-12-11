@@ -58,6 +58,7 @@ import {
 } from "@/components/ui/overlays/dialog";
 import { HanziHomeReadingQuickSettingsMenu } from "@/features/hanzihome/HanziHomeReadingSettingsSection";
 import { ReadingSettingsTouchControls } from "@/features/hanzihome/components/reading/ReadingSettingsTouchControls";
+import { SeparableVerbLegendHint } from "@/features/hanzihome/components/reading/SeparableVerbLegendHint";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 import {
@@ -246,9 +247,12 @@ export function LessonReaderHeaderSettings({
        key={option.key}
        className="flex min-h-10 min-w-0 items-center justify-between gap-2 px-2 [@media(pointer:coarse)]:min-h-11"
       >
-       <Typography as="span" variant="bodySmall">
-        {option.label}
-       </Typography>
+       <span className="flex min-w-0 items-center gap-1">
+        <Typography as="span" variant="bodySmall">
+         {option.label}
+        </Typography>
+        {option.key === "showSeparableVerbs" ? <SeparableVerbLegendHint /> : null}
+       </span>
        <Switch
         checked={displayMode[option.key]}
         aria-label={option.label}

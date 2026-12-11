@@ -5,6 +5,10 @@ import { useEffect } from "react";
 type ListeningHotkeyHandlers = {
  enabled?: boolean;
  onConfirm?: () => void;
+ onSeekBack?: () => void;
+ onSeekForward?: () => void;
+ onRateUp?: () => void;
+ onRateDown?: () => void;
  onNext: () => void;
  onPlayToggle: () => void;
  onPrevious: () => void;
@@ -15,6 +19,10 @@ type ListeningHotkeyHandlers = {
 
 type ListeningHotkeyHandlerValues = {
  onConfirm: (() => void) | undefined;
+ onSeekBack?: () => void;
+ onSeekForward?: () => void;
+ onRateUp?: () => void;
+ onRateDown?: () => void;
  onNext: () => void;
  onPlayToggle: () => void;
  onPrevious: () => void;
@@ -31,6 +39,10 @@ export function createListeningHotkeyHandlers({
  onRepeat,
  onStop,
  onToggleLoop,
+ onSeekBack,
+ onSeekForward,
+ onRateUp,
+ onRateDown,
 }: ListeningHotkeyHandlerValues): ListeningHotkeyHandlers {
  return {
   onNext,
@@ -38,6 +50,10 @@ export function createListeningHotkeyHandlers({
   onPrevious,
   onRepeat,
   ...(onConfirm === undefined ? {} : { onConfirm }),
+  ...(onSeekBack === undefined ? {} : { onSeekBack }),
+  ...(onSeekForward === undefined ? {} : { onSeekForward }),
+  ...(onRateUp === undefined ? {} : { onRateUp }),
+  ...(onRateDown === undefined ? {} : { onRateDown }),
   ...(onStop === undefined ? {} : { onStop }),
   ...(onToggleLoop === undefined ? {} : { onToggleLoop }),
  };
@@ -51,6 +67,10 @@ export enum ListeningShortcutAction {
  Repeat = "repeat",
  Stop = "stop",
  ToggleLoop = "toggle-loop",
+ SeekBack = "seek-back",
+ SeekForward = "seek-forward",
+ RateUp = "rate-up",
+ RateDown = "rate-down",
 }
 
 type ListeningShortcutEvent = Pick<
@@ -127,6 +147,14 @@ export function resolveListeningShortcut(
  if ((modifier || event.altKey) && (event.code === "Space" || event.key === " ")) {
   return ListeningShortcutAction.PlayToggle;
  }
+ // Option/Alt combinations work like a video player and never reach the IME.
+ if (event.altKey && !modifier) {
+  if (event.key === "ArrowLeft") return ListeningShortcutAction.SeekBack;
+  if (event.key === "ArrowRight") return ListeningShortcutAction.SeekForward;
+  if (event.key === "ArrowUp") return ListeningShortcutAction.RateUp;
+  if (event.key === "ArrowDown") return ListeningShortcutAction.RateDown;
+  if (event.code === "KeyL") return ListeningShortcutAction.ToggleLoop;
+ }
  if (event.key === "Escape") return ListeningShortcutAction.Stop;
 
  // While editing in an input/textarea, all plain keys (including numbers 1-6, Space, letters)
@@ -174,6 +202,22 @@ export function runListeningShortcutAction(
    if (handlers.onToggleLoop === undefined) return false;
    handlers.onToggleLoop();
    return true;
+  case ListeningShortcutAction.SeekBack:
+   if (handlers.onSeekBack === undefined) return false;
+   handlers.onSeekBack();
+   return true;
+  case ListeningShortcutAction.SeekForward:
+   if (handlers.onSeekForward === undefined) return false;
+   handlers.onSeekForward();
+   return true;
+  case ListeningShortcutAction.RateUp:
+   if (handlers.onRateUp === undefined) return false;
+   handlers.onRateUp();
+   return true;
+  case ListeningShortcutAction.RateDown:
+   if (handlers.onRateDown === undefined) return false;
+   handlers.onRateDown();
+   return true;
  }
 }
 
@@ -186,6 +230,10 @@ export function useListeningHotkeys({
  onRepeat,
  onStop,
  onToggleLoop,
+ onSeekBack,
+ onSeekForward,
+ onRateUp,
+ onRateDown,
 }: ListeningHotkeyHandlers): void {
  useEffect(() => {
   if (!enabled) return;
@@ -216,6 +264,10 @@ export function useListeningHotkeys({
      onRepeat,
      onStop,
      onToggleLoop,
+     onSeekBack,
+     onSeekForward,
+     onRateUp,
+     onRateDown,
     }),
    );
    if (!handled) return;
@@ -240,5 +292,18 @@ export function useListeningHotkeys({
    document.removeEventListener("keydown", handleKeyDown, true);
    document.removeEventListener("keyup", handleKeyUp, true);
   };
- }, [enabled, onConfirm, onNext, onPlayToggle, onPrevious, onRepeat, onStop, onToggleLoop]);
+ }, [
+  enabled,
+  onConfirm,
+  onNext,
+  onPlayToggle,
+  onPrevious,
+  onRepeat,
+  onStop,
+  onToggleLoop,
+  onSeekBack,
+  onSeekForward,
+  onRateUp,
+  onRateDown,
+ ]);
 }

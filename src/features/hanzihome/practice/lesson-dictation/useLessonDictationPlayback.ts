@@ -1,0 +1,319 @@
+"use client";
+
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+
+import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
+import {
+ LessonDictationMode,
+ PASSAGE_SEEK_SECONDS,
+ SENTENCE_SEEK_SECONDS,
+ passageAudioSpan,
+ passageEntryIndexAt,
+ stepPlaybackRate,
+ type LessonDictationEntry,
+} from "./lesson-dictation-model";
+
+const LOOP_GAP_MS = 450;
+
+/**
+ * Plays lesson dictation sentences from the textbook recording when the entry has
+ * one, and through the shared Mandarin TTS otherwise. Sentence mode plays one
+ * sentence span; passage mode plays the section from the active sentence on and
+ * reports the sentence being heard.
+ */
+export function useLessonDictationPlayback({
+ entries,
+ activeIndex,
+ mode,
+ onActiveIndexChange,
+}: {
+ entries: readonly LessonDictationEntry[];
+ activeIndex: number;
+ mode: LessonDictationMode;
+ onActiveIndexChange: (index: number) => void;
+}) {
+ const tts = useSharedMandarinTts();
+ const audioRef = useRef<HTMLAudioElement>(null);
+ const frameRef = useRef(0);
+ const loopTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+ const clipIndexRef = useRef(-1);
+ const passageIndexRef = useRef(0);
+ const ttsRunRef = useRef(0);
+ const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+ const [isAudioLoading, setIsAudioLoading] = useState(false);
+ const [currentSec, setCurrentSec] = useState(0);
+ const [loop, setLoop] = useState(false);
+ const [pauseAfterSentence, setPauseAfterSentence] = useState(false);
+ const [rate, setRate] = useState(tts.rate);
+
+ const passageSpan = passageAudioSpan(entries);
+ const activeEntry = entries[activeIndex];
+ const usesRecording =
+  mode === LessonDictationMode.Passage ? passageSpan !== null : activeEntry?.audio !== undefined;
+
+ const clearLoopTimer = () => {
+  if (loopTimerRef.current !== undefined) {
+   clearTimeout(loopTimerRef.current);
+   loopTimerRef.current = undefined;
+  }
+ };
+
+ const ensureAudio = (src: string): HTMLAudioElement => {
+  const existing = audioRef.current;
+  if (existing && existing.getAttribute("src") === src) return existing;
+  existing?.pause();
+  const element = existing ?? new Audio();
+  element.preload = "auto";
+  element.src = src;
+  audioRef.current = element;
+  return element;
+ };
+
+ const stopFrameLoop = () => {
+  if (frameRef.current !== 0) cancelAnimationFrame(frameRef.current);
+  frameRef.current = 0;
+ };
+
+ const pauseAudio = () => {
+  stopFrameLoop();
+  audioRef.current?.pause();
+  setIsAudioPlaying(false);
+ };
+
+ const stop = () => {
+  clearLoopTimer();
+  ttsRunRef.current += 1;
+  pauseAudio();
+  tts.stop();
+ };
+
+ // Runs once per animation frame while the recording plays; refreshed after every render.
+ const frameHandlerRef = useRef<() => void>(() => {});
+ const scheduleFrame = () => {
+  frameRef.current = requestAnimationFrame(() => frameHandlerRef.current());
+ };
+ const handleFrame = () => {
+  const element = audioRef.current;
+  if (!element) return;
+  const time = element.currentTime;
+  setCurrentSec(time);
+
+  if (mode === LessonDictationMode.Sentence) {
+   const clip = entries[clipIndexRef.current]?.audio;
+   if (clip && time >= clip.endSec) {
+    pauseAudio();
+    element.currentTime = clip.endSec;
+    if (loop) {
+     const index = clipIndexRef.current;
+     loopTimerRef.current = setTimeout(() => playClip(index), LOOP_GAP_MS);
+    }
+    return;
+   }
+  } else if (passageSpan) {
+   const heard = entries[passageIndexRef.current]?.audio;
+   if (time >= passageSpan.endSec) {
+    pauseAudio();
+    return;
+   }
+   if (heard && time >= heard.endSec) {
+    const next = passageIndexRef.current + 1;
+    const nextClip = entries[next]?.audio;
+    if (pauseAfterSentence && nextClip) {
+     pauseAudio();
+     element.currentTime = nextClip.startSec;
+     setCurrentSec(nextClip.startSec);
+    }
+    if (nextClip) {
+     passageIndexRef.current = next;
+     onActiveIndexChange(next);
+    }
+    if (pauseAfterSentence) return;
+   }
+  }
+  scheduleFrame();
+ };
+ useEffect(() => {
+  frameHandlerRef.current = handleFrame;
+ });
+
+ const startAudio = (element: HTMLAudioElement, fromSec: number) => {
+  clearLoopTimer();
+  ttsRunRef.current += 1;
+  tts.stop();
+  stopFrameLoop();
+  element.playbackRate = rate;
+  element.currentTime = fromSec;
+  setCurrentSec(fromSec);
+  setIsAudioLoading(true);
+  void element
+   .play()
+   .then(() => {
+    setIsAudioLoading(false);
+    setIsAudioPlaying(true);
+    scheduleFrame();
+   })
+   .catch(() => {
+    setIsAudioLoading(false);
+    setIsAudioPlaying(false);
+   });
+ };
+
+ const resumeAudio = (element: HTMLAudioElement) => {
+  startAudio(element, element.currentTime);
+ };
+
+ const speakEntry = (index: number) => {
+  const entry = entries[index];
+  if (!entry) return;
+  pauseAudio();
+  clearLoopTimer();
+  const run = ttsRunRef.current + 1;
+  ttsRunRef.current = run;
+  tts.speakSequence([entry.zh], () => {
+   if (ttsRunRef.current !== run) return;
+   if (mode === LessonDictationMode.Sentence) {
+    if (loop) loopTimerRef.current = setTimeout(() => speakEntry(index), LOOP_GAP_MS);
+    return;
+   }
+   const next = index + 1;
+   if (next >= entries.length) return;
+   onActiveIndexChange(next);
+   if (!pauseAfterSentence) speakEntry(next);
+  });
+ };
+
+ function playClip(index: number) {
+  const clip = entries[index]?.audio;
+  if (!clip) {
+   speakEntry(index);
+   return;
+  }
+  clipIndexRef.current = index;
+  startAudio(ensureAudio(clip.src), clip.startSec);
+ }
+
+ /** Plays the entry at `index` from its beginning (sentence) or from there on (passage). */
+ const playEntry = (index: number) => {
+  if (mode === LessonDictationMode.Sentence || !passageSpan) {
+   if (mode === LessonDictationMode.Passage) speakEntry(index);
+   else playClip(index);
+   return;
+  }
+  const clip = entries[index]?.audio;
+  if (!clip) return;
+  passageIndexRef.current = index;
+  startAudio(ensureAudio(passageSpan.src), clip.startSec);
+ };
+
+ const togglePlayback = () => {
+  if (!usesRecording) {
+   if (tts.isLoading) return;
+   if (tts.isPaused) tts.resume();
+   else if (tts.isSpeaking) tts.pause();
+   else speakEntry(activeIndex);
+   return;
+  }
+  const element = audioRef.current;
+  if (isAudioPlaying) {
+   clearLoopTimer();
+   pauseAudio();
+   return;
+  }
+  if (mode === LessonDictationMode.Sentence) {
+   const clip = activeEntry?.audio;
+   if (
+    element &&
+    clip &&
+    clipIndexRef.current === activeIndex &&
+    element.currentTime >= clip.startSec &&
+    element.currentTime < clip.endSec - 0.05
+   ) {
+    resumeAudio(element);
+    return;
+   }
+   playClip(activeIndex);
+   return;
+  }
+  const clip = activeEntry?.audio;
+  if (element && clip && passageIndexRef.current === activeIndex) {
+   resumeAudio(element);
+   return;
+  }
+  playEntry(activeIndex);
+ };
+
+ const seek = (deltaSec: number) => {
+  const element = audioRef.current;
+  if (!usesRecording || !element) return;
+  const bounds = mode === LessonDictationMode.Sentence ? activeEntry?.audio : passageSpan;
+  if (!bounds) return;
+  const next = Math.min(
+   bounds.endSec - 0.05,
+   Math.max(bounds.startSec, element.currentTime + deltaSec),
+  );
+  element.currentTime = next;
+  setCurrentSec(next);
+  if (mode === LessonDictationMode.Passage) {
+   const index = passageEntryIndexAt(entries, next);
+   passageIndexRef.current = index;
+   if (index !== activeIndex) onActiveIndexChange(index);
+  }
+ };
+
+ const seekBack = () =>
+  seek(mode === LessonDictationMode.Sentence ? -SENTENCE_SEEK_SECONDS : -PASSAGE_SEEK_SECONDS);
+ const seekForward = () =>
+  seek(mode === LessonDictationMode.Sentence ? SENTENCE_SEEK_SECONDS : PASSAGE_SEEK_SECONDS);
+
+ const changeRate = (next: number) => {
+  setRate(next);
+  if (audioRef.current) audioRef.current.playbackRate = next;
+  tts.setRate(next);
+ };
+
+ /** Steps the rate up for a positive `direction`, down for a negative one. */
+ const stepRate = (direction: number) => changeRate(stepPlaybackRate(rate, direction));
+
+ const releaseAudio = useEffectEvent(() => {
+  clearLoopTimer();
+  stopFrameLoop();
+  audioRef.current?.pause();
+  tts.stop();
+ });
+
+ useEffect(() => () => releaseAudio(), []);
+
+ const clipStart = activeEntry?.audio?.startSec ?? 0;
+ const clipEnd = activeEntry?.audio?.endSec ?? 0;
+ const bounds =
+  mode === LessonDictationMode.Passage && passageSpan
+   ? { startSec: passageSpan.startSec, endSec: passageSpan.endSec }
+   : { startSec: clipStart, endSec: clipEnd };
+ const elapsedSec = usesRecording
+  ? Math.min(bounds.endSec, Math.max(bounds.startSec, currentSec)) - bounds.startSec
+  : 0;
+
+ return {
+  usesRecording,
+  isPlaying: usesRecording ? isAudioPlaying : tts.isSpeaking && !tts.isPaused,
+  isLoading: usesRecording ? isAudioLoading : tts.isLoading,
+  elapsedSec,
+  durationSec: usesRecording ? bounds.endSec - bounds.startSec : 0,
+  currentSec,
+  loop,
+  toggleLoop: () => setLoop((current) => !current),
+  pauseAfterSentence,
+  togglePauseAfterSentence: () => setPauseAfterSentence((current) => !current),
+  rate,
+  changeRate,
+  stepRate,
+  togglePlayback,
+  replay: () => playEntry(activeIndex),
+  playEntry,
+  seekBack,
+  seekForward,
+  stop,
+ };
+}
+
+export type LessonDictationPlayback = ReturnType<typeof useLessonDictationPlayback>;

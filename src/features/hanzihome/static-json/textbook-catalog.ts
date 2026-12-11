@@ -31,6 +31,8 @@ const businessChineseBlockSchema = z.object({
  speaker: z.string().optional(),
  answerColumnIndexes: z.array(z.number().int().nonnegative()).optional(),
  audioCue: businessChineseAudioCueSchema.optional(),
+ /** Recording span of each sentence in the block, in reading order; `label` holds the sentence. */
+ sentenceAudioCues: z.array(businessChineseAudioCueSchema).optional(),
  image: z
   .object({
    src: z.string().min(1),
