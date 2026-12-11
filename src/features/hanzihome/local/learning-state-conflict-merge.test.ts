@@ -14,9 +14,7 @@ function stateWith(patch: Partial<UserLearningState>): UserLearningState {
   ...emptyLearningState,
   ...patch,
   settings: { ...emptyLearningState.settings, ...patch.settings },
-  progress: { ...emptyLearningState.progress, ...patch.progress },
   bookmarks: { ...emptyLearningState.bookmarks, ...patch.bookmarks },
-  reviewHistory: patch.reviewHistory ?? emptyLearningState.reviewHistory,
  });
 }
 
@@ -124,7 +122,7 @@ describe("mergeLearningStateAfterConflict", () => {
     bookResume: { "static:khau-ngu": { lessonId: "khau-ngu-review-04", module: "practice" } },
     lessonTextDisplayMode: { ...defaultLessonTextDisplaySettings, hanziSize: "lg" },
    },
-   progress: { vocab: { saved: { status: "known", level: 3 } } },
+   bookmarks: { vocab: ["saved"] },
   });
 
   const merged = mergeLearningStateAfterConflict({ base, local, remote });
@@ -134,7 +132,7 @@ describe("mergeLearningStateAfterConflict", () => {
   expect(merged.settings.density).toBe("compact");
   expect(merged.settings.bookResume).toEqual(remote.settings.bookResume);
   expect(merged.settings.lessonTextDisplayMode).toEqual(remote.settings.lessonTextDisplayMode);
-  expect(merged.progress).toEqual(remote.progress);
+  expect(merged.bookmarks.vocab).toEqual(["saved"]);
  });
 
  it("keeps explicit local empty resets over saved remote library orders", () => {
@@ -345,86 +343,6 @@ describe("mergeLearningStateAfterConflict", () => {
   const merged = mergeLearningStateAfterConflict({ base, local, remote });
 
   expect(merged.bookmarks.lessons).toEqual(["B", "C"]);
- });
-
- it("keeps the later review snapshot when both sides changed the same progress item", () => {
-  const base = stateWith({
-   progress: {
-    vocab: {
-     word: {
-      level: 1,
-      status: "learning",
-      lastReviewedAt: "2026-08-20T01:00:00.000Z",
-     },
-    },
-   },
-  });
-  const local = stateWith({
-   progress: {
-    vocab: {
-     word: {
-      level: 1,
-      status: "hard",
-      lastReviewedAt: "2026-08-20T02:00:00.000Z",
-     },
-    },
-   },
-  });
-  const remote = stateWith({
-   progress: {
-    vocab: {
-     word: {
-      level: 3,
-      status: "known",
-      lastReviewedAt: "2026-08-20T03:00:00.000Z",
-     },
-    },
-   },
-  });
-
-  const merged = mergeLearningStateAfterConflict({ base, local, remote });
-
-  expect(merged.progress.vocab?.word).toEqual(remote.progress.vocab?.word);
- });
-
- it("keeps the pending local review on an exact timestamp tie", () => {
-  const base = stateWith({
-   progress: {
-    grammar: {
-     point: {
-      level: 1,
-      status: "learning",
-      lastReviewedAt: "2026-08-20T01:00:00.000Z",
-     },
-    },
-   },
-  });
-  const local = stateWith({
-   progress: {
-    grammar: {
-     point: {
-      level: 1,
-      status: "hard",
-      lastReviewedAt: "2026-08-20T02:00:00.000Z",
-     },
-    },
-   },
-  });
-  const remote = stateWith({
-   progress: {
-    grammar: {
-     point: {
-      level: 3,
-      status: "known",
-      lastReviewedAt: "2026-08-20T02:00:00.000Z",
-     },
-    },
-   },
-  });
-
-  const merged = mergeLearningStateAfterConflict({ base, local, remote });
-
-  expect(merged.progress.grammar?.point).toEqual(local.progress.grammar?.point);
  });
 });
 

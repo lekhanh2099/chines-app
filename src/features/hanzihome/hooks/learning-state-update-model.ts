@@ -1,48 +1,4 @@
-import type {
- CustomVocabItem,
- LearningStatus,
- ReviewResult,
- UserLearningState,
-} from "@/features/hanzihome/types";
-import type { ReviewAttemptInput } from "@/features/hanzihome/local/review-attempt-outbox";
-import { nextProgress } from "@/features/hanzihome/utils/learning-state";
-
-export type ReviewItem = Pick<UserLearningState["reviewHistory"][number], "type" | "id" | "label">;
-
-export function reviewResultToLearningStatus(result: ReviewResult): LearningStatus {
- if (result === "known") return "known";
- if (result === "hard") return "hard";
- return "learning";
-}
-
-export function reviewAttemptInput(item: ReviewItem, result: ReviewResult): ReviewAttemptInput {
- return {
-  itemType: item.type,
-  itemId: item.id,
-  label: item.label,
-  result,
- };
-}
-
-export function applyReviewProgress(
- current: UserLearningState,
- item: ReviewItem,
- status: LearningStatus,
-): UserLearningState {
- return {
-  ...current,
-  progress:
-   item.type === "vocab"
-    ? {
-       ...current.progress,
-       vocab: { ...current.progress.vocab, [item.id]: nextProgress(status) },
-      }
-    : {
-       ...current.progress,
-       grammar: { ...current.progress.grammar, [item.id]: nextProgress(status) },
-      },
- };
-}
+import type { CustomVocabItem, UserLearningState } from "@/features/hanzihome/types";
 
 export function applySettingsUpdate(
  current: UserLearningState,
@@ -69,34 +25,6 @@ export function applySettingsUpdate(
        },
       }
     : {}),
-  },
- };
-}
-
-export function applyVocabProgress(
- current: UserLearningState,
- id: string,
- status: LearningStatus,
-): UserLearningState {
- return {
-  ...current,
-  progress: {
-   ...current.progress,
-   vocab: { ...current.progress.vocab, [id]: nextProgress(status) },
-  },
- };
-}
-
-export function applyGrammarProgress(
- current: UserLearningState,
- id: string,
- status: LearningStatus,
-): UserLearningState {
- return {
-  ...current,
-  progress: {
-   ...current.progress,
-   grammar: { ...current.progress.grammar, [id]: nextProgress(status) },
   },
  };
 }

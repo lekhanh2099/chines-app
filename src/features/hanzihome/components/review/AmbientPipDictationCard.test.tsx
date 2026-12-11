@@ -80,4 +80,23 @@ describe("AmbientPipDictationCard", () => {
   expect(html).toContain("Nghe nghĩa tiếng Việt, gõ chữ Hán...");
   expect(html).toContain("🇨🇳 Trung");
  });
+ it("renders the meaning-to-Hanzi mode with a part-of-speech prompt and no Hanzi before checking", () => {
+  const html = renderToStaticMarkup(
+   createElement(AmbientPipDictationCard, {
+    items: reviewLesson.vocab,
+    lessonTitle: "Nhịp cầu Bài 5",
+    initialMode: "meaning-to-zh",
+   }),
+  );
+  const [first] = reviewLesson.vocab;
+  if (!first) throw new Error("fixture vocab missing");
+
+  expect(html).toContain("Nhìn nghĩa ➔ Hán");
+  expect(html).toContain("Nghe đáp án");
+  expect(html).toContain("Nhìn nghĩa, gõ chữ Hán rồi bấm Enter...");
+  expect(html).not.toContain("Nghe thêm nghĩa tiếng Việt");
+  expect(html).not.toContain(`>${first.hanzi}<`);
+  expect(html).toContain('aria-label="Kiểm tra (Enter)"');
+  expect(html).toContain('aria-label="Từ tiếp theo"');
+ });
 });

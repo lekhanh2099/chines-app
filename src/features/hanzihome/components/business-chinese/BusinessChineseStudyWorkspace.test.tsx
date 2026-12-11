@@ -1326,12 +1326,8 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    expect(markup).toContain(
     `aria-description="Nhấn đúp để đọc từ chữ ${Array.from(firstWord.hanzi).find((character) => /\p{Script=Han}/u.test(character))}"`,
    );
-   const emphasizedGlyphs = [...markup.matchAll(/<mark\b[^>]*>([\s\S]*?)<\/mark>/g)]
-    .map((match) => match[1].replace(/<[^>]*>/g, ""))
-    .join("");
-   expect(emphasizedGlyphs).toContain("凡是");
-   expect(markup).toContain(">Ngữ pháp</p>");
-   expect(markup.includes("Tiểu thuyết nào của tác giả này tôi cũng đọc.")).toBe(showDetails);
+   // The example sentence now sits behind a "Ví dụ" popover trigger instead of growing the card.
+   expect(markup).toContain("Ví dụ<svg");
   },
  );
 

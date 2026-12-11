@@ -1,13 +1,11 @@
 "use client";
 
-import { Badge } from "@/components/ui/display/badge";
 import { LessonModuleSidebarItem } from "@/features/hanzihome/components/lesson-overview/LessonModuleSidebarItem";
-import type { GrammarViewModel, LearningStatus } from "@/features/hanzihome/types";
+import type { GrammarViewModel } from "@/features/hanzihome/types";
 
 type GrammarPointListProps = {
  points: GrammarViewModel[];
  selectedPointId: string | null;
- progress: Record<string, { status: LearningStatus }>;
  onSelectPoint: (pointId: string) => void;
  allPointId?: string;
 };
@@ -15,7 +13,6 @@ type GrammarPointListProps = {
 export function GrammarPointList({
  points,
  selectedPointId,
- progress,
  onSelectPoint,
  allPointId,
 }: GrammarPointListProps) {
@@ -36,13 +33,6 @@ export function GrammarPointList({
      selected={point.id === selectedPointId}
      title={point.cleanTitle}
      subtitle={point.core || point.structuresView[0] || "Chưa có mô tả"}
-     marker={
-      progress[point.id]?.status === "new" ? (
-       <Badge variant="accent" size="sm">
-        Mới
-       </Badge>
-      ) : null
-     }
      onClick={() => onSelectPoint(point.id)}
     />
    ))}

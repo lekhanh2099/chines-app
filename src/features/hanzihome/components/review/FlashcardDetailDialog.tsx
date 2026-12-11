@@ -2,6 +2,8 @@
 
 import { Bookmark } from "lucide-react";
 
+import { PartOfSpeechLabel } from "@/features/hanzihome/components/vocab/PartOfSpeechLabel";
+import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
@@ -29,7 +31,6 @@ import {
  WarningSection,
  WordFormationPreview,
 } from "@/features/hanzihome/components/vocab-detail/VocabDetailSections";
-import type { LearningStatus } from "@/features/hanzihome/types";
 import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 import type { FlashcardDetailDialogProps } from "./types";
 
@@ -37,12 +38,10 @@ type ReviewVocabItem = Extract<FlashcardDetailDialogProps["item"], { type: "voca
 
 function ReviewVocabDetailContent({
  item,
- status,
  bookmarked,
  onToggleBookmark,
 }: {
  item: ReviewVocabItem;
- status: LearningStatus;
  bookmarked: boolean;
  onToggleBookmark?: FlashcardDetailDialogProps["onToggleBookmark"];
 }) {
@@ -83,11 +82,8 @@ function ReviewVocabDetailContent({
      </div>
 
      <div className="flex flex-wrap items-center gap-1.5">
-      {word.pos.raw_vi && <Badge variant="info">{word.pos.raw_vi}</Badge>}
+      <PartOfSpeechLabel tags={parsePartOfSpeech(word.pos.raw_cn, word.pos.raw_vi)} />
       {word.level_tag !== "unknown" && <Badge variant="danger">{word.level_tag}</Badge>}
-      <Badge variant={status === "known" ? "success" : status === "hard" ? "danger" : "default"}>
-       {status === "known" ? "Đã nhớ" : status === "hard" ? "Khó" : "Đang học"}
-      </Badge>
      </div>
 
      <div className="grid gap-2">
@@ -177,13 +173,8 @@ export function FlashcardDetailDialog({
  onOpenChange,
  learningState,
  lesson,
- onAnswer,
  onToggleBookmark,
 }: FlashcardDetailDialogProps) {
- const status =
-  item.type === "vocab"
-   ? learningState.progress.vocab?.[item.id]?.status || "new"
-   : learningState.progress.grammar?.[item.id]?.status || "new";
  const bookmarked =
   item.type === "vocab"
    ? Boolean(learningState.bookmarks.vocab?.includes(item.id))
@@ -200,22 +191,15 @@ export function FlashcardDetailDialog({
      {item.type === "vocab" ? (
       <ReviewVocabDetailContent
        item={item}
-       status={status}
        bookmarked={bookmarked}
        onToggleBookmark={onToggleBookmark}
       />
      ) : (
       <GrammarPointReader
        point={item.source}
-       status={status}
        bookmarked={bookmarked}
        relatedVocab={lesson.vocab}
        onBookmark={() => onToggleBookmark?.("grammar", item.id)}
-       onMarkStatus={(nextStatus) => {
-        if (nextStatus === "hard") onAnswer({ type: "grammar", id: item.id }, "hard");
-        if (nextStatus === "known") onAnswer({ type: "grammar", id: item.id }, "known");
-        if (nextStatus === "new") onAnswer({ type: "grammar", id: item.id }, "again");
-       }}
       />
      )}
     </DialogBody>

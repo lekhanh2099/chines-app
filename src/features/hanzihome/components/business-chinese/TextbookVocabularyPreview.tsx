@@ -2,19 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { Tags } from "lucide-react";
-import { Typography } from "@/components/ui/display/typography";
-import {
- HanziText,
- TranslationText,
-} from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { LessonPreviewCard } from "@/features/hanzihome/components/lesson-overview/overview/LessonPreviewCard";
-import { VocabStatusControl } from "@/features/hanzihome/components/lesson-overview/overview/VocabStatusControl";
 import { VocabPreviewRow } from "@/features/hanzihome/components/lesson-overview/overview/VocabPreviewRow";
 import { VocabularyCardGrid } from "@/features/hanzihome/components/lesson-overview/overview/VocabularyCardList";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
-import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
+import { VocabExamplePopover } from "@/features/hanzihome/components/vocab/VocabExamplePopover";
 import { SpeakableBusinessChineseText } from "./BusinessChineseText";
 
 /** Textbook vocabulary as shared vocabulary cards with the textbook's pronunciation-aware header. */
@@ -27,6 +21,8 @@ function TextbookVocabularyCards({
  displayMode: LessonDisplayMode;
  examples?: ReadonlyMap<string, HanziHomeVocabItem["examples"][number]>;
 }) {
+ const t = useTranslations("BusinessChinese");
+
  return vocabulary.map((word) => {
   const example = examples?.get(word.id);
   return (
@@ -48,24 +44,17 @@ function TextbookVocabularyCards({
       variant="body"
      />
     }
-   >
-    {example ? (
-     <div className="grid min-w-0 gap-1 border-t border-border-subtle pt-2">
-      <div className="flex items-center justify-between gap-2">
-       <Typography variant="bodySmall" tone="muted">
-        {example.source_ref}
-       </Typography>
-      </div>
-      <HanziText as="p" size="inherit" variant="body" leading="relaxed" wrapping="preWrap">
-       <ContextualHanzi text={example.zh} pinyin={example.pinyin} keyword={word.hanzi} />
-      </HanziText>
-      {displayMode.showMeaning && example.vi ? (
-       <TranslationText variant="body">{example.vi}</TranslationText>
-      ) : null}
-     </div>
-    ) : null}
-    <VocabStatusControl progressId={word.id} hanzi={word.hanzi} />
-   </VocabPreviewRow>
+    footerAction={
+     example ? (
+      <VocabExamplePopover
+       hanzi={word.hanzi}
+       example={example}
+       showTranslation={displayMode.showMeaning}
+       label={t("content.examples")}
+      />
+     ) : null
+    }
+   />
   );
  });
 }

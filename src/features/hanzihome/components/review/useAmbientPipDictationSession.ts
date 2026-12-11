@@ -19,7 +19,7 @@ import {
  nextPipDictationSpeechRate,
  pipDictationSummaryStats,
  shuffledPipDictationIndices,
- togglePipDictationMode,
+ rememberPipDictationMode,
 } from "./pip-dictation-utils";
 
 /** Owns the PiP dictation session: word order, answer/check state, attempts and playback. */
@@ -96,16 +96,20 @@ export function useAmbientPipDictationSession({
   inputRef.current?.focus({ preventScroll: true });
  }, []);
 
- const handleToggleDictationMode = useCallback(() => {
-  cancelAutoNext();
-  setDictationMode(togglePipDictationMode);
-  setAnswer("");
-  setIsChecked(false);
-  setAttempt(null);
-  setShowHint(false);
-  startTimeRef.current = null;
-  focusInput();
- }, [cancelAutoNext, focusInput]);
+ const handleSelectDictationMode = useCallback(
+  (mode: DictationMode) => {
+   cancelAutoNext();
+   rememberPipDictationMode(mode);
+   setDictationMode(mode);
+   setAnswer("");
+   setIsChecked(false);
+   setAttempt(null);
+   setShowHint(false);
+   startTimeRef.current = null;
+   focusInput();
+  },
+  [cancelAutoNext, focusInput],
+ );
 
  const playCurrentAudio = useCallback(() => {
   if (!currentItem) return;
@@ -200,12 +204,26 @@ export function useAmbientPipDictationSession({
   });
 
   focusInput();
+  // Meaning mode never speaks before checking, so the answer is revealed by ear only now.
+  if (dictationMode === "meaning-to-zh" && isAutoSpeak) speakHanzi(currentItem, speechRate);
 
   if (score === 100 && totalCount > 1) {
    cancelAutoNext();
    autoNextTimerRef.current = setTimeout(handleNext, 1200);
   }
- }, [answer, cancelAutoNext, currentItem, currentIndex, focusInput, handleNext, totalCount]);
+ }, [
+  answer,
+  cancelAutoNext,
+  currentItem,
+  currentIndex,
+  dictationMode,
+  focusInput,
+  handleNext,
+  isAutoSpeak,
+  speakHanzi,
+  speechRate,
+  totalCount,
+ ]);
 
  const handleEditAgain = useCallback(() => {
   cancelAutoNext();
@@ -295,7 +313,7 @@ export function useAmbientPipDictationSession({
   totalCount,
   currentItem,
   cancelAutoNext,
-  handleToggleDictationMode,
+  handleSelectDictationMode,
   playCurrentAudio,
   playSecondaryAudio,
   handleNext,

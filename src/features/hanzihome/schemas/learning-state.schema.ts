@@ -5,8 +5,6 @@ import {
  readerRevealModeSchema,
 } from "@/features/reader/model/reader-display";
 
-export const learningStatusSchema = z.enum(["new", "learning", "known", "hard"]);
-export const reviewResultSchema = z.enum(["again", "hard", "known"]);
 export const hanziReaderFontSchema = z
  .enum([
   "system",
@@ -37,12 +35,6 @@ export const moduleSchema = z.enum([
  "radicals",
  "review",
 ]);
-
-export const progressItemSchema = z.object({
- level: z.number().int().min(0),
- status: learningStatusSchema,
- lastReviewedAt: z.string().optional(),
-});
 
 const lessonTextDisplayModeSchema = z.object({
  showPinyin: z.boolean(),
@@ -103,12 +95,6 @@ export const userLearningStateSchema = z.object({
    customVocab: z.array(customVocabItemSchema).optional(),
   })
   .default({}),
- progress: z
-  .object({
-   vocab: z.record(z.string(), progressItemSchema).optional(),
-   grammar: z.record(z.string(), progressItemSchema).optional(),
-  })
-  .default({}),
  bookmarks: z
   .object({
    lessons: z.array(z.string()).optional(),
@@ -117,15 +103,4 @@ export const userLearningStateSchema = z.object({
    radicals: z.array(z.string()).optional(),
   })
   .default({}),
- reviewHistory: z
-  .array(
-   z.object({
-    type: z.enum(["vocab", "grammar", "radical"]),
-    id: z.string(),
-    label: z.string().optional(),
-    result: reviewResultSchema,
-    answeredAt: z.string(),
-   }),
-  )
-  .default([]),
 });

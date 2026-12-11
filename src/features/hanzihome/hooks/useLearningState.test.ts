@@ -10,21 +10,11 @@ const localFirst = vi.hoisted(() => ({
  refresh: vi.fn(),
 }));
 
-const outbox = vi.hoisted(() => ({
- enqueue: vi.fn(),
- sync: vi.fn(),
-}));
-
 vi.mock("@/features/hanzihome/local/learning-state-local-first", () => ({
  loadLearningStateLocalFirst: localFirst.load,
  saveLearningStateLocalFirst: localFirst.save,
  syncPendingLearningStateMutations: localFirst.sync,
  refreshLearningStateFromRemoteIfClean: localFirst.refresh,
-}));
-
-vi.mock("@/features/hanzihome/local/review-attempt-outbox", () => ({
- enqueueReviewAttempt: outbox.enqueue,
- syncPendingReviewAttempts: outbox.sync,
 }));
 
 vi.mock("@/components/providers/QueryProvider", () => ({
@@ -47,7 +37,7 @@ import {
  normalizeLearningState,
 } from "@/features/hanzihome/utils/learning-state";
 
-describe("A2 — Learning/Review Durability and Retry Intent Recovery", () => {
+describe("A2 — Learning-state Durability and Retry Intent Recovery", () => {
  let queryClient: QueryClient;
 
  beforeEach(() => {
@@ -57,11 +47,6 @@ describe("A2 — Learning/Review Durability and Retry Intent Recovery", () => {
   });
   localFirst.load.mockResolvedValue(normalizeLearningState(emptyLearningState));
   localFirst.sync.mockResolvedValue({
-   status: "synced",
-   syncedCount: 1,
-   pendingCount: 0,
-  });
-  outbox.sync.mockResolvedValue({
    status: "synced",
    syncedCount: 1,
    pendingCount: 0,
@@ -160,16 +145,13 @@ describe("A2 — Learning/Review Durability and Retry Intent Recovery", () => {
   }
  });
 
- it("reads settings from the current owner's whole-state query without rewriting progress", () => {
+ it("reads settings from the current owner's whole-state query without rewriting it", () => {
   const ownerState: UserLearningState = {
    ...emptyLearningState,
    settings: {
     lessonTextDisplayMode: { ...defaultLessonTextDisplaySettings, hanziFont: "songti" },
    },
-   progress: {
-    vocab: { saved: { status: "known", level: 3, lastReviewedAt: "2026-10-08T00:00:00Z" } },
-    grammar: {},
-   },
+   bookmarks: { ...emptyLearningState.bookmarks, vocab: ["saved"] },
   };
   queryClient.setQueryData(hanzihomeQueryKeys.learningState("test-user-123"), ownerState);
   queryClient.setQueryData<UserLearningState>(hanzihomeQueryKeys.learningState("other-owner"), {
@@ -228,15 +210,7 @@ describe("A2 — Learning/Review Durability and Retry Intent Recovery", () => {
   expect(hookResult).toBeDefined();
   if (!hookResult) throw new Error("hookResult was not captured");
 
-  // Trigger state update via recordReview (vocab item)
-  hookResult.recordReview(
-   {
-    type: "vocab",
-    id: "char-1",
-    label: "字",
-   },
-   "known",
-  );
+  hookResult.toggleBookmark("vocab", "char-1");
 
   // Allow in-flight chain to reject
   await new Promise((resolve) => setTimeout(resolve, 10));
@@ -252,65 +226,17 @@ describe("A2 — Learning/Review Durability and Retry Intent Recovery", () => {
   // User clicks "Retry"
   const retryResult = await hookResult.retrySync();
 
-  // Verify that save was retried with the original intent and attemptId!
+  // Verify that save was retried with the original intent
   expect(localFirst.save).toHaveBeenCalledTimes(2);
   expect(localFirst.save).toHaveBeenLastCalledWith(
    "test-user-123",
    expect.any(Object),
    expect.objectContaining({
-    progress: expect.objectContaining({
-     vocab: expect.objectContaining({ "char-1": expect.any(Object) }),
-    }),
+    bookmarks: expect.objectContaining({ vocab: ["char-1"] }),
    }),
-   {
-    reviewAttempt: {
-     attemptId: expect.any(String),
-     input: expect.objectContaining({ itemId: "char-1", result: "known" }),
-    },
-   },
   );
 
   // Durability recovers to durable and remote sync succeeds
-  expect(retryResult.status).toBe("synced");
-  expect(getLearningStateSyncState("test-user-123").durability).toBe("durable");
- });
-
- it("Invariant: Review evidence enqueue failure is preserved and retrySync recovers outbox enqueue", async () => {
-  outbox.enqueue.mockRejectedValueOnce(new Error("Storage locked"));
-
-  let hookResult: ReturnType<typeof useLearningState> | undefined;
-  function TestComponent() {
-   hookResult = useLearningState();
-   return null;
-  }
-
-  renderToStaticMarkup(
-   createElement(QueryClientProvider, { client: queryClient }, createElement(TestComponent)),
-  );
-
-  expect(hookResult).toBeDefined();
-  if (!hookResult) throw new Error("hookResult was not captured");
-
-  // Radicals queue review evidence via outbox
-  hookResult.recordReview({ type: "radical", id: "rad-1", label: "水" }, "known");
-
-  await new Promise((resolve) => setTimeout(resolve, 10));
-
-  expect(outbox.enqueue).toHaveBeenCalledTimes(1);
-  expect(getLearningStateSyncState("test-user-123").durability).toBe("failed");
-
-  // Storage recovers
-  outbox.enqueue.mockResolvedValueOnce(undefined);
-
-  // Retry
-  const retryResult = await hookResult.retrySync();
-
-  expect(outbox.enqueue).toHaveBeenCalledTimes(2);
-  expect(outbox.enqueue).toHaveBeenLastCalledWith(
-   "test-user-123",
-   expect.objectContaining({ itemId: "rad-1", result: "known" }),
-   expect.any(String),
-  );
   expect(retryResult.status).toBe("synced");
   expect(getLearningStateSyncState("test-user-123").durability).toBe("durable");
  });
@@ -323,8 +249,8 @@ describe("A2 — Learning/Review Durability and Retry Intent Recovery", () => {
    retry = async () => {
     await learning.retrySync();
    };
-   learning.recordReview({ type: "vocab", id: "retry-a", label: "甲" }, "known");
-   learning.recordReview({ type: "vocab", id: "retry-b", label: "乙" }, "hard");
+   learning.toggleBookmark("vocab", "retry-a");
+   learning.toggleBookmark("vocab", "retry-b");
    return null;
   }
   renderToStaticMarkup(
@@ -342,43 +268,8 @@ describe("A2 — Learning/Review Durability and Retry Intent Recovery", () => {
   expect(retriedA?.[2]).toEqual(retriedB?.[2]);
   expect(retriedA?.[2]).toEqual(
    expect.objectContaining({
-    progress: expect.objectContaining({
-     vocab: expect.objectContaining({
-      "retry-a": expect.any(Object),
-      "retry-b": expect.any(Object),
-     }),
-    }),
+    bookmarks: expect.objectContaining({ vocab: ["retry-a", "retry-b"] }),
    }),
   );
-  expect(retriedA?.[3]).toEqual(localFirst.save.mock.calls[0]?.[3]);
-  expect(retriedB?.[3]).toEqual(localFirst.save.mock.calls[1]?.[3]);
- });
-
- it("retains all review intents and their identities across repeated local failures", async () => {
-  outbox.enqueue.mockRejectedValue(new Error("Storage unavailable"));
-  let retry = () => Promise.resolve();
-  function Actions() {
-   const learning = useLearningState();
-   retry = async () => {
-    await learning.retrySync();
-   };
-   learning.recordReview({ type: "radical", id: "review-a", label: "水" }, "known");
-   learning.recordReview({ type: "radical", id: "review-b", label: "火" }, "hard");
-   return null;
-  }
-  renderToStaticMarkup(
-   createElement(QueryClientProvider, { client: queryClient }, createElement(Actions)),
-  );
-  await vi.waitFor(() => expect(outbox.enqueue).toHaveBeenCalledTimes(2));
-  await vi.waitFor(() =>
-   expect(getLearningStateSyncState("test-user-123").durability).toBe("failed"),
-  );
-  await retry();
-  expect(outbox.enqueue).toHaveBeenCalledTimes(3);
-  outbox.enqueue.mockResolvedValue(undefined);
-  await retry();
-  expect(outbox.enqueue).toHaveBeenCalledTimes(5);
-  expect(outbox.enqueue.mock.calls[3]).toEqual(outbox.enqueue.mock.calls[0]);
-  expect(outbox.enqueue.mock.calls[4]).toEqual(outbox.enqueue.mock.calls[1]);
  });
 });

@@ -224,6 +224,16 @@ a formal prompt. For chat/session handoff, lifecycle, tool adoption or a workflo
 pilot, read `docs/agent/solo-ai-engineering-workflow.md`. Its tool and pilot
 proposals do not authorize installation, publication or production actions.
 
+### Branches and checkouts
+
+Agents work only in the main checkout of this repository, on a branch created
+from `main` or on the branch the owner names. Never create, use or work inside
+a git worktree (including `.claude/worktrees/**` or any app-created worktree)
+without the owner's explicit permission for that task. If a session starts
+inside a worktree, stop and ask before editing; with no permission, move to the
+main checkout. Ask before switching the main checkout away from the branch it
+is on.
+
 ### Workflow tiers
 
 Use the smallest verification tier that can falsify the change:
@@ -243,7 +253,7 @@ There is no repository pre-commit gate that runs the full suite. Local commits m
 
 A `pre-push` hook runs lint, format check and typecheck, the fast checks CI fails on. Fix what it reports before pushing; do not bypass it with `--no-verify`.
 
-Agents commit only a finished feature: when its acceptance criteria and required checks pass, record it as **one commit per feature** on the feature branch (squash subagent/worktree commits first; no WIP, fixup or merge-from-worktree commits). Unfinished work stays uncommitted for the owner, who commits manually. Pull requests are squash-merged so `main` gains one commit per PR.
+Agents commit only a finished feature: when its acceptance criteria and required checks pass, record it as **one commit per feature** on the feature branch (squash subagent commits first; no WIP, fixup or merge commits). Unfinished work stays uncommitted for the owner, who commits manually. Pull requests are squash-merged so `main` gains one commit per PR.
 
 Open pull requests as **draft**: a draft runs only the fast `verify` job (lint, types, affected unit tests, build). Mark the PR ready for review once, when the work is complete; that run adds the selected product E2E suite and is the pre-merge verification. A ready PR repeats it on every push, so finish pushing first. A merged PR is not re-run on `main` (the required `CI gate` is strict and Vercel deploys `main` independently).
 

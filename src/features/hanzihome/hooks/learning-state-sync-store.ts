@@ -8,10 +8,6 @@ import {
  type LearningStateSyncResult,
  type LearningStateSyncStatus,
 } from "@/features/hanzihome/local/learning-state-local-first";
-import {
- syncPendingReviewAttempts,
- type ReviewAttemptInput,
-} from "@/features/hanzihome/local/review-attempt-outbox";
 import { normalizeLearningState } from "@/features/hanzihome/utils/learning-state";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
 
@@ -45,19 +41,9 @@ export const learningStateWriteChains = new Map<string, Promise<void>>();
 type FailedLearningStateWriteIntent = {
  baseState: UserLearningState;
  nextState: UserLearningState;
- reviewAttempt?: {
-  attemptId: string;
-  input: ReviewAttemptInput;
- };
-};
-
-type FailedReviewEvidenceIntent = {
- attemptId: string;
- input: ReviewAttemptInput;
 };
 
 export const failedWriteIntents = new Map<string, FailedLearningStateWriteIntent[]>();
-export const failedReviewIntents = new Map<string, FailedReviewEvidenceIntent[]>();
 
 export function getLearningStateSyncState(ownerUserId: string): LearningStateSyncUiState {
  return learningStateSyncStore.state.byOwner.get(ownerUserId) ?? defaultSyncUiState;
@@ -92,26 +78,14 @@ export async function syncLearningState(
  ownerUserId: string,
 ): Promise<LearningStateSyncResult> {
  updateOwnerSyncUiState(ownerUserId, (state) => ({ ...state, status: "syncing" }));
- const learningResult = await syncPendingLearningStateMutations(ownerUserId);
- const reviewResult = await syncPendingReviewAttempts(ownerUserId);
- const combined: LearningStateSyncResult = {
-  ...learningResult,
-  status:
-   learningResult.status === "error" || reviewResult.status === "error"
-    ? "error"
-    : learningResult.pendingCount + reviewResult.pendingCount > 0
-      ? "pending"
-      : "synced",
-  pendingCount: learningResult.pendingCount + reviewResult.pendingCount,
-  error: learningResult.error ?? reviewResult.error,
- };
- updateSyncUiState(ownerUserId, combined);
+ const result = await syncPendingLearningStateMutations(ownerUserId);
+ updateSyncUiState(ownerUserId, result);
  const queryKey = hanzihomeQueryKeys.learningState(ownerUserId);
 
- if (combined.state) {
-  queryClient.setQueryData(queryKey, normalizeLearningState(combined.state));
+ if (result.state) {
+  queryClient.setQueryData(queryKey, normalizeLearningState(result.state));
  }
- if (combined.status === "synced") {
+ if (result.status === "synced") {
   try {
    const remoteState = await refreshLearningStateFromRemoteIfClean(ownerUserId);
    if (remoteState) {
@@ -121,5 +95,5 @@ export async function syncLearningState(
    // Remote refresh is opportunistic. Pending local writes remain observable in the owner sync state.
   }
  }
- return combined;
+ return result;
 }

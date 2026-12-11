@@ -38,7 +38,6 @@ export function LessonVocabReviewPanel() {
   <VocabReviewPanel
    lesson={lesson}
    learningState={runtime.learningState}
-   onAnswer={runtime.answerReview}
    onToggleBookmark={(scope, id) =>
     scope === "vocab" ? runtime.bookmarkVocab(id) : runtime.bookmarkGrammar(id)
    }

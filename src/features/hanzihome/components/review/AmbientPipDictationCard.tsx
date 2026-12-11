@@ -67,8 +67,8 @@ export function AmbientPipDictationCard({
    <div
     className={
      isInline
-      ? "relative flex flex-1 flex-col justify-start overflow-y-auto px-3 py-3 sm:justify-center sm:px-4 sm:py-2"
-      : "relative flex flex-1 flex-col justify-center overflow-y-auto px-4 py-2"
+      ? "relative flex flex-1 flex-col justify-start overflow-y-auto px-3 py-3 sm:justify-center-safe sm:px-4 sm:py-2"
+      : "relative flex flex-1 flex-col justify-center-safe overflow-y-auto px-4 py-2"
     }
    >
     {isCompleted ? (
@@ -88,7 +88,7 @@ export function AmbientPipDictationCard({
    <Card
     variant="elevated"
     padding="none"
-    className="fixed bottom-5 right-5 z-50 flex h-72 w-92 max-w-[calc(100vw-2.5rem)] flex-col justify-between overflow-hidden select-none"
+    className="fixed bottom-5 right-5 z-50 flex h-80 w-92 max-w-[calc(100vw-2.5rem)] flex-col justify-between overflow-hidden select-none"
    >
     <div ref={rootRef} className="contents">
      {content}

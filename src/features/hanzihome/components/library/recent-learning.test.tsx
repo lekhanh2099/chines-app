@@ -21,9 +21,7 @@ const { mockLearningState } = vi.hoisted(() => {
  const mockLearningState: ReturnType<typeof useLearningState> = {
   state: {
    settings: {},
-   progress: { vocab: {}, grammar: {} },
    bookmarks: { lessons: [], vocab: [], grammar: [], radicals: [] },
-   reviewHistory: [],
   },
   isLoading: false,
   isSaving: false,
@@ -35,11 +33,7 @@ const { mockLearningState } = vi.hoisted(() => {
   lastSyncError: null,
   retrySync: async () => ({ status: "synced", syncedCount: 0, pendingCount: 0 }),
   updateSettings: () => undefined,
-  updateVocabProgress: () => undefined,
-  updateGrammarProgress: () => undefined,
   toggleBookmark: () => undefined,
-  appendReviewHistory: () => undefined,
-  recordReview: () => undefined,
   addCustomVocab: () => undefined,
   updateCustomVocab: () => undefined,
   removeCustomVocab: () => undefined,

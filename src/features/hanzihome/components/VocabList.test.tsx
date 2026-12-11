@@ -24,12 +24,9 @@ describe("VocabList", () => {
    <VocabList
     words={[word]}
     selectedWordId={word.runtimeId}
-    progress={{}}
     bookmarkedIds={[]}
     searchValue=""
-    statusFilter="all"
     onSearchChange={vi.fn()}
-    onStatusFilterChange={vi.fn()}
     onSelectWord={vi.fn()}
    />,
   );

@@ -37,7 +37,6 @@ const item: ReviewItem = {
  id: source.runtimeId,
  prompt: source.hanzi,
  answer: "jǐnguǎn · mặc dù",
- status: "new",
  source,
 };
 

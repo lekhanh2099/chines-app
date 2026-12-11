@@ -1,10 +1,35 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, RotateCcw, Shuffle, Volume2, VolumeX, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import {
+ Check,
+ ChevronDown,
+ ChevronLeft,
+ ChevronRight,
+ RotateCcw,
+ Shuffle,
+ Volume2,
+ VolumeX,
+ X,
+} from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import {
+ DropdownMenu,
+ DropdownMenuContent,
+ DropdownMenuRadioGroup,
+ DropdownMenuRadioItem,
+ DropdownMenuTrigger,
+} from "@/components/ui/overlays/dropdown-menu";
+import {
+ Tooltip,
+ TooltipContent,
+ TooltipProvider,
+ TooltipTrigger,
+} from "@/components/ui/overlays/tooltip";
 import { cn } from "@/lib/utils";
+import { pipDictationModeOptions } from "./pip-dictation-utils";
 import type { AmbientPipDictationCardProps } from "./AmbientPipDictationCard";
 import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession";
 
@@ -30,7 +55,7 @@ export function AmbientPipDictationHeader({
   totalCount,
   isRetryingMistakes,
   dictationMode,
-  handleToggleDictationMode,
+  handleSelectDictationMode,
   handleCycleRate,
   speechRate,
   isShuffled,
@@ -38,15 +63,22 @@ export function AmbientPipDictationHeader({
   handleToggleAutoSpeak,
   isAutoSpeak,
  } = session;
+ const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null);
+ const activeMode =
+  pipDictationModeOptions.find((option) => option.mode === dictationMode) ??
+  pipDictationModeOptions[0];
  const modeTitleLabel = isSentenceDictation
   ? isRetryingMistakes
    ? `${lessonTitle} (Luyện câu sai)`
    : lessonTitle
   : isRetryingMistakes
-    ? `${lessonTitle} (${dictationMode === "vi-to-zh" ? "Việt ➔ Hán" : "Trung ➔ Hán"}, Luyện từ sai)`
-    : `${lessonTitle} (${dictationMode === "vi-to-zh" ? "Việt ➔ Hán" : "Trung ➔ Hán"})`;
+    ? `${lessonTitle} (Luyện từ sai)`
+    : lessonTitle;
  return (
-  <div className="border-b border-border-default/40 bg-surface-muted/30 px-3 py-1.5">
+  <div
+   ref={setRootElement}
+   className="border-b border-border-default/40 bg-surface-muted/30 px-3 py-1.5"
+  >
    <div className="flex flex-wrap items-center justify-between gap-2">
     <div className="flex min-w-0 flex-auto items-center gap-1.5">
      <Badge variant="accent" size="sm" casing="natural" className="shrink-0">
@@ -65,23 +97,50 @@ export function AmbientPipDictationHeader({
     <div className="flex min-w-0 flex-wrap items-center gap-1">
      {extraHeaderActions}
 
-     {!isSentenceDictation ? (
-      <Button
-       type="button"
-       variant={dictationMode === "vi-to-zh" ? "active" : "ghost"}
-       size="compact"
-       onClick={handleToggleDictationMode}
-       title={
-        dictationMode === "vi-to-zh"
-         ? "Đang chế độ: Nghe nghĩa tiếng Việt ➔ Chép chữ Hán (Bấm để đổi sang Nghe tiếng Trung)"
-         : "Đang chế độ: Nghe tiếng Trung ➔ Chép chữ Hán (Bấm để đổi sang Nghe tiếng Việt)"
-       }
-       aria-label={`Chế độ nghe chép: ${dictationMode === "vi-to-zh" ? "Việt sang Hán" : "Trung sang Hán"}`}
-      >
-       <span className="text-xs font-semibold">
-        {dictationMode === "vi-to-zh" ? "🇻🇳 Việt ➔ Hán" : "🇨🇳 Trung ➔ Hán"}
-       </span>
-      </Button>
+     {!isSentenceDictation && activeMode ? (
+      <DropdownMenu modal={false}>
+       <DropdownMenuTrigger asChild>
+        <Button
+         type="button"
+         variant="outline"
+         size="compact"
+         aria-label={`Chế độ chép từ: ${activeMode.label}`}
+        >
+         <span className="sm:hidden">{activeMode.shortLabel}</span>
+         <span className="hidden whitespace-nowrap sm:inline">{activeMode.label}</span>
+         <ChevronDown className="size-3.5" />
+        </Button>
+       </DropdownMenuTrigger>
+       <DropdownMenuContent
+        align="end"
+        density="compact"
+        className="w-max min-w-0"
+        container={rootElement?.ownerDocument.body}
+       >
+        <DropdownMenuRadioGroup
+         value={dictationMode}
+         onValueChange={(value) => {
+          const next = pipDictationModeOptions.find((option) => option.mode === value);
+          if (next) handleSelectDictationMode(next.mode);
+         }}
+        >
+         {pipDictationModeOptions.map((option) => (
+          <DropdownMenuRadioItem
+           key={option.mode}
+           value={option.mode}
+           tone={option.mode === dictationMode ? "accent" : "default"}
+          >
+           <span className="grid gap-0.5">
+            <span className="whitespace-nowrap">{option.label}</span>
+            <StudyInstructionText as="span" variant="caption" tone="muted" weight="medium">
+             {option.description}
+            </StudyInstructionText>
+           </span>
+          </DropdownMenuRadioItem>
+         ))}
+        </DropdownMenuRadioGroup>
+       </DropdownMenuContent>
+      </DropdownMenu>
      ) : null}
 
      <Button
@@ -159,7 +218,30 @@ export function AmbientPipDictationHeader({
  );
 }
 
-/** Previous / check-or-edit / next navigation and the progress counter. */
+/** An icon-only footer action with a tooltip that opens inside the card's own window. */
+function FooterIconButton({
+ label,
+ container,
+ children,
+ ...buttonProps
+}: Omit<React.ComponentProps<typeof Button>, "aria-label" | "size"> & {
+ label: string;
+ container: HTMLElement | undefined;
+ children: ReactNode;
+}) {
+ return (
+  <Tooltip>
+   <TooltipTrigger asChild>
+    <Button type="button" size="toolbar" aria-label={label} {...buttonProps}>
+     {children}
+    </Button>
+   </TooltipTrigger>
+   <TooltipContent container={container}>{label}</TooltipContent>
+  </Tooltip>
+ );
+}
+
+/** Previous / check-or-edit / next icon navigation and the progress counter. */
 export function AmbientPipDictationFooter({
  session,
  isSentenceDictation = false,
@@ -178,87 +260,67 @@ export function AmbientPipDictationFooter({
   handleNext,
   totalCount,
  } = session;
+ const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null);
+ const container = rootElement?.ownerDocument.body;
+ const unit = isSentenceDictation ? "Câu" : "Từ";
  const keepFocusOnMouseDown = (event: React.MouseEvent<HTMLButtonElement>) => {
   event.preventDefault();
  };
  return (
-  <div className="flex items-center justify-between border-t border-border-default/40 bg-surface-muted/20 px-3 py-1.5 text-xs">
-   <div className="flex items-center gap-1">
-    <Button
-     type="button"
-     variant="ghost"
-     size="compact"
-     disabled={currentIndex === 0 && !isCompleted}
-     onMouseDown={keepFocusOnMouseDown}
-     onClick={handlePrev}
-     aria-label={isSentenceDictation ? "Câu trước đó" : "Từ trước đó"}
-    >
-     <ChevronLeft className="size-3.5" />
-     <span className="hidden sm:inline">Trước</span>
-    </Button>
+  <div
+   ref={setRootElement}
+   className="flex items-center justify-between border-t border-border-default/40 bg-surface-muted/20 px-3 py-1.5 text-xs"
+  >
+   <TooltipProvider>
+    <div className="flex items-center gap-1.5">
+     <FooterIconButton
+      variant="outline"
+      label={`${unit} trước (←)`}
+      container={container}
+      disabled={currentIndex === 0 && !isCompleted}
+      onMouseDown={keepFocusOnMouseDown}
+      onClick={handlePrev}
+     >
+      <ChevronLeft className="size-4" />
+     </FooterIconButton>
 
-    {!isCompleted ? (
-     isChecked ? (
-      <>
-       <Button
-        type="button"
-        variant="default"
-        size="compact"
-        onMouseDown={keepFocusOnMouseDown}
-        onClick={handleNext}
-        aria-label={isSentenceDictation ? "Câu tiếp theo" : "Từ tiếp theo"}
-       >
-        <span>
-         Tiếp<span className="hidden sm:inline"> (↵)</span>
-        </span>
-        <ChevronRight className="size-3.5" />
-       </Button>
-       <Button
-        type="button"
+     {!isCompleted ? (
+      isChecked ? (
+       <FooterIconButton
         variant="outline"
-        size="compact"
+        label={`Sửa lại ${unit.toLowerCase()} này (Esc)`}
+        container={container}
         onMouseDown={keepFocusOnMouseDown}
         onClick={handleEditAgain}
-        aria-label={isSentenceDictation ? "Sửa lại câu này" : "Sửa lại từ này"}
        >
-        <RotateCcw className="size-3" />
-        <span>
-         Sửa lại<span className="hidden sm:inline"> (Esc)</span>
-        </span>
-       </Button>
-      </>
-     ) : (
-      <Button
-       type="button"
-       variant="default"
-       size="compact"
-       disabled={!answer.trim()}
-       onMouseDown={keepFocusOnMouseDown}
-       onClick={handleCheck}
-       aria-label="Kiểm tra kết quả"
-      >
-       <span>
-        Kiểm tra<span className="hidden sm:inline"> (↵)</span>
-       </span>
-      </Button>
-     )
-    ) : null}
+        <RotateCcw className="size-4" />
+       </FooterIconButton>
+      ) : (
+       <FooterIconButton
+        variant="default"
+        label="Kiểm tra (Enter)"
+        container={container}
+        disabled={!answer.trim()}
+        onMouseDown={keepFocusOnMouseDown}
+        onClick={handleCheck}
+       >
+        <Check className="size-4" />
+       </FooterIconButton>
+      )
+     ) : null}
 
-    {!isChecked ? (
-     <Button
-      type="button"
-      variant="ghost"
-      size="compact"
+     <FooterIconButton
+      variant={isChecked ? "default" : "outline"}
+      label={`${unit} tiếp theo${isChecked ? " (Enter)" : ""}`}
+      container={container}
       disabled={isCompleted}
       onMouseDown={keepFocusOnMouseDown}
       onClick={handleNext}
-      aria-label={isSentenceDictation ? "Câu tiếp theo" : "Từ tiếp theo"}
      >
-      <span className="hidden sm:inline">Tiếp</span>
-      <ChevronRight className="size-3.5" />
-     </Button>
-    ) : null}
-   </div>
+      <ChevronRight className="size-4" />
+     </FooterIconButton>
+    </div>
+   </TooltipProvider>
 
    <div className="flex items-center gap-1">
     <StudyInstructionText variant="caption" tone="muted">

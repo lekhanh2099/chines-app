@@ -2,7 +2,34 @@ import type { DictationDiffToken } from "@/features/hanzihome/practice/dictation
 import type { DictationAttempt } from "@/features/dictation/dictation-session";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 
-export type DictationMode = "zh-to-zh" | "vi-to-zh";
+export type DictationMode = "zh-to-zh" | "vi-to-zh" | "meaning-to-zh";
+
+/** Header menu order, labels and descriptions for the three word-dictation modes. */
+export const pipDictationModeOptions: ReadonlyArray<{
+ mode: DictationMode;
+ label: string;
+ shortLabel: string;
+ description: string;
+}> = [
+ {
+  mode: "zh-to-zh",
+  label: "Nghe Trung ➔ Hán",
+  shortLabel: "Trung",
+  description: "Nghe ghi âm hoặc TTS",
+ },
+ {
+  mode: "vi-to-zh",
+  label: "Nghe Việt ➔ Hán",
+  shortLabel: "Việt",
+  description: "Nghe đọc nghĩa tiếng Việt",
+ },
+ {
+  mode: "meaning-to-zh",
+  label: "Nhìn nghĩa ➔ Hán",
+  shortLabel: "Nghĩa",
+  description: "Ôn bằng nghĩa và từ loại, không cần nghe",
+ },
+];
 
 export type AttemptResult = Pick<DictationAttempt, "score" | "responseMs"> & {
  diff: DictationDiffToken[];
@@ -23,7 +50,8 @@ export function initialPipDictationMode(initialMode?: DictationMode): DictationM
  if (typeof window !== "undefined") {
   try {
    const saved = window.localStorage.getItem(dictationModeStorageKey);
-   if (saved === "vi-to-zh" || saved === "zh-to-zh") return saved;
+   const remembered = pipDictationModeOptions.find((option) => option.mode === saved);
+   if (remembered) return remembered.mode;
   } catch {
    // Ignore storage errors
   }
@@ -31,17 +59,14 @@ export function initialPipDictationMode(initialMode?: DictationMode): DictationM
  return "zh-to-zh";
 }
 
-/** Flips the dictation mode and remembers the new choice. */
-export function togglePipDictationMode(prev: DictationMode): DictationMode {
- const next = prev === "zh-to-zh" ? "vi-to-zh" : "zh-to-zh";
- if (typeof window !== "undefined") {
-  try {
-   window.localStorage.setItem(dictationModeStorageKey, next);
-  } catch {
-   // Ignore storage errors
-  }
+/** Remembers the chosen dictation mode for the next session. */
+export function rememberPipDictationMode(mode: DictationMode) {
+ if (typeof window === "undefined") return;
+ try {
+  window.localStorage.setItem(dictationModeStorageKey, mode);
+ } catch {
+  // Ignore storage errors
  }
- return next;
 }
 
 /** Speech rate cycle 1.0x → 1.2x → 0.8x → 1.0x. */

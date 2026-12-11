@@ -3,17 +3,12 @@
 import { useMemo, type ReactNode } from "react";
 
 import { useHanziHomeSearchNavigationIntent } from "@/features/hanzihome/search/searchNavigationStore";
-import type {
- HanziHomeLesson,
- LearningStatus,
- ReviewResult,
- UserLearningState,
-} from "@/features/hanzihome/types";
+import type { HanziHomeLesson, UserLearningState } from "@/features/hanzihome/types";
 
 import { createHanziHomeFeatureStore } from "./hanzihomeFeatureStore";
 import { HanziHomeFeatureStoreProvider } from "./hanzihomeFeatureContext";
 import { createHanziHomeFeatureActions } from "./actions";
-import type { LearningSyncUiState, ReviewItem, StudyModule } from "./types";
+import type { LearningSyncUiState, StudyModule } from "./types";
 
 export function HanziHomeFeatureProvider({
  readOnly,
@@ -24,10 +19,7 @@ export function HanziHomeFeatureProvider({
  onSelectModule,
  onUpdateLearningSettings,
  onBookmarkVocab,
- onMarkVocab,
  onBookmarkGrammar,
- onMarkGrammar,
- onAnswerReview,
  children,
 }: {
  readOnly: boolean;
@@ -38,10 +30,7 @@ export function HanziHomeFeatureProvider({
  onSelectModule: (module: StudyModule) => void;
  onUpdateLearningSettings: (settings: Partial<UserLearningState["settings"]>) => void;
  onBookmarkVocab: (id: string) => void;
- onMarkVocab: (id: string, status: LearningStatus) => void;
  onBookmarkGrammar: (id: string) => void;
- onMarkGrammar: (id: string, status: LearningStatus) => void;
- onAnswerReview: (item: ReviewItem, result: ReviewResult) => void;
  children: ReactNode;
 }) {
  const searchIntent = useHanziHomeSearchNavigationIntent();
@@ -77,21 +66,15 @@ export function HanziHomeFeatureProvider({
    selectModule: onSelectModule,
    updateLearningSettings: onUpdateLearningSettings,
    bookmarkVocab: onBookmarkVocab,
-   markVocab: onMarkVocab,
    bookmarkGrammar: onBookmarkGrammar,
-   markGrammar: onMarkGrammar,
-   answerReview: onAnswerReview,
   }),
   [
    activeModule,
    learningSync,
    learningState,
    lesson,
-   onAnswerReview,
    onBookmarkGrammar,
    onBookmarkVocab,
-   onMarkGrammar,
-   onMarkVocab,
    onSelectModule,
    onUpdateLearningSettings,
    readOnly,

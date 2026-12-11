@@ -5,11 +5,7 @@ import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
-import type {
- CustomVocabItem,
- LearningStatus,
- UserLearningState,
-} from "@/features/hanzihome/types";
+import type { CustomVocabItem, UserLearningState } from "@/features/hanzihome/types";
 import { loadLearningStateLocalFirst } from "@/features/hanzihome/local/learning-state-local-first";
 import {
  emptyLearningState,
@@ -29,9 +25,7 @@ import {
  applyCustomVocabRemove,
  applyCustomVocabToggleByHanzi,
  applyCustomVocabUpdate,
- applyGrammarProgress,
  applySettingsUpdate,
- applyVocabProgress,
 } from "./learning-state-update-model";
 import { useLearningStateWrites } from "./useLearningStateWrites";
 
@@ -133,7 +127,7 @@ export function useLearningState() {
   () => normalizeLearningState(query.data ?? emptyLearningState),
   [query.data],
  );
- const { retrySync, updateState, queueReviewEvidence, recordReview } = useLearningStateWrites({
+ const { retrySync, updateState } = useLearningStateWrites({
   userId,
   queryClient,
   queryKey,
@@ -156,12 +150,6 @@ export function useLearningState() {
    updateSettings: (settings: Partial<UserLearningState["settings"]>) =>
     updateState((current) => applySettingsUpdate(current, settings)),
 
-   updateVocabProgress: (id: string, status: LearningStatus) =>
-    updateState((current) => applyVocabProgress(current, id, status)),
-
-   updateGrammarProgress: (id: string, status: LearningStatus) =>
-    updateState((current) => applyGrammarProgress(current, id, status)),
-
    toggleBookmark: (scope: keyof UserLearningState["bookmarks"], id: string) =>
     updateState((current) => applyBookmarkToggle(current, scope, id)),
 
@@ -175,22 +163,7 @@ export function useLearningState() {
 
    toggleCustomVocabByHanzi: (item: Omit<CustomVocabItem, "id" | "createdAt">) =>
     updateState((current) => applyCustomVocabToggleByHanzi(current, item)),
-
-   // Compatibility name for existing review surfaces: it now queues immutable
-   // attempt evidence and deliberately never appends user_learning_state.review_history.
-   appendReviewHistory: queueReviewEvidence,
-   recordReview,
   }),
-  [
-   isResolved,
-   query.isError,
-   query.isLoading,
-   queueReviewEvidence,
-   recordReview,
-   retrySync,
-   state,
-   syncUiState,
-   updateState,
-  ],
+  [isResolved, query.isError, query.isLoading, retrySync, state, syncUiState, updateState],
  );
 }

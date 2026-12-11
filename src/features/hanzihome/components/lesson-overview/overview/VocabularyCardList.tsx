@@ -133,7 +133,11 @@ export function VocabularyPipActions({
 }
 
 export function VocabularyCardGrid({ children }: { children: ReactNode }) {
- return <div className="grid min-w-0 gap-2 sm:grid-cols-2">{children}</div>;
+ return (
+  <div className="grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,17.5rem),1fr))] gap-2">
+   {children}
+  </div>
+ );
 }
 
 export function VocabularyNoResults({ query }: { query: string }) {

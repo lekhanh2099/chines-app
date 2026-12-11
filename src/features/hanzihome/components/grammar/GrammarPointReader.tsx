@@ -12,11 +12,7 @@ import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { MarkdownContent } from "@/features/hanzihome/components/MarkdownContent";
 import { StructuredGrammarContent } from "@/features/hanzihome/components/grammar/StructuredGrammarContent";
-import type {
- GrammarViewModel,
- HanziHomeVocabItem,
- LearningStatus,
-} from "@/features/hanzihome/types";
+import type { GrammarViewModel, HanziHomeVocabItem } from "@/features/hanzihome/types";
 import { getVocabDisplayMeaning, getVocabItemKey } from "@/features/hanzihome/utils/vocab-item";
 import { z } from "zod";
 
@@ -24,16 +20,13 @@ type Nullable<T> = z.infer<z.ZodNullable<z.ZodType<T>>>;
 
 type GrammarPointReaderProps = {
  point: Nullable<GrammarViewModel>;
- status: LearningStatus;
  bookmarked: boolean;
  relatedVocab: HanziHomeVocabItem[];
  onBookmark: () => void;
- onMarkStatus: (status: LearningStatus) => void;
 };
 
 export function GrammarPointReader({
  point,
- status,
  bookmarked,
  relatedVocab,
  onBookmark,
@@ -60,9 +53,6 @@ export function GrammarPointReader({
    <article className="flex flex-col gap-4">
     <div className="flex flex-wrap items-start justify-between gap-3">
      <div className="grid min-w-0 gap-1">
-      <Badge variant="info" className="justify-self-start">
-       {status}
-      </Badge>
       <HanziAwareText
        as="h2"
        text={point.cleanTitle}

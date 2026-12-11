@@ -224,16 +224,16 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1")(
      expect(params.get("user_id")).toBe("eq.00000000-0000-4000-8000-000000000001");
      expect(params.get("select")).toContain("revision");
     }
-    await browserExpect(page.locator("[data-progress-count]")).toHaveText("0");
+    await browserExpect(page.locator("[data-bookmark-count]")).toHaveText("0");
     await browserExpect(page.locator("html")).toHaveAttribute("data-hanzi-reader-font", "kaiti");
     for (let repetition = 0; repetition < 5; repetition += 1) {
      await page.evaluate(() => window.homeDashboardHarness.resetFontCommits());
      for (let tick = 1; tick <= 30; tick += 1) {
       await page.evaluate(
-       (id) => window.homeDashboardHarness.updateProgress(id),
-       `progress-${repetition}-${tick}`,
+       (id) => window.homeDashboardHarness.addBookmark(id),
+       `bookmark-${repetition}-${tick}`,
       );
-      await browserExpect(page.locator("[data-progress-count]")).toHaveText(
+      await browserExpect(page.locator("[data-bookmark-count]")).toHaveText(
        String(repetition * 30 + tick),
       );
      }
@@ -650,11 +650,9 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1").each(continuationViewportCases)(
     await browserExpect(page.getByText(business2.label)).toHaveCount(0);
     // The continuation section leads, before the PiP hub and the recent-work panels.
     const tops = await page.evaluate(() =>
-     [
-      "#continue-learning-title",
-      "#unified-vocab-hub-heading",
-      "#recent-learning-activity-title",
-     ].map((selector) => document.querySelector(selector)?.getBoundingClientRect().top ?? -1),
+     ["#continue-learning-title", "#unified-vocab-hub-heading", "#recent-notes-title"].map(
+      (selector) => document.querySelector(selector)?.getBoundingClientRect().top ?? -1,
+     ),
     );
     expect(tops.every((top) => top >= 0)).toBe(true);
     expect(tops[0]).toBeLessThanOrEqual(tops[1] ?? 0);

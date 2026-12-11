@@ -16,11 +16,6 @@ import {
  replaceInStoreIf,
  runInLocalTransaction,
 } from "./hanzihome-local-db";
-import {
- buildPendingReviewAttemptMutation,
- type PendingReviewAttemptMutation,
- type ReviewAttemptInput,
-} from "./review-attempt-outbox";
 
 const LEGACY_LEARNING_STATE_RECORD_ID = "current";
 const LEGACY_LEARNING_STATE_PENDING_MUTATION_ID = "learning_state:current";
@@ -210,20 +205,14 @@ export async function saveLearningStateAtomic({
  baseState,
  nextState,
  expectedUpdatedAt,
- reviewAttempt,
 }: {
  ownerUserId: string;
  baseState: UserLearningState;
  nextState: UserLearningState;
  expectedUpdatedAt?: string | null;
- reviewAttempt?: {
-  attemptId: string;
-  input: ReviewAttemptInput;
- };
 }): Promise<{
  localRecord: LearningStateLocalRecord;
  pendingMutation: PendingLearningStateMutation;
- reviewMutation?: PendingReviewAttemptMutation;
 }> {
  await discardLegacyLearningStateRecords();
  const stateRecordId = learningStateRecordId(ownerUserId);
@@ -291,24 +280,12 @@ export async function saveLearningStateAtomic({
     lastError: undefined,
    };
 
-   let reviewMutation: PendingReviewAttemptMutation | undefined;
-   if (reviewAttempt) {
-    reviewMutation = buildPendingReviewAttemptMutation({
-     ownerUserId,
-     attemptId: reviewAttempt.attemptId,
-     input: reviewAttempt.input,
-     now,
-    });
-    mutationStore.put(reviewMutation);
-   }
-
    stateStore.put(localRecord);
    mutationStore.put(pendingMutation);
 
    return {
     localRecord,
     pendingMutation,
-    reviewMutation,
    };
   },
  );

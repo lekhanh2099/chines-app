@@ -35,9 +35,7 @@ function createReadQuery(
  updatedAt: string,
  overrides?: Partial<{
   settings: unknown;
-  progress: unknown;
   bookmarks: unknown;
-  review_history: unknown;
  }>,
 ) {
  const query = {
@@ -50,9 +48,7 @@ function createReadQuery(
  query.maybeSingle.mockResolvedValue({
   data: {
    settings: overrides?.settings ?? emptyLearningState.settings,
-   progress: overrides?.progress ?? emptyLearningState.progress,
    bookmarks: overrides?.bookmarks ?? emptyLearningState.bookmarks,
-   review_history: overrides?.review_history ?? emptyLearningState.reviewHistory,
    updated_at: updatedAt,
   },
   error: null,
@@ -129,7 +125,7 @@ describe("/api/learning-state", () => {
 
  it("fails closed when the authoritative row is incompatible", async () => {
   const query = createReadQuery("2026-08-19T00:00:00.000Z", {
-   review_history: { legacy: "not-an-array" },
+   bookmarks: { lessons: "not-an-array" },
   });
   supabase.from.mockReturnValue(query);
 
@@ -158,5 +154,41 @@ describe("/api/learning-state", () => {
    state: emptyLearningState,
    updatedAt: "2026-08-19T00:00:01.000Z",
   });
+ });
+ it("writes only settings and bookmarks, leaving legacy progress columns untouched", async () => {
+  const readQuery = createReadQuery("2026-08-19T00:00:00.000Z");
+  const writeQuery = {
+   update: vi.fn(),
+   eq: vi.fn(),
+   select: vi.fn(),
+   maybeSingle: vi.fn(),
+  };
+  writeQuery.update.mockReturnValue(writeQuery);
+  writeQuery.eq.mockReturnValue(writeQuery);
+  writeQuery.select.mockReturnValue(writeQuery);
+  writeQuery.maybeSingle.mockResolvedValue({
+   data: {
+    settings: emptyLearningState.settings,
+    bookmarks: emptyLearningState.bookmarks,
+    updated_at: "2026-08-19T00:00:02.000Z",
+   },
+   error: null,
+  });
+  supabase.from.mockReturnValueOnce(readQuery).mockReturnValueOnce(writeQuery);
+
+  const response = await PUT(
+   learningStateRequest("PUT", {
+    body: { state: emptyLearningState, expectedUpdatedAt: "2026-08-19T00:00:00.000Z" },
+   }),
+  );
+
+  expect(response.status).toBe(200);
+  const written = writeQuery.update.mock.calls[0]?.[0];
+  expect(Object.keys(written).toSorted()).toEqual([
+   "bookmarks",
+   "settings",
+   "updated_at",
+   "user_id",
+  ]);
  });
 });

@@ -28,8 +28,7 @@ import {
  getLessonRouteValue,
 } from "@/features/hanzihome/utils/lesson-route";
 import { parseHanziHomeModule, resolveLessonModule } from "@/features/hanzihome/workspace-modules";
-import type { HanziHomeModule, LearningStatus, ReviewResult } from "@/features/hanzihome/types";
-import type { ReviewItem } from "@/features/hanzihome/context/types";
+import type { HanziHomeModule } from "@/features/hanzihome/types";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 
@@ -238,26 +237,6 @@ export function HanziHomeWorkspace({ forcedModule }: { forcedModule?: HanziHomeM
   router.push(`/hanzihome?${nextParams.toString()}`, { scroll: false });
  };
 
- const markVocab = (id: string, status: LearningStatus) => {
-  learning.updateVocabProgress(id, status);
- };
-
- const markGrammar = (id: string, status: LearningStatus) => {
-  learning.updateGrammarProgress(id, status);
- };
-
- const answerReview = (item: ReviewItem, result: ReviewResult) => {
-  learning.appendReviewHistory(item, result);
-
-  if (item.type === "vocab") {
-   markVocab(item.id, result === "known" ? "known" : result === "hard" ? "hard" : "learning");
-  }
-
-  if (item.type === "grammar") {
-   markGrammar(item.id, result === "known" ? "known" : result === "hard" ? "hard" : "learning");
-  }
- };
-
  const isLessonWorkspaceLoading =
   resolvedActiveModule !== "radicals" && (isCourseLessonsLoading || activeLessonDetail.isLoading);
  const isRadicalsLoading = resolvedActiveModule === "radicals" && catalogQuery.isPending;
@@ -344,10 +323,7 @@ export function HanziHomeWorkspace({ forcedModule }: { forcedModule?: HanziHomeM
         onSelectModule={selectModule}
         onUpdateLearningSettings={learning.updateSettings}
         onBookmarkVocab={(id) => learning.toggleBookmark("vocab", id)}
-        onMarkVocab={markVocab}
         onBookmarkGrammar={(id) => learning.toggleBookmark("grammar", id)}
-        onMarkGrammar={markGrammar}
-        onAnswerReview={answerReview}
        />
       )
      )}

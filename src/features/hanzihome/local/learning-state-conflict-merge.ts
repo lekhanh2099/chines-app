@@ -1,6 +1,5 @@
 import type {
  CustomVocabItem,
- LearningProgressItem,
  LessonTextDisplaySettings,
  UserLearningState,
 } from "@/features/hanzihome/types";
@@ -14,8 +13,6 @@ import {
  DEFAULT_DIALOGUE_VOICE_A,
  DEFAULT_DIALOGUE_VOICE_B,
 } from "@/stores/speech/dialogue-voice-store";
-
-type OptionalProgressItem = LearningProgressItem | undefined;
 
 function mergeScalarField<T>(base: T, local: T, remote: T): T {
  return Object.is(local, base) ? remote : local;
@@ -58,54 +55,6 @@ function mergeLessonTextDisplayMode(
   hanziSize: mergeScalarField(baseValue.hanziSize, localValue.hanziSize, remoteValue.hanziSize),
   revealMode: mergeScalarField(baseValue.revealMode, localValue.revealMode, remoteValue.revealMode),
  };
-}
-
-function progressItemsEqual(left: OptionalProgressItem, right: OptionalProgressItem) {
- return (
-  left?.level === right?.level &&
-  left?.status === right?.status &&
-  left?.lastReviewedAt === right?.lastReviewedAt
- );
-}
-
-function reviewedAtMs(item: OptionalProgressItem) {
- if (!item?.lastReviewedAt) return Number.NEGATIVE_INFINITY;
- const parsed = Date.parse(item.lastReviewedAt);
- return Number.isNaN(parsed) ? Number.NEGATIVE_INFINITY : parsed;
-}
-
-function resolveConcurrentProgress(
- local: OptionalProgressItem,
- remote: OptionalProgressItem,
-): OptionalProgressItem {
- if (local === undefined) return undefined;
- if (remote === undefined) return local;
-
- return reviewedAtMs(remote) > reviewedAtMs(local) ? remote : local;
-}
-
-function mergeProgressMap(
- base: Record<string, LearningProgressItem>,
- local: Record<string, LearningProgressItem>,
- remote: Record<string, LearningProgressItem>,
-) {
- const merged = { ...remote };
- const ids = new Set([...Object.keys(base), ...Object.keys(local)]);
-
- for (const id of ids) {
-  const baseItem = base[id];
-  const localItem = local[id];
-  if (progressItemsEqual(localItem, baseItem)) continue;
-
-  const remoteItem = remote[id];
-  const remoteChanged = !progressItemsEqual(remoteItem, baseItem);
-  const resolved = remoteChanged ? resolveConcurrentProgress(localItem, remoteItem) : localItem;
-
-  if (resolved === undefined) delete merged[id];
-  else merged[id] = resolved;
- }
-
- return merged;
 }
 
 function mergeMembershipList(base: string[], local: string[], remote: string[]) {
@@ -191,10 +140,6 @@ function mergeLatestTimestamps(
  return merged;
 }
 
-function reviewKey(item: UserLearningState["reviewHistory"][number]) {
- return `${item.type}:${item.id}:${item.result}:${item.answeredAt}`;
-}
-
 /**
  * Rebase one pending local learning-state generation over the latest remote row.
  *
@@ -204,12 +149,7 @@ function reviewKey(item: UserLearningState["reviewHistory"][number]) {
  * - lesson display settings merge per nested field against the product defaults when absent;
  * - per-book study times (`bookLastStudiedAt`) keep the later timestamp per book, so recency
  *   from either generation survives and the most recent book is the same on every device;
- * - bookmark arrays are membership sets: local add/remove deltas apply to the latest remote set;
- * - progress items are atomic review snapshots. If both sides changed the same item, the later
- *   valid `lastReviewedAt` wins; an exact/missing timestamp tie keeps the pending local intent;
- * - local explicit progress deletion wins a same-item conflict because deletion has no review
- *   timestamp to compare;
- * - review history remains additive until P1-02 moves immutable evidence to its declared owner.
+ * - bookmark arrays are membership sets: local add/remove deltas apply to the latest remote set.
  */
 export function mergeLearningStateAfterConflict({
  base,
@@ -333,17 +273,6 @@ export function mergeLearningStateAfterConflict({
  if (mergedCustomVocab === undefined) delete settings.customVocab;
  else settings.customVocab = mergedCustomVocab;
 
- const vocab = mergeProgressMap(
-  base.progress.vocab ?? {},
-  local.progress.vocab ?? {},
-  remote.progress.vocab ?? {},
- );
- const grammar = mergeProgressMap(
-  base.progress.grammar ?? {},
-  local.progress.grammar ?? {},
-  remote.progress.grammar ?? {},
- );
-
  const bookmarks = {
   lessons: mergeMembershipList(
    base.bookmarks.lessons ?? [],
@@ -367,21 +296,8 @@ export function mergeLearningStateAfterConflict({
   ),
  };
 
- const baseReviewKeys = new Set(base.reviewHistory.map(reviewKey));
- const remoteReviewKeys = new Set(remote.reviewHistory.map(reviewKey));
- const reviewHistory = [...remote.reviewHistory];
- for (const item of local.reviewHistory) {
-  const key = reviewKey(item);
-  if (!baseReviewKeys.has(key) && !remoteReviewKeys.has(key)) {
-   reviewHistory.push(item);
-   remoteReviewKeys.add(key);
-  }
- }
-
  return normalizeLearningState({
   settings,
-  progress: { vocab, grammar },
   bookmarks,
-  reviewHistory,
  });
 }

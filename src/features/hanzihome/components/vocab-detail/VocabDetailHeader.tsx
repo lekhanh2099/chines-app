@@ -1,5 +1,7 @@
 import { Bookmark } from "lucide-react";
 
+import { PartOfSpeechLabel } from "@/features/hanzihome/components/vocab/PartOfSpeechLabel";
+import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
@@ -48,11 +50,7 @@ export function VocabDetailHeader({
     </div>
 
     <div className="flex flex-wrap items-center gap-2">
-     {word.pos.raw_vi && (
-      <Badge variant="default" size="sm" casing="natural">
-       {word.pos.raw_vi}
-      </Badge>
-     )}
+     <PartOfSpeechLabel tags={parsePartOfSpeech(word.pos.raw_cn, word.pos.raw_vi)} />
 
      {word.level_tag !== "unknown" && (
       <Badge variant="default" size="sm" casing="natural">

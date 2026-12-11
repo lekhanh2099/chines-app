@@ -206,18 +206,13 @@ function renderWorkspace(element: ReactNode, shellMessages = shellVi, locale: Ap
     lesson={lesson}
     learningState={{
      settings: {},
-     progress: { vocab: {}, grammar: {} },
      bookmarks: { lessons: [], vocab: [], grammar: [], radicals: [] },
-     reviewHistory: [],
     }}
     activeModule="lessonText"
     onSelectModule={vi.fn()}
     onUpdateLearningSettings={vi.fn()}
     onBookmarkVocab={vi.fn()}
-    onMarkVocab={vi.fn()}
     onBookmarkGrammar={vi.fn()}
-    onMarkGrammar={vi.fn()}
-    onAnswerReview={vi.fn()}
    >
     {element}
    </HanziHomeFeatureProvider>

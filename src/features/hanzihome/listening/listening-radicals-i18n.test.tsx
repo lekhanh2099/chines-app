@@ -112,10 +112,7 @@ const runtime: HanziHomeFeatureRuntime = {
  selectModule: noop,
  updateLearningSettings: noop,
  bookmarkVocab: noop,
- markVocab: noop,
  bookmarkGrammar: noop,
- markGrammar: noop,
- answerReview: noop,
 };
 describe("Listening and radical locale ownership", () => {
  it.each(cases)("localizes chrome and keeps learner content in $locale", async (item) => {

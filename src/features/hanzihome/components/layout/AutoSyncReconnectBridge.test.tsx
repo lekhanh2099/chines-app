@@ -14,25 +14,6 @@ vi.mock("@tanstack/react-query", () => ({
  }),
 }));
 
-vi.mock("next-intl", () => ({
- useTranslations: () => (key: string, values?: { count?: number }) =>
-  `${key}:${values?.count ?? 0}`,
-}));
-
-vi.mock("sonner", () => ({
- toast: {
-  success: vi.fn(),
- },
-}));
-
-vi.mock("@/features/hanzihome/local/review-attempt-outbox", () => ({
- syncPendingReviewAttempts: vi.fn().mockResolvedValue({
-  status: "synced",
-  syncedCount: 3,
-  pendingCount: 0,
- }),
-}));
-
 vi.mock("@/lib/supabase/client", () => ({
  createClient: vi.fn().mockReturnValue({}),
 }));
