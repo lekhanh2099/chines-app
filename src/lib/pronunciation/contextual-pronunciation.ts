@@ -2,10 +2,11 @@ import { pinyin, polyphonic } from "pinyin-pro";
 
 import {
  POLYPHONIC_DICTIONARY,
- ERHUA_WORDS,
  ensurePinyinEngineInitialized,
  getGrammarPinyin,
+ getNeutralToneLexiconReadings,
  getToneSandhiPinyin,
+ isRhoticEr,
 } from "./pinyin-engine.ts";
 import {
  classify,
@@ -415,6 +416,18 @@ export function analyzeContextualPronunciation(
       providedDictionarySet,
      )
    : new Map<number, string>();
+ const hanziIndexByGrapheme = new Map(
+  graphemes
+   .flatMap((item, graphemeIndex) => (classify(item.segment) === "hanzi" ? [graphemeIndex] : []))
+   .map((graphemeIndex, index) => [graphemeIndex, index]),
+ );
+ const lexiconReadings =
+  readingsAligned && hanziCount > 1
+   ? getNeutralToneLexiconReadings(chineseChars, (graphemeIndex) => {
+      const index = hanziIndexByGrapheme.get(graphemeIndex);
+      return index === undefined ? null : displayPinyin(lexicalValues[index] || null);
+     })
+   : new Map<number, string>();
  const glyphs: ContextualPronunciationGlyph[] = [];
  let hanziIndex = 0;
  for (const [graphemeIndex, item] of graphemes.entries()) {
@@ -435,11 +448,15 @@ export function analyzeContextualPronunciation(
    readingAvailable && !providedDictionaryReadings.has(item.index)
     ? normalizeReading(getGrammarPinyin(chineseChars, graphemeIndex))
     : null;
+  const lexiconSyllable = lexiconReadings.get(graphemeIndex);
   const dictionaryKey =
    providedDictionaryReadings.get(item.index) ??
    (grammarKey !== null && dictionaryReadings.get(item.index) !== grammarKey
     ? null
-    : (dictionaryReadings.get(item.index) ?? null));
+    : (dictionaryReadings.get(item.index) ??
+      (grammarKey === null && lexiconSyllable !== undefined
+       ? normalizeReading(lexiconSyllable)
+       : null)));
   const contextualLexicalKey = grammarKey ?? lexicalKey;
   const contextualSpokenKey =
    grammarKey ?? normalizeReading(getToneSandhiPinyin(chineseChars, graphemeIndex)) ?? spokenKey;
@@ -464,9 +481,7 @@ export function analyzeContextualPronunciation(
           ? dictionarySpellings.get(item.index)
           : item.segment === "儿" &&
               !lexicalErStarts.has(item.index) &&
-              ERHUA_WORDS.some((word) =>
-               normalizedText.endsWith(word, item.index + item.segment.length),
-              )
+              isRhoticEr(chineseChars, graphemeIndex)
             ? "r"
             : null;
   const selectedAlternatives = [

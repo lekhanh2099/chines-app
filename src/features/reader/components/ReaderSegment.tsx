@@ -20,6 +20,7 @@ import type { ReaderServices } from "../runtime/reader-services";
 import type { LearnerGlyphModel } from "./learner-glyphs";
 import { getReaderTypographyStyle } from "./reader-typography";
 import {
+ indexSeparableVerbs,
  renderLearnerGrapheme,
  renderLearnerReadingUnit,
  useLearnerPinyinPeek,
@@ -52,6 +53,10 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
  const graphemes = useMemo(
   () => [...new Intl.Segmenter("zh-CN", { granularity: "grapheme" }).segment(segment?.zh ?? "")],
   [segment?.zh],
+ );
+ const separableVerbByStart = useMemo(
+  () => (display.showSeparableVerbs ? indexSeparableVerbs(segment?.zh ?? "") : undefined),
+  [display.showSeparableVerbs, segment?.zh],
  );
  const textLabels = useTranslations("Reader.document.text");
  const toolsLabels = useTranslations("Reader.study.chrome.tools");
@@ -163,6 +168,7 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
   inlinePinyin,
   showPinyin: display.showPinyin,
   vocabularyByStart,
+  separableVerbByStart,
   pinyinPeek,
   status,
   progress,

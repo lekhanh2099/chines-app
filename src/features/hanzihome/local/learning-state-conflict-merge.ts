@@ -49,6 +49,11 @@ function mergeLessonTextDisplayMode(
    localValue.showAnswers,
    remoteValue.showAnswers,
   ),
+  showSeparableVerbs: mergeScalarField(
+   baseValue.showSeparableVerbs,
+   localValue.showSeparableVerbs,
+   remoteValue.showSeparableVerbs,
+  ),
   hanziFont: mergeScalarField(baseValue.hanziFont, localValue.hanziFont, remoteValue.hanziFont),
   hanziSize: mergeScalarField(baseValue.hanziSize, localValue.hanziSize, remoteValue.hanziSize),
   revealMode: mergeScalarField(baseValue.revealMode, localValue.revealMode, remoteValue.revealMode),

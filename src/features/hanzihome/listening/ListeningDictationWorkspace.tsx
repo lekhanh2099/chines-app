@@ -28,11 +28,10 @@ import { useHanziHomeRuntime } from "@/features/hanzihome/context/runtime";
 import { lessonDisplaySettings } from "@/features/hanzihome/utils/learning-state";
 import type { DictationAttempt } from "@/features/dictation/dictation-session";
 import { useDictationAttempts } from "@/features/dictation/useDictationAttempts";
-import { dictationEntryText } from "@/features/dictation/dictation-workspace-utils";
+import { practiceEntryFromTranscript } from "@/features/dictation/dictation-workspace-utils";
+import { DictationPracticeSurface } from "@/features/hanzihome/practice/lesson-dictation/DictationPracticeSurface";
 
 import { ListeningTranscriptBlock } from "./ListeningTranscriptBlock";
-import { MandarinTtsControls } from "./MandarinTtsControls";
-import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 import { LISTENING_CATEGORIES } from "./listening.types";
 import {
  itemsForListeningSection,
@@ -202,11 +201,9 @@ export function ListeningDictationWorkspace() {
  const t = useTranslations("Listening");
  const runtime = useHanziHomeRuntime();
  const displayMode = lessonDisplaySettings(runtime.learningState, runtime.lesson);
- const tts = useSharedMandarinTts();
  const query = useHanziHomeListeningLesson(runtime.lesson.id);
  const [selectedSectionId, setSelectedSectionId] =
   useState<z.infer<z.ZodNullable<z.ZodString>>>(null);
- const [playbackMode, setPlaybackMode] = useState<"sentence" | "passage">("sentence");
  const { persistAttempt, attemptSaveError } = useDictationAttempts();
  const [sidebarOpen, setSidebarOpen] = useState(true);
  const bundle = query.data;
@@ -220,7 +217,6 @@ export function ListeningDictationWorkspace() {
   () => (selectedSection ? transcriptsForListeningSection(selectedSection, selectedItems) : []),
   [selectedItems, selectedSection],
  );
- const playAllText = transcriptEntries.map(dictationEntryText).join("\n");
 
  if (query.isPending) {
   return (
@@ -327,30 +323,6 @@ export function ListeningDictationWorkspace() {
    actions={<Badge variant="purple">{t("paragraphs", { count: transcriptEntries.length })}</Badge>}
   >
    <div className="grid gap-2.5">
-    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("playbackMode")}>
-     <StudyInstructionText variant="caption" tone="muted" weight="black">
-      {t("replayLabel")}
-     </StudyInstructionText>
-     <Button
-      type="button"
-      size="sm"
-      variant={playbackMode === "sentence" ? "active" : "outline"}
-      aria-pressed={playbackMode === "sentence"}
-      onClick={() => setPlaybackMode("sentence")}
-     >
-      {t("sentenceMode")}
-     </Button>
-     <Button
-      type="button"
-      size="sm"
-      variant={playbackMode === "passage" ? "active" : "outline"}
-      aria-pressed={playbackMode === "passage"}
-      onClick={() => setPlaybackMode("passage")}
-     >
-      {t("paragraphMode")}
-     </Button>
-    </div>
-    <MandarinTtsControls text={playAllText} tts={tts} />
     {attemptSaveError ? (
      <StudyInstructionText variant="caption" tone="danger">
       {t("saveError")}
@@ -377,15 +349,11 @@ export function ListeningDictationWorkspace() {
     </Card>
 
     {transcriptEntries.length > 0 ? (
-     <DictationCards
+     <DictationPracticeSurface
       key={selectedSection.id}
-      entries={transcriptEntries}
-      displayMode={displayMode}
-      onSpeak={tts.speak}
-      onSpeakSequence={tts.speakSequence}
+      entries={transcriptEntries.map(practiceEntryFromTranscript)}
+      referenceTitle={selectedSection.titleZh}
       onAttempt={persistAttempt}
-      playbackMode={playbackMode}
-      passageText={playAllText}
      />
     ) : (
      <Card variant="subtle" padding="lg">

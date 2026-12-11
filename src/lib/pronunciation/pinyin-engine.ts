@@ -1,5 +1,8 @@
 import { customPinyin, pinyin, polyphonic } from "pinyin-pro";
 
+import pinyinLexicon from "./pinyin-lexicon.generated.json";
+import { findSeparableVerbs } from "./separable-verbs";
+
 /**
  * Curated high-accuracy polyphone phrase dictionary for Mandarin Chinese.
  * Overrides default pinyin-pro lookups for high-frequency HSK 1-6 terms
@@ -905,7 +908,116 @@ export const POLYPHONIC_DICTIONARY: Readonly<Record<string, string>> = {
  干什么: "gàn shén me",
  怎么了: "zěn me le",
  怎么样: "zěn me yàng",
+ 临了: "lín liǎo",
+ 转转: "zhuàn zhuan",
+ 主要是: "zhǔ yào shì",
+ 只要是: "zhǐ yào shì",
 };
+
+const NEUTRAL_TONE_WORDS: ReadonlyMap<string, string> = new Map(
+ Object.entries(pinyinLexicon.neutralTone),
+);
+const NEUTRAL_TONE_MAX_LENGTH = 4;
+const wordSegmenter = new Intl.Segmenter("zh-CN", { granularity: "word" });
+const TONE_MARKS = /[\u0300\u0301\u0304\u030c]/gu;
+
+/** Toneless spelling of a marked syllable (lǎo -> lao, lǜ -> lü). */
+export function pinyinBase(syllable: string): string {
+ return syllable.normalize("NFD").replace(TONE_MARKS, "").normalize("NFC");
+}
+
+/**
+ * Standard neutral-tone readings (老实 lǎo shi, 虫子 chóng zi) from the vendored
+ * 现代汉语词典 subset, applied per segmented word so a dictionary word never spans
+ * a word boundary (热爱|人民 is not 爱人, 这么|着急 is not 这么着). A word that is
+ * the entire segmented word replaces the reading (似的 shì de). A word that heads
+ * it (脑子|里), or a 子/头 noun that closes it (小|虫子), neutralizes the tone of
+ * the base syllable the engine already chose; any other word inside it (主要是 is
+ * not 要是) or inside a reduplicated form (马马虎虎) does not apply. Returns the
+ * replaced syllable by character index.
+ */
+export function getNeutralToneLexiconReadings(
+ chars: readonly string[],
+ currentSyllable: (index: number) => string | null,
+): ReadonlyMap<number, string> {
+ const readings = new Map<number, string>();
+ const charIndexByOffset = new Map<number, number>();
+ let offset = 0;
+ for (const [index, char] of chars.entries()) {
+  charIndexByOffset.set(offset, index);
+  offset += char.length;
+ }
+ for (const segment of wordSegmenter.segment(chars.join(""))) {
+  const start = charIndexByOffset.get(segment.index);
+  if (!segment.isWordLike || start === undefined) continue;
+  const segmentChars = Array.from(segment.segment);
+  const reduplicated = segmentChars.some((char, index) => char === segmentChars[index + 1]);
+  const candidates = [];
+  for (
+   let length = Math.min(NEUTRAL_TONE_MAX_LENGTH, segmentChars.length);
+   length >= 2;
+   length -= 1
+  ) {
+   candidates.push({ offset: 0, length });
+   // A 子/头 noun closing the segment keeps its suffix tone (一下子, 小虫子).
+   if (length < segmentChars.length && /^[子头]$/u.test(segmentChars.at(-1) ?? ""))
+    candidates.push({ offset: segmentChars.length - length, length });
+  }
+  for (const { offset: wordOffset, length } of candidates) {
+   const wholeWord = length === segmentChars.length;
+   if (!wholeWord && reduplicated) break;
+   const wordStart = start + wordOffset;
+   const syllables = NEUTRAL_TONE_WORDS.get(
+    segmentChars.slice(wordOffset, wordOffset + length).join(""),
+   )?.split(" ");
+   if (syllables === undefined || syllables.length !== length) continue;
+   // A grammatical reading splits the dictionary word (认真地道歉 is 地 de + 道歉).
+   if (
+    syllables.some((syllable, syllableIndex) => {
+     const grammar = getGrammarPinyin(chars, wordStart + syllableIndex);
+     return grammar !== "" && grammar !== syllable;
+    })
+   )
+    continue;
+   for (const [syllableIndex, syllable] of syllables.entries()) {
+    const current = currentSyllable(wordStart + syllableIndex);
+    const neutralizesCurrent =
+     current !== null && pinyinBase(syllable) === syllable && pinyinBase(current) === syllable;
+    if (wholeWord || neutralizesCurrent) readings.set(wordStart + syllableIndex, syllable);
+   }
+   break;
+  }
+ }
+ return readings;
+}
+
+/** Words in which 地 is the noun dì; any other modifier + 地 + predicate is the particle de. */
+const DI_NOUN_WORDS: ReadonlySet<string> = new Set([
+ ...pinyinLexicon.diWords,
+ "房地产",
+ "人生地不熟",
+ "设身处地",
+ "阴曹地府",
+ "瓜地",
+ "菜地",
+ "麦地",
+ "太阳地",
+ "沙地",
+ "甘地",
+ "惊天动地",
+ "感天动地",
+ "地里",
+]);
+const DI_NOUN_WORD_MAX_LENGTH = 5;
+
+/** Words in which 儿 keeps the full syllable ér; any other 儿 after a Hanzi is rhotic r. */
+const LEXICAL_ER_WORDS: ReadonlySet<string> = new Set([
+ ...pinyinLexicon.lexicalEr,
+ "育儿",
+ "养儿",
+ "患儿",
+ "健儿",
+]);
 
 let isEngineInitialized = false;
 
@@ -983,6 +1095,26 @@ export const ERHUA_WORDS: readonly string[] = [
  "头儿",
  "走调儿",
 ];
+
+/**
+ * 儿 after a Hanzi is the rhotic suffix r (刺儿 cìr, 鸟儿 niǎor) unless it
+ * belongs to a word where 儿 keeps the syllable ér (女儿, 婴儿, 儿子). The reviewed
+ * erhua words win over a lexical word they overlap (小孩儿 over 孩儿).
+ */
+export function isRhoticEr(chars: readonly string[], index: number): boolean {
+ if (chars[index] !== "儿") return false;
+ const prev = chars[index - 1] ?? "";
+ if (!CHINESE_CHAR_REGEX.test(prev) || prev === "儿") return false;
+ const ending = chars.slice(Math.max(0, index - 3), index + 1).join("");
+ if (ERHUA_WORDS.some((word) => ending.endsWith(word))) return true;
+ for (let start = Math.max(0, index - 3); start <= index; start += 1) {
+  for (let end = index + 1; end <= Math.min(chars.length, start + 4); end += 1) {
+   if (end - start >= 2 && LEXICAL_ER_WORDS.has(chars.slice(start, end).join(""))) return false;
+  }
+ }
+ // 一儿一女: a counted 儿 is the noun ér.
+ return !(prev === "一" && chars[index + 1] === "一");
+}
 
 const VERBS_BEFORE_DE = new Set([
  "跑",
@@ -1735,7 +1867,36 @@ const PREDICATES_AFTER_DE = new Set([
  "面对",
 ]);
 
+// Monosyllabic action verbs whose AA reduplication (试试, 冲冲) reads the second
+// syllable in the neutral tone. Verbs whose AA form is also a noun or idiom
+// (泡泡, 画画, 念念不忘, 摇摇晃晃) are deliberately absent.
 const REDUPLICATED_VERBS = new Set([
+ "冲",
+ "谈",
+ "闻",
+ "查",
+ "翻",
+ "抱",
+ "擦",
+ "扫",
+ "动",
+ "转",
+ "唱",
+ "猜",
+ "揉",
+ "捏",
+ "晒",
+ "修",
+ "改",
+ "补",
+ "劝",
+ "管",
+ "歇",
+ "躺",
+ "讲",
+ "算",
+ "推",
+ "吹",
  "看",
  "走",
  "想",
@@ -1914,6 +2075,36 @@ const COMPLEMENTS_AFTER_DE = new Set([
 
 const LAND_VERBS_BEFORE_DI = new Set(["挖", "锄", "耕", "种", "租", "买", "卖", "占", "征", "犁"]);
 
+// Function words, classifiers and locative heads before 地 make it the noun dì
+// (在地上, 这块地, 满地, 种的地); they never form an adverbial modifier.
+const NON_MODIFIERS_BEFORE_DI =
+ /^[在到从往向于一两几每这那哪此该本的块片亩满遍就随着了和与及或把被让叫给是有为对上下里中外内土田草荒陆坡山扫铺躺倒跪趴坐落入腾各某]$/u;
+
+/**
+ * The adverbial particle is open-class: any modifier word can precede 地 (幽默地,
+ * 越来越多地), while the noun dì appears in a closed set of dictionary words
+ * (土地, 特地, 目的地). So 地 after a Hanzi modifier is de unless it completes such
+ * a word or follows a word that cannot modify a predicate. The predicate checks
+ * in `isAdverbialDe` still apply.
+ */
+function isOpenAdverbialModifier(chineseChars: readonly string[], index: number): boolean {
+ const prev = chineseChars[index - 1] ?? "";
+ if (NON_MODIFIERS_BEFORE_DI.test(prev) || NOUN_PREFIXES_BEFORE_DI.has(prev)) return false;
+ // 北京、上海等地 lists places; 平等地 and 同等地 are modifiers.
+ if (prev === "等" && !/^[平均相对同对]$/u.test(chineseChars[index - 2] ?? "")) return false;
+ // An unlisted modifier does not outweigh a dictionary noun (地点, 各地, 地下水).
+ for (let start = Math.max(0, index - DI_NOUN_WORD_MAX_LENGTH + 1); start <= index; start += 1) {
+  for (
+   let end = index + 1;
+   end <= Math.min(chineseChars.length, start + DI_NOUN_WORD_MAX_LENGTH);
+   end += 1
+  ) {
+   if (end - start >= 2 && DI_NOUN_WORDS.has(chineseChars.slice(start, end).join(""))) return false;
+  }
+ }
+ return true;
+}
+
 /** Recognize a modifier plus predicate without enumerating whole pinyin phrases. */
 function isAdverbialDe(chineseChars: readonly string[], index: number): boolean {
  if (chineseChars[index] !== "地") return false;
@@ -1974,7 +2165,8 @@ function isAdverbialDe(chineseChars: readonly string[], index: number): boolean 
   !knownModifier &&
   !recurringModifier &&
   !comparison &&
-  !negatedModifier
+  !negatedModifier &&
+  !isOpenAdverbialModifier(chineseChars, index)
  )
   return false;
  // A quantified noun (一块块地) does not establish an adverbial boundary.
@@ -2029,7 +2221,70 @@ function isAdverbialDe(chineseChars: readonly string[], index: number): boolean 
  );
 }
 
+// Non-motion action verbs take experiential 过 (吃过, 咬过, 受到过). Motion and
+// passing verbs (走过, 穿过, 经过, 通过) stay ambiguous with directional guò and are
+// left to the dictionary.
+const EXPERIENTIAL_VERBS_BEFORE_GUO =
+ /^[看听吃读用学见问做说买卖写到住玩试尝喝戴想梦爱恨骂打骗借还送教讲谈唱画拍碰遇受考当干练种养骑坐参访抽咬摸闻研找丢输赢赚帮救哭笑怕犯有去来见做病租演弹拉吵聊碰尝用]$/u;
+
+// A determiner, numeral or classifier noun before 种 makes it the measure word or
+// noun zhǒng (这种花, 各种菜, 三种, 品种); only a free 种 can be the verb zhòng.
+const DETERMINERS_BEFORE_ZHONG =
+ /^[这那哪各某每此该本同一二三四五六七八九十两几多数百千万任何品物人兵良火杂纯变工剧语险特新类军播配接绝有]$/u;
+// Aspect particles, resultative complements, cultivation compounds and crops
+// identify the verb 种 (种着, 种上, 种植, 种花, 种地).
+const PLANTING_CONTEXT_AFTER_ZHONG =
+ /^(?:[着了过上下在出满好活完得植]|[地田菜花树草瓜豆粮麦稻果竹茶棉苗庄](?![类子族])|点儿?[菜花树草瓜豆])/u;
+// 的 after an agent nominalizes the verb: 自己种的, 我们种的.
+const AGENTS_BEFORE_ZHONG_DE = /^[己我你他她们家民农人谁]$/u;
+
+/** 种 is the verb zhòng only in a positively identified planting context. */
+function isPlantingZhong(chineseChars: readonly string[], index: number): boolean {
+ const prev = chineseChars[index - 1] ?? "";
+ const next = chineseChars[index + 1] ?? "";
+ if (DETERMINERS_BEFORE_ZHONG.test(prev)) return false;
+ if (/^[0-9０-９]$/u.test(prev)) return false;
+ if (next === "的") return AGENTS_BEFORE_ZHONG_DE.test(prev);
+ return PLANTING_CONTEXT_AFTER_ZHONG.test(chineseChars.slice(index + 1, index + 4).join(""));
+}
+
 /** Return a positively identified grammatical reading, or leave inference to the library. */
+const splitSeparableVerbReadingsCache = new WeakMap<
+ readonly string[],
+ ReadonlyMap<number, string>
+>();
+
+/**
+ * A split separable verb keeps the word's reading on both parts: 睡好觉 shuì…jiào,
+ * 请了三天假 qǐng…jià, 理了发 lǐ…fà, where the object read alone defaults to another
+ * reading. Returns the word syllable by character index for polyphonic parts only.
+ */
+function getSplitSeparableVerbReadings(chars: readonly string[]): ReadonlyMap<number, string> {
+ const cached = splitSeparableVerbReadingsCache.get(chars);
+ if (cached !== undefined) return cached;
+ const readings = new Map<number, string>();
+ const indexByOffset = new Map<number, number>();
+ let offset = 0;
+ for (const [index, char] of chars.entries()) {
+  indexByOffset.set(offset, index);
+  offset += char.length;
+ }
+ for (const match of findSeparableVerbs(chars.join(""))) {
+  if (match.verbEnd === match.objectStart) continue;
+  const syllables = pinyin(match.word, { type: "array" });
+  const parts = [match.verbStart, match.objectStart];
+  for (const [part, start] of parts.entries()) {
+   const index = indexByOffset.get(start);
+   const char = chars[index ?? -1];
+   const syllable = syllables[part];
+   if (index === undefined || char === undefined || syllable === undefined) continue;
+   if ((polyphonic(char, { type: "array" })[0]?.length ?? 0) > 1) readings.set(index, syllable);
+  }
+ }
+ splitSeparableVerbReadingsCache.set(chars, readings);
+ return readings;
+}
+
 export function getGrammarPinyin(chineseChars: readonly string[], index: number): string {
  const char = chineseChars[index];
  const prev = chineseChars[index - 1];
@@ -2046,6 +2301,10 @@ export function getGrammarPinyin(chineseChars: readonly string[], index: number)
  }
 
  if (char === "地") return isAdverbialDe(chineseChars, index) ? "de" : "";
+ if (char === "种" && isPlantingZhong(chineseChars, index)) return "zhòng";
+
+ const separableReading = getSplitSeparableVerbReadings(chineseChars).get(index);
+ if (separableReading !== undefined) return separableReading;
 
  if (
   char &&
@@ -2057,7 +2316,9 @@ export function getGrammarPinyin(chineseChars: readonly string[], index: number)
    chineseChars.slice(index, index + 2).join(""),
   ) &&
   !(next && next === chineseChars[index + 2]) &&
-  !(prevPrev && prevPrev === chineseChars[index - 3])
+  !(prevPrev && prevPrev === chineseChars[index - 3]) &&
+  // ABB adjectives (兴冲冲, 气冲冲) are not verb reduplication.
+  !(char === "冲" && /^[兴气怒急]$/u.test(prevPrev ?? ""))
  )
   return pinyin(char, { toneType: "none" });
 
@@ -2081,8 +2342,9 @@ export function getGrammarPinyin(chineseChars: readonly string[], index: number)
 
  if (
   char === "过" &&
-  /^[看听吃读用学见问做说买]$/u.test(prev ?? "") &&
-  !/^[来去头分度火量半]$/u.test(next ?? "")
+  EXPERIENTIAL_VERBS_BEFORE_GUO.test(prev ?? "") &&
+  !/^[来去头分度火量半年节程失错期河桥关夜冬渡]$/u.test(next ?? "") &&
+  !(next === "日" && chineseChars[index + 2] === "子")
  )
   return "guo";
 
@@ -2741,6 +3003,13 @@ export function generateSmartPinyin(chinese: string): SmartPinyinResult {
   syllables.length = chars.length;
  }
 
+ for (const [index, syllable] of getNeutralToneLexiconReadings(
+  chars,
+  (index) => syllables[index] ?? null,
+ )) {
+  syllables[index] = syllable;
+ }
+
  // Apply contextual grammar heuristics
  applyGrammarHeuristics(chars, syllables);
  const wordSegments = [...new Intl.Segmenter("zh-CN", { granularity: "word" }).segment(chinese)];
@@ -2753,12 +3022,7 @@ export function generateSmartPinyin(chinese: string): SmartPinyinResult {
   if (
    char === "儿" &&
    !lexicalErStarts.has(chars.slice(0, index).join("").length) &&
-   ERHUA_WORDS.some((word) =>
-    chars
-     .slice(Math.max(0, index - 3), index + 1)
-     .join("")
-     .endsWith(word),
-   )
+   isRhoticEr(chars, index)
   ) {
    syllables[index] = "r";
    // 儿子 must not consume the 子 of a following word (这儿 + 子弹).

@@ -89,6 +89,30 @@ describe("resolveListeningShortcut", () => {
   );
  });
 
+ it("maps Option/Alt combinations to video-player controls, also while editing", () => {
+  const alt = { altKey: true };
+  for (const editable of [false, true]) {
+   expect(resolveListeningShortcut(event("ArrowLeft", "ArrowLeft", alt), editable)).toBe(
+    ListeningShortcutAction.SeekBack,
+   );
+   expect(resolveListeningShortcut(event("ArrowRight", "ArrowRight", alt), editable)).toBe(
+    ListeningShortcutAction.SeekForward,
+   );
+   expect(resolveListeningShortcut(event("ArrowUp", "ArrowUp", alt), editable)).toBe(
+    ListeningShortcutAction.RateUp,
+   );
+   expect(resolveListeningShortcut(event("ArrowDown", "ArrowDown", alt), editable)).toBe(
+    ListeningShortcutAction.RateDown,
+   );
+   expect(resolveListeningShortcut(event("KeyL", "¬", alt), editable)).toBe(
+    ListeningShortcutAction.ToggleLoop,
+   );
+   expect(resolveListeningShortcut(event("KeyR", "®", alt), editable)).toBe(
+    ListeningShortcutAction.Repeat,
+   );
+  }
+ });
+
  it("ignores unrelated keys", () => {
   expect(resolveListeningShortcut(event("KeyA", "a"), false)).toBeNull();
  });

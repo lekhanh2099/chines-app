@@ -26,6 +26,7 @@ import {
  type ContextualPronunciationGlyph,
  type ContextualReadingUnit,
 } from "@/lib/pronunciation/contextual-pronunciation";
+import { findSeparableVerbs, type SeparableVerbMatch } from "@/lib/pronunciation/separable-verbs";
 
 /** What one grapheme shows and does; each learner text surface resolves it from its own annotations and playback. */
 export type LearnerGlyphState = {
@@ -59,6 +60,8 @@ export type LearnerGlyphModel = {
   hold: (key: string) => void;
  };
  stateFor: (grapheme: Intl.SegmentData, index: number) => LearnerGlyphState;
+ /** Separable verb (离合词) occurrence covering each code-unit offset of its verb and object parts. */
+ separableVerbByStart?: ReadonlyMap<number, SeparableVerbMatch>;
  pinyinInspectable: boolean;
  onInspectPinyin: (glyph: ContextualPronunciationGlyph, element: HTMLElement) => void;
  labels: ReturnType<typeof useTranslations<"Reader.document.text">>;
@@ -67,6 +70,62 @@ export type LearnerGlyphModel = {
 type LearnerWordPeek = { key: string; start: number; word: string; pinyin: string };
 
 const rubyTextClassName = "font-pinyin reader-ruby-rt";
+
+/** Indexes every separable verb occurrence of a text by the offsets of its two parts. */
+export function indexSeparableVerbs(text: string): ReadonlyMap<number, SeparableVerbMatch> {
+ const index = new Map<number, SeparableVerbMatch>();
+ for (const match of findSeparableVerbs(text)) {
+  for (let offset = match.verbStart; offset < match.verbEnd; offset += 1) index.set(offset, match);
+  for (let offset = match.objectStart; offset < match.objectEnd; offset += 1) {
+   index.set(offset, match);
+  }
+ }
+ return index;
+}
+
+function separableVerbKey(match: SeparableVerbMatch): string {
+ return `${match.verbStart}:${match.objectEnd}`;
+}
+
+type SeparableVerbColors = { pinyin: string; hanzi: string };
+
+const verbObjectColors: SeparableVerbColors = {
+ pinyin: "text-info-text",
+ hanzi: "decoration-info",
+};
+
+// Literal class names per structure id, so Tailwind sees every one of them.
+const separableVerbColorsByStructure = new Map<string, SeparableVerbColors>([
+ ["verb-object", verbObjectColors],
+ [
+  "verb-complement",
+  {
+   pinyin: "text-accent-text",
+   hanzi: "decoration-accent-text",
+  },
+ ],
+ [
+  "subject-predicate",
+  {
+   pinyin: "text-success-text",
+   hanzi: "decoration-success",
+  },
+ ],
+]);
+
+/** Pinyin and Hanzi color classes of one separable word structure, by its id. */
+export function separableVerbStructureColors(structureId: string): SeparableVerbColors {
+ return separableVerbColorsByStructure.get(structureId) ?? verbObjectColors;
+}
+
+function separableVerbColors(match: SeparableVerbMatch): SeparableVerbColors {
+ return separableVerbStructureColors(match.structure.id);
+}
+
+function isJoinedSeparableObjectStart(model: LearnerGlyphModel, start: number): boolean {
+ const match = model.separableVerbByStart?.get(start);
+ return match !== undefined && match.objectStart === start && match.verbEnd === start;
+}
 
 export function useLearnerPinyinPeek(enabled: boolean): LearnerGlyphModel["pinyinPeek"] {
  const [keys, setKeys] = useState<ReadonlySet<string>>(() => new Set());
@@ -152,8 +211,14 @@ function renderPinyin(
  character: string,
  text: string,
 ) {
+ const separableVerb = model.separableVerbByStart?.get(glyph.start);
+ const separableColor = separableVerb ? separableVerbColors(separableVerb).pinyin : undefined;
  if (!model.pinyinInspectable) {
-  return <span key={`${glyph.start}:${glyph.end}`}>{text}</span>;
+  return (
+   <span key={`${glyph.start}:${glyph.end}`} className={separableColor}>
+    {text}
+   </span>
+  );
  }
  const needsPronunciationReview = glyph.isPolyphonic && !glyph.evidence.includes("manual-override");
  const inspect = (element: HTMLElement) => model.onInspectPinyin(glyph, element);
@@ -162,7 +227,10 @@ function renderPinyin(
    key={`${glyph.start}:${glyph.end}`}
    role="button"
    tabIndex={0}
-   className={cn(glyphActionClassName, needsPronunciationReview && "text-warning")}
+   className={cn(
+    glyphActionClassName,
+    separableColor ?? (needsPronunciationReview && "text-warning"),
+   )}
    aria-label={model.labels(
     needsPronunciationReview ? "inspectUnconfirmedPinyin" : "inspectPinyin",
     { character },
@@ -306,6 +374,8 @@ export function renderLearnerGrapheme(
 ) {
  const state = model.stateFor(grapheme, index);
  const glyph = model.glyphByStart.get(grapheme.index);
+ const separableVerb = model.separableVerbByStart?.get(grapheme.index);
+ const separableKey = separableVerb ? separableVerbKey(separableVerb) : undefined;
  const peek = model.pinyinPeek;
  const wordPeek = readingUnitPeek ?? {
   key: String(grapheme.index),
@@ -343,8 +413,13 @@ export function renderLearnerGrapheme(
     play && "inline-block touch-manipulation",
     state.highlighted && "reading-highlight",
     state.active && "reading-progress-highlight",
+    separableVerb && [
+     "underline decoration-[1.5px] underline-offset-[0.22em]",
+     separableVerbColors(separableVerb).hanzi,
+    ],
    )}
    data-color={state.highlightColor || undefined}
+   data-separable-verb={separableKey}
    role={interactive ? "button" : undefined}
    tabIndex={interactive ? 0 : undefined}
    aria-label={interactive ? actionLabel : undefined}
@@ -454,7 +529,12 @@ export function renderLearnerReadingUnit(
       const glyph = model.glyphByStart.get(grapheme.index);
       if (glyph === undefined) return null;
       const pinyin = formatContextualPinyinRange(analysis, glyph.start, glyph.end);
-      const separator = shouldSeparatePinyinSyllables(previousPinyin, pinyin) ? "'" : "";
+      // Textbooks spell a joined separable verb with a gap: 聊天 liáo tiān.
+      const separator = isJoinedSeparableObjectStart(model, glyph.start)
+       ? " "
+       : shouldSeparatePinyinSyllables(previousPinyin, pinyin)
+         ? "'"
+         : "";
       previousPinyin = pinyin;
       return renderPinyin(model, glyph, grapheme.segment, `${separator}${pinyin}`);
      })}

@@ -3,9 +3,14 @@
 import { Eye, Type, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { Button } from "@/components/ui/actions/button";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
-import { Separator } from "@/components/ui/layout/separator";
+import {
+ Select,
+ SelectContent,
+ SelectItem,
+ SelectTrigger,
+ SelectValue,
+} from "@/components/ui/forms/select";
 import { Switch } from "@/components/ui/forms/switch";
 import { Typography } from "@/components/ui/display/typography";
 import { HanziFontPreview } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
@@ -16,7 +21,11 @@ import {
  visibilityOptions,
 } from "@/features/hanzihome/components/lesson-overview/LessonReadingSettings";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
+import { SeparableVerbLegendHint } from "./SeparableVerbLegendHint";
 
+const rowClassName = "flex min-h-12 min-w-0 items-center justify-between gap-3 py-1.5";
+
+/** Reading settings for the touch dialog: switches first, then compact font, size and reveal pickers. */
 export function ReadingSettingsTouchControls({
  displayMode,
  onChange,
@@ -27,108 +36,105 @@ export function ReadingSettingsTouchControls({
  const t = useTranslations("Reader.study.chrome.tools");
 
  return (
-  <div className="grid gap-4">
-   <section className="grid gap-3">
-    <SettingsGroupLabel icon={Type} label="Phông chữ" />
-    <div className="grid gap-2 sm:grid-cols-2">
-     {fontOptions.map((option) => {
-      const active = displayMode.hanziFont === option.value;
-      return (
-       <Button
-        key={option.value}
-        type="button"
-        variant={active ? "active" : "surfaceCard"}
-        size="touch"
-        align="start"
-        aria-pressed={active}
-        onClick={() => onChange({ hanziFont: option.value })}
-       >
-        <HanziFontPreview as="span" font={option.value} leading="none">
-         文
-        </HanziFontPreview>
-        <span className="min-w-0">{option.label}</span>
-       </Button>
-      );
-     })}
-    </div>
-   </section>
-
-   <Separator />
-
-   <section className="grid gap-3">
-    <SettingsGroupLabel icon={Type} label="Cỡ chữ" />
-    <div role="group" aria-label={t("size")} className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-     {sizeOptions.map((option) => (
-      <Button
-       key={option.value}
-       variant={displayMode.hanziSize === option.value ? "active" : "surfaceCard"}
-       size="touch"
-       aria-pressed={displayMode.hanziSize === option.value}
-       onClick={() => onChange({ hanziSize: option.value })}
-      >
-       {option.label}
-      </Button>
-     ))}
-    </div>
-   </section>
-
-   <Separator />
-
-   <section className="grid gap-3">
-    <SettingsGroupLabel icon={Eye} label="Cách mở nội dung" />
-    <SegmentedControl<LessonDisplayMode["revealMode"]>
-     value={displayMode.revealMode}
-     items={revealOptions.map((option) => ({ key: option.value, label: option.label }))}
-     onChange={(revealMode) => onChange({ revealMode })}
-     density="touch"
-     layout="wrap"
-     aria-label="Cách mở nội dung"
-    />
-   </section>
-
-   <Separator />
-
-   <section className="grid gap-2">
-    <SettingsGroupLabel icon={Eye} label="Hiển thị" />
+  <div className="grid gap-5">
+   <section className="grid gap-1">
+    <SettingsGroupLabel icon={Eye} label={t("display")} />
     <div className="divide-y divide-border-default">
-     {visibilityOptions.map((option) => {
-      const active = displayMode[option.key];
-      const disabled =
-       displayMode.revealMode === "tap" &&
-       (option.key === "showPinyin" || option.key === "showMeaning");
-
-      return (
-       <div key={option.key} className="flex min-h-14 items-center justify-between gap-4 py-2.5">
-        <div className="grid min-w-0 gap-0.5">
-         <Typography as="p" variant="label" tone="default" weight="bold">
-          {option.label}
-         </Typography>
-         <Typography as="p" variant="caption" tone="muted">
-          {disabled ? "Được điều khiển bằng chế độ Bấm để mở." : option.description}
-         </Typography>
-        </div>
-        <Switch
-         checked={active}
-         disabled={disabled}
-         onCheckedChange={(checked) => onChange({ [option.key]: checked })}
-         aria-label={`${active ? "Ẩn" : "Hiện"} ${option.label}`}
-        />
-       </div>
-      );
-     })}
-     <div className="flex min-h-14 items-center justify-between gap-4 py-2.5">
-      <div className="grid min-w-0 gap-0.5">
-       <Typography as="p" variant="label" tone="default" weight="bold">
-        {t("autoPinyin")}
-       </Typography>
-       <Typography as="p" variant="caption" tone="muted">
-        {t("autoPinyinDescription")}
-       </Typography>
-      </div>
+     {visibilityOptions.map((option) => (
+      <label key={option.key} className={rowClassName}>
+       <span className="flex min-w-0 items-center gap-1">
+        <Typography as="span" variant="body" tone="default">
+         {option.label}
+        </Typography>
+        {option.key === "showSeparableVerbs" ? <SeparableVerbLegendHint /> : null}
+       </span>
+       <Switch
+        checked={displayMode[option.key]}
+        disabled={
+         displayMode.revealMode === "tap" &&
+         (option.key === "showPinyin" || option.key === "showMeaning")
+        }
+        onCheckedChange={(checked) => onChange({ [option.key]: checked })}
+        aria-label={option.label}
+       />
+      </label>
+     ))}
+     <label className={rowClassName}>
+      <Typography as="span" variant="body" tone="default">
+       {t("autoPinyin")}
+      </Typography>
       <Switch
        checked={displayMode.autoDetectPinyin}
        onCheckedChange={(checked) => onChange({ autoDetectPinyin: checked })}
        aria-label={t("autoPinyin")}
+      />
+     </label>
+    </div>
+   </section>
+
+   <section className="grid gap-1">
+    <SettingsGroupLabel icon={Type} label={t("text")} />
+    <div className="divide-y divide-border-default">
+     <div className={rowClassName}>
+      <Typography as="span" variant="body" tone="default">
+       {t("font")}
+      </Typography>
+      <Select
+       value={displayMode.hanziFont}
+       onValueChange={(value) => {
+        const option = fontOptions.find((item) => item.value === value);
+        if (option) onChange({ hanziFont: option.value });
+       }}
+      >
+       <SelectTrigger aria-label={t("font")} className="w-48 min-w-0">
+        <SelectValue />
+       </SelectTrigger>
+       <SelectContent>
+        {fontOptions.map((option) => (
+         <SelectItem key={option.value} value={option.value}>
+          <HanziFontPreview as="span" font={option.value} leading="none">
+           文
+          </HanziFontPreview>
+          {option.label}
+         </SelectItem>
+        ))}
+       </SelectContent>
+      </Select>
+     </div>
+     <div className={rowClassName}>
+      <Typography as="span" variant="body" tone="default">
+       {t("size")}
+      </Typography>
+      <Select
+       value={displayMode.hanziSize}
+       onValueChange={(value) => {
+        const option = sizeOptions.find((item) => item.value === value);
+        if (option) onChange({ hanziSize: option.value });
+       }}
+      >
+       <SelectTrigger aria-label={t("size")} className="w-48 min-w-0">
+        <SelectValue />
+       </SelectTrigger>
+       <SelectContent>
+        {sizeOptions.map((option) => (
+         <SelectItem key={option.value} value={option.value}>
+          {option.label}
+         </SelectItem>
+        ))}
+       </SelectContent>
+      </Select>
+     </div>
+     <div className="grid gap-2 py-2.5">
+      <Typography as="span" variant="body" tone="default">
+       {t("revealMode")}
+      </Typography>
+      <SegmentedControl<LessonDisplayMode["revealMode"]>
+       value={displayMode.revealMode}
+       items={revealOptions.map((option) => ({ key: option.value, label: option.label }))}
+       onChange={(revealMode) => onChange({ revealMode })}
+       density="touch"
+       layout="wrap"
+       aria-label={t("revealMode")}
       />
      </div>
     </div>

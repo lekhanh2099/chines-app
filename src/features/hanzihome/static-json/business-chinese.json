@@ -16578,7 +16578,15 @@
          "id": "business-chinese-tm3-lesson-01-section-03-block-001",
          "type": "subheading",
          "text": "开户汇款",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 0.3,
+           "endSec": 2.27,
+           "label": "开户汇款"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-002",
@@ -16590,111 +16598,320 @@
          "id": "business-chinese-tm3-lesson-01-section-03-block-003",
          "type": "paragraph",
          "text": "李允美是一位在中国工作的韩国人，她到中国工商银行开户并询问汇款的事情。 (Lý Doãn Mỹ là một người Hàn Quốc đang làm việc ở Trung Quốc, cô đến Ngân hàng Công thương Trung Quốc để mở tài khoản và hỏi về việc chuyển tiền.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 2.48,
+           "endSec": 11.15,
+           "label": "李允美是一位在中国工作的韩国人，她到中国工商银行开户并询问汇款的事情。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-004",
          "type": "paragraph",
          "text": "李允美： 你好，我是韩国人，我想开户。 (Lý Doãn Mỹ: Xin chào, tôi là người Hàn Quốc, tôi muốn mở tài khoản.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 12.46,
+           "endSec": 15.58,
+           "label": "你好，我是韩国人，我想开户。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-005",
          "type": "paragraph",
          "text": "职员： 好的。我们需要看一下您的护照。请您把这张申请表填写一下。 (Nhân viên: Vâng. Chúng tôi cần xem hộ chiếu của chị. Xin chị hãy điền vào mẫu đăng ký này.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 15.58,
+           "endSec": 16.4,
+           "label": "好的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 16.4,
+           "endSec": 18.54,
+           "label": "我们需要看一下您的护照。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 18.54,
+           "endSec": 21.61,
+           "label": "请您把这张申请表填写一下。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-006",
          "type": "paragraph",
          "text": "李允美： 要填哪些内容？ (Lý Doãn Mỹ: Cần điền những nội dung gì?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 21.9,
+           "endSec": 23.88,
+           "label": "要填哪些内容？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-007",
          "type": "paragraph",
          "text": "职员： 把姓名、住址、联系电话、护照号码和存款金额填清楚就可以。您需要办理\"牡丹卡\"吗？ (Nhân viên: Điền rõ họ tên, địa chỉ, số điện thoại liên lạc, số hộ chiếu và số tiền gửi là được. Chị có muốn làm \"Thẻ Mẫu Đơn\" không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 23.96,
+           "endSec": 30.58,
+           "label": "把姓名、住址、联系电话、护照号码和存款金额填清楚就可以。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 30.58,
+           "endSec": 33.25,
+           "label": "您需要办理\"牡丹卡\"吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-008",
          "type": "paragraph",
          "text": "李允美： \"牡丹卡\"是什么？ (Lý Doãn Mỹ: \"Thẻ Mẫu Đơn\" là gì?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 33.64,
+           "endSec": 35.31,
+           "label": "\"牡丹卡\"是什么？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-009",
          "type": "paragraph",
          "text": "职员： 是工商银行的现金存取款卡。您只要到ATM机(自动取款机)上操作就可以，不需要到银行排队，可以节省您的时间。 (Nhân viên: Là thẻ gửi và rút tiền mặt của Ngân hàng Công thương. Chị chỉ cần đến máy ATM (máy rút tiền tự động) thao tác là được, không cần phải xếp hàng ở ngân hàng, có thể tiết kiệm thời gian cho chị.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 35.44,
+           "endSec": 38.62,
+           "label": "是工商银行的现金存取款卡。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 38.62,
+           "endSec": 45.75,
+           "label": "您只要到ATM机(自动取款机)上操作就可以，不需要到银行排队，可以节省您的时间。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-010",
          "type": "paragraph",
          "text": "李允美： 那很好，我办一张吧。 (Lý Doãn Mỹ: Vậy tốt quá, tôi làm một cái.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 45.86,
+           "endSec": 48.34,
+           "label": "那很好，我办一张吧。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-011",
          "type": "paragraph",
          "text": "职员： 请您填写一下申请表。您先到那边填写，填完后再到我这里来。不清楚的地方可以询问大厅里的值班人员。 (Nhân viên: Xin chị hãy điền mẫu đăng ký. Chị đến bên kia điền trước, điền xong rồi quay lại chỗ tôi. Chỗ nào không rõ có thể hỏi nhân viên trực tại sảnh.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 48.34,
+           "endSec": 50.58,
+           "label": "请您填写一下申请表。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 50.58,
+           "endSec": 54.8,
+           "label": "您先到那边填写，填完后再到我这里来。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 54.8,
+           "endSec": 59.03,
+           "label": "不清楚的地方可以询问大厅里的值班人员。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-012",
          "type": "paragraph",
          "text": "李允美： 谢谢。 (Lý Doãn Mỹ: Cảm ơn.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 60.02,
+           "endSec": 60.7,
+           "label": "谢谢。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-013",
          "type": "paragraph",
          "text": "李允美： 填好了，这样行吗？ (Lý Doãn Mỹ: Điền xong rồi, như vậy được chưa?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 60.7,
+           "endSec": 63.05,
+           "label": "填好了，这样行吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-014",
          "type": "paragraph",
          "text": "职员： 好的，没问题。您等一下……好了，请把存款递给我。 (Nhân viên: Vâng, không vấn đề. Chị đợi một chút... Xong rồi, xin đưa tiền gửi cho tôi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 63.1,
+           "endSec": 64.49,
+           "label": "好的，没问题。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 64.56,
+           "endSec": 68.77,
+           "label": "您等一下……好了，请把存款递给我。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-015",
          "type": "paragraph",
          "text": "(李允美把钱递给银行职员。) (Lý Doãn Mỹ đưa tiền cho nhân viên ngân hàng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 69.26,
+           "endSec": 72.99,
+           "label": "(李允美把钱递给银行职员。)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-016",
          "type": "paragraph",
          "text": "职员： 好，稍等。请您输入密码……请您再次输入密码……好了，给您存折和\"牡丹卡\"，请核对一下。 (Nhân viên: Vâng, đợi chút. Xin chị nhập mã số... Xin chị nhập lại mã số... Xong rồi, đưa chị sổ tiết kiệm và \"Thẻ Mẫu Đơn\", xin kiểm tra lại.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 73.26,
+           "endSec": 74.99,
+           "label": "好，稍等。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 75.56,
+           "endSec": 84.77,
+           "label": "请您输入密码……请您再次输入密码……好了，给您存折和\"牡丹卡\"，请核对一下。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-017",
          "type": "paragraph",
          "text": "李允美： 谢谢。如果我要汇款到韩国，该怎么办理？ (Lý Doãn Mỹ: Cảm ơn. Nếu tôi muốn chuyển tiền về Hàn Quốc, nên làm thủ tục thế nào?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 85.76,
+           "endSec": 86.48,
+           "label": "谢谢。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 86.48,
+           "endSec": 89.99,
+           "label": "如果我要汇款到韩国，该怎么办理？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-018",
          "type": "paragraph",
          "text": "职员： 您可以使用网上银行，比较方便。您先注册个人网上银行，再到我们银行开通，这样您就可以在家里完成汇款了。 (Nhân viên: Chị có thể sử dụng ngân hàng trực tuyến, khá tiện lợi. Chị đăng ký ngân hàng trực tuyến cá nhân trước, rồi đến ngân hàng chúng tôi kích hoạt, như vậy chị có thể hoàn thành việc chuyển tiền ở nhà.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 89.99,
+           "endSec": 93.3,
+           "label": "您可以使用网上银行，比较方便。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 93.3,
+           "endSec": 101.63,
+           "label": "您先注册个人网上银行，再到我们银行开通，这样您就可以在家里完成汇款了。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-019",
          "type": "paragraph",
          "text": "李允美： 好的，我回去试试。 (Lý Doãn Mỹ: Vâng, tôi về thử xem.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 101.9,
+           "endSec": 104.0,
+           "label": "好的，我回去试试。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-03-block-020",
          "type": "paragraph",
          "text": "职员： 有什么不明白的问题，您可以拨打95588咨询。 (Nhân viên: Có vấn đề gì không rõ, chị có thể gọi 95588 để tư vấn.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+           "startSec": 104.0,
+           "endSec": 109.17,
+           "label": "有什么不明白的问题，您可以拨打95588咨询。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l01-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 109.77
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-01-section-04",
@@ -17728,7 +17945,15 @@
          "id": "business-chinese-tm3-lesson-01-section-15-block-001",
          "type": "subheading",
          "text": "🏷️ 信用卡理财选择多",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 0.3,
+           "endSec": 3.37,
+           "label": "信用卡理财选择多"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-15-block-002",
@@ -17740,57 +17965,158 @@
          "id": "business-chinese-tm3-lesson-01-section-15-block-003",
          "type": "paragraph",
          "text": "信用卡在人们日常生活中的应用已经越来越普遍了，功能也日益增多。人们除了享受刷卡的便捷之外，还可利用信用卡理财。 (Thẻ tín dụng trong đời sống hàng ngày của mọi người đã ngày càng phổ biến, chức năng cũng ngày càng tăng. Ngoài việc tận hưởng sự tiện lợi khi quẹt thẻ, mọi người còn có thể sử dụng thẻ tín dụng để quản lý tài chính.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 4.08,
+           "endSec": 11.38,
+           "label": "信用卡在人们日常生活中的应用已经越来越普遍了，功能也日益增多。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 11.38,
+           "endSec": 17.07,
+           "label": "人们除了享受刷卡的便捷之外，还可利用信用卡理财。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-15-block-004",
          "type": "paragraph",
          "text": "女性卡：购物更优惠 (Thẻ dành cho phụ nữ: Mua sắm ưu đãi hơn)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 18.44,
+           "endSec": 20.93,
+           "label": "购物更优惠"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-15-block-005",
          "type": "paragraph",
          "text": "据调查，信用卡透支者大多是中青年职业女性，她们消费力旺盛，信用比男性好。不少银行的女性卡提供了女性喜爱的购物优惠功能。如招商银行的瑞丽信用卡，持卡人可以成为瑞丽俱乐部的会员，享受会员活动的很多优惠。 (Theo điều tra, người chi tiêu quá hạn bằng thẻ tín dụng phần lớn là phụ nữ làm việc ở độ tuổi trung niên và thanh niên, họ có sức mua mạnh mẽ, độ tín nhiệm tốt hơn nam giới. Không ít ngân hàng có thẻ dành cho phụ nữ cung cấp chức năng ưu đãi mua sắm mà phụ nữ yêu thích. Ví dụ như thẻ tín dụng Rui Li của Ngân hàng Chiêu Thương, người giữ thẻ có thể trở thành hội viên của Câu lạc bộ Rui Li, được hưởng nhiều ưu đãi trong các hoạt động của hội viên.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 21.08,
+           "endSec": 30.22,
+           "label": "据调查，信用卡透支者大多是中青年职业女性，她们消费力旺盛，信用比男性好。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 30.22,
+           "endSec": 35.5,
+           "label": "不少银行的女性卡提供了女性喜爱的购物优惠功能。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 35.5,
+           "endSec": 45.41,
+           "label": "如招商银行的瑞丽信用卡，持卡人可以成为瑞丽俱乐部的会员，享受会员活动的很多优惠。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-15-block-006",
          "type": "paragraph",
          "text": "商务卡：出行更方便 (Thẻ thương vụ: Đi lại tiện lợi hơn)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 46.76,
+           "endSec": 48.68,
+           "label": "出行更方便"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-15-block-007",
          "type": "paragraph",
          "text": "商务卡为商务人士的出行、工作带来了方便。如广发银行的南航明珠卡可以根据积分享受机票优惠，而且这张卡还是一张国际标准的信用卡，设有人民币和美元的双币账户，可以在全球100多个国家和地区使用。 (Thẻ thương vụ mang lại sự tiện lợi cho việc đi lại và công việc của người làm kinh doanh. Ví dụ như thẻ Nam Hàng Minh Châu của Ngân hàng Quảng Phát, có thể dựa vào điểm tích lũy để hưởng ưu đãi vé máy bay, mà thẻ này còn là thẻ tín dụng tiêu chuẩn quốc tế, có tài khoản hai loại tiền tệ là Nhân dân tệ và Đô la Mỹ, có thể sử dụng tại hơn 100 quốc gia và khu vực trên toàn cầu.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 48.68,
+           "endSec": 53.2,
+           "label": "商务卡为商务人士的出行、工作带来了方便。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 53.2,
+           "endSec": 71.41,
+           "label": "如广发银行的南航明珠卡可以根据积分享受机票优惠，而且这张卡还是一张国际标准的信用卡，设有人民币和美元的双币账户，可以在全球100多个国家和地区使用。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-15-block-008",
          "type": "paragraph",
          "text": "生活卡：生活更愉快 (Thẻ đời sống: Cuộc sống vui vẻ hơn)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 72.46,
+           "endSec": 74.85,
+           "label": "生活更愉快"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-15-block-009",
          "type": "paragraph",
          "text": "目前拥有私家车的人越来越多，建设银行推出了龙卡汽车卡，可提供汽车加油、维修、美容、租赁等增值服务，大大方便了持卡人。 (Hiện tại người có xe riêng ngày càng nhiều, Ngân hàng Kiến Thiết đã ra mắt thẻ ô tô Long Khách, có thể cung cấp các dịch vụ gia tăng như đổ xăng, sửa chữa, làm đẹp, cho thuê xe..., rất tiện lợi cho người giữ thẻ.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 75.2,
+           "endSec": 88.97,
+           "label": "目前拥有私家车的人越来越多，建设银行推出了龙卡汽车卡，可提供汽车加油、维修、美容、租赁等增值服务，大大方便了持卡人。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-15-block-010",
          "type": "paragraph",
          "text": "学生卡：提前学理财 (Thẻ sinh viên: Học quản lý tài chính sớm)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 90.18,
+           "endSec": 92.16,
+           "label": "提前学理财"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-01-section-15-block-011",
          "type": "paragraph",
          "text": "招商银行推出的学生卡，不仅有\"先消费、后还款\"、\"一卡双币、全球通用\"功能，还有\"信用报告\"、\"免费分期\"等功能。 (Thẻ sinh viên do Ngân hàng Chiêu Thương phát hành, không chỉ có các chức năng \"tiêu dùng trước, trả tiền sau\", \"một thẻ hai loại tiền tệ, sử dụng toàn cầu\", còn có các chức năng \"báo cáo tín dụng\", \"trả góp miễn phí\" v.v.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+           "startSec": 92.16,
+           "endSec": 105.73,
+           "label": "招商银行推出的学生卡，不仅有\"先消费、后还款\"、\"一卡双币、全球通用\"功能，还有\"信用报告\"、\"免费分期\"等功能。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l01-reading.mp3",
+        "label": "📚 BÀI ĐỌC THÊM (副课文)",
+        "durationSec": 106.33
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-01-section-16",
@@ -18418,7 +18744,15 @@
          "id": "business-chinese-tm3-lesson-02-section-03-block-001",
          "type": "subheading",
          "text": "按揭买房",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 0.3,
+           "endSec": 2.24,
+           "label": "按揭买房"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-002",
@@ -18430,153 +18764,424 @@
          "id": "business-chinese-tm3-lesson-02-section-03-block-003",
          "type": "paragraph",
          "text": "山本先生是一位在上海一家外企工作的日本人。他看中一套房子后，来到上海银行咨询房屋按揭问题。 (Sơn Bản tiên sinh là một người Nhật đang làm việc tại một công ty nước ngoài ở Thượng Hải. Sau khi xem trúng một căn nhà, anh đến Ngân hàng Thượng Hải để tư vấn về vấn đề vay thế chấp nhà ở.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 2.32,
+           "endSec": 7.07,
+           "label": "山本先生是一位在上海一家外企工作的日本人。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 7.07,
+           "endSec": 13.35,
+           "label": "他看中一套房子后，来到上海银行咨询房屋按揭问题。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-004",
          "type": "paragraph",
          "text": "山本： 早上好。我想咨询一下房屋按揭的情况。 (Sơn Bản: Chào buổi sáng. Tôi muốn hỏi tư vấn về tình hình vay thế chấp nhà ở.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 13.74,
+           "endSec": 15.05,
+           "label": "早上好。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 15.05,
+           "endSec": 18.33,
+           "label": "我想咨询一下房屋按揭的情况。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-005",
          "type": "paragraph",
          "text": "职员： 好的，请你先介绍一下房子的情况。 (Nhân viên: Vâng, xin anh hãy giới thiệu trước về tình hình căn nhà.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 19.2,
+           "endSec": 22.94,
+           "label": "好的，请你先介绍一下房子的情况。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-006",
          "type": "paragraph",
          "text": "山本： 我购买的是个人住房，已经签订了临时买卖合同，成交价是120万元。 (Sơn Bản: Tôi mua là nhà ở cá nhân, đã ký hợp đồng mua bán tạm thời, giá giao dịch là 1,2 triệu tệ.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 22.94,
+           "endSec": 31.29,
+           "label": "我购买的是个人住房，已经签订了临时买卖合同，成交价是120万元。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-007",
          "type": "paragraph",
          "text": "职员： 你有没有其他银行的按揭贷款？ (Nhân viên: Anh có khoản vay thế chấp nào ở ngân hàng khác không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 31.62,
+           "endSec": 34.67,
+           "label": "你有没有其他银行的按揭贷款？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-008",
          "type": "paragraph",
          "text": "山本： 我没有任何贷款，这是第一次。 (Sơn Bản: Tôi không có bất kỳ khoản vay nào, đây là lần đầu tiên.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 34.67,
+           "endSec": 38.07,
+           "label": "我没有任何贷款，这是第一次。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-009",
          "type": "paragraph",
          "text": "职员： 你在中国工作几年了？外籍人士要在中国工作一年以上才能买房。 (Nhân viên: Anh làm việc ở Trung Quốc mấy năm rồi? Người nước ngoài phải làm việc ở Trung Quốc trên một năm mới có thể mua nhà.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 38.36,
+           "endSec": 40.8,
+           "label": "你在中国工作几年了？"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 40.8,
+           "endSec": 45.24,
+           "label": "外籍人士要在中国工作一年以上才能买房。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-010",
          "type": "paragraph",
          "text": "山本： 我已经在上海工作10年了。 (Sơn Bản: Tôi đã làm việc ở Thượng Hải 10 năm rồi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 45.24,
+           "endSec": 48.51,
+           "label": "我已经在上海工作10年了。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-011",
          "type": "paragraph",
          "text": "职员： 好的。我先介绍一下我们银行的房贷情况。个人住房贷款总额最高可达房价的70%，贷款期限最长为30年，商业贷款年利率为6.12%。 (Nhân viên: Vâng. Tôi xin giới thiệu trước tình hình cho vay mua nhà của ngân hàng chúng tôi. Tổng số tiền cho vay nhà ở cá nhân tối đa có thể đạt 70% giá nhà, thời hạn vay tối đa 30 năm, lãi suất vay thương mại hàng năm là 6,12%.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 48.64,
+           "endSec": 49.62,
+           "label": "好的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 49.68,
+           "endSec": 53.46,
+           "label": "我先介绍一下我们银行的房贷情况。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 53.54,
+           "endSec": 64.57,
+           "label": "个人住房贷款总额最高可达房价的70%，贷款期限最长为30年，商业贷款年利率为6.12%。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-012",
          "type": "paragraph",
          "text": "山本： 那我就申请70%的银行按揭。 (Sơn Bản: Vậy tôi xin vay 70% thế chấp ngân hàng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 66.32,
+           "endSec": 70.3,
+           "label": "那我就申请70%的银行按揭。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-013",
          "type": "paragraph",
          "text": "职员： 那您需要首付36万元，贷款84万元。你打算贷多长时间？ (Nhân viên: Vậy anh cần trả trước 360 nghìn tệ, vay 840 nghìn tệ. Anh dự định vay trong bao lâu?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 70.44,
+           "endSec": 75.47,
+           "label": "那您需要首付36万元，贷款84万元。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 75.47,
+           "endSec": 77.99,
+           "label": "你打算贷多长时间？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-014",
          "type": "paragraph",
          "text": "山本： 20年吧。不知道需要提供哪些材料才能申请贷款？ (Sơn Bản: 20 năm đi. Không biết cần cung cấp những giấy tờ gì mới có thể xin vay?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 78.42,
+           "endSec": 79.4,
+           "label": "20年吧。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 79.48,
+           "endSec": 83.81,
+           "label": "不知道需要提供哪些材料才能申请贷款？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-015",
          "type": "paragraph",
          "text": "职员： 您要先准备身份资料、个人收入证明和购房合同，交给我们审核。 (Nhân viên: Anh cần chuẩn bị trước giấy tờ tùy thân, chứng minh thu nhập cá nhân và hợp đồng mua nhà, giao cho chúng tôi thẩm định.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 83.98,
+           "endSec": 91.25,
+           "label": "您要先准备身份资料、个人收入证明和购房合同，交给我们审核。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-016",
          "type": "paragraph",
          "text": "山本： 身份资料包括什么？ (Sơn Bản: Giấy tờ tùy thân bao gồm những gì?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 91.26,
+           "endSec": 93.67,
+           "label": "身份资料包括什么？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-017",
          "type": "paragraph",
          "text": "职员： 对您来说，要准备护照、居留证原件及复印件。 (Nhân viên: Đối với anh, cần chuẩn bị hộ chiếu, bản gốc và bản sao giấy phép cư trú.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 93.88,
+           "endSec": 99.37,
+           "label": "对您来说，要准备护照、居留证原件及复印件。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-018",
          "type": "paragraph",
          "text": "山本： 谢谢。我想再了解一下还款方式。 (Sơn Bản: Cảm ơn. Tôi muốn tìm hiểu thêm về hình thức trả nợ.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 99.37,
+           "endSec": 100.33,
+           "label": "谢谢。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 100.46,
+           "endSec": 103.57,
+           "label": "我想再了解一下还款方式。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-019",
          "type": "paragraph",
          "text": "职员： 有等额本息和等额本金两种方式。 (Nhân viên: Có hai hình thức là trả góp đều hàng tháng (cả gốc lẫn lãi) và trả góp giảm dần (gốc đều, lãi giảm dần).)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 103.94,
+           "endSec": 108.6,
+           "label": "有等额本息和等额本金两种方式。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-020",
          "type": "paragraph",
          "text": "山本： 有什么差别吗？ (Sơn Bản: Có gì khác nhau không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 108.6,
+           "endSec": 110.39,
+           "label": "有什么差别吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-021",
          "type": "paragraph",
          "text": "职员： 等额本息每月还相同的金额。等额本金就是每月等额还本金，本金剩余数额减少，利息也减少，刚开始时还款金额较高，然后逐月递减。 (Nhân viên: Trả góp đều hàng tháng là mỗi tháng trả số tiền như nhau. Trả góp giảm dần là mỗi tháng trả số tiền gốc như nhau, số tiền gốc còn lại giảm dần, tiền lãi cũng giảm dần, lúc đầu số tiền phải trả cao hơn, sau đó giảm dần theo từng tháng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 110.56,
+           "endSec": 114.11,
+           "label": "等额本息每月还相同的金额。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 114.11,
+           "endSec": 126.81,
+           "label": "等额本金就是每月等额还本金，本金剩余数额减少，利息也减少，刚开始时还款金额较高，然后逐月递减。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-022",
          "type": "paragraph",
          "text": "山本： 谢谢，哪一种比较合算？ (Sơn Bản: Cảm ơn, loại nào thì hợp lý hơn?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 126.9,
+           "endSec": 130.43,
+           "label": "谢谢，哪一种比较合算？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-023",
          "type": "paragraph",
          "text": "职员： 如果您有能力的话，等额本金比较合算。 (Nhân viên: Nếu anh có khả năng thì trả góp giảm dần (gốc đều) hợp lý hơn.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 130.6,
+           "endSec": 135.17,
+           "label": "如果您有能力的话，等额本金比较合算。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-024",
          "type": "paragraph",
          "text": "山本： 可以提前还贷吗？ (Sơn Bản: Có thể trả nợ trước hạn không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 135.42,
+           "endSec": 137.58,
+           "label": "可以提前还贷吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-025",
          "type": "paragraph",
          "text": "职员： 当然可以，不过还款6个月以上才可以提出申请，否则收取违约金。 (Nhân viên: Tất nhiên là có thể, nhưng phải trả nợ trên 6 tháng mới có thể nộp đơn xin, nếu không sẽ thu phí vi phạm hợp đồng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 137.68,
+           "endSec": 145.09,
+           "label": "当然可以，不过还款6个月以上才可以提出申请，否则收取违约金。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-026",
          "type": "paragraph",
          "text": "山本： 噢，我明白了。准备好材料后，我会到贵行来办理的。 (Sơn Bản: Ồ, tôi hiểu rồi. Sau khi chuẩn bị xong giấy tờ, tôi sẽ đến ngân hàng quý vị để làm thủ tục.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 146.26,
+           "endSec": 147.43,
+           "label": "噢，我明白了。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 147.43,
+           "endSec": 151.63,
+           "label": "准备好材料后，我会到贵行来办理的。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-03-block-027",
          "type": "paragraph",
          "text": "职员： 好的。再见！ (Nhân viên: Vâng. Tạm biệt!)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 151.8,
+           "endSec": 152.7,
+           "label": "好的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+           "startSec": 152.72,
+           "endSec": 153.75,
+           "label": "再见！"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l02-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 154.35
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-02-section-04",
@@ -19681,7 +20286,15 @@
          "id": "business-chinese-tm3-lesson-02-section-15-block-001",
          "type": "subheading",
          "text": "🏷️ 贷款买车好处多",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 0.3,
+           "endSec": 3.17,
+           "label": "贷款买车好处多"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-15-block-002",
@@ -19693,33 +20306,144 @@
          "id": "business-chinese-tm3-lesson-02-section-15-block-003",
          "type": "paragraph",
          "text": "李先生在一家外企工作，年收入在20万元左右。他想买辆中档汽车，不知道是贷款买车好还是全额买车好。一般来说，中国的传统观念是努力攒够钱后再一次性全款购买，但是这样不但推迟了实现购车梦想的时间，也影响了现在的生活质量。下面是高女士和林先生的买车经验。 (Lý tiên sinh làm việc ở một công ty nước ngoài, thu nhập năm khoảng 200 nghìn tệ. Anh muốn mua một chiếc ô tô tầm trung, không biết vay tiền mua xe tốt hơn hay trả toàn bộ tiền tốt hơn. Nói chung, quan niệm truyền thống của người Trung Quốc là cố gắng tích đủ tiền rồi mới mua trả một lần, nhưng như vậy không những trì hoãn thời gian thực hiện giấc mơ mua xe mà còn ảnh hưởng đến chất lượng cuộc sống hiện tại. Dưới đây là kinh nghiệm mua xe của cô Cao và anh Lâm.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 3.26,
+           "endSec": 8.85,
+           "label": "李先生在一家外企工作，年收入在20万元左右。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 8.94,
+           "endSec": 15.55,
+           "label": "他想买辆中档汽车，不知道是贷款买车好还是全额买车好。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 15.64,
+           "endSec": 30.31,
+           "label": "一般来说，中国的传统观念是努力攒够钱后再一次性全款购买，但是这样不但推迟了实现购车梦想的时间，也影响了现在的生活质量。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 30.4,
+           "endSec": 34.83,
+           "label": "下面是高女士和林先生的买车经验。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-15-block-004",
          "type": "paragraph",
          "text": "提前享受有车生活 (Tận hưởng cuộc sống có xe sớm)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 35.14,
+           "endSec": 38.11,
+           "label": "提前享受有车生活"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-15-block-005",
          "type": "paragraph",
          "text": "高女士，28岁，职业经理人，贷款购买了一辆8万元左右的车。因为目前她的经济条件还不允许一次性付款买车，所以她选择了贷款买车。首付3万，贷款5万，两年就可以还清。她觉得自己开车的感觉很好，方向盘握在自己手里，非常自由。 (Cô Cao, 28 tuổi, là nhà quản lý chuyên nghiệp, đã vay tiền mua một chiếc xe khoảng 80 nghìn tệ. Bởi vì hiện tại điều kiện kinh tế của cô chưa cho phép trả một lần, nên cô đã chọn vay tiền mua xe. Trả trước 30 nghìn, vay 50 nghìn, hai năm có thể trả hết. Cô cảm thấy cảm giác tự lái xe rất tốt, tay lái nằm trong tay mình, rất tự do.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 38.3,
+           "endSec": 45.08,
+           "label": "高女士，28岁，职业经理人，贷款购买了一辆8万元左右的车。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 45.08,
+           "endSec": 54.09,
+           "label": "因为目前她的经济条件还不允许一次性付款买车，所以她选择了贷款买车。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 54.1,
+           "endSec": 59.13,
+           "label": "首付3万，贷款5万，两年就可以还清。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 59.34,
+           "endSec": 66.35,
+           "label": "她觉得自己开车的感觉很好，方向盘握在自己手里，非常自由。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-15-block-006",
          "type": "paragraph",
          "text": "省下资金做投资 (Tiết kiệm vốn để đầu tư)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 66.92,
+           "endSec": 69.47,
+           "label": "省下资金做投资"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-02-section-15-block-007",
          "type": "paragraph",
          "text": "林先生，30岁，IT公司高管，贷款购买了一辆18万元左右的车。虽然他有能力全额付款，但是觉得不太值得。因为车子是消耗品，买后会贬值，不如通过贷款的方式买车，留下资金做投资。虽然会多付一点儿利息，但是用这剩下的十几万元作为投资，他自信有能力把利息赚回来。如果没有这十几万元周转，就没有资金投资。现在的钱如果不能生钱，那就太不划算了。 (Anh Lâm, 30 tuổi, là quản lý cấp cao của công ty IT, đã vay tiền mua một chiếc xe khoảng 180 nghìn tệ. Tuy anh có khả năng trả toàn bộ, nhưng thấy không đáng. Bởi vì xe là hàng tiêu hao, mua xong sẽ mất giá, không bằng thông qua vay tiền để mua xe, giữ lại vốn để đầu tư. Tuy phải trả thêm một chút tiền lãi, nhưng dùng số tiền còn lại hơn mười vạn này để đầu tư, anh tự tin có năng lực kiếm lại tiền lãi. Nếu không có hơn mười vạn này để xoay vòng, thì không có vốn để đầu tư. Nếu tiền hiện tại không thể sinh lời, thì quá không hợp lý.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 69.54,
+           "endSec": 77.15,
+           "label": "林先生，30岁，IT公司高管，贷款购买了一辆18万元左右的车。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 77.34,
+           "endSec": 82.71,
+           "label": "虽然他有能力全额付款，但是觉得不太值得。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 82.74,
+           "endSec": 91.13,
+           "label": "因为车子是消耗品，买后会贬值，不如通过贷款的方式买车，留下资金做投资。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 91.22,
+           "endSec": 100.99,
+           "label": "虽然会多付一点儿利息，但是用这剩下的十几万元作为投资，他自信有能力把利息赚回来。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 101.4,
+           "endSec": 106.53,
+           "label": "如果没有这十几万元周转，就没有资金投资。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+           "startSec": 106.6,
+           "endSec": 111.63,
+           "label": "现在的钱如果不能生钱，那就太不划算了。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l02-reading.mp3",
+        "label": "📚 BÀI ĐỌC THÊM (副课文)",
+        "durationSec": 112.23
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-02-section-16",
@@ -20473,7 +21197,15 @@
          "id": "business-chinese-tm3-lesson-03-section-03-block-001",
          "type": "subheading",
          "text": "租金可以再便宜一点儿吗？",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 0.3,
+           "endSec": 38.95,
+           "label": "租金可以再便宜一点儿吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-002",
@@ -20485,135 +21217,448 @@
          "id": "business-chinese-tm3-lesson-03-section-03-block-003",
          "type": "paragraph",
          "text": "田村从日本来中国留学，想在学校附近租一套房子。他去了一家房屋中介公司。 (Điền Thôn từ Nhật Bản đến Trung Quốc du học, muốn thuê một căn nhà gần trường. Anh đến một công ty môi giới nhà đất.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 39.76,
+           "endSec": 45.29,
+           "label": "田村从日本来中国留学，想在学校附近租一套房子。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 45.29,
+           "endSec": 48.01,
+           "label": "他去了一家房屋中介公司。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-004",
          "type": "paragraph",
          "text": "田村： 您好！我想租房子。 (Điền Thôn: Xin chào! Tôi muốn thuê nhà.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 48.34,
+           "endSec": 49.45,
+           "label": "您好！"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 49.45,
+           "endSec": 51.35,
+           "label": "我想租房子。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-005",
          "type": "paragraph",
          "text": "中介： 好的。您有什么要求？ (Nhân viên môi giới: Vâng. Anh có yêu cầu gì?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 51.58,
+           "endSec": 52.54,
+           "label": "好的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 52.58,
+           "endSec": 54.24,
+           "label": "您有什么要求？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-006",
          "type": "paragraph",
          "text": "田村： 我想在学校附近租一套一室一厅的房子。装修要新一点儿，设施要齐全，要有空调、洗衣机、冰箱、电视等，当然还要有厨房和洗浴设施。最好在高层，带电梯，价格在2000元以内。 (Điền Thôn: Tôi muốn thuê một căn nhà một phòng ngủ một phòng khách gần trường. Trang trí phải mới hơn một chút, tiện nghi phải đầy đủ, phải có điều hòa, máy giặt, tủ lạnh, ti vi v.v., đương nhiên còn phải có bếp và thiết bị tắm rửa. Tốt nhất là ở tầng cao, có thang máy, giá trong vòng 2000 tệ.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 54.26,
+           "endSec": 58.9,
+           "label": "我想在学校附近租一套一室一厅的房子。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 58.94,
+           "endSec": 69.48,
+           "label": "装修要新一点儿，设施要齐全，要有空调、洗衣机、冰箱、电视等，当然还要有厨房和洗浴设施。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 69.48,
+           "endSec": 74.87,
+           "label": "最好在高层，带电梯，价格在2000元以内。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-007",
          "type": "paragraph",
          "text": "中介： 这里有一套房子比较符合您的要求。 (Nhân viên môi giới: Ở đây có một căn nhà khá phù hợp với yêu cầu của anh.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 75.22,
+           "endSec": 79.31,
+           "label": "这里有一套房子比较符合您的要求。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-008",
          "type": "paragraph",
          "text": "田村： 好的，带我去看一下吧。 (Điền Thôn: Vâng, đưa tôi đi xem đi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 79.36,
+           "endSec": 82.17,
+           "label": "好的，带我去看一下吧。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-009",
          "type": "paragraph",
          "text": "中介： 这是一座新楼，一共20层。你要看的房子在15层，一室一厅，50平方米。房东是一位老师，他要求只能一个人住。每月2100元，如果你长期租，房租还会便宜些。 (Nhân viên môi giới: Đây là một tòa nhà mới, tổng cộng 20 tầng. Căn nhà anh muốn xem ở tầng 15, một phòng ngủ một phòng khách, 50 mét vuông. Chủ nhà là một giáo viên, anh ấy yêu cầu chỉ có thể một người ở. Mỗi tháng 2100 tệ, nếu anh thuê dài hạn, tiền thuê còn rẻ hơn một chút.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 82.74,
+           "endSec": 85.88,
+           "label": "这是一座新楼，一共20层。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 85.88,
+           "endSec": 91.51,
+           "label": "你要看的房子在15层，一室一厅，50平方米。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 91.51,
+           "endSec": 95.88,
+           "label": "房东是一位老师，他要求只能一个人住。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 95.9,
+           "endSec": 102.19,
+           "label": "每月2100元，如果你长期租，房租还会便宜些。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-010",
          "type": "paragraph",
          "text": "田村： 我一个人住。先看看吧。 (Điền Thôn: Tôi ở một mình. Xem trước đã.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 102.2,
+           "endSec": 103.66,
+           "label": "我一个人住。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 103.66,
+           "endSec": 105.13,
+           "label": "先看看吧。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-011",
          "type": "paragraph",
          "text": "(两人上楼) (Hai người lên tầng)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 105.32,
+           "endSec": 107.01,
+           "label": "(两人上楼)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-012",
          "type": "paragraph",
          "text": "中介： 到了。你看一下，卧室在南面，阳光很充足；客厅在中间；厨房和卫生间在北面。房间是新装修的。你觉得怎么样？ (Nhân viên môi giới: Đến rồi. Anh xem đi, phòng ngủ ở phía Nam, ánh nắng rất đầy đủ; phòng khách ở giữa; bếp và nhà vệ sinh ở phía Bắc. Phòng mới trang trí. Anh thấy thế nào?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 107.2,
+           "endSec": 108.2,
+           "label": "到了。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 108.28,
+           "endSec": 117.25,
+           "label": "你看一下，卧室在南面，阳光很充足；客厅在中间；厨房和卫生间在北面。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 117.32,
+           "endSec": 119.21,
+           "label": "房间是新装修的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 119.21,
+           "endSec": 120.75,
+           "label": "你觉得怎么样？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-013",
          "type": "paragraph",
          "text": "田村： 还可以，不过空调、冰箱和洗衣机都有点儿旧。那么，价格能再便宜一点儿吗？你可以问一下房东吗？ (Điền Thôn: Cũng được, nhưng điều hòa, tủ lạnh và máy giặt đều hơi cũ. Vậy, giá có thể rẻ hơn một chút không? Anh có thể hỏi chủ nhà được không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 121.24,
+           "endSec": 127.3,
+           "label": "还可以，不过空调、冰箱和洗衣机都有点儿旧。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 127.36,
+           "endSec": 130.61,
+           "label": "那么，价格能再便宜一点儿吗？"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 130.74,
+           "endSec": 133.0,
+           "label": "你可以问一下房东吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-014",
          "type": "paragraph",
          "text": "中介： 好的，我打电话给房东，你跟他说吧。 (Nhân viên môi giới: Vâng, tôi gọi điện cho chủ nhà, anh nói chuyện với ông ấy đi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 133.08,
+           "endSec": 137.34,
+           "label": "好的，我打电话给房东，你跟他说吧。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-015",
          "type": "paragraph",
          "text": "(拨通房东的电话) (Gọi điện thoại cho chủ nhà)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 137.36,
+           "endSec": 139.71,
+           "label": "(拨通房东的电话)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-016",
          "type": "paragraph",
          "text": "田村： 您好！房东先生，我是一名留学生，要在北京学习两年，如果租两年，价格可以再便宜一些吗？而且一些家具也有点儿旧了。 (Điền Thôn: Xin chào! Chủ nhà, tôi là một du học sinh, phải học ở Bắc Kinh hai năm, nếu thuê hai năm, giá có thể rẻ hơn một chút không? Hơn nữa một số đồ nội thất cũng hơi cũ rồi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 140.24,
+           "endSec": 141.3,
+           "label": "您好！"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 141.3,
+           "endSec": 150.52,
+           "label": "房东先生，我是一名留学生，要在北京学习两年，如果租两年，价格可以再便宜一些吗？"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 150.64,
+           "endSec": 154.05,
+           "label": "而且一些家具也有点儿旧了。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-017",
          "type": "paragraph",
          "text": "房东： 那你想给多少钱呢？ (Chủ nhà: Vậy anh muốn bao nhiêu?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 155.02,
+           "endSec": 157.61,
+           "label": "那你想给多少钱呢？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-018",
          "type": "paragraph",
          "text": "田村： 1800元。 (Điền Thôn: 1800 tệ.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 158.52,
+           "endSec": 158.94,
+           "label": "1800元。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-019",
          "type": "paragraph",
          "text": "房东： 那太少了。这样吧，就1900元，不能再低了。 (Chủ nhà: Vậy ít quá. Vậy đi, 1900 tệ, không thể thấp hơn được nữa.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 158.94,
+           "endSec": 160.84,
+           "label": "那太少了。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 160.88,
+           "endSec": 165.0,
+           "label": "这样吧，就1900元，不能再低了。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-020",
          "type": "paragraph",
          "text": "田村： 好吧。我决定租这套房子。什么时候签合同？ (Điền Thôn: Vâng. Tôi quyết định thuê căn nhà này. Khi nào ký hợp đồng?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 165.14,
+           "endSec": 166.04,
+           "label": "好吧。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 166.04,
+           "endSec": 168.19,
+           "label": "我决定租这套房子。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 168.24,
+           "endSec": 170.22,
+           "label": "什么时候签合同？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-021",
          "type": "paragraph",
          "text": "房东： 下午3点我们一起去中介公司签，怎么样？ (Chủ nhà: 3 giờ chiều chúng ta cùng đến công ty môi giới ký, thế nào?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 170.3,
+           "endSec": 174.77,
+           "label": "下午3点我们一起去中介公司签，怎么样？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-022",
          "type": "paragraph",
          "text": "田村： 好的，就3点吧。 (Điền Thôn: Vâng, 3 giờ đi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 175.14,
+           "endSec": 177.51,
+           "label": "好的，就3点吧。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-023",
          "type": "paragraph",
          "text": "中介： 租房合同要一式两份，你和房东都要签字。要先交三个月的租金，一个月的押金，一共7600元，以后每三个月交一次房租。具体的合同条款，下午你再仔细看一下。 (Nhân viên môi giới: Hợp đồng thuê nhà phải làm hai bản, anh và chủ nhà đều phải ký tên. Phải nộp trước ba tháng tiền thuê, một tháng tiền đặt cọc, tổng cộng 7600 tệ, sau này ba tháng nộp một lần tiền nhà. Những điều khoản cụ thể của hợp đồng, chiều anh xem kỹ lại.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 177.74,
+           "endSec": 182.68,
+           "label": "租房合同要一式两份，你和房东都要签字。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 182.68,
+           "endSec": 191.97,
+           "label": "要先交三个月的租金，一个月的押金，一共7600元，以后每三个月交一次房租。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 192.02,
+           "endSec": 196.26,
+           "label": "具体的合同条款，下午你再仔细看一下。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-03-block-024",
          "type": "paragraph",
          "text": "田村： 好的。下午我再到公司来。 (Điền Thôn: Vâng. Chiều tôi lại đến công ty.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 196.36,
+           "endSec": 197.24,
+           "label": "好的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+           "startSec": 197.24,
+           "endSec": 199.71,
+           "label": "下午我再到公司来。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l03-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 200.31
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-03-section-04",
@@ -21748,7 +22793,15 @@
          "id": "business-chinese-tm3-lesson-03-section-14-block-001",
          "type": "subheading",
          "text": "🏷️ 终于有了自己的房子",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 0.3,
+           "endSec": 3.17,
+           "label": "终于有了自己的房子"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-14-block-002",
@@ -21760,33 +22813,150 @@
          "id": "business-chinese-tm3-lesson-03-section-14-block-003",
          "type": "paragraph",
          "text": "结婚一年多了，我们一直和公公婆婆住在一起。我们计划贷款买一套房子，但公公始终不同意。公公年纪大了，觉得那么一大笔钱，下半辈子怎么还啊？对老人来说，贷款买房这种事情想都不敢想。上周去看朋友小娜的新房，客厅就有我们家房子那么大，真是太好了！ (Kết hôn hơn một năm rồi, chúng tôi vẫn sống cùng với bố mẹ chồng. Chúng tôi dự định vay tiền mua một căn nhà, nhưng bố chồng mãi không đồng ý. Bố chồng tuổi đã cao, thấy số tiền lớn như vậy, làm sao mà trả cho hết quãng đời còn lại? Đối với người già, chuyện vay tiền mua nhà như vậy nghĩ cũng không dám nghĩ. Tuần trước đến xem nhà mới của bạn Tiểu Na, phòng khách đã bằng cả nhà chúng tôi, thật quá tốt!)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 4.08,
+           "endSec": 8.98,
+           "label": "结婚一年多了，我们一直和公公婆婆住在一起。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 8.98,
+           "endSec": 14.26,
+           "label": "我们计划贷款买一套房子，但公公始终不同意。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 14.36,
+           "endSec": 20.08,
+           "label": "公公年纪大了，觉得那么一大笔钱，下半辈子怎么还啊？"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 20.08,
+           "endSec": 25.95,
+           "label": "对老人来说，贷款买房这种事情想都不敢想。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 26.22,
+           "endSec": 34.01,
+           "label": "上周去看朋友小娜的新房，客厅就有我们家房子那么大，真是太好了！"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-14-block-004",
          "type": "paragraph",
          "text": "于是，我和老公商量，早晚得有自己的房子，还是先贷款买吧。我觉得我们的工作都很稳定，按揭应该没问题。半年之后，我们在一个交通方便、设施完备的小区，订下了一套130平方米的房子，贷了20年的款。 (Thế là, tôi và chồng bàn bạc, sớm muộn gì cũng phải có nhà riêng, vẫn là vay tiền mua trước đi. Tôi thấy công việc của chúng tôi đều rất ổn định, vay thế chấp chắc không vấn đề. Nửa năm sau, chúng tôi ở một khu dân cư có giao thông thuận tiện, tiện nghi đầy đủ, đã đặt mua một căn nhà 130 mét vuông, vay trong 20 năm.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 34.36,
+           "endSec": 41.33,
+           "label": "于是，我和老公商量，早晚得有自己的房子，还是先贷款买吧。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 41.72,
+           "endSec": 46.91,
+           "label": "我觉得我们的工作都很稳定，按揭应该没问题。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 47.0,
+           "endSec": 57.73,
+           "label": "半年之后，我们在一个交通方便、设施完备的小区，订下了一套130平方米的房子，贷了20年的款。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-14-block-005",
          "type": "paragraph",
          "text": "几天之后，我和老公去办理了贷款手续，付了40万首付。只要每个月付掉月供的房款和利息，就可以住进大房子了，想想心里就高兴。可是当我们跟公公说起这件事时，公公从来没有像那样发过火，他说：\"20年的还贷期啊！那时你们都快50岁了，这么多年你们都要辛苦地还贷。\" (Mấy ngày sau, tôi và chồng đi làm thủ tục vay, trả trước 400 nghìn tiền đặt cọc. Chỉ cần hàng tháng trả tiền nhà và lãi theo kỳ hạn, là có thể dọn vào nhà lớn, nghĩ đến là mừng thầm. Nhưng khi chúng tôi nói với bố chồng về chuyện này, bố chồng chưa bao giờ nổi giận như vậy, ông nói: \"20 năm trả nợ đấy! Lúc đó các con cũng gần 50 tuổi rồi, bao nhiêu năm nay các con phải vất vả trả nợ.\")",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 58.98,
+           "endSec": 65.22,
+           "label": "几天之后，我和老公去办理了贷款手续，付了40万首付。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 65.22,
+           "endSec": 73.94,
+           "label": "只要每个月付掉月供的房款和利息，就可以住进大房子了，想想心里就高兴。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 74.0,
+           "endSec": 83.7,
+           "label": "可是当我们跟公公说起这件事时，公公从来没有像那样发过火，他说：\"20年的还贷期啊！"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 83.72,
+           "endSec": 90.33,
+           "label": "那时你们都快50岁了，这么多年你们都要辛苦地还贷。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-14-block-006",
          "type": "paragraph",
          "text": "老公对公公说，用积攒的40万块钱只能买40平方米的房子，太小了，以后有了孩子怎么办？只要我们努力工作，一起还房贷，没准儿我们还能提前还完呢。公公摇了摇头，没再说什么。 (Chồng tôi nói với bố, dùng 400 nghìn tệ tích góp được chỉ có thể mua căn nhà 40 mét vuông, quá nhỏ, sau này có con cái thì làm thế nào? Chỉ cần chúng con làm việc chăm chỉ, cùng trả nợ nhà, không chừng chúng con còn có thể trả xong sớm. Bố chồng lắc đầu, không nói gì thêm.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 91.06,
+           "endSec": 101.43,
+           "label": "老公对公公说，用积攒的40万块钱只能买40平方米的房子，太小了，以后有了孩子怎么办？"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 101.48,
+           "endSec": 107.93,
+           "label": "只要我们努力工作，一起还房贷，没准儿我们还能提前还完呢。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 107.96,
+           "endSec": 111.64,
+           "label": "公公摇了摇头，没再说什么。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-03-section-14-block-007",
          "type": "paragraph",
          "text": "搬家那天，我们彻夜未眠。是啊，终于有了自己的家！ (Ngày chuyển nhà, chúng tôi thao thức không ngủ suốt đêm. Phải đấy, cuối cùng đã có nhà của riêng mình!)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 111.64,
+           "endSec": 115.45,
+           "label": "搬家那天，我们彻夜未眠。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+           "startSec": 115.45,
+           "endSec": 119.81,
+           "label": "是啊，终于有了自己的家！"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l03-reading.mp3",
+        "label": "📚 BÀI ĐỌC THÊM (副课文)",
+        "durationSec": 120.41
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-03-section-15",
@@ -22331,7 +23501,15 @@
          "id": "business-chinese-tm3-lesson-04-section-03-block-001",
          "type": "subheading",
          "text": "召开业主大会",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 0.3,
+           "endSec": 2.81,
+           "label": "召开业主大会"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-002",
@@ -22343,81 +23521,256 @@
          "id": "business-chinese-tm3-lesson-04-section-03-block-003",
          "type": "paragraph",
          "text": "\"花城\"小区召开业主大会。参加大会的有业主委员会主任李女士、物业管理公司的周经理和业主代表。 (Khu dân cư \"Hoa Thành\" tổ chức họp cư dân. Tham dự cuộc họp có bà Lý - chủ tịch ban quản trị cư dân, giám đốc Chu của công ty quản lý bất động sản và đại diện cư dân.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 2.88,
+           "endSec": 6.27,
+           "label": "\"花城\"小区召开业主大会。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 6.42,
+           "endSec": 14.75,
+           "label": "参加大会的有业主委员会主任李女士、物业管理公司的周经理和业主代表。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-004",
          "type": "paragraph",
          "text": "李女士： 各位业主，大家好！今天我们小区召开业主大会，主要讨论小区建设问题。今天我们请来了物业管理公司的周经理。先请各位业主发表意见。 (Bà Lý: Kính thưa các cư dân, xin chào mọi người! Hôm nay khu nhà chúng ta tổ chức họp cư dân, chủ yếu thảo luận về vấn đề xây dựng khu nhà. Hôm nay chúng ta mời giám đốc Chu của công ty quản lý bất động sản đến. Trước tiên xin mời các cư dân phát biểu ý kiến.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 15.54,
+           "endSec": 17.73,
+           "label": "各位业主，大家好！"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 17.84,
+           "endSec": 23.63,
+           "label": "今天我们小区召开业主大会，主要讨论小区建设问题。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 23.82,
+           "endSec": 27.9,
+           "label": "今天我们请来了物业管理公司的周经理。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 28.0,
+           "endSec": 31.01,
+           "label": "先请各位业主发表意见。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-005",
          "type": "paragraph",
          "text": "业主王： 两个月前，我们小区业主联名提议增设小区健身设备。现在小区里的健身设备已经十分陈旧了，急需维修和更新。 (Cư dân Vương: Hai tháng trước, cư dân khu nhà chúng tôi liên danh đề nghị lắp thêm thiết bị tập thể dục trong khu nhà. Hiện tại thiết bị tập thể dục trong khu nhà đã rất cũ kỹ, cần gấp phải sửa chữa và thay mới.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 31.01,
+           "endSec": 36.68,
+           "label": "两个月前，我们小区业主联名提议增设小区健身设备。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 36.68,
+           "endSec": 43.51,
+           "label": "现在小区里的健身设备已经十分陈旧了，急需维修和更新。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-006",
          "type": "paragraph",
          "text": "业主张： 是的。有些设备已经严重损坏。昨天我想活动活动，刚踩上踏步机，脚踏板就掉下来了，我差点儿摔倒，真应该修一修了。 (Cư dân Trương: Vâng. Một số thiết bị đã hỏng nặng. Hôm qua tôi muốn vận động một chút, vừa bước lên máy bước, bàn đạp đã rơi xuống, tôi suýt ngã, thực sự nên sửa rồi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 43.98,
+           "endSec": 44.94,
+           "label": "是的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 44.98,
+           "endSec": 48.23,
+           "label": "有些设备已经严重损坏。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 48.26,
+           "endSec": 59.37,
+           "label": "昨天我想活动活动，刚踩上踏步机，脚踏板就掉下来了，我差点儿摔倒，真应该修一修了。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-007",
          "type": "paragraph",
          "text": "业主陈： 我觉得光维修不行，需要更换新设备了，并且物业公司应该定期进行维护，避免发生事故。 (Cư dân Trần: Tôi thấy chỉ sửa chữa thôi thì không được, cần phải thay thiết bị mới, hơn nữa công ty quản lý nên thường xuyên tiến hành bảo trì, tránh xảy ra tai nạn.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 59.66,
+           "endSec": 69.79,
+           "label": "我觉得光维修不行，需要更换新设备了，并且物业公司应该定期进行维护，避免发生事故。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-008",
          "type": "paragraph",
          "text": "周经理： 好的，大家的意见非常好。还有什么意见？ (Giám đốc Chu: Vâng, ý kiến của mọi người rất tốt. Còn ý kiến gì nữa không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 70.28,
+           "endSec": 73.32,
+           "label": "好的，大家的意见非常好。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 73.32,
+           "endSec": 75.05,
+           "label": "还有什么意见？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-009",
          "type": "paragraph",
          "text": "业主王： 我想再补充一点，健身设备应该老少皆宜，不仅要有年轻人喜欢的，也要有适合中老年人的。 (Cư dân Vương: Tôi muốn bổ sung thêm một điểm, thiết bị tập thể dục nên phù hợp với mọi lứa tuổi, không chỉ có những thứ người trẻ thích, mà cũng cần có thứ phù hợp với người trung niên và cao tuổi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 77.26,
+           "endSec": 88.83,
+           "label": "我想再补充一点，健身设备应该老少皆宜，不仅要有年轻人喜欢的，也要有适合中老年人的。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-010",
          "type": "paragraph",
          "text": "李女士： 周经理，业主的提议批下来了吗？ (Bà Lý: Giám đốc Chu, đề nghị của cư dân đã được phê duyệt chưa?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 89.38,
+           "endSec": 93.17,
+           "label": "周经理，业主的提议批下来了吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-011",
          "type": "paragraph",
          "text": "周经理： 批下来了，费用也已经到账。我们会尽力满足各位业主的要求。健身设备将在5月中旬安装好。 (Giám đốc Chu: Đã được phê duyệt rồi, kinh phí cũng đã được chuyển đến. Chúng tôi sẽ cố gắng hết sức đáp ứng yêu cầu của các cư dân. Thiết bị tập thể dục sẽ được lắp đặt xong vào giữa tháng 5.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 93.22,
+           "endSec": 96.66,
+           "label": "批下来了，费用也已经到账。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 96.66,
+           "endSec": 100.24,
+           "label": "我们会尽力满足各位业主的要求。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 100.26,
+           "endSec": 104.25,
+           "label": "健身设备将在5月中旬安装好。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-012",
          "type": "paragraph",
          "text": "业主刘： 周经理，10号楼前的几块地砖已经破裂，容易扭伤脚，请尽快更换。 (Cư dân Lưu: Giám đốc Chu, mấy viên gạch trước tòa nhà số 10 đã bị vỡ, dễ bị bong gân chân, xin hãy nhanh chóng thay mới.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 104.62,
+           "endSec": 112.58,
+           "label": "周经理，10号楼前的几块地砖已经破裂，容易扭伤脚，请尽快更换。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-013",
          "type": "paragraph",
          "text": "周经理： 这是我们物业公司的责任，请各位业主放心。 (Giám đốc Chu: Đây là trách nhiệm của công ty quản lý chúng tôi, xin các cư dân yên tâm.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 112.64,
+           "endSec": 117.09,
+           "label": "这是我们物业公司的责任，请各位业主放心。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-014",
          "type": "paragraph",
          "text": "业主赵： 我们11号楼东侧的阳台下雨天容易漏水，已经修过多次了，但遇上大雨，还是漏得厉害。我们希望能够彻底修理一下。 (Cư dân Triệu: Ban công phía đông của tòa nhà số 11 chúng tôi vào ngày mưa dễ bị dột, đã sửa nhiều lần rồi, nhưng gặp mưa to, vẫn dột nặng. Chúng tôi hy vọng có thể sửa chữa triệt để một lần.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 117.72,
+           "endSec": 127.71,
+           "label": "我们11号楼东侧的阳台下雨天容易漏水，已经修过多次了，但遇上大雨，还是漏得厉害。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 127.71,
+           "endSec": 131.14,
+           "label": "我们希望能够彻底修理一下。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-03-block-015",
          "type": "paragraph",
          "text": "周经理： 这件事我去安排，把专业人员请来，一定会给你们一个满意的答复。 (Giám đốc Chu: Việc này tôi sẽ sắp xếp, mời chuyên gia đến, nhất định sẽ cho các bạn một câu trả lời hài lòng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+           "startSec": 131.28,
+           "endSec": 139.29,
+           "label": "这件事我去安排，把专业人员请来，一定会给你们一个满意的答复。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l04-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 139.89
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-04-section-04",
@@ -23420,7 +24773,15 @@
          "id": "business-chinese-tm3-lesson-04-section-14-block-001",
          "type": "subheading",
          "text": "🏷️ 拾金不昧的管理员",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 0.3,
+           "endSec": 2.94,
+           "label": "拾金不昧的管理员"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-14-block-002",
@@ -23432,27 +24793,112 @@
          "id": "business-chinese-tm3-lesson-04-section-14-block-003",
          "type": "paragraph",
          "text": "两天前，田女士外出购物时，发现钱包不见了。钱包内不仅有数千元现金，而且还有身份证、信用卡、储蓄卡等。如果这些重要的东西找不到的话，她的损失会很大，也会有很多麻烦。这可把田女士急坏了。 (Hai ngày trước, bà Điền ra ngoài mua sắm, phát hiện ví tiền không cánh mà bay. Trong ví không chỉ có mấy nghìn tệ tiền mặt, mà còn có chứng minh thư, thẻ tín dụng, thẻ tiết kiệm v.v. Nếu không tìm được những thứ quan trọng này, tổn thất của bà sẽ rất lớn, cũng sẽ có rất nhiều phiền phức. Điều này khiến bà Điền sốt ruột vô cùng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 3.04,
+           "endSec": 8.56,
+           "label": "两天前，田女士外出购物时，发现钱包不见了。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 8.6,
+           "endSec": 15.85,
+           "label": "钱包内不仅有数千元现金，而且还有身份证、信用卡、储蓄卡等。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 15.9,
+           "endSec": 23.04,
+           "label": "如果这些重要的东西找不到的话，她的损失会很大，也会有很多麻烦。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 23.04,
+           "endSec": 25.73,
+           "label": "这可把田女士急坏了。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-14-block-004",
          "type": "paragraph",
          "text": "正当她愁眉不展的时候，小区物业管理员王军来到她家，询问她丢失了什么东西。在认真核对了田女士的身份后，他把钱包还给了田女士。田女士打开钱包，发现什么都没少。她感动得不知该怎么好，赶紧拿出几百元向王军表达谢意，王军婉言谢绝了。 (Đang lúc bà đang buồn rầu không biết làm thế nào, nhân viên quản lý bất động sản Vương Quân đến nhà bà, hỏi bà đã làm mất thứ gì. Sau khi kiểm tra kỹ lưỡng danh tính của bà Điền, anh trả lại ví tiền cho bà Điền. Bà Điền mở ví, phát hiện không thiếu thứ gì. Bà cảm động không biết làm thế nào, vội vàng lấy mấy trăm tệ để cảm ơn Vương Quân, Vương Quân khéo léo từ chối.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 25.84,
+           "endSec": 34.68,
+           "label": "正当她愁眉不展的时候，小区物业管理员王军来到她家，询问她丢失了什么东西。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 34.7,
+           "endSec": 40.16,
+           "label": "在认真核对了田女士的身份后，他把钱包还给了田女士。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 40.16,
+           "endSec": 44.18,
+           "label": "田女士打开钱包，发现什么都没少。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 44.18,
+           "endSec": 53.16,
+           "label": "她感动得不知该怎么好，赶紧拿出几百元向王军表达谢意，王军婉言谢绝了。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-14-block-005",
          "type": "paragraph",
          "text": "田女士给物业公司写了一封表扬信，信中说：\"过去，我总觉得小区管理员都是从社会上招聘来的，人员素质不一定高。经历这件事之后，我对小区的管理员刮目相看了，对这样的物业管理公司也充满了信任，感觉住在这样的小区里很放心。\" (Bà Điền đã viết một lá thư khen ngợi gửi công ty quản lý, trong thư nói: \"Trước đây, tôi luôn cảm thấy nhân viên quản lý khu nhà đều được tuyển từ xã hội, chất lượng nhân viên chưa chắc đã cao. Sau khi trải qua việc này, tôi nhìn nhân viên quản lý khu nhà với con mắt hoàn toàn khác, cũng tràn đầy sự tin tưởng với công ty quản lý như vậy, cảm thấy sống trong khu nhà như vậy rất yên tâm.\")",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 53.16,
+           "endSec": 66.06,
+           "label": "田女士给物业公司写了一封表扬信，信中说：\"过去，我总觉得小区管理员都是从社会上招聘来的，人员素质不一定高。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 66.16,
+           "endSec": 79.67,
+           "label": "经历这件事之后，我对小区的管理员刮目相看了，对这样的物业管理公司也充满了信任，感觉住在这样的小区里很放心。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-04-section-14-block-006",
          "type": "paragraph",
          "text": "在小区物业的一间会议室里，挂着一面面由业主送来的锦旗。这些锦旗背后记录着一个个感人的故事，表达了物业\"急业主之所急，想业主之所想\"的理念。 (Trong một phòng họp của ban quản lý khu nhà, treo đầy những lá cờ khen do cư dân tặng. Phía sau những lá cờ khen này ghi lại những câu chuyện cảm động, thể hiện triết lý của ban quản lý là \"lo cư dân cần gì, nghĩ cư dân nghĩ gì\".)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 80.06,
+           "endSec": 86.84,
+           "label": "在小区物业的一间会议室里，挂着一面面由业主送来的锦旗。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+           "startSec": 86.84,
+           "endSec": 98.49,
+           "label": "这些锦旗背后记录着一个个感人的故事，表达了物业\"急业主之所急，想业主之所想\"的理念。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l04-reading.mp3",
+        "label": "📚 BÀI ĐỌC THÊM (副课文)",
+        "durationSec": 99.09
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-04-section-15",
@@ -24213,7 +25659,15 @@
          "id": "business-chinese-tm3-lesson-05-section-03-block-001",
          "type": "subheading",
          "text": "搞一些促销活动吧",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 0.3,
+           "endSec": 3.27,
+           "label": "搞一些促销活动吧"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-002",
@@ -24225,75 +25679,218 @@
          "id": "business-chinese-tm3-lesson-05-section-03-block-003",
          "type": "paragraph",
          "text": "(公司赵总正在与市场部王经理、销售部周经理交流产品情况。) (Tổng giám đốc Triệu đang trao đổi với Giám đốc Vương của bộ phận thị trường và Giám đốc Chu của bộ phận bán hàng về tình hình sản phẩm.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 3.7,
+           "endSec": 10.77,
+           "label": "(公司赵总正在与市场部王经理、销售部周经理交流产品情况。)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-004",
          "type": "paragraph",
          "text": "赵总： 下午好。今天请大家来，主要是想交流一下最近的工作情况。 (Tổng giám đốc Triệu: Chào buổi chiều. Hôm nay mời mọi người đến, chủ yếu là muốn trao đổi một chút về tình hình công việc gần đây.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 10.84,
+           "endSec": 12.25,
+           "label": "下午好。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 12.32,
+           "endSec": 17.65,
+           "label": "今天请大家来，主要是想交流一下最近的工作情况。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-005",
          "type": "paragraph",
          "text": "王经理： 我先说两句。上个月我们做了一次关于产品满意度的市场调查。根据调查，85%的顾客认为产品很适合他们。但也有些顾客反映，我们的退换货手续比较麻烦。 (Giám đốc Vương: Tôi xin nói vài câu trước. Tháng trước chúng tôi đã thực hiện một cuộc điều tra thị trường về mức độ hài lòng của sản phẩm. Theo điều tra, 85% khách hàng cho rằng sản phẩm rất phù hợp với họ. Nhưng cũng có một số khách hàng phản ánh, thủ tục đổi trả hàng của chúng ta khá phiền phức.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 18.5,
+           "endSec": 20.31,
+           "label": "我先说两句。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 20.46,
+           "endSec": 25.4,
+           "label": "上个月我们做了一次关于产品满意度的市场调查。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 25.52,
+           "endSec": 30.49,
+           "label": "根据调查，85%的顾客认为产品很适合他们。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 30.52,
+           "endSec": 35.67,
+           "label": "但也有些顾客反映，我们的退换货手续比较麻烦。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-006",
          "type": "paragraph",
          "text": "赵总： 嗯，这个问题再和售后服务部沟通一下。上个季度我们产品的市场占有率怎么样？ (Tổng giám đốc Triệu: Ừm, vấn đề này lại trao đổi với bộ phận dịch vụ sau bán hàng một chút. Quý trước thị phần sản phẩm của chúng ta thế nào?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 37.86,
+           "endSec": 42.44,
+           "label": "嗯，这个问题再和售后服务部沟通一下。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 42.44,
+           "endSec": 46.33,
+           "label": "上个季度我们产品的市场占有率怎么样？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-007",
          "type": "paragraph",
          "text": "王经理： 15%左右，是历年来的最高水平，但有一家公司和我们不相上下。 (Giám đốc Vương: Khoảng 15%, là mức cao nhất trong nhiều năm qua, nhưng có một công ty ngang hàng với chúng ta.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 47.26,
+           "endSec": 54.57,
+           "label": "15%左右，是历年来的最高水平，但有一家公司和我们不相上下。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-008",
          "type": "paragraph",
          "text": "周经理： 如今市场竞争非常激烈，我们应该多搞些促销活动，并且加大广告力度，让更多的消费者关注我们的产品。 (Giám đốc Chu: Hiện nay cạnh tranh thị trường rất khốc liệt, chúng ta nên tổ chức nhiều hoạt động khuyến mãi hơn, đồng thời tăng cường quảng cáo, để nhiều người tiêu dùng quan tâm đến sản phẩm của chúng ta.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 54.8,
+           "endSec": 65.95,
+           "label": "如今市场竞争非常激烈，我们应该多搞些促销活动，并且加大广告力度，让更多的消费者关注我们的产品。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-009",
          "type": "paragraph",
          "text": "赵总： 对，接下来是\"十一\"黄金周，我们可以搞一些促销活动。周经理，这件事就由你来负责，制订一份详细的促销计划。 (Tổng giám đốc Triệu: Đúng, tiếp theo là \"Tuần lễ vàng\" ngày Quốc khánh 1/10, chúng ta có thể tổ chức một số hoạt động khuyến mãi. Giám đốc Chu, việc này do anh phụ trách, xây dựng một kế hoạch khuyến mãi chi tiết.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 66.34,
+           "endSec": 71.84,
+           "label": "对，接下来是\"十一\"黄金周，我们可以搞一些促销活动。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 71.88,
+           "endSec": 78.47,
+           "label": "周经理，这件事就由你来负责，制订一份详细的促销计划。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-010",
          "type": "paragraph",
          "text": "周经理： 好的，做好后我会先发给您看看。 (Giám đốc Chu: Vâng, làm xong tôi sẽ gửi cho anh xem trước.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 79.28,
+           "endSec": 83.19,
+           "label": "好的，做好后我会先发给您看看。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-011",
          "type": "paragraph",
          "text": "王经理： 我们的客户群比较稳定，多为30岁左右的职业女性；而这些消费者参加社交活动的机会很多，我们可以设计一些式样简单的小礼服，满足她们的需求。 (Giám đốc Vương: Nhóm khách hàng của chúng ta khá ổn định, phần lớn là phụ nữ làm việc khoảng 30 tuổi; mà những người tiêu dùng này có nhiều cơ hội tham gia các hoạt động xã hội, chúng ta có thể thiết kế một số trang phục dạ hội đơn giản, đáp ứng nhu cầu của họ.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 83.92,
+           "endSec": 99.01,
+           "label": "我们的客户群比较稳定，多为30岁左右的职业女性；而这些消费者参加社交活动的机会很多，我们可以设计一些式样简单的小礼服，满足她们的需求。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-012",
          "type": "paragraph",
          "text": "赵总： 这个想法不错。那顾客对价格有什么意见？ (Tổng giám đốc Triệu: Ý tưởng này không tệ. Vậy khách hàng có ý kiến gì về giá cả không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 99.06,
+           "endSec": 100.92,
+           "label": "这个想法不错。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 100.98,
+           "endSec": 103.75,
+           "label": "那顾客对价格有什么意见？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-013",
          "type": "paragraph",
          "text": "王经理： 有些顾客觉得价格有点儿贵，但还可以接受。 (Giám đốc Vương: Một số khách hàng thấy giá hơi đắt, nhưng vẫn có thể chấp nhận được.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 104.2,
+           "endSec": 108.73,
+           "label": "有些顾客觉得价格有点儿贵，但还可以接受。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-05-section-03-block-014",
          "type": "paragraph",
          "text": "赵总： 下一步我们的广告宣传应该在产品质量上做文章，要让顾客感觉到物有所值。 (Tổng giám đốc Triệu: Bước tiếp theo quảng cáo của chúng ta nên tập trung vào chất lượng sản phẩm, phải khiến khách hàng cảm thấy đáng đồng tiền bát gạo.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+           "startSec": 108.86,
+           "endSec": 118.25,
+           "label": "下一步我们的广告宣传应该在产品质量上做文章，要让顾客感觉到物有所值。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l05-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 118.85
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-05-section-04",
@@ -26102,7 +27699,15 @@
          "id": "business-chinese-tm3-lesson-06-section-03-block-001",
          "type": "subheading",
          "text": "参加服装交易会",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 0.3,
+           "endSec": 2.95,
+           "label": "参加服装交易会"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-002",
@@ -26114,159 +27719,396 @@
          "id": "business-chinese-tm3-lesson-06-section-03-block-003",
          "type": "paragraph",
          "text": "秘 书： 刘总，最近有一个大型服装交易会，我们参不参加？ (Thư ký: Tổng giám đốc Lưu, gần đây có một hội chợ thời trang lớn, chúng ta có tham gia không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 3.74,
+           "endSec": 9.8,
+           "label": "刘总，最近有一个大型服装交易会，我们参不参加？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-004",
          "type": "paragraph",
          "text": "刘 总： 哪里主办的？ (Tổng giám đốc Lưu: Do đâu tổ chức?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 9.8,
+           "endSec": 11.47,
+           "label": "哪里主办的？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-005",
          "type": "paragraph",
          "text": "秘 书： 是中国服装协会主办的。 (Thư ký: Do Hiệp hội Thời trang Trung Quốc tổ chức.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 11.56,
+           "endSec": 14.39,
+           "label": "是中国服装协会主办的。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-006",
          "type": "paragraph",
          "text": "刘 总： 什么时候？ (Tổng giám đốc Lưu: Khi nào?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 14.39,
+           "endSec": 15.6,
+           "label": "什么时候？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-007",
          "type": "paragraph",
          "text": "秘 书： 下个月五号。 (Thư ký: Ngày 5 tháng sau.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 15.7,
+           "endSec": 17.59,
+           "label": "下个月五号。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-008",
          "type": "paragraph",
          "text": "刘 总： 那就安排销售部的王经理去参加吧。 (Tổng giám đốc Lưu: Vậy thì sắp xếp Giám đốc Vương của bộ phận bán hàng đi tham dự đi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 17.98,
+           "endSec": 21.59,
+           "label": "那就安排销售部的王经理去参加吧。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-009",
          "type": "paragraph",
          "text": "秘 书： 好的，我会通知他的。我们还是要一个普通展位吗？ (Thư ký: Vâng, tôi sẽ thông báo cho anh ấy. Chúng ta vẫn lấy một gian hàng bình thường chứ?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 21.64,
+           "endSec": 24.01,
+           "label": "好的，我会通知他的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 24.1,
+           "endSec": 27.05,
+           "label": "我们还是要一个普通展位吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-010",
          "type": "paragraph",
          "text": "刘 总： 对，普通展位，但是要位置好一点儿的，最好是双面开口的。 (Tổng giám đốc Lưu: Đúng, gian hàng bình thường, nhưng phải có vị trí tốt hơn một chút, tốt nhất là mở hai mặt.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 27.1,
+           "endSec": 34.73,
+           "label": "对，普通展位，但是要位置好一点儿的，最好是双面开口的。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-011",
          "type": "paragraph",
          "text": "秘 书： 双面开口的要加收20%的费用。 (Thư ký: Gian hàng mở hai mặt phải thu thêm 20% phí.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 35.06,
+           "endSec": 39.0,
+           "label": "双面开口的要加收20%的费用。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-012",
          "type": "paragraph",
          "text": "刘 总： 没问题。请王经理做好展位布置和展品准备工作。 (Tổng giám đốc Lưu: Không vấn đề. Nhờ Giám đốc Vương chuẩn bị tốt công tác bố trí gian hàng và chuẩn bị sản phẩm trưng bày.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 39.0,
+           "endSec": 40.43,
+           "label": "没问题。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 40.43,
+           "endSec": 41.5,
+           "label": "请王经理做好展位布置和展品准备工作。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-013",
          "type": "paragraph",
          "text": "小李： 王经理，我们的展位在A区16号。 (Tiểu Lý: Giám đốc Vương, gian hàng của chúng ta ở Khu A số 16.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 41.5,
+           "endSec": 50.53,
+           "label": "王经理，我们的展位在A区16号。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-014",
          "type": "paragraph",
          "text": "王经理： 这个位置不错。小李，你把海报张贴一下，再把展品摆出来。 (Giám đốc Vương: Vị trí này không tệ. Tiểu Lý, em đi dán áp phích, rồi bày sản phẩm trưng bày ra.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 52.06,
+           "endSec": 52.46,
+           "label": "这个位置不错。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 52.46,
+           "endSec": 57.49,
+           "label": "小李，你把海报张贴一下，再把展品摆出来。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-015",
          "type": "paragraph",
          "text": "(有客户来到展位前。) (Có khách hàng đến trước gian hàng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 58.04,
+           "endSec": 60.86,
+           "label": "(有客户来到展位前。)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-016",
          "type": "paragraph",
          "text": "王经理： 您好，我们是万豪服饰公司，欢迎您选购我们的服装。 (Giám đốc Vương: Xin chào, chúng tôi là Công ty Thời trang Vạn Hào, hoan nghênh quý khách chọn mua quần áo của chúng tôi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 60.94,
+           "endSec": 66.33,
+           "label": "您好，我们是万豪服饰公司，欢迎您选购我们的服装。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-017",
          "type": "paragraph",
          "text": "客户： 您好，我想看一看裙子。 (Khách hàng: Xin chào, tôi muốn xem váy.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 66.9,
+           "endSec": 70.36,
+           "label": "您好，我想看一看裙子。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-018",
          "type": "paragraph",
          "text": "王经理： 我们的裙子种类很多，样式都是今年最新的，图案都是手工绘制的，很独特。 (Giám đốc Vương: Váy của chúng tôi có rất nhiều loại, kiểu dáng đều là mới nhất năm nay, hoa văn đều được vẽ thủ công, rất độc đáo.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 70.46,
+           "endSec": 78.5,
+           "label": "我们的裙子种类很多，样式都是今年最新的，图案都是手工绘制的，很独特。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-019",
          "type": "paragraph",
          "text": "客户： 看起来不错。这是什么面料啊？ (Khách hàng: Trông có vẻ không tệ. Đây là chất liệu gì vậy?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 78.58,
+           "endSec": 80.42,
+           "label": "看起来不错。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 80.54,
+           "endSec": 82.41,
+           "label": "这是什么面料啊？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-020",
          "type": "paragraph",
          "text": "王经理： 这些是纯棉的，穿起来很舒服。 (Giám đốc Vương: Những cái này là cotton nguyên chất, mặc rất thoải mái.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 82.41,
+           "endSec": 85.88,
+           "label": "这些是纯棉的，穿起来很舒服。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-021",
          "type": "paragraph",
          "text": "客户： 价格怎么样？ (Khách hàng: Giá thế nào?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 85.88,
+           "endSec": 87.4,
+           "label": "价格怎么样？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-022",
          "type": "paragraph",
          "text": "王经理： 因为是交易会，价格比平时便宜。 (Giám đốc Vương: Vì là hội chợ, giá rẻ hơn bình thường.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 87.52,
+           "endSec": 91.53,
+           "label": "因为是交易会，价格比平时便宜。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-023",
          "type": "paragraph",
          "text": "客户： 如果我要大量订货，还能优惠吗？ (Khách hàng: Nếu tôi đặt hàng số lượng lớn, còn có thể ưu đãi không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 92.0,
+           "endSec": 95.3,
+           "label": "如果我要大量订货，还能优惠吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-024",
          "type": "paragraph",
          "text": "王经理： 如果您订货超过1000条，我们可以给您2%的优惠。 (Giám đốc Vương: Nếu ông đặt hàng vượt quá 1000 cái, chúng tôi có thể cho ông ưu đãi 2%.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 95.3,
+           "endSec": 101.81,
+           "label": "如果您订货超过1000条，我们可以给您2%的优惠。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-025",
          "type": "paragraph",
          "text": "客户： 我大概需要2000条，什么时候可以发货？ (Khách hàng: Tôi khoảng cần 2000 cái, khi nào có thể giao hàng?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 102.18,
+           "endSec": 106.65,
+           "label": "我大概需要2000条，什么时候可以发货？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-026",
          "type": "paragraph",
          "text": "王经理： 最快10天交货。 (Giám đốc Vương: Nhanh nhất là 10 ngày giao hàng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 106.65,
+           "endSec": 109.05,
+           "label": "最快10天交货。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-027",
          "type": "paragraph",
          "text": "客户： 今天就签合同吧。 (Khách hàng: Hôm nay ký hợp đồng đi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 109.34,
+           "endSec": 111.32,
+           "label": "今天就签合同吧。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-06-section-03-block-028",
          "type": "paragraph",
          "text": "王经理： 好的。 (Giám đốc Vương: Vâng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+           "startSec": 111.32,
+           "endSec": 112.27,
+           "label": "好的。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l06-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 112.87
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-06-section-04",
@@ -27972,7 +29814,15 @@
          "id": "business-chinese-tm3-lesson-07-section-03-block-001",
          "type": "subheading",
          "text": "广告策划得怎么样了？",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 0.3,
+           "endSec": 4.21,
+           "label": "广告策划得怎么样了？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-03-block-002",
@@ -27984,57 +29834,212 @@
          "id": "business-chinese-tm3-lesson-07-section-03-block-003",
          "type": "paragraph",
          "text": "钱总： 李经理，广告策划得怎么样了？ (Giám đốc Tiền: Giám đốc Lý, kế hoạch quảng cáo thế nào rồi?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 5.08,
+           "endSec": 8.51,
+           "label": "李经理，广告策划得怎么样了？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-03-block-004",
          "type": "paragraph",
          "text": "李经理： 我们已经策划了三个方案。 (Giám đốc Lý: Chúng tôi đã lên kế hoạch ba phương án.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 8.6,
+           "endSec": 11.35,
+           "label": "我们已经策划了三个方案。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-03-block-005",
          "type": "paragraph",
          "text": "钱总： 我们公司的化妆品是第一次进入中国市场，广告设计一定要有创意，要能吸引消费者的眼球，并给他们留下深刻的印象。另外，我们的市场定位是高端消费者，广告一定要充分体现这一点。 (Giám đốc Tiền: Sản phẩm mỹ phẩm của công ty chúng tôi lần đầu tiên thâm nhập thị trường Trung Quốc, thiết kế quảng cáo nhất định phải có tính sáng tạo, phải thu hút được sự chú ý của người tiêu dùng, và để lại cho họ ấn tượng sâu sắc. Mặt khác, định vị thị trường của chúng tôi là người tiêu dùng cao cấp, quảng cáo nhất định phải thể hiện đầy đủ điểm này.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 11.74,
+           "endSec": 24.03,
+           "label": "我们公司的化妆品是第一次进入中国市场，广告设计一定要有创意，要能吸引消费者的眼球，并给他们留下深刻的印象。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 24.08,
+           "endSec": 31.29,
+           "label": "另外，我们的市场定位是高端消费者，广告一定要充分体现这一点。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-03-block-006",
          "type": "paragraph",
          "text": "李经理： 是。我们主要从两点来考虑：一是体现女性高贵、典雅的气质；二是突出亚洲女性皮肤的特点。这是具体的广告文案，请您过目。 (Giám đốc Lý: Vâng. Chúng tôi chủ yếu xem xét từ hai điểm: một là thể hiện khí chất cao quý, thanh lịch của phụ nữ; hai là làm nổi bật đặc điểm làn da của phụ nữ châu Á. Đây là bản thảo quảng cáo cụ thể, xin ông xem qua.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 32.0,
+           "endSec": 32.62,
+           "label": "是。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 32.62,
+           "endSec": 41.73,
+           "label": "我们主要从两点来考虑：一是体现女性高贵、典雅的气质；二是突出亚洲女性皮肤的特点。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 41.8,
+           "endSec": 44.89,
+           "label": "这是具体的广告文案，请您过目。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-03-block-007",
          "type": "paragraph",
          "text": "钱总： (翻了一下广告文案) 嗯，不错，既有新意，又很时尚。那选择什么媒体呢？媒体的选择会直接影响到广告的效果。 (Giám đốc Tiền: (Lật xem bản thảo quảng cáo) Ừm, không tệ, vừa có ý tưởng mới, lại rất thời trang. Vậy chọn phương tiện truyền thông nào? Việc lựa chọn phương tiện truyền thông sẽ trực tiếp ảnh hưởng đến hiệu quả quảng cáo.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 45.18,
+           "endSec": 52.04,
+           "label": "(翻了一下广告文案) 嗯，不错，既有新意，又很时尚。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 52.04,
+           "endSec": 54.22,
+           "label": "那选择什么媒体呢？"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 54.22,
+           "endSec": 58.87,
+           "label": "媒体的选择会直接影响到广告的效果。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-03-block-008",
          "type": "paragraph",
          "text": "李经理： 我们打算利用多种媒体进行宣传。首选的当然是电视广告，毕竟电视的影响最广泛。很多品牌就是通过电视广告风行中国的。 (Giám đốc Lý: Chúng tôi dự định sử dụng nhiều loại phương tiện truyền thông để quảng bá. Lựa chọn đầu tiên tất nhiên là quảng cáo truyền hình, dù sao thì ảnh hưởng của truyền hình là rộng rãi nhất. Rất nhiều thương hiệu chính là thông qua quảng cáo truyền hình mà trở nên phổ biến ở Trung Quốc.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 59.24,
+           "endSec": 62.48,
+           "label": "我们打算利用多种媒体进行宣传。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 62.5,
+           "endSec": 68.12,
+           "label": "首选的当然是电视广告，毕竟电视的影响最广泛。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 68.12,
+           "endSec": 72.87,
+           "label": "很多品牌就是通过电视广告风行中国的。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-03-block-009",
          "type": "paragraph",
          "text": "钱总： 你说得有道理。不过在电视上做广告要注意挑选播放的时间。那其他媒体呢？ (Giám đốc Tiền: Anh nói có lý. Nhưng làm quảng cáo trên truyền hình cần chú ý lựa chọn thời gian phát sóng. Vậy các phương tiện truyền thông khác thì sao?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 73.12,
+           "endSec": 74.82,
+           "label": "你说得有道理。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 74.84,
+           "endSec": 79.73,
+           "label": "不过在电视上做广告要注意挑选播放的时间。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 79.8,
+           "endSec": 82.03,
+           "label": "那其他媒体呢？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-03-block-010",
          "type": "paragraph",
          "text": "李经理： 杂志也是很有效的广告媒体。杂志能反映现代女性的生活，提供最及时的时尚资讯。现代女性，特别是高收入的白领丽人，是它的忠实读者。我们在这些杂志上做宣传，容易被她们接受。 (Giám đốc Lý: Tạp chí cũng là một phương tiện quảng cáo rất hiệu quả. Tạp chí có thể phản ánh cuộc sống của phụ nữ hiện đại, cung cấp thông tin thời trang kịp thời nhất. Phụ nữ hiện đại, đặc biệt là những phụ nữ làm công ăn lương thu nhập cao, là độc giả trung thành của nó. Chúng ta làm quảng bá trên những tạp chí này, dễ dàng được họ chấp nhận.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 82.28,
+           "endSec": 85.61,
+           "label": "杂志也是很有效的广告媒体。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 85.62,
+           "endSec": 91.3,
+           "label": "杂志能反映现代女性的生活，提供最及时的时尚资讯。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 91.3,
+           "endSec": 97.59,
+           "label": "现代女性，特别是高收入的白领丽人，是它的忠实读者。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 97.59,
+           "endSec": 102.14,
+           "label": "我们在这些杂志上做宣传，容易被她们接受。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-03-block-011",
          "type": "paragraph",
          "text": "钱总： 对。广告是做给消费者看的，就要选择喜闻乐见的媒体。 (Giám đốc Tiền: Đúng. Quảng cáo là làm cho người tiêu dùng xem, thì phải chọn những phương tiện truyền thông được ưa chuộng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 102.2,
+           "endSec": 103.16,
+           "label": "对。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+           "startSec": 103.26,
+           "endSec": 109.75,
+           "label": "广告是做给消费者看的，就要选择喜闻乐见的媒体。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l07-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 110.35
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-07-section-04",
@@ -28849,7 +30854,15 @@
          "id": "business-chinese-tm3-lesson-07-section-14-block-001",
          "type": "subheading",
          "text": "🏷️ 广告有真有假",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 0.3,
+           "endSec": 3.25,
+           "label": "广告有真有假"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-002",
@@ -28861,63 +30874,184 @@
          "id": "business-chinese-tm3-lesson-07-section-14-block-003",
          "type": "paragraph",
          "text": "一些商家为了推销商品，利用广告促销，\"跳楼大削价\"、\"清仓大甩卖\"、\"全场五折起\"、\"限时特价\"、\"买三返二\"等广告语，一个比一个醒目，一个比一个吸引人。然而，这些广告有真有假。 (Một số nhà kinh doanh để đẩy mạnh bán hàng, sử dụng quảng cáo khuyến mãi, những khẩu hiệu như \"giảm giá sốc\", \"thanh lý kho\", \"toàn bộ giảm 50%\", \"giá đặc biệt có thời hạn\", \"mua 3 tặng 2\" v.v., câu nào cũng bắt mắt, câu nào cũng thu hút người ta. Tuy nhiên, những quảng cáo này có thật có giả.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 4.24,
+           "endSec": 22.08,
+           "label": "一些商家为了推销商品，利用广告促销，\"跳楼大削价\"、\"清仓大甩卖\"、\"全场五折起\"、\"限时特价\"、\"买三返二\"等广告语，一个比一个醒目，一个比一个吸引人。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 22.08,
+           "endSec": 26.43,
+           "label": "然而，这些广告有真有假。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-004",
          "type": "paragraph",
          "text": "限时特价 (Giá đặc biệt có thời hạn)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 26.88,
+           "endSec": 28.74,
+           "label": "限时特价"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-005",
          "type": "paragraph",
          "text": "一些商家经常会推出\"限时特价\"的销售活动，激发顾客的购买欲。顾客可以在限定的时间段内买到物美价廉的东西，商家也借此推销了更多的商品。 (Một số nhà kinh doanh thường đưa ra hoạt động bán hàng \"giá đặc biệt có thời hạn\", kích thích ham muốn mua sắm của khách hàng. Khách hàng có thể mua được hàng chất lượng tốt giá rẻ trong khoảng thời gian giới hạn, nhà kinh doanh cũng nhờ đó bán được nhiều hàng hơn.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 28.86,
+           "endSec": 35.58,
+           "label": "一些商家经常会推出\"限时特价\"的销售活动，激发顾客的购买欲。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 35.58,
+           "endSec": 45.15,
+           "label": "顾客可以在限定的时间段内买到物美价廉的东西，商家也借此推销了更多的商品。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-006",
          "type": "paragraph",
          "text": "买三返二 (Mua 3 tặng 2)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 45.5,
+           "endSec": 47.47,
+           "label": "买三返二"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-007",
          "type": "paragraph",
          "text": "买三返二，即买300元返200元优惠券。顾客在饭店用餐以后，经常会得到这样的优惠。商家发放饭店优惠券就是希望顾客再次光临，不过有的优惠券只能在午餐时使用。 (Mua 3 tặng 2, tức là mua 300 tệ được tặng 200 tệ phiếu ưu đãi. Khách hàng sau khi ăn ở nhà hàng, thường được tặng ưu đãi như vậy. Nhà kinh doanh phát phiếu ưu đãi nhà hàng là hy vọng khách hàng quay lại, nhưng có phiếu ưu đãi chỉ có thể sử dụng vào bữa trưa.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 47.76,
+           "endSec": 52.74,
+           "label": "买三返二，即买300元返200元优惠券。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 52.74,
+           "endSec": 58.14,
+           "label": "顾客在饭店用餐以后，经常会得到这样的优惠。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 58.22,
+           "endSec": 68.81,
+           "label": "商家发放饭店优惠券就是希望顾客再次光临，不过有的优惠券只能在午餐时使用。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-008",
          "type": "paragraph",
          "text": "全场五折起 (Toàn bộ giảm 50% trở lên)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 69.8,
+           "endSec": 72.15,
+           "label": "全场五折起"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-009",
          "type": "paragraph",
          "text": "一些商场和超市打出\"全场五折起\"的广告，其实这个\"五折\"只是极少数商品，并且是已经过时的。大部分商品还是打七折、八折、九折，甚至不打折。 (Một số trung tâm thương mại và siêu thị đưa ra quảng cáo \"toàn bộ giảm 50% trở lên\", thực ra \"giảm 50%\" này chỉ là số rất ít hàng hóa, hơn nữa là hàng đã lỗi thời. Phần lớn hàng hóa vẫn giảm 30%, 20%, 10%, thậm chí không giảm.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 72.3,
+           "endSec": 83.8,
+           "label": "一些商场和超市打出\"全场五折起\"的广告，其实这个\"五折\"只是极少数商品，并且是已经过时的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 83.8,
+           "endSec": 90.75,
+           "label": "大部分商品还是打七折、八折、九折，甚至不打折。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-010",
          "type": "paragraph",
          "text": "买一送一 (Mua 1 tặng 1)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 91.18,
+           "endSec": 93.19,
+           "label": "买一送一"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-011",
          "type": "paragraph",
          "text": "不少商家贴出\"买一送一\"的海报，顾客可以买到半价商品，就是买一件商品送一件同样的商品。不过，有的商家送的是不同的商品，比如买一条裤子送一条毛巾。 (Không ít nhà kinh doanh dán áp phích \"mua 1 tặng 1\", khách hàng có thể mua hàng nửa giá, tức là mua một món hàng được tặng một món hàng giống vậy. Tuy nhiên, có nhà kinh doanh tặng hàng khác, ví dụ mua một cái quần tặng một cái khăn.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 93.4,
+           "endSec": 103.68,
+           "label": "不少商家贴出\"买一送一\"的海报，顾客可以买到半价商品，就是买一件商品送一件同样的商品。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 103.68,
+           "endSec": 112.35,
+           "label": "不过，有的商家送的是不同的商品，比如买一条裤子送一条毛巾。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-07-section-14-block-012",
          "type": "paragraph",
          "text": "总之，在令人眼花缭乱的广告面前，顾客千万别冲动，一定要小心广告中的文字\"陷阱\"！ (Tóm lại, trước những quảng cáo hoa mắt rối trí, khách hàng đừng nên hành động bốc đồng, nhất định phải cẩn thận \"bẫy\" chữ trong quảng cáo!)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+           "startSec": 112.58,
+           "endSec": 123.59,
+           "label": "总之，在令人眼花缭乱的广告面前，顾客千万别冲动，一定要小心广告中的文字\"陷阱\"！"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l07-reading.mp3",
+        "label": "📚 BÀI ĐỌC THÊM (副课文)",
+        "durationSec": 124.19
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-07-section-15",
@@ -29450,7 +31584,15 @@
          "id": "business-chinese-tm3-lesson-08-section-03-block-001",
          "type": "subheading",
          "text": "无限商机尽在互联网",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 0.3,
+           "endSec": 3.93,
+           "label": "无限商机尽在互联网"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-03-block-002",
@@ -29462,45 +31604,166 @@
          "id": "business-chinese-tm3-lesson-08-section-03-block-003",
          "type": "paragraph",
          "text": "记 者： 王总，您好！蓝天公司成立只有四年，却能做到现在这么大的规模。请问有什么秘诀吗？ (Phóng viên: Tổng giám đốc Vương, chào ông! Công ty Lam Thiên mới thành lập có bốn năm, nhưng đã có thể đạt được quy mô lớn như hiện nay. Xin hỏi có bí quyết gì không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 4.18,
+           "endSec": 5.88,
+           "label": "王总，您好！"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 5.88,
+           "endSec": 11.69,
+           "label": "蓝天公司成立只有四年，却能做到现在这么大的规模。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 11.69,
+           "endSec": 14.04,
+           "label": "请问有什么秘诀吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-03-block-004",
          "type": "paragraph",
          "text": "王 总： 哪有什么秘诀？其实很简单，全靠互联网。现在，利用互联网做生意已经不是什么新鲜事了，但我觉得里面的商机仍然是无限的。随着互联网的发展，网上交易方式也越来越科学、有效。 (Tổng giám đốc Vương: Có bí quyết gì đâu? Thực ra rất đơn giản, hoàn toàn dựa vào Internet. Hiện nay, lợi dụng Internet để làm ăn đã không còn là chuyện mới mẻ gì nữa, nhưng tôi thấy cơ hội kinh doanh bên trong vẫn là vô tận. Với sự phát triển của Internet, phương thức giao dịch trực tuyến cũng càng ngày càng khoa học và hiệu quả.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 14.1,
+           "endSec": 15.74,
+           "label": "哪有什么秘诀？"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 15.78,
+           "endSec": 19.03,
+           "label": "其实很简单，全靠互联网。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 19.18,
+           "endSec": 28.56,
+           "label": "现在，利用互联网做生意已经不是什么新鲜事了，但我觉得里面的商机仍然是无限的。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 28.62,
+           "endSec": 34.93,
+           "label": "随着互联网的发展，网上交易方式也越来越科学、有效。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-03-block-005",
          "type": "paragraph",
          "text": "记 者： 那您能不能具体讲一讲？ (Phóng viên: Vậy ông có thể nói cụ thể hơn một chút không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 35.46,
+           "endSec": 38.5,
+           "label": "那您能不能具体讲一讲？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-03-block-006",
          "type": "paragraph",
          "text": "王 总： 电子商务网与其说是一个平台，还不如说是一个市场。只不过这个市场更专业，没有时间和地域限制，是个能将全世界商人集中在一起的超级市场。我们公司想要发展，正需要这个市场。 (Tổng giám đốc Vương: Mạng thương mại điện tử không hẳn là một nền tảng, mà đúng hơn là một thị trường. Chỉ là thị trường này chuyên nghiệp hơn, không có giới hạn về thời gian và địa lý, là một siêu thị có thể tập trung các thương nhân toàn thế giới lại với nhau. Công ty chúng tôi muốn phát triển, chính cần thị trường này.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 38.5,
+           "endSec": 44.39,
+           "label": "电子商务网与其说是一个平台，还不如说是一个市场。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 44.39,
+           "endSec": 55.28,
+           "label": "只不过这个市场更专业，没有时间和地域限制，是个能将全世界商人集中在一起的超级市场。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 55.4,
+           "endSec": 59.85,
+           "label": "我们公司想要发展，正需要这个市场。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-03-block-007",
          "type": "paragraph",
          "text": "记 者： 听您的意思，贵公司是不是已经开始将市场目标转向全球了？ (Phóng viên: Nghe ý ông, có phải quý công ty đã bắt đầu chuyển mục tiêu thị trường sang toàn cầu rồi không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 60.2,
+           "endSec": 66.89,
+           "label": "听您的意思，贵公司是不是已经开始将市场目标转向全球了？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-03-block-008",
          "type": "paragraph",
          "text": "王 总： 做全球市场是迟早的事，但目前主要还是国内市场。我们的计划是先占领国内市场，然后以国内市场为中心，逐步走向全球市场。电子商务网是我们实现这个目标的重要途径，它的客户资源丰富，区域广泛。 (Tổng giám đốc Vương: Làm thị trường toàn cầu là chuyện sớm muộn, nhưng hiện tại chủ yếu vẫn là thị trường nội địa. Kế hoạch của chúng tôi là chiếm lĩnh thị trường nội địa trước, sau đó lấy thị trường nội địa làm trung tâm, từng bước tiến ra thị trường toàn cầu. Mạng thương mại điện tử là con đường quan trọng để chúng tôi thực hiện mục tiêu này, tài nguyên khách hàng của nó phong phú, phạm vi khu vực rộng lớn.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 66.9,
+           "endSec": 73.24,
+           "label": "做全球市场是迟早的事，但目前主要还是国内市场。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 73.24,
+           "endSec": 81.75,
+           "label": "我们的计划是先占领国内市场，然后以国内市场为中心，逐步走向全球市场。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 81.82,
+           "endSec": 90.05,
+           "label": "电子商务网是我们实现这个目标的重要途径，它的客户资源丰富，区域广泛。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-03-block-009",
          "type": "paragraph",
          "text": "记 者： 听了王总这些话，真是受益匪浅。感谢王总今天接受我们的采访，同时也祝愿贵公司早日实现打进全球市场的梦想！ (Phóng viên: Nghe những lời này của Tổng giám đốc Vương, thực sự rất có ích. Cảm ơn Tổng giám đốc Vương đã nhận lời phỏng vấn hôm nay, đồng thời cũng chúc quý công ty sớm thực hiện được giấc mơ thâm nhập thị trường toàn cầu!)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 90.8,
+           "endSec": 94.76,
+           "label": "听了王总这些话，真是受益匪浅。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+           "startSec": 94.76,
+           "endSec": 103.29,
+           "label": "感谢王总今天接受我们的采访，同时也祝愿贵公司早日实现打进全球市场的梦想！"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l08-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 103.89
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-08-section-04",
@@ -30574,7 +32837,15 @@
          "id": "business-chinese-tm3-lesson-08-section-14-block-001",
          "type": "subheading",
          "text": "🏷️ 节日新商机",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 0.3,
+           "endSec": 2.65,
+           "label": "节日新商机"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-14-block-002",
@@ -30586,39 +32857,122 @@
          "id": "business-chinese-tm3-lesson-08-section-14-block-003",
          "type": "paragraph",
          "text": "节日历来是消费旺季，而随着中国人生活方式的不断变化，一些原先意想不到的新商机出现了。 (Các dịp lễ từ trước đến nay luôn là mùa tiêu dùng cao điểm, và với sự thay đổi không ngừng trong lối sống của người Trung Quốc, một số cơ hội kinh doanh mới không ngờ tới đã xuất hiện.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 3.8,
+           "endSec": 14.67,
+           "label": "节日历来是消费旺季，而随着中国人生活方式的不断变化，一些原先意想不到的新商机出现了。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-14-block-004",
          "type": "paragraph",
          "text": "\"代\"服务 (Dịch vụ \"thay\")",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 15.24,
+           "endSec": 16.9,
+           "label": "\"代\"服务"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-14-block-005",
          "type": "paragraph",
          "text": "28岁的汤琪要跟丈夫回湖北老家过年，但家里那条\"贵宾犬\"让她放心不下：坐飞机回老家，不能带着小狗同行；夫妻俩在上海又没有亲戚，无法寄养。后来在网上发现有代养宠物的服务，这可帮她解决了大问题。 (Thang Kỳ, 28 tuổi, muốn cùng chồng về quê Hồ Bắc đón Tết, nhưng con chó \"Poodle\" trong nhà khiến cô không yên tâm: ngồi máy bay về quê, không thể mang theo con chó nhỏ; hai vợ chồng ở Thượng Hải lại không có người thân, không thể gửi nuôi. Sau đó phát hiện trên mạng có dịch vụ nuôi hộ thú cưng, điều này đã giúp cô giải quyết được vấn đề lớn.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 17.39,
+           "endSec": 33.5,
+           "label": "28岁的汤琪要跟丈夫回湖北老家过年，但家里那条\"贵宾犬\"让她放心不下：坐飞机回老家，不能带着小狗同行；夫妻俩在上海又没有亲戚，无法寄养。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 33.5,
+           "endSec": 40.2,
+           "label": "后来在网上发现有代养宠物的服务，这可帮她解决了大问题。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-14-block-006",
          "type": "paragraph",
          "text": "事实上，寄养宠物、照料花草等各种\"代\"服务已经不少见了。春节出行，有人专门提供代购票的服务；亲友聚会，多喝了三五杯，\"代驾\"公司能帮你把车安全地开回家；一些放长假赴外地探亲、旅游的年轻人，甚至希望房子有人\"代住\"，既料理家务，又防止小偷\"光顾\"。 (Thực tế, các dịch vụ \"thay\" như nuôi hộ thú cưng, chăm sóc cây cảnh đã không còn hiếm thấy. Đi lại trong dịp Tết, có người chuyên cung cấp dịch vụ mua hộ vé; tụ tập bạn bè người thân, uống nhiều hơn vài cốc, công ty \"lái xe hộ\" có thể giúp bạn lái xe về nhà an toàn; một số người trẻ đi thăm người thân, du lịch xa nhà trong dịp nghỉ dài, thậm chí còn hy vọng có người \"ở hộ\" nhà, vừa lo việc nhà, vừa ngăn chặn kẻ trộm \"ghé thăm\".)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 40.27,
+           "endSec": 46.76,
+           "label": "事实上，寄养宠物、照料花草等各种\"代\"服务已经不少见了。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 46.81,
+           "endSec": 68.44,
+           "label": "春节出行，有人专门提供代购票的服务；亲友聚会，多喝了三五杯，\"代驾\"公司能帮你把车安全地开回家；一些放长假赴外地探亲、旅游的年轻人，甚至希望房子有人\"代住\"，既料理家务，又防止小偷\"光顾\"。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-14-block-007",
          "type": "paragraph",
          "text": "\"打折向导\" (\"Hướng dẫn viên giảm giá\")",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 68.63,
+           "endSec": 70.07,
+           "label": "\"打折向导\""
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-08-section-14-block-008",
          "type": "paragraph",
          "text": "节日期间，商家纷纷推出各种促销活动，许多消费者想\"货比三家\"，却没有时间一家一家地逛。于是，有人看到了其中的商机，专门搜集各类打折信息，分门别类，汇总发布，当起了\"打折向导\"。在一些专业的折扣网站，商家的促销信息被安排在醒目位置，消费者可以快速查找到各类促销信息，就像\"网上逛街\"。这种\"打折向导\"尤其受到女性消费者的欢迎，既省时又省力，点击率节节攀升。 (Trong dịp lễ, các nhà kinh doanh lần lượt đưa ra các hoạt động khuyến mãi khác nhau, nhiều người tiêu dùng muốn \"so hàng ba nơi\", nhưng không có thời gian đi từng cửa hàng một. Thế là có người nhìn thấy cơ hội kinh doanh trong đó, chuyên thu thập các thông tin giảm giá, phân loại, tổng hợp và đăng tải, trở thành \"hướng dẫn viên giảm giá\". Trên một số trang web giảm giá chuyên nghiệp, thông tin khuyến mãi của các nhà kinh doanh được đặt ở vị trí nổi bật, người tiêu dùng có thể nhanh chóng tra cứu các thông tin khuyến mãi, như \"đi dạo phố trên mạng\". \"Hướng dẫn viên giảm giá\" này đặc biệt được phụ nữ ưa chuộng, vừa tiết kiệm thời gian vừa tiết kiệm công sức, tỷ lệ nhấp chuột tăng dần từng ngày.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 70.07,
+           "endSec": 80.41,
+           "label": "节日期间，商家纷纷推出各种促销活动，许多消费者想\"货比三家\"，却没有时间一家一家地逛。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 80.41,
+           "endSec": 91.31,
+           "label": "于是，有人看到了其中的商机，专门搜集各类打折信息，分门别类，汇总发布，当起了\"打折向导\"。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 91.31,
+           "endSec": 104.53,
+           "label": "在一些专业的折扣网站，商家的促销信息被安排在醒目位置，消费者可以快速查找到各类促销信息，就像\"网上逛街\"。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+           "startSec": 104.53,
+           "endSec": 114.14,
+           "label": "这种\"打折向导\"尤其受到女性消费者的欢迎，既省时又省力，点击率节节攀升。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l08-reading.mp3",
+        "label": "📚 BÀI ĐỌC THÊM (副课文)",
+        "durationSec": 114.74
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-08-section-15",
@@ -31237,7 +33591,15 @@
          "id": "business-chinese-tm3-lesson-09-section-03-block-001",
          "type": "subheading",
          "text": "“顾问式”销售理念",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 0.3,
+           "endSec": 36.86,
+           "label": "“顾问式”销售理念"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-03-block-002",
@@ -31249,51 +33611,174 @@
          "id": "business-chinese-tm3-lesson-09-section-03-block-003",
          "type": "paragraph",
          "text": "李经理： 我代表销售部热情欢迎各位的加入，希望各位能够迅速地融入到这个团队中。首先请赵助理介绍一下公司的销售理念。 (Giám đốc Lý: Tôi thay mặt bộ phận bán hàng nhiệt liệt hoan nghênh sự gia nhập của mọi người, hy vọng mọi người có thể nhanh chóng hòa nhập vào đội ngũ này. Đầu tiên xin trợ lý Triệu giới thiệu một chút về triết lý bán hàng của công ty.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 36.94,
+           "endSec": 45.12,
+           "label": "我代表销售部热情欢迎各位的加入，希望各位能够迅速地融入到这个团队中。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 45.26,
+           "endSec": 49.53,
+           "label": "首先请赵助理介绍一下公司的销售理念。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-03-block-004",
          "type": "paragraph",
          "text": "赵助理： 公司有明确的销售理念，那就是\"顾问式\"销售。具体来说，就是用客户顾问的方式进行销售，让顾客买得明白、买得放心、买得满意、买得舒服、买得有价值。 (Trợ lý Triệu: Công ty có triết lý bán hàng rõ ràng, đó là bán hàng \"kiểu cố vấn\". Cụ thể, là dùng phương thức cố vấn khách hàng để bán hàng, khiến khách hàng mua được rõ ràng, mua được yên tâm, mua được hài lòng, mua được thoải mái, mua được có giá trị.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 49.82,
+           "endSec": 54.82,
+           "label": "公司有明确的销售理念，那就是\"顾问式\"销售。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 54.9,
+           "endSec": 67.23,
+           "label": "具体来说，就是用客户顾问的方式进行销售，让顾客买得明白、买得放心、买得满意、买得舒服、买得有价值。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-03-block-005",
          "type": "paragraph",
          "text": "李经理： 是的，这很重要。有的员工为了尽快成交往往言过其实，这种做法一定要避免。对公司来说，诚信是第一位的，要像对待朋友一样对待客户，为客户提供解决方案。 (Giám đốc Lý: Vâng, điều này rất quan trọng. Có nhân viên vì để nhanh chóng chốt đơn hàng thường hay nói quá sự thật, cách làm này nhất định phải tránh. Đối với công ty, sự trung thực là trên hết, phải đối xử với khách hàng như đối với bạn bè, cung cấp giải pháp cho khách hàng.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 67.23,
+           "endSec": 69.04,
+           "label": "是的，这很重要。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 69.04,
+           "endSec": 76.12,
+           "label": "有的员工为了尽快成交往往言过其实，这种做法一定要避免。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 76.12,
+           "endSec": 85.56,
+           "label": "对公司来说，诚信是第一位的，要像对待朋友一样对待客户，为客户提供解决方案。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-03-block-006",
          "type": "paragraph",
          "text": "赵助理： 公司还非常重视信息化。2004年公司成立时，就选择了商务领航的网络硬盘、企业建站和企业邮箱服务等信息化工具，能及时得到客户的反馈信息，大大提高了工作效率。 (Trợ lý Triệu: Công ty còn rất coi trọng công nghệ thông tin. Năm 2004 công ty thành lập, đã chọn các công cụ công nghệ thông tin như ổ cứng mạng, xây dựng website doanh nghiệp và dịch vụ email doanh nghiệp của Dẫn đường Thương mại, có thể kịp thời nhận được thông tin phản hồi của khách hàng, nâng cao hiệu quả công việc rất nhiều.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 85.56,
+           "endSec": 88.73,
+           "label": "公司还非常重视信息化。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 89.26,
+           "endSec": 104.83,
+           "label": "2004年公司成立时，就选择了商务领航的网络硬盘、企业建站和企业邮箱服务等信息化工具，能及时得到客户的反馈信息，大大提高了工作效率。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-03-block-007",
          "type": "paragraph",
          "text": "李经理： 是的，这一点我深有同感。使用信息化工具，能随时随地地把公司产品的最新资料展示给客户看，这的确给工作带来了方便。希望各位新员工及时掌握信息化工具。 (Giám đốc Lý: Vâng, điểm này tôi rất có đồng cảm. Sử dụng các công cụ công nghệ thông tin, có thể bất cứ lúc nào bất cứ nơi đâu trưng bày cho khách hàng xem tài liệu mới nhất của sản phẩm công ty, điều này quả thực đã mang lại sự tiện lợi cho công việc. Hy vọng các nhân viên mới kịp thời nắm vững các công cụ công nghệ thông tin.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 104.83,
+           "endSec": 107.76,
+           "label": "是的，这一点我深有同感。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 107.82,
+           "endSec": 117.67,
+           "label": "使用信息化工具，能随时随地地把公司产品的最新资料展示给客户看，这的确给工作带来了方便。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 117.68,
+           "endSec": 122.21,
+           "label": "希望各位新员工及时掌握信息化工具。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-03-block-008",
          "type": "paragraph",
          "text": "赵助理： 另外，为方便与客户沟通，我们会给每一位员工制作名片，除了员工的姓名与联系方式外，还有公司的网站名和邮箱地址。 (Trợ lý Triệu: Mặt khác, để thuận tiện giao tiếp với khách hàng, chúng tôi sẽ làm danh thiếp cho mỗi nhân viên, ngoài tên và thông tin liên hệ của nhân viên, còn có tên website và địa chỉ email của công ty.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 122.68,
+           "endSec": 135.71,
+           "label": "另外，为方便与客户沟通，我们会给每一位员工制作名片，除了员工的姓名与联系方式外，还有公司的网站名和邮箱地址。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-03-block-009",
          "type": "paragraph",
          "text": "李经理： 既然各位加入了我们团队，就要掌握\"顾问式\"销售理念。上个月政府2012年办公用品采购招标会，销售部参与投标，最后中标。成功的原因之一就是\"顾问式\"销售理念。 (Giám đốc Lý: Vì các bạn đã gia nhập đội ngũ của chúng tôi, thì phải nắm vững triết lý bán hàng \"kiểu cố vấn\". Tháng trước chính phủ tổ chức đấu thầu mua sắm văn phòng phẩm năm 2012, phòng bán hàng tham gia đấu thầu, cuối cùng trúng thầu. Một trong những nguyên nhân thành công chính là triết lý bán hàng \"kiểu cố vấn\".)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 135.71,
+           "endSec": 141.54,
+           "label": "既然各位加入了我们团队，就要掌握\"顾问式\"销售理念。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 141.6,
+           "endSec": 150.02,
+           "label": "上个月政府2012年办公用品采购招标会，销售部参与投标，最后中标。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 150.02,
+           "endSec": 154.73,
+           "label": "成功的原因之一就是\"顾问式\"销售理念。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-09-section-03-block-010",
          "type": "paragraph",
          "text": "赵助理： 下面请李工程师讲解信息化工具的使用，大家欢迎。 (Trợ lý Triệu: Tiếp theo xin mời kỹ sư Lý giảng giải về cách sử dụng các công cụ công nghệ thông tin, mọi người hoan nghênh.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+           "startSec": 155.3,
+           "endSec": 161.31,
+           "label": "下面请李工程师讲解信息化工具的使用，大家欢迎。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l09-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 161.91
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-09-section-04",
@@ -32670,7 +35155,15 @@
          "id": "business-chinese-tm3-lesson-10-section-03-block-001",
          "type": "subheading",
          "text": "海尔服务美名传",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 0.3,
+           "endSec": 3.15,
+           "label": "海尔服务美名传"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-002",
@@ -32682,153 +35175,436 @@
          "id": "business-chinese-tm3-lesson-10-section-03-block-003",
          "type": "paragraph",
          "text": "文女士： 喂，你好！请问是海尔社区服务站吗？ (Văn nữ sĩ: Alo, xin chào! Cho hỏi có phải là Trạm Dịch vụ Cộng đồng Haier không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 3.58,
+           "endSec": 5.42,
+           "label": "喂，你好！"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 5.54,
+           "endSec": 8.23,
+           "label": "请问是海尔社区服务站吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-004",
          "type": "paragraph",
          "text": "客服： 是的，请问您有什么需要帮助的？ (Nhân viên tổng đài: Vâng, xin hỏi quý khách có gì cần giúp đỡ không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 8.26,
+           "endSec": 11.39,
+           "label": "是的，请问您有什么需要帮助的？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-005",
          "type": "paragraph",
          "text": "文女士： 我家两台海尔挂式空调现在制冷效果不太好，还漏水。今天下午能上门服务吗？ (Văn nữ sĩ: Nhà tôi hai chiếc điều hòa treo tường Haier hiện tại hiệu quả làm lạnh không tốt lắm, còn bị rò nước. Chiều nay có thể đến tận nhà sửa không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 11.48,
+           "endSec": 17.32,
+           "label": "我家两台海尔挂式空调现在制冷效果不太好，还漏水。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 17.32,
+           "endSec": 20.37,
+           "label": "今天下午能上门服务吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-006",
          "type": "paragraph",
          "text": "客服： 没问题，请告诉我您的地址和联系电话。 (Nhân viên tổng đài: Không vấn đề, xin cho tôi biết địa chỉ và số điện thoại liên lạc của chị.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 20.38,
+           "endSec": 24.28,
+           "label": "没问题，请告诉我您的地址和联系电话。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-007",
          "type": "paragraph",
          "text": "文女士： 我家在重庆市城市花园5号楼501室，电话号码是13023890909。三点左右可以来吗？ (Văn nữ sĩ: Nhà tôi ở phòng 501, tòa nhà số 5, Khu vườn Thành phố, thành phố Trùng Khánh, số điện thoại là 13023890909. Khoảng 3 giờ có thể đến không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 24.28,
+           "endSec": 31.97,
+           "label": "我家在重庆市城市花园5号楼501室，电话号码是13023890909。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 35.7,
+           "endSec": 38.63,
+           "label": "三点左右可以来吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-008",
          "type": "paragraph",
          "text": "客服： 好的，没问题，到时候维修员会给您打电话的。 (Nhân viên tổng đài: Vâng, không vấn đề, đến lúc đó nhân viên sửa chữa sẽ gọi cho chị.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 38.72,
+           "endSec": 43.83,
+           "label": "好的，没问题，到时候维修员会给您打电话的。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-009",
          "type": "paragraph",
          "text": "(下午三点十分，文女士家的门铃响了。) (3 giờ 10 phút chiều, chuông cửa nhà bà Văn reo.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 44.38,
+           "endSec": 49.25,
+           "label": "(下午三点十分，文女士家的门铃响了。)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-010",
          "type": "paragraph",
          "text": "维修员： 您好，我是海尔公司的维修人员，这是我的工作证。 (Nhân viên sửa chữa: Xin chào, tôi là nhân viên sửa chữa của công ty Haier, đây là thẻ công tác của tôi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 49.56,
+           "endSec": 54.61,
+           "label": "您好，我是海尔公司的维修人员，这是我的工作证。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-011",
          "type": "paragraph",
          "text": "文女士： 这么快啊！请进！请进！ (Văn nữ sĩ: Nhanh vậy! Mời vào! Mời vào!)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 54.92,
+           "endSec": 56.52,
+           "label": "这么快啊！"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 56.62,
+           "endSec": 57.35,
+           "label": "请进！"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 57.35,
+           "endSec": 57.88,
+           "label": "请进！"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-012",
          "type": "paragraph",
          "text": "(这时电话响了，是公司的电话。文女士接完电话后，面露难色。) (Lúc này điện thoại reo, là điện thoại của công ty. Bà Văn sau khi nghe điện thoại xong, vẻ mặt tỏ ra khó xử.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 57.88,
+           "endSec": 61.46,
+           "label": "(这时电话响了，是公司的电话。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 61.46,
+           "endSec": 65.47,
+           "label": "文女士接完电话后，面露难色。)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-013",
          "type": "paragraph",
          "text": "文女士： 哎呀，实在对不起，我有急事要马上回公司，您看怎么办呢？ (Văn nữ sĩ: Trời ơi, thực sự rất xin lỗi, tôi có việc gấp phải về công ty ngay, anh thấy làm thế nào bây giờ?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 65.98,
+           "endSec": 73.73,
+           "label": "哎呀，实在对不起，我有急事要马上回公司，您看怎么办呢？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-014",
          "type": "paragraph",
          "text": "维修员： 那我还是下次再来吧，别耽误了您的工作。 (Nhân viên sửa chữa: Vậy tôi vẫn là lần sau đến lại đi, đừng làm chậm trễ công việc của chị.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 73.8,
+           "endSec": 78.17,
+           "label": "那我还是下次再来吧，别耽误了您的工作。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-015",
          "type": "paragraph",
          "text": "(维修员二话没说，面带微笑收拾工具退了出去。一周后，维修员再次上门。) (Nhân viên sửa chữa không nói gì, mỉm cười thu dọn dụng cụ rồi lui ra ngoài. Một tuần sau, nhân viên sửa chữa lại đến tận nhà.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 78.52,
+           "endSec": 84.42,
+           "label": "(维修员二话没说，面带微笑收拾工具退了出去。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 84.42,
+           "endSec": 88.17,
+           "label": "一周后，维修员再次上门。)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-016",
          "type": "paragraph",
          "text": "文女士： 师傅，上次真对不起。 (Văn nữ sĩ: Anh thợ, lần trước thực sự xin lỗi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 88.58,
+           "endSec": 91.48,
+           "label": "师傅，上次真对不起。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-017",
          "type": "paragraph",
          "text": "维修员： 没关系。 (Nhân viên sửa chữa: Không sao.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 91.48,
+           "endSec": 92.85,
+           "label": "没关系。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-018",
          "type": "paragraph",
          "text": "(这时，维修员刚把空调部件打开，门铃就响了，原来是好友带着一家人来作客。) (Lúc này, nhân viên sửa chữa vừa mở linh kiện điều hòa ra, thì chuông cửa đã reo, hóa ra là người bạn tốt dẫn cả gia đình đến chơi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 93.18,
+           "endSec": 102.21,
+           "label": "(这时，维修员刚把空调部件打开，门铃就响了，原来是好友带着一家人来作客。)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-019",
          "type": "paragraph",
          "text": "维修员： 打扰不打扰您？要不要我下次再来？ (Nhân viên sửa chữa: Có làm phiền chị không? Hay để tôi lần sau đến lại?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 103.16,
+           "endSec": 105.17,
+           "label": "打扰不打扰您？"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 105.28,
+           "endSec": 107.69,
+           "label": "要不要我下次再来？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-020",
          "type": "paragraph",
          "text": "文女士： 没关系，已经很麻烦您了。 (Văn nữ sĩ: Không sao, đã làm phiền anh rồi.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 108.16,
+           "endSec": 111.57,
+           "label": "没关系，已经很麻烦您了。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-021",
          "type": "paragraph",
          "text": "(维修人员对空调进行检查后。) (Sau khi nhân viên sửa chữa kiểm tra điều hòa.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 111.78,
+           "endSec": 115.48,
+           "label": "(维修人员对空调进行检查后。)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-022",
          "type": "paragraph",
          "text": "维修员： 文女士，空调需要清洁了，里面有污垢。空调一般一年清洗两三次，去超市买瓶空调清洗剂就可以。经常清洗空调可以保持室内空气的卫生洁净，还可延长空调的使用寿命。如果空调在使用一年后没有清洗，工作电流就要比干净的空调高出10%左右。 (Nhân viên sửa chữa: Chị Văn, điều hòa cần vệ sinh rồi, bên trong có bụi bẩn. Điều hòa thông thường một năm vệ sinh hai ba lần, ra siêu thị mua một chai chất tẩy rửa điều hòa là được. Thường xuyên vệ sinh điều hòa có thể giữ gìn không khí trong nhà sạch sẽ, còn có thể kéo dài tuổi thọ của điều hòa. Nếu điều hòa sau một năm sử dụng không được vệ sinh, dòng điện làm việc sẽ cao hơn điều hòa sạch khoảng 10%.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 115.62,
+           "endSec": 120.43,
+           "label": "文女士，空调需要清洁了，里面有污垢。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 120.94,
+           "endSec": 127.56,
+           "label": "空调一般一年清洗两三次，去超市买瓶空调清洗剂就可以。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 127.56,
+           "endSec": 135.28,
+           "label": "经常清洗空调可以保持室内空气的卫生洁净，还可延长空调的使用寿命。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 135.28,
+           "endSec": 143.54,
+           "label": "如果空调在使用一年后没有清洗，工作电流就要比干净的空调高出10%左右。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-023",
          "type": "paragraph",
          "text": "文女士： 原来如此，我以前从来没有清洗过。 (Văn nữ sĩ: Hóa ra là vậy, trước đây tôi chưa bao giờ vệ sinh.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 143.54,
+           "endSec": 149.19,
+           "label": "原来如此，我以前从来没有清洗过。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-024",
          "type": "paragraph",
          "text": "(二十分钟后) (Sau 20 phút)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 149.92,
+           "endSec": 151.61,
+           "label": "(二十分钟后)"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-025",
          "type": "paragraph",
          "text": "维修员： 两台空调都给您维护了一遍，管道也修好了。请您验收。 (Nhân viên sửa chữa: Hai chiếc điều hòa đều đã được bảo dưỡng cho chị một lượt, đường ống cũng đã sửa xong. Xin chị kiểm tra nghiệm thu.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 151.61,
+           "endSec": 156.71,
+           "label": "两台空调都给您维护了一遍，管道也修好了。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 156.71,
+           "endSec": 157.87,
+           "label": "请您验收。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-026",
          "type": "paragraph",
          "text": "文女士： 真不错，焕然一新了。太感谢您了！ (Văn nữ sĩ: Thật là tốt, trông như mới vậy. Cảm ơn anh quá!)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 157.98,
+           "endSec": 160.93,
+           "label": "真不错，焕然一新了。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 161.02,
+           "endSec": 162.3,
+           "label": "太感谢您了！"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-03-block-027",
          "type": "paragraph",
          "text": "维修员： 您别客气，让顾客满意就是海尔的服务标准。 (Nhân viên sửa chữa: Chị đừng khách sáo, làm khách hàng hài lòng chính là tiêu chuẩn dịch vụ của Haier.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+           "startSec": 162.3,
+           "endSec": 168.33,
+           "label": "您别客气，让顾客满意就是海尔的服务标准。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l10-text.mp3",
+        "label": "📖 BÀI KHÓA CHÍNH (主课文)",
+        "durationSec": 168.93
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-10-section-04",
@@ -33702,7 +36478,15 @@
          "id": "business-chinese-tm3-lesson-10-section-14-block-001",
          "type": "subheading",
          "text": "🏷️ 海尔员工不肯迟到一秒",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 0.3,
+           "endSec": 3.93,
+           "label": "海尔员工不肯迟到一秒"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-14-block-002",
@@ -33714,33 +36498,150 @@
          "id": "business-chinese-tm3-lesson-10-section-14-block-003",
          "type": "paragraph",
          "text": "青岛市有一名姓姜的出租车司机，他的妻子是海尔公司的员工。有一次，他看到妻子拿回一本小册子，上面记录着企业为员工办的好事，心想，真有那样的好事吗？ (Ở thành phố Thanh Đảo có một bác tài xế taxi họ Khương, vợ của ông là nhân viên công ty Haier. Một lần, ông thấy vợ mang về một cuốn sổ nhỏ, trên đó ghi lại những việc tốt doanh nghiệp đã làm cho nhân viên, ông nghĩ thầm, thật có những việc tốt như vậy không?)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 4.44,
+           "endSec": 11.3,
+           "label": "青岛市有一名姓姜的出租车司机，他的妻子是海尔公司的员工。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 11.3,
+           "endSec": 21.9,
+           "label": "有一次，他看到妻子拿回一本小册子，上面记录着企业为员工办的好事，心想，真有那样的好事吗？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-14-block-004",
          "type": "paragraph",
          "text": "有一天，他家的屋顶漏水，就准备找个维修队修理一下。妻子说找厂里排忧解难小组就行了。他便抱着试试看的想法打了个电话。他没想到，第二天上午就来了人，很快就把屋顶修好了，而且只收了点材料费。 (Một ngày nọ, mái nhà ông bị dột, ông định tìm một đội sửa chữa đến sửa. Vợ ông nói tìm tổ giải quyết khó khăn của nhà máy là được. Ông liền với tâm lý thử xem sao mà gọi điện thoại. Ông không ngờ, sáng hôm sau đã có người đến, rất nhanh đã sửa xong mái nhà, mà chỉ thu một ít tiền vật liệu.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 21.9,
+           "endSec": 27.92,
+           "label": "有一天，他家的屋顶漏水，就准备找个维修队修理一下。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 27.92,
+           "endSec": 32.44,
+           "label": "妻子说找厂里排忧解难小组就行了。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 32.44,
+           "endSec": 36.36,
+           "label": "他便抱着试试看的想法打了个电话。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 36.36,
+           "endSec": 45.57,
+           "label": "他没想到，第二天上午就来了人，很快就把屋顶修好了，而且只收了点材料费。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-14-block-005",
          "type": "paragraph",
          "text": "姜师傅对此深有感触，便写了一篇文章投到《海尔人》报上。他说：\"海尔凭着对顾客的厚爱赢得了市场。企业为员工解除后顾之忧，使员工能全身心地投入到工作中。通过这件事，我真正理解了妻子上班不肯迟到一秒钟的原因。\" (Bác Khương cảm thấy rất xúc động về việc này, liền viết một bài báo gửi lên báo \"Người Haier\". Ông nói: \"Haier nhờ tình yêu thương sâu sắc đối với khách hàng mà đã giành được thị trường. Doanh nghiệp giải quyết hậu lo cho nhân viên, khiến nhân viên có thể toàn tâm toàn ý đầu tư vào công việc. Thông qua việc này, tôi thực sự hiểu được lý do vợ tôi đi làm không chịu đến muộn một giây.\")",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 46.04,
+           "endSec": 52.0,
+           "label": "姜师傅对此深有感触，便写了一篇文章投到《海尔人》报上。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 52.0,
+           "endSec": 56.94,
+           "label": "他说：\"海尔凭着对顾客的厚爱赢得了市场。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 56.94,
+           "endSec": 64.04,
+           "label": "企业为员工解除后顾之忧，使员工能全身心地投入到工作中。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 64.04,
+           "endSec": 70.57,
+           "label": "通过这件事，我真正理解了妻子上班不肯迟到一秒钟的原因。"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-14-block-006",
          "type": "paragraph",
          "text": "海尔总裁张瑞敏看了这篇文章后，说：\"这篇小文章很感人，值得一读。它给了我们一个启示：想要员工心里有你的企业，你的心里就要有员工。要让员工爱企业，企业就首先要爱员工。因此，我们要进一步完善排忧解难的措施，并持之以恒。如果每一个海尔人都愿意把自己的爱奉献给海尔，那么还有什么力量能阻挡我们前进的步伐呢？\" (Tổng giám đốc Haier Trương Thụy Mẫn sau khi xem bài viết này, nói: \"Bài viết nhỏ này rất cảm động, đáng để đọc. Nó đã cho chúng ta một bài học: muốn nhân viên trong lòng có doanh nghiệp của bạn, thì trong lòng bạn phải có nhân viên. Muốn nhân viên yêu doanh nghiệp, thì doanh nghiệp trước hết phải yêu nhân viên. Vì vậy, chúng ta cần phải hoàn thiện hơn nữa các biện pháp giải quyết khó khăn, và kiên trì thực hiện. Nếu mỗi người Haier đều sẵn sàng cống hiến tình yêu của mình cho Haier, thì còn sức mạnh nào có thể ngăn cản bước tiến của chúng ta?\")",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 71.18,
+           "endSec": 79.17,
+           "label": "海尔总裁张瑞敏看了这篇文章后，说：\"这篇小文章很感人，值得一读。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 79.58,
+           "endSec": 87.76,
+           "label": "它给了我们一个启示：想要员工心里有你的企业，你的心里就要有员工。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 87.76,
+           "endSec": 93.02,
+           "label": "要让员工爱企业，企业就首先要爱员工。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 93.02,
+           "endSec": 99.12,
+           "label": "因此，我们要进一步完善排忧解难的措施，并持之以恒。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 99.12,
+           "endSec": 109.55,
+           "label": "如果每一个海尔人都愿意把自己的爱奉献给海尔，那么还有什么力量能阻挡我们前进的步伐呢？"
+          }
+         ]
         },
         {
          "id": "business-chinese-tm3-lesson-10-section-14-block-007",
          "type": "paragraph",
          "text": "凝聚力是一个企业发展的强大动力。企业利用文化的作用，规范每个组织成员的行为，使每一个成员融入到这个大家庭中。 (Sự gắn kết là động lực mạnh mẽ cho sự phát triển của doanh nghiệp. Doanh nghiệp lợi dụng vai trò của văn hóa, quy phạm hành vi của mỗi thành viên trong tổ chức, khiến mỗi thành viên hòa nhập vào đại gia đình này.)",
-         "rows": []
+         "rows": [],
+         "sentenceAudioCues": [
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 109.76,
+           "endSec": 113.92,
+           "label": "凝聚力是一个企业发展的强大动力。"
+          },
+          {
+           "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+           "startSec": 113.92,
+           "endSec": 124.13,
+           "label": "企业利用文化的作用，规范每个组织成员的行为，使每一个成员融入到这个大家庭中。"
+          }
+         ]
         }
-       ]
+       ],
+       "audio": {
+        "src": "/audio/han-thuong-mai-3/l10-reading.mp3",
+        "label": "📚 BÀI ĐỌC THÊM (副课文)",
+        "durationSec": 124.73
+       }
       },
       {
        "id": "business-chinese-tm3-lesson-10-section-15",

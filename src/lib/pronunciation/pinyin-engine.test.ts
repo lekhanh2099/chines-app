@@ -126,7 +126,7 @@ describe("pinyin-engine", () => {
    expect(generateSmartPinyin("在教室教书").pinyin).toBe("zài jiào shì jiāo shū");
 
    expect(generateSmartPinyin("去理发店剪头发").pinyin).toBe("qù lǐ fà diàn jiǎn tóu fa");
-   expect(generateSmartPinyin("发生事情").pinyin).toBe("fā shēng shì qíng");
+   expect(generateSmartPinyin("发生事情").pinyin).toBe("fā shēng shì qing");
 
    expect(generateSmartPinyin("你有空吗").pinyin).toBe("nǐ yǒu kòng ma");
    expect(generateSmartPinyin("新鲜空气").pinyin).toBe("xīn xiān kōng qì");
@@ -370,6 +370,76 @@ describe("pinyin-engine", () => {
    expect(result.pinyin.match(/zhōng guó gōng shāng yín háng/gu)).toHaveLength(200);
    expect(result.pinyin.match(/pǎo de hěn kuài/gu)).toHaveLength(200);
    expect(result.pinyin.match(/màn màn de zǒu/gu)).toHaveLength(200);
+  });
+ });
+
+ // Nhịp cầu Hán ngữ, Bài 11 (热爱绿色) and corpus-wide patterns of the same rules.
+ describe("open-class textbook rules", () => {
+  it.each([
+   ["自己种的", "zì jǐ zhòng de"],
+   ["院子里种着一棵枣树", "yuàn zi lǐ zhòng zhe yì kē zǎo shù"],
+   ["开始种植梅花", "kāi shǐ zhòng zhí méi huā"],
+   ["这种花", "zhè zhǒng huā"],
+   ["五种粮食", "wǔ zhǒng liáng shi"],
+   ["各种规模", "gè zhǒng guī mó"],
+  ])("reads 种 as the planting verb only in a planting context: %s", (text, expected) => {
+   expect(generateSmartPinyin(text).pinyin).toBe(expected);
+  });
+
+  it.each([
+   ["幽默地说", "yōu mò de shuō"],
+   ["越来越多地投向", "yuè lái yuè duō de tóu xiàng"],
+   ["完全平等地对待", "wán quán píng děng de duì dài"],
+   ["特地叫住", "tè dì jiào zhù"],
+   ["在地上", "zài dì shàng"],
+   ["这块地很大", "zhè kuài dì hěn dà"],
+   ["寺等地的书摊", "sì děng dì de shū tān"],
+   ["感天动地", "gǎn tiān dòng dì"],
+   ["听听地道", "tīng ting dì dao"],
+  ])("reads 地 after any modifier as de and keeps dictionary nouns dì: %s", (text, expected) => {
+   expect(generateSmartPinyin(text).pinyin).toBe(expected);
+  });
+
+  it.each([
+   ["带着刺儿", "dài zhe cìr"],
+   ["鸟儿在唱歌", "niǎor zài chàng gē"],
+   ["小孩儿", "xiǎo háir"],
+   ["她女儿", "tā nǚ ér"],
+   ["婴儿", "yīng ér"],
+   ["幼儿园", "yòu ér yuán"],
+   ["一儿一女", "yì ér yì nǚ"],
+  ])("reads 儿 after a Hanzi as rhotic r except in ér words: %s", (text, expected) => {
+   expect(generateSmartPinyin(text).pinyin).toBe(expected);
+  });
+
+  it.each([
+   ["虫子咬过", "chóng zi yǎo guo"],
+   ["受到过污染", "shòu dào guo wū rǎn"],
+   ["我也吃过日本菜", "wǒ yě chī guo rì běn cài"],
+   ["过日子", "guò rì zi"],
+   ["是一种过渡", "shì yì zhǒng guò dù"],
+  ])("reads experiential 过 as guo after an action verb: %s", (text, expected) => {
+   expect(generateSmartPinyin(text).pinyin).toBe(expected);
+  });
+
+  it.each([
+   ["用水冲冲就掉了", "yòng shuǐ chōng chong jiù diào le"],
+   ["兴冲冲地跑来", "xìng chōng chōng de pǎo lái"],
+   ["我们谈谈", "wǒ men tán tan"],
+  ])("neutralizes the second syllable of an AA verb: %s", (text, expected) => {
+   expect(generateSmartPinyin(text).pinyin).toBe(expected);
+  });
+
+  it.each([
+   ["看上去挺老实", "kàn shàng qù tǐng lǎo shi"],
+   ["菜叶上的窟窿", "cài yè shàng de kū long"],
+   ["有虫子", "yǒu chóng zi"],
+   ["一下子", "yí xià zi"],
+   ["热爱人民", "rè ài rén mín"],
+   ["这么着急", "zhè me zháo jí"],
+   ["主要是", "zhǔ yào shì"],
+  ])("applies dictionary neutral tones within one segmented word only: %s", (text, expected) => {
+   expect(generateSmartPinyin(text).pinyin).toBe(expected);
   });
  });
 });

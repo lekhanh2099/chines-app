@@ -17,6 +17,7 @@ export const defaultLessonTextDisplaySettings: LessonTextDisplaySettings = {
  autoDetectPinyin: false,
  showMeaning: false,
  showAnswers: false,
+ showSeparableVerbs: true,
  hanziFont: "kaiti",
  hanziSize: "3xl",
  revealMode: "always",

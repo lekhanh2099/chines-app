@@ -49,6 +49,7 @@
   "test:coverage": "vitest run --coverage",
   "source:check": "node scripts/check-source-standards.mjs",
   "route:check": "node scripts/check-route-integrity.mjs",
+  "content:pinyin-lexicon": "node scripts/build-pinyin-lexicon.mjs",
   "content:radical-characters": "node scripts/build-radical-characters.mjs",
   "content:textbook-catalog": "node scripts/build-textbook-catalog.mjs",
   "content:check": "node scripts/build-radical-characters.mjs --check && node scripts/build-textbook-catalog.mjs --check",

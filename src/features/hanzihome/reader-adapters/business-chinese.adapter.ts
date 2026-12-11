@@ -65,7 +65,8 @@ export function splitDialogueTurn(value: string) {
 
  const speaker = value.slice(0, separatorIndex).trim();
  const content = value.slice(separatorIndex + 1).trim();
- if (!content || /[。！？；]/u.test(speaker)) {
+ // A narration clause such as "他笑了笑，说：“……”" is not a speaker label.
+ if (!content || /[。！？；，,、“”"]/u.test(speaker)) {
   return { speaker: "", content: value.trim() };
  }
 

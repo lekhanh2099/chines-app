@@ -86,6 +86,7 @@ export const ReaderDocumentStudy = memo(function ReaderDocumentStudy({
     value: {
      showPinyin: displayMode.showPinyin,
      showMeaning: displayMode.showMeaning,
+     showSeparableVerbs: displayMode.showSeparableVerbs,
      hanziFont: displayMode.hanziFont,
      hanziSize: displayMode.hanziSize,
      revealMode: displayMode.revealMode,

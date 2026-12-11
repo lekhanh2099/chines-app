@@ -71,6 +71,32 @@ const orthographicCandidateSplits = new Map<string, readonly string[]>([
  ["听得入迷", ["听", "得", "入迷"]],
 ]);
 
+const PRONOUNS = /^[我你他她它]$/u;
+// Words a pronoun begins: these stay one unit (我们, 他人, 你好).
+const PRONOUN_WORD_SECOND_CHARS = /^[们人家国方俩自乡日好]$/u;
+const PARTICLE_WORDS = new Set(["的确", "的士", "的话"]);
+const DEGREE_AFTER_DE = /^[很太真挺更最好不多]$/u;
+const SHI_PHRASES = new Set(["不就是", "也就是"]);
+
+/**
+ * The browser word segmenter fuses a function word into its neighbor (的是,
+ * 得很, 他想, 我的, 似乎是). Split those so each word keeps its own pinyin group; real
+ * words starting with the same characters are kept.
+ */
+function splitFusedFunctionWords(segment: string): readonly string[] {
+ const chars = Array.from(segment);
+ const [first, second] = chars;
+ if (first === undefined || second === undefined) return [segment];
+ if (first === "的" && !PARTICLE_WORDS.has(segment)) return [first, chars.slice(1).join("")];
+ if (first === "得" && chars.length === 2 && DEGREE_AFTER_DE.test(second)) return [first, second];
+ if (chars.length <= 3 && PRONOUNS.test(first) && !PRONOUN_WORD_SECOND_CHARS.test(second))
+  return [first, chars.slice(1).join("")];
+ // An adverb fused with 是 (似乎是, 可能是); 不是 phrases and idioms stay whole.
+ if (chars.length === 3 && chars[2] === "是" && second !== "不" && !SHI_PHRASES.has(segment))
+  return [chars.slice(0, 2).join(""), "是"];
+ return [segment];
+}
+
 function isHanzi(value: string): boolean {
  return classify(value) === "hanzi";
 }
@@ -101,7 +127,7 @@ function orthographicUnitTexts(value: string): string[] {
   const candidate = candidateByStart.get(index);
   if (candidate !== undefined && isHanzi(candidate)) {
    const split = orthographicCandidateSplits.get(candidate);
-   units.push(...(split ?? [candidate]));
+   units.push(...(split ?? splitFusedFunctionWords(candidate)));
    index += candidate.length;
    continue;
   }
@@ -120,6 +146,11 @@ export function getContextualReadingUnits(
 ): ContextualReadingUnit[] {
  const graphemes = [...graphemeSegmenter.segment(analysis.normalizedText)];
  const units: ContextualReadingUnit[] = [];
+ const rhoticErStarts = new Set(
+  analysis.glyphs.flatMap((glyph) =>
+   glyph.text === "儿" && glyph.spokenPinyin === "r" ? [glyph.start] : [],
+  ),
+ );
  let graphemeIndex = 0;
 
  while (graphemeIndex < graphemes.length) {
@@ -150,6 +181,35 @@ export function getContextualReadingUnits(
 
   let offset = start;
   for (const text of orthographicUnitTexts(analysis.normalizedText.slice(start, end))) {
+   // A rhotic 儿 (spoken r) joins the syllable it modifies: 刺儿 reads cìr as one unit.
+   const previous = units.at(-1);
+   if (
+    text.startsWith("儿") &&
+    previous !== undefined &&
+    previous.type === "hanzi" &&
+    previous.end === offset &&
+    rhoticErStarts.has(offset)
+   ) {
+    const erEnd = offset + "儿".length;
+    units[units.length - 1] = {
+     ...previous,
+     id: `reading:${previous.start}:${erEnd}`,
+     text: previous.text + "儿",
+     end: erEnd,
+    };
+    offset = erEnd;
+    if (text === "儿") continue;
+    const rest = text.slice("儿".length);
+    units.push({
+     id: `reading:${offset}:${offset + rest.length}`,
+     text: rest,
+     start: offset,
+     end: offset + rest.length,
+     type: "hanzi",
+    });
+    offset += rest.length;
+    continue;
+   }
    units.push({
     id: `reading:${offset}:${offset + text.length}`,
     text,

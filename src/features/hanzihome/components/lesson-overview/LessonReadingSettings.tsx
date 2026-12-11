@@ -37,7 +37,12 @@ export const sizeOptions: Array<{
  { value: "3xl", label: "Cực lớn", sample: "A" },
 ];
 
-const LessonReadingVisibilityKeySchema = z.enum(["showPinyin", "showMeaning", "showAnswers"]);
+const LessonReadingVisibilityKeySchema = z.enum([
+ "showPinyin",
+ "showMeaning",
+ "showAnswers",
+ "showSeparableVerbs",
+]);
 
 export const visibilityOptions: Array<{
  key: z.infer<typeof LessonReadingVisibilityKeySchema>;
@@ -58,6 +63,11 @@ export const visibilityOptions: Array<{
   key: "showAnswers",
   label: "Đáp án",
   description: "Hiện đáp án ở các phần bài tập có hỗ trợ.",
+ },
+ {
+  key: "showSeparableVerbs",
+  label: "Từ ly hợp",
+  description: "Tô màu hai phần của từ ly hợp, mỗi loại cấu trúc một màu.",
  },
 ];
 

@@ -1,0 +1,344 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+
+import { useUnsavedDraftGuard } from "@/components/layout/navigation/UnsavedDraftNavigationGuard";
+import { Card } from "@/components/ui/layout/card";
+import { Typography } from "@/components/ui/display/typography";
+import {
+ createDictationAttempt,
+ type DictationAttempt,
+} from "@/features/dictation/dictation-session";
+import { buildDictationDiff } from "@/features/hanzihome/practice/dictation-comparison";
+import { prefetchMandarinAudio } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
+import { useListeningHotkeys } from "@/features/hanzihome/listening/useListeningHotkeys";
+import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
+
+import {
+ LessonDictationMode,
+ type LessonDictationEntry,
+ firstMistakeCaret,
+ scorePassageBySentence,
+ type PassageSentenceResult,
+} from "./lesson-dictation-model";
+import { DictationRoomBar, DictationRoomStep } from "./DictationRoomBar";
+import { DictationRoomFrame } from "./DictationRoomFrame";
+import { LessonDictationPassagePanel } from "./LessonDictationPassagePanel";
+import {
+ LessonDictationPlayerBar,
+ type LessonDictationEntryStatus,
+} from "./LessonDictationPlayerBar";
+import { LessonDictationSentenceChips } from "./LessonDictationSentenceChips";
+import { LessonDictationReferenceList } from "./LessonDictationReferenceList";
+import {
+ LessonDictationSentenceEditor,
+ type LessonDictationHotkeys,
+} from "./LessonDictationSentenceEditor";
+import { useDictationTtsPrefetch } from "./useDictationTtsPrefetch";
+import { useLessonDictationPlayback } from "./useLessonDictationPlayback";
+
+const AUTO_NEXT_DELAY_MS = 800;
+
+function cancelAutoNextOnUnmount(timer: { current: ReturnType<typeof setTimeout> | undefined }) {
+ return () => {
+  if (timer.current !== undefined) clearTimeout(timer.current);
+ };
+}
+
+/**
+ * The dictation practice itself: transport over the textbook recording (or TTS
+ * when a sentence has none), sentence chips, the answer box with a character
+ * diff, whole-passage mode and the text revealed as sentences are checked.
+ * Remount it with a new `key` to start a different set of entries.
+ */
+export function DictationPracticeSurface({
+ entries,
+ referenceTitle,
+ onAttempt,
+}: {
+ entries: readonly LessonDictationEntry[];
+ referenceTitle: string;
+ onAttempt?: (attempt: DictationAttempt) => void;
+}) {
+ const t = useTranslations("Dictation.lesson");
+ const tts = useSharedMandarinTts();
+ const [activeIndex, setActiveIndex] = useState(0);
+ const [mode, setMode] = useState(LessonDictationMode.Sentence);
+ const [answers, setAnswers] = useState<ReadonlyMap<string, string>>(() => new Map());
+ const [attempts, setAttempts] = useState<ReadonlyMap<string, DictationAttempt>>(() => new Map());
+ const [attemptCounts, setAttemptCounts] = useState<ReadonlyMap<string, number>>(() => new Map());
+ const [checkedIds, setCheckedIds] = useState<ReadonlySet<string>>(() => new Set());
+ const [hintVisible, setHintVisible] = useState(false);
+ const [editCaret, setEditCaret] = useState<number | null>(null);
+ const autoNextRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+ const [passageAnswer, setPassageAnswer] = useState("");
+ const [passageResults, setPassageResults] = useState<readonly PassageSentenceResult[]>([]);
+
+ const effectiveIndex = Math.min(Math.max(0, activeIndex), Math.max(0, entries.length - 1));
+ const activeEntry = entries[effectiveIndex];
+
+ const hasDraft =
+  [...answers].some(([id, value]) => value.trim() !== "" && !checkedIds.has(id)) ||
+  (passageAnswer.trim() !== "" && passageResults.length === 0);
+ useUnsavedDraftGuard(hasDraft);
+
+ const playback = useLessonDictationPlayback({
+  entries,
+  activeIndex: effectiveIndex,
+  mode,
+  onActiveIndexChange: setActiveIndex,
+ });
+
+ const ttsPrefetch = useDictationTtsPrefetch({
+  entries,
+  voice: tts.selectedVoiceName,
+  rate: tts.rate,
+ });
+
+ useEffect(() => {
+  if (entries.length === 0) return;
+  const upcoming = entries
+   .slice(effectiveIndex, effectiveIndex + 4)
+   .filter((entry) => entry.audio === undefined)
+   .map((entry) => entry.zh);
+  if (upcoming.length > 0) {
+   prefetchMandarinAudio(upcoming, tts.selectedVoiceName || undefined, tts.rate);
+  }
+ }, [effectiveIndex, entries, tts.selectedVoiceName, tts.rate]);
+
+ const statusById = useMemo(() => {
+  const map = new Map<string, LessonDictationEntryStatus>();
+  for (const entry of entries) {
+   const passage = passageResults.find((result) => result.entryId === entry.id);
+   const attempt = attempts.get(entry.id);
+   if (checkedIds.has(entry.id) && attempt) {
+    map.set(entry.id, { checked: true, perfect: attempt.score === 100 });
+   } else if (passage) {
+    map.set(entry.id, { checked: true, perfect: passage.score === 100 });
+   }
+  }
+  return map;
+ }, [attempts, checkedIds, entries, passageResults]);
+
+ const scoreById = useMemo(() => {
+  const map = new Map<string, number>();
+  for (const result of passageResults) map.set(result.entryId, result.score);
+  for (const [id, attempt] of attempts) if (checkedIds.has(id)) map.set(id, attempt.score);
+  return map;
+ }, [attempts, checkedIds, passageResults]);
+
+ const checkedScores = [...scoreById.values()];
+ const averageScore =
+  checkedScores.length > 0
+   ? Math.round(checkedScores.reduce((sum, score) => sum + score, 0) / checkedScores.length)
+   : null;
+
+ const cancelAutoNext = () => {
+  if (autoNextRef.current !== undefined) clearTimeout(autoNextRef.current);
+  autoNextRef.current = undefined;
+ };
+
+ useEffect(() => cancelAutoNextOnUnmount(autoNextRef), []);
+
+ const goTo = (index: number, autoplay: boolean) => {
+  cancelAutoNext();
+  setEditCaret(null);
+  if (!entries[index]) return;
+  playback.stop();
+  setActiveIndex(index);
+  setHintVisible(false);
+  if (autoplay) playback.playEntry(index);
+ };
+
+ const changeMode = (next: LessonDictationMode) => {
+  playback.stop();
+  setMode(next);
+ };
+
+ const checkSentence = () => {
+  if (!activeEntry) return;
+  const answer = answers.get(activeEntry.id) ?? "";
+  if (!answer.trim()) return;
+  const attempt = createDictationAttempt(activeEntry.id, activeEntry.zh, answer, null);
+  setAttempts((current) => new Map(current).set(activeEntry.id, attempt));
+  setAttemptCounts((current) =>
+   new Map(current).set(activeEntry.id, (current.get(activeEntry.id) ?? 0) + 1),
+  );
+  setCheckedIds((current) => new Set(current).add(activeEntry.id));
+  onAttempt?.(attempt);
+  cancelAutoNext();
+  const nextIndex = effectiveIndex + 1;
+  if (attempt.score === 100 && entries[nextIndex]) {
+   autoNextRef.current = setTimeout(() => goTo(nextIndex, true), AUTO_NEXT_DELAY_MS);
+  }
+ };
+
+ const editSentence = () => {
+  if (!activeEntry) return;
+  cancelAutoNext();
+  const attempt = attempts.get(activeEntry.id);
+  setEditCaret(
+   attempt
+    ? firstMistakeCaret(buildDictationDiff(activeEntry.zh, attempt.answer), attempt.answer)
+    : null,
+  );
+  setCheckedIds((current) => {
+   const next = new Set(current);
+   next.delete(activeEntry.id);
+   return next;
+  });
+ };
+
+ const checkPassage = () => {
+  if (!passageAnswer.trim()) return;
+  playback.stop();
+  setPassageResults(scorePassageBySentence(entries, passageAnswer));
+ };
+
+ const practiceSentence = (index: number) => {
+  setMode(LessonDictationMode.Sentence);
+  goTo(index, false);
+ };
+
+ const hotkeys: LessonDictationHotkeys = {
+  onPrevious: () => goTo(Math.max(0, effectiveIndex - 1), true),
+  onNext: () => goTo(Math.min(entries.length - 1, effectiveIndex + 1), true),
+  onPlayToggle: playback.togglePlayback,
+  onRepeat: playback.replay,
+  onStop: playback.stop,
+  onToggleLoop:
+   mode === LessonDictationMode.Sentence ? playback.toggleLoop : playback.togglePauseAfterSentence,
+  onSeekBack: playback.seekBack,
+  onSeekForward: playback.seekForward,
+  onRateUp: () => playback.stepRate(1),
+  onRateDown: () => playback.stepRate(-1),
+  onConfirm:
+   mode === LessonDictationMode.Passage
+    ? checkPassage
+    : () => {
+       if (!activeEntry) return;
+       if (!checkedIds.has(activeEntry.id)) checkSentence();
+       else if (attempts.get(activeEntry.id)?.score === 100) {
+        goTo(Math.min(entries.length - 1, effectiveIndex + 1), true);
+       } else editSentence();
+      },
+ };
+
+ useListeningHotkeys({ enabled: entries.length > 0, ...hotkeys });
+
+ if (!activeEntry) {
+  return (
+   <Card variant="section" padding="lg">
+    <Typography variant="bodySmall" tone="muted">
+     {t("empty")}
+    </Typography>
+   </Card>
+  );
+ }
+
+ const activeChecked = checkedIds.has(activeEntry.id);
+ const roomStep =
+  mode !== LessonDictationMode.Sentence
+   ? DictationRoomStep.None
+   : !activeChecked
+     ? DictationRoomStep.Check
+     : attempts.get(activeEntry.id)?.score === 100 && effectiveIndex < entries.length - 1
+       ? DictationRoomStep.Next
+       : DictationRoomStep.Edit;
+
+ return (
+  <DictationRoomFrame
+   title={referenceTitle}
+   progressLabel={t("roomProgress", { index: effectiveIndex + 1, total: entries.length })}
+   onEnter={() => playback.playEntry(effectiveIndex)}
+   onExit={playback.stop}
+  >
+   <LessonDictationPlayerBar
+    entries={entries}
+    activeIndex={effectiveIndex}
+    mode={mode}
+    playback={playback}
+    ttsPrefetch={ttsPrefetch}
+    statusById={statusById}
+    onModeChange={changeMode}
+    onPrevious={hotkeys.onPrevious}
+    onNext={hotkeys.onNext}
+   />
+
+   {mode === LessonDictationMode.Sentence ? (
+    <LessonDictationSentenceChips
+     entries={entries}
+     activeIndex={effectiveIndex}
+     statusById={statusById}
+     averageScore={averageScore}
+     onSelect={(index) => goTo(index, true)}
+    />
+   ) : null}
+
+   <div className="grid min-w-0 flex-1 content-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
+    {mode === LessonDictationMode.Sentence ? (
+     <Card variant="section" padding="md" className="min-w-0 content-start">
+      <LessonDictationSentenceEditor
+       key={activeEntry.id}
+       entry={activeEntry}
+       index={effectiveIndex}
+       answer={answers.get(activeEntry.id) ?? ""}
+       {...(attempts.has(activeEntry.id) ? { attempt: attempts.get(activeEntry.id) } : {})}
+       attemptCount={attemptCounts.get(activeEntry.id) ?? 0}
+       isChecked={checkedIds.has(activeEntry.id)}
+       hintVisible={hintVisible}
+       hotkeys={hotkeys}
+       hasNext={effectiveIndex < entries.length - 1}
+       editCaret={editCaret}
+       onAnswerChange={(value) =>
+        setAnswers((current) => new Map(current).set(activeEntry.id, value))
+       }
+       onCheck={checkSentence}
+       onEditAgain={editSentence}
+       onNext={hotkeys.onNext}
+       onReplay={playback.replay}
+       onToggleHint={() => setHintVisible((current) => !current)}
+      />
+     </Card>
+    ) : (
+     <LessonDictationPassagePanel
+      entries={entries}
+      answer={passageAnswer}
+      results={passageResults}
+      hotkeys={hotkeys}
+      onAnswerChange={setPassageAnswer}
+      onCheck={checkPassage}
+      onEdit={() => setPassageResults([])}
+      onPracticeSentence={practiceSentence}
+     />
+    )}
+    <aside className="min-w-0 xl:sticky xl:top-24 xl:self-start">
+     <LessonDictationReferenceList
+      title={referenceTitle}
+      entries={entries}
+      activeIndex={effectiveIndex}
+      statusById={statusById}
+      scoreById={scoreById}
+     />
+    </aside>
+   </div>
+   <DictationRoomBar
+    index={effectiveIndex}
+    total={entries.length}
+    mode={mode}
+    playback={playback}
+    ttsPrefetch={ttsPrefetch}
+    hintVisible={hintVisible}
+    step={roomStep}
+    canCheck={(answers.get(activeEntry.id) ?? "").trim() !== ""}
+    onModeChange={changeMode}
+    onPrevious={hotkeys.onPrevious}
+    onNext={hotkeys.onNext}
+    onToggleHint={() => setHintVisible((current) => !current)}
+    onCheck={checkSentence}
+    onEdit={editSentence}
+   />
+  </DictationRoomFrame>
+ );
+}

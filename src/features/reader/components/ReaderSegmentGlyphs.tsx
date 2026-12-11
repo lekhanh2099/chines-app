@@ -23,6 +23,7 @@ export type ReaderSegmentGlyphContext = {
  inlinePinyin: boolean;
  showPinyin: boolean;
  vocabularyByStart: LearnerGlyphModel["vocabularyByStart"];
+ separableVerbByStart: LearnerGlyphModel["separableVerbByStart"];
  pinyinPeek: LearnerGlyphModel["pinyinPeek"];
  status: ReturnType<typeof useReaderPlaybackStatus>;
  progress: number;
@@ -44,6 +45,7 @@ export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): Lear
   inlinePinyin,
   showPinyin,
   vocabularyByStart,
+  separableVerbByStart,
   pinyinPeek,
   status,
   progress,
@@ -62,6 +64,7 @@ export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): Lear
   glyphByStart: glyphs,
   rubyPinyin: inlinePinyin && showPinyin && analysis !== undefined,
   vocabularyByStart,
+  separableVerbByStart,
   pinyinVisible: showPinyin && (inlinePinyin || Boolean(segment.pinyin)),
   pinyinPeek,
   pinyinInspectable: true,

@@ -51,6 +51,7 @@
    "loop": "Lặp đoạn",
    "autoAdvance": "Tự chuyển",
    "display": "Hiển thị",
+   "text": "Chữ",
    "pinyin": "Pinyin",
    "translation": "Bản dịch",
    "showPinyin": "Hiện pinyin",
@@ -75,7 +76,17 @@
    "shadowing": "Shadowing",
    "autoPinyin": "Tự nhận diện pinyin",
    "revealMode": "Cách mở nội dung",
-   "autoPinyinDescription": "Ưu tiên pinyin có sẵn nếu căn được; phần còn thiếu sẽ được ứng dụng phân tích theo ngữ cảnh."
+   "autoPinyinDescription": "Ưu tiên pinyin có sẵn nếu căn được; phần còn thiếu sẽ được ứng dụng phân tích theo ngữ cảnh.",
+   "separableVerbLegend": "Màu từ ly hợp",
+   "separableVerbLegendLabel": "Xem ý nghĩa màu từ ly hợp",
+   "separableVerbStructures": {
+    "verbObject": "Động + Tân",
+    "verbObjectExample": "见了面 · 睡好觉",
+    "verbComplement": "Động + Bổ",
+    "verbComplementExample": "看得见 · 听不懂",
+    "subjectPredicate": "Chủ + Vị",
+    "subjectPredicateExample": "头有点儿疼"
+   }
   },
   "outline": {
    "segments": "Mục lục đoạn",
