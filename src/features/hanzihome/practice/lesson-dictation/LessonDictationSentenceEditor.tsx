@@ -151,6 +151,7 @@ export function LessonDictationSentenceEditor({
    ) : (
     <Textarea
      ref={textareaRef}
+     font="hanzi"
      id={`dictation-answer-${entry.id}`}
      value={answer}
      rows={3}

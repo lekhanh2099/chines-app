@@ -80,7 +80,7 @@ export function LessonDictationReferenceList({
          </Typography>
         ) : null}
        </div>
-       <HanziText as="p" size="medium" leading="relaxed" wrapping="preWrap">
+       <HanziText as="p" size="large" leading="relaxed" wrapping="preWrap">
         {entry.zh}
        </HanziText>
        {entry.vi ? (

@@ -5,6 +5,7 @@ import {
  DEFAULT_VIETNAMESE_VOICE,
  useFastMandarinSpeech,
 } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
+import { useRecordingClipPlayer } from "./useRecordingClipPlayer";
 import { buildDictationDiff } from "@/features/hanzihome/practice/dictation-comparison";
 import { calculateChineseAccuracy } from "@/features/hanzihome/practice/text-comparison";
 import { dictationResponseMs } from "@/features/dictation/dictation-workspace-utils";
@@ -50,7 +51,25 @@ export function useAmbientPipDictationSession({
  const autoNextTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
  const inputRef = useRef<HTMLInputElement>(null);
 
- const { speak, stop } = useFastMandarinSpeech();
+ const { speak, stop: stopSpeech } = useFastMandarinSpeech();
+ const { playClip, stopClip } = useRecordingClipPlayer();
+ const stop = useCallback(() => {
+  stopSpeech();
+  stopClip();
+ }, [stopClip, stopSpeech]);
+ /** The textbook recording when the item has one, otherwise Mandarin TTS. */
+ const speakHanzi = useCallback(
+  (item: HanziHomeVocabItem, rate: number) => {
+   if (item.recording) {
+    stopSpeech();
+    playClip(item.recording, rate);
+    return;
+   }
+   stopClip();
+   if (item.hanzi) speak(item.hanzi, { rate, lang: "zh-CN" });
+  },
+  [playClip, speak, stopClip, stopSpeech],
+ );
 
  const isRetryingMistakes = mistakesItems !== null;
  const baseItems = mistakesItems ?? items;
@@ -96,25 +115,21 @@ export function useAmbientPipDictationSession({
     speak(viMeaning, { rate: speechRate, lang: "vi-VN", voice: DEFAULT_VIETNAMESE_VOICE });
    }
   } else {
-   if (currentItem.hanzi) {
-    speak(currentItem.hanzi, { rate: speechRate, lang: "zh-CN" });
-   }
+   speakHanzi(currentItem, speechRate);
   }
- }, [currentItem, dictationMode, speak, speechRate]);
+ }, [currentItem, dictationMode, speak, speakHanzi, speechRate]);
 
  const playSecondaryAudio = useCallback(() => {
   if (!currentItem) return;
   if (dictationMode === "vi-to-zh") {
-   if (currentItem.hanzi) {
-    speak(currentItem.hanzi, { rate: speechRate, lang: "zh-CN" });
-   }
+   speakHanzi(currentItem, speechRate);
   } else {
    const viMeaning = getVocabDisplayMeaning(currentItem);
    if (viMeaning) {
     speak(viMeaning, { rate: speechRate, lang: "vi-VN", voice: DEFAULT_VIETNAMESE_VOICE });
    }
   }
- }, [currentItem, dictationMode, speak, speechRate]);
+ }, [currentItem, dictationMode, speak, speakHanzi, speechRate]);
 
  const handleNext = useCallback(() => {
   if (totalCount === 0) return;
@@ -272,6 +287,7 @@ export function useAmbientPipDictationSession({
   showHint,
   inputRef,
   speak,
+  speakHanzi,
   stop,
   isRetryingMistakes,
   isShuffled,
