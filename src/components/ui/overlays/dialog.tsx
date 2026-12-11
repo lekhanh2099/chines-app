@@ -28,6 +28,9 @@ const dialogContentVariants = cva(
    placement: {
     center: "top-1/2 -translate-y-1/2",
     top: "top-[max(4rem,8vh)]",
+    /** Rises from the bottom edge across the full width, for picking from a list on phones. */
+    bottomSheet:
+     "bottom-0 h-[min(85dvh,40rem)] w-full max-w-none rounded-b-none pb-[env(safe-area-inset-bottom)] data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100",
    },
    scrollMode: {
     body: "overflow-hidden",

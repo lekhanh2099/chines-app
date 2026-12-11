@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+
+import { claimAudioFocus, releaseAudioFocus } from "@/lib/audio/audio-focus";
 
 import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 import {
@@ -136,7 +138,19 @@ export function useLessonDictationPlayback({
   frameHandlerRef.current = handleFrame;
  });
 
+ // Another player took the speakers: pause the recording only (TTS yields on its own).
+ const yieldHandlerRef = useRef<() => void>(() => {});
+ useEffect(() => {
+  yieldHandlerRef.current = () => {
+   clearLoopTimer();
+   pauseAudio();
+  };
+ });
+ const yieldFocus = useCallback(() => yieldHandlerRef.current(), []);
+ useEffect(() => () => releaseAudioFocus(yieldFocus), [yieldFocus]);
+
  const startAudio = (element: HTMLAudioElement, fromSec: number) => {
+  claimAudioFocus(yieldFocus);
   clearLoopTimer();
   ttsRunRef.current += 1;
   tts.stop();

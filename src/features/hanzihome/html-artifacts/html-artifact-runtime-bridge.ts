@@ -77,14 +77,19 @@ function buildRuntimeStateBridgeScript(
       state: snapshot(),
     }, "*");
   };
-  let timer = 0;
+  // Writes made in one task go out as one message; the app batches them before saving.
+  let queued = false;
   const schedulePost = (immediate = false) => {
-    if (timer) window.clearTimeout(timer);
     if (immediate) {
       postState();
       return;
     }
-    timer = window.setTimeout(postState, 150);
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      postState();
+    });
   };
 
   for (const key of state.keys()) cleanupNativeStorage(key);
@@ -152,6 +157,22 @@ function buildRuntimeStateBridgeScript(
   Object.defineProperty(window, "localStorage", {
     configurable: true,
     value: storage,
+  });
+
+  // The sandboxed frame has no origin, so the real sessionStorage throws. Give pages that
+  // use it a working one that lasts as long as the page, like sessionStorage does.
+  const sessionState = new Map();
+  const sessionStorageShim = {
+    get length() { return sessionState.size; },
+    key: (index) => Array.from(sessionState.keys())[Number(index)] ?? null,
+    getItem: (key) => (sessionState.has(String(key)) ? sessionState.get(String(key)) : null),
+    setItem: (key, value) => { sessionState.set(String(key), String(value)); },
+    removeItem: (key) => { sessionState.delete(String(key)); },
+    clear: () => { sessionState.clear(); },
+  };
+  Object.defineProperty(window, "sessionStorage", {
+    configurable: true,
+    value: sessionStorageShim,
   });
   window.addEventListener("pagehide", () => schedulePost(true));
 })();

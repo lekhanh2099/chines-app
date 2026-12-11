@@ -1,6 +1,7 @@
 import type { JsonObject, JsonValue } from "@/types/json";
 import type { HanyuLesson } from "@/features/hanzihome/schemas/hanyu-lesson.types";
 import type { DeepVocabularyItem } from "@/features/hanzihome/schemas/vocab.types";
+import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { z } from "zod";
 import {
  customVocabItemSchema,
@@ -128,6 +129,8 @@ export type HanziHomeVocabItem = Omit<DeepVocabularyItem, "examples"> & {
  tone?: string;
  detailSections?: VocabDetailSection[];
  editMeta?: HanziHomeEditableRecordMeta;
+ /** Textbook recording of a sentence-dictation item; played instead of TTS. */
+ recording?: DictationAudioClip;
 };
 
 export type GrammarViewModel = {

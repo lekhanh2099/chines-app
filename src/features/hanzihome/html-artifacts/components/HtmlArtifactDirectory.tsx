@@ -3,24 +3,23 @@
 import type { DragEvent, KeyboardEvent, MouseEvent } from "react";
 import { useEffect, useMemo, useState } from "react";
 import {
- ArrowDown,
- ArrowUp,
+ ArrowLeft,
+ ArrowRight,
  Copy,
- ExternalLink,
- Folder,
+ FileCode2,
  FolderPlus,
  Pencil,
  Plus,
  Search,
  Trash2,
+ Upload,
 } from "lucide-react";
 import { z } from "zod";
 
-import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
+import { Chip } from "@/components/ui/actions/chip";
 import { Input } from "@/components/ui/forms/input";
 import { Typography } from "@/components/ui/display/typography";
-import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 import { cn } from "@/lib/utils";
 import { formatHtmlArtifactDate as formatDate } from "../html-artifact-display-utils";
@@ -39,13 +38,13 @@ import type { useHtmlArtifactSummariesQuery } from "../useHtmlArtifacts";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { artifactTypeLabels, type Nullable } from "./HtmlArtifactEditor";
 
-const folderColorClasses: Record<HtmlArtifactFolderColor, string> = {
- blue: "bg-info-subtle text-info-text border-info/20",
- purple: "bg-purple-subtle text-purple-text border-purple/20",
- green: "bg-success-subtle text-success-text border-success/20",
- orange: "bg-warning-subtle text-warning-text border-warning/20",
- rose: "bg-danger-subtle text-danger-text border-danger/20",
- slate: "bg-bg-subtle text-text-secondary border-border-default",
+const folderDotClasses: Record<HtmlArtifactFolderColor, string> = {
+ blue: "bg-info",
+ purple: "bg-purple",
+ green: "bg-success",
+ orange: "bg-warning",
+ rose: "bg-danger",
+ slate: "bg-text-muted",
 };
 
 const DragItemSchema = z.discriminatedUnion("type", [
@@ -69,10 +68,31 @@ export function useHtmlArtifactsDesktopShell() {
  return isDesktopShell;
 }
 
+type FolderChipEntry = {
+ folder: HtmlArtifactFolder;
+ label: string;
+ siblingIds: string[];
+};
+
+/** Folders in tree order, each labelled with its parents, for a flat row of chips. */
+function flattenFolderTree(nodes: FolderTreeNode[], parentLabel = ""): FolderChipEntry[] {
+ const siblingIds = nodes
+  .slice()
+  .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name))
+  .map((node) => node.id);
+ return nodes.flatMap((node) => {
+  const label = parentLabel ? `${parentLabel} / ${node.name}` : node.name;
+  return [{ folder: node, label, siblingIds }, ...flattenFolderTree(node.children, label)];
+ });
+}
+
+function hasDraggedFiles(event: DragEvent<HTMLElement>) {
+ return Array.from(event.dataTransfer.types).includes("Files");
+}
+
 export function DirectoryPane({
  activeFolderId,
  artifacts,
- embedded = false,
  folders,
  filteredArtifacts,
  dragItem,
@@ -90,6 +110,7 @@ export function DirectoryPane({
  onDragStart,
  onDropOnFolder,
  onEditArtifact,
+ onImportFiles,
  onSearchChange,
  onSelectArtifact,
  onSelectFolder,
@@ -97,7 +118,6 @@ export function DirectoryPane({
 }: {
  activeFolderId: FolderFilter;
  artifacts: HtmlArtifactSummary[];
- embedded?: boolean;
  folders: HtmlArtifactFolder[];
  filteredArtifacts: HtmlArtifactSummary[];
  dragItem: Nullable<DragItem>;
@@ -115,43 +135,67 @@ export function DirectoryPane({
  onDragStart: (item: DragItem) => void;
  onDropOnFolder: (folderId: Nullable<string>) => void;
  onEditArtifact: (artifactId: string) => void;
+ /** Opens the import dialog, with the files dropped on the list if any. */
+ onImportFiles: (files: File[]) => void;
  onSearchChange: (value: string) => void;
  onSelectArtifact: (id: string) => void;
  onSelectFolder: (folderId: FolderFilter) => void;
  onReorderFolder: (folderId: string, direction: MoveDirection) => void;
 }) {
- const folderTree = useMemo(() => buildFolderTree(folders), [folders]);
+ const folderChips = useMemo(() => flattenFolderTree(buildFolderTree(folders)), [folders]);
+ const activeFolderChip = folderChips.find((chip) => chip.folder.id === activeFolderId) ?? null;
+ const activeSiblingIndex = activeFolderChip
+  ? activeFolderChip.siblingIds.indexOf(activeFolderChip.folder.id)
+  : -1;
+ const [isFileDragOver, setIsFileDragOver] = useState(false);
+
  return (
   <aside
+   aria-label="Tệp HTML"
    className={cn(
-    "flex h-full min-h-0 flex-col overflow-hidden bg-bg-primary",
-    !embedded && "border-r border-border-default",
+    "relative flex h-full min-h-0 flex-col overflow-hidden bg-bg-card",
+    isFileDragOver && "bg-accent-subtle",
    )}
+   onDragOver={(event) => {
+    if (!hasDraggedFiles(event)) return;
+    event.preventDefault();
+    setIsFileDragOver(true);
+   }}
+   onDragLeave={(event) => {
+    if (
+     event.currentTarget.contains(event.relatedTarget instanceof Node ? event.relatedTarget : null)
+    )
+     return;
+    setIsFileDragOver(false);
+   }}
+   onDrop={(event) => {
+    if (!hasDraggedFiles(event)) return;
+    event.preventDefault();
+    setIsFileDragOver(false);
+    onImportFiles(Array.from(event.dataTransfer.files));
+   }}
   >
-   <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border-default bg-bg-card px-4">
-    <div className="flex min-w-0 items-center gap-2">
-     <Typography as="h2" variant="sectionTitle" tone="default" weight="black">
-      Thư mục
+   <div className="flex shrink-0 items-center gap-2 px-3 pb-2 pt-3">
+    <div className="flex min-w-0 flex-1 items-baseline gap-1.5">
+     <Typography as="h2" variant="cardTitle" weight="black">
+      Tệp
      </Typography>
-     <StudyInstructionText variant="caption" tone="muted" weight="black">
-      {folders.length}
-     </StudyInstructionText>
+     <Typography as="span" variant="caption" tone="muted">
+      {artifacts.length}
+     </Typography>
     </div>
-    <Button
-     type="button"
-     variant="outline"
-     size="toolbar"
-     className="shrink-0"
-     disabled={isFolderMutating}
-     onClick={onCreateFolder}
-    >
-     <FolderPlus data-icon="inline-start" />
-     Thư mục mới
+    <Button type="button" variant="outline" size="toolbar" onClick={() => onImportFiles([])}>
+     <Upload data-icon="inline-start" />
+     Nhập file
+    </Button>
+    <Button type="button" size="toolbar" onClick={onCreateArtifact}>
+     <Plus data-icon="inline-start" />
+     Mới
     </Button>
    </div>
-   <div className="grid shrink-0 border-b border-border-default bg-bg-card p-3">
+   <div className="shrink-0 px-3 pb-2">
     <div className="relative">
-     <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
+     <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-muted" />
      <Input
       value={searchQuery}
       onChange={(event) => onSearchChange(event.target.value)}
@@ -161,301 +205,201 @@ export function DirectoryPane({
      />
     </div>
    </div>
-   <div className="max-h-64 shrink-0 overflow-y-auto border-b border-border-default bg-bg-subtle p-3 scrollbar-soft">
-    <div className="grid gap-1.5">
-     <FolderRow
+   <div className="grid shrink-0 gap-2 border-b border-border-default px-3 pb-3">
+    <div
+     role="group"
+     aria-label="Thư mục"
+     className="flex gap-1.5 max-xl:overflow-x-auto max-xl:pb-1 xl:flex-wrap scrollbar-soft"
+    >
+     <FolderChip
       active={activeFolderId === "all"}
       count={getFolderCount(artifacts, "all")}
-      name="Tất cả"
-      color="slate"
-      depth={0}
+      label="Tất cả"
       dragItem={dragItem}
-      onDragEnd={onDragEnd}
-      onDragStart={onDragStart}
       onClick={() => onSelectFolder("all")}
       onDrop={() => onDropOnFolder(null)}
      />
-     <FolderRow
+     <FolderChip
       active={activeFolderId === "unfiled"}
-      count={getFolderCount(artifacts, "unfiled")}
-      name="Chưa phân loại"
-      color="slate"
       acceptsFolderDrop={false}
-      depth={0}
+      count={getFolderCount(artifacts, "unfiled")}
+      label="Chưa phân loại"
       dragItem={dragItem}
-      onDragEnd={onDragEnd}
-      onDragStart={onDragStart}
       onClick={() => onSelectFolder("unfiled")}
       onDrop={() => onDropOnFolder(null)}
      />
-     {folderTree.map((folder) => (
-      <FolderTreeRow
+     {folderChips.map(({ folder, label }) => (
+      <FolderChip
        key={folder.id}
-       activeFolderId={activeFolderId}
-       artifacts={artifacts}
+       active={activeFolderId === folder.id}
+       color={folder.color}
+       count={getFolderCount(artifacts, folder.id)}
+       label={label}
        dragItem={dragItem}
-       folder={folder}
-       siblings={folders.filter((item) => item.parentFolderId === folder.parentFolderId)}
+       folderId={folder.id}
        onDragEnd={onDragEnd}
        onDragStart={onDragStart}
-       onDropOnFolder={onDropOnFolder}
-       onReorderFolder={onReorderFolder}
-       onSelectFolder={onSelectFolder}
+       onClick={() => onSelectFolder(folder.id)}
+       onDrop={() => onDropOnFolder(folder.id)}
       />
      ))}
-    </div>
-    {activeFolderId !== "all" && activeFolderId !== "unfiled" ? (
-     <Button
-      type="button"
-      variant="ghost"
-      size="toolbar"
-      align="start"
+     <Chip
+      variant="outline"
+      size="sm"
+      className="shrink-0"
       disabled={isFolderMutating}
-      onClick={onDeleteActiveFolder}
+      onClick={onCreateFolder}
      >
-      <Trash2 data-icon="inline-start" />
-      Xóa thư mục
-     </Button>
+      <FolderPlus aria-hidden="true" />
+      Thư mục
+     </Chip>
+    </div>
+    {activeFolderChip ? (
+     <div className="flex min-w-0 items-center gap-1">
+      <Typography variant="caption" tone="muted" clamp="one" className="min-w-0 flex-1">
+       {`Thư mục: ${activeFolderChip.label}`}
+      </Typography>
+      <Button
+       type="button"
+       variant="ghost"
+       size="icon-toolbar"
+       aria-label={`Đưa ${activeFolderChip.label} lên trước`}
+       disabled={isFolderMutating || activeSiblingIndex <= 0}
+       onClick={() => onReorderFolder(activeFolderChip.folder.id, "up")}
+      >
+       <ArrowLeft />
+      </Button>
+      <Button
+       type="button"
+       variant="ghost"
+       size="icon-toolbar"
+       aria-label={`Đưa ${activeFolderChip.label} ra sau`}
+       disabled={isFolderMutating || activeSiblingIndex >= activeFolderChip.siblingIds.length - 1}
+       onClick={() => onReorderFolder(activeFolderChip.folder.id, "down")}
+      >
+       <ArrowRight />
+      </Button>
+      <Button
+       type="button"
+       variant="ghost"
+       size="icon-toolbar"
+       aria-label={`Xoá thư mục ${activeFolderChip.label}`}
+       disabled={isFolderMutating}
+       onClick={onDeleteActiveFolder}
+      >
+       <Trash2 />
+      </Button>
+     </div>
     ) : null}
    </div>
-   <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-border-default bg-bg-subtle px-4">
-    <div className="flex min-w-0 items-center gap-2">
-     <Typography as="h3" variant="cardTitle" tone="default" weight="black">
-      Tệp
-     </Typography>
-     <StudyInstructionText variant="caption" tone="muted" weight="black">
-      {filteredArtifacts.length}
-     </StudyInstructionText>
-    </div>
-    <Button type="button" size="toolbar" onClick={onCreateArtifact}>
-     <Plus data-icon="inline-start" />
-     Tệp mới
-    </Button>
-   </div>
-   <div className="min-h-0 flex-1 overflow-y-auto bg-bg-subtle px-3 pb-4 pt-2 scrollbar-soft">
+   <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2 scrollbar-soft">
     {isLoading && <AppLoading variant="section" label="Đang tải danh sách tệp HTML" />}
     {Boolean(error) && (
-     <StudyInstructionText role="alert" variant="label" tone="danger" weight="bold">
+     <Typography role="alert" variant="label" tone="danger" className="px-2">
       Không tải được tệp HTML.
-     </StudyInstructionText>
+     </Typography>
     )}
     {!isLoading && !error && filteredArtifacts.length === 0 && (
-     <StudyInstructionText variant="label" tone="muted" weight="bold">
-      Thư mục này chưa có tệp.
-     </StudyInstructionText>
+     <Typography variant="label" tone="muted" className="px-2 py-3">
+      {searchQuery.trim() ? "Không có tệp nào khớp." : "Thư mục này chưa có tệp."}
+     </Typography>
     )}
     {filteredArtifacts.length > 0 && (
-     <div className="grid gap-2.5">
+     <ul className="grid gap-1">
       {filteredArtifacts.map((artifact) => (
-       <ArtifactListButton
-        key={artifact.id}
-        artifact={artifact}
-        active={artifact.id === selectedId}
-        onCopyLink={() => onCopyArtifactLink(artifact.id)}
-        onDelete={() => onDeleteArtifact(artifact)}
-        onDragEnd={onDragEnd}
-        onDragStart={onDragStart}
-        onEdit={() => onEditArtifact(artifact.id)}
-        onClick={() => onSelectArtifact(artifact.id)}
-       />
+       <li key={artifact.id}>
+        <ArtifactListButton
+         artifact={artifact}
+         active={artifact.id === selectedId}
+         onCopyLink={() => onCopyArtifactLink(artifact.id)}
+         onDelete={() => onDeleteArtifact(artifact)}
+         onDragEnd={onDragEnd}
+         onDragStart={onDragStart}
+         onEdit={() => onEditArtifact(artifact.id)}
+         onClick={() => onSelectArtifact(artifact.id)}
+        />
+       </li>
       ))}
-     </div>
+     </ul>
     )}
+   </div>
+   <div className="hidden shrink-0 p-2 [@media(hover:hover)_and_(pointer:fine)]:block">
+    <Typography
+     as="p"
+     variant="caption"
+     tone="muted"
+     align="center"
+     className="rounded-lg border border-dashed border-border-strong px-3 py-2.5"
+    >
+     Kéo thả file .html vào đây để nhập (được nhiều file một lúc)
+    </Typography>
    </div>
   </aside>
  );
 }
 
-function FolderRow({
+function FolderChip({
  acceptsFolderDrop = true,
  active,
  color,
  count,
- depth,
  dragItem,
- name,
  folderId,
- canMoveDown = false,
- canMoveUp = false,
+ label,
+ onClick,
  onDragEnd,
  onDragStart,
- onClick,
- onMoveDown,
- onMoveUp,
  onDrop,
 }: {
  acceptsFolderDrop?: boolean;
  active: boolean;
- color: HtmlArtifactFolderColor;
+ color?: HtmlArtifactFolderColor;
  count: number;
- depth: number;
  dragItem: Nullable<DragItem>;
- name: string;
  folderId?: string;
- canMoveDown?: boolean;
- canMoveUp?: boolean;
- onDragEnd: () => void;
- onDragStart: (item: DragItem) => void;
+ label: string;
  onClick: () => void;
- onMoveDown?: () => void;
- onMoveUp?: () => void;
+ onDragEnd?: () => void;
+ onDragStart?: (item: DragItem) => void;
  onDrop: () => void;
 }) {
  const isCoarsePointer = useCoarsePointer();
+ const [isDragOver, setIsDragOver] = useState(false);
  const canDrop =
   dragItem?.type === "artifact" ||
   (dragItem?.type === "folder" && acceptsFolderDrop && dragItem.id !== folderId);
- const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
-  if (!canDrop) return;
-  event.preventDefault();
- };
- const handleDrop = (event: DragEvent<HTMLDivElement>) => {
-  if (!canDrop) return;
-  event.preventDefault();
-  onDrop();
- };
  return (
-  <div
+  <Chip
+   variant={isDragOver ? "info" : active ? "accent" : "outline"}
+   size="sm"
+   pressed={active}
+   className="shrink-0"
    draggable={Boolean(folderId) && !isCoarsePointer}
    onDragStart={() => {
-    if (folderId) onDragStart({ type: "folder", id: folderId });
+    if (folderId) onDragStart?.({ type: "folder", id: folderId });
    }}
    onDragEnd={onDragEnd}
-   onDragOver={handleDragOver}
-   onDrop={handleDrop}
-   className={cn(
-    "group flex min-h-11 min-w-0 items-center gap-1.5 rounded-lg border px-2 text-left text-sm font-bold transition-colors",
-    active
-     ? "app-active-item"
-     : "border-border-default bg-bg-primary text-text-secondary hover:border-primary/25 hover:bg-bg-subtle hover:text-text-primary",
-    canDrop && "data-[drag-over=true]:border-primary/50",
-   )}
-   style={{ paddingLeft: `${8 + depth * 16}px` }}
+   onDragOver={(event) => {
+    if (!canDrop) return;
+    event.preventDefault();
+    setIsDragOver(true);
+   }}
+   onDragLeave={() => setIsDragOver(false)}
+   onDrop={(event) => {
+    setIsDragOver(false);
+    if (!canDrop) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onDrop();
+   }}
+   onClick={onClick}
   >
-   <Button
-    type="button"
-    variant="ghost"
-    align="start"
-    className="flex min-w-0 flex-1"
-    onClick={onClick}
-   >
-    <span
-     className={cn(
-      "flex h-6 w-6 shrink-0 items-center justify-center rounded-md border",
-      folderColorClasses[color],
-     )}
-    >
-     <Folder className="h-3.5 w-3.5" />
-    </span>
-    <StudyInstructionText as="span" clamp="one" className="min-w-0 flex-1">
-     {name}
-    </StudyInstructionText>
-    <StudyInstructionText tone="muted" variant="caption" scale="relativeSmall">
-     {count}
-    </StudyInstructionText>
-   </Button>
-   {folderId ? (
-    <span className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
-     <Button
-      type="button"
-      variant="ghost"
-      size="compact"
-      className="flex w-7"
-      aria-label={`Đưa ${name} lên`}
-      disabled={!canMoveUp}
-      onClick={(event) => {
-       event.stopPropagation();
-       onMoveUp?.();
-      }}
-     >
-      <ArrowUp />
-     </Button>
-     <Button
-      type="button"
-      variant="ghost"
-      size="compact"
-      className="flex w-7"
-      aria-label={`Đưa ${name} xuống`}
-      disabled={!canMoveDown}
-      onClick={(event) => {
-       event.stopPropagation();
-       onMoveDown?.();
-      }}
-     >
-      <ArrowDown />
-     </Button>
-    </span>
+   {color ? (
+    <span aria-hidden="true" className={cn("size-2 rounded-full", folderDotClasses[color])} />
    ) : null}
-  </div>
- );
-}
-
-function FolderTreeRow({
- activeFolderId,
- artifacts,
- dragItem,
- folder,
- siblings,
- onDragEnd,
- onDragStart,
- onDropOnFolder,
- onReorderFolder,
- onSelectFolder,
- depth = 0,
-}: {
- activeFolderId: FolderFilter;
- artifacts: HtmlArtifactSummary[];
- dragItem: Nullable<DragItem>;
- folder: FolderTreeNode;
- siblings: HtmlArtifactFolder[];
- onDragEnd: () => void;
- onDragStart: (item: DragItem) => void;
- onDropOnFolder: (folderId: Nullable<string>) => void;
- onReorderFolder: (folderId: string, direction: MoveDirection) => void;
- onSelectFolder: (folderId: FolderFilter) => void;
- depth?: number;
-}) {
- const siblingIds = siblings
-  .slice()
-  .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name))
-  .map((item) => item.id);
- const siblingIndex = siblingIds.indexOf(folder.id);
- return (
-  <>
-   <FolderRow
-    active={activeFolderId === folder.id}
-    canMoveDown={siblingIndex >= 0 && siblingIndex < siblingIds.length - 1}
-    canMoveUp={siblingIndex > 0}
-    count={getFolderCount(artifacts, folder.id)}
-    depth={depth}
-    dragItem={dragItem}
-    folderId={folder.id}
-    name={folder.name}
-    color={folder.color}
-    onDragEnd={onDragEnd}
-    onDragStart={onDragStart}
-    onClick={() => onSelectFolder(folder.id)}
-    onMoveDown={() => onReorderFolder(folder.id, "down")}
-    onMoveUp={() => onReorderFolder(folder.id, "up")}
-    onDrop={() => onDropOnFolder(folder.id)}
-   />
-   {folder.children.map((child) => (
-    <FolderTreeRow
-     key={child.id}
-     activeFolderId={activeFolderId}
-     artifacts={artifacts}
-     dragItem={dragItem}
-     folder={child}
-     siblings={folder.children}
-     depth={depth + 1}
-     onDragEnd={onDragEnd}
-     onDragStart={onDragStart}
-     onDropOnFolder={onDropOnFolder}
-     onReorderFolder={onReorderFolder}
-     onSelectFolder={onSelectFolder}
-    />
-   ))}
-  </>
+   {label}
+   <span className="tabular-nums opacity-70">{count}</span>
+  </Chip>
  );
 }
 
@@ -483,64 +427,55 @@ function ArtifactListButton({
   event.stopPropagation();
   action();
  };
- const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-  if (event.key !== "Enter" && event.key !== " ") return;
-  event.preventDefault();
-  onClick();
- };
  return (
   <div
    role="button"
    tabIndex={0}
+   aria-current={active ? "true" : undefined}
    draggable={!isCoarsePointer}
    onDragStart={() => onDragStart({ type: "artifact", id: artifact.id })}
    onDragEnd={onDragEnd}
    onClick={onClick}
-   onKeyDown={handleKeyDown}
+   onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    onClick();
+   }}
    className={cn(
-    "group relative grid gap-2 rounded-xl border p-3.5 text-left shadow-theme-sm transition-colors",
+    "group relative flex min-h-12 min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border py-2 pl-2.5 pr-1 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     active
      ? "app-active-item"
-     : "border-border-default bg-bg-card text-text-primary hover:border-primary/30 hover:bg-bg-elevated",
+     : "border-transparent text-text-primary hover:border-border-default hover:bg-bg-subtle",
    )}
   >
-   <div className="flex min-w-0 items-start justify-between gap-3">
-    <div className="grid min-w-0 gap-1">
-     <StudyInstructionText variant="label" tone="default" weight="black" clamp="one">
-      {artifact.title}
-     </StudyInstructionText>
-     <StudyInstructionText variant="caption" tone="muted" weight="black">
-      {formatDate(artifact.updatedAt)}
-     </StudyInstructionText>
-    </div>
-    <div className="flex shrink-0 items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
-     <ArtifactCardAction icon={ExternalLink} label="Mở tệp" onClick={stopAction(onClick)} />
-     <ArtifactCardAction icon={Pencil} label="Chỉnh thông tin" onClick={stopAction(onEdit)} />
-     <ArtifactCardAction icon={Copy} label="Copy link" onClick={stopAction(onCopyLink)} />
-     <ArtifactCardAction danger icon={Trash2} label="Xóa tệp" onClick={stopAction(onDelete)} />
-    </div>
-   </div>
-   <div className="flex flex-wrap gap-1.5">
-    <Badge size="sm">{artifactTypeLabels[artifact.artifactType]}</Badge>
-    {artifact.tags.slice(0, 3).map((tag) => (
-     <Badge key={`${artifact.id}-${tag}`} size="sm">
-      {tag}
-     </Badge>
-    ))}
-    {artifact.tags.length > 3 ? <Badge size="sm">+{artifact.tags.length - 3}</Badge> : null}
+   <FileCode2
+    aria-hidden="true"
+    className={cn("size-4 shrink-0", active ? "text-accent-text" : "text-text-muted")}
+   />
+   <span className="grid min-w-0 flex-1 gap-0.5">
+    <Typography as="span" variant="label" weight="bold" clamp="one">
+     {artifact.title}
+    </Typography>
+    <Typography as="span" variant="caption" tone="muted" clamp="one">
+     {`${artifactTypeLabels[artifact.artifactType]} · ${formatDate(artifact.updatedAt)}`}
+    </Typography>
+   </span>
+   <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:hidden">
+    <ArtifactCardAction icon={Pencil} label="Chỉnh thông tin" onClick={stopAction(onEdit)} />
+    <ArtifactCardAction icon={Copy} label="Copy link" onClick={stopAction(onCopyLink)} />
+    <ArtifactCardAction icon={Trash2} label="Xóa tệp" onClick={stopAction(onDelete)} />
    </div>
   </div>
  );
 }
 
 function ArtifactCardAction({
- danger = false,
  icon: Icon,
  label,
  onClick,
 }: {
- danger?: boolean;
- icon: typeof ExternalLink;
+ icon: typeof Pencil;
  label: string;
  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
 }) {
@@ -549,7 +484,7 @@ function ArtifactCardAction({
    type="button"
    aria-label={label}
    title={label}
-   variant={danger ? "destructive" : "outline"}
+   variant="ghost"
    size="icon-toolbar"
    onClick={onClick}
   >

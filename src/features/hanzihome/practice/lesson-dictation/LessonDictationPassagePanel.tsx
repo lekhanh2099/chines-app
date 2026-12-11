@@ -92,6 +92,7 @@ export function LessonDictationPassagePanel({
     </Typography>
    </div>
    <Textarea
+    font="hanzi"
     id="dictation-passage-answer"
     value={answer}
     rows={9}

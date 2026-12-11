@@ -276,7 +276,7 @@ export function DictationPracticeSurface({
     />
    ) : null}
 
-   <div className="grid min-w-0 flex-1 content-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
+   <div className="grid min-w-0 flex-1 content-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:grid-rows-[minmax(max(19rem,calc(100dvh_-_37rem)),auto)]">
     {mode === LessonDictationMode.Sentence ? (
      <Card variant="section" padding="md" className="min-w-0 content-start">
       <LessonDictationSentenceEditor
@@ -313,7 +313,8 @@ export function DictationPracticeSurface({
       onPracticeSentence={practiceSentence}
      />
     )}
-    <aside className="min-w-0 xl:sticky xl:top-24 xl:self-start">
+    {/* The row reaches about the bottom of the screen and the list scrolls inside it, so the page itself does not. */}
+    <aside className="relative min-w-0">
      <LessonDictationReferenceList
       title={referenceTitle}
       entries={entries}

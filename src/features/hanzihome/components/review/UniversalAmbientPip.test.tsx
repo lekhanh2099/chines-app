@@ -82,6 +82,12 @@ describe("UniversalAmbientPip", () => {
   .flatMap((sec) => sec.blocks);
  const practiceItems = adaptTextbookPracticeToUniversal(practiceBlocks);
 
+ it("keeps the textbook recording on sentence-dictation items so PiP plays it instead of TTS", () => {
+  const recorded = sentenceDictationItems.filter((item) => item.recording !== undefined);
+  expect(recorded.length).toBeGreaterThan(0);
+  for (const item of recorded) expect(item.recording?.src).toMatch(/^\/audio\/nhip-cau\//u);
+ });
+
  it("uses the app Select component instead of NativeSelect for the PiP mode switcher", () => {
   const html = renderPipMarkup(
    createElement(UniversalAmbientPip, {

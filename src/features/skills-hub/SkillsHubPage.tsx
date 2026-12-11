@@ -13,14 +13,14 @@ import { Link } from "@/i18n/navigation";
 import { SkillsHubReadingSection } from "./components/SkillsHubReadingSection";
 import { SkillsHubVideoSection } from "./components/SkillsHubVideoSection";
 import { SkillsHubWeekStrip } from "./components/SkillsHubWeekStrip";
-import { skillsHubSectionIdSchema, skillsHubSections } from "./skills-hub-sections";
+import { getVisibleSkillsHubSections, skillsHubSectionIdSchema } from "./skills-hub-sections";
 
-export function SkillsHubPage() {
+export function SkillsHubPage({ canManageContent }: { canManageContent: boolean }) {
  const t = useTranslations("SkillsHub");
  const tShell = useTranslations("Shell");
 
  // Shadowing and daily reading have their own panels above.
- const otherSections = skillsHubSections.filter(
+ const otherSections = getVisibleSkillsHubSections(canManageContent).filter(
   (section) =>
    section.id !== skillsHubSectionIdSchema.enum.shadowing &&
    section.id !== skillsHubSectionIdSchema.enum.dailyReading,

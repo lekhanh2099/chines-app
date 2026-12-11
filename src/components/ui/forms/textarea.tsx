@@ -5,7 +5,15 @@ import { z } from "zod";
 import { focusRingClassName, invalidFocusRingClassName } from "@/components/ui/focus-ring";
 import { cn } from "@/lib/utils";
 
-const TextareaFontSchema = z.enum(["sans", "mono"]);
+const TextareaFontSchema = z.enum(["sans", "mono", "hanzi"]);
+
+/**
+ * Learner Hanzi answers: Hanzi font at reading size (sized by `textarea.font-hanzi` in
+ * globals.css, since the form-control font reset there outranks utilities); the
+ * placeholder stays a Vietnamese hint.
+ */
+const hanziFontClassName =
+ "font-hanzi placeholder:text-base placeholder:[font-family:var(--font-vietnamese)]";
 
 const textareaVariants = cva(
  cn(
@@ -50,6 +58,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
    className={cn(
     textareaVariants({ density, resize, surface }),
     font === TextareaFontSchema.enum.mono && "font-mono",
+    font === TextareaFontSchema.enum.hanzi && hanziFontClassName,
     className,
    )}
    {...props}

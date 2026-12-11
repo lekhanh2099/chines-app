@@ -99,6 +99,7 @@ export function useAmbientPipDictationSpeech({
  isCompleted,
  dictationMode,
  speak,
+ speakHanzi,
  speechRate,
  currentIndex,
  activeItems,
@@ -114,11 +115,20 @@ export function useAmbientPipDictationSpeech({
     if (viMeaning) {
      speak(viMeaning, { rate: speechRate, lang: "vi-VN", voice: DEFAULT_VIETNAMESE_VOICE });
     }
-   } else if (currentItem.hanzi) {
-    speak(currentItem.hanzi, { rate: speechRate, lang: "zh-CN" });
+   } else {
+    speakHanzi(currentItem, speechRate);
    }
   }
- }, [currentIndex, currentItem, dictationMode, isAutoSpeak, isCompleted, speak, speechRate]);
+ }, [
+  currentIndex,
+  currentItem,
+  dictationMode,
+  isAutoSpeak,
+  isCompleted,
+  speak,
+  speakHanzi,
+  speechRate,
+ ]);
 
  // Background prefetch upcoming audio
  useEffect(() => {
@@ -128,7 +138,10 @@ export function useAmbientPipDictationSpeech({
    const viTexts = upcoming.map((it) => getVocabDisplayMeaning(it)).filter(Boolean);
    prefetchMandarinAudio(viTexts, DEFAULT_VIETNAMESE_VOICE, speechRate);
   } else {
-   const zhTexts = upcoming.map((it) => it?.hanzi).filter(Boolean);
+   const zhTexts = upcoming
+    .filter((it) => it.recording === undefined)
+    .map((it) => it.hanzi)
+    .filter(Boolean);
    prefetchMandarinAudio(zhTexts, undefined, speechRate);
   }
  }, [currentIndex, activeItems, totalCount, isCompleted, speechRate, dictationMode]);

@@ -163,9 +163,12 @@ export async function getHtmlArtifactRuntimeState(
 export async function updateHtmlArtifactRuntimeState({
  artifactId,
  input,
+ keepalive = false,
 }: {
  artifactId: string;
  input: UpdateHtmlArtifactRuntimeStatePayload;
+ /** Lets the request outlive the page while it is being closed (bodies up to 64 KB). */
+ keepalive?: boolean;
 }): Promise<HtmlArtifactRuntimeState> {
  const payload = updateHtmlArtifactRuntimeStatePayloadSchema.parse(input);
  const response = await fetch(
@@ -176,6 +179,7 @@ export async function updateHtmlArtifactRuntimeState({
     "Content-Type": "application/json",
    },
    body: JSON.stringify(payload),
+   keepalive,
   },
  );
  const json = await readJsonOrThrow(response);

@@ -2461,6 +2461,18 @@ select {
  font-family: var(--font-chinese);
 }
 
+/* Ô gõ chữ Hán (Textarea font="hanzi"): cỡ đọc được, vì reset font của form ghi đè utility */
+textarea.font-hanzi {
+ font-size: 1.25rem;
+ line-height: 1.75;
+}
+
+@media (min-width: 40rem) {
+ textarea.font-hanzi {
+  font-size: 1.5rem;
+ }
+}
+
 /* Pinyin dùng stack Latin rõ dấu */
 .font-pinyin,
 .pinyin-text {

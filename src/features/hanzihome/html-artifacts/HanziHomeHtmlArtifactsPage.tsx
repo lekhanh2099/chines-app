@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { downloadHtmlFile } from "./html-artifact-import";
 import type { FolderFilter } from "./html-artifact-page-utils";
 import type {
  HtmlArtifactFolder,
@@ -15,6 +16,7 @@ import {
  useHtmlArtifactSummariesQuery,
 } from "./useHtmlArtifacts";
 import { useHtmlArtifactDraftPreview } from "./useHtmlArtifactDraftPreview";
+import { useHtmlArtifactFileActions } from "./useHtmlArtifactFileActions";
 import { useHtmlArtifactSave } from "./useHtmlArtifactSave";
 import { useHtmlArtifactRuntimeStateSave } from "./useHtmlArtifactRuntimeStateSave";
 import { useHtmlArtifactsDeleteDialog } from "./useHtmlArtifactsDeleteDialog";
@@ -24,10 +26,13 @@ import { useHtmlArtifactsPreviewFocus } from "./useHtmlArtifactsPreviewFocus";
 import { useHtmlArtifactsRoute } from "./useHtmlArtifactsRoute";
 import {
  ConfirmDeleteDialog,
+ ConfirmResetProgressDialog,
  CreateFolderDialog,
  PublishConnectionDialog,
 } from "./components/HtmlArtifactDialogs";
-import { EditorPane } from "./components/HtmlArtifactEditor";
+import type { HtmlArtifactMenuActions } from "./components/HtmlArtifactActionsMenu";
+import { EditorPane, type Nullable } from "./components/HtmlArtifactEditor";
+import { HtmlArtifactImportDialog } from "./components/HtmlArtifactImportDialog";
 import { PreviewPane, type PreviewMode } from "./components/HtmlArtifactPreview";
 import { DirectoryPane, useHtmlArtifactsDesktopShell } from "./components/HtmlArtifactDirectory";
 import {
@@ -57,6 +62,7 @@ export function HanziHomeHtmlArtifactsPage() {
  const { isPreviewFocused, setContentFullscreen } = useHtmlArtifactsPreviewFocus();
  const isDesktopShell = useHtmlArtifactsDesktopShell();
  const [isPublishDialogOpen, setIsPublishDialogOpen] = useState(false);
+ const [isFilesSheetOpen, setIsFilesSheetOpen] = useState(false);
  const {
   expandInspector,
   inspectorPanelRef,
@@ -71,7 +77,8 @@ export function HanziHomeHtmlArtifactsPage() {
  const selectedArtifactQuery = useHtmlArtifactQuery(effectiveSelectedId);
  const selectedArtifact = selectedArtifactQuery.data ?? null;
  const runtimeStateQuery = useHtmlArtifactRuntimeStateQuery(selectedArtifact?.id ?? null);
- const queueRuntimeStateSave = useHtmlArtifactRuntimeStateSave(selectedArtifact);
+ const { queueRuntimeStateSave, resetRuntimeState, retryRuntimeStateSave, syncState } =
+  useHtmlArtifactRuntimeStateSave(selectedArtifact?.id ?? null);
  const { isSaving, saveArtifact, updateMutation } = useHtmlArtifactSave({
   selectedArtifact,
   onArtifactSaved: (artifactId) => navigateToArtifact(artifactId, "replace"),
@@ -149,33 +156,70 @@ export function HanziHomeHtmlArtifactsPage() {
 
  const resetForNewArtifact = () => navigateToArtifact("new");
 
- const editArtifactDetails = (artifactId: string) => {
-  navigateToArtifact(artifactId);
-  setInspectorTab("edit");
-  setMobilePane("edit");
+ const fileActions = useHtmlArtifactFileActions({
+  selectedArtifact,
+  updateMutation,
+  resetRuntimeState,
+  onContentReplaced: () => setPreviewMode("iframe"),
+ });
+ const openImport = (files: File[]) => {
+  fileActions.openImport(files);
+  setIsFilesSheetOpen(false);
+ };
+
+ const openDetailsEditor = () => {
+  if (isDesktopShell) {
+   if (isInspectorMinimized) expandInspector();
+   setInspectorTab("edit");
+  } else {
+   setMobilePane("edit");
+  }
+ };
+
+ const menuActions: HtmlArtifactMenuActions = {
+  onEditDetails: openDetailsEditor,
+  onImport: () => openImport([]),
+  onReplaceFromFile: (file) => void fileActions.replaceFromFile(file),
+  onDownload: () => {
+   if (selectedArtifact) downloadHtmlFile(selectedArtifact.title, selectedArtifact.html);
+  },
+  onCopyLink: () => {
+   if (selectedArtifact) void copyArtifactLink(selectedArtifact.id);
+  },
+  onOpenPublish: () => setIsPublishDialogOpen(true),
+  onResetProgress: () => fileActions.setIsResetOpen(true),
+  onDelete: requestDeleteSelectedArtifact,
  };
 
  const previewPaneProps = {
+  actions: menuActions,
   defaultFolderId,
   editorArtifact: selectedArtifact,
   folders,
+  frameVersion: fileActions.frameVersion,
+  isDesktop: isDesktopShell,
   isDeleting,
   isFetching:
    (selectedArtifactQuery.isPending && Boolean(effectiveSelectedId)) ||
-   (runtimeStateQuery.isPending && Boolean(selectedArtifact)),
+   // Progress may have changed on another device: wait for a fresh read before loading the page.
+   ((runtimeStateQuery.isPending || !runtimeStateQuery.isFetchedAfterMount) &&
+    Boolean(selectedArtifact)),
+  isInspectorMinimized,
   isSaving,
   mode: previewMode,
   runtimeState: runtimeStateQuery.data ?? emptyRuntimeState,
+  runtimeStateFailed: runtimeStateQuery.isError,
   selectedArtifact: previewArtifact,
   selectedSummary,
-  onDelete: requestDeleteSelectedArtifact,
+  syncState,
   onDraftChange: updateDraftPreview,
   onModeChange: setPreviewMode,
+  onOpenFiles: () => setIsFilesSheetOpen(true),
+  onRetrySync: retryRuntimeStateSave,
   onRuntimeStateChange: queueRuntimeStateSave,
   onSubmit: saveArtifact,
   onToggleFocus: () => setContentFullscreen(!isPreviewFocused),
-  onMinimizeInspector:
-   isDesktopShell && !isPreviewFocused && !isInspectorMinimized ? minimizeInspector : undefined,
+  onToggleInspector: isInspectorMinimized ? expandInspector : minimizeInspector,
  };
 
  const directoryPaneProps = {
@@ -192,7 +236,12 @@ export function HanziHomeHtmlArtifactsPage() {
   onCreateFolder: openCreateFolderDialog,
   onCopyArtifactLink: (artifactId: string) => void copyArtifactLink(artifactId),
   onDeleteArtifact: requestDeleteArtifactSummary,
-  onEditArtifact: editArtifactDetails,
+  onEditArtifact: (artifactId: string) => {
+   navigateToArtifact(artifactId);
+   setIsFilesSheetOpen(false);
+   openDetailsEditor();
+  },
+  onImportFiles: openImport,
   onDeleteActiveFolder: requestDeleteActiveFolder,
   onDragEnd: () => setDragItem(null),
   onDragStart: setDragItem,
@@ -222,13 +271,24 @@ export function HanziHomeHtmlArtifactsPage() {
      if (!open) setDeleteDialog(null);
     }}
    />
+   <HtmlArtifactFileActionDialogs
+    artifactTitle={selectedArtifact?.title ?? ""}
+    defaultFolderId={defaultFolderId}
+    fileActions={fileActions}
+    folders={folders}
+    onImported={(artifactId) => {
+     setPreviewMode("iframe");
+     setMobilePane("preview");
+     navigateToArtifact(artifactId);
+    }}
+   />
    <PublishConnectionDialog
     selectedArtifact={selectedArtifact}
     isOpen={isPublishDialogOpen}
     onOpenChange={setIsPublishDialogOpen}
    />
 
-   {!isDesktopShell && isPreviewFocused ? (
+   {isPreviewFocused ? (
     <div className="min-h-0 flex-1 overflow-hidden">
      <PreviewPane {...previewPaneProps} isFocused={isPreviewFocused} />
     </div>
@@ -237,6 +297,8 @@ export function HanziHomeHtmlArtifactsPage() {
    {!isDesktopShell && !isPreviewFocused ? (
     <HtmlArtifactsMobileShell
      activePane={mobilePane}
+     isFilesOpen={isFilesSheetOpen}
+     onFilesOpenChange={setIsFilesSheetOpen}
      onPaneChange={setMobilePane}
      filesPane={
       <DirectoryPane
@@ -245,10 +307,12 @@ export function HanziHomeHtmlArtifactsPage() {
         resetForNewArtifact();
         setPreviewMode("editor");
         setMobilePane("preview");
+        setIsFilesSheetOpen(false);
        }}
        onSelectArtifact={(artifactId) => {
         navigateToArtifact(artifactId);
         setMobilePane("preview");
+        setIsFilesSheetOpen(false);
        }}
       />
      }
@@ -267,12 +331,6 @@ export function HanziHomeHtmlArtifactsPage() {
       />
      }
     />
-   ) : null}
-
-   {isDesktopShell && isPreviewFocused ? (
-    <div className="min-h-0 flex-1 overflow-hidden">
-     <PreviewPane {...previewPaneProps} isFocused={isPreviewFocused} />
-    </div>
    ) : null}
 
    {isDesktopShell && !isPreviewFocused ? (
@@ -295,7 +353,7 @@ export function HanziHomeHtmlArtifactsPage() {
        }}
        onDelete={requestDeleteSelectedArtifact}
        onSelectArtifact={navigateToArtifact}
-       onOpenPublishDialog={() => setIsPublishDialogOpen(true)}
+       onImportFiles={openImport}
        onExpand={expandInspector}
        onDraftChange={updateDraftPreview}
        onSubmit={saveArtifact}
@@ -305,5 +363,43 @@ export function HanziHomeHtmlArtifactsPage() {
     />
    ) : null}
   </div>
+ );
+}
+
+function HtmlArtifactFileActionDialogs({
+ artifactTitle,
+ defaultFolderId,
+ fileActions,
+ folders,
+ onImported,
+}: {
+ artifactTitle: string;
+ defaultFolderId: Nullable<string>;
+ fileActions: ReturnType<typeof useHtmlArtifactFileActions>;
+ folders: HtmlArtifactFolder[];
+ onImported: (artifactId: string) => void;
+}) {
+ return (
+  <>
+   {fileActions.importFiles ? (
+    <HtmlArtifactImportDialog
+     key={fileActions.importDialogKey}
+     initialFiles={fileActions.importFiles}
+     defaultFolderId={defaultFolderId}
+     folders={folders}
+     onOpenChange={(open) => {
+      if (!open) fileActions.closeImport();
+     }}
+     onImported={onImported}
+    />
+   ) : null}
+   <ConfirmResetProgressDialog
+    artifactTitle={artifactTitle}
+    isOpen={fileActions.isResetOpen}
+    isResetting={fileActions.isResetting}
+    onConfirm={() => void fileActions.confirmResetProgress()}
+    onOpenChange={fileActions.setIsResetOpen}
+   />
+  </>
  );
 }

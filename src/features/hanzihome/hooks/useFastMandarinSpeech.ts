@@ -1,5 +1,6 @@
 "use client";
 
+import { claimAudioFocus } from "@/lib/audio/audio-focus";
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { DEFAULT_MANDARIN_VOICE, MANDARIN_VOICE_STORAGE_KEY } from "@/hooks/useTTS";
 import { buildCacheKey, getCachedAudio, setCachedAudio } from "@/lib/audio/tts-cache";
@@ -377,6 +378,7 @@ export function useFastMandarinSpeech() {
    if (rawSegments.length === 0 || suspendedRef.current) return;
 
    stop();
+   claimAudioFocus(stop);
    const runId = runIdRef.current;
    isSpeakingRef.current = true;
 

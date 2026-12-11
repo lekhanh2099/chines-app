@@ -3,6 +3,7 @@ import {
  VocabularyExampleSchema,
 } from "@/features/hanzihome/schemas/vocab.schema";
 import type { CustomVocabItem, HanziHomeVocabItem } from "@/features/hanzihome/types";
+import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 
@@ -106,6 +107,7 @@ export function dictationSourcesToPipItems(
    readonly zh: string;
    readonly pinyin?: string;
    readonly vi?: string;
+   readonly audio?: DictationAudioClip;
   }[];
  }[],
 ): HanziHomeVocabItem[] {
@@ -172,6 +174,7 @@ export function dictationSourcesToPipItems(
     category: label,
     tone: "",
     detailSections: [],
+    ...(entry.audio ? { recording: entry.audio } : {}),
    });
   }
  }
