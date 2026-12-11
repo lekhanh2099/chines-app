@@ -4,22 +4,12 @@ import { Label } from "@/components/ui/forms/label";
 import { Typography } from "@/components/ui/display/typography";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import {
- Bookmark,
- CheckCircle2,
- ChevronDown,
- ChevronUp,
- Circle,
- Flame,
- Search,
-} from "lucide-react";
+import { Bookmark, ChevronDown, ChevronUp, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
-import { Chip } from "@/components/ui/actions/chip";
 import { Input } from "@/components/ui/forms/input";
-import type { HanziHomeVocabItem, LearningStatus } from "@/features/hanzihome/types";
-import { learningStatusSchema } from "@/features/hanzihome/schemas/learning-state.schema";
+import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 import { getVocabItemKey } from "@/features/hanzihome/utils/vocab-item";
 import {
  HanziText,
@@ -29,19 +19,13 @@ import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
 
-const VocabStatusFilterSchema = z.union([z.literal("all"), learningStatusSchema]);
-type VocabStatusFilter = z.infer<typeof VocabStatusFilterSchema>;
-
 type VocabListProps = {
  words: HanziHomeVocabItem[];
  selectedWordId: z.infer<z.ZodNullable<z.ZodString>>;
- progress: Record<string, { status: LearningStatus }>;
  bookmarkedIds: string[];
  searchValue: string;
- statusFilter: VocabStatusFilter;
  compact?: boolean;
  onSearchChange: (value: string) => void;
- onStatusFilterChange: (value: VocabStatusFilter) => void;
  onSelectWord: (wordId: string) => void;
 };
 
@@ -64,13 +48,10 @@ function clampValue(value: number, min: number, max: number) {
 export function VocabList({
  words,
  selectedWordId,
- progress,
  bookmarkedIds,
  searchValue,
- statusFilter,
  compact = false,
  onSearchChange,
- onStatusFilterChange,
  onSelectWord,
 }: VocabListProps) {
  const [isWordPickerOpen, setIsWordPickerOpen] = useState(!compact);
@@ -79,16 +60,6 @@ export function VocabList({
  const wordPickerListRef = useRef<HTMLDivElement>(null);
  const [wordPickerHeight, setWordPickerHeight] = useState(resizeBounds.minHeight);
  const [isWordPickerHeightOverridden, setIsWordPickerHeightOverridden] = useState(false);
- const statusItems: Array<{
-  value: VocabStatusFilter;
-  label: string;
-  icon: typeof Circle;
- }> = [
-  { value: VocabStatusFilterSchema.options[0].value, label: "Tất cả", icon: Circle },
-  { value: "learning", label: "Đang học", icon: Flame },
-  { value: "hard", label: "Còn khó", icon: Flame },
-  { value: "known", label: "Đã biết", icon: CheckCircle2 },
- ];
  const updateWordPickerHeight = (nextHeight: number) => {
   setIsWordPickerHeightOverridden(true);
   setWordPickerHeight(clampValue(nextHeight, resizeBounds.minHeight, resizeBounds.maxHeight));
@@ -150,24 +121,6 @@ export function VocabList({
      </div>
 
      <div className="flex flex-wrap items-center gap-1.5">
-      {statusItems.map((item) => {
-       const Icon = item.icon;
-       const active = statusFilter === item.value;
-
-       return (
-        <Chip
-         key={item.value}
-         type="button"
-         variant={active ? "accent" : "default"}
-         size="md"
-         pressed={active}
-         onClick={() => onStatusFilterChange(item.value)}
-        >
-         <Icon />
-         {item.label}
-        </Chip>
-       );
-      })}
       <Button
        type="button"
        variant="ghost"
@@ -224,7 +177,6 @@ export function VocabList({
        {words.map((word) => {
         const wordId = getVocabItemKey(word);
         const active = wordId === selectedWordId;
-        const status = progress[wordId]?.status || "new";
         const bookmarked = bookmarkedIds.includes(wordId);
 
         return (
@@ -233,13 +185,6 @@ export function VocabList({
           type="button"
           onClick={() => onSelectWord(wordId)}
           variant={active ? "active" : "outline"}
-          validation={
-           !active && status === "hard"
-            ? "warning"
-            : !active && status === "known"
-              ? "success"
-              : "none"
-          }
          >
           <HanziText as="span" size="card" leading="none">
            {word.hanzi}

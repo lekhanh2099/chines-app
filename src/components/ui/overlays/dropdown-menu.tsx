@@ -74,11 +74,15 @@ function DropdownMenuContent({
  loop = true,
  width,
  density,
+ container,
  ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content> &
- VariantProps<typeof dropdownMenuContentVariants>) {
+ VariantProps<typeof dropdownMenuContentVariants> & {
+  /** Portal target; pass the owning document's body inside a Picture-in-Picture window. */
+  container?: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>["container"];
+ }) {
  return (
-  <DropdownMenuPrimitive.Portal>
+  <DropdownMenuPrimitive.Portal container={container}>
    <DropdownMenuPrimitive.Content
     data-slot="dropdown-menu-content"
     sideOffset={sideOffset}

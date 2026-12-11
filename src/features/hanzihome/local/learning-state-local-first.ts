@@ -14,7 +14,6 @@ import {
 } from "@/features/hanzihome/utils/learning-state";
 
 import { mergeLearningStateAfterConflict } from "./learning-state-conflict-merge";
-import type { ReviewAttemptInput } from "./review-attempt-outbox";
 import {
  acknowledgeLearningStateSyncAtomic,
  captureLearningStateGeneration,
@@ -100,18 +99,11 @@ export async function saveLearningStateLocalFirst(
  ownerUserId: string,
  baseState: UserLearningState,
  state: UserLearningState,
- options?: {
-  reviewAttempt?: {
-   attemptId: string;
-   input: ReviewAttemptInput;
-  };
- },
 ): Promise<void> {
  await saveLearningStateAtomic({
   ownerUserId,
   baseState,
   nextState: state,
-  reviewAttempt: options?.reviewAttempt,
  });
 }
 

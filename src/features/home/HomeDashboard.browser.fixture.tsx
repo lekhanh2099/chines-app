@@ -14,7 +14,6 @@ import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
 import {
  defaultLessonTextDisplaySettings,
  emptyLearningState,
- nextProgress,
 } from "@/features/hanzihome/utils/learning-state";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { HanziTypographyPreferenceBridge } from "@/features/hanzihome/typography/HanziTypographyPreferenceBridge";
@@ -54,9 +53,9 @@ export const useSearchParams: typeof navigationSearchParams = () =>
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
 let fontCommits = 0;
-function LearningProgressProbe() {
+function LearningBookmarkProbe() {
  const { state } = useLearningState();
- return <output data-progress-count>{Object.keys(state.progress.vocab ?? {}).length}</output>;
+ return <output data-bookmark-count>{(state.bookmarks.vocab ?? []).length}</output>;
 }
 function Probe() {
  const dashboard = useHomeDashboard([]);
@@ -121,7 +120,7 @@ root.render(
     <>
      <Probe />
      <SearchProbe />
-     <LearningProgressProbe />
+     <LearningBookmarkProbe />
      <Profiler
       id="font-settings"
       onRender={() => {
@@ -179,17 +178,14 @@ const harness = {
    },
   );
  },
- updateProgress(id: string) {
+ addBookmark(id: string) {
   queryClient.setQueryData<UserLearningState>(
    hanzihomeQueryKeys.learningState(ownerId),
    (current) => {
     const state = current ?? emptyLearningState;
     return {
      ...state,
-     progress: {
-      ...state.progress,
-      vocab: { ...state.progress.vocab, [id]: nextProgress("known") },
-     },
+     bookmarks: { ...state.bookmarks, vocab: [...(state.bookmarks.vocab ?? []), id] },
     };
    },
   );

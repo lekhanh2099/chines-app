@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
-import type { HanziHomeVocabItem, LearningStatus } from "@/features/hanzihome/types";
+import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 import { HanziStrokeWriter } from "@/features/hanzihome/components/HanziStrokeWriter";
 
 import { hasCultureContent, hasSectionInItem, hasWarningContent } from "./content-checks";
@@ -38,12 +38,10 @@ function isTypingTarget(element: Document["activeElement"]) {
 
 type VocabDetailPanelProps = {
  word: Nullable<HanziHomeVocabItem>;
- status: LearningStatus;
  bookmarked: boolean;
  onBookmark: () => void;
  lessonId?: string;
  compact?: boolean;
- onMarkStatus: (status: LearningStatus) => void;
 };
 
 export function VocabDetailPanel({

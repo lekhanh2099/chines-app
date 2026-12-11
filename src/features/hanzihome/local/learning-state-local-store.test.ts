@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
  emptyLearningState,
- nextProgress,
  defaultTextbookDisplaySettings,
 } from "@/features/hanzihome/utils/learning-state";
 import type { UserLearningState } from "@/features/hanzihome/types";
@@ -109,7 +108,7 @@ describe("learning-state-local-store atomic operations", () => {
    settings: { ...emptyLearningState.settings, lastLessonId: "lesson-atomic-1" },
   };
 
-  const { localRecord, pendingMutation, reviewMutation } = await saveLearningStateAtomic({
+  const { localRecord, pendingMutation } = await saveLearningStateAtomic({
    ownerUserId,
    baseState: emptyLearningState,
    nextState,
@@ -118,49 +117,12 @@ describe("learning-state-local-store atomic operations", () => {
   expect(localRecord.state.settings.lastLessonId).toBe("lesson-atomic-1");
   expect(pendingMutation.payload.settings.lastLessonId).toBe("lesson-atomic-1");
   expect(pendingMutation.status).toBe("pending");
-  expect(reviewMutation).toBeUndefined();
 
   // Verify both stores are populated
   const stateStore = getStoreMap("learning_state");
   const mutationStore = getStoreMap("pending_mutations");
   expect(stateStore.get(`learning_state:${ownerUserId}:current`)).toEqual(localRecord);
   expect(mutationStore.get(`learning_state:${ownerUserId}:pending`)).toEqual(pendingMutation);
- });
-
- it("commits local state, pending mutation, and review attempt mutation atomically when reviewAttempt is provided", async () => {
-  const nextState: UserLearningState = {
-   ...emptyLearningState,
-   progress: {
-    ...emptyLearningState.progress,
-    vocab: { "word-1": nextProgress("known") },
-   },
-  };
-  const attemptId = "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11";
-
-  const { localRecord, pendingMutation, reviewMutation } = await saveLearningStateAtomic({
-   ownerUserId,
-   baseState: emptyLearningState,
-   nextState,
-   reviewAttempt: {
-    attemptId,
-    input: {
-     itemType: "vocab",
-     itemId: "word-1",
-     label: "学习",
-     result: "known",
-    },
-   },
-  });
-
-  expect(reviewMutation).toBeDefined();
-  expect(reviewMutation?.attemptId).toBe(attemptId);
-  expect(reviewMutation?.payload.itemId).toBe("word-1");
-
-  const mutationStore = getStoreMap("pending_mutations");
-  expect(mutationStore.get(`review_attempt:${ownerUserId}:${attemptId}`)).toEqual(reviewMutation);
-  expect(mutationStore.get(`learning_state:${ownerUserId}:pending`)).toEqual(pendingMutation);
-  const stateStore = getStoreMap("learning_state");
-  expect(stateStore.get(`learning_state:${ownerUserId}:current`)).toEqual(localRecord);
  });
 
  it("acknowledges sync atomically only when mutation generation matches", async () => {

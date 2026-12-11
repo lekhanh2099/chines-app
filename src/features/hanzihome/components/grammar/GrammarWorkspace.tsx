@@ -69,7 +69,6 @@ export function GrammarWorkspace({ compact = false }: GrammarWorkspaceProps) {
   [effectiveSelectedPointId, grammarPoints, isAllView, isReadingView],
  );
 
- const progress = state.progress.grammar || {};
  const bookmarks = state.bookmarks.grammar || [];
 
  const relatedVocab = useMemo(() => {
@@ -92,7 +91,6 @@ export function GrammarWorkspace({ compact = false }: GrammarWorkspaceProps) {
     selectedPointId={
      isAllView || isReadingView ? effectiveSelectedPointId : selectedPoint?.id || null
     }
-    progress={progress}
     onSelectPoint={(pointId) => {
      actions.selectGrammarPoint(pointId);
     }}
@@ -108,11 +106,9 @@ export function GrammarWorkspace({ compact = false }: GrammarWorkspaceProps) {
  ) : (
   <GrammarPointReader
    point={selectedPoint}
-   status={selectedPoint ? progress[selectedPoint.id]?.status || "new" : "new"}
    bookmarked={selectedPoint ? bookmarks.includes(selectedPoint.id) : false}
    relatedVocab={relatedVocab}
    onBookmark={() => selectedPoint && runtime.bookmarkGrammar(selectedPoint.id)}
-   onMarkStatus={(status) => selectedPoint && runtime.markGrammar(selectedPoint.id, status)}
   />
  );
 

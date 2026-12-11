@@ -17,9 +17,7 @@ const learningStateOwnerHeader = "X-HanziHome-Owner-Id";
 
 type LearningStateRow = {
  settings: JsonFieldValue;
- progress: JsonFieldValue;
  bookmarks: JsonFieldValue;
- review_history: JsonFieldValue;
  updated_at: string | null;
 };
 
@@ -62,9 +60,7 @@ function rowToLearningState(row: LearningStateRow | null): UserLearningState {
 
  const parsed = userLearningStateSchema.safeParse({
   settings: row.settings,
-  progress: row.progress,
   bookmarks: row.bookmarks,
-  reviewHistory: row.review_history,
  });
 
  if (!parsed.success) throw new InvalidStoredLearningStateError();
@@ -101,7 +97,7 @@ export async function GET(request: Request) {
 
  const { data, error } = await supabase
   .from("user_learning_state")
-  .select("settings, progress, bookmarks, review_history, updated_at")
+  .select("settings, bookmarks, updated_at")
   .eq("user_id", user.id)
   .maybeSingle();
 
@@ -157,7 +153,7 @@ export async function PUT(request: Request) {
  const state = normalizeLearningState(parsed.data.state);
  const { data: current, error: currentError } = await supabase
   .from("user_learning_state")
-  .select("settings, progress, bookmarks, review_history, updated_at")
+  .select("settings, bookmarks, updated_at")
   .eq("user_id", user.id)
   .maybeSingle();
 
@@ -192,9 +188,7 @@ export async function PUT(request: Request) {
  const write = {
   user_id: user.id,
   settings: state.settings,
-  progress: state.progress,
   bookmarks: state.bookmarks,
-  review_history: state.reviewHistory,
   updated_at: updatedAt,
  };
  const writeResult =
@@ -202,7 +196,7 @@ export async function PUT(request: Request) {
    ? await supabase
       .from("user_learning_state")
       .insert(write)
-      .select("settings, progress, bookmarks, review_history, updated_at")
+      .select("settings, bookmarks, updated_at")
       .maybeSingle()
    : parsed.data.expectedUpdatedAt === null
      ? await supabase
@@ -210,14 +204,14 @@ export async function PUT(request: Request) {
         .update(write)
         .eq("user_id", user.id)
         .is("updated_at", null)
-        .select("settings, progress, bookmarks, review_history, updated_at")
+        .select("settings, bookmarks, updated_at")
         .maybeSingle()
      : await supabase
         .from("user_learning_state")
         .update(write)
         .eq("user_id", user.id)
         .eq("updated_at", parsed.data.expectedUpdatedAt)
-        .select("settings, progress, bookmarks, review_history, updated_at")
+        .select("settings, bookmarks, updated_at")
         .maybeSingle();
  const { data, error } = writeResult;
 
@@ -234,7 +228,7 @@ export async function PUT(request: Request) {
  if (data === null) {
   const { data: latest, error: latestError } = await supabase
    .from("user_learning_state")
-   .select("settings, progress, bookmarks, review_history, updated_at")
+   .select("settings, bookmarks, updated_at")
    .eq("user_id", user.id)
    .maybeSingle();
 

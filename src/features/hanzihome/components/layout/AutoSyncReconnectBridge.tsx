@@ -2,11 +2,8 @@
 
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
-import { syncPendingReviewAttempts } from "@/features/hanzihome/local/review-attempt-outbox";
 import { syncPendingPdfAnnotations } from "@/features/reading/pdf/pdf-annotation-outbox";
 import { syncPendingReaderAnnotations } from "@/features/reading/services/reading-annotation-api";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
@@ -14,7 +11,6 @@ import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
 export function AutoSyncReconnectBridge(): null {
  const queryClient = useQueryClient();
  const { userId, isResolved } = useClientSession();
- const t = useTranslations("Common");
 
  useEffect(() => {
   if (typeof window === "undefined" || !isResolved || !userId) return;
@@ -31,18 +27,6 @@ export function AutoSyncReconnectBridge(): null {
    timeoutId = setTimeout(async () => {
     try {
      if (active && navigator.onLine) {
-      const result = await syncPendingReviewAttempts(userId);
-      if (!active) return;
-      if (result.syncedCount > 0) {
-       void queryClient.invalidateQueries({
-        queryKey: hanzihomeQueryKeys.learningState(userId),
-       });
-       void queryClient.invalidateQueries({
-        queryKey: hanzihomeQueryKeys.catalogRoot,
-       });
-       toast.success(t("syncStatus.reconnectSyncSuccess", { count: result.syncedCount }));
-      }
-
       const annotationResult = await syncPendingReaderAnnotations(userId);
       if (!active) return;
       if (annotationResult.syncedCount > 0) {
@@ -75,7 +59,7 @@ export function AutoSyncReconnectBridge(): null {
    }
    window.removeEventListener("online", handleOnline);
   };
- }, [isResolved, queryClient, t, userId]);
+ }, [isResolved, queryClient, userId]);
 
  return null;
 }

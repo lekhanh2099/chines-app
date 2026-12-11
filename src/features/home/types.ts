@@ -1,4 +1,4 @@
-import type { ReviewResult, UserLearningState } from "@/features/hanzihome/types";
+import type { UserLearningState } from "@/features/hanzihome/types";
 import type { NoteListItem } from "@/services/notes/notes.service";
 
 export type HomeLessonTarget = {
@@ -21,27 +21,12 @@ export type HomeCourseGroup = {
 export type HomeResumeBook = HomeCourseGroup["books"][number];
 
 type HomeLearningPulse = {
- trackedCount: number;
- reviewCount: number;
- knownCount: number;
- reviewedTodayCount: number;
  bookmarkedCount: number;
  readerCompletedCount: number;
  readerDocumentCount: number;
  overviewAvailable: boolean;
  overviewLoading: boolean;
  overviewUnavailable: boolean;
- reviewedTodayAvailable: boolean;
- reviewedTodayLoading: boolean;
- reviewedTodayUnavailable: boolean;
-};
-
-export type HomeRecentActivityItem = {
- key: string;
- label: string;
- kindLabel: string;
- result: ReviewResult;
- answeredAt: string;
 };
 
 export type HomeDashboardModel = {
@@ -50,12 +35,7 @@ export type HomeDashboardModel = {
  resumeBooks: HomeResumeBook[];
  catalogUnavailable: boolean;
  learningPulse: HomeLearningPulse;
- recentActivity: HomeRecentActivityItem[];
- recentActivityLoading: boolean;
- recentActivityUnavailable: boolean;
- retryRecentActivity: () => void;
  retryLearningOverview: () => void;
- retryReviewedToday: () => void;
  recentNotes: NoteListItem[];
  recentNotesLoading: boolean;
  recentNotesUnavailable: boolean;

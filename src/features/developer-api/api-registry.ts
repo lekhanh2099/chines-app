@@ -485,7 +485,7 @@ export const publicV1Endpoints = [
     responseStatus: 200,
     responseContentType: "application/json",
     responseBody:
-     '{\n  "state": {\n    "settings": { "lastLessonId": "LESSON_ID" },\n    "progress": { "vocab": {} },\n    "bookmarks": { "lessons": [] },\n    "reviewHistory": []\n  }\n}',
+     '{\n  "state": {\n    "settings": { "lastLessonId": "LESSON_ID" },\n    "bookmarks": { "lessons": [] }\n  }\n}',
    },
   ],
  }),
@@ -500,11 +500,11 @@ export const publicV1Endpoints = [
     method: "PUT",
     query: null,
     requestBody:
-     '{\n  "settings": { "lastLessonId": "LESSON_ID", "lastModule": "lessonText" },\n  "progress": { "vocab": {} },\n  "bookmarks": { "lessons": [] },\n  "reviewHistory": []\n}',
+     '{\n  "settings": { "lastLessonId": "LESSON_ID", "lastModule": "lessonText" },\n  "bookmarks": { "lessons": [] }\n}',
     responseStatus: 200,
     responseContentType: "application/json",
     responseBody:
-     '{\n  "state": { "settings": { "lastLessonId": "LESSON_ID", "lastModule": "lessonText" }, "progress": {}, "bookmarks": {}, "reviewHistory": [] }\n}',
+     '{\n  "state": { "settings": { "lastLessonId": "LESSON_ID", "lastModule": "lessonText" }, "bookmarks": {} }\n}',
    },
   ],
  }),

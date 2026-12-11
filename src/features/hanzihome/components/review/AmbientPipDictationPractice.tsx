@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Eye, EyeOff, Volume2 } from "lucide-react";
+import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { Input } from "@/components/ui/forms/input";
@@ -11,6 +12,7 @@ import {
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { formatDictationSpeed } from "@/features/dictation/dictation-workspace-utils";
 import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
+import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
 import { cn } from "@/lib/utils";
 import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession";
 
@@ -41,9 +43,16 @@ export function AmbientPipDictationPractice({
  } = session;
  const isComposingRef = useRef(false);
  const displayMeaning = getVocabDisplayMeaning(currentItem);
+ const isMeaningMode = !isSentenceDictation && dictationMode === "meaning-to-zh";
  const hasHintContent = Boolean(
-  currentItem.pinyin || currentItem.meaning.hanviet || displayMeaning,
+  currentItem.pinyin || currentItem.meaning.hanviet || (!isMeaningMode && displayMeaning),
  );
+
+ // A short window cannot show the prompt, the result and the input at once:
+ // after checking, bring the input back into view so Enter has a visible target.
+ useEffect(() => {
+  if (isChecked) scrollAppContentToElement(inputRef.current, { block: "nearest" });
+ }, [inputRef, isChecked]);
 
  const keepInputFocusOnMouseDown = (event: React.MouseEvent<HTMLButtonElement>) => {
   event.preventDefault();
@@ -78,6 +87,9 @@ export function AmbientPipDictationPractice({
 
  return (
   <div className="grid gap-2.5">
+   {/* Once checked, the result repeats the meaning, so the prompt steps aside to save height. */}
+   {isMeaningMode && !isChecked ? <MeaningPrompt session={session} /> : null}
+
    {/* Audio Play Trigger & Hint Area */}
    <div className="flex items-center justify-between gap-2">
     <div className="flex items-center gap-1.5">
@@ -88,14 +100,18 @@ export function AmbientPipDictationPractice({
       onMouseDown={keepInputFocusOnMouseDown}
       onClick={playCurrentAudio}
       title={
-       dictationMode === "vi-to-zh"
-        ? "Nghe nghĩa tiếng Việt (Ctrl+R)"
-        : "Nghe phát âm tiếng Trung (Ctrl+R)"
+       isMeaningMode
+        ? "Nghe phát âm đáp án (Ctrl+R)"
+        : dictationMode === "vi-to-zh"
+          ? "Nghe nghĩa tiếng Việt (Ctrl+R)"
+          : "Nghe phát âm tiếng Trung (Ctrl+R)"
       }
      >
       <Volume2 className={cn("size-3.5", dictationMode === "vi-to-zh" && "text-primary")} />
       <span>
-       {dictationMode === "vi-to-zh" ? (
+       {isMeaningMode ? (
+        <>Nghe đáp án</>
+       ) : dictationMode === "vi-to-zh" ? (
         <>
          Nghe tiếng Việt<span className="hidden sm:inline"> (Ctrl+R)</span>
         </>
@@ -107,7 +123,7 @@ export function AmbientPipDictationPractice({
       </span>
      </Button>
 
-     {!isSentenceDictation || displayMeaning ? (
+     {!isMeaningMode && (!isSentenceDictation || displayMeaning) ? (
       <Button
        type="button"
        variant="ghost"
@@ -148,7 +164,7 @@ export function AmbientPipDictationPractice({
    </div>
 
    {/* Hint Display (if toggled before checking) */}
-   {showHint && !isChecked && hasHintContent ? (
+   {showHint && !isChecked && hasHintContent && !isMeaningMode ? (
     <div className="max-h-24 overflow-y-auto rounded-lg border border-border-default/50 bg-bg-subtle p-2 text-center">
      <div className="flex flex-wrap items-center justify-center gap-2">
       {currentItem.pinyin ? (
@@ -200,9 +216,11 @@ export function AmbientPipDictationPractice({
        ? "Bấm Enter để qua phần tiếp theo hoặc gõ để sửa..."
        : isSentenceDictation
          ? "Gõ câu tiếng Trung rồi bấm Enter..."
-         : dictationMode === "vi-to-zh"
-           ? "Nghe nghĩa tiếng Việt, gõ chữ Hán..."
-           : "Gõ chữ Hán rồi bấm Enter..."
+         : isMeaningMode
+           ? "Nhìn nghĩa, gõ chữ Hán rồi bấm Enter..."
+           : dictationMode === "vi-to-zh"
+             ? "Nghe nghĩa tiếng Việt, gõ chữ Hán..."
+             : "Gõ chữ Hán rồi bấm Enter..."
      }
      aria-label={
       isSentenceDictation
@@ -221,11 +239,61 @@ export function AmbientPipDictationPractice({
     <StudyInstructionText variant="caption" tone="muted" className="hidden text-center sm:block">
      {isChecked
       ? "Enter để sang phần tiếp theo · Gõ tiếp để sửa lại · Esc để sửa"
-      : dictationMode === "vi-to-zh"
-        ? "Bấm Enter để kiểm tra · Ctrl+R nghe tiếng Việt"
-        : "Bấm Enter để kiểm tra · Ctrl+R để nghe lại"}
+      : isMeaningMode
+        ? "Bấm Enter để kiểm tra · Gợi ý hiện pinyin + Hán Việt"
+        : dictationMode === "vi-to-zh"
+          ? "Bấm Enter để kiểm tra · Ctrl+R nghe tiếng Việt"
+          : "Bấm Enter để kiểm tra · Ctrl+R để nghe lại"}
     </StudyInstructionText>
    </form>
+  </div>
+ );
+}
+
+/** Meaning-mode prompt: part-of-speech pills, the meaning, and the pinyin + Hán Việt hint. */
+function MeaningPrompt({ session }: { session: AmbientPipDictationSession }) {
+ const { currentItem, showHint, isChecked } = session;
+ const displayMeaning = getVocabDisplayMeaning(currentItem);
+ const posTags = parsePartOfSpeech(currentItem.pos.raw_cn, currentItem.pos.raw_vi);
+ const showReading = showHint && !isChecked;
+ return (
+  <div className="grid justify-items-center gap-1 rounded-xl border border-border-default/60 bg-bg-subtle px-3 py-2 text-center">
+   {posTags.length > 0 ? (
+    <div className="flex flex-wrap justify-center gap-1.5">
+     {posTags.map((tag) => (
+      <Badge key={tag.key} variant={tag.tone.badge} size="sm" casing="natural">
+       {tag.cn ? <span lang="zh-Hans">{tag.cn}</span> : null}
+       <span>{tag.vi}</span>
+      </Badge>
+     ))}
+    </div>
+   ) : null}
+   <StudyInstructionText
+    as="p"
+    variant="sectionTitle"
+    tone="default"
+    weight="black"
+    wrapping="breakWords"
+   >
+    {displayMeaning || "(Chưa có nghĩa)"}
+   </StudyInstructionText>
+   {showReading && (currentItem.pinyin || currentItem.meaning.hanviet) ? (
+    <div className="flex flex-wrap items-center justify-center gap-1.5">
+     {currentItem.pinyin ? (
+      <StudyInstructionText tone="accent" weight="bold">
+       {currentItem.pinyin}
+      </StudyInstructionText>
+     ) : null}
+     {currentItem.pinyin && currentItem.meaning.hanviet ? (
+      <StudyInstructionText tone="muted">·</StudyInstructionText>
+     ) : null}
+     {currentItem.meaning.hanviet ? (
+      <StudyInstructionText tone="purple" weight="bold" tracking="subtle" transform="uppercase">
+       {currentItem.meaning.hanviet}
+      </StudyInstructionText>
+     ) : null}
+    </div>
+   ) : null}
   </div>
  );
 }

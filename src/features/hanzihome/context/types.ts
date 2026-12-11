@@ -4,8 +4,6 @@ import type { JsonFieldValue } from "@/types/json";
 import type {
  HanziHomeLesson,
  HanziHomeModule,
- LearningStatus,
- ReviewResult,
  UserLearningState,
 } from "@/features/hanzihome/types";
 
@@ -38,8 +36,6 @@ export type LearningSyncUiState = {
  retry: () => Promise<JsonFieldValue>;
 };
 
-export type ReviewItem = Pick<UserLearningState["reviewHistory"][number], "type" | "id" | "label">;
-
 export type HanziHomeFeatureRuntime = {
  readOnly: boolean;
  originalLesson: HanziHomeLesson;
@@ -50,8 +46,5 @@ export type HanziHomeFeatureRuntime = {
  selectModule: (module: StudyModule) => void;
  updateLearningSettings: (settings: Partial<UserLearningState["settings"]>) => void;
  bookmarkVocab: (id: string) => void;
- markVocab: (id: string, status: LearningStatus) => void;
  bookmarkGrammar: (id: string) => void;
- markGrammar: (id: string, status: LearningStatus) => void;
- answerReview: (item: ReviewItem, result: ReviewResult) => void;
 };

@@ -2,7 +2,7 @@
 
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { Typography } from "@/components/ui/display/typography";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
@@ -12,12 +12,12 @@ import {
  useVocabReviewSession,
  type ReviewDeckMode,
 } from "@/features/hanzihome/hooks/useVocabReviewSession";
-import type { HanziHomeLesson, ReviewResult, UserLearningState } from "@/features/hanzihome/types";
+import type { HanziHomeLesson, UserLearningState } from "@/features/hanzihome/types";
 import { FlashcardDetailDialog } from "./FlashcardDetailDialog";
 import { ReviewHeader } from "./ReviewHeader";
 import { StudyReviewCard } from "./StudyReviewCard";
 import { deckModeOptions } from "./reviewDeckModes";
-import type { ReviewAnswerHandler, ReviewBookmarkHandler } from "./types";
+import type { ReviewBookmarkHandler } from "./types";
 
 type VocabReviewPanelProps = {
  lesson: HanziHomeLesson;
@@ -26,7 +26,6 @@ type VocabReviewPanelProps = {
  availableModes?: ReviewDeckMode[];
  title?: string;
  description?: string;
- onAnswer: ReviewAnswerHandler;
  onToggleBookmark?: ReviewBookmarkHandler;
 };
 
@@ -37,7 +36,6 @@ export function VocabReviewPanel({
  availableModes,
  title = "Ôn tập chủ động",
  description,
- onAnswer,
  onToggleBookmark,
 }: VocabReviewPanelProps) {
  const modes = deckModeOptions.filter(
@@ -53,35 +51,22 @@ export function VocabReviewPanel({
  const session = useVocabReviewSession({
   vocab: lesson.vocab,
   grammar: lesson.grammar,
-  vocabProgress: learningState.progress.vocab || {},
-  grammarProgress: learningState.progress.grammar || {},
   mode,
  });
 
  const item = session.currentItem;
- const { answer, reveal } = session;
+ const { reveal } = session;
 
  const writingCharacterCount =
   item?.type === "vocab" && session.state.revealed
    ? Array.from(item.source.hanzi).filter((char) => /\p{Script=Han}/u.test(char)).length
    : 0;
 
- const handleAnswer = useCallback(
-  (result: ReviewResult) => {
-   if (!item) return;
-
-   onAnswer({ type: item.type, id: item.id, label: item.prompt }, result);
-   answer(result);
-  },
-  [answer, item, onAnswer],
- );
-
  const flashcardControls = useFlashcardControls({
   disabled: !item || session.state.completed || detailOpen,
   canOpenDetail: Boolean(item && session.state.revealed),
   writingCharacterCount,
   onReveal: reveal,
-  onAnswer: handleAnswer,
   onPrevious: session.previous,
   onNext: session.next,
   onOpenDetail: () => setDetailOpen(true),
@@ -204,7 +189,6 @@ export function VocabReviewPanel({
      onOpenChange={setDetailOpen}
      learningState={learningState}
      lesson={lesson}
-     onAnswer={(reviewItem, result) => onAnswer({ ...reviewItem, label: item.prompt }, result)}
      onToggleBookmark={onToggleBookmark}
     />
 
@@ -217,14 +201,10 @@ export function VocabReviewPanel({
      >
       Trước
      </Button>
-     <Button variant="outline" onClick={() => handleAnswer("again")}>
-      Học lại
+     <Button type="button" variant="outline" onClick={reveal}>
+      {session.state.revealed ? "Úp thẻ" : "Lật thẻ"}
      </Button>
-     <Button variant="outline" onClick={() => handleAnswer("hard")}>
-      Còn khó
-     </Button>
-     <Button onClick={() => handleAnswer("known")}>Đã biết</Button>
-     <Button type="button" variant="outline" onClick={session.next}>
+     <Button type="button" onClick={session.next}>
       Tiếp
      </Button>
     </div>

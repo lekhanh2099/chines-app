@@ -109,7 +109,7 @@ export function useAmbientPipDictationSpeech({
 }: AmbientPipDictationSession) {
  // Speak audio on word load
  useEffect(() => {
-  if (isAutoSpeak && currentItem && !isCompleted) {
+  if (isAutoSpeak && currentItem && !isCompleted && dictationMode !== "meaning-to-zh") {
    if (dictationMode === "vi-to-zh") {
     const viMeaning = getVocabDisplayMeaning(currentItem);
     if (viMeaning) {

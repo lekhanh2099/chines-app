@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { ContinueLearningPanel } from "@/features/home/components/ContinueLearningPanel";
-import { RecentLearningActivityPanel } from "@/features/home/components/RecentLearningActivityPanel";
 import { RecentNotesPanel } from "@/features/home/components/RecentNotesPanel";
 import { TodayFocusWidget } from "@/features/home/components/TodayFocusWidget";
 import { buildHomeResumeBooks } from "@/features/home/home-dashboard.utils";
@@ -214,25 +213,10 @@ describe("Home messages", () => {
        },
       ]}
      />
-     <RecentLearningActivityPanel
-      loading={false}
-      unavailable={false}
-      onRetry={() => {}}
-      items={[
-       {
-        key: "00000000-0000-4000-8000-000000000002",
-        label: "坚持",
-        kindLabel: "Vocabulary",
-        result: "known",
-        answeredAt: "2026-08-25T10:00:00.000Z",
-       },
-      ]}
-     />
     </NextIntlClientProvider>,
    );
 
    expect(markup).toContain("Study note");
-   expect(markup).toContain("坚持");
    expect(consoleError).not.toHaveBeenCalled();
    consoleError.mockRestore();
   },

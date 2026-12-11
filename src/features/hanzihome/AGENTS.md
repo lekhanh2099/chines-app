@@ -74,8 +74,9 @@ copies or weaken the active lesson/word/pinyin uniqueness invariant.
 Learning records have separate product meanings and MUST NOT be mirrored or
 silently synchronized:
 
-- `user_learning_state.progress` owns course mastery for lesson-scoped vocab
-  and grammar nodes;
+- the app keeps no per-item study status (learning/hard/known); the legacy
+  `user_learning_state.progress` and `review_history` columns are no longer
+  read or written and stay only as preserved historical data;
 - `hanzihome_words` owns the canonical identity of a written form and reading;
   each `hanzihome_vocab_items` row keeps the meaning of its own lesson;
 - `hanzihome_practice_attempts` is immutable attempt evidence, not current

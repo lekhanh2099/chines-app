@@ -52,11 +52,15 @@ function TooltipContent({
  sideOffset = 8,
  variant,
  size,
+ container,
  ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Content> &
- VariantProps<typeof tooltipContentVariants>) {
+ VariantProps<typeof tooltipContentVariants> & {
+  /** Portal target; pass the owning document's body inside a Picture-in-Picture window. */
+  container?: React.ComponentProps<typeof TooltipPrimitive.Portal>["container"];
+ }) {
  return (
-  <TooltipPrimitive.Portal>
+  <TooltipPrimitive.Portal container={container}>
    <TooltipPrimitive.Content
     data-slot="tooltip-content"
     sideOffset={sideOffset}

@@ -38,8 +38,6 @@ export function createHanziHomeFeatureActions(store: HanziHomeFeatureStore) {
    store.setState((state) => ({ ...state, vocabSelectedWordId })),
   setVocabSearchValue: (vocabSearchValue: string) =>
    store.setState((state) => ({ ...state, vocabSearchValue })),
-  setVocabStatusFilter: (vocabStatusFilter: HanziHomeFeatureState["vocabStatusFilter"]) =>
-   store.setState((state) => ({ ...state, vocabStatusFilter })),
   selectGrammarPoint: (grammarSelectedPointId: HanziHomeFeatureState["grammarSelectedPointId"]) =>
    store.setState((state) => ({ ...state, grammarSelectedPointId })),
   setGrammarSidebarOpen: (grammarSidebarOpen: boolean) =>

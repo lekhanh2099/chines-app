@@ -7,19 +7,13 @@ import {
  customVocabItemSchema,
  hanziReaderFontSchema,
  hanziReaderSizeSchema,
- learningStatusSchema,
  moduleSchema,
- progressItemSchema,
- reviewResultSchema,
  userLearningStateSchema,
 } from "@/features/hanzihome/schemas/learning-state.schema";
 
 export type CustomVocabItem = z.infer<typeof customVocabItemSchema>;
 
 export type HanziHomeModule = z.infer<typeof moduleSchema>;
-
-export type LearningStatus = z.infer<typeof learningStatusSchema>;
-export type ReviewResult = z.infer<typeof reviewResultSchema>;
 
 type HanziHomeCourseType = string;
 
@@ -240,7 +234,6 @@ export type HanziHomeCatalogData = {
  meta: HanziHomeMeta;
 };
 
-export type LearningProgressItem = z.infer<typeof progressItemSchema>;
 export type HanziReaderFont = z.infer<typeof hanziReaderFontSchema>;
 export type HanziReaderSize = z.infer<typeof hanziReaderSizeSchema>;
 export type UserLearningState = z.infer<typeof userLearningStateSchema>;

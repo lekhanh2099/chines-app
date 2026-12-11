@@ -5,7 +5,6 @@ import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { PageHeader } from "@/components/ui/layout/page-header";
 import { UnifiedVocabStudyHub } from "@/features/hanzihome/components/review/UnifiedVocabStudyHub";
 import { ContinueLearningPanel } from "@/features/home/components/ContinueLearningPanel";
-import { RecentLearningActivityPanel } from "@/features/home/components/RecentLearningActivityPanel";
 import { RecentNotesPanel } from "@/features/home/components/RecentNotesPanel";
 import { useHomeDashboard } from "@/features/home/hooks/useHomeDashboard";
 import { useTranslations } from "next-intl";
@@ -14,7 +13,7 @@ import type { TextbookBookSummary } from "@/features/hanzihome/static-json/textb
 
 /**
  * Home reads top-down as one hierarchy: what I am studying (most recent book,
- * then the other books in recency order) and recent learning activity on the
+ * then the other books in recency order) on the
  * left; the PiP study hub and recently updated notes on the right. Below `xl`
  * everything stacks with the current-study surfaces first.
  */
@@ -37,7 +36,7 @@ export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] 
 
     {/*
       xl: two independent columns so the right column holds both the PiP study hub and recent
-      notes without leaving a void beside "Học tiếp" and recent activity. Below xl the side
+      notes beside "Học tiếp". Below xl the side
       column dissolves into the flow via `contents`, and `order` keeps the vertical hierarchy.
     */}
     <div className="flex min-w-0 flex-col gap-3 sm:gap-4 xl:grid xl:grid-cols-[minmax(0,1.4fr)_minmax(22rem,1fr)] xl:items-start">
@@ -55,7 +54,7 @@ export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] 
       <div className="order-2 min-w-0">
        <UnifiedVocabStudyHub />
       </div>
-      <div className="order-4 min-w-0">
+      <div className="order-3 min-w-0">
        <RecentNotesPanel
         notes={dashboard.recentNotes}
         loading={dashboard.recentNotesLoading}
@@ -63,14 +62,6 @@ export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] 
         onRetry={dashboard.retryRecentNotes}
        />
       </div>
-     </div>
-     <div className="order-3 min-w-0 xl:col-start-1 xl:row-start-2">
-      <RecentLearningActivityPanel
-       items={dashboard.recentActivity}
-       loading={dashboard.recentActivityLoading}
-       unavailable={dashboard.recentActivityUnavailable}
-       onRetry={dashboard.retryRecentActivity}
-      />
      </div>
     </div>
    </div>

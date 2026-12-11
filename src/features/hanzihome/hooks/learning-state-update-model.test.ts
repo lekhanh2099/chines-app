@@ -13,44 +13,12 @@ import {
  applyCustomVocabRemove,
  applyCustomVocabToggleByHanzi,
  applyCustomVocabUpdate,
- applyGrammarProgress,
- applyReviewProgress,
  applySettingsUpdate,
- applyVocabProgress,
- reviewAttemptInput,
- reviewResultToLearningStatus,
 } from "./learning-state-update-model";
 
 const base = normalizeLearningState(emptyLearningState);
 
 describe("learning state update model", () => {
- it("maps review results to learning statuses and attempt input", () => {
-  expect(reviewResultToLearningStatus("known")).toBe("known");
-  expect(reviewResultToLearningStatus("hard")).toBe("hard");
-  expect(reviewResultToLearningStatus("again")).toBe("learning");
-  expect(reviewAttemptInput({ type: "vocab", id: "v1", label: "你好" }, "known")).toEqual({
-   itemType: "vocab",
-   itemId: "v1",
-   label: "你好",
-   result: "known",
-  });
- });
-
- it("records review progress in the vocab or grammar scope", () => {
-  const vocab = applyReviewProgress(base, { type: "vocab", id: "v1", label: "" }, "known");
-  expect(vocab.progress.vocab?.v1?.status).toBe("known");
-  expect(vocab.progress.grammar).toEqual(base.progress.grammar);
-
-  const grammar = applyReviewProgress(base, { type: "grammar", id: "g1", label: "" }, "hard");
-  expect(grammar.progress.grammar?.g1?.status).toBe("hard");
-  expect(grammar.progress.vocab).toEqual(base.progress.vocab);
- });
-
- it("updates vocab and grammar progress independently", () => {
-  expect(applyVocabProgress(base, "v2", "learning").progress.vocab?.v2?.level).toBe(1);
-  expect(applyGrammarProgress(base, "g2", "known").progress.grammar?.g2?.level).toBe(3);
- });
-
  it("merges nested per-book settings without replacing siblings", () => {
   const first = applySettingsUpdate(base, {
    bookResume: { a: { lessonId: "lesson-1", module: "text" } },

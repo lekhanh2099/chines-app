@@ -1,8 +1,5 @@
 import type { ReviewItem as ReviewSessionItem } from "@/features/hanzihome/hooks/useVocabReviewSession";
-import type { ReviewItem } from "@/features/hanzihome/context/types";
-import type { HanziHomeLesson, ReviewResult, UserLearningState } from "@/features/hanzihome/types";
-
-export type ReviewAnswerHandler = (item: ReviewItem, result: ReviewResult) => void;
+import type { HanziHomeLesson, UserLearningState } from "@/features/hanzihome/types";
 
 export type ReviewBookmarkHandler = (
  scope: keyof UserLearningState["bookmarks"],
@@ -15,6 +12,5 @@ export type FlashcardDetailDialogProps = {
  onOpenChange: (open: boolean) => void;
  learningState: UserLearningState;
  lesson: HanziHomeLesson;
- onAnswer: ReviewAnswerHandler;
  onToggleBookmark?: ReviewBookmarkHandler;
 };

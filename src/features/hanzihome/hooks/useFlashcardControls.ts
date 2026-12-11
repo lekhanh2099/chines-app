@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-import type { ReviewResult } from "@/features/hanzihome/types";
 import { z } from "zod";
 
 type UseFlashcardControlsInput = {
@@ -10,7 +9,6 @@ type UseFlashcardControlsInput = {
  canOpenDetail?: boolean;
  writingCharacterCount?: number;
  onReveal: () => void;
- onAnswer: (result: ReviewResult) => void;
  onPrevious?: () => void;
  onNext?: () => void;
  onOpenDetail?: () => void;
@@ -39,7 +37,6 @@ export function useFlashcardControls({
  canOpenDetail,
  writingCharacterCount = 0,
  onReveal,
- onAnswer,
  onPrevious,
  onNext,
  onOpenDetail,
@@ -96,12 +93,6 @@ export function useFlashcardControls({
     return;
    }
 
-   if (event.key === "ArrowDown") {
-    event.preventDefault();
-    onAnswer("hard");
-    return;
-   }
-
    if (event.key === "ArrowRight") {
     event.preventDefault();
     onNext?.();
@@ -114,7 +105,6 @@ export function useFlashcardControls({
  }, [
   canOpenDetail,
   disabled,
-  onAnswer,
   onNext,
   onOpenDetail,
   onPrevious,
@@ -153,11 +143,6 @@ export function useFlashcardControls({
    if (absX > absY) {
     if (deltaX > 0) onPrevious?.();
     else onNext?.();
-    return;
-   }
-
-   if (deltaY < 0) {
-    onAnswer("hard");
    }
   },
  };

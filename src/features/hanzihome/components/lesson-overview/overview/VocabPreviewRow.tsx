@@ -1,17 +1,18 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { BookmarkPlus, Check } from "lucide-react";
+import { Bookmark, BookmarkCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
-import { Badge } from "@/components/ui/display/badge";
 import { Card } from "@/components/ui/layout/card";
 import {
  HanziText,
  PinyinText,
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import { PartOfSpeechLabel } from "@/features/hanzihome/components/vocab/PartOfSpeechLabel";
+import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { CharacterNoteHint } from "@/features/hanzihome/radical-characters/CharacterNoteHint";
@@ -26,6 +27,7 @@ export function VocabPreviewRow({
  rawMeaning,
  rawHanviet,
  header,
+ footerAction,
  children,
 }: {
  hanzi: string;
@@ -36,6 +38,8 @@ export function VocabPreviewRow({
  rawMeaning?: string;
  rawHanviet?: string;
  header?: ReactNode;
+ /** A compact control at the end of the part-of-speech row, such as the example popover. */
+ footerAction?: ReactNode;
  children?: ReactNode;
 }) {
  const t = useTranslations("Vocab.cards");
@@ -43,24 +47,26 @@ export function VocabPreviewRow({
  const customVocabList = learning.state.settings.customVocab ?? [];
  const isSavedToVault = customVocabList.some((word) => word.hanzi.trim() === hanzi.trim());
 
+ const posTags = parsePartOfSpeech(category);
+
  return (
-  <Card variant="vocabulary" padding="sm" className="grid min-w-0 content-start gap-1.5">
+  <Card variant="vocabulary" padding="sm" className="flex min-w-0 flex-col gap-1">
    <div className="flex min-w-0 items-start justify-between gap-2">
-    <div className="min-w-0 flex-1">
+    <div data-vocab-tile className="grid min-w-0 content-start gap-0.5">
      {header ?? (
-      <div className="flex min-w-0 flex-wrap items-center gap-2">
-       <HanziText as="span" size="card" weight="black" leading="none">
-        <ContextualHanzi text={hanzi} pinyin={pinyin} pinyinVisible={Boolean(pinyin)} />
-       </HanziText>
+      <>
        {pinyin ? (
-        <PinyinText as="span" tone="accent" weight="bold" clamp="one">
+        <PinyinText as="span" tone="muted" scale="fine">
          {pinyin}
         </PinyinText>
        ) : null}
-      </div>
+       <HanziText as="span" size="card" weight="black" leading="none" wrapping="breakWords">
+        <ContextualHanzi text={hanzi} pinyin={pinyin} pinyinVisible={false} />
+       </HanziText>
+      </>
      )}
     </div>
-    <div className="flex h-11 shrink-0 items-center gap-1">
+    <div className="flex shrink-0 items-center">
      <WordOccurrencesHint hanzi={hanzi} />
      <CharacterNoteHint text={hanzi} />
      <Button
@@ -81,37 +87,40 @@ export function VocabPreviewRow({
        isSavedToVault ? t("removeFromVaultAria", { hanzi }) : t("saveToVaultAria", { hanzi })
       }
      >
-      {isSavedToVault ? <Check className="size-3.5" /> : <BookmarkPlus className="size-3.5" />}
-      <span className="hidden sm:inline">
-       {isSavedToVault ? t("savedInVault") : t("saveToVault")}
-      </span>
+      {isSavedToVault ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
      </Button>
     </div>
-   </div>
-   <div className="flex min-w-0 flex-wrap items-center gap-2">
-    {hanviet && (
-     <StudyInstructionText
-      variant="bodySmall"
-      tone="purple"
-      weight="medium"
-      wrapping="preWrap"
-      tracking="wide"
-      transform="uppercase"
-     >
-      {hanviet}
-     </StudyInstructionText>
-    )}
-    {category && (
-     <Badge size="sm" casing="natural">
-      {category}
-     </Badge>
-    )}
    </div>
    {meaning && (
     <StudyInstructionText variant="body" tone="default" weight="medium" wrapping="preWrap">
      {meaning}
     </StudyInstructionText>
    )}
+   {posTags.length > 0 || hanviet || footerAction ? (
+    <div className="mt-auto flex min-w-0 items-center justify-between gap-2 pt-1">
+     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+      <PartOfSpeechLabel tags={posTags} />
+      {hanviet ? (
+       <>
+        {posTags.length > 0 ? (
+         <span aria-hidden="true" className="h-3.5 w-px bg-border-default" />
+        ) : null}
+        <StudyInstructionText
+         variant="caption"
+         tone="muted"
+         weight="semibold"
+         wrapping="preWrap"
+         tracking="subtle"
+         transform="uppercase"
+        >
+         {hanviet}
+        </StudyInstructionText>
+       </>
+      ) : null}
+     </div>
+     {footerAction}
+    </div>
+   ) : null}
    {children}
   </Card>
  );

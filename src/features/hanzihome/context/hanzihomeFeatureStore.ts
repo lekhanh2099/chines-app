@@ -2,7 +2,6 @@
 
 import { createStore } from "@tanstack/react-store";
 
-import type { LearningStatus } from "@/features/hanzihome/types";
 import type { DraggedModule, LessonViewMode, PaneId, PaneLayout } from "./types";
 import { readWorkspacePreferences } from "./workspaceLayout";
 
@@ -15,7 +14,6 @@ export type HanziHomeFeatureState = {
  splitPaneSize: number;
  vocabSelectedWordId: string | null;
  vocabSearchValue: string;
- vocabStatusFilter: LearningStatus | "all";
  grammarSelectedPointId: string | null;
  grammarSidebarOpen: boolean;
  lessonTextSelectedSectionId: string;
@@ -43,7 +41,6 @@ export function createHanziHomeFeatureStore(
   splitPaneSize: preferences.splitPaneSize,
   vocabSelectedWordId: initialSelections.vocabSelectedWordId ?? null,
   vocabSearchValue: "",
-  vocabStatusFilter: "all",
   grammarSelectedPointId: initialSelections.grammarSelectedPointId ?? null,
   grammarSidebarOpen: true,
   lessonTextSelectedSectionId:

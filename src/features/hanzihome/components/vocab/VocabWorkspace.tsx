@@ -27,23 +27,14 @@ export function VocabWorkspace({ compact = false }: VocabWorkspaceProps) {
   (featureState) => featureState.vocabSelectedWordId,
  );
  const searchValue = useHanziHomeFeatureSelector((featureState) => featureState.vocabSearchValue);
- const statusFilter = useHanziHomeFeatureSelector((featureState) => featureState.vocabStatusFilter);
 
  const bookmarks = state.bookmarks.vocab || [];
- const progress = useMemo(() => state.progress.vocab || {}, [state.progress.vocab]);
 
  const visibleWords = useMemo(() => {
   const keyword = searchValue.trim().toLowerCase();
 
-  return words.filter((word) => {
-   const wordId = getVocabItemKey(word);
-   const status = progress[wordId]?.status || "new";
-   const matchesStatus = statusFilter === "all" || status === statusFilter;
-   const haystack = getVocabSearchText(word);
-
-   return matchesStatus && (!keyword || haystack.includes(keyword));
-  });
- }, [progress, searchValue, statusFilter, words]);
+  return words.filter((word) => !keyword || getVocabSearchText(word).includes(keyword));
+ }, [searchValue, words]);
 
  const selectedWord = useMemo(
   () =>
@@ -117,27 +108,20 @@ export function VocabWorkspace({ compact = false }: VocabWorkspaceProps) {
    <VocabList
     words={visibleWords}
     selectedWordId={selectedWord ? getVocabItemKey(selectedWord) : null}
-    progress={progress}
     bookmarkedIds={bookmarks}
     searchValue={searchValue}
-    statusFilter={statusFilter}
     compact={compact}
     onSearchChange={actions.setVocabSearchValue}
-    onStatusFilterChange={actions.setVocabStatusFilter}
     onSelectWord={actions.selectVocabWord}
    />
 
    <VocabDetailPanel
     word={selectedWord}
-    status={selectedWord ? progress[getVocabItemKey(selectedWord)]?.status || "new" : "new"}
     bookmarked={selectedWord ? bookmarks.includes(getVocabItemKey(selectedWord)) : false}
     lessonId={lesson.id}
     compact={compact}
     onBookmark={() => {
      if (selectedWord) runtime.bookmarkVocab(getVocabItemKey(selectedWord));
-    }}
-    onMarkStatus={(status) => {
-     if (selectedWord) runtime.markVocab(getVocabItemKey(selectedWord), status);
     }}
    />
   </div>

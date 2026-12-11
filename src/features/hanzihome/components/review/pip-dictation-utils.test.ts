@@ -17,6 +17,7 @@ describe("pip dictation helpers", () => {
  it("prefers the explicit initial mode", () => {
   expect(initialPipDictationMode("vi-to-zh")).toBe("vi-to-zh");
   expect(initialPipDictationMode("zh-to-zh")).toBe("zh-to-zh");
+  expect(initialPipDictationMode("meaning-to-zh")).toBe("meaning-to-zh");
  });
 
  it("cycles speech rate 1.0 → 1.2 → 0.8 → 1.0", () => {
