@@ -1,5 +1,6 @@
 "use client";
 
+import { claimAudioFocus } from "@/lib/audio/audio-focus";
 import { useCallback } from "react";
 
 import { DEFAULT_MANDARIN_VOICE } from "./tts-contract";
@@ -71,6 +72,7 @@ export function useTTSSpeechCommands({
     return;
    }
 
+   claimAudioFocus(stop);
    playbackRunRef.current += 1;
    cancelPreparation();
    const runId = playbackRunRef.current;
@@ -124,6 +126,7 @@ export function useTTSSpeechCommands({
    settleLifecycle,
    settlePlayback,
    settledCallbackRef,
+   stop,
   ],
  );
 
@@ -133,6 +136,7 @@ export function useTTSSpeechCommands({
    const preparation = preparedAudioRef.current;
    preparedAudioRef.current = null;
    stop();
+   claimAudioFocus(stop);
    const runId = playbackRunRef.current;
    const normalizedText = text.trim();
    if (!normalizedText) {
@@ -212,6 +216,7 @@ export function useTTSSpeechCommands({
     return;
    }
 
+   claimAudioFocus(stop);
    playbackRunRef.current += 1;
    cancelPreparation();
    const runId = playbackRunRef.current;

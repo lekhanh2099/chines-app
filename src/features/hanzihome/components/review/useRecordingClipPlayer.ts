@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 
+import { claimAudioFocus, releaseAudioFocus } from "@/lib/audio/audio-focus";
 import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
 
 /** Plays one span of a textbook recording and stops at its end. */
@@ -26,6 +27,7 @@ export function useRecordingClipPlayer() {
 
  const playClip = useCallback(
   (clip: DictationAudioClip, rate: number) => {
+   claimAudioFocus(stopClip);
    const element = getElement();
    clipEndRef.current = clip.endSec;
    const start = () => {
@@ -41,15 +43,16 @@ export function useRecordingClipPlayer() {
    element.addEventListener("loadedmetadata", start, { once: true });
    element.load();
   },
-  [getElement],
+  [getElement, stopClip],
  );
 
  useEffect(
   () => () => {
+   releaseAudioFocus(stopClip);
    audioRef.current?.pause();
    audioRef.current = null;
   },
-  [],
+  [stopClip],
  );
 
  return { playClip, stopClip };
