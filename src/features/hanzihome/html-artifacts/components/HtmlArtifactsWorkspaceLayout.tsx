@@ -7,7 +7,11 @@ import {
  ResizablePanel,
  ResizablePanelGroup,
 } from "@/components/ui/layout/resizable";
-import { MobilePaneTabs, type MobilePane } from "./HtmlArtifactInspectorPane";
+import { ArrowLeft } from "lucide-react";
+
+import { Button } from "@/components/ui/actions/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/overlays/dialog";
+import type { MobilePane } from "./HtmlArtifactInspectorPane";
 
 const desktopLayout = {
  "html-artifacts-preview": 72,
@@ -17,27 +21,51 @@ const htmlArtifactsInspectorCollapsedSize = "3.25rem";
 
 type InspectorPanelProps = ComponentProps<typeof ResizablePanel>;
 
+/**
+ * Narrow screens: the open file fills the screen, the file list rises as a sheet from
+ * its title, and editing a file's details takes the whole screen with a way back.
+ */
 export function HtmlArtifactsMobileShell({
  activePane,
  editPane,
  filesPane,
+ isFilesOpen,
  previewPane,
+ onFilesOpenChange,
  onPaneChange,
 }: {
  activePane: MobilePane;
  editPane: ReactNode;
  filesPane: ReactNode;
+ isFilesOpen: boolean;
  previewPane: ReactNode;
+ onFilesOpenChange: (open: boolean) => void;
  onPaneChange: (pane: MobilePane) => void;
 }) {
  return (
   <div className="html-artifacts-mobile-shell flex min-h-0 flex-1 flex-col overflow-hidden">
-   <MobilePaneTabs activePane={activePane} onChange={onPaneChange} />
-   <div className="min-h-0 flex-1 overflow-hidden">
-    {activePane === "files" ? filesPane : null}
-    {activePane === "preview" ? previewPane : null}
-    {activePane === "edit" ? editPane : null}
-   </div>
+   {activePane === "edit" ? (
+    <>
+     <div className="flex shrink-0 items-center gap-2 border-b border-border-default bg-bg-card px-2 py-1.5">
+      <Button type="button" variant="ghost" size="touch" onClick={() => onPaneChange("preview")}>
+       <ArrowLeft data-icon="inline-start" />
+       Quay lại tệp
+      </Button>
+     </div>
+     <div className="min-h-0 flex-1 overflow-hidden">{editPane}</div>
+    </>
+   ) : (
+    <div className="min-h-0 flex-1 overflow-hidden">{previewPane}</div>
+   )}
+   <Dialog open={isFilesOpen} onOpenChange={onFilesOpenChange}>
+    <DialogContent placement="bottomSheet" showCloseButton={false} aria-describedby={undefined}>
+     <DialogTitle className="sr-only">Danh sách tệp HTML</DialogTitle>
+     <div className="flex shrink-0 justify-center pt-2" aria-hidden="true">
+      <div className="h-1 w-10 rounded-full bg-border-strong" />
+     </div>
+     <div className="min-h-0 flex-1 overflow-hidden rounded-t-xl">{filesPane}</div>
+    </DialogContent>
+   </Dialog>
   </div>
  );
 }

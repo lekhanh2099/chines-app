@@ -75,11 +75,16 @@ export function SkillsHubHeaderContext({ sectionId }: { sectionId?: SkillsHubSec
          }
         }}
        >
-        {skillsHubSections.map((section) => (
-         <DropdownMenuRadioItem key={section.id} value={section.id}>
-          <span className="truncate">{tShell(`navigation.items.${section.id}`)}</span>
-         </DropdownMenuRadioItem>
-        ))}
+        {skillsHubSections
+         .filter(
+          // Sections behind a capability are listed only where the account already is.
+          (section) => !section.requiresContentCapability || section.id === currentSection.id,
+         )
+         .map((section) => (
+          <DropdownMenuRadioItem key={section.id} value={section.id}>
+           <span className="truncate">{tShell(`navigation.items.${section.id}`)}</span>
+          </DropdownMenuRadioItem>
+         ))}
        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
      </DropdownMenu>

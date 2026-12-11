@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { HanziHomeHtmlArtifactsPage } from "@/features/hanzihome/html-artifacts/HanziHomeHtmlArtifactsPage";
 import { hasHanziHomeContentCapability } from "@/features/hanzihome/server/content-capability";
+import { SkillsHubHeaderContext } from "@/features/skills-hub/SkillsHubHeaderContext";
 import { requireAuthenticatedRoute } from "@/lib/api/authenticated-route";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,5 +21,10 @@ export default async function HtmlArtifactsPage() {
   notFound();
  }
 
- return <HanziHomeHtmlArtifactsPage />;
+ return (
+  <>
+   <SkillsHubHeaderContext sectionId="htmlArtifacts" />
+   <HanziHomeHtmlArtifactsPage />
+  </>
+ );
 }

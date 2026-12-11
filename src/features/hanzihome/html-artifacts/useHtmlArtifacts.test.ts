@@ -10,6 +10,7 @@ import {
  useCreateHtmlArtifactMutation,
  useDeleteHtmlArtifactFolderMutation,
  useDeleteHtmlArtifactMutation,
+ useUpdateHtmlArtifactRuntimeStateMutation,
 } from "./useHtmlArtifacts";
 
 vi.mock("./html-artifact-api");
@@ -184,5 +185,17 @@ describe("useHtmlArtifacts optimistic & direct reconciliation", () => {
   }>(listKey);
   expect(restoredCache?.folders).toHaveLength(2);
   expect(restoredCache?.folders[0]?.id).toBe("folder-1");
+ });
+ it("keeps the cached progress equal to the last saved state", async () => {
+  const runtimeKey = ["html-artifacts", "art-1", "runtime-state"];
+  vi.mocked(api.htmlArtifactRuntimeStateQueryKey).mockReturnValue(runtimeKey);
+  vi.mocked(api.updateHtmlArtifactRuntimeState).mockResolvedValue({ step: "3" });
+  queryClient.setQueryData(runtimeKey, { step: "1" });
+
+  const mutation = renderMutationProbe(queryClient, useUpdateHtmlArtifactRuntimeStateMutation);
+  await mutation.mutateAsync({ artifactId: "art-1", input: { state: { step: "3" } } });
+
+  // Reopening the file must restore the newest progress, not the one read before it was saved.
+  expect(queryClient.getQueryData(runtimeKey)).toEqual({ step: "3" });
  });
 });

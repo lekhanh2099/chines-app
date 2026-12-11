@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
-import { Copy, FolderPlus, Loader2, PlugZap, Trash2 } from "lucide-react";
+import { Copy, FolderPlus, Loader2, PlugZap, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -268,6 +268,47 @@ export function ConfirmDeleteDialog({
      </Button>
      <Button type="button" variant="destructive" disabled={isDeleting} onClick={onConfirm}>
       {isDeleting ? <Loader2 className="animate-spin" /> : <Trash2 />}Xóa
+     </Button>
+    </DialogFooter>
+   </DialogContent>
+  </Dialog>
+ );
+}
+
+export function ConfirmResetProgressDialog({
+ artifactTitle,
+ isOpen,
+ isResetting,
+ onConfirm,
+ onOpenChange,
+}: {
+ artifactTitle: string;
+ isOpen: boolean;
+ isResetting: boolean;
+ onConfirm: () => void;
+ onOpenChange: (open: boolean) => void;
+}) {
+ return (
+  <Dialog open={isOpen} onOpenChange={onOpenChange}>
+   <DialogContent size="sm">
+    <DialogHeader>
+     <DialogTitle>Đặt lại tiến độ?</DialogTitle>
+     <DialogDescription>
+      {`Bài làm, đánh dấu và điểm đã lưu của "${artifactTitle}" sẽ bị xoá trên mọi thiết bị. Nội dung HTML giữ nguyên.`}
+     </DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+     <Button
+      type="button"
+      variant="outline"
+      disabled={isResetting}
+      onClick={() => onOpenChange(false)}
+     >
+      Hủy
+     </Button>
+     <Button type="button" variant="destructive" disabled={isResetting} onClick={onConfirm}>
+      {isResetting ? <Loader2 className="animate-spin" /> : <RotateCcw />}
+      Đặt lại
      </Button>
     </DialogFooter>
    </DialogContent>

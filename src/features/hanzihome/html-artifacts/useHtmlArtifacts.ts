@@ -23,7 +23,6 @@ import type {
  HtmlArtifactSummary,
  UpdateHtmlArtifactFolderPayload,
  UpdateHtmlArtifactPayload,
- UpdateHtmlArtifactRuntimeStatePayload,
 } from "./html-artifact.schema";
 import { z } from "zod";
 
@@ -72,7 +71,9 @@ export function useHtmlArtifactRuntimeStateQuery(artifactId: NullableText) {
    : [...htmlArtifactsQueryKey, "runtime-state", null],
   queryFn: () => getHtmlArtifactRuntimeState(artifactId ?? ""),
   enabled: Boolean(artifactId),
-  staleTime: 5 * 60 * 1000,
+  // Progress may have changed on another device: always read it again when a file opens.
+  staleTime: 0,
+  refetchOnWindowFocus: false,
   gcTime: 30 * 60 * 1000,
   retry: 1,
  });
@@ -232,13 +233,15 @@ export function useDeleteHtmlArtifactMutation() {
 }
 
 export function useUpdateHtmlArtifactRuntimeStateMutation() {
+ const queryClient = useQueryClient();
+
  return useMutation({
-  mutationFn: ({
-   artifactId,
-   input,
-  }: {
-   artifactId: string;
-   input: UpdateHtmlArtifactRuntimeStatePayload;
-  }) => updateHtmlArtifactRuntimeState({ artifactId, input }),
+  mutationFn: (variables: Parameters<typeof updateHtmlArtifactRuntimeState>[0]) =>
+   updateHtmlArtifactRuntimeState(variables),
+  // Keep the cached progress in step with what was sent, so reopening the file
+  // never restores an older state that the next write would save over the newer one.
+  onMutate: ({ artifactId, input }) => {
+   queryClient.setQueryData(htmlArtifactRuntimeStateQueryKey(artifactId), input.state ?? {});
+  },
  });
 }

@@ -34,7 +34,11 @@ export function LessonDictationReferenceList({
  );
 
  return (
-  <Card variant="section" padding="md" className="grid min-w-0 content-start gap-3">
+  <Card
+   variant="section"
+   padding="md"
+   className="grid min-w-0 content-start gap-3 xl:absolute xl:inset-0 xl:flex xl:flex-col"
+  >
    <div className="flex min-w-0 items-baseline justify-between gap-2">
     <Typography as="h3" variant="cardTitle" clamp="one">
      {title}
@@ -48,7 +52,7 @@ export function LessonDictationReferenceList({
      {t("referenceEmpty")}
     </Typography>
    ) : null}
-   <ol className="grid min-w-0 gap-2 overflow-y-auto overscroll-contain xl:max-h-[65dvh]">
+   <ol className="grid min-w-0 content-start gap-2 overflow-y-auto overscroll-contain xl:min-h-0 xl:flex-1">
     {revealed.map(({ entry, index }) => {
      const status = statusById.get(entry.id);
      const active = index === activeIndex;

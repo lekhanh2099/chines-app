@@ -33,6 +33,10 @@
   "examHub": {
    "description": "Ôn thi Ngữ pháp & Dịch TC2 (Nhịp cầu TC1): từ vựng đã mark, 101 câu & 21 đoạn dịch, 40 câu sửa lỗi, 90 câu sắp xếp từ và 44 câu ngữ pháp.",
    "action": "Mở"
+  },
+  "htmlArtifacts": {
+   "description": "Bài tập HTML của riêng bạn: nhập file, làm bài ngay trong app, tiến độ từng tệp được lưu và đồng bộ giữa các thiết bị.",
+   "action": "Mở"
   }
  },
  "otherSkills": "Kỹ năng khác",
