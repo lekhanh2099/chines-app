@@ -42,7 +42,10 @@ export function BusinessChineseTextListeningBar({
    readAloudControls={readAloudControls}
    onSelectSource={(id) => {
     const firstSegmentId = sectionsById[id]?.segmentIds[0];
-    if (firstSegmentId) commands.selectSegment(firstSegmentId);
+    if (firstSegmentId) {
+     commands.stop();
+     commands.selectSegment(firstSegmentId);
+    }
    }}
   />
  );

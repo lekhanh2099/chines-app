@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
+import { useOptionalClientSession } from "@/components/providers/QueryProvider";
 import {
  useReaderCommands,
  useReaderRegistry,
@@ -32,6 +33,31 @@ export function useReadingSourceTarget(readerVisible: boolean) {
  const commands = useReaderCommands();
  const registry = useReaderRegistry();
  const documentId = useReaderSelector((state) => state.content.id);
+ const userId = useOptionalClientSession()?.userId;
+ const activeId = useReaderSelector((state) => state.navigation.activeSegmentId);
+ const positionSource = useReaderSelector((state) => state.navigation.positionSource);
+ const positionKey = userId && documentId ? `reader:position:v1:${userId}:${documentId}` : "";
+ const restored = useRef("");
+ useEffect(() => {
+  if (!readerVisible || !positionKey || restored.current === positionKey) return;
+  restored.current = positionKey;
+  if (positionSource !== "initial" || (target?.documentId === documentId && target.paragraphId))
+   return;
+  try {
+   const saved = window.localStorage.getItem(positionKey);
+   if (saved && saved !== activeId && registry.get(saved)) commands.selectSegment(saved);
+  } catch {
+   // Keep the initial selection when storage is unavailable.
+  }
+ }, [activeId, commands, documentId, positionKey, positionSource, readerVisible, registry, target]);
+ useEffect(() => {
+  if (!readerVisible || !positionKey || !activeId || positionSource === "initial") return;
+  try {
+   window.localStorage.setItem(positionKey, activeId);
+  } catch {
+   // Reading and playback remain available without persistence.
+  }
+ }, [activeId, positionKey, positionSource, readerVisible]);
  const applied = useRef("");
  useEffect(() => {
   if (!readerVisible || !target || target.documentId !== documentId || !target.paragraphId) return;

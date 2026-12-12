@@ -81,7 +81,7 @@ export function useTTSSpeechCommands({
    abortControllerRef.current?.abort();
    cleanupAudio();
 
-   const availableVoices = await loadVoices();
+   const availableVoices = selectedVoiceName ? [] : await loadVoices();
    if (playbackRunRef.current !== runId) return;
    const voiceName = selectedVoiceName || availableVoices[0]?.shortName || DEFAULT_MANDARIN_VOICE;
 
@@ -168,7 +168,7 @@ export function useTTSSpeechCommands({
     };
     setSpeakingRequestText(normalizedText);
     setState({ isSpeaking: false, isPaused: false, isLoading: true, error: null });
-    void loadVoices()
+    void (options.voiceName || selectedVoiceName ? Promise.resolve([]) : loadVoices())
      .then(async (availableVoices) => {
       if (playbackRunRef.current !== runId) return;
       const voiceName = options.voiceName || selectedVoiceName || availableVoices[0]?.shortName;
@@ -225,7 +225,7 @@ export function useTTSSpeechCommands({
    abortControllerRef.current?.abort();
    cleanupAudio();
 
-   void loadVoices().then((availableVoices) => {
+   void (selectedVoiceName ? Promise.resolve([]) : loadVoices()).then((availableVoices) => {
     if (playbackRunRef.current !== runId) return;
     const voiceName = selectedVoiceName || availableVoices[0]?.shortName || DEFAULT_MANDARIN_VOICE;
 

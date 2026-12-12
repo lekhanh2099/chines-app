@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getCachedAudio } from "@/lib/audio/tts-cache";
 import type { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 
 export function useTtsAudioPreview(
@@ -24,15 +25,15 @@ export function useTtsAudioPreview(
  }, []);
 
  const prepareAudio = useCallback(
-  async (text: string) => {
+  async (text: string, cachedKey = "") => {
    if (!mountedRef.current) return false;
    const request = ++requestRef.current;
-   setIsGenerating(true);
+   if (!cachedKey) setIsGenerating(true);
    try {
-    const blob = await generateAudio(text);
+    const blob = cachedKey ? await getCachedAudio(cachedKey) : await generateAudio(text);
     if (!mountedRef.current || requestRef.current !== request) return false;
     if (!blob) {
-     onGenerationError();
+     if (!cachedKey) onGenerationError();
      return false;
     }
     const nextUrl = URL.createObjectURL(blob);
@@ -41,7 +42,7 @@ export function useTtsAudioPreview(
     setAudioUrl(nextUrl);
     return true;
    } catch {
-    if (mountedRef.current && requestRef.current === request) onGenerationError();
+    if (!cachedKey && mountedRef.current && requestRef.current === request) onGenerationError();
     return false;
    } finally {
     if (mountedRef.current && requestRef.current === request) setIsGenerating(false);

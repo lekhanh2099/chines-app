@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { useUnsavedDraftGuard } from "@/components/layout/navigation/UnsavedDraftNavigationGuard";
+import { useClientSession } from "@/components/providers/QueryProvider";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
 import type { HanyuLesson } from "@/features/hanzihome/schemas/hanyu-lesson.types";
@@ -39,6 +40,20 @@ export function LessonDictationWorkspace({
   [explicitSources, sourceLesson],
  );
  const [selectedSourceId, setSelectedSourceId] = useState("");
+ const { userId } = useClientSession();
+ const lessonId = sourceLesson?.lesson.id || titleZh || titleVi;
+ const sourceKey = userId && lessonId ? `dictation:source:v1:${userId}:${lessonId}` : "";
+ useEffect(() => {
+  if (!sourceKey) return;
+  const frame = window.requestAnimationFrame(() => {
+   try {
+    setSelectedSourceId(window.localStorage.getItem(sourceKey) ?? "");
+   } catch {
+    // Retain the default source.
+   }
+  });
+  return () => window.cancelAnimationFrame(frame);
+ }, [sourceKey]);
  const selectedSource = sources.find((source) => source.id === selectedSourceId) ?? sources[0];
 
  if (!selectedSource || selectedSource.entries.length === 0) {
@@ -70,6 +85,11 @@ export function LessonDictationWorkspace({
      requestNavigation(() => {
       tts.stop();
       setSelectedSourceId(sourceId);
+      try {
+       if (sourceKey) window.localStorage.setItem(sourceKey, sourceId);
+      } catch {
+       // Source selection still works without storage.
+      }
      })
     }
     {...(onOpenPip ? { onOpenPip } : {})}

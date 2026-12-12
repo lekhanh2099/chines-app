@@ -130,6 +130,22 @@ describe("fetchMandarinAudioBlob and prefetch", () => {
   expect(() => prefetchMandarinAudio(["面的", "自行车"])).not.toThrow();
  });
 
+ it("prefetches flashcards with the learner's saved playback voice", async () => {
+  const voice = "zh-CN-YunxiNeural";
+  const fetchAudio = vi.fn<typeof fetch>().mockResolvedValue(new Response(new Blob(["audio"])));
+  vi.stubGlobal("window", { localStorage: { getItem: () => voice } });
+  vi.stubGlobal("fetch", fetchAudio);
+  try {
+   prefetchMandarinAudio(["学习"]);
+   await vi.waitFor(() => expect(fetchAudio).toHaveBeenCalledOnce());
+   expect(fetchAudio.mock.calls[0]?.[1]?.body).toBe(
+    JSON.stringify({ text: "学习", voice, rate: 1.1 }),
+   );
+  } finally {
+   vi.unstubAllGlobals();
+  }
+ });
+
  it("normalizes speech rates and cleans Vietnamese / Mandarin text for natural TTS", () => {
   expect(normalizeSpeechRate(0.8)).toBe(0.8);
   expect(normalizeSpeechRate(1.15)).toBe(1.15);

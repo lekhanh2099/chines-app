@@ -34,7 +34,7 @@ export function useTTSPreparation({
    const normalizedText = splitSpeechSegments([text])[0];
    if (!normalizedText) return;
    const runId = preparationRunRef.current;
-   const availableVoices = await loadVoices();
+   const availableVoices = voiceOverride || selectedVoiceName ? [] : await loadVoices();
    if (runId !== preparationRunRef.current) return;
    const voiceName = voiceOverride || selectedVoiceName || availableVoices[0]?.shortName;
    if (!voiceName)

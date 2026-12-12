@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Layers } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/actions/button";
 import { matchesVocabularyQuery } from "@/features/hanzihome/components/lesson-overview/overview/vocabulary-search";
@@ -87,8 +88,9 @@ export function BusinessChineseVocabView({
         aria-label={t("vocabReview.startReview")}
         onClick={() => onActiveViewChange("review")}
        >
-        <span className="sm:hidden">{t("vocabReview.startReviewCompact")}</span>
-        <span className="hidden sm:inline">{t("vocabReview.startReview")}</span>
+        <Layers data-icon="inline-start" className="hidden @xs/vocab:block" />
+        <span className="@2xl/vocab:hidden">{t("vocabReview.startReviewCompact")}</span>
+        <span className="hidden @2xl/vocab:inline">{t("vocabReview.startReview")}</span>
        </Button>
        <VocabularyPipActions
         dictationActive={(isPipOpen || isInAppFloatingOpen) && pipMode === "dictation"}

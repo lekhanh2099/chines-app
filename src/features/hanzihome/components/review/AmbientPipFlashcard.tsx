@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useOptionalClientSession } from "@/components/providers/QueryProvider";
 import { Play, Pause, X, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { Card } from "@/components/ui/layout/card";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import {
+ FastSpeechSuspendedContext,
  prefetchMandarinAudio,
  useFastMandarinSpeech,
 } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
@@ -49,8 +51,33 @@ export function AmbientPipFlashcard({
  const learning = useLearningState();
 
  const totalCount = items.length;
+ const session = useOptionalClientSession();
+ const userId = session?.userId;
+ const suspended = useContext(FastSpeechSuspendedContext);
+ const deckKey =
+  isInline && userId && items[0] ? `flashcard:v1:${userId}:${items[0].id}:${lessonTitle}` : "";
+ const [loadedDeck, setLoadedDeck] = useState("");
+ const ready = !isInline || !session || (session.isResolved && deckKey === loadedDeck);
+ useEffect(() => {
+  if (!deckKey || deckKey === loadedDeck) return;
+  const frame = window.requestAnimationFrame(() => {
+   let index = 0;
+   try {
+    const saved = window.localStorage.getItem(deckKey);
+    index = Math.max(
+     0,
+     items.findIndex((item) => item.id === saved),
+    );
+   } catch {
+    // The first card is still usable without storage.
+   }
+   setCurrentIndex(index);
+   setLoadedDeck(deckKey);
+  });
+  return () => window.cancelAnimationFrame(frame);
+ }, [deckKey, items, loadedDeck]);
  const { remainingSeconds, resetRemaining, speakTracked, stopTracked } = usePipAutoAdvance({
-  enabled: isAutoPlay && totalCount > 1,
+  enabled: ready && isAutoPlay && totalCount > 1,
   intervalSeconds,
   speak,
   stop,
@@ -58,6 +85,14 @@ export function AmbientPipFlashcard({
   onHalfway: () => setIsFlipped(true),
  });
  const currentItem = items[currentIndex] ?? items[0];
+ useEffect(() => {
+  if (!deckKey || !ready || suspended || !currentItem) return;
+  try {
+   window.localStorage.setItem(deckKey, currentItem.id);
+  } catch {
+   // Keep navigation working even when the device is full.
+  }
+ }, [currentItem, deckKey, ready, suspended]);
  const customVocabList = learning.state.settings.customVocab ?? [];
  const isCurrentInVault = Boolean(
   currentItem && customVocabList.some((word) => word.hanzi.trim() === currentItem.hanzi.trim()),
@@ -120,21 +155,21 @@ export function AmbientPipFlashcard({
  }, [intervalSeconds, resetRemaining]);
 
  useEffect(() => {
-  if (isAutoSpeak && currentItem?.hanzi) {
+  if (ready && isAutoSpeak && currentItem?.hanzi) {
    const exampleZh = currentItem.examples[0]?.zh;
    const segments = exampleZh ? [currentItem.hanzi, exampleZh] : [currentItem.hanzi];
    speakTracked(segments);
   }
- }, [currentIndex, currentItem, isAutoSpeak, speakTracked]);
+ }, [currentIndex, currentItem, isAutoSpeak, ready, speakTracked]);
 
  // Proactive background prefetch for next card's audio
  useEffect(() => {
-  if (totalCount === 0) return;
+  if (!ready || suspended || totalCount === 0) return;
   const nextItem = items[(currentIndex + 1) % totalCount];
   if (nextItem) {
    prefetchMandarinAudio([nextItem.hanzi, nextItem.examples[0]?.zh]);
   }
- }, [currentIndex, items, totalCount]);
+ }, [currentIndex, items, ready, suspended, totalCount]);
 
  useEffect(() => {
   return () => {

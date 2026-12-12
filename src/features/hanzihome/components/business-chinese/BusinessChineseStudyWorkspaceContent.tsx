@@ -205,7 +205,10 @@ export function BusinessChineseStudyWorkspaceContent({
   );
  };
 
- const tabCapacity = useWorkspaceTabCapacity({ hasInlineToolbar: activeView === "text" });
+ const hasListeningDock = activeView === "text" && hasTextRecording(lesson);
+ const tabCapacity = useWorkspaceTabCapacity({
+  hasInlineToolbar: activeView === "text" && !hasListeningDock,
+ });
  const { visibleTabs, overflowTabs } = splitWorkspaceTabs(
   tabs,
   activeView,
@@ -258,7 +261,7 @@ export function BusinessChineseStudyWorkspaceContent({
         }
         actions={
          <BusinessChineseDesktopTabActions
-          readerToolbar={activeView === "text" && hasTextRecording(lesson) ? null : readerToolbar}
+          readerToolbar={hasListeningDock ? null : readerToolbar}
           grammarNavigationMenu={
            showCompactGrammarToolbar ? (
             <BusinessChineseGrammarNavigationMenu
@@ -281,6 +284,7 @@ export function BusinessChineseStudyWorkspaceContent({
          value={activeView}
          className={cn(
           "min-h-0 overflow-hidden",
+          hasListeningDock && "relative",
           showWideGrammarNavigation &&
            "grid grid-cols-[15rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-3",
          )}
@@ -293,7 +297,13 @@ export function BusinessChineseStudyWorkspaceContent({
            onSelect={selectSection}
           />
          ) : null}
-         <div className="relative h-full min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain pr-1 scrollbar-soft">
+         {/* The floating player is positioned against the panel, outside the text's scroll space. */}
+         <div
+          className={cn(
+           "h-full min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain pr-1 scrollbar-soft",
+           hasListeningDock ? "pb-24 scroll-pb-24" : "relative",
+          )}
+         >
           <BusinessChineseWorkspaceViews
            lesson={lesson}
            activeView={activeView}

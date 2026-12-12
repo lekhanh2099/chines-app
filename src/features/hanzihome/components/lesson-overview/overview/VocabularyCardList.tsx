@@ -35,12 +35,9 @@ export function VocabularyListToolbar({
  const t = useTranslations("Vocab.cards");
 
  return (
-  <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-   <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
-    <Typography variant="caption" tone="muted" className="hidden shrink-0 sm:inline">
-     {t("count", { count: totalCount })}
-    </Typography>
-    <label className="relative flex min-w-0 flex-1 sm:w-64 sm:flex-none">
+  <div className="@container/vocab flex min-w-0 flex-wrap items-center gap-2">
+   <div className="flex min-w-0 flex-1 items-center gap-3">
+    <label className="relative flex min-w-0 flex-1 @2xl/vocab:max-w-sm">
      <span className="sr-only">{t("searchLabel")}</span>
      <Input
       type="search"
@@ -54,13 +51,18 @@ export function VocabularyListToolbar({
      />
      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
     </label>
-    {query ? (
-     <Typography variant="caption" tone="secondary" className="shrink-0">
-      {t("resultCount", { count: resultCount })}
-     </Typography>
-    ) : null}
+    <Typography
+     variant="caption"
+     tone="secondary"
+     aria-live="polite"
+     className={query ? "shrink-0 tabular-nums" : "hidden shrink-0 tabular-nums @lg/vocab:block"}
+    >
+     {query ? t("resultCount", { count: resultCount }) : t("count", { count: totalCount })}
+    </Typography>
    </div>
-   <div className="flex shrink-0 items-center gap-1.5 sm:order-last">{actions}</div>
+   {actions ? (
+    <div className="flex shrink-0 items-center gap-1.5 sm:order-last">{actions}</div>
+   ) : null}
    {filters ? <div className="min-w-0 basis-full sm:basis-auto">{filters}</div> : null}
   </div>
  );
@@ -80,17 +82,18 @@ export function VocabularyPipActions({
 
  return (
   <>
-   <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
+   <div className="hidden shrink-0 items-center gap-1.5 @lg/vocab:flex">
     <Button
      type="button"
      size="toolbar"
      variant={dictationActive ? "active" : "outline"}
      onClick={() => onToggle("dictation")}
      aria-pressed={dictationActive}
+     aria-label={t("dictationPip")}
      title={t("dictationPipTitle")}
     >
-     <Volume2 />
-     {t("dictationPip")}
+     <Volume2 data-icon="inline-start" />
+     <span className="hidden @xl/vocab:inline">{t("dictationPip")}</span>
     </Button>
     <Button
      type="button"
@@ -98,13 +101,14 @@ export function VocabularyPipActions({
      variant={reviewActive ? "active" : "outline"}
      onClick={() => onToggle("vocab")}
      aria-pressed={reviewActive}
+     aria-label={t("reviewPip")}
      title={t("reviewPipTitle")}
     >
-     <PictureInPicture2 />
-     {t("reviewPip")}
+     <PictureInPicture2 data-icon="inline-start" />
+     <span className="hidden @xl/vocab:inline">{t("reviewPip")}</span>
     </Button>
    </div>
-   <div className="shrink-0 sm:hidden">
+   <div className="shrink-0 @lg/vocab:hidden">
     <DropdownMenu>
      <DropdownMenuTrigger asChild>
       <Button

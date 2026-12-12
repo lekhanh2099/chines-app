@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 
 import { buildCacheKey } from "@/lib/audio/tts-cache";
-import { loadTTSAudio } from "./tts-audio-request";
+import { loadTTSAudio, sequenceSynthesisRate } from "./tts-audio-request";
 import type { useTTSAudioElement } from "./useTTSAudioElement";
 import type { useTTSPlaybackCore } from "./useTTSPlaybackCore";
 import type { useTTSPreparation } from "./useTTSPreparation";
@@ -44,7 +44,7 @@ export function useTTSSegmentRunner({
    runId: number,
    onComplete?: () => void,
    voiceName = selectedVoiceName,
-   synthesisRate = rate,
+   synthesisRate = sequenceSynthesisRate(rate),
   ) => {
    const cacheKey = buildCacheKey(text, voiceName, synthesisRate);
    const preparation = preparedAudioRef.current;
@@ -133,7 +133,7 @@ export function useTTSSegmentRunner({
       void playNext();
      },
      voiceName,
-     lifecycleRef.current?.rate ?? rate,
+     lifecycleRef.current?.rate ?? sequenceSynthesisRate(rate),
     );
    };
    return playNext();

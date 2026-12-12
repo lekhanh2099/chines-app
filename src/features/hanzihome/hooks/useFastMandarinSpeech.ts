@@ -265,7 +265,7 @@ export async function fetchMandarinAudioBlob(
     }
 
     const blob = await response.blob();
-    void setCachedAudio(cacheKey, blob);
+    await setCachedAudio(cacheKey, blob);
     return blob;
    } catch {
     return null;
@@ -292,10 +292,17 @@ export async function fetchMandarinAudioBlob(
 
 export function prefetchMandarinAudio(
  texts: readonly (string | undefined | null)[],
- voice = DEFAULT_MANDARIN_VOICE,
+ voice = "",
  rate = 1.1,
 ): void {
  if (typeof window === "undefined") return;
+ if (!voice) {
+  try {
+   voice = window.localStorage.getItem(MANDARIN_VOICE_STORAGE_KEY) || DEFAULT_MANDARIN_VOICE;
+  } catch {
+   voice = DEFAULT_MANDARIN_VOICE;
+  }
+ }
 
  for (const text of texts) {
   if (!text) continue;

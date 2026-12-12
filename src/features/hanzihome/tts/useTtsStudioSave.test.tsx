@@ -96,6 +96,12 @@ afterEach(() => {
  vi.restoreAllMocks();
 });
 
+it("previews on first tap before the voice menu has been opened", async () => {
+ generateAudio.mockResolvedValue(new Blob(["voice"]));
+ await controller({ selectedVoice: null }).generatePreview();
+ expect(generateAudio).toHaveBeenCalledWith("  你好。  ");
+ expect(URL.createObjectURL).toHaveBeenCalledOnce();
+});
 it("waits for generated audio before persisting the canonical clip draft", async () => {
  let complete: (blob: Blob) => void = () => {};
  generateAudio.mockImplementation(

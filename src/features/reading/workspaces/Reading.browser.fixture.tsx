@@ -178,6 +178,7 @@ export function useLearningState() {
 export function useClientSession(): ReturnType<typeof actualSession> {
  return { supabase, user: null, userId: "11111111-1111-4111-8111-111111111111", isResolved: true };
 }
+export const useOptionalClientSession = useClientSession;
 export function useLearningSettings(): ReturnType<
  typeof actualUseLearningState
 >["state"]["settings"] {

@@ -10,7 +10,7 @@ const DB_VERSION = 1;
 const MAX_ENTRIES = 3000;
 const CachedAudioSchema = z.object({
  key: z.string(),
- blob: z.instanceof(Blob),
+ blob: z.instanceof(Blob).refine((blob) => blob.size > 0),
  createdAt: z.number(),
 });
 
@@ -40,16 +40,20 @@ export async function getCachedAudio(
 ): Promise<z.infer<z.ZodNullable<z.ZodType<Blob>>>> {
  try {
   const db = await openDb();
-  return new Promise((resolve) => {
+  try {
    const tx = db.transaction(STORE_NAME, "readonly");
-   const store = tx.objectStore(STORE_NAME);
-   const request = store.get(key);
-   request.onsuccess = () => {
-    const result = CachedAudioSchema.safeParse(request.result);
-    resolve(result.success ? result.data.blob : null);
-   };
-   request.onerror = () => resolve(null);
-  });
+   return await new Promise<z.infer<z.ZodNullable<z.ZodType<Blob>>>>((resolve) => {
+    tx.onabort = () => resolve(null);
+    const request = tx.objectStore(STORE_NAME).get(key);
+    request.onsuccess = () => {
+     const result = CachedAudioSchema.safeParse(request.result);
+     resolve(result.success ? result.data.blob : null);
+    };
+    request.onerror = () => resolve(null);
+   });
+  } finally {
+   db.close();
+  }
  } catch {
   return null;
  }
@@ -58,28 +62,36 @@ export async function getCachedAudio(
 export async function setCachedAudio(key: string, blob: Blob): Promise<void> {
  try {
   const db = await openDb();
-  const tx = db.transaction(STORE_NAME, "readwrite");
-  const store = tx.objectStore(STORE_NAME);
-  store.put({ key, blob, createdAt: Date.now() });
+  try {
+   const tx = db.transaction(STORE_NAME, "readwrite");
+   await new Promise<void>((resolve) => {
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => resolve();
+    const store = tx.objectStore(STORE_NAME);
+    store.put({ key, blob, createdAt: Date.now() });
 
-  // Evict oldest entries if over limit
-  const countReq = store.count();
-  countReq.onsuccess = () => {
-   if (countReq.result > MAX_ENTRIES) {
-    const idx = store.index("createdAt");
-    const cursor = idx.openCursor();
-    let deleted = 0;
-    const toDelete = countReq.result - MAX_ENTRIES;
-    cursor.onsuccess = () => {
-     const cur = cursor.result;
-     if (cur && deleted < toDelete) {
-      cur.delete();
-      deleted++;
-      cur.continue();
+    // Evict oldest entries if over limit
+    const countReq = store.count();
+    countReq.onsuccess = () => {
+     if (countReq.result > MAX_ENTRIES) {
+      const idx = store.index("createdAt");
+      const cursor = idx.openCursor();
+      let deleted = 0;
+      const toDelete = countReq.result - MAX_ENTRIES;
+      cursor.onsuccess = () => {
+       const cur = cursor.result;
+       if (cur && deleted < toDelete) {
+        cur.delete();
+        deleted++;
+        cur.continue();
+       }
+      };
      }
     };
-   }
-  };
+   });
+  } finally {
+   db.close();
+  }
  } catch {
   // Caching is best-effort
  }

@@ -110,7 +110,11 @@ export function ReaderToolbar({ inline = false }: { inline?: boolean }) {
       >
        <PlaybackIcon data-icon="inline-start" />
        <span
-        className={inline && !toolbar?.hideSegmentNavigation ? "hidden 2xl:inline" : undefined}
+        className={
+         inline && !toolbar?.hideSegmentNavigation
+          ? "hidden 2xl:inline"
+          : "in-data-[listening-mini]:hidden"
+        }
        >
         {label}
        </span>
@@ -178,7 +182,9 @@ export function ReaderToolbar({ inline = false }: { inline?: boolean }) {
       <ReaderOutline />
      ) : null}
      {inline && toolbar?.hideSegmentNavigation ? (
-      <ReaderOutline />
+      <div className="contents in-data-[listening-mini]:hidden">
+       <ReaderOutline />
+      </div>
      ) : speech ? (
       <div className={inline ? "hidden 2xl:flex items-center" : "flex items-center"}>
        <DropdownMenu modal={false}>

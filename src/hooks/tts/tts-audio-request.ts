@@ -1,6 +1,25 @@
 import { buildCacheKey, getCachedAudio, setCachedAudio } from "@/lib/audio/tts-cache";
 import { TTS_AUTH_ERROR_MESSAGE } from "./tts-contract";
 
+const prefetches = new Map<string, Promise<Blob>>();
+
+/** Dictation offers speeds outside the synthesis range. The audio element applies the balance. */
+export function sequenceSynthesisRate(rate: number) {
+ return Math.max(0.75, Math.min(1.25, rate));
+}
+
+/** Share an upcoming sentence with playback without tying its lifetime to a single listener. */
+export function prefetchTTSAudio(text: string, voice: string, rate: number) {
+ const key = buildCacheKey(text, voice, rate);
+ const pending = prefetches.get(key);
+ if (pending) return pending;
+ const request = loadTTSAudio(text, voice, rate, new AbortController()).finally(() => {
+  prefetches.delete(key);
+ });
+ prefetches.set(key, request);
+ return request;
+}
+
 /** Reads synthesized audio from the cache, or requests it from `/api/tts` and caches it. */
 export async function loadTTSAudio(
  text: string,
@@ -9,6 +28,12 @@ export async function loadTTSAudio(
  controller: AbortController,
 ): Promise<Blob> {
  const cacheKey = buildCacheKey(text, voiceName, synthesisRate);
+ const pending = prefetches.get(cacheKey);
+ if (pending) {
+  const blob = await pending;
+  if (controller.signal.aborted) throw new Error("TTS preparation cancelled");
+  return blob;
+ }
  const cached = await getCachedAudio(cacheKey);
  if (controller.signal.aborted) throw new Error("TTS preparation cancelled");
  if (cached) return cached;
@@ -22,6 +47,7 @@ export async function loadTTSAudio(
  if (!response.ok) throw new Error(`TTS API ${response.status}`);
  const blob = await response.blob();
  if (controller.signal.aborted) throw new Error("TTS preparation cancelled");
- void setCachedAudio(cacheKey, blob);
+ await setCachedAudio(cacheKey, blob);
+ if (controller.signal.aborted) throw new Error("TTS preparation cancelled");
  return blob;
 }

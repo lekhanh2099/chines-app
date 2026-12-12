@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { buildCacheKey } from "@/lib/audio/tts-cache";
 import { useTranslations } from "next-intl";
 import type { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 import type { TtsClipRow, TtsFolderRow } from "./tts-studio.schemas";
@@ -35,6 +36,20 @@ export function useTtsStudioSave({
   () => setSaveError(t("generateError")),
  );
  const hasText = text.trim().length > 0;
+ const voice = selectedVoice?.shortName ?? "";
+ const previous = useRef({ text, voice, rate });
+ const restorePreview = useEffectEvent(() => {
+  const last = previous.current;
+  previous.current = { text, voice, rate };
+  // First-time voice discovery can finish while the user's MP3 request is running.
+  if ((isGenerating || audioUrl) && !last.voice && last.text === text && last.rate === rate) return;
+  clearPreview();
+  if (voice && hasText) void prepareAudio(text, buildCacheKey(text.trim(), voice, rate));
+ });
+ useEffect(() => {
+  const frame = window.requestAnimationFrame(() => restorePreview());
+  return () => window.cancelAnimationFrame(frame);
+ }, [rate, text, voice]);
 
  const saveFolder = async () => {
   const name = folderName.trim();
@@ -48,7 +63,7 @@ export function useTtsStudioSave({
  };
 
  const generatePreview = async () => {
-  if (!hasText || !selectedVoice) return;
+  if (!hasText) return;
   setSaveError("");
   await prepareAudio(text);
  };

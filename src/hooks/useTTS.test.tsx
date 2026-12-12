@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useTTS } from "./useTTS";
+import { loadTTSAudio, prefetchTTSAudio, sequenceSynthesisRate } from "./tts/tts-audio-request";
+import { getCachedAudio } from "@/lib/audio/tts-cache";
 import { createMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
 import { cookReaderData } from "@/features/reader/model/cook-reader-data";
 import { createReaderStore } from "@/features/reader/runtime/reader-store";
@@ -14,7 +16,7 @@ import {
 
 vi.mock("@/lib/audio/tts-cache", () => ({
  buildCacheKey: (text: string, voice: string, rate: number) => `${voice}:${rate}:${text}`,
- getCachedAudio: async () => null,
+ getCachedAudio: vi.fn(async () => null),
  setCachedAudio: async () => {},
 }));
 
@@ -90,6 +92,37 @@ afterEach(() => {
 });
 
 describe("useTTS terminal lifecycle", () => {
+ it("shares the same dictation request across warmup, download and playback", async () => {
+  const rate = sequenceSynthesisRate(0.6);
+  expect(rate).toBe(0.75);
+  expect(sequenceSynthesisRate(1.15)).toBe(1.15);
+  expect(sequenceSynthesisRate(1.3)).toBe(1.25);
+  const warmup = prefetchTTSAudio("请坐", "zh-CN-Voice", rate);
+  const download = prefetchTTSAudio("请坐", "zh-CN-Voice", rate);
+  const playback = loadTTSAudio("请坐", "zh-CN-Voice", rate, new AbortController());
+  expect(await download).toBe(await warmup);
+  expect(await playback).toBe(await warmup);
+  expect(fetchAudio).toHaveBeenCalledOnce();
+ });
+
+ it("releases a failed prefetch so the missing sentence can be retried", async () => {
+  fetchAudio.mockResolvedValueOnce(new Response(null, { status: 503 }));
+  await expect(prefetchTTSAudio("请坐", "zh-CN-Voice", 1)).rejects.toThrow("503");
+  await expect(prefetchTTSAudio("请坐", "zh-CN-Voice", 1)).resolves.toBeInstanceOf(Blob);
+  expect(fetchAudio).toHaveBeenCalledTimes(2);
+ });
+
+ it("plays a cached dialogue voice without waiting for the network after a reload", async () => {
+  vi.mocked(getCachedAudio).mockResolvedValueOnce(new Blob(["cached"]));
+  fetchAudio.mockRejectedValue(new Error("offline"));
+  const pending = controller().speakWithLifecycle("你好", { voiceName: "zh-CN-VoiceA", rate: 1 });
+  const audio = await activeAudio();
+  expect(getCachedAudio).toHaveBeenCalledWith("zh-CN-VoiceA:1:你好");
+  expect(fetchAudio).not.toHaveBeenCalled();
+  audio.onended();
+  await expect(pending).resolves.toMatchObject({ completed: true });
+ });
+
  it("chunks a long Reader segment within the existing TTS limit and settles after the final audio", async () => {
   const tts = controller();
   const onProgress = vi.fn();
