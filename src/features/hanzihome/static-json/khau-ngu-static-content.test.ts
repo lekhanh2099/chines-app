@@ -31,19 +31,19 @@ const lessons = [3, 5, 7, 8, 9].map((number) => {
 });
 
 const reviewedVocabularyHashes = [
- "fe4ee7536a4f10b38690bc7ffe3e5a168483bafb7e5cb50f3d1dac05e2c138ff",
- "dfcf044064287d77acfeffa6033281832ec461a285a990ffe02b77495eb243fd",
- "027a5fbd39315dc9e86f5b6831c6b1d78f126b5fb62a13ceaad70c5aa4727591",
- "e31b13ac5ec4e462e20e72098280e9709f43c1191de99a3b1b43fccd9401b46a",
- "bce8f14a480e335d3026a7c3a243348939e34a4d9ccb7a3ce3e0b4fff027f984",
+ "8a17eefdf33e7ddd4901770b951230ddf2cdc6aeeeebad6d88a1472142fcbbe6",
+ "b04eade3300aee3026afb36e3c4c611e0d84c1ab4b058af8891af38c177ab16c",
+ "11048a90ac0cd3ba810ece6cb7130df0dc33dd1d2674e4c08c00597dc0494efd",
+ "b2044834e399522ec642b4325f1922e3876562d108e80d03ac170b9e7ead7f0a",
+ "caa991ae956eca7806fe81d7531b880a7b014c52af880ed54935d42daaa3fd43",
 ];
 
 const reviewedSectionHashes = [
- "88cd21d427070562b628e0fb579ce2db1e4b87bb627ddb6da43eba92d8810adb",
- "783985f19350dbcd9995000d3046ce6b9e32cd5888bd6b59e0b55889f5e5f49c",
- "e3952e9692542b0f2d254ead107085a91b77832a6cd3f1be6ef2ae3e8578820e",
- "cb42d9e34caa1000f3371291c0df8350dc41f017c77e083be165430812c7c8ca",
- "cd060e859c31a062607bd00f701dee8c8b98439ec38503cce2cbabcb59f01bbe",
+ "6ccabd802f263ab2b481127660ae1c9d8674fa2e63a78b94e232124b26d2a973",
+ "10b38dead8a837c4644d86cd4770b60482a03dce9f37be60bbb2c3e48f9f1acc",
+ "e7d3674f6b253c453980d2bc8de467af2a87652b2ba1d4a968a05b1697bf2bd2",
+ "7e00a2b78d36e1d0e93683a42fbcf8fa2feaa30ffe3401fcfc8ab135876f665c",
+ "fa84a95dc476835146a53648f866007f0e86b58edeb7e02cf156186768c99423",
 ];
 
 describe("Khẩu ngữ static content", () => {
@@ -98,9 +98,9 @@ describe("Khẩu ngữ static content", () => {
   expect(new Set(ids).size).toBe(ids.length);
  });
 
- it("keeps the source vocabulary order, exact lexical fields, and blank parts of speech", () => {
+ it("keeps the source vocabulary order, exact lexical fields, parts of speech and Hán Việt", () => {
   expect(lessons.map((lesson) => lesson.vocab.filter((word) => !word.pos).length)).toEqual([
-   4, 7, 5, 0, 8,
+   0, 0, 0, 0, 0,
   ]);
   for (const lesson of allLessons) {
    const table = lesson.sections.find((section) => section.category === "vocab")?.blocks[0];
@@ -115,7 +115,12 @@ describe("Khẩu ngữ static content", () => {
      word.meaning,
     ]),
    );
-   expect(lesson.vocab.every((word) => word.traditional === "" && word.hanviet === "")).toBe(true);
+   expect(
+    lesson.vocab.every(
+     (word) =>
+      word.traditional === "" && (word.hanviet !== "" || !/\p{Script=Han}/u.test(word.hanzi)),
+    ),
+   ).toBe(true);
    expect(new Set(lesson.vocab.map((word) => `${word.hanzi}:${word.pinyin}`)).size).toBe(
     lesson.vocab.length,
    );
@@ -123,8 +128,9 @@ describe("Khẩu ngữ static content", () => {
   expect(lessons[0].vocab[17]).toMatchObject({
    hanzi: "麻婆豆腐",
    pinyin: "mápó dòufu",
-   pos: "",
-   meaning: "đậu hủ Mapo",
+   pos: "名",
+   hanviet: "ma bà đậu hủ",
+   meaning: "đậu phụ Ma Bà (Mapo)",
   });
   expect(
    lessons.map((lesson) =>
@@ -432,7 +438,7 @@ describe("Khẩu ngữ static content", () => {
   const additionalLessons = allLessons.filter((lesson) => ![3, 5, 7, 8, 9].includes(lesson.number));
   expect(additionalLessons).toHaveLength(19);
   expect(createHash("sha256").update(JSON.stringify(additionalLessons)).digest("hex")).toBe(
-   "5cbf39adff091ff676ea9d279e727525f489d5f23a76575bfded37403303d027",
+   "49403c3cc38bcfa47a9b0f4140d18edaee05b716ad0bff989a2edd45d20be129",
   );
  });
 });

@@ -3,7 +3,6 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { Typography } from "@/components/ui/display/typography";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import { LessonAudioTrackPicker } from "@/features/hanzihome/listening/LessonAudioPlayer";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import { cn } from "@/lib/utils";
@@ -13,6 +12,10 @@ import {
  type BusinessChineseReviewMode,
 } from "./BusinessChineseReviewView";
 import { BusinessChineseSectionsView } from "./BusinessChineseSectionsView";
+import {
+ BusinessChineseTextListeningBar,
+ hasTextRecording,
+} from "./BusinessChineseTextListeningBar";
 import {
  BusinessChineseVocabView,
  type useBusinessChineseVocabSearch,
@@ -36,6 +39,7 @@ export function BusinessChineseWorkspaceViews({
  displayMode,
  effectiveDisplayMode,
  readerContent,
+ readerToolbar,
  bookKey,
  annotationError,
  annotationsError,
@@ -62,6 +66,8 @@ export function BusinessChineseWorkspaceViews({
  displayMode: LessonDisplayMode;
  effectiveDisplayMode: LessonDisplayMode;
  readerContent: ReactNode;
+ /** The reader's read-aloud controls, shown in the listening bar of a recorded text tab. */
+ readerToolbar: ReactNode;
  bookKey: string;
  annotationError: AnnotationServices["annotationError"];
  annotationsError: AnnotationServices["annotationsError"];
@@ -84,9 +90,6 @@ export function BusinessChineseWorkspaceViews({
 }) {
  const { pairedTranslations, contentSections, canonicalVocabularyTableIds, visibleSections } =
   lessonSections;
- const textAudioTracks = lesson.sections.flatMap((section) =>
-  section.category === "text" && section.audio ? [section.audio] : [],
- );
 
  return (
   <div className={cn("grid min-w-0 gap-3 pb-4", focusMode && "mx-auto w-full max-w-5xl")}>
@@ -105,7 +108,9 @@ export function BusinessChineseWorkspaceViews({
 
    {activeView === "text" ? (
     <div data-textbook-document className="grid w-full min-w-0 gap-3 pt-3">
-     {textAudioTracks.length > 0 ? <LessonAudioTrackPicker tracks={textAudioTracks} /> : null}
+     {hasTextRecording(lesson) ? (
+      <BusinessChineseTextListeningBar lesson={lesson} readAloudControls={readerToolbar} />
+     ) : null}
      {readerContent}
     </div>
    ) : null}

@@ -1,26 +1,42 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { Headphones, Pause, Play, RotateCcw, RotateCw, Square } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Headphones, Pause, Play, RotateCcw, RotateCw, Square, Volume2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
+import {
+ Select,
+ SelectContent,
+ SelectItem,
+ SelectTrigger,
+ SelectValue,
+} from "@/components/ui/forms/select";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import { cn } from "@/lib/utils";
+import { useAudioCueSequence } from "./AudioCueSequence";
+import {
+ findSharedCueAudio,
+ getSharedCueAudio,
+ pauseOtherLessonAudio,
+ registerLessonAudioStop,
+} from "./shared-lesson-audio";
 
 type LessonAudioTrack = NonNullable<TextbookLesson["sections"][number]["audio"]>;
 type LessonAudioCue = NonNullable<TextbookLesson["sections"][number]["blocks"][number]["audioCue"]>;
 
 const PLAYBACK_RATES: readonly number[] = [0.75, 1, 1.25, 1.5];
 
-const activeStopCallbacks = new Set<() => void>();
-const sharedCueAudioBySrc = new Map<string, HTMLAudioElement>();
-
-function pauseOtherAudio(except?: () => void) {
- for (const stop of activeStopCallbacks) {
-  if (stop !== except) stop();
- }
+/** The one sticky listening bar: an opaque surface so scrolled text never shows through. */
+function listeningBarClassName(sticky: boolean) {
+ return cn(
+  "grid min-w-0 gap-2 rounded-lg border border-border-subtle bg-background px-3 py-2",
+  sticky && "sticky top-0 z-20 shadow-sm",
+ );
 }
+
+/** Small steps keep a listener on the sentence they were replaying. */
+const SEEK_STEP_SECONDS = 2;
 
 function formatAudioClock(seconds: number) {
  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -30,24 +46,20 @@ function formatAudioClock(seconds: number) {
  return `${minutes}:${remainder < 10 ? "0" : ""}${remainder}`;
 }
 
-function getSharedCueAudio(src: string): HTMLAudioElement | null {
- if (typeof Audio === "undefined") return null;
- const existing = sharedCueAudioBySrc.get(src);
- if (existing) return existing;
- const created = new Audio(src);
- created.preload = "auto";
- sharedCueAudioBySrc.set(src, created);
- return created;
-}
-
 export function LessonAudioPlayer({
  audio,
  sticky = true,
- embedded = false,
+ trackPicker,
+ footer,
+ onPlayingChange,
 }: {
  audio: LessonAudioTrack;
  sticky?: boolean;
- embedded?: boolean;
+ /** Replaces the track label, e.g. with a picker for the lesson's other recordings. */
+ trackPicker?: ReactNode;
+ /** Extra controls under the transport row, e.g. the question-sequence mode. */
+ footer?: ReactNode;
+ onPlayingChange?: (playing: boolean) => void;
 }) {
  const t = useTranslations("BusinessChinese");
  const audioRef = useRef<HTMLAudioElement>(null);
@@ -74,9 +86,9 @@ export function LessonAudioPlayer({
    setIsPlaying(false);
   };
   stopRef.current = stop;
-  activeStopCallbacks.add(stop);
+  const unregister = registerLessonAudioStop(stop);
   return () => {
-   activeStopCallbacks.delete(stop);
+   unregister();
    stop();
   };
  }, []);
@@ -100,7 +112,7 @@ export function LessonAudioPlayer({
    return;
   }
   setHasError(false);
-  pauseOtherAudio(stopRef.current);
+  pauseOtherLessonAudio(stopRef.current);
   if (element.error) {
    element.load();
   }
@@ -137,13 +149,7 @@ export function LessonAudioPlayer({
  };
 
  return (
-  <div
-   className={cn(
-    "grid min-w-0 gap-2",
-    !embedded && "rounded-lg border border-border-subtle bg-surface px-3 py-2",
-    sticky && !embedded && "sticky top-0 z-20",
-   )}
-  >
+  <div className={listeningBarClassName(sticky)}>
    <audio
     ref={audioRef}
     src={audio.src}
@@ -155,20 +161,31 @@ export function LessonAudioPlayer({
      }
     }}
     onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
-    onEnded={() => setIsPlaying(false)}
-    onPause={() => setIsPlaying(false)}
-    onPlay={() => setIsPlaying(true)}
+    onEnded={() => {
+     setIsPlaying(false);
+     onPlayingChange?.(false);
+    }}
+    onPause={() => {
+     setIsPlaying(false);
+     onPlayingChange?.(false);
+    }}
+    onPlay={() => {
+     setIsPlaying(true);
+     onPlayingChange?.(true);
+    }}
     onError={() => {
      setIsPlaying(false);
      setHasError(true);
     }}
    />
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-    <div className="flex min-w-0 items-center gap-1.5">
+    <div className="flex min-w-0 flex-1 items-center gap-1.5">
      <Headphones className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-     <Typography id={labelId} variant="caption" tone="secondary" weight="semibold" clamp="one">
-      {audio.label ?? t("audio.defaultLabel")}
-     </Typography>
+     {trackPicker ?? (
+      <Typography id={labelId} variant="caption" tone="secondary" weight="semibold" clamp="one">
+       {audio.label ?? t("audio.defaultLabel")}
+      </Typography>
+     )}
     </div>
     <Typography variant="caption" tone="muted" className="shrink-0 tabular-nums">
      {`${formatAudioClock(currentTime)} / ${formatAudioClock(effectiveDuration)}`}
@@ -194,7 +211,7 @@ export function LessonAudioPlayer({
      size="icon-toolbar"
      variant="ghost"
      aria-label={t("audio.rewind")}
-     onClick={() => seekTo(currentTime - 5)}
+     onClick={() => seekTo(currentTime - SEEK_STEP_SECONDS)}
     >
      <RotateCcw className="size-3.5" aria-hidden="true" />
     </Button>
@@ -220,10 +237,10 @@ export function LessonAudioPlayer({
      onKeyDown={(event) => {
       if (event.key === "ArrowLeft") {
        event.preventDefault();
-       seekTo(currentTime - 5);
+       seekTo(currentTime - SEEK_STEP_SECONDS);
       } else if (event.key === "ArrowRight") {
        event.preventDefault();
-       seekTo(currentTime + 5);
+       seekTo(currentTime + SEEK_STEP_SECONDS);
       } else if (event.key === "Home") {
        event.preventDefault();
        seekTo(0);
@@ -245,7 +262,7 @@ export function LessonAudioPlayer({
      size="icon-toolbar"
      variant="ghost"
      aria-label={t("audio.forward")}
-     onClick={() => seekTo(currentTime + 5)}
+     onClick={() => seekTo(currentTime + SEEK_STEP_SECONDS)}
     >
      <RotateCw className="size-3.5" aria-hidden="true" />
     </Button>
@@ -265,18 +282,24 @@ export function LessonAudioPlayer({
      {t("audio.loadError")}
     </Typography>
    ) : null}
+   {footer}
   </div>
  );
 }
 
 export function AudioCueButton({
  cue,
+ sequenceId = "",
  compact = false,
 }: {
  cue: LessonAudioCue;
+ /** The block id of this cue inside an AudioCueSequenceProvider, which then owns playback. */
+ sequenceId?: string;
  compact?: boolean;
 }) {
  const t = useTranslations("BusinessChinese");
+ const sequence = useAudioCueSequence();
+ const inSequence = sequenceId !== "" && sequence.has(sequenceId);
  const [isPlaying, setIsPlaying] = useState(false);
  const isPlayingRef = useRef(false);
  const stopRef = useRef<() => void>(() => {});
@@ -284,7 +307,7 @@ export function AudioCueButton({
  useEffect(() => {
   const stop = () => {
    if (!isPlayingRef.current) return;
-   const element = sharedCueAudioBySrc.get(cue.src);
+   const element = findSharedCueAudio(cue.src);
    if (element && !element.paused) {
     element.pause();
    }
@@ -292,14 +315,18 @@ export function AudioCueButton({
    setIsPlaying(false);
   };
   stopRef.current = stop;
-  activeStopCallbacks.add(stop);
+  const unregister = registerLessonAudioStop(stop);
   return () => {
-   activeStopCallbacks.delete(stop);
+   unregister();
    stop();
   };
  }, [cue.src]);
 
  const handleToggle = () => {
+  if (inSequence) {
+   sequence.toggle(sequenceId);
+   return;
+  }
   const element = getSharedCueAudio(cue.src);
   if (!element) return;
 
@@ -310,7 +337,7 @@ export function AudioCueButton({
    return;
   }
 
-  pauseOtherAudio(stopRef.current);
+  pauseOtherLessonAudio(stopRef.current);
 
   const cleanup = () => {
    element.removeEventListener("timeupdate", onTimeUpdate);
@@ -364,18 +391,19 @@ export function AudioCueButton({
   }
  };
 
- const buttonLabel = isPlaying ? t("audio.stopCue") : (cue.label ?? t("audio.playCue"));
+ const isActive = inSequence ? sequence.activeId === sequenceId : isPlaying;
+ const buttonLabel = isActive ? t("audio.stopCue") : (cue.label ?? t("audio.playCue"));
 
  return (
   <Button
    type="button"
    size="compact"
-   variant={isPlaying ? "default" : "outline"}
-   aria-pressed={isPlaying}
+   variant={isActive ? "default" : "outline"}
+   aria-pressed={isActive}
    aria-label={buttonLabel}
    onClick={handleToggle}
   >
-   {isPlaying ? (
+   {isActive ? (
     <Square className="size-3" aria-hidden="true" />
    ) : (
     <Headphones className="size-3.5" aria-hidden="true" />
@@ -385,49 +413,87 @@ export function AudioCueButton({
  );
 }
 
-export function LessonAudioTrackPicker({
- tracks,
+type LessonListeningSource = {
+ id: string;
+ label: string;
+ /** The recording for this part; parts without one are read aloud by the reader instead. */
+ audio?: LessonAudioTrack;
+};
+
+/**
+ * One sticky bar for a lesson's text: the recording of the part being read, or the reader's
+ * read-aloud controls for a part that has no recording. It follows the reading position unless
+ * a recording is playing.
+ */
+export function LessonListeningBar({
+ sources,
+ activeSourceId,
+ onSelectSource,
+ readAloudControls,
  sticky = true,
 }: {
- tracks: readonly LessonAudioTrack[];
+ sources: readonly LessonListeningSource[];
+ activeSourceId: string;
+ onSelectSource: (sourceId: string) => void;
+ readAloudControls: ReactNode;
  sticky?: boolean;
 }) {
  const t = useTranslations("BusinessChinese");
- const [selectedIndex, setSelectedIndex] = useState(0);
- if (tracks.length === 0) return null;
- const activeTrack = tracks[selectedIndex] ?? tracks[0];
- if (!activeTrack) return null;
+ const [playingSourceId, setPlayingSourceId] = useState("");
+ const current =
+  sources.find((source) => source.id === (playingSourceId || activeSourceId)) ?? sources[0];
+ if (!current) return null;
 
- if (tracks.length === 1) {
-  return <LessonAudioPlayer audio={activeTrack} sticky={sticky} />;
+ const picker = (
+  <Select
+   value={current.id}
+   onValueChange={(sourceId) => {
+    setPlayingSourceId("");
+    onSelectSource(sourceId);
+   }}
+  >
+   <SelectTrigger
+    size="compact"
+    variant="outline"
+    aria-label={t("audio.tracksLabel")}
+    className="min-w-0 max-w-full"
+   >
+    <SelectValue />
+   </SelectTrigger>
+   <SelectContent position="popper" align="start">
+    {sources.map((source) => (
+     <SelectItem key={source.id} value={source.id}>
+      {`${source.label} · ${source.audio ? t("audio.recordingSource") : t("audio.readAloudSource")}`}
+     </SelectItem>
+    ))}
+   </SelectContent>
+  </Select>
+ );
+
+ if (current.audio) {
+  return (
+   <LessonAudioPlayer
+    key={current.audio.src}
+    audio={current.audio}
+    sticky={sticky}
+    trackPicker={picker}
+    onPlayingChange={(playing) => setPlayingSourceId(playing ? current.id : "")}
+   />
+  );
  }
 
  return (
-  <div
-   className={cn(
-    "grid min-w-0 gap-2 rounded-lg border border-border-subtle bg-surface p-2",
-    sticky && "sticky top-0 z-20",
-   )}
-  >
-   <div
-    role="group"
-    aria-label={t("audio.tracksLabel")}
-    className="flex min-w-0 flex-wrap items-center gap-1.5"
-   >
-    {tracks.map((track, index) => (
-     <Button
-      key={`${track.src}:${index}`}
-      type="button"
-      size="compact"
-      variant={selectedIndex === index ? "secondary" : "ghost"}
-      aria-pressed={selectedIndex === index}
-      onClick={() => setSelectedIndex(index)}
-     >
-      {track.label ?? t("audio.defaultLabel")}
-     </Button>
-    ))}
+  <div className={listeningBarClassName(sticky)}>
+   <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+    <div className="flex min-w-0 flex-1 items-center gap-1.5">
+     <Volume2 className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+     {picker}
+    </div>
+    <Typography variant="caption" tone="muted" className="shrink-0">
+     {t("audio.noRecording")}
+    </Typography>
    </div>
-   <LessonAudioPlayer key={activeTrack.src} audio={activeTrack} sticky={false} embedded />
+   <div className="flex min-w-0 items-center gap-1.5">{readAloudControls}</div>
   </div>
  );
 }

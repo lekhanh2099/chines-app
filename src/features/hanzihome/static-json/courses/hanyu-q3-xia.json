@@ -2016,7 +2016,7 @@
      "traditional": "",
      "pinyin": "Gāo Míng",
      "pos": "Tên riêng",
-     "hanviet": "cao minh",
+     "hanviet": "Cao Minh",
      "meaning": "Cao Minh; tên riêng, cũng có nghĩa cao minh/giỏi"
     },
     {
@@ -2025,7 +2025,7 @@
      "traditional": "",
      "pinyin": "Lǐ Wén",
      "pos": "Tên riêng",
-     "hanviet": "lý văn",
+     "hanviet": "Lý Văn",
      "meaning": "Lý Văn, tên riêng"
     },
     {
@@ -2034,7 +2034,7 @@
      "traditional": "",
      "pinyin": "Kè Fēng",
      "pos": "Tên riêng",
-     "hanviet": "khắc phong",
+     "hanviet": "Khắc Phong",
      "meaning": "Khắc Phong, tên riêng theo bài"
     },
     {
@@ -2151,7 +2151,7 @@
      "traditional": "",
      "pinyin": "Xú Xiákè",
      "pos": "Tên riêng",
-     "hanviet": "từ hà khách",
+     "hanviet": "Từ Hà Khách",
      "meaning": "Từ Hà Khách, nhà du hành/địa lý gia/văn học gia đời Minh"
     },
     {
@@ -2160,7 +2160,7 @@
      "traditional": "",
      "pinyin": "Xú Xiákè Yóujì",
      "pos": "Tên riêng",
-     "hanviet": "từ hà khách du ký",
+     "hanviet": "Từ Hà Khách du ký",
      "meaning": "Từ Hà Khách du ký, tên tác phẩm"
     },
     {
@@ -3388,7 +3388,7 @@
      "traditional": "",
      "pinyin": "bǐrú",
      "pos": "Động từ",
-     "hanviet": "tỉ như",
+     "hanviet": "tỷ như",
      "meaning": "ví dụ như, chẳng hạn như"
     },
     {
@@ -3802,7 +3802,7 @@
      "traditional": "",
      "pinyin": "hǎo / hào",
      "pos": "Tính từ",
-     "hanviet": "hảo / hiếu",
+     "hanviet": "hảo",
      "meaning": "tốt; dễ; xong; thích/ham"
     },
     {
@@ -3820,7 +3820,7 @@
      "traditional": "",
      "pinyin": "zhī / zhǐ",
      "pos": "Lượng từ",
-     "hanviet": "chích / chỉ",
+     "hanviet": "chích",
      "meaning": "con/cái; chỉ, chỉ có"
     },
     {
@@ -3901,7 +3901,7 @@
      "traditional": "",
      "pinyin": "Lǚ",
      "pos": "Tên riêng",
-     "hanviet": "lữ",
+     "hanviet": "Lữ",
      "meaning": "họ Lữ; âm luật cổ; chữ trong bài giảng"
     },
     {
@@ -3910,7 +3910,7 @@
      "traditional": "",
      "pinyin": "zé / rèn",
      "pos": "Danh tố",
-     "hanviet": "",
+     "hanviet": "trách (nhiệm)",
      "meaning": "trách nhiệm; trách cứ trong các từ ghép"
     },
     {
@@ -3919,7 +3919,7 @@
      "traditional": "",
      "pinyin": "qiáng",
      "pos": "Phó từ",
-     "hanviet": "",
+     "hanviet": "cường",
      "meaning": "cố sức; gắng gượng; miễn cưỡng dùng sức"
     },
     {
@@ -3928,7 +3928,7 @@
      "traditional": "",
      "pinyin": "rěn",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "nhẫn",
      "meaning": "nhịn; chịu đựng"
     },
     {
@@ -3937,7 +3937,7 @@
      "traditional": "",
      "pinyin": "jiěshì",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "giải thích",
      "meaning": "giải thích"
     },
     {
@@ -3945,8 +3945,8 @@
      "hanzi": "兴致勃勃",
      "traditional": "",
      "pinyin": "xìngzhì bóbó",
-     "pos": "Cụm từ / Thành ngữ",
-     "hanviet": "",
+     "pos": "Thành ngữ",
+     "hanviet": "hứng trí bột bột",
      "meaning": "hứng thú dạt dào; rất hào hứng"
     }
    ]
@@ -5321,7 +5321,7 @@
      "traditional": "",
      "pinyin": "rènhé",
      "pos": "Đại từ / định ngữ phiếm chỉ",
-     "hanviet": "nhiệm hà",
+     "hanviet": "nhậm hà",
      "meaning": "bất kỳ; bất cứ"
     },
     {
@@ -5348,7 +5348,7 @@
      "traditional": "",
      "pinyin": "fēn/fèn",
      "pos": "Động từ / danh từ / lượng từ",
-     "hanviet": "phân / phận",
+     "hanviet": "phân",
      "meaning": "chia; phân biệt; điểm; phút; phần"
     },
     {
@@ -5771,7 +5771,7 @@
      "traditional": "",
      "pinyin": "cóngzhōng",
      "pos": "Phó từ",
-     "hanviet": "",
+     "hanviet": "tùng trung",
      "meaning": "từ trong đó; qua đó"
     },
     {
@@ -5780,7 +5780,7 @@
      "traditional": "",
      "pinyin": "tíxīn-diàodǎn",
      "pos": "Thành ngữ",
-     "hanviet": "",
+     "hanviet": "đề tâm điếu đảm",
      "meaning": "lo ngay ngáy; thấp thỏm lo sợ"
     },
     {
@@ -5789,7 +5789,7 @@
      "traditional": "",
      "pinyin": "yìshi",
      "pos": "Danh từ / Động từ",
-     "hanviet": "",
+     "hanviet": "ý thức",
      "meaning": "ý thức; nhận ra"
     },
     {
@@ -5798,7 +5798,7 @@
      "traditional": "",
      "pinyin": "rèxīn",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "nhiệt tâm",
      "meaning": "nhiệt tình; tốt bụng"
     },
     {
@@ -5807,7 +5807,7 @@
      "traditional": "",
      "pinyin": "xiǎoxīn-yìyì",
      "pos": "Thành ngữ",
-     "hanviet": "",
+     "hanviet": "tiểu tâm dực dực",
      "meaning": "hết sức cẩn thận; cẩn thận từng li từng tí"
     },
     {
@@ -5816,7 +5816,7 @@
      "traditional": "",
      "pinyin": "zhēnchéng",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "chân thành",
      "meaning": "chân thành"
     },
     {
@@ -5824,8 +5824,8 @@
      "hanzi": "林老师",
      "traditional": "",
      "pinyin": "Lín lǎoshī",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Lâm lão sư",
      "meaning": "cô/thầy Lâm; giáo viên họ Lâm trong bài"
     }
    ]
@@ -7155,7 +7155,7 @@
      "traditional": "",
      "pinyin": "huānténg",
      "pos": "Động từ",
-     "hanviet": "Hoan đằng",
+     "hanviet": "hoan đằng",
      "meaning": "vui mừng, phấn khởi, náo nức"
     },
     {
@@ -7164,7 +7164,7 @@
      "traditional": "",
      "pinyin": "kēxuéjiā",
      "pos": "Danh từ",
-     "hanviet": "Khoa học gia",
+     "hanviet": "khoa học gia",
      "meaning": "nhà khoa học"
     },
     {
@@ -7173,7 +7173,7 @@
      "traditional": "",
      "pinyin": "chénggōng",
      "pos": "Động từ",
-     "hanviet": "Thành công",
+     "hanviet": "thành công",
      "meaning": "thành công"
     },
     {
@@ -7181,8 +7181,8 @@
      "hanzi": "地球",
      "traditional": "",
      "pinyin": "dìqiú",
-     "pos": "Tên riêng",
-     "hanviet": "Địa cầu",
+     "pos": "Danh từ",
+     "hanviet": "địa cầu",
      "meaning": "Trái Đất"
     },
     {
@@ -7191,7 +7191,7 @@
      "traditional": "",
      "pinyin": "fāshè",
      "pos": "Động từ",
-     "hanviet": "Phát xạ",
+     "hanviet": "phát xạ",
      "meaning": "phóng, bắn, phát xạ"
     },
     {
@@ -7200,7 +7200,7 @@
      "traditional": "",
      "pinyin": "wèixīng",
      "pos": "Danh từ",
-     "hanviet": "Vệ tinh",
+     "hanviet": "vệ tinh",
      "meaning": "vệ tinh"
     },
     {
@@ -7209,7 +7209,7 @@
      "traditional": "",
      "pinyin": "mùqián",
      "pos": "Phó từ",
-     "hanviet": "Mục tiền",
+     "hanviet": "mục tiền",
      "meaning": "hiện nay, trước mắt"
     },
     {
@@ -7218,7 +7218,7 @@
      "traditional": "",
      "pinyin": "tíngliú",
      "pos": "Động từ",
-     "hanviet": "Đình lưu",
+     "hanviet": "đình lưu",
      "meaning": "dừng lại, lưu lại"
     },
     {
@@ -7236,7 +7236,7 @@
      "traditional": "",
      "pinyin": "dìqū",
      "pos": "Danh từ",
-     "hanviet": "Địa khu",
+     "hanviet": "địa khu",
      "meaning": "khu vực, vùng"
     },
     {
@@ -7245,7 +7245,7 @@
      "traditional": "",
      "pinyin": "shàngkōng",
      "pos": "Danh từ",
-     "hanviet": "Thượng không",
+     "hanviet": "thượng không",
      "meaning": "vùng trời phía trên"
     },
     {
@@ -7254,7 +7254,7 @@
      "traditional": "",
      "pinyin": "liánxù búduàn",
      "pos": "Cụm tính từ",
-     "hanviet": "Liên tục bất đoạn",
+     "hanviet": "liên tục bất đoạn",
      "meaning": "liên tục không ngừng"
     },
     {
@@ -7263,7 +7263,7 @@
      "traditional": "",
      "pinyin": "fāhuí",
      "pos": "Cụm động từ",
-     "hanviet": "Phát hồi",
+     "hanviet": "phát hồi",
      "meaning": "gửi/truyền về"
     },
     {
@@ -7272,7 +7272,7 @@
      "traditional": "",
      "pinyin": "zhàopiàn",
      "pos": "Danh từ",
-     "hanviet": "Chiếu phiến",
+     "hanviet": "chiếu phiến",
      "meaning": "bức ảnh, ảnh chụp"
     },
     {
@@ -7281,7 +7281,7 @@
      "traditional": "",
      "pinyin": "xìnhào",
      "pos": "Danh từ",
-     "hanviet": "Tín hiệu",
+     "hanviet": "tín hiệu",
      "meaning": "tín hiệu"
     },
     {
@@ -7290,7 +7290,7 @@
      "traditional": "",
      "pinyin": "yóuyú",
      "pos": "Giới từ",
-     "hanviet": "Do vu",
+     "hanviet": "do vu",
      "meaning": "do, bởi vì"
     },
     {
@@ -7299,7 +7299,7 @@
      "traditional": "",
      "pinyin": "kěnéng",
      "pos": "Tính từ",
-     "hanviet": "Khả năng",
+     "hanviet": "khả năng",
      "meaning": "có thể; khả năng"
     },
     {
@@ -7308,7 +7308,7 @@
      "traditional": "",
      "pinyin": "huòdé",
      "pos": "Động từ",
-     "hanviet": "Hoạch đắc",
+     "hanviet": "hoạch đắc",
      "meaning": "đạt được, thu được"
     },
     {
@@ -7317,7 +7317,7 @@
      "traditional": "",
      "pinyin": "bù shǎo",
      "pos": "Cụm tính từ",
-     "hanviet": "Bất thiểu",
+     "hanviet": "bất thiểu",
      "meaning": "không ít, khá nhiều"
     },
     {
@@ -7326,7 +7326,7 @@
      "traditional": "",
      "pinyin": "zhēnguì",
      "pos": "Tính từ",
-     "hanviet": "Trân quý",
+     "hanviet": "trân quý",
      "meaning": "quý giá"
     },
     {
@@ -7335,7 +7335,7 @@
      "traditional": "",
      "pinyin": "zīliào",
      "pos": "Danh từ",
-     "hanviet": "Tư liệu",
+     "hanviet": "tư liệu",
      "meaning": "tài liệu, dữ liệu"
     },
     {
@@ -7344,7 +7344,7 @@
      "traditional": "",
      "pinyin": "zàirén fēichuán",
      "pos": "Cụm danh từ",
-     "hanviet": "Tải nhân phi thuyền",
+     "hanviet": "tải nhân phi thuyền",
      "meaning": "tàu vũ trụ có người lái"
     },
     {
@@ -7353,7 +7353,7 @@
      "traditional": "",
      "pinyin": "dēng shàng",
      "pos": "Cụm động từ",
-     "hanviet": "Đăng thượng",
+     "hanviet": "đăng thượng",
      "meaning": "leo lên, đặt chân lên"
     },
     {
@@ -7362,7 +7362,7 @@
      "traditional": "",
      "pinyin": "jiùjìng",
      "pos": "Phó từ",
-     "hanviet": "Cứu cánh",
+     "hanviet": "cứu cánh",
      "meaning": "rốt cuộc, cuối cùng thì"
     },
     {
@@ -7371,7 +7371,7 @@
      "traditional": "",
      "pinyin": "néngfǒu",
      "pos": "Cụm cố định",
-     "hanviet": "Năng phủ",
+     "hanviet": "năng phủ",
      "meaning": "có thể hay không"
     },
     {
@@ -7380,7 +7380,7 @@
      "traditional": "",
      "pinyin": "shíxiàn",
      "pos": "Động từ",
-     "hanviet": "Thực hiện",
+     "hanviet": "thực hiện",
      "meaning": "thực hiện, biến thành hiện thực"
     },
     {
@@ -7389,7 +7389,7 @@
      "traditional": "",
      "pinyin": "zhòngdà",
      "pos": "Tính từ",
-     "hanviet": "Trọng đại",
+     "hanviet": "trọng đại",
      "meaning": "trọng đại, quan trọng lớn"
     },
     {
@@ -7398,7 +7398,7 @@
      "traditional": "",
      "pinyin": "yǐjīng",
      "pos": "Phó từ",
-     "hanviet": "Dĩ kinh",
+     "hanviet": "dĩ kinh",
      "meaning": "đã"
     },
     {
@@ -7407,7 +7407,7 @@
      "traditional": "",
      "pinyin": "qǔdé",
      "pos": "Động từ",
-     "hanviet": "Thủ đắc",
+     "hanviet": "thủ đắc",
      "meaning": "đạt được, giành được"
     },
     {
@@ -7416,7 +7416,7 @@
      "traditional": "",
      "pinyin": "mǒuxiē",
      "pos": "Đại từ",
-     "hanviet": "Mỗ ta",
+     "hanviet": "mỗ ta",
      "meaning": "một số nào đó"
     },
     {
@@ -7425,7 +7425,7 @@
      "traditional": "",
      "pinyin": "tūpò",
      "pos": "Danh từ",
-     "hanviet": "Đột phá",
+     "hanviet": "đột phá",
      "meaning": "đột phá, bước tiến vượt qua trở ngại"
     },
     {
@@ -7443,7 +7443,7 @@
      "traditional": "",
      "pinyin": "jìzhě zhāodàihuì",
      "pos": "Cụm danh từ",
-     "hanviet": "Ký giả chiêu đãi hội",
+     "hanviet": "ký giả chiêu đãi hội",
      "meaning": "họp báo"
     },
     {
@@ -7452,7 +7452,7 @@
      "traditional": "",
      "pinyin": "jìnxíng",
      "pos": "Động từ",
-     "hanviet": "Tiến hành",
+     "hanviet": "tiến hành",
      "meaning": "tiến hành, đang diễn ra"
     },
     {
@@ -7461,7 +7461,7 @@
      "traditional": "",
      "pinyin": "déchū",
      "pos": "Cụm động từ",
-     "hanviet": "Đắc xuất",
+     "hanviet": "đắc xuất",
      "meaning": "rút ra, đưa ra kết luận"
     },
     {
@@ -7470,7 +7470,7 @@
      "traditional": "",
      "pinyin": "jiélùn",
      "pos": "Danh từ",
-     "hanviet": "Kết luận",
+     "hanviet": "kết luận",
      "meaning": "kết luận"
     },
     {
@@ -7488,7 +7488,7 @@
      "traditional": "",
      "pinyin": "jiàoshòu",
      "pos": "Danh từ",
-     "hanviet": "Giáo thụ",
+     "hanviet": "giáo thụ",
      "meaning": "giáo sư"
     },
     {
@@ -7497,7 +7497,7 @@
      "traditional": "",
      "pinyin": "shēngmìng",
      "pos": "Danh từ",
-     "hanviet": "Sinh mệnh",
+     "hanviet": "sinh mệnh",
      "meaning": "sự sống, sinh mệnh"
     },
     {
@@ -7506,7 +7506,7 @@
      "traditional": "",
      "pinyin": "cúnzài",
      "pos": "Động từ",
-     "hanviet": "Tồn tại",
+     "hanviet": "tồn tại",
      "meaning": "tồn tại"
     },
     {
@@ -7515,7 +7515,7 @@
      "traditional": "",
      "pinyin": "jièshào",
      "pos": "Động từ",
-     "hanviet": "Giới thiệu",
+     "hanviet": "giới thiệu",
      "meaning": "giới thiệu"
     },
     {
@@ -7524,7 +7524,7 @@
      "traditional": "",
      "pinyin": "yíxiàr",
      "pos": "Cụm cố định",
-     "hanviet": "Nhất hạ nhi",
+     "hanviet": "nhất hạ nhi",
      "meaning": "một chút, thử một chút"
     },
     {
@@ -7542,7 +7542,7 @@
      "traditional": "",
      "pinyin": "wèndào",
      "pos": "Động từ",
-     "hanviet": "Vấn đạo",
+     "hanviet": "vấn đạo",
      "meaning": "hỏi rằng"
     },
     {
@@ -7551,7 +7551,7 @@
      "traditional": "",
      "pinyin": "dōu",
      "pos": "Phó từ",
-     "hanviet": "Đô",
+     "hanviet": "đô",
      "meaning": "đều, tất cả đều"
     },
     {
@@ -7560,7 +7560,7 @@
      "traditional": "",
      "pinyin": "yóu",
      "pos": "Giới từ",
-     "hanviet": "Do",
+     "hanviet": "do",
      "meaning": "do, bởi, từ"
     },
     {
@@ -7569,7 +7569,7 @@
      "traditional": "",
      "pinyin": "yì zhǒng",
      "pos": "Cụm cố định",
-     "hanviet": "Nhất chủng",
+     "hanviet": "nhất chủng",
      "meaning": "một loại"
     },
     {
@@ -7578,7 +7578,7 @@
      "traditional": "",
      "pinyin": "jiānyìng wúbǐ",
      "pos": "Cụm tính từ",
-     "hanviet": "Kiên ngạnh vô bỉ",
+     "hanviet": "kiên ngạnh vô bỉ",
      "meaning": "cứng vô cùng, cứng không gì sánh được"
     },
     {
@@ -7587,7 +7587,7 @@
      "traditional": "",
      "pinyin": "hùnníngtǔ",
      "pos": "Danh từ",
-     "hanviet": "Hỗn ngưng thổ",
+     "hanviet": "hỗn ngưng thổ",
      "meaning": "bê tông"
     },
     {
@@ -7596,7 +7596,7 @@
      "traditional": "",
      "pinyin": "fùgài",
      "pos": "Động từ",
-     "hanviet": "Phúc cái",
+     "hanviet": "phúc cái",
      "meaning": "che phủ, bao phủ"
     },
     {
@@ -7605,7 +7605,7 @@
      "traditional": "",
      "pinyin": "zhè jiùshì shuō",
      "pos": "Cụm cố định",
-     "hanviet": "Giá tựu thị thuyết",
+     "hanviet": "giá tựu thị thuyết",
      "meaning": "điều này có nghĩa là, nói cách khác là"
     },
     {
@@ -7614,7 +7614,7 @@
      "traditional": "",
      "pinyin": "rènhé",
      "pos": "Đại từ",
-     "hanviet": "Nhậm hà",
+     "hanviet": "nhậm hà",
      "meaning": "bất kỳ, bất cứ"
     },
     {
@@ -7623,7 +7623,7 @@
      "traditional": "",
      "pinyin": "zhíwù",
      "pos": "Danh từ",
-     "hanviet": "Thực vật",
+     "hanviet": "thực vật",
      "meaning": "thực vật, cây cối"
     },
     {
@@ -7632,7 +7632,7 @@
      "traditional": "",
      "pinyin": "shēngzhǎng",
      "pos": "Động từ",
-     "hanviet": "Sinh trưởng",
+     "hanviet": "sinh trưởng",
      "meaning": "sinh trưởng, lớn lên"
     },
     {
@@ -7641,7 +7641,7 @@
      "traditional": "",
      "pinyin": "dì èr",
      "pos": "Số từ",
-     "hanviet": "Đệ nhị",
+     "hanviet": "đệ nhị",
      "meaning": "thứ hai"
     },
     {
@@ -7650,7 +7650,7 @@
      "traditional": "",
      "pinyin": "dàqì",
      "pos": "Danh từ",
-     "hanviet": "Đại khí",
+     "hanviet": "đại khí",
      "meaning": "khí quyển; phóng khoáng tùy ngữ cảnh"
     },
     {
@@ -7659,7 +7659,7 @@
      "traditional": "",
      "pinyin": "yǎnghuàtàn",
      "pos": "Danh từ",
-     "hanviet": "Dưỡng hóa thán",
+     "hanviet": "dưỡng hóa thán",
      "meaning": "oxit carbon, carbon oxide"
     },
     {
@@ -7668,7 +7668,7 @@
      "traditional": "",
      "pinyin": "zhǒngzhǒng",
      "pos": "Cụm tính từ",
-     "hanviet": "Chủng chủng",
+     "hanviet": "chủng chủng",
      "meaning": "đủ loại, mọi loại"
     },
     {
@@ -7677,7 +7677,7 @@
      "traditional": "",
      "pinyin": "yǒuhài",
      "pos": "Tính từ",
-     "hanviet": "Hữu hại",
+     "hanviet": "hữu hại",
      "meaning": "có hại, độc hại"
     },
     {
@@ -7686,7 +7686,7 @@
      "traditional": "",
      "pinyin": "qìtǐ",
      "pos": "Danh từ",
-     "hanviet": "Khí thể",
+     "hanviet": "khí thể",
      "meaning": "chất khí, khí"
     },
     {
@@ -7695,7 +7695,7 @@
      "traditional": "",
      "pinyin": "huánjìng",
      "pos": "Danh từ",
-     "hanviet": "Hoàn cảnh",
+     "hanviet": "hoàn cảnh",
      "meaning": "môi trường, hoàn cảnh"
     },
     {
@@ -7704,7 +7704,7 @@
      "traditional": "",
      "pinyin": "rénlèi",
      "pos": "Danh từ",
-     "hanviet": "Nhân loại",
+     "hanviet": "nhân loại",
      "meaning": "loài người, nhân loại"
     },
     {
@@ -7713,7 +7713,7 @@
      "traditional": "",
      "pinyin": "wúfǎ",
      "pos": "Phó từ",
-     "hanviet": "Vô pháp",
+     "hanviet": "vô pháp",
      "meaning": "không thể, không có cách nào"
     },
     {
@@ -7722,7 +7722,7 @@
      "traditional": "",
      "pinyin": "shēngcún",
      "pos": "Động từ",
-     "hanviet": "Sinh tồn",
+     "hanviet": "sinh tồn",
      "meaning": "sinh tồn, sống sót"
     },
     {
@@ -7731,7 +7731,7 @@
      "traditional": "",
      "pinyin": "yīnwèi",
      "pos": "Liên từ",
-     "hanviet": "Nhân vi",
+     "hanviet": "nhân vi",
      "meaning": "bởi vì, vì"
     },
     {
@@ -7740,7 +7740,7 @@
      "traditional": "",
      "pinyin": "yǎngqì",
      "pos": "Danh từ",
-     "hanviet": "Dưỡng khí",
+     "hanviet": "dưỡng khí",
      "meaning": "khí oxy"
     },
     {
@@ -7749,7 +7749,7 @@
      "traditional": "",
      "pinyin": "suǒyǐ",
      "pos": "Liên từ",
-     "hanviet": "Sở dĩ",
+     "hanviet": "sở dĩ",
      "meaning": "cho nên, vì vậy"
     },
     {
@@ -7758,7 +7758,7 @@
      "traditional": "",
      "pinyin": "rúguǒ",
      "pos": "Liên từ",
-     "hanviet": "Như quả",
+     "hanviet": "như quả",
      "meaning": "nếu, nếu như"
     },
     {
@@ -7767,7 +7767,7 @@
      "traditional": "",
      "pinyin": "yǒu rén",
      "pos": "Cụm cố định",
-     "hanviet": "Hữu nhân",
+     "hanviet": "hữu nhân",
      "meaning": "có người, có ai đó"
     },
     {
@@ -7776,7 +7776,7 @@
      "traditional": "",
      "pinyin": "nàli",
      "pos": "Đại từ",
-     "hanviet": "Ná lý",
+     "hanviet": "na lý",
      "meaning": "ở đó, nơi đó"
     },
     {
@@ -7785,7 +7785,7 @@
      "traditional": "",
      "pinyin": "hūxī",
      "pos": "Động từ",
-     "hanviet": "Hô hấp",
+     "hanviet": "hô hấp",
      "meaning": "hô hấp, thở"
     },
     {
@@ -7794,7 +7794,7 @@
      "traditional": "",
      "pinyin": "zhēn shì",
      "pos": "Cụm cố định",
-     "hanviet": "Chân thị",
+     "hanviet": "chân thị",
      "meaning": "thật là, đúng là"
     },
     {
@@ -7803,7 +7803,7 @@
      "traditional": "",
      "pinyin": "kōngjiān",
      "pos": "Danh từ",
-     "hanviet": "Không gian",
+     "hanviet": "không gian",
      "meaning": "không gian; không gian vũ trụ trong ngữ cảnh bài"
     },
     {
@@ -7812,7 +7812,7 @@
      "traditional": "",
      "pinyin": "jìhuà",
      "pos": "Danh từ",
-     "hanviet": "Kế hoạch",
+     "hanviet": "kế hoạch",
      "meaning": "kế hoạch; lên kế hoạch"
     },
     {
@@ -7821,7 +7821,7 @@
      "traditional": "",
      "pinyin": "liánxì",
      "pos": "Động từ",
-     "hanviet": "Liên hệ",
+     "hanviet": "liên hệ",
      "meaning": "liên hệ, liên lạc"
     },
     {
@@ -7830,7 +7830,7 @@
      "traditional": "",
      "pinyin": "dāngrán",
      "pos": "Phó từ",
-     "hanviet": "Đương nhiên",
+     "hanviet": "đương nhiên",
      "meaning": "tất nhiên, dĩ nhiên"
     },
     {
@@ -7839,7 +7839,7 @@
      "traditional": "",
      "pinyin": "zhèyàng",
      "pos": "Đại từ",
-     "hanviet": "Giá dạng",
+     "hanviet": "giá dạng",
      "meaning": "như vậy, kiểu này"
     },
     {
@@ -7848,7 +7848,7 @@
      "traditional": "",
      "pinyin": "hái děi",
      "pos": "Cụm cố định",
-     "hanviet": "Hoàn đắc",
+     "hanviet": "hoàn đắc",
      "meaning": "còn phải, vẫn phải"
     },
     {
@@ -7857,7 +7857,7 @@
      "traditional": "",
      "pinyin": "zìdài",
      "pos": "Động từ",
-     "hanviet": "Tự đới",
+     "hanviet": "tự đới",
      "meaning": "tự mang theo"
     },
     {
@@ -7866,7 +7866,7 @@
      "traditional": "",
      "pinyin": "zhòngliàng",
      "pos": "Danh từ",
-     "hanviet": "Trọng lượng",
+     "hanviet": "trọng lượng",
      "meaning": "trọng lượng, cân nặng"
     },
     {
@@ -7875,7 +7875,7 @@
      "traditional": "",
      "pinyin": "jiāng",
      "pos": "Phó từ",
-     "hanviet": "Tương",
+     "hanviet": "tương",
      "meaning": "sẽ, sắp; đem"
     },
     {
@@ -7884,7 +7884,7 @@
      "traditional": "",
      "pinyin": "bùdébù",
      "pos": "Cụm cố định",
-     "hanviet": "Bất đắc bất",
+     "hanviet": "bất đắc bất",
      "meaning": "buộc phải, không thể không"
     },
     {
@@ -7893,7 +7893,7 @@
      "traditional": "",
      "pinyin": "dàdà",
      "pos": "Phó từ",
-     "hanviet": "Đại đại",
+     "hanviet": "đại đại",
      "meaning": "rất nhiều, đáng kể"
     },
     {
@@ -7902,7 +7902,7 @@
      "traditional": "",
      "pinyin": "zēngjiā",
      "pos": "Động từ",
-     "hanviet": "Tăng gia",
+     "hanviet": "tăng gia",
      "meaning": "tăng lên, thêm vào"
     },
     {
@@ -7911,7 +7911,7 @@
      "traditional": "",
      "pinyin": "nàr",
      "pos": "Đại từ",
-     "hanviet": "Ná nhi",
+     "hanviet": "na nhi",
      "meaning": "chỗ đó, nơi đó"
     },
     {
@@ -7920,7 +7920,7 @@
      "traditional": "",
      "pinyin": "wēixiǎn",
      "pos": "Tính từ",
-     "hanviet": "Nguy hiểm",
+     "hanviet": "nguy hiểm",
      "meaning": "nguy hiểm, rủi ro"
     },
     {
@@ -7929,7 +7929,7 @@
      "traditional": "",
      "pinyin": "qǐng",
      "pos": "Động từ",
-     "hanviet": "Thỉnh",
+     "hanviet": "thỉnh",
      "meaning": "mời, xin, vui lòng"
     },
     {
@@ -7938,7 +7938,7 @@
      "traditional": "",
      "pinyin": "kàn",
      "pos": "Động từ",
-     "hanviet": "Khán",
+     "hanviet": "khán",
      "meaning": "xem, nhìn, đọc, coi"
     },
     {
@@ -7947,7 +7947,7 @@
      "traditional": "",
      "pinyin": "xiàn",
      "pos": "Danh từ",
-     "hanviet": "Tuyến",
+     "hanviet": "tuyến",
      "meaning": "đường, dây, đường nét"
     },
     {
@@ -7956,7 +7956,7 @@
      "traditional": "",
      "pinyin": "shíjì shang",
      "pos": "Phó từ",
-     "hanviet": "Thực tế thượng",
+     "hanviet": "thực tế thượng",
      "meaning": "trên thực tế, thực ra"
     },
     {
@@ -7965,7 +7965,7 @@
      "traditional": "",
      "pinyin": "yì tiáo tiáo",
      "pos": "Cụm cố định",
-     "hanviet": "Nhất điều điều",
+     "hanviet": "nhất điều điều",
      "meaning": "từng đường/từng dòng một"
     },
     {
@@ -7974,7 +7974,7 @@
      "traditional": "",
      "pinyin": "héliú",
      "pos": "Danh từ",
-     "hanviet": "Hà lưu",
+     "hanviet": "hà lưu",
      "meaning": "sông, dòng sông"
     },
     {
@@ -7983,7 +7983,7 @@
      "traditional": "",
      "pinyin": "dàn",
      "pos": "Liên từ",
-     "hanviet": "Đãn",
+     "hanviet": "đãn",
      "meaning": "nhưng, tuy nhiên"
     },
     {
@@ -7992,7 +7992,7 @@
      "traditional": "",
      "pinyin": "yǐ",
      "pos": "Phó từ",
-     "hanviet": "Dĩ",
+     "hanviet": "dĩ",
      "meaning": "đã"
     },
     {
@@ -8001,7 +8001,7 @@
      "traditional": "",
      "pinyin": "fāxiàn",
      "pos": "Động từ",
-     "hanviet": "Phát hiện",
+     "hanviet": "phát hiện",
      "meaning": "phát hiện, nhận ra, tìm thấy"
     },
     {
@@ -8010,7 +8010,7 @@
      "traditional": "",
      "pinyin": "héshuǐ",
      "pos": "Danh từ",
-     "hanviet": "Hà thủy",
+     "hanviet": "hà thủy",
      "meaning": "nước sông"
     },
     {
@@ -8019,7 +8019,7 @@
      "traditional": "",
      "pinyin": "wùzhì",
      "pos": "Danh từ",
-     "hanviet": "Vật chất",
+     "hanviet": "vật chất",
      "meaning": "vật chất, chất"
     },
     {
@@ -8028,7 +8028,7 @@
      "traditional": "",
      "pinyin": "gēnběn",
      "pos": "Phó từ",
-     "hanviet": "Căn bản",
+     "hanviet": "căn bản",
      "meaning": "căn bản; hoàn toàn trong phủ định"
     },
     {
@@ -8037,7 +8037,7 @@
      "traditional": "",
      "pinyin": "yǐnyòng",
      "pos": "Động từ",
-     "hanviet": "Ẩm dụng",
+     "hanviet": "ẩm dụng",
      "meaning": "uống, dùng để uống"
     },
     {
@@ -8046,7 +8046,7 @@
      "traditional": "",
      "pinyin": "yīncǐ",
      "pos": "Liên từ",
-     "hanviet": "Nhân thử",
+     "hanviet": "nhân thử",
      "meaning": "vì vậy, do đó"
     },
     {
@@ -8055,7 +8055,7 @@
      "traditional": "",
      "pinyin": "lián",
      "pos": "Giới từ",
-     "hanviet": "Liên",
+     "hanviet": "liên",
      "meaning": "ngay cả, đến cả; nối liền"
     },
     {
@@ -8064,7 +8064,7 @@
      "traditional": "",
      "pinyin": "hē",
      "pos": "Động từ",
-     "hanviet": "Hát",
+     "hanviet": "hát",
      "meaning": "uống"
     },
     {
@@ -8073,7 +8073,7 @@
      "traditional": "",
      "pinyin": "shuǐ",
      "pos": "Danh từ",
-     "hanviet": "Thủy",
+     "hanviet": "thủy",
      "meaning": "nước"
     },
     {
@@ -8082,7 +8082,7 @@
      "traditional": "",
      "pinyin": "zìjǐ",
      "pos": "Đại từ",
-     "hanviet": "Tự kỷ",
+     "hanviet": "tự kỷ",
      "meaning": "bản thân, tự mình"
     },
     {
@@ -8091,7 +8091,7 @@
      "traditional": "",
      "pinyin": "dài shang",
      "pos": "Cụm động từ",
-     "hanviet": "Đới thượng",
+     "hanviet": "đới thượng",
      "meaning": "mang theo, đem theo"
     },
     {
@@ -8100,7 +8100,7 @@
      "traditional": "",
      "pinyin": "qǐngwèn",
      "pos": "Cụm cố định",
-     "hanviet": "Thỉnh vấn",
+     "hanviet": "thỉnh vấn",
      "meaning": "xin hỏi"
     },
     {
@@ -8109,7 +8109,7 @@
      "traditional": "",
      "pinyin": "hēisè",
      "pos": "Tính từ",
-     "hanviet": "Hắc sắc",
+     "hanviet": "hắc sắc",
      "meaning": "màu đen"
     },
     {
@@ -8118,7 +8118,7 @@
      "traditional": "",
      "pinyin": "kēlì",
      "pos": "Danh từ",
-     "hanviet": "Khỏa lạp",
+     "hanviet": "khỏa lạp",
      "meaning": "hạt, hạt nhỏ"
     },
     {
@@ -8127,7 +8127,7 @@
      "traditional": "",
      "pinyin": "duìcǐ",
      "pos": "Cụm cố định",
-     "hanviet": "Đối thử",
+     "hanviet": "đối thử",
      "meaning": "về điều này, đối với việc này"
     },
     {
@@ -8136,7 +8136,7 @@
      "traditional": "",
      "pinyin": "hái",
      "pos": "Phó từ",
-     "hanviet": "Hoàn",
+     "hanviet": "hoàn",
      "meaning": "vẫn, còn, lại"
     },
     {
@@ -8145,7 +8145,7 @@
      "traditional": "",
      "pinyin": "kěndìng",
      "pos": "Động từ",
-     "hanviet": "Khẳng định",
+     "hanviet": "khẳng định",
      "meaning": "khẳng định, chắc chắn"
     },
     {
@@ -8154,7 +8154,7 @@
      "traditional": "",
      "pinyin": "yěxǔ",
      "pos": "Phó từ",
-     "hanviet": "Dã hứa",
+     "hanviet": "dã hứa",
      "meaning": "có lẽ, có thể"
     },
     {
@@ -8163,7 +8163,7 @@
      "traditional": "",
      "pinyin": "xiē",
      "pos": "Lượng từ",
-     "hanviet": "Ta",
+     "hanviet": "ta",
      "meaning": "một ít, một số, vài"
     },
     {
@@ -8172,7 +8172,7 @@
      "traditional": "",
      "pinyin": "jīnshǔ",
      "pos": "Danh từ",
-     "hanviet": "Kim thuộc",
+     "hanviet": "kim thuộc",
      "meaning": "kim loại"
     },
     {
@@ -8181,7 +8181,7 @@
      "traditional": "",
      "pinyin": "gùdìng",
      "pos": "Tính từ",
-     "hanviet": "Cố định",
+     "hanviet": "cố định",
      "meaning": "cố định, không thay đổi"
     },
     {
@@ -8190,7 +8190,7 @@
      "traditional": "",
      "pinyin": "guǐdào",
      "pos": "Danh từ",
-     "hanviet": "Quỹ đạo",
+     "hanviet": "quỹ đạo",
      "meaning": "quỹ đạo, đường ray, đường đi cố định"
     },
     {
@@ -8199,7 +8199,7 @@
      "traditional": "",
      "pinyin": "bìng",
      "pos": "Liên từ",
-     "hanviet": "Tịnh",
+     "hanviet": "tịnh",
      "meaning": "đồng thời, và; không hề trong 并不"
     },
     {
@@ -8208,7 +8208,7 @@
      "traditional": "",
      "pinyin": "pēn chū",
      "pos": "Cụm động từ",
-     "hanviet": "Phún xuất",
+     "hanviet": "phún xuất",
      "meaning": "phun ra, xịt ra"
     },
     {
@@ -8217,7 +8217,7 @@
      "traditional": "",
      "pinyin": "fāchū",
      "pos": "Cụm động từ",
-     "hanviet": "Phát xuất",
+     "hanviet": "phát xuất",
      "meaning": "phát ra, phát đi"
     },
     {
@@ -8226,7 +8226,7 @@
      "traditional": "",
      "pinyin": "zàoyīn",
      "pos": "Danh từ",
-     "hanviet": "Táo âm",
+     "hanviet": "táo âm",
      "meaning": "tiếng ồn"
     },
     {
@@ -8235,7 +8235,7 @@
      "traditional": "",
      "pinyin": "hùxiāng",
      "pos": "Phó từ",
-     "hanviet": "Hỗ tương",
+     "hanviet": "hỗ tương",
      "meaning": "lẫn nhau, với nhau"
     },
     {
@@ -8244,7 +8244,7 @@
      "traditional": "",
      "pinyin": "pèngzhuàng",
      "pos": "Động từ",
-     "hanviet": "Bính chàng",
+     "hanviet": "bính chàng",
      "meaning": "va chạm, đụng nhau"
     },
     {
@@ -8253,7 +8253,7 @@
      "traditional": "",
      "pinyin": "shùliàng",
      "pos": "Danh từ",
-     "hanviet": "Số lượng",
+     "hanviet": "số lượng",
      "meaning": "số lượng"
     },
     {
@@ -8262,7 +8262,7 @@
      "traditional": "",
      "pinyin": "jīngrén",
      "pos": "Tính từ",
-     "hanviet": "Kinh nhân",
+     "hanviet": "kinh nhân",
      "meaning": "đáng kinh ngạc, làm người ta kinh ngạc"
     },
     {
@@ -8271,7 +8271,7 @@
      "traditional": "",
      "pinyin": "yíwèn",
      "pos": "Danh từ",
-     "hanviet": "Nghi vấn",
+     "hanviet": "nghi vấn",
      "meaning": "nghi vấn, điều nghi ngờ"
     },
     {
@@ -8280,7 +8280,7 @@
      "traditional": "",
      "pinyin": "yùdào",
      "pos": "Động từ",
-     "hanviet": "Ngộ đáo",
+     "hanviet": "ngộ đáo",
      "meaning": "gặp phải, gặp được"
     },
     {
@@ -8289,7 +8289,7 @@
      "traditional": "",
      "pinyin": "tāmen",
      "pos": "Đại từ",
-     "hanviet": "Tha môn",
+     "hanviet": "tha môn",
      "meaning": "chúng, dùng cho vật/động vật"
     },
     {
@@ -8298,7 +8298,7 @@
      "traditional": "",
      "pinyin": "bèi",
      "pos": "Giới từ",
-     "hanviet": "Bị",
+     "hanviet": "bị",
      "meaning": "bị, dấu hiệu bị động"
     },
     {
@@ -8307,7 +8307,7 @@
      "traditional": "",
      "pinyin": "zhuàng",
      "pos": "Động từ",
-     "hanviet": "Chàng",
+     "hanviet": "chàng",
      "meaning": "đâm, va, đụng"
     },
     {
@@ -8316,7 +8316,7 @@
      "traditional": "",
      "pinyin": "ge",
      "pos": "Lượng từ",
-     "hanviet": "Cá",
+     "hanviet": "cá",
      "meaning": "lượng từ; yếu tố bổ trợ trong một số cấu trúc kết quả"
     },
     {
@@ -8325,7 +8325,7 @@
      "traditional": "",
      "pinyin": "xībālàn",
      "pos": "Cụm tính từ",
-     "hanviet": "Hi ba lạn",
+     "hanviet": "hi ba lạn",
      "meaning": "nát bét, tan nát"
     },
     {
@@ -8334,7 +8334,7 @@
      "traditional": "",
      "pinyin": "tuīchí",
      "pos": "Động từ",
-     "hanviet": "Thôi trì",
+     "hanviet": "thôi trì",
      "meaning": "hoãn lại, trì hoãn"
     },
     {
@@ -8343,7 +8343,7 @@
      "traditional": "",
      "pinyin": "nín",
      "pos": "Đại từ",
-     "hanviet": "Nhẫm",
+     "hanviet": "nâm",
      "meaning": "ngài, ông/bà/anh/chị lịch sự"
     },
     {
@@ -8352,7 +8352,7 @@
      "traditional": "",
      "pinyin": "shuō",
      "pos": "Động từ",
-     "hanviet": "Thuyết",
+     "hanviet": "thuyết",
      "meaning": "nói"
     },
     {
@@ -8361,7 +8361,7 @@
      "traditional": "",
      "pinyin": "méi cuò",
      "pos": "Cụm tính từ",
-     "hanviet": "Một thác",
+     "hanviet": "một thác",
      "meaning": "không sai, đúng rồi"
     },
     {
@@ -8370,7 +8370,7 @@
      "traditional": "",
      "pinyin": "nàme",
      "pos": "Liên từ",
-     "hanviet": "Ná ma",
+     "hanviet": "na ma",
      "meaning": "vậy thì, như vậy"
     },
     {
@@ -8379,7 +8379,7 @@
      "traditional": "",
      "pinyin": "shìfǒu",
      "pos": "Cụm cố định",
-     "hanviet": "Thị phủ",
+     "hanviet": "thị phủ",
      "meaning": "có hay không, liệu có... hay không"
     },
     {
@@ -8388,7 +8388,7 @@
      "traditional": "",
      "pinyin": "yìwèizhe",
      "pos": "Động từ",
-     "hanviet": "Ý vị trước",
+     "hanviet": "ý vị trước",
      "meaning": "có nghĩa là, hàm ý rằng"
     },
     {
@@ -8397,7 +8397,7 @@
      "traditional": "",
      "pinyin": "shíshī",
      "pos": "Động từ",
-     "hanviet": "Thực thi",
+     "hanviet": "thực thi",
      "meaning": "thực hiện, thi hành, triển khai"
     },
     {
@@ -8406,7 +8406,7 @@
      "traditional": "",
      "pinyin": "shù nián lái",
      "pos": "Cụm cố định",
-     "hanviet": "Số niên lai",
+     "hanviet": "số niên lai",
      "meaning": "trong nhiều năm qua"
     },
     {
@@ -8415,7 +8415,7 @@
      "traditional": "",
      "pinyin": "búguò",
      "pos": "Liên từ",
-     "hanviet": "Bất quá",
+     "hanviet": "bất quá",
      "meaning": "nhưng, tuy nhiên; chỉ là"
     },
     {
@@ -8424,7 +8424,7 @@
      "traditional": "",
      "pinyin": "zhǐyào",
      "pos": "Liên từ",
-     "hanviet": "Chỉ yếu",
+     "hanviet": "chỉ yếu",
      "meaning": "chỉ cần"
     },
     {
@@ -8433,7 +8433,7 @@
      "traditional": "",
      "pinyin": "ná dào",
      "pos": "Cụm động từ",
-     "hanviet": "Nã đáo",
+     "hanviet": "nã đáo",
      "meaning": "lấy được, nhận được, đạt được"
     },
     {
@@ -8442,7 +8442,7 @@
      "traditional": "",
      "pinyin": "bǔchōng",
      "pos": "Động từ",
-     "hanviet": "Bổ sung",
+     "hanviet": "bổ sung",
      "meaning": "bổ sung, thêm vào"
     },
     {
@@ -8451,7 +8451,7 @@
      "traditional": "",
      "pinyin": "zījīn",
      "pos": "Danh từ",
-     "hanviet": "Tư kim",
+     "hanviet": "tư kim",
      "meaning": "vốn, nguồn vốn"
     },
     {
@@ -8460,7 +8460,7 @@
      "traditional": "",
      "pinyin": "mǎshàng",
      "pos": "Phó từ",
-     "hanviet": "Mã thượng",
+     "hanviet": "mã thượng",
      "meaning": "lập tức, ngay"
     },
     {
@@ -8469,7 +8469,7 @@
      "traditional": "",
      "pinyin": "jìxù",
      "pos": "Động từ",
-     "hanviet": "Kế tục",
+     "hanviet": "kế tục",
      "meaning": "tiếp tục"
     },
     {
@@ -8478,7 +8478,7 @@
      "traditional": "",
      "pinyin": "kāizhǎn",
      "pos": "Động từ",
-     "hanviet": "Khai triển",
+     "hanviet": "khai triển",
      "meaning": "triển khai, mở rộng, phát động"
     },
     {
@@ -8487,7 +8487,7 @@
      "traditional": "",
      "pinyin": "xiānsheng",
      "pos": "Danh từ",
-     "hanviet": "Tiên sinh",
+     "hanviet": "tiên sinh",
      "meaning": "ông, ngài; chồng trong một số ngữ cảnh"
     },
     {
@@ -8496,7 +8496,7 @@
      "traditional": "",
      "pinyin": "wèishénme",
      "pos": "Đại từ",
-     "hanviet": "Vị thập ma",
+     "hanviet": "vị thập ma",
      "meaning": "tại sao, vì sao"
     },
     {
@@ -8505,7 +8505,7 @@
      "traditional": "",
      "pinyin": "yào",
      "pos": "Động từ",
-     "hanviet": "Yếu",
+     "hanviet": "yếu",
      "meaning": "muốn; phải; cần; sắp"
     },
     {
@@ -8514,7 +8514,7 @@
      "traditional": "",
      "pinyin": "hàofèi",
      "pos": "Động từ",
-     "hanviet": "Hao phí",
+     "hanviet": "hao phí",
      "meaning": "tiêu tốn, hao phí"
     },
     {
@@ -8523,7 +8523,7 @@
      "traditional": "",
      "pinyin": "shù shí yì",
      "pos": "Cụm cố định",
-     "hanviet": "Số thập ức",
+     "hanviet": "số thập ức",
      "meaning": "hàng mấy chục tỷ"
     },
     {
@@ -8532,7 +8532,7 @@
      "traditional": "",
      "pinyin": "jīnyuán",
      "pos": "Danh từ",
-     "hanviet": "Kim nguyên",
+     "hanviet": "kim nguyên",
      "meaning": "kim nguyên, đơn vị tiền giả tưởng của Sao Kim"
     },
     {
@@ -8541,7 +8541,7 @@
      "traditional": "",
      "pinyin": "huòbì",
      "pos": "Danh từ",
-     "hanviet": "Hóa tệ",
+     "hanviet": "hóa tệ",
      "meaning": "tiền tệ"
     },
     {
@@ -8550,7 +8550,7 @@
      "traditional": "",
      "pinyin": "xiàng",
      "pos": "Giới từ",
-     "hanviet": "Hướng",
+     "hanviet": "hướng",
      "meaning": "về phía, hướng tới; với"
     },
     {
@@ -8559,7 +8559,7 @@
      "traditional": "",
      "pinyin": "mùdì",
      "pos": "Danh từ",
-     "hanviet": "Mục đích",
+     "hanviet": "mục đích",
      "meaning": "mục đích"
     },
     {
@@ -8568,7 +8568,7 @@
      "traditional": "",
      "pinyin": "dāng",
      "pos": "Giới từ",
-     "hanviet": "Đương",
+     "hanviet": "đương",
      "meaning": "khi; đảm nhiệm; nên; coi như"
     },
     {
@@ -8577,7 +8577,7 @@
      "traditional": "",
      "pinyin": "xuéhuì",
      "pos": "Cụm động từ",
-     "hanviet": "Học hội",
+     "hanviet": "học hội",
      "meaning": "học được, học xong và biết làm"
     },
     {
@@ -8586,7 +8586,7 @@
      "traditional": "",
      "pinyin": "shí",
      "pos": "Danh từ",
-     "hanviet": "Thời",
+     "hanviet": "thời",
      "meaning": "lúc, thời gian, khi"
     },
     {
@@ -8595,7 +8595,7 @@
      "traditional": "",
      "pinyin": "yǔzhòu",
      "pos": "Danh từ",
-     "hanviet": "Vũ trụ",
+     "hanviet": "vũ trụ",
      "meaning": "vũ trụ"
     },
     {
@@ -8604,7 +8604,7 @@
      "traditional": "",
      "pinyin": "dìfang",
      "pos": "Danh từ",
-     "hanviet": "Địa phương",
+     "hanviet": "địa phương",
      "meaning": "nơi, chỗ, địa phương"
     },
     {
@@ -8613,7 +8613,7 @@
      "traditional": "",
      "pinyin": "kěyǐ",
      "pos": "Động từ",
-     "hanviet": "Khả dĩ",
+     "hanviet": "khả dĩ",
      "meaning": "có thể, được phép"
     },
     {
@@ -8622,7 +8622,7 @@
      "traditional": "",
      "pinyin": "píng'ān wúshì",
      "pos": "Thành ngữ",
-     "hanviet": "Bình an vô sự",
+     "hanviet": "bình an vô sự",
      "meaning": "bình an vô sự, an toàn không có chuyện gì"
     },
     {
@@ -8631,7 +8631,7 @@
      "traditional": "",
      "pinyin": "kēxué",
      "pos": "Danh từ / Tính từ",
-     "hanviet": "",
+     "hanviet": "khoa học",
      "meaning": "khoa học; có tính khoa học"
     },
     {
@@ -8640,7 +8640,7 @@
      "traditional": "",
      "pinyin": "liánxù",
      "pos": "Động từ / Tính từ / Phó từ",
-     "hanviet": "",
+     "hanviet": "liên tục",
      "meaning": "liên tục, nối tiếp"
     },
     {
@@ -8649,7 +8649,7 @@
      "traditional": "",
      "pinyin": "bùduàn",
      "pos": "Động từ / Phó từ / Tính từ",
-     "hanviet": "",
+     "hanviet": "bất đoạn",
      "meaning": "không ngừng, liên tục"
     },
     {
@@ -8658,7 +8658,7 @@
      "traditional": "",
      "pinyin": "zàirén",
      "pos": "Động từ / Định ngữ",
-     "hanviet": "",
+     "hanviet": "tải nhân",
      "meaning": "chở người; có người lái"
     },
     {
@@ -8667,7 +8667,7 @@
      "traditional": "",
      "pinyin": "fēichuán",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "phi thuyền",
      "meaning": "tàu vũ trụ"
     },
     {
@@ -8676,7 +8676,7 @@
      "traditional": "",
      "pinyin": "mǒu",
      "pos": "Đại từ",
-     "hanviet": "",
+     "hanviet": "mỗ",
      "meaning": "nào đó, một vài, một người/vật nào đó"
     },
     {
@@ -8685,7 +8685,7 @@
      "traditional": "",
      "pinyin": "kējì",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "khoa kỹ",
      "meaning": "khoa học kỹ thuật, công nghệ"
     },
     {
@@ -8694,7 +8694,7 @@
      "traditional": "",
      "pinyin": "jìzhě",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "ký giả",
      "meaning": "phóng viên, nhà báo"
     },
     {
@@ -8703,7 +8703,7 @@
      "traditional": "",
      "pinyin": "zhāodàihuì",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "chiêu đãi hội",
      "meaning": "buổi chiêu đãi, buổi tiếp đón; họp báo/tiếp tân"
     },
     {
@@ -8712,7 +8712,7 @@
      "traditional": "",
      "pinyin": "zhāodài",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "chiêu đãi",
      "meaning": "tiếp đãi, tiếp khách"
     },
     {
@@ -8721,7 +8721,7 @@
      "traditional": "",
      "pinyin": "jiānyìng",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "kiên ngạnh",
      "meaning": "cứng chắc, rắn chắc"
     },
     {
@@ -8730,7 +8730,7 @@
      "traditional": "",
      "pinyin": "yīyǎnghuàtàn",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "nhất dưỡng hóa thán",
      "meaning": "khí carbon monoxide, khí CO"
     },
     {
@@ -8739,7 +8739,7 @@
      "traditional": "",
      "pinyin": "bùkěsīyì",
      "pos": "Tính từ / Thành ngữ",
-     "hanviet": "",
+     "hanviet": "bất khả tư nghị",
      "meaning": "không thể tưởng tượng nổi, khó tin"
     },
     {
@@ -8748,7 +8748,7 @@
      "traditional": "",
      "pinyin": "yán",
      "pos": "Giới từ",
-     "hanviet": "",
+     "hanviet": "duyên",
      "meaning": "men theo, dọc theo"
     },
     {
@@ -8757,7 +8757,7 @@
      "traditional": "",
      "pinyin": "yídòng",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "di động",
      "meaning": "di chuyển"
     },
     {
@@ -8766,7 +8766,7 @@
      "traditional": "",
      "pinyin": "pēn",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "phún",
      "meaning": "phun, phun ra"
     },
     {
@@ -8775,7 +8775,7 @@
      "traditional": "",
      "pinyin": "háowú",
      "pos": "Phó từ",
-     "hanviet": "",
+     "hanviet": "hào vô",
      "meaning": "hoàn toàn không, không hề"
     },
     {
@@ -8784,7 +8784,7 @@
      "traditional": "",
      "pinyin": "shù",
      "pos": "Số từ / Định ngữ số lượng",
-     "hanviet": "",
+     "hanviet": "số",
      "meaning": "vài, mấy, một số"
     },
     {
@@ -8792,8 +8792,8 @@
      "hanzi": "《金星日报》",
      "traditional": "",
      "pinyin": "Jīnxīng Rìbào",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Kim Tinh nhật báo",
      "meaning": "《Nhật báo sao Kim》; tên tờ báo trong bài"
     }
    ]
@@ -10421,7 +10421,7 @@
      "traditional": "",
      "pinyin": "mùguāng",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "mục quang",
      "meaning": "ánh mắt; cái nhìn"
     },
     {
@@ -10430,7 +10430,7 @@
      "traditional": "",
      "pinyin": "kāichǎngbái",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "khai trường bạch",
      "meaning": "lời mở đầu"
     },
     {
@@ -10439,7 +10439,7 @@
      "traditional": "",
      "pinyin": "guàn",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "quán",
      "meaning": "quen; thành thói quen"
     },
     {
@@ -10448,7 +10448,7 @@
      "traditional": "",
      "pinyin": "zhuǎnbiàn",
      "pos": "Động từ / Danh từ",
-     "hanviet": "",
+     "hanviet": "chuyển biến",
      "meaning": "chuyển biến; thay đổi"
     },
     {
@@ -10457,7 +10457,7 @@
      "traditional": "",
      "pinyin": "miǎo",
      "pos": "Lượng từ / Danh từ",
-     "hanviet": "",
+     "hanviet": "miểu",
      "meaning": "giây"
     },
     {
@@ -10466,7 +10466,7 @@
      "traditional": "",
      "pinyin": "bàoqiàn",
      "pos": "Tính từ / Động từ",
-     "hanviet": "",
+     "hanviet": "bão khiểm",
      "meaning": "áy náy; xin lỗi"
     },
     {
@@ -10475,7 +10475,7 @@
      "traditional": "",
      "pinyin": "chúnjié",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "thuần khiết",
      "meaning": "trong sáng; thuần khiết"
     },
     {
@@ -10483,8 +10483,8 @@
      "hanzi": "求知若渴",
      "traditional": "",
      "pinyin": "qiúzhī ruò kě",
-     "pos": "Cụm từ cố định",
-     "hanviet": "",
+     "pos": "Thành ngữ",
+     "hanviet": "cầu tri nhược khát",
      "meaning": "khát khao tri thức"
     }
    ]
@@ -12300,7 +12300,7 @@
      "traditional": "",
      "pinyin": "gǔzhǎng",
      "pos": "Động từ li hợp",
-     "hanviet": "",
+     "hanviet": "cổ chưởng",
      "meaning": "vỗ tay"
     },
     {
@@ -12309,7 +12309,7 @@
      "traditional": "",
      "pinyin": "qiāoqiāo",
      "pos": "Phó từ",
-     "hanviet": "",
+     "hanviet": "tiễu tiễu",
      "meaning": "lặng lẽ, khẽ, âm thầm"
     },
     {
@@ -12318,7 +12318,7 @@
      "traditional": "",
      "pinyin": "juéxīn",
      "pos": "Danh từ / Động từ",
-     "hanviet": "",
+     "hanviet": "quyết tâm",
      "meaning": "quyết tâm; sự quyết tâm"
     },
     {
@@ -12327,7 +12327,7 @@
      "traditional": "",
      "pinyin": "ruǎn",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "nhuyễn",
      "meaning": "mềm; mềm lòng"
     },
     {
@@ -12336,7 +12336,7 @@
      "traditional": "",
      "pinyin": "bǎoxiǎn",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "bảo hiểm",
      "meaning": "bảo hiểm"
     },
     {
@@ -12345,7 +12345,7 @@
      "traditional": "",
      "pinyin": "bǔcháng",
      "pos": "Danh từ / Động từ",
-     "hanviet": "",
+     "hanviet": "bổ thường",
      "meaning": "bồi thường, đền bù"
     },
     {
@@ -12354,7 +12354,7 @@
      "traditional": "",
      "pinyin": "dá",
      "pos": "Lượng từ",
-     "hanviet": "",
+     "hanviet": "đạp",
      "meaning": "xấp, tập giấy"
     }
    ]
@@ -13595,7 +13595,7 @@
      "traditional": "",
      "pinyin": "yóu",
      "pos": "Giới từ",
-     "hanviet": "do/dụ",
+     "hanviet": "do",
      "meaning": "từ; do; bởi"
     },
     {
@@ -13721,7 +13721,7 @@
      "traditional": "",
      "pinyin": "qiǎng",
      "pos": "Động từ",
-     "hanviet": "thưởng/thương",
+     "hanviet": "thương",
      "meaning": "cướp; giành; tranh thủ"
     },
     {
@@ -13946,7 +13946,7 @@
      "traditional": "",
      "pinyin": "dāi",
      "pos": "Động từ",
-     "hanviet": "đãi/đãi",
+     "hanviet": "đãi",
      "meaning": "ở lại, lưu lại; đối đãi khi đọc dài"
     },
     {
@@ -14198,7 +14198,7 @@
      "traditional": "",
      "pinyin": "chǔlǐ",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "xử lý",
      "meaning": "xử lý; giải quyết"
     },
     {
@@ -14207,7 +14207,7 @@
      "traditional": "",
      "pinyin": "tóngshì",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "đồng sự",
      "meaning": "đồng nghiệp"
     },
     {
@@ -14216,7 +14216,7 @@
      "traditional": "",
      "pinyin": "dānwèi",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "đơn vị",
      "meaning": "đơn vị; cơ quan; nơi làm việc"
     },
     {
@@ -14225,7 +14225,7 @@
      "traditional": "",
      "pinyin": "yǔ",
      "pos": "Giới từ / Liên từ",
-     "hanviet": "",
+     "hanviet": "dữ",
      "meaning": "với; cùng với; và"
     }
    ]
@@ -16057,7 +16057,7 @@
      "traditional": "",
      "pinyin": "dāng / dàng",
      "pos": "Từ ngữ pháp",
-     "hanviet": "đương / đáng",
+     "hanviet": "đương",
      "meaning": "khi, làm, đảm nhiệm; xem như; thích đáng"
     },
     {
@@ -16129,7 +16129,7 @@
      "traditional": "",
      "pinyin": "zhīshi",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "tri thức",
      "meaning": "tri thức; kiến thức"
     },
     {
@@ -16138,7 +16138,7 @@
      "traditional": "",
      "pinyin": "cáinéng",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "tài năng",
      "meaning": "tài năng; năng lực"
     },
     {
@@ -16147,7 +16147,7 @@
      "traditional": "",
      "pinyin": "dàoli",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "đạo lý",
      "meaning": "đạo lý; lý lẽ; lý do"
     },
     {
@@ -16156,7 +16156,7 @@
      "traditional": "",
      "pinyin": "chéngshú",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "thành thục",
      "meaning": "chín chắn; trưởng thành; hoàn thiện"
     },
     {
@@ -16165,7 +16165,7 @@
      "traditional": "",
      "pinyin": "xīnlíng",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "tâm linh",
      "meaning": "tâm hồn; tinh thần"
     },
     {
@@ -16174,7 +16174,7 @@
      "traditional": "",
      "pinyin": "quánlì",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "quyền lợi",
      "meaning": "quyền lợi; quyền"
     },
     {
@@ -16183,7 +16183,7 @@
      "traditional": "",
      "pinyin": "yīngbàng",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "Anh bảng",
      "meaning": "bảng Anh"
     },
     {
@@ -16192,7 +16192,7 @@
      "traditional": "",
      "pinyin": "yángé",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "nghiêm cách",
      "meaning": "nghiêm khắc; nghiêm ngặt"
     },
     {
@@ -16201,7 +16201,7 @@
      "traditional": "",
      "pinyin": "jìnqíng",
      "pos": "Phó từ",
-     "hanviet": "",
+     "hanviet": "tận tình",
      "meaning": "thỏa thích; hết mình"
     }
    ]
@@ -18630,7 +18630,7 @@
      "traditional": "",
      "pinyin": "āi / ái",
      "pos": "Động từ",
-     "hanviet": "ai/nhai",
+     "hanviet": "ai",
      "meaning": "sát bên, lần lượt; chịu, bị"
     },
     {
@@ -18648,7 +18648,7 @@
      "traditional": "",
      "pinyin": "shíquán-shíměi",
      "pos": "Thành ngữ / Tính từ",
-     "hanviet": "",
+     "hanviet": "thập toàn thập mỹ",
      "meaning": "hoàn hảo mọi mặt"
     }
    ]
@@ -20445,7 +20445,7 @@
      "traditional": "",
      "pinyin": "jiānkǎo",
      "pos": "Động từ / Danh từ",
-     "hanviet": "giám khảo/giám khảo thi",
+     "hanviet": "giám khảo",
      "meaning": "coi thi, giám sát thi"
     },
     {
@@ -20508,8 +20508,8 @@
      "traditional": "",
      "pinyin": "Ānnī",
      "pos": "Tên riêng",
-     "hanviet": "Anne / Annie",
-     "meaning": "Anne / Annie; trong bài chỉ cô giáo Anne"
+     "hanviet": "",
+     "meaning": "Anne (tên cô giáo trong bài)"
     },
     {
      "id": "hanyu-q3-xia-lesson-22-vocab-synthetic_vocab_e645a9f37af52e83",
@@ -20517,7 +20517,7 @@
      "traditional": "",
      "pinyin": "qiáng",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "cường",
      "meaning": "mạnh hơn; giỏi hơn; tốt hơn"
     },
     {
@@ -20526,7 +20526,7 @@
      "traditional": "",
      "pinyin": "zhèng",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "chứng",
      "meaning": "giấy chứng nhận; thẻ; giấy tờ chứng minh"
     },
     {
@@ -20535,7 +20535,7 @@
      "traditional": "",
      "pinyin": "zhànyòng",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "chiếm dụng",
      "meaning": "chiếm dụng; chiếm lấy để dùng"
     },
     {
@@ -20544,7 +20544,7 @@
      "traditional": "",
      "pinyin": "bù'ān",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "bất an",
      "meaning": "bất an; lo lắng"
     },
     {
@@ -20553,7 +20553,7 @@
      "traditional": "",
      "pinyin": "zéwèn",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "trách vấn",
      "meaning": "trách hỏi; chất vấn"
     },
     {
@@ -20562,7 +20562,7 @@
      "traditional": "",
      "pinyin": "huìhuà",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "hội họa",
      "meaning": "vẽ tranh; hội họa"
     },
     {
@@ -20571,7 +20571,7 @@
      "traditional": "",
      "pinyin": "zhuànkè",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "triện khắc",
      "meaning": "khắc triện; nghệ thuật khắc con dấu"
     },
     {
@@ -20580,7 +20580,7 @@
      "traditional": "",
      "pinyin": "pénjǐng",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "bồn cảnh",
      "meaning": "bonsai; cây cảnh trong chậu"
     },
     {
@@ -20589,7 +20589,7 @@
      "traditional": "",
      "pinyin": "cāngkù",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "thương khố",
      "meaning": "nhà kho; kho hàng"
     },
     {
@@ -20598,7 +20598,7 @@
      "traditional": "",
      "pinyin": "féngbǔ",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "phùng bổ",
      "meaning": "khâu vá; vá lại"
     },
     {
@@ -20607,7 +20607,7 @@
      "traditional": "",
      "pinyin": "zhàngpeng",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "trướng bồng",
      "meaning": "lều; lều bạt"
     },
     {
@@ -20616,7 +20616,7 @@
      "traditional": "",
      "pinyin": "shí",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "thập",
      "meaning": "nhặt; nhặt lên"
     },
     {
@@ -20625,7 +20625,7 @@
      "traditional": "",
      "pinyin": "fúqì",
      "pos": "Tính từ / Động từ trạng thái tâm lý",
-     "hanviet": "",
+     "hanviet": "phục khí",
      "meaning": "phục; chịu phục; tâm phục"
     },
     {
@@ -20634,7 +20634,7 @@
      "traditional": "",
      "pinyin": "běnfèn",
      "pos": "Tính từ / Danh từ",
-     "hanviet": "",
+     "hanviet": "bản phận",
      "meaning": "an phận; đúng bổn phận; thật thà giữ phận"
     }
    ]
@@ -22245,7 +22245,7 @@
      "traditional": "",
      "pinyin": "chū (jí)",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "sơ (cấp)",
      "meaning": "sơ cấp; cấp đầu"
     },
     {
@@ -22254,7 +22254,7 @@
      "traditional": "",
      "pinyin": "zhōng (jí)",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "trung (cấp)",
      "meaning": "trung cấp"
     }
    ]
@@ -26288,7 +26288,7 @@
      "traditional": "",
      "pinyin": "gài",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "cái",
      "meaning": "đắp, phủ, che"
     },
     {
@@ -26297,7 +26297,7 @@
      "traditional": "",
      "pinyin": "wénjù",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "văn cụ",
      "meaning": "văn phòng phẩm, đồ dùng học tập"
     },
     {
@@ -26306,7 +26306,7 @@
      "traditional": "",
      "pinyin": "shímáo",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "thời mao",
      "meaning": "hợp thời, thời thượng"
     },
     {
@@ -26315,7 +26315,7 @@
      "traditional": "",
      "pinyin": "zhēngchǎo",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "tranh sảo",
      "meaning": "cãi nhau, tranh cãi"
     },
     {
@@ -26324,7 +26324,7 @@
      "traditional": "",
      "pinyin": "rén gè yǒu zhì",
      "pos": "Thành ngữ / Cụm cố định",
-     "hanviet": "",
+     "hanviet": "nhân các hữu chí",
      "meaning": "mỗi người có chí hướng riêng"
     },
     {
@@ -26333,7 +26333,7 @@
      "traditional": "",
      "pinyin": "mèn",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "muộn",
      "meaning": "buồn bực, chán, ngột ngạt"
     },
     {
@@ -26342,7 +26342,7 @@
      "traditional": "",
      "pinyin": "shēnqíng",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "thâm tình",
      "meaning": "tình cảm sâu nặng, đầy tình cảm"
     },
     {
@@ -26351,7 +26351,7 @@
      "traditional": "",
      "pinyin": "lún",
      "pos": "Lượng từ",
-     "hanviet": "",
+     "hanviet": "luân",
      "meaning": "vầng/lượt/vòng; lượng từ cho mặt trời, mặt trăng"
     },
     {
@@ -26359,8 +26359,8 @@
      "hanzi": "中秋节",
      "traditional": "",
      "pinyin": "Zhōngqiū Jié",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Trung thu tiết",
      "meaning": "Tết Trung thu"
     }
    ]
@@ -28327,7 +28327,7 @@
      "traditional": "",
      "pinyin": "nánshēng",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "nam sinh",
      "meaning": "nam sinh; học sinh/sinh viên nam"
     },
     {
@@ -28336,7 +28336,7 @@
      "traditional": "",
      "pinyin": "nǚshēng",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "nữ sinh",
      "meaning": "nữ sinh; học sinh/sinh viên nữ"
     },
     {
@@ -28345,7 +28345,7 @@
      "traditional": "",
      "pinyin": "Duānwǔ Jié",
      "pos": "Danh từ riêng",
-     "hanviet": "",
+     "hanviet": "Đoan Ngọ tiết",
      "meaning": "Tết Đoan Ngọ"
     },
     {
@@ -28354,7 +28354,7 @@
      "traditional": "",
      "pinyin": "zòngzi",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "tống tử",
      "meaning": "bánh ú/bánh nếp gói lá dịp Đoan Ngọ"
     },
     {
@@ -28363,7 +28363,7 @@
      "traditional": "",
      "pinyin": "lóngzhōu",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "long chu",
      "meaning": "thuyền rồng"
     },
     {
@@ -28372,7 +28372,7 @@
      "traditional": "",
      "pinyin": "chuánshuō",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "truyền thuyết",
      "meaning": "truyền thuyết"
     },
     {
@@ -28381,7 +28381,7 @@
      "traditional": "",
      "pinyin": "Qū Yuán",
      "pos": "Danh từ riêng",
-     "hanviet": "",
+     "hanviet": "Khuất Nguyên",
      "meaning": "Khuất Nguyên"
     },
     {
@@ -28390,7 +28390,7 @@
      "traditional": "",
      "pinyin": "shūyuǎn",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "sơ viễn",
      "meaning": "xa cách; trở nên xa lạ"
     },
     {
@@ -28399,7 +28399,7 @@
      "traditional": "",
      "pinyin": "yìzhì",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "ức chế",
      "meaning": "kiềm chế; ức chế"
     },
     {
@@ -28408,7 +28408,7 @@
      "traditional": "",
      "pinyin": "bēifèn",
      "pos": "Tính từ",
-     "hanviet": "",
+     "hanviet": "bi phẫn",
      "meaning": "bi phẫn; vừa buồn vừa giận"
     },
     {
@@ -28417,7 +28417,7 @@
      "traditional": "",
      "pinyin": "qiújìn",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "tù cấm",
      "meaning": "giam cầm"
     },
     {
@@ -28426,7 +28426,7 @@
      "traditional": "",
      "pinyin": "gōngzhàn",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "công chiếm",
      "meaning": "đánh chiếm"
     },
     {
@@ -28435,7 +28435,7 @@
      "traditional": "",
      "pinyin": "jīliú",
      "pos": "Danh từ",
-     "hanviet": "",
+     "hanviet": "kích lưu",
      "meaning": "dòng nước xiết"
     },
     {
@@ -28444,7 +28444,7 @@
      "traditional": "",
      "pinyin": "dǎlāo",
      "pos": "Động từ",
-     "hanviet": "",
+     "hanviet": "đả lao",
      "meaning": "vớt; trục vớt"
     },
     {
@@ -28452,8 +28452,8 @@
      "hanzi": "梁山伯",
      "traditional": "",
      "pinyin": "Liáng Shānbó",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Lương Sơn Bá",
      "meaning": "Lương Sơn Bá"
     },
     {
@@ -28461,8 +28461,8 @@
      "hanzi": "祝英台",
      "traditional": "",
      "pinyin": "Zhù Yīngtái",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Chúc Anh Đài",
      "meaning": "Chúc Anh Đài"
     },
     {
@@ -28470,8 +28470,8 @@
      "hanzi": "万松书院",
      "traditional": "",
      "pinyin": "Wànsōng Shūyuàn",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Vạn Tùng thư viện",
      "meaning": "Vạn Tùng Thư Viện"
     },
     {
@@ -28479,8 +28479,8 @@
      "hanzi": "祝家庄",
      "traditional": "",
      "pinyin": "Zhùjiā Zhuāng",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Chúc gia trang",
      "meaning": "Chúc Gia Trang"
     },
     {
@@ -28488,8 +28488,8 @@
      "hanzi": "马文才",
      "traditional": "",
      "pinyin": "Mǎ Wéncái",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Mã Văn Tài",
      "meaning": "Mã Văn Tài"
     },
     {
@@ -28497,8 +28497,8 @@
      "hanzi": "梁祝",
      "traditional": "",
      "pinyin": "Liáng-Zhù",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Lương Chúc",
      "meaning": "Lương Chúc; cách gọi tắt của Lương Sơn Bá và Chúc Anh Đài / khúc nhạc Lương Chúc"
     },
     {
@@ -28506,8 +28506,8 @@
      "hanzi": "杭州",
      "traditional": "",
      "pinyin": "Hángzhōu",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Hàng Châu",
      "meaning": "Hàng Châu"
     },
     {
@@ -28515,8 +28515,8 @@
      "hanzi": "秦国",
      "traditional": "",
      "pinyin": "Qín guó",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Tần quốc",
      "meaning": "nước Tần"
     },
     {
@@ -28524,8 +28524,8 @@
      "hanzi": "楚国",
      "traditional": "",
      "pinyin": "Chǔ guó",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Sở quốc",
      "meaning": "nước Sở"
     },
     {
@@ -28533,8 +28533,8 @@
      "hanzi": "楚怀王",
      "traditional": "",
      "pinyin": "Chǔhuái Wáng",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Sở Hoài Vương",
      "meaning": "Sở Hoài Vương"
     },
     {
@@ -28542,8 +28542,8 @@
      "hanzi": "郢都",
      "traditional": "",
      "pinyin": "Yǐngdū",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Dĩnh Đô",
      "meaning": "Dĩnh Đô"
     },
     {
@@ -28551,8 +28551,8 @@
      "hanzi": "汨罗江",
      "traditional": "",
      "pinyin": "Mìluó Jiāng",
-     "pos": "",
-     "hanviet": "",
+     "pos": "Tên riêng",
+     "hanviet": "Mịch La giang",
      "meaning": "sông Mịch La"
     }
    ]

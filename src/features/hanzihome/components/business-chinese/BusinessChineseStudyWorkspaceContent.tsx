@@ -28,6 +28,7 @@ import { BusinessChineseLessonHeading } from "./BusinessChineseOverviewCard";
 import { type BusinessChineseReviewMode } from "./BusinessChineseReviewView";
 import { useBusinessChineseVocabSearch } from "./BusinessChineseVocabView";
 import { BusinessChineseDesktopTabActions } from "./BusinessChineseWorkspaceToolbar";
+import { hasTextRecording } from "./BusinessChineseTextListeningBar";
 import { BusinessChineseWorkspaceNavMenu } from "./BusinessChineseWorkspaceNavMenu";
 import { BusinessChineseWorkspaceViews } from "./BusinessChineseWorkspaceViews";
 import { LessonExerciseResultsProvider } from "./LessonExerciseResults";
@@ -257,7 +258,7 @@ export function BusinessChineseStudyWorkspaceContent({
         }
         actions={
          <BusinessChineseDesktopTabActions
-          readerToolbar={readerToolbar}
+          readerToolbar={activeView === "text" && hasTextRecording(lesson) ? null : readerToolbar}
           grammarNavigationMenu={
            showCompactGrammarToolbar ? (
             <BusinessChineseGrammarNavigationMenu
@@ -300,6 +301,7 @@ export function BusinessChineseStudyWorkspaceContent({
            displayMode={displayMode}
            effectiveDisplayMode={effectiveDisplayMode}
            readerContent={readerContent}
+           readerToolbar={readerToolbar}
            bookKey={bookKey}
            annotationError={annotationError}
            annotationsError={annotationsError}
