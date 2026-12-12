@@ -18,6 +18,9 @@ import { ContextualHanzi } from "@/features/hanzihome/components/reading/Context
 import { CharacterNoteHint } from "@/features/hanzihome/radical-characters/CharacterNoteHint";
 import { WordOccurrencesHint } from "@/features/hanzihome/vocabulary-index/WordOccurrencesHint";
 
+/** Longer words drop a size so they stay on one line in the narrowest card. */
+const LONG_WORD_LENGTH = 6;
+
 export function VocabPreviewRow({
  hanzi,
  pinyin,
@@ -38,7 +41,7 @@ export function VocabPreviewRow({
  rawMeaning?: string;
  rawHanviet?: string;
  header?: ReactNode;
- /** A compact control at the end of the part-of-speech row, such as the example popover. */
+ /** A compact control in the action row, such as the example popover. */
  footerAction?: ReactNode;
  children?: ReactNode;
 }) {
@@ -48,27 +51,62 @@ export function VocabPreviewRow({
  const isSavedToVault = customVocabList.some((word) => word.hanzi.trim() === hanzi.trim());
 
  const posTags = parsePartOfSpeech(category);
+ const isLongWord = Array.from(hanzi.trim()).length > LONG_WORD_LENGTH;
 
  return (
-  <Card variant="vocabulary" padding="sm" className="flex min-w-0 flex-col gap-1">
-   <div className="flex min-w-0 items-start justify-between gap-2">
-    <div data-vocab-tile className="grid min-w-0 content-start gap-0.5">
-     {header ?? (
-      <>
-       {pinyin ? (
-        <PinyinText as="span" tone="muted" scale="fine">
-         {pinyin}
-        </PinyinText>
-       ) : null}
-       <HanziText as="span" size="card" weight="black" leading="none" wrapping="breakWords">
-        <ContextualHanzi text={hanzi} pinyin={pinyin} pinyinVisible={false} />
-       </HanziText>
-      </>
-     )}
+  <Card variant="vocabulary" padding="sm" className="flex min-w-0 flex-col gap-1.5">
+   <div data-vocab-tile className="grid min-w-0 content-start gap-0.5">
+    {header ?? (
+     <>
+      {pinyin ? (
+       <PinyinText as="span" tone="muted" scale="fine">
+        {pinyin}
+       </PinyinText>
+      ) : null}
+      <HanziText
+       as="span"
+       size={isLongWord ? "large" : "card"}
+       weight="black"
+       leading="none"
+       wrapping="breakWords"
+      >
+       <ContextualHanzi text={hanzi} pinyin={pinyin} pinyinVisible={false} />
+      </HanziText>
+     </>
+    )}
+   </div>
+   {hanviet || meaning ? (
+    <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+     {hanviet ? (
+      <StudyInstructionText
+       variant="caption"
+       tone="muted"
+       weight="semibold"
+       wrapping="preWrap"
+       tracking="subtle"
+       transform="uppercase"
+      >
+       {hanviet}
+      </StudyInstructionText>
+     ) : null}
+     {hanviet && meaning ? (
+      <span aria-hidden="true" className="h-3.5 w-px self-center bg-border-default" />
+     ) : null}
+     {meaning ? (
+      <StudyInstructionText variant="body" tone="default" weight="medium" wrapping="preWrap">
+       {meaning}
+      </StudyInstructionText>
+     ) : null}
+    </div>
+   ) : null}
+   <div className="mt-auto flex min-w-0 items-center justify-between gap-2 border-t border-dashed border-border-subtle pt-1.5">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+     <PartOfSpeechLabel tags={posTags} />
     </div>
     <div className="flex shrink-0 items-center">
      <WordOccurrencesHint hanzi={hanzi} />
      <CharacterNoteHint text={hanzi} />
+     {footerAction}
      <Button
       type="button"
       variant={isSavedToVault ? "active" : "ghost"}
@@ -91,36 +129,6 @@ export function VocabPreviewRow({
      </Button>
     </div>
    </div>
-   {meaning && (
-    <StudyInstructionText variant="body" tone="default" weight="medium" wrapping="preWrap">
-     {meaning}
-    </StudyInstructionText>
-   )}
-   {posTags.length > 0 || hanviet || footerAction ? (
-    <div className="mt-auto flex min-w-0 items-center justify-between gap-2 pt-1">
-     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-      <PartOfSpeechLabel tags={posTags} />
-      {hanviet ? (
-       <>
-        {posTags.length > 0 ? (
-         <span aria-hidden="true" className="h-3.5 w-px bg-border-default" />
-        ) : null}
-        <StudyInstructionText
-         variant="caption"
-         tone="muted"
-         weight="semibold"
-         wrapping="preWrap"
-         tracking="subtle"
-         transform="uppercase"
-        >
-         {hanviet}
-        </StudyInstructionText>
-       </>
-      ) : null}
-     </div>
-     {footerAction}
-    </div>
-   ) : null}
    {children}
   </Card>
  );

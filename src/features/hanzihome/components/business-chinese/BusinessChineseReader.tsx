@@ -11,10 +11,13 @@ export function BusinessChineseReader({
  document,
  bookKey,
  services,
+ stickyToolbar = true,
 }: {
  document: ReaderDocumentModel;
  bookKey: string;
  services?: ReaderServices;
+ /** Off under a sticky audio player, so the two bars never stack over the text. */
+ stickyToolbar?: boolean;
 }) {
  const integration = useLessonReader({
   document,
@@ -33,6 +36,7 @@ export function BusinessChineseReader({
     hideAdvancedTools: true,
     ...integration.services.toolbar,
     ...services?.toolbar,
+    ...(stickyToolbar ? {} : { stickyOffset: "none" }),
    },
    renderReader: ({ content, toolbar }) => {
     const workspace = services?.renderReader ? (
@@ -51,7 +55,13 @@ export function BusinessChineseReader({
      : workspace;
    },
   }),
-  [integration.services, integration.displayMode, integration.updateDisplay, services],
+  [
+   integration.services,
+   integration.displayMode,
+   integration.updateDisplay,
+   services,
+   stickyToolbar,
+  ],
  );
 
  return <Reader data={integration.data} display={integration.display} services={mergedServices} />;

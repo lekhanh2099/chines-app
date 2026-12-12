@@ -1598,7 +1598,10 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   const markup = renderWorkspace(
    <BusinessChineseStudyWorkspace
     books={getTextbookCatalog()}
-    lesson={{ ...lesson, sections: [{ ...section, blocks: section.blocks.slice(0, 2) }] }}
+    lesson={{
+     ...lesson,
+     sections: [{ ...section, audio: undefined, blocks: section.blocks.slice(0, 2) }],
+    }}
    />,
   );
   const toolbar = markup.indexOf("data-reader-toolbar");
@@ -1611,6 +1614,19 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   expect(markup).not.toContain('aria-label="Đoạn sau"');
   expect(markup).not.toContain('aria-label="Tùy chọn đọc &amp; nghe"');
   expect(markup.match(/role="tab"/gu)).toHaveLength(1);
+ });
+
+ it("moves a recorded text tab's listening into one bar inside the document panel", () => {
+  const lesson = getTextbookLesson("nhip-cau", 11);
+  if (!lesson) throw new Error("Expected Nhịp cầu lesson 11.");
+  mockParams = new URLSearchParams("lesson=11&tab=text");
+  const markup = renderWorkspace(
+   <BusinessChineseStudyWorkspace books={getTextbookCatalog()} lesson={lesson} />,
+  );
+  const tabpanel = markup.indexOf('role="tabpanel"');
+  expect(markup.indexOf("data-reader-toolbar")).toBe(-1);
+  expect(markup.indexOf('aria-label="Chọn đoạn băng nghe"')).toBeGreaterThan(tabpanel);
+  expect(markup).toContain('aria-label="Tua lùi 2 giây"');
  });
 
  it("renders the notes tab content when tab=notes is active", () => {

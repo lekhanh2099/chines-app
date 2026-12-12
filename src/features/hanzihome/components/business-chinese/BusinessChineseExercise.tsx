@@ -9,6 +9,7 @@ import { Typography } from "@/components/ui/display/typography";
 import { Input } from "@/components/ui/forms/input";
 import { TranslationText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
+import { useAudioCueSequence } from "@/features/hanzihome/listening/AudioCueSequence";
 import { AudioCueButton } from "@/features/hanzihome/listening/LessonAudioPlayer";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import {
@@ -16,6 +17,7 @@ import {
  splitTrailingTranslation,
 } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import { cn } from "@/lib/utils";
 import { BusinessChineseText, SpeakableBusinessChineseText } from "./BusinessChineseText";
 import { useLessonExerciseResults } from "./LessonExerciseResults";
 import {
@@ -66,7 +68,7 @@ function ExercisePromptHeader({
     </div>
     {audioCue || promptSpeechSegments.length > 0 ? (
      <div className="flex shrink-0 items-center gap-1">
-      {audioCue ? <AudioCueButton cue={audioCue} /> : null}
+      {audioCue ? <AudioCueButton cue={audioCue} sequenceId={blockId} /> : null}
       {promptSpeechSegments.length > 0 ? (
        <MandarinSpeakButton
         text={promptSpeechSegments.join(" ")}
@@ -92,7 +94,7 @@ function ExercisePromptHeader({
     )}
     {audioCue || promptSpeechSegments.length > 0 ? (
      <div className="flex shrink-0 items-center gap-1">
-      {audioCue ? <AudioCueButton cue={audioCue} /> : null}
+      {audioCue ? <AudioCueButton cue={audioCue} sequenceId={blockId} /> : null}
       {promptSpeechSegments.length > 0 ? (
        <MandarinSpeakButton
         text={promptSpeechSegments.join(" ")}
@@ -176,6 +178,7 @@ export function BusinessChineseExercise({
   ? answer.split("\n").map((line) => splitTrailingTranslation(line))
   : [];
  const results = useLessonExerciseResults();
+ const isCuePlaying = useAudioCueSequence().activeId === block.id;
  const previousCorrect = results.latestByBlock.get(block.id);
  const handleCheck = () => {
   const next = evaluatePracticeAnswer(draft, parsed);
@@ -204,7 +207,11 @@ export function BusinessChineseExercise({
   <article
    id={block.id}
    data-textbook-block={block.id}
-   className="grid min-w-0 scroll-mt-24 gap-2 border-t border-border-subtle pt-2"
+   data-audio-cue-target={block.audioCue ? block.id : undefined}
+   className={cn(
+    "grid min-w-0 scroll-mt-24 gap-2 border-t border-border-subtle pt-2 transition-colors",
+    isCuePlaying && "rounded-lg bg-primary/10",
+   )}
   >
    <ExercisePromptHeader
     blockId={block.id}
