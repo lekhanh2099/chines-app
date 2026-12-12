@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { buildCacheKey } from "@/lib/audio/tts-cache";
+import { MAX_TTS_TEXT_LENGTH } from "@/hooks/tts/tts-contract";
 
 const ttsSegmentModeSchema = z.enum(["sentence", "paragraph"]);
 export type TtsSegmentMode = z.output<typeof ttsSegmentModeSchema>;
@@ -26,6 +27,12 @@ export const ttsClipRowSchema = z.strictObject({
  revision: z.number().int().nonnegative(),
  created_at: z.iso.datetime({ offset: true }),
  updated_at: z.iso.datetime({ offset: true }),
+});
+
+export const ttsStudioDraftSchema = ttsClipRowSchema.pick({ title: true, rate: true }).extend({
+ text: z.string().max(MAX_TTS_TEXT_LENGTH),
+ mode: ttsSegmentModeSchema,
+ activeSegmentIndex: z.number().int().nonnegative(),
 });
 
 export const ttsClipDraftSchema = z

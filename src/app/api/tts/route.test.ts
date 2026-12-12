@@ -64,13 +64,13 @@ describe("/api/tts", () => {
   vi.useRealTimers();
  });
 
- beforeEach(() => {
+ beforeEach(({ task }) => {
   createClient.mockReset();
   generate.mockReset();
   getUser.mockReset();
   getVoices.mockReset();
   createClient.mockResolvedValue({ auth: { getUser } });
-  getUser.mockResolvedValue({ data: { user: { id: "user-1" } } });
+  getUser.mockResolvedValue({ data: { user: { id: task.id } } });
   getVoices.mockResolvedValue([xiaoxiaoVoice, taiwanVoice]);
   generate.mockResolvedValue({
    audio: Buffer.from([1, 2, 3]),
@@ -142,6 +142,26 @@ describe("/api/tts", () => {
   expect(generate).toHaveBeenCalledWith("你好", xiaoxiaoVoice.ShortName, {
    rate: "-10%",
   });
+ });
+
+ it("reuses only completed audio for the same authenticated owner, text, rate and voice", async () => {
+  vi.useFakeTimers();
+  const body = { text: "你好", voice: xiaoxiaoVoice.ShortName, rate: 1 };
+  const first = await POST(postRequest(body));
+  const second = await POST(postRequest(body));
+  expect(await second.arrayBuffer()).toEqual(await first.arrayBuffer());
+  expect(second.headers.get("Cache-Control")).toBe("private, no-store");
+  expect(generate).toHaveBeenCalledOnce();
+  getUser.mockResolvedValueOnce({ data: { user: null } });
+  expect((await POST(postRequest(body))).status).toBe(401);
+  getUser.mockResolvedValueOnce({ data: { user: { id: "another-owner" } } });
+  await POST(postRequest(body));
+  await POST(postRequest({ ...body, rate: 1.1 }));
+  await POST(postRequest({ ...body, text: "再见" }));
+  expect(generate).toHaveBeenCalledTimes(4);
+  await vi.advanceTimersByTimeAsync(5 * 60_000);
+  await POST(postRequest(body));
+  expect(generate).toHaveBeenCalledTimes(5);
  });
 
  it("returns 502 when Edge synthesis fails", async () => {

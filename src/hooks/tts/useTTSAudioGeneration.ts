@@ -3,8 +3,8 @@
 import { useCallback, useRef } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
-import { buildCacheKey, getCachedAudio, setCachedAudio } from "@/lib/audio/tts-cache";
-import { DEFAULT_MANDARIN_VOICE, TTS_AUTH_ERROR_MESSAGE } from "./tts-contract";
+import { loadTTSAudio } from "./tts-audio-request";
+import { DEFAULT_MANDARIN_VOICE } from "./tts-contract";
 import type { TTSState } from "./tts-contract";
 import type { useTTSVoices } from "./useTTSVoices";
 
@@ -35,34 +35,16 @@ export function useTTSAudioGeneration({
     return null;
    }
 
-   const availableVoices = await loadVoices();
-   const voiceName = selectedVoiceName || availableVoices[0]?.shortName || DEFAULT_MANDARIN_VOICE;
-
-   const cacheKey = buildCacheKey(normalizedText, voiceName, rate);
-   const cached = await getCachedAudio(cacheKey);
-   if (cached) return cached;
-
    generationAbortControllerRef.current?.abort();
    const controller = new AbortController();
    generationAbortControllerRef.current = controller;
 
    try {
-    const response = await fetch("/api/tts", {
-     method: "POST",
-     headers: { "Content-Type": "application/json" },
-     body: JSON.stringify({
-      text: normalizedText,
-      voice: voiceName,
-      rate,
-     }),
-     signal: controller.signal,
-    });
-    if (response.status === 401) throw new Error(TTS_AUTH_ERROR_MESSAGE);
-    if (!response.ok) throw new Error(`TTS API ${response.status}`);
-
-    const blob = await response.blob();
+    const voiceName =
+     selectedVoiceName || (await loadVoices())[0]?.shortName || DEFAULT_MANDARIN_VOICE;
     if (controller.signal.aborted) return null;
-    await setCachedAudio(cacheKey, blob);
+    const blob = await loadTTSAudio(normalizedText, voiceName, rate, controller);
+    if (controller.signal.aborted) return null;
     setState((current) => ({ ...current, error: null }));
     return blob;
    } catch (error) {

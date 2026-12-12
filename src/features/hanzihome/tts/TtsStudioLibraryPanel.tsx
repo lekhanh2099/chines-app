@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
-import type { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
+import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 import type { useTtsLibrary } from "./useTtsLibrary";
 import type { useTtsStudioPlayback } from "./useTtsStudioPlayback";
 
@@ -26,6 +26,7 @@ export function TtsStudioLibraryPanel({
  openClip: ReturnType<typeof useTtsStudioPlayback>["openClip"];
 }) {
  const t = useTranslations("TtsStudio");
+ const tts = useSharedMandarinTts();
 
  return (
   <Card variant="section" padding="md" className="grid gap-2">
@@ -68,7 +69,20 @@ export function TtsStudioLibraryPanel({
       </Typography>
      </div>
      <div className="flex flex-wrap gap-2">
-      <Button type="button" size="sm" variant="outline" onClick={() => speakSequence([clip.text])}>
+      <Button
+       type="button"
+       size="sm"
+       variant="outline"
+       onClick={() => {
+        if (tts.selectedVoiceName === clip.voice && tts.rate === clip.rate) {
+         speakSequence([clip.text]);
+         return;
+        }
+        void tts
+         .speakWithLifecycle(clip.text, { voiceName: clip.voice, rate: clip.rate })
+         .catch(() => {});
+       }}
+      >
        {t("play")}
       </Button>
       <Button type="button" size="sm" variant="outline" onClick={() => openClip(clip)}>

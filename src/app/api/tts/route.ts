@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { JsonFieldValue } from "@/types/json";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
@@ -12,6 +13,10 @@ const MAX_TEXT_LENGTH = 10_000;
 const MAX_SYNTHESIS_TEXT_BYTES = 4_096;
 const MAX_SYNTHESIS_RETRIES = 2;
 const VOICE_LIST_TTL_MS = 5 * 60 * 1_000;
+// Only reuse completed clips on this server instance, after authentication.
+const AUDIO_TTL_MS = 5 * 60 * 1_000;
+const MAX_AUDIO_BYTES = 16 * 1024 * 1024;
+const audioCache = new Map<string, { expiresAt: number; audio: Buffer<ArrayBuffer> }>();
 const supportedRates = [0.75, 0.8, 0.9, 1, 1.1, 1.15, 1.2, 1.25];
 const ttsSchema = z.object({
  text: z
@@ -122,44 +127,68 @@ export async function POST(request: NextRequest) {
    return NextResponse.json({ error: "Giọng đọc không hợp lệ" }, { status: 400 });
   }
 
-  const synthesisTexts: string[] = [];
-  let synthesisText = "";
-  let synthesisTextBytes = 0;
-  for (const character of text) {
-   const characterBytes = Buffer.byteLength(character);
-   if (synthesisTextBytes + characterBytes > MAX_SYNTHESIS_TEXT_BYTES) {
-    synthesisTexts.push(synthesisText);
-    synthesisText = "";
-    synthesisTextBytes = 0;
+  const key = createHash("sha256")
+   .update(JSON.stringify([user.id, voice, rate, text]))
+   .digest("hex");
+  const cached = audioCache.get(key);
+  let buffer: Buffer<ArrayBuffer>;
+  if (cached && cached.expiresAt > Date.now()) {
+   buffer = cached.audio;
+  } else {
+   const synthesisTexts: string[] = [];
+   let synthesisText = "";
+   let synthesisTextBytes = 0;
+   for (const character of text) {
+    const characterBytes = Buffer.byteLength(character);
+    if (synthesisTextBytes + characterBytes > MAX_SYNTHESIS_TEXT_BYTES) {
+     synthesisTexts.push(synthesisText);
+     synthesisText = "";
+     synthesisTextBytes = 0;
+    }
+    synthesisText += character;
+    synthesisTextBytes += characterBytes;
    }
-   synthesisText += character;
-   synthesisTextBytes += characterBytes;
-  }
-  if (synthesisText) synthesisTexts.push(synthesisText);
+   if (synthesisText) synthesisTexts.push(synthesisText);
 
-  const communication = new EdgeTTSV2();
-  const chunks: Uint8Array[] = [];
-  for (const synthesisText of synthesisTexts) {
-   for (let attempt = 0; attempt <= MAX_SYNTHESIS_RETRIES; attempt += 1) {
-    try {
-     const { audio } = await communication.generate(synthesisText, voice, {
-      rate: formatRate(rate),
-     });
-     if (audio.length === 0) throw new Error("Edge TTS returned no audio");
-     chunks.push(audio);
-     break;
-    } catch (error) {
-     if (
-      !(error instanceof EdgeTTSError && error.status === 429) ||
-      attempt === MAX_SYNTHESIS_RETRIES
-     ) {
-      throw error;
+   const communication = new EdgeTTSV2();
+   const chunks: Uint8Array[] = [];
+   for (const synthesisText of synthesisTexts) {
+    for (let attempt = 0; attempt <= MAX_SYNTHESIS_RETRIES; attempt += 1) {
+     try {
+      const { audio } = await communication.generate(synthesisText, voice, {
+       rate: formatRate(rate),
+      });
+      if (audio.length === 0) throw new Error("Edge TTS returned no audio");
+      chunks.push(audio);
+      break;
+     } catch (error) {
+      if (
+       !(error instanceof EdgeTTSError && error.status === 429) ||
+       attempt === MAX_SYNTHESIS_RETRIES
+      ) {
+       throw error;
+      }
+      await new Promise<void>((resolve) => setTimeout(resolve, 1_000 * 2 ** attempt));
      }
-     await new Promise<void>((resolve) => setTimeout(resolve, 1_000 * 2 ** attempt));
     }
    }
+   buffer = Buffer.concat(chunks);
+
+   if (buffer.length <= MAX_AUDIO_BYTES) {
+    const now = Date.now();
+    let bytes = buffer.length;
+    for (const [id, entry] of audioCache) {
+     if (entry.expiresAt <= now || id === key) audioCache.delete(id);
+     else bytes += entry.audio.length;
+    }
+    for (const [id, entry] of audioCache) {
+     if (bytes <= MAX_AUDIO_BYTES) break;
+     audioCache.delete(id);
+     bytes -= entry.audio.length;
+    }
+    audioCache.set(key, { expiresAt: now + AUDIO_TTL_MS, audio: buffer });
+   }
   }
-  const buffer = Buffer.concat(chunks);
 
   return new NextResponse(buffer, {
    status: 200,

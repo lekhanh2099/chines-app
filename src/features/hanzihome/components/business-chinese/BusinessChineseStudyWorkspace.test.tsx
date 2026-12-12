@@ -52,6 +52,7 @@ afterEach(() => {
 
 vi.mock("@/components/providers/QueryProvider", () => ({
  useClientSession: () => ({ userId: null, isResolved: true }),
+ useOptionalClientSession: () => ({ userId: null, isResolved: true }),
 }));
 
 vi.mock("@/features/reader/components/Reader", async (importOriginal) => {

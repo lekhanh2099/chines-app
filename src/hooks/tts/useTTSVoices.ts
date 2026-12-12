@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
 import type { JsonFieldValue } from "@/types/json";
+import { decodeJson, encodeJson } from "@/lib/schema/storage";
 import {
  DEFAULT_MANDARIN_VOICE,
  MANDARIN_VOICE_STORAGE_KEY,
@@ -11,6 +12,16 @@ import {
  TTSVoiceListSchema,
 } from "./tts-contract";
 import type { TTSState, TTSVoice } from "./tts-contract";
+
+const VOICES_STORAGE_KEY = "mandarin_voices:v1";
+
+function getStoredVoicesSnapshot() {
+ try {
+  return window.localStorage.getItem(VOICES_STORAGE_KEY) ?? "";
+ } catch {
+  return "";
+ }
+}
 
 function readStoredVoiceName() {
  try {
@@ -46,7 +57,19 @@ export function useTTSVoices(setState: Dispatch<SetStateAction<TTSState>>) {
   getStoredMandarinVoiceSnapshot,
   getServerStoredVoiceSnapshot,
  );
- const selectedVoiceName = chosenVoiceName || storedVoiceName;
+ const savedList = useSyncExternalStore(
+  subscribeStoredVoice,
+  getStoredVoicesSnapshot,
+  getServerStoredVoiceSnapshot,
+ );
+ const savedVoices = useMemo(
+  () => (savedList ? decodeJson(savedList, TTSVoiceListSchema) : null) ?? [],
+  [savedList],
+ );
+ // Playback can use the last resolved voice immediately. Opening the picker still refreshes it.
+ const availableVoices = voices.length ? voices : savedVoices;
+ const selectedVoiceName =
+  chosenVoiceName || storedVoiceName || availableVoices[0]?.shortName || "";
  const voiceLoadControllerRef = useRef<AbortController>(null);
  const voiceLoadPromiseRef = useRef<Promise<TTSVoice[]> | null>(null);
  const voiceLoadErrorRef = useRef<Error>(null);
@@ -67,6 +90,12 @@ export function useTTSVoices(setState: Dispatch<SetStateAction<TTSState>>) {
 
     const voicePayload: JsonFieldValue = await response.json();
     const nextVoices = TTSVoiceListSchema.parse(voicePayload);
+    const encoded = encodeJson(nextVoices, TTSVoiceListSchema);
+    try {
+     if (encoded && nextVoices.length) window.localStorage.setItem(VOICES_STORAGE_KEY, encoded);
+    } catch {
+     // Voice discovery still works when browser storage is unavailable.
+    }
     setVoices(nextVoices);
     setChosenVoiceName((current) => {
      const preferred = current || readStoredVoiceName();
@@ -123,10 +152,10 @@ export function useTTSVoices(setState: Dispatch<SetStateAction<TTSState>>) {
  }, []);
 
  const selectedVoice =
-  voices.find((voice) => voice.shortName === selectedVoiceName) ?? voices[0] ?? null;
+  availableVoices.find((voice) => voice.shortName === selectedVoiceName) ?? null;
 
  return {
-  voices,
+  voices: availableVoices,
   selectedVoice,
   selectedVoiceName,
   setSelectedVoiceName: handleSetSelectedVoiceName,

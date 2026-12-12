@@ -52,7 +52,7 @@ export function useTTSAudioElement(core: ReturnType<typeof useTTSPlaybackCore>) 
    const audio = new Audio(url);
    audioRef.current = audio;
    synthesisRateRef.current = synthesisRate;
-   audio.playbackRate = (lifecycleRef.current?.rate ?? synthesisRate) / synthesisRate;
+   audio.playbackRate = (lifecycleRef.current?.rate ?? rate) / synthesisRate;
    const finish = () => {
     if (playbackRunRef.current !== runId) return;
     cleanupAudio();

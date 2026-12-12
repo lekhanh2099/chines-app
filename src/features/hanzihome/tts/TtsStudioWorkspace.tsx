@@ -1,7 +1,7 @@
 "use client";
 
 import { LoaderCircle } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
@@ -11,8 +11,14 @@ import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
 import { MandarinTtsControls } from "@/features/hanzihome/listening/MandarinTtsControls";
 import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
+import { useClientSession } from "@/components/providers/QueryProvider";
+import { decodeJson, encodeJson } from "@/lib/schema/storage";
 
-import { splitTtsStudioText, type TtsSegmentMode } from "./tts-studio.schemas";
+import {
+ splitTtsStudioText,
+ ttsStudioDraftSchema,
+ type TtsSegmentMode,
+} from "./tts-studio.schemas";
 
 import { useTtsLibrary } from "./useTtsLibrary";
 import { useTtsStudioSave } from "./useTtsStudioSave";
@@ -31,7 +37,14 @@ export function TtsStudioWorkspace({ sourceText = "" }: { sourceText?: string })
  const tts = useSharedMandarinTts();
  const searchParams = useSearchParams();
  const requestedText = searchParams.get("text") ?? "";
- const { speakSequence } = tts;
+ const { speakSequence, setRate, rate, selectedVoiceName, selectedVoice, loadVoices } = tts;
+ useEffect(() => {
+  // A voice preference saved before the voice list was cached has no display metadata yet.
+  if (selectedVoiceName && !selectedVoice) void loadVoices();
+ }, [loadVoices, selectedVoice, selectedVoiceName]);
+ const { userId } = useClientSession();
+ const draftKey = userId && !requestedText && !sourceText ? `tts:studio:v1:${userId}` : "";
+ const [loadedDraft, setLoadedDraft] = useState("");
  const [text, setText] = useState(() => requestedText || sourceText || ttsSampleText);
  const [workspaceTab, setWorkspaceTab] = useState<"compose" | "library">("compose");
  const [title, setTitle] = useState("");
@@ -60,8 +73,8 @@ export function TtsStudioWorkspace({ sourceText = "" }: { sourceText?: string })
   title,
   folderName,
   folderId,
-  selectedVoice: tts.selectedVoice,
-  rate: tts.rate,
+  selectedVoice,
+  rate,
   generateAudio: tts.generateAudio,
   onFolderCreated: (folder) => {
    setFolderId(folder.id);
@@ -70,6 +83,42 @@ export function TtsStudioWorkspace({ sourceText = "" }: { sourceText?: string })
  });
  const segments = useMemo(() => splitTtsStudioText(text, mode), [mode, text]);
  const effectiveActiveSegmentIndex = ttsActiveSegmentIndex(activeSegmentIndex, segments.length);
+ useEffect(() => {
+  if (!draftKey || loadedDraft === draftKey) return;
+  const frame = window.requestAnimationFrame(() => {
+   setLoadedDraft(draftKey);
+   if (text !== ttsSampleText || title) return;
+   try {
+    const raw = window.localStorage.getItem(draftKey);
+    const draft = raw && decodeJson(raw, ttsStudioDraftSchema);
+    if (!draft) return;
+    setText(draft.text);
+    setTitle(draft.title);
+    setRate(draft.rate);
+    setMode(draft.mode);
+    setActiveSegmentIndex(draft.activeSegmentIndex);
+   } catch {
+    // The editor remains usable without browser storage.
+   }
+  });
+  return () => window.cancelAnimationFrame(frame);
+ }, [draftKey, loadedDraft, setRate, text, title]);
+ useEffect(() => {
+  if (!draftKey || loadedDraft !== draftKey) return;
+  try {
+   if (!text && !title) {
+    window.localStorage.removeItem(draftKey);
+    return;
+   }
+   const raw = encodeJson(
+    { text, title, rate, mode, activeSegmentIndex: effectiveActiveSegmentIndex },
+    ttsStudioDraftSchema,
+   );
+   if (raw) window.localStorage.setItem(draftKey, raw);
+  } catch {
+   // Draft persistence must not block editing or MP3 export.
+  }
+ }, [draftKey, effectiveActiveSegmentIndex, loadedDraft, mode, rate, text, title]);
  const { characterCount, sentenceCount, paragraphCount, estimatedDuration } = useMemo(
   () => ttsStudioTextSummary(text),
   [text],
@@ -88,9 +137,10 @@ export function TtsStudioWorkspace({ sourceText = "" }: { sourceText?: string })
   isPaused: tts.isPaused,
   onSelect: setActiveSegmentIndex,
   setSelectedVoiceName: tts.setSelectedVoiceName,
-  setRate: tts.setRate,
+  setRate,
   onOpenClip: (clip) => {
    setWorkspaceTab("compose");
+   setActiveSegmentIndex(0);
    setText(clip.text);
    setTitle(clip.title);
    setFolderId(clip.folder_id);
@@ -176,6 +226,7 @@ export function TtsStudioWorkspace({ sourceText = "" }: { sourceText?: string })
           stopPlayback();
           setText("");
           setTitle("");
+          setActiveSegmentIndex(0);
           resetPreview();
          }}
         >

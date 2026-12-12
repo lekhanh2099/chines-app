@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 
 import { useSearchParams } from "next/navigation";
@@ -88,10 +87,7 @@ export function StudioDictationWorkspace({
   t,
  });
  const { currentReaderResource, selectedSection, selectedClip, sourceEntries } = source;
- const { loadVoices, stop: resetPlayback } = tts;
- useEffect(() => {
-  void loadVoices();
- }, [loadVoices]);
+ const { stop: resetPlayback } = tts;
  const resetPracticeFlow = () => {
   resetPlayback();
   flow.setScriptMode("hidden");
