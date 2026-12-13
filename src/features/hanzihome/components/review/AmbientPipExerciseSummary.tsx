@@ -28,7 +28,7 @@ export function AmbientPipExerciseSummary({
 }) {
  const correctCount = Array.from(evaluations.values()).filter(Boolean).length;
  const mistakeCount = totalCount - correctCount;
- const percent = Math.round((correctCount / totalCount) * 100);
+ const percent = totalCount ? Math.round((correctCount / totalCount) * 100) : 0;
 
  return (
   <div className="flex h-full w-full flex-col justify-between overflow-hidden p-4 text-center bg-surface select-none">
@@ -57,7 +57,9 @@ export function AmbientPipExerciseSummary({
      {percent >= 80 ? "Xuất sắc! 🎉" : "Đã xong lượt luyện tập"}
     </HanziText>
     <StudyInstructionText tone="secondary" weight="semibold">
-     {`Đúng ${correctCount}/${totalCount} câu (${percent}%)`}
+     {totalCount
+      ? `Đúng ${correctCount}/${totalCount} câu (${percent}%)`
+      : "Không có câu chấm tự động"}
     </StudyInstructionText>
    </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useFastMandarinSpeech } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
 import type { UniversalExerciseRunnerProps } from "./UniversalExerciseRunner";
 import { evaluateUniversalAnswer } from "./universal-exercise-adapter";
@@ -20,7 +20,7 @@ export function useUniversalExerciseSession({
  const [prevRawItems, setPrevRawItems] = useState(rawItems);
  const [currentIndex, setCurrentIndex] = useState(0);
  const [answers, setAnswers] = useState<ReadonlyMap<string, string>>(new Map());
- const [evaluations, setEvaluations] = useState<ReadonlyMap<string, boolean>>(new Map());
+ const [submissions, setSubmissions] = useState<ReadonlyMap<string, boolean>>(new Map());
  const [isCompleted, setIsCompleted] = useState(false);
 
  if (rawItems !== prevRawItems) {
@@ -28,7 +28,7 @@ export function useUniversalExerciseSession({
   setRetryingMistakes(null);
   setCurrentIndex(0);
   setAnswers(new Map());
-  setEvaluations(new Map());
+  setSubmissions(new Map());
   setIsCompleted(false);
  }
 
@@ -36,11 +36,19 @@ export function useUniversalExerciseSession({
 
  const { speak, stop: stopSpeech } = useFastMandarinSpeech();
 
+ // Open answers are submitted for comparison, never counted as correct or incorrect.
+ const evaluations = useMemo(() => {
+  const scores = new Map(submissions);
+  for (const item of activeItems) {
+   if (item.interaction.type === "open") scores.delete(item.id);
+  }
+  return scores;
+ }, [activeItems, submissions]);
  const totalCount = activeItems.length;
  const currentItem = activeItems[currentIndex];
  const currentAnswer = currentItem ? (answers.get(currentItem.id) ?? "") : "";
  const currentEvaluation = currentItem ? evaluations.get(currentItem.id) : undefined;
- const isCurrentSubmitted = currentEvaluation !== undefined;
+ const isCurrentSubmitted = Boolean(currentItem && submissions.has(currentItem.id));
 
  const handleAnswerChange = useCallback(
   (value: string) => {
@@ -51,26 +59,35 @@ export function useUniversalExerciseSession({
  );
 
  const handleCheckCurrent = useCallback(() => {
-  if (!currentItem) return;
+  if (!currentItem || !currentAnswer.trim() || isCurrentSubmitted) return;
   const isCorrect = evaluateUniversalAnswer(currentItem, currentAnswer);
-  setEvaluations((prev) => new Map(prev).set(currentItem.id, isCorrect));
+  setSubmissions((prev) => new Map(prev).set(currentItem.id, isCorrect));
 
   // If correct, play audio for linguistic context
   if (isCorrect && currentItem.audioText) {
    speak(currentItem.audioText);
   }
- }, [currentAnswer, currentItem, speak]);
+ }, [currentAnswer, currentItem, isCurrentSubmitted, speak]);
 
  const handleNext = useCallback(() => {
+  if (!isCurrentSubmitted || isCompleted) return;
   stopSpeech();
   if (currentIndex + 1 < totalCount) {
    setCurrentIndex((prev) => prev + 1);
   } else {
    setIsCompleted(true);
    const correctCount = Array.from(evaluations.values()).filter(Boolean).length;
-   onComplete?.({ total: totalCount, correct: correctCount });
+   onComplete?.({ total: evaluations.size, correct: correctCount });
   }
- }, [currentIndex, evaluations, onComplete, stopSpeech, totalCount]);
+ }, [
+  currentIndex,
+  evaluations,
+  isCompleted,
+  isCurrentSubmitted,
+  onComplete,
+  stopSpeech,
+  totalCount,
+ ]);
 
  const handlePrev = useCallback(() => {
   stopSpeech();
@@ -82,7 +99,7 @@ export function useUniversalExerciseSession({
  const handleRetryCurrent = useCallback(() => {
   if (!currentItem) return;
   stopSpeech();
-  setEvaluations((prev) => {
+  setSubmissions((prev) => {
    const next = new Map(prev);
    next.delete(currentItem.id);
    return next;
@@ -96,7 +113,7 @@ export function useUniversalExerciseSession({
    setRetryingMistakes(mistakeItems);
    setCurrentIndex(0);
    setAnswers(new Map());
-   setEvaluations(new Map());
+   setSubmissions(new Map());
    setIsCompleted(false);
   }
  }, [activeItems, evaluations, stopSpeech]);
@@ -106,7 +123,7 @@ export function useUniversalExerciseSession({
   setRetryingMistakes(null);
   setCurrentIndex(0);
   setAnswers(new Map());
-  setEvaluations(new Map());
+  setSubmissions(new Map());
   setIsCompleted(false);
  }, [stopSpeech]);
 

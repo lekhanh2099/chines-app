@@ -114,7 +114,7 @@ export function UniversalExerciseRunner({
   return (
    <UniversalExerciseSummary
     evaluations={evaluations}
-    totalCount={totalCount}
+    totalCount={evaluations.size}
     description={description}
     onClose={onClose}
     handleRetryMistakes={handleRetryMistakes}
@@ -201,7 +201,8 @@ export function UniversalExerciseRunner({
         variant="ghost"
         size="icon-xs"
         onClick={() => {
-         if (currentItem.audioText) speak(currentItem.audioText);
+         if (currentItem.audioText)
+          speak(isCurrentSubmitted ? currentItem.audioText : currentItem.prompt);
         }}
         aria-label="Phát âm câu hỏi"
        >

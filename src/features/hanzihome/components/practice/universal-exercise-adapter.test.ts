@@ -135,6 +135,76 @@ describe("universal-exercise-adapter", () => {
  });
 
  describe("evaluateUniversalAnswer", () => {
+  it("does not award automatic credit for open answers or punctuation", () => {
+   const [open, blank] = adaptTextbookPracticeToUniversal([
+    { id: "open", type: "paragraph", text: "你好吗？ → 很好。", rows: [] },
+    { id: "blank", type: "paragraph", text: "我____来。 → 我来。", rows: [] },
+   ]);
+   if (!open || !blank) throw new Error("Missing exercises");
+   expect(evaluateUniversalAnswer(open, "xyz")).toBe(false);
+   expect(evaluateUniversalAnswer(blank, "。")).toBe(false);
+  });
+
+  it("accepts the missing phrase after a numbered lead-in without accepting a partial match", () => {
+   const [item] = adaptTextbookPracticeToUniversal([
+    {
+     id: "computer",
+     type: "paragraph",
+     text: "(2) 电脑坏了，你快点儿 ______ ，资料还在里面。 → 你快点儿把它修好，资料还在里面。",
+     rows: [],
+    },
+   ]);
+   if (!item) throw new Error("Missing cloze");
+   expect(evaluateUniversalAnswer(item, "把它修好")).toBe(true);
+   expect(evaluateUniversalAnswer(item, "你快点儿把它修好，资料还在里面。")).toBe(true);
+   expect(evaluateUniversalAnswer(item, "修好")).toBe(false);
+   expect(evaluateUniversalAnswer(item, "电脑坏了，你快点儿把它修好，资料还在里面。")).toBe(true);
+  });
+
+  it("checks all gaps in order against a full sentence or a list", () => {
+   const [sentence, list] = adaptTextbookPracticeToUniversal([
+    {
+     id: "gaps",
+     type: "paragraph",
+     text: "孩子穿着 ____ 新衣服，跑 ____ 跑 ____。 → 孩子穿着一身新衣服，跑来跑去。",
+     rows: [],
+    },
+    { id: "words", type: "paragraph", text: "我____去，____回来。 → 今天、明天", rows: [] },
+   ]);
+   if (!sentence || !list) throw new Error("Missing cloze");
+   expect(evaluateUniversalAnswer(sentence, "一身 来 去")).toBe(true);
+   expect(evaluateUniversalAnswer(sentence, "一身，去，来")).toBe(false);
+   expect(evaluateUniversalAnswer(list, "今天")).toBe(false);
+   expect(evaluateUniversalAnswer(list, "今天 明天")).toBe(true);
+  });
+
+  it("keeps an impossible reorder for comparison without grading it", () => {
+   const [item] = adaptTextbookPracticeToUniversal([
+    {
+     id: "missing",
+     type: "paragraph",
+     text: "(1) 小王 / 正在 / 生气 / 呢 → 小王正在生他的气呢？",
+     rows: [],
+    },
+   ]);
+   expect(item?.interaction).toEqual({ type: "open", suggestedAnswer: "小王正在生他的气呢？" });
+  });
+
+  it("keeps the order key separate from numbering, split words and answer notes", () => {
+   const [item] = adaptTextbookPracticeToUniversal([
+    {
+     id: "order",
+     type: "paragraph",
+     text: "(1) 生……气 / 谁 / 小王 / 呢 / 正在 / 的 → 小王正在生谁的气呢？\nThứ tự: C E A B F D",
+     rows: [],
+    },
+   ]);
+   if (!item || item.interaction.type !== "reorder") throw new Error("Missing order");
+   expect(item.interaction.tokens).toEqual(["生", "气", "谁", "小王", "呢", "正在", "的"]);
+   expect(evaluateUniversalAnswer(item, "小王 正在 生 谁 的 气 呢")).toBe(true);
+   expect(evaluateUniversalAnswer(item, "小王 正在 谁 生 的 气 呢")).toBe(false);
+  });
+
   it("evaluates cloze answer with punctuation tolerance", () => {
    const item = adaptVocabDrillsToUniversal([
     {
