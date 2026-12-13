@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getCachedAudio } from "@/lib/audio/tts-cache";
+import { recordTtsCacheRead } from "@/lib/storage/storage-persistence";
 import type { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 
 export function useTtsAudioPreview(
@@ -32,6 +33,7 @@ export function useTtsAudioPreview(
    try {
     const blob = cachedKey ? await getCachedAudio(cachedKey) : await generateAudio(text);
     if (!mountedRef.current || requestRef.current !== request) return false;
+    if (cachedKey) recordTtsCacheRead(Boolean(blob));
     if (!blob) {
      if (!cachedKey) onGenerationError();
      return false;
