@@ -1,4 +1,5 @@
 import { buildCacheKey, getCachedAudio, setCachedAudio } from "@/lib/audio/tts-cache";
+import { recordTtsCacheRead } from "@/lib/storage/storage-persistence";
 import { TTS_AUTH_ERROR_MESSAGE } from "./tts-contract";
 
 const prefetches = new Map<string, Promise<Blob>>();
@@ -36,6 +37,7 @@ export async function loadTTSAudio(
  }
  const cached = await getCachedAudio(cacheKey);
  if (controller.signal.aborted) throw new Error("TTS preparation cancelled");
+ recordTtsCacheRead(Boolean(cached));
  if (cached) return cached;
  const response = await fetch("/api/tts", {
   method: "POST",

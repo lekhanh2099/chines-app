@@ -3,11 +3,18 @@
 import { useSelector } from "@tanstack/react-store";
 import { PlugZap, ShieldCheck, Volume2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
+import {
+ useEffect,
+ useState,
+ useSyncExternalStore,
+ type ComponentProps,
+ type ReactNode,
+} from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 
 import { PageContainer } from "@/components/layout/workspace/page-container";
+import { useOptionalClientSession } from "@/components/providers/QueryProvider";
 import { ActionCard } from "@/components/ui/actions/action-card";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Label } from "@/components/ui/forms/label";
@@ -17,6 +24,7 @@ import { Switch } from "@/components/ui/forms/switch";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
 import { Link, useRouter } from "@/i18n/navigation";
+import { readStudyMetrics } from "@/lib/storage/storage-persistence";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 
 import { AiSettingsWorkspace } from "./AiSettingsWorkspace";
@@ -74,6 +82,13 @@ export function SettingsPageContent({
  const isHydrated = useSyncExternalStore(subscribeHydration, getClientHydrated, getServerHydrated);
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const { setEnabled: setFocusModeEnabled } = focusModeStore.actions;
+ const userId = useOptionalClientSession()?.userId;
+ const [metrics, setMetrics] = useState(readStudyMetrics);
+ useEffect(() => {
+  if (section !== "app") return;
+  const frame = window.requestAnimationFrame(() => setMetrics(readStudyMetrics()));
+  return () => window.cancelAnimationFrame(frame);
+ }, [section, userId]);
 
  return (
   <PageContainer>
@@ -130,6 +145,31 @@ export function SettingsPageContent({
          tone="warning"
         />
        </div>
+      </section>
+      <Separator />
+      <section className="grid gap-2">
+       <SectionHeading title={t("device.title")} description={t("device.description")} />
+       {isHydrated ? (
+        <div className="grid gap-1">
+         <Typography variant="bodySmall">
+          {t("device.reloads", { reloads: metrics.reloads, opens: metrics.opens })}
+         </Typography>
+         <Typography variant="bodySmall">
+          {metrics.resumes
+           ? t("device.resume", { ms: metrics.lastResumeMs, count: metrics.resumes })
+           : t("device.noResume")}
+         </Typography>
+         <Typography variant="bodySmall">
+          {metrics.ttsReads
+           ? t("device.cache", {
+              hits: metrics.ttsHits,
+              reads: metrics.ttsReads,
+              percent: Math.round((1000 * metrics.ttsHits) / metrics.ttsReads) / 10,
+             })
+           : t("device.noCache")}
+         </Typography>
+        </div>
+       ) : null}
       </section>
      </TabsContent>
 

@@ -23,6 +23,15 @@
   "focusModeDescription": "Khóa đổi route và bài học cho đến khi bạn tắt lại từ Gear hoặc trang này.",
   "focusModeEnabled": "Focus mode đã bật. Bạn sẽ ở lại bài hiện tại; chỉ đổi đề mục hoặc tab ghi chú đang mở."
  },
+ "device": {
+  "title": "Hoạt động trên thiết bị này",
+  "description": "Số liệu chỉ lưu trên máy. Lượt tải lại gồm cả khi bạn tự tải lại trang. Thời gian tính đến lúc mở đúng màn hình học.",
+  "reloads": "Tải lại trang {reloads}/{opens} lần mở ứng dụng",
+  "resume": "Đã mở lại màn hình học {count} lần · Lần gần nhất mất {ms} ms",
+  "noResume": "Chưa có lần mở lại màn hình học.",
+  "cache": "Dùng lại âm thanh TTS {hits}/{reads} lượt ({percent}%), gồm cả lượt tải trước.",
+  "noCache": "Chưa có lượt tra cứu âm thanh TTS."
+ },
  "appearance": {
   "title": "Giao diện",
   "description": "Chọn chế độ sáng tối và bảng màu bạn thấy dễ đọc.",

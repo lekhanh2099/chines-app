@@ -7,6 +7,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { studyResumeHref } from "@/components/layout/navigation/sidebar-route-matching";
 import { useClientSession } from "@/components/providers/QueryProvider";
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { recordStudyOpen, recordStudyResume } from "@/lib/storage/storage-persistence";
 import { getBrowserStorage } from "@/lib/storage/versioned-storage";
 import { cn } from "@/lib/utils";
 import { appShellStore } from "@/stores/shell/app-shell-store";
@@ -25,15 +26,24 @@ export function AppShellFrame({ sidebar, children }: { sidebar: ReactNode; child
  useEffect(() => {
   if (!userId) return;
   const firstOpen = started.current !== userId;
+  const navigation = performance.getEntriesByType("navigation")[0];
+  const reload =
+   typeof PerformanceNavigationTiming !== "undefined" &&
+   navigation instanceof PerformanceNavigationTiming &&
+   navigation.type === "reload";
   if (firstOpen) {
    started.current = userId;
    target.current = "";
+   recordStudyOpen(reload);
   }
   const standalone =
    window.matchMedia("(display-mode: standalone)").matches ||
    ("standalone" in navigator && navigator.standalone === true);
   const current = studyResumeHref(`${pathname}?${search}`);
-  if (current) target.current = "";
+  if ((firstOpen && reload && current) || (current && current === target.current)) {
+   target.current = "";
+   recordStudyResume();
+  }
   if (!standalone) return;
   const storage = getBrowserStorage();
   const key = `hanzihome:study-screen:v1:${userId}`;

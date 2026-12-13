@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { requestStoragePersistence } from "./storage-persistence";
+import {
+ readStudyMetrics,
+ recordStudyOpen,
+ recordStudyResume,
+ recordTtsCacheRead,
+ requestStoragePersistence,
+} from "./storage-persistence";
 
 describe("storage-persistence", () => {
  beforeEach(() => {
@@ -8,6 +14,43 @@ describe("storage-persistence", () => {
 
  afterEach(() => {
   vi.unstubAllGlobals();
+ });
+
+ it("keeps reloads, actual resumes and TTS reads separate across visits", () => {
+  const data = new Map<string, string>();
+  vi.stubGlobal("window", {
+   localStorage: {
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => data.set(key, value),
+   },
+  });
+  vi.stubGlobal("performance", { now: () => 425.6 });
+  recordStudyOpen(false);
+  recordTtsCacheRead(false);
+  recordStudyOpen(true);
+  recordStudyResume();
+  recordTtsCacheRead(true);
+  expect(readStudyMetrics()).toEqual({
+   opens: 2,
+   reloads: 1,
+   resumes: 1,
+   lastResumeMs: 426,
+   ttsHits: 1,
+   ttsReads: 2,
+  });
+ });
+
+ it("ignores corrupt metrics and keeps audio usable when storage is full", () => {
+  vi.stubGlobal("window", {
+   localStorage: {
+    getItem: () => "{",
+    setItem: () => {
+     throw new Error("quota");
+    },
+   },
+  });
+  recordTtsCacheRead(true);
+  expect(readStudyMetrics().ttsReads).toBe(0);
  });
 
  describe("requestStoragePersistence", () => {
