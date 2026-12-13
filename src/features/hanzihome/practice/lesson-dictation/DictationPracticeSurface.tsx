@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { z } from "zod";
 
 import { useUnsavedDraftGuard } from "@/components/layout/navigation/UnsavedDraftNavigationGuard";
 import { useClientSession } from "@/components/providers/QueryProvider";
@@ -17,6 +18,7 @@ import { splitSpeechSegments } from "@/hooks/tts/tts-text";
 import { DEFAULT_MANDARIN_VOICE } from "@/hooks/useTTS";
 import { useListeningHotkeys } from "@/features/hanzihome/listening/useListeningHotkeys";
 import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
+import { decodeJson, encodeJson } from "@/lib/schema/storage";
 
 import {
  DICTATION_PLAYBACK_RATES,
@@ -50,6 +52,127 @@ function cancelAutoNextOnUnmount(timer: { current: ReturnType<typeof setTimeout>
  };
 }
 
+const draftSchema = z.strictObject({
+ sentences: z.array(z.string()),
+ mode: z.enum(LessonDictationMode),
+ answers: z.array(z.tuple([z.string(), z.string()])),
+ passageAnswer: z.string(),
+});
+
+function useDictationSession(
+ entries: readonly LessonDictationEntry[],
+ referenceTitle: string,
+ checkedIds: ReadonlySet<string>,
+ passageChecked: boolean,
+) {
+ const [activeIndex, setActiveIndex] = useState(0);
+ const [mode, setMode] = useState(LessonDictationMode.Sentence);
+ const [answers, setAnswers] = useState<ReadonlyMap<string, string>>(() => new Map());
+ const [passageAnswer, setPassageAnswer] = useState("");
+
+ const effectiveIndex = Math.min(Math.max(0, activeIndex), Math.max(0, entries.length - 1));
+ const activeEntry = entries[effectiveIndex];
+ const playback = useLessonDictationPlayback({
+  entries,
+  activeIndex: effectiveIndex,
+  mode,
+  onActiveIndexChange: setActiveIndex,
+ });
+ const { userId, isResolved } = useClientSession();
+ const source = `${referenceTitle}:${entries[0]?.id}`;
+ const positionKey = userId && entries.length ? `dictation:position:v1:${userId}:${source}` : "";
+ const [loadedPosition, setLoadedPosition] = useState("");
+ const restorePosition = useEffectEvent(() => {
+  if (loadedPosition && loadedPosition !== positionKey) {
+   setActiveIndex(0);
+   setMode(LessonDictationMode.Sentence);
+   setAnswers(new Map());
+   setPassageAnswer("");
+  }
+  setLoadedPosition(positionKey);
+  if (!positionKey) return;
+  try {
+   const saved = window.localStorage.getItem(positionKey);
+   const index = entries.findIndex((entry) => entry.id === saved);
+   if (index >= 0) setActiveIndex(index);
+   const speed = window.localStorage.getItem(`${positionKey}:rate`);
+   const match = DICTATION_PLAYBACK_RATES.find((value) => String(value) === speed);
+   if (match !== undefined) playback.changeRate(match);
+   const raw = window.localStorage.getItem(`${positionKey}:draft`);
+   const draft = raw && decodeJson(raw, draftSchema);
+   if (
+    draft &&
+    draft.sentences.length === entries.length &&
+    entries.every((entry, i) => entry.zh === draft.sentences[i])
+   ) {
+    setMode(draft.mode);
+    setAnswers(new Map(draft.answers));
+    setPassageAnswer(draft.passageAnswer);
+   }
+  } catch {
+   // The current sentence and speed remain usable without storage.
+  }
+ });
+ useEffect(() => {
+  if (!isResolved) return;
+  const frame = window.requestAnimationFrame(() => restorePosition());
+  return () => window.cancelAnimationFrame(frame);
+ }, [isResolved, positionKey]);
+ const activeId = activeEntry?.id;
+ useEffect(() => {
+  if (!positionKey || loadedPosition !== positionKey || !activeId) return;
+  try {
+   window.localStorage.setItem(positionKey, activeId);
+   window.localStorage.setItem(`${positionKey}:rate`, String(playback.rate));
+  } catch {
+   // Keep dictation available when storage is full.
+  }
+ }, [activeId, loadedPosition, playback.rate, positionKey]);
+
+ const ready = isResolved && positionKey === loadedPosition;
+ const pending = [...answers].filter(([id, value]) => value.trim() !== "" && !checkedIds.has(id));
+ const passageDraft = passageChecked ? "" : passageAnswer;
+ const hasDraft = pending.length > 0 || passageDraft.trim() !== "";
+ const saveDraft = useEffectEvent(() => {
+  const key = `${positionKey}:draft`;
+  try {
+   if (!hasDraft) {
+    window.localStorage.removeItem(key);
+    return;
+   }
+   const encoded = encodeJson(
+    {
+     sentences: entries.map((entry) => entry.zh),
+     mode,
+     answers: pending,
+     passageAnswer: passageDraft,
+    },
+    draftSchema,
+   );
+   if (encoded) window.localStorage.setItem(key, encoded);
+  } catch {
+   // The navigation guard still protects drafts when storage is unavailable.
+  }
+ });
+ useEffect(() => {
+  if (ready && positionKey) saveDraft();
+ }, [ready, positionKey, answers, checkedIds, mode, passageDraft]);
+ useUnsavedDraftGuard(hasDraft);
+ return {
+  ready,
+  activeEntry,
+  effectiveIndex,
+  setActiveIndex,
+  playback,
+  mode,
+  setMode,
+  answers,
+  setAnswers,
+  passageAnswer,
+  setPassageAnswer,
+ };
+}
+
 /**
  * The dictation practice itself: transport over the textbook recording (or TTS
  * when a sentence has none), sentence chips, the answer box with a character
@@ -67,63 +190,26 @@ export function DictationPracticeSurface({
 }) {
  const t = useTranslations("Dictation.lesson");
  const tts = useSharedMandarinTts();
- const [activeIndex, setActiveIndex] = useState(0);
- const [mode, setMode] = useState(LessonDictationMode.Sentence);
- const [answers, setAnswers] = useState<ReadonlyMap<string, string>>(() => new Map());
  const [attempts, setAttempts] = useState<ReadonlyMap<string, DictationAttempt>>(() => new Map());
  const [attemptCounts, setAttemptCounts] = useState<ReadonlyMap<string, number>>(() => new Map());
  const [checkedIds, setCheckedIds] = useState<ReadonlySet<string>>(() => new Set());
  const [hintVisible, setHintVisible] = useState(false);
  const [editCaret, setEditCaret] = useState<number | null>(null);
  const autoNextRef = useRef<ReturnType<typeof setTimeout>>(undefined);
- const [passageAnswer, setPassageAnswer] = useState("");
  const [passageResults, setPassageResults] = useState<readonly PassageSentenceResult[]>([]);
-
- const effectiveIndex = Math.min(Math.max(0, activeIndex), Math.max(0, entries.length - 1));
- const activeEntry = entries[effectiveIndex];
- const playback = useLessonDictationPlayback({
-  entries,
-  activeIndex: effectiveIndex,
+ const {
+  ready,
+  activeEntry,
+  effectiveIndex,
+  setActiveIndex,
+  playback,
   mode,
-  onActiveIndexChange: setActiveIndex,
- });
- const { userId, isResolved } = useClientSession();
- const source = `${referenceTitle}:${entries[0]?.id}`;
- const positionKey = userId && entries.length ? `dictation:position:v1:${userId}:${source}` : "";
- const [loadedPosition, setLoadedPosition] = useState("");
- const restorePosition = useEffectEvent(() => {
-  try {
-   const saved = window.localStorage.getItem(positionKey);
-   const index = entries.findIndex((entry) => entry.id === saved);
-   if (index >= 0) setActiveIndex(index);
-   const speed = window.localStorage.getItem(`${positionKey}:rate`);
-   const match = DICTATION_PLAYBACK_RATES.find((value) => String(value) === speed);
-   if (match !== undefined) playback.changeRate(match);
-  } catch {
-   // The current sentence and speed remain usable without storage.
-  }
-  setLoadedPosition(positionKey);
- });
- useEffect(() => {
-  if (!positionKey) return;
-  const frame = window.requestAnimationFrame(() => restorePosition());
-  return () => window.cancelAnimationFrame(frame);
- }, [positionKey]);
- const activeId = activeEntry?.id;
- useEffect(() => {
-  if (!positionKey || loadedPosition !== positionKey || !activeId) return;
-  try {
-   window.localStorage.setItem(positionKey, activeId);
-   window.localStorage.setItem(`${positionKey}:rate`, String(playback.rate));
-  } catch {
-   // Keep dictation available when storage is full.
-  }
- }, [activeId, loadedPosition, playback.rate, positionKey]);
-
- const hasDraft =
-  [...answers].some(([id, value]) => value.trim() !== "" && !checkedIds.has(id)) ||
-  (passageAnswer.trim() !== "" && passageResults.length === 0);
- useUnsavedDraftGuard(hasDraft);
+  setMode,
+  answers,
+  setAnswers,
+  passageAnswer,
+  setPassageAnswer,
+ } = useDictationSession(entries, referenceTitle, checkedIds, passageResults.length > 0);
 
  const { selectedVoiceName, loadVoices, rate } = tts;
  const voice = selectedVoiceName || DEFAULT_MANDARIN_VOICE;
@@ -136,7 +222,6 @@ export function DictationPracticeSurface({
    void prefetchTTSAudio(text, voice, sequenceSynthesisRate(rate)).catch(() => {});
   }
  });
- const ready = isResolved && positionKey === loadedPosition;
  useEffect(() => {
   if (!ready || !upcomingKey) return;
   if (!selectedVoiceName) void loadVoices();

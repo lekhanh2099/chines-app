@@ -58,6 +58,7 @@ export function StudioDictationWorkspace({
  const requestedReaderDocumentId = searchParams.get("readerDocumentId") ?? "";
  const requestedClipId = searchParams.get("clipId") ?? "";
  const resumeRequested = searchParams.get("resume") === "1";
+ const resumeCustom = searchParams.get("resume") === "custom" && Boolean(userId);
  const recent = useStudioDictationRecentSource(recentSourceStorageKey, isResolved);
  const { recentSource, ownerReady, hasCurrentRecentSource } = recent;
  const flow = useStudioDictationPracticeFlow();
@@ -105,6 +106,8 @@ export function StudioDictationWorkspace({
   requestedReaderDocumentId,
   requestedClipId,
   resumeRequested,
+  resumeCustom,
+  requestedMode: searchParams.get("mode") ?? "",
   initialDictationLessons,
   initialReaderDocuments,
   recent,
@@ -137,12 +140,39 @@ export function StudioDictationWorkspace({
  };
  const startPractice = () => {
   if (isResolved && source.sourceType !== "custom") {
-   recent.rememberRecentSource(recentSourceFromSelection(source, requestedDocumentId));
+   const selected = recentSourceFromSelection(source, requestedDocumentId);
+   recent.rememberRecentSource(selected);
+   router.replace(`${pathname}?${recentSourceResumeSearch(selected)}&mode=${playbackMode}`, {
+    scroll: false,
+   });
+  } else if (userId && source.sourceType === "custom") {
+   try {
+    window.localStorage.setItem(`${recentSourceStorageKey}:custom`, source.customText);
+    router.replace(`${pathname}?resume=custom&mode=${playbackMode}`, { scroll: false });
+   } catch {
+    // Practice can continue without a saved text.
+   }
   }
   setResumeUnavailable(false);
   setPracticeStarted(true);
  };
+ const leavePractice = () => {
+  setPracticeStarted(false);
+  if (!resumeRequested && !resumeCustom) return;
+  const next = new URLSearchParams(searchParams.toString());
+  next.delete("resume");
+  next.delete("mode");
+  router.replace(next.size ? `${pathname}?${next}` : pathname, { scroll: false });
+  if (resumeCustom) {
+   try {
+    window.localStorage.removeItem(`${recentSourceStorageKey}:custom`);
+   } catch {
+    // Storage is optional.
+   }
+  }
+ };
  const openSourcePicker = () => {
+  leavePractice();
   setManualSelectionOpen(true);
   resetPracticeFlow();
  };
@@ -240,7 +270,7 @@ export function StudioDictationWorkspace({
      titleZh={titleZh}
      titleVi={titleVi}
      playbackModeLabel={playbackModeLabel}
-     onChangeMode={() => requestNavigation(() => setPracticeStarted(false))}
+     onChangeMode={() => requestNavigation(leavePractice)}
      onChangeSource={() => requestNavigation(openSourcePicker)}
     />
    ) : null}

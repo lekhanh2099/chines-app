@@ -1,8 +1,13 @@
 "use client";
 
 import { useSelector } from "@tanstack/react-store";
-import type { ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, type ReactNode } from "react";
 
+import { studyResumeHref } from "@/components/layout/navigation/sidebar-route-matching";
+import { useClientSession } from "@/components/providers/QueryProvider";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { getBrowserStorage } from "@/lib/storage/versioned-storage";
 import { cn } from "@/lib/utils";
 import { appShellStore } from "@/stores/shell/app-shell-store";
 import { readingFocusStore, selectReadingFocusActive } from "@/stores/shell/reading-focus-store";
@@ -11,6 +16,39 @@ export function AppShellFrame({ sidebar, children }: { sidebar: ReactNode; child
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
  const isReadingFocused = useSelector(readingFocusStore, selectReadingFocusActive);
  const inset = !isContentFullscreen && !isReadingFocused;
+ const { userId } = useClientSession();
+ const pathname = usePathname();
+ const search = useSearchParams().toString();
+ const router = useRouter();
+ const started = useRef("");
+ const target = useRef("");
+ useEffect(() => {
+  if (!userId) return;
+  const firstOpen = started.current !== userId;
+  if (firstOpen) {
+   started.current = userId;
+   target.current = "";
+  }
+  const standalone =
+   window.matchMedia("(display-mode: standalone)").matches ||
+   ("standalone" in navigator && navigator.standalone === true);
+  const current = studyResumeHref(`${pathname}?${search}`);
+  if (current) target.current = "";
+  if (!standalone) return;
+  const storage = getBrowserStorage();
+  const key = `hanzihome:study-screen:v1:${userId}`;
+  try {
+   if (current) storage?.setItem(key, current);
+   else if (pathname === "/" && !search && !window.location.hash) {
+    if (firstOpen) {
+     target.current = studyResumeHref(storage?.getItem(key) ?? "");
+     if (target.current) router.replace(target.current);
+    } else if (!target.current) storage?.removeItem(key);
+   }
+  } catch {
+   // A blocked or full store should never prevent navigating the app.
+  }
+ }, [pathname, router, search, userId]);
 
  return (
   <div

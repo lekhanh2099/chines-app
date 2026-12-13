@@ -5,6 +5,62 @@ import {
  type NavigationItemId,
 } from "@/components/layout/navigation/navigation-config";
 
+/** Only restore local study destinations and their selection, never arbitrary pasted text or redirects. */
+export function studyResumeHref(href: string) {
+ const [path, query] = href.split("?");
+ if (
+  !path ||
+  !(
+   navigationItems.skillsHub.aliases.some((route) => route === path) ||
+   [
+    "/hanzihome",
+    "/skills",
+    "/tts",
+    "/radicals",
+    "/notebook",
+    "/humanities",
+    "/humanities/history",
+    "/humanities/poetry",
+   ].includes(path) ||
+   /^\/(?:hsk|personal-learning)(?:\/[a-z0-9_-]+)?$/u.test(path) ||
+   /^\/textbooks\/[a-z0-9_-]+$/u.test(path)
+  )
+ )
+  return "";
+ const selection = new URLSearchParams();
+ for (const [key, value] of new URLSearchParams(query)) {
+  if (
+   [
+    "book",
+    "bookId",
+    "courseId",
+    "lesson",
+    "lessonId",
+    "module",
+    "tab",
+    "section",
+    "mode",
+    "document",
+    "documentId",
+    "readerDocumentId",
+    "clipId",
+    "topic",
+    "resume",
+    "paragraph",
+    "page",
+    "view",
+    "id",
+    "source",
+    "collection",
+    "v",
+   ].includes(key)
+  ) {
+   selection.set(key, value);
+  }
+ }
+ return selection.size ? `${path}?${selection}` : path;
+}
+
 export function matchesHref(
  pathname: string,
  searchParams: URLSearchParams,

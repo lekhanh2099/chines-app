@@ -24,6 +24,8 @@ type StudioDictationResumeParams = {
  requestedReaderDocumentId: string;
  requestedClipId: string;
  resumeRequested: boolean;
+ resumeCustom: boolean;
+ requestedMode: string;
  initialDictationLessons: ReadonlyArray<HanziHomeLesson>;
  initialReaderDocuments: ReadonlyArray<ReaderDocumentRow>;
  recent: StudioDictationRecentSourceState;
@@ -49,6 +51,8 @@ function useStudioDictationRecentSourceLoad({
  requestedReaderDocumentId,
  requestedClipId,
  resumeRequested,
+ resumeCustom,
+ requestedMode,
  initialDictationLessons,
  initialReaderDocuments,
  recent,
@@ -63,6 +67,7 @@ function useStudioDictationRecentSourceLoad({
   setResumePending,
   setResumeUnavailable,
   setManualSelectionOpen,
+  setPlaybackMode,
   setModeConfirmed,
   setPracticeStarted,
   setCheckedEntryIds,
@@ -108,6 +113,21 @@ function useStudioDictationRecentSourceLoad({
     setManualSelectionOpen(false);
    }
    try {
+    if (resumeRequested || resumeCustom) {
+     setPlaybackMode(
+      requestedMode === "passage" || requestedMode === "paragraph" ? requestedMode : "sentence",
+     );
+    }
+    if (resumeCustom && !requestedDocumentId && !requestedReaderDocumentId && !requestedClipId) {
+     const text = window.localStorage.getItem(`${recentSourceStorageKey}:custom`);
+     if (text?.trim()) {
+      setSourceType("custom");
+      setCustomText(text);
+      setModeConfirmed(true);
+      setPracticeStarted(true);
+     }
+     return;
+    }
     const raw = window.localStorage.getItem(recentSourceStorageKey);
     const saved = raw === null ? null : decodeJson(raw, recentSourceSchema);
     if (saved === null) return;
@@ -151,6 +171,9 @@ function useStudioDictationRecentSourceLoad({
   requestedReaderDocumentId,
   resetPlayback,
   resumeRequested,
+  resumeCustom,
+  requestedMode,
+  setPlaybackMode,
   tts,
   setCheckedEntryIds,
   setCustomText,
