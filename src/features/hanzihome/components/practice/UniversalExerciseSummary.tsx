@@ -27,7 +27,7 @@ export function UniversalExerciseSummary({
  handleRestartAll: UniversalExerciseSession["handleRestartAll"];
 }) {
  const correctCount = Array.from(evaluations.values()).filter(Boolean).length;
- const percentage = Math.round((correctCount / totalCount) * 100);
+ const percentage = totalCount ? Math.round((correctCount / totalCount) * 100) : 0;
  const mistakeCount = totalCount - correctCount;
 
  return (
@@ -52,7 +52,9 @@ export function UniversalExerciseSummary({
    {/* Score Badge */}
    <div className="flex flex-wrap items-center justify-center gap-3">
     <Badge variant="accent" size="lg" casing="natural">
-     {`Kết quả: ${correctCount}/${totalCount} câu đúng (${percentage}%)`}
+     {totalCount
+      ? `Kết quả: ${correctCount}/${totalCount} câu đúng (${percentage}%)`
+      : "Không có câu chấm tự động"}
     </Badge>
     {percentage === 100 ? (
      <Badge variant="success" size="lg" casing="natural">

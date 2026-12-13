@@ -115,7 +115,7 @@ export function AmbientPipExerciseRunner({
   return (
    <AmbientPipExerciseSummary
     evaluations={evaluations}
-    totalCount={totalCount}
+    totalCount={evaluations.size}
     onClose={onClose}
     handleRetryMistakes={handleRetryMistakes}
     handleRestartAll={handleRestartAll}
@@ -159,7 +159,9 @@ export function AmbientPipExerciseRunner({
          speak(currentItem.prompt, { lang: "vi-VN" });
          return;
         }
-        speak(currentItem.audioText || currentItem.prompt);
+        speak(
+         isCurrentSubmitted && currentItem.audioText ? currentItem.audioText : currentItem.prompt,
+        );
        }}
        aria-label="Phát âm câu hỏi"
       >
@@ -208,7 +210,7 @@ export function AmbientPipExerciseRunner({
     </div>
 
     {/* Evaluation Feedback Banner */}
-    {isCurrentSubmitted ? (
+    {currentEvaluation !== undefined ? (
      <AmbientPipExerciseFeedback currentItem={currentItem} currentEvaluation={currentEvaluation} />
     ) : null}
    </div>

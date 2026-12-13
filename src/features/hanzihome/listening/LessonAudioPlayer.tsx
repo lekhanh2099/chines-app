@@ -11,10 +11,16 @@ import {
 } from "react";
 import { Headphones, Pause, Play, RotateCcw, RotateCw, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { z } from "zod";
+import { useClientSession } from "@/components/providers/QueryProvider";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
-import { getBrowserStorage } from "@/lib/storage/versioned-storage";
+import {
+ getBrowserStorage,
+ readVersionedStorage,
+ writeVersionedStorage,
+} from "@/lib/storage/versioned-storage";
 import { cn } from "@/lib/utils";
 import { LessonListeningDock } from "./LessonListeningDock";
 import { useAudioCueSequence } from "./AudioCueSequence";
@@ -29,6 +35,75 @@ type LessonAudioTrack = NonNullable<TextbookLesson["sections"][number]["audio"]>
 type LessonAudioCue = NonNullable<TextbookLesson["sections"][number]["blocks"][number]["audioCue"]>;
 
 const PLAYBACK_RATES: readonly number[] = [0.75, 1, 1.25, 1.5];
+const recordingSchema = z.strictObject({
+ seconds: z.number().nonnegative(),
+ duration: z.number().nonnegative(),
+ rate: z.number().refine((value) => PLAYBACK_RATES.includes(value)),
+});
+
+function useRecordingResume({ src, durationSec }: LessonAudioTrack) {
+ const audioRef = useRef<HTMLAudioElement>(null);
+ const { userId } = useClientSession();
+ const [currentTime, setCurrentTime] = useState(0);
+ const [duration, setDuration] = useState(durationSec ?? 0);
+ const [rateIndex, setRateIndex] = useState(1);
+ useEffect(() => {
+  const element = audioRef.current;
+  const storage = getBrowserStorage();
+  if (!element || !userId || !storage) return;
+  const config = {
+   key: `hanzihome:recording:${userId}:${src}`,
+   version: 1,
+   schema: recordingSchema,
+   fallback: { seconds: 0, duration: durationSec ?? 0, rate: 1 },
+  };
+  const saved = readVersionedStorage(storage, config);
+  let last = saved;
+  const save = () => {
+   const seconds = element.ended ? 0 : element.currentTime;
+   const rate = element.playbackRate;
+   if (seconds === last.seconds && rate === last.rate) return;
+   last = {
+    seconds,
+    rate,
+    duration: Number.isFinite(element.duration) ? element.duration : last.duration,
+   };
+   writeVersionedStorage(storage, config, last);
+  };
+  const checkpoint = () => {
+   if (Math.abs(element.currentTime - last.seconds) >= 1) save();
+  };
+  let restored = false;
+  const frame = window.requestAnimationFrame(() => {
+   restored = true;
+   const length = durationSec || saved.duration;
+   setDuration(length);
+   element.currentTime = length > 0 && saved.seconds >= length ? 0 : saved.seconds;
+   element.playbackRate = saved.rate;
+   setCurrentTime(element.currentTime);
+   setRateIndex(PLAYBACK_RATES.indexOf(saved.rate));
+   element.addEventListener("timeupdate", checkpoint);
+   element.addEventListener("pause", save);
+   element.addEventListener("ended", save);
+   element.addEventListener("seeked", save);
+   element.addEventListener("ratechange", save);
+   window.addEventListener("pagehide", save);
+   document.addEventListener("visibilitychange", save);
+  });
+  return () => {
+   window.cancelAnimationFrame(frame);
+   if (restored && element.getAttribute("src") === src) save();
+   element.removeEventListener("timeupdate", checkpoint);
+   element.removeEventListener("pause", save);
+   element.removeEventListener("ended", save);
+   element.removeEventListener("seeked", save);
+   element.removeEventListener("ratechange", save);
+   window.removeEventListener("pagehide", save);
+   document.removeEventListener("visibilitychange", save);
+  };
+ }, [src, durationSec, userId]);
+ return { audioRef, currentTime, setCurrentTime, rateIndex, setRateIndex, duration, setDuration };
+}
 
 /** Inline recordings stay with their exercise or section. */
 function listeningBarClassName(sticky: boolean) {
@@ -74,13 +149,11 @@ function LessonRecording({
  dock?: Omit<ComponentProps<typeof LessonListeningDock>, "recording">;
 }) {
  const t = useTranslations("BusinessChinese");
- const audioRef = useRef<HTMLAudioElement>(null);
  const stopRef = useRef<() => void>(() => {});
  const labelId = useId();
  const [isPlaying, setIsPlaying] = useState(false);
- const [currentTime, setCurrentTime] = useState(0);
- const [duration, setDuration] = useState(audio.durationSec ?? 0);
- const [rateIndex, setRateIndex] = useState(1);
+ const { audioRef, currentTime, setCurrentTime, rateIndex, setRateIndex, duration, setDuration } =
+  useRecordingResume(audio);
  const [hasError, setHasError] = useState(false);
 
  const rate = PLAYBACK_RATES[rateIndex] ?? 1;
@@ -102,7 +175,7 @@ function LessonRecording({
    unregister();
    stop();
   };
- }, []);
+ }, [audioRef]);
 
  const seekTo = (nextSeconds: number) => {
   const element = audioRef.current;

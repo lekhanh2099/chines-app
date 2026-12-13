@@ -3,7 +3,7 @@
 import { claimAudioFocus } from "@/lib/audio/audio-focus";
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { DEFAULT_MANDARIN_VOICE, MANDARIN_VOICE_STORAGE_KEY } from "@/hooks/useTTS";
-import { buildCacheKey, getCachedAudio, setCachedAudio } from "@/lib/audio/tts-cache";
+import { prefetchTTSAudio } from "@/hooks/tts/tts-audio-request";
 
 export const DEFAULT_VIETNAMESE_VOICE = "vi-VN-HoaiMyNeural";
 
@@ -77,8 +77,6 @@ export function sanitizeSpeechTextForVoice(text: string, voice: string): string 
  const isVietnameseVoice = voice.trim().toLowerCase().startsWith("vi");
  return isVietnameseVoice ? cleanVietnameseSpeechText(text) : cleanMandarinSpeechText(text);
 }
-
-const inFlightAudioRequests = new Map<string, Promise<Blob | null>>();
 
 type FastSpeechOptions = {
  rate?: number;
@@ -240,42 +238,7 @@ export async function fetchMandarinAudioBlob(
  if (abortSignal?.aborted) return null;
 
  const normalizedRate = normalizeSpeechRate(rate);
- const cacheKey = buildCacheKey(sanitized, voice, normalizedRate);
- const cached = await getCachedAudio(cacheKey);
- if (cached) {
-  return cached;
- }
-
- if (typeof fetch === "undefined") {
-  return null;
- }
-
- let requestPromise = inFlightAudioRequests.get(cacheKey);
- if (!requestPromise) {
-  requestPromise = (async () => {
-   try {
-    const response = await fetch("/api/tts", {
-     method: "POST",
-     headers: { "Content-Type": "application/json" },
-     body: JSON.stringify({ text: sanitized, voice, rate: normalizedRate }),
-    });
-
-    if (!response.ok) {
-     return null;
-    }
-
-    const blob = await response.blob();
-    await setCachedAudio(cacheKey, blob);
-    return blob;
-   } catch {
-    return null;
-   } finally {
-    inFlightAudioRequests.delete(cacheKey);
-   }
-  })();
-  inFlightAudioRequests.set(cacheKey, requestPromise);
- }
-
+ const requestPromise = prefetchTTSAudio(sanitized, voice, normalizedRate).catch(() => null);
  if (!abortSignal) {
   return requestPromise;
  }

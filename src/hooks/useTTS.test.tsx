@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useTTS } from "./useTTS";
+import { fetchMandarinAudioBlob } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
 import { loadTTSAudio, prefetchTTSAudio, sequenceSynthesisRate } from "./tts/tts-audio-request";
 import { getCachedAudio } from "@/lib/audio/tts-cache";
 import { createMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
@@ -92,6 +93,21 @@ afterEach(() => {
 });
 
 describe("useTTS terminal lifecycle", () => {
+ it("shares one cache read and synthesis across flashcards, dictation and playback", async () => {
+  const voice = "zh-CN-Voice";
+  const reads = vi.mocked(getCachedAudio);
+  reads.mockClear();
+  const stopped = new AbortController();
+  const first = fetchMandarinAudioBlob("请坐", voice, 1, stopped.signal);
+  const warmup = prefetchTTSAudio("请坐", voice, 1);
+  const playback = loadTTSAudio("请坐", voice, 1, new AbortController());
+  stopped.abort();
+  expect(await first).toBeNull();
+  expect(await playback).toBe(await warmup);
+  expect(reads).toHaveBeenCalledOnce();
+  expect(fetchAudio).toHaveBeenCalledOnce();
+ });
+
  it("shares the same dictation request across warmup, download and playback", async () => {
   const rate = sequenceSynthesisRate(0.6);
   expect(rate).toBe(0.75);

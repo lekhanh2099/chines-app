@@ -5,8 +5,36 @@ import {
  navigationGroups,
  navigationItems,
 } from "./navigation-config";
+import { studyResumeHref } from "./sidebar-route-matching";
 
 describe("navigation configuration", () => {
+ it("restores lesson selections and dictation without retaining text or redirects", () => {
+  expect(studyResumeHref("/hsk/doc-hieu?lesson=7&tab=text&redirect=elsewhere")).toBe(
+   "/hsk/doc-hieu?lesson=7&tab=text",
+  );
+  expect(studyResumeHref("/dictation?resume=1&clipId=c+1&mode=passage")).toBe(
+   "/dictation?resume=1&clipId=c+1&mode=passage",
+  );
+  expect(studyResumeHref("/tts?text=private")).toBe("/tts");
+  expect(studyResumeHref("/speaking-drills?topic=gt-b3-c1&text=private")).toBe(
+   "/speaking-drills?topic=gt-b3-c1",
+  );
+ });
+
+ it("never reopens untrusted or non-study destinations on launch", () => {
+  for (const href of [
+   "",
+   "/",
+   "/settings",
+   "//example.org",
+   "https://example.org",
+   "/hsk/../settings",
+   "/textbooks/%2F%2Fexample.org",
+  ]) {
+   expect(studyResumeHref(href)).toBe("");
+  }
+ });
+
  it("groups every primary destination exactly once", () => {
   const groupedItemIds = navigationGroups.flatMap((group) =>
    group.sections.flatMap((section) => section.itemIds),

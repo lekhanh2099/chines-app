@@ -9,12 +9,13 @@ import {
 import type { UniversalExerciseItem, UniversalInteraction } from "./universal-exercise.types";
 
 const PUNCTUATION_CLEANUP = /[，。！？；：、“”‘’（）().,!?;:'"\s…—_＿-]/gu;
+const QUESTION_NUMBER = /^(?:[（(]\d+[)）]|\d+[.、)）]|[①-⑳])\s*/u;
 
 export function adaptVocabDrillsToUniversal(
  drills: readonly ContextualVocabDrillItem[],
 ): UniversalExerciseItem[] {
  return drills.map((drill) => {
-  const blankMatch = drill.displayPrompt.match(/^([\s\S]*?)(?:[_＿]{3,}|…{2,}|\.\.\.+)([\s\S]*)$/u);
+  const blankMatch = drill.displayPrompt.match(/^([\s\S]*?)[_＿]{3,}([\s\S]*)$/u);
   const preText = blankMatch ? blankMatch[1]?.trim() : undefined;
   const postText = blankMatch ? blankMatch[2]?.trim() : undefined;
 
@@ -120,22 +121,43 @@ export function adaptTextbookPracticeToUniversal(
 
   // Reorder interaction
   if (parsed.reorderTokens.length > 0) {
-   items.push({
-    id: block.id,
-    category: "practice_reorder",
-    title: currentSubheading || "Sắp xếp câu",
-    prompt: parsed.displayPrompt,
-    explanation: explanation || undefined,
-    audioText: parsed.answer || parsed.displayPrompt,
-    interaction: {
-     type: "reorder",
-     tokens: [...parsed.reorderTokens],
-     correctOrder: parsed.answer
-      ? parsed.answer.split(/\s+/u).filter(Boolean)
-      : [...parsed.reorderTokens],
-    },
-   });
-   return;
+   const [target, notes] = parsed.answer.split(/\n(?=Thứ tự:)/u);
+   const tokens = parsed.reorderTokens
+    .flatMap((part, index) =>
+     (index === 0 ? part.replace(QUESTION_NUMBER, "").replace(/^排列句子成段。/u, "") : part).split(
+      /…{2,}/u,
+     ),
+    )
+    .map((part) => part.replace(/\s+/gu, ""))
+    .filter(Boolean);
+   // A mismatched source key cannot be assembled. Keep it for manual review below.
+   let remaining = target.replace(PUNCTUATION_CLEANUP, "");
+   const pieces = tokens
+    .map((token) => token.replace(PUNCTUATION_CLEANUP, ""))
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+   while (remaining) {
+    const index = pieces.findIndex((part) => remaining.startsWith(part));
+    if (index < 0) break;
+    remaining = remaining.slice(pieces[index].length);
+    pieces.splice(index, 1);
+   }
+   if (target && !remaining && pieces.length === 0) {
+    items.push({
+     id: block.id,
+     category: "practice_reorder",
+     title: currentSubheading || "Sắp xếp câu",
+     prompt: parsed.displayPrompt,
+     explanation: [explanation, notes].filter(Boolean).join("\n") || undefined,
+     audioText: target,
+     interaction: {
+      type: "reorder",
+      tokens,
+      correctOrder: target.split(/\s+/u).filter(Boolean),
+     },
+    });
+    return;
+   }
   }
 
   // Cloze interaction
@@ -145,9 +167,7 @@ export function adaptTextbookPracticeToUniversal(
    // universal auto-graded runner until an answer key exists.
    if (!parsed.answer.trim()) return;
 
-   const blankMatch = parsed.displayPrompt.match(
-    /^([\s\S]*?)(?:[_＿]{3,}|…{2,}|\.\.\.+)([\s\S]*)$/u,
-   );
+   const blankMatch = parsed.displayPrompt.match(/^([\s\S]*?)[_＿]{3,}([\s\S]*)$/u);
    const preText = blankMatch ? blankMatch[1]?.trim() : undefined;
    const postText = blankMatch ? blankMatch[2]?.trim() : undefined;
 
@@ -211,24 +231,48 @@ const EVALUATOR_REGISTRY: Record<UniversalInteraction["type"], EvaluatorStrategy
  cloze: (interaction, answer) => {
   if (interaction.type !== "cloze") return false;
   const cleanInput = answer.trim().replace(PUNCTUATION_CLEANUP, "");
-  const cleanTarget = interaction.expectedAnswer.trim().replace(PUNCTUATION_CLEANUP, "");
-  if (!cleanTarget) return false;
-  if (cleanInput.length > 0 && cleanInput === cleanTarget) return true;
-
-  // Check reconstructed sentence if preText/postText are present
-  const reconstructed =
-   `${interaction.preText ?? ""}${cleanInput}${interaction.postText ?? ""}`.replace(
-    PUNCTUATION_CLEANUP,
-    "",
-   );
-  if (reconstructed === cleanTarget) return true;
-
-  // Check split candidates (e.g. answer alternatives)
-  const candidates = interaction.expectedAnswer
-   .split(/[/、\n]/u)
-   .map((c) => c.trim().replace(PUNCTUATION_CLEANUP, ""))
-   .filter(Boolean);
-  return candidates.includes(cleanInput);
+  if (!cleanInput) return false;
+  const before = (interaction.preText ?? "").replace(QUESTION_NUMBER, "");
+  const prefix = before.replace(PUNCTUATION_CLEANUP, "");
+  const after = interaction.postText ?? "";
+  const parts = after.split(/[_＿]{3,}/u);
+  if (parts.length > 1) {
+   const target = interaction.expectedAnswer
+    .trim()
+    .replace(QUESTION_NUMBER, "")
+    .replace(PUNCTUATION_CLEANUP, "");
+   if (target === cleanInput) return true;
+   const fills = answer.trim().split(/[，,、/\s]+/u);
+   if (
+    fills.length !== parts.length ||
+    fills.some((fill) => !fill.replace(PUNCTUATION_CLEANUP, ""))
+   )
+    return false;
+   const sentence = prefix + parts.map((part, i) => fills[i] + part).join("");
+   return sentence.replace(PUNCTUATION_CLEANUP, "") === target;
+  }
+  const suffix = after.replace(PUNCTUATION_CLEANUP, "");
+  const clause = before
+   .split(/[，。！？；：]/u)
+   .at(-1)
+   ?.replace(PUNCTUATION_CLEANUP, "");
+  return interaction.expectedAnswer.split(/[/\n]/u).some((candidate) => {
+   const target = candidate.trim().replace(QUESTION_NUMBER, "").replace(PUNCTUATION_CLEANUP, "");
+   if (!target) return false;
+   if (target === cleanInput || target === prefix + cleanInput + suffix) return true;
+   if (
+    cleanInput === prefix + target + suffix &&
+    !(prefix && target.startsWith(prefix)) &&
+    !(suffix && target.endsWith(suffix))
+   )
+    return true;
+   // Some keys repeat only the clause containing the gap, omitting the lead-in.
+   if (clause && clause !== prefix && target.startsWith(clause)) {
+    if (target === clause + cleanInput + suffix) return true;
+    if (cleanInput === prefix.slice(0, -clause.length) + target) return true;
+   }
+   return false;
+  });
  },
  choice: (interaction, answer) => {
   if (interaction.type !== "choice") return false;
@@ -240,9 +284,7 @@ const EVALUATOR_REGISTRY: Record<UniversalInteraction["type"], EvaluatorStrategy
   const cleanTarget = interaction.correctOrder.join("").trim().replace(PUNCTUATION_CLEANUP, "");
   return cleanInput.length > 0 && cleanInput === cleanTarget;
  },
- open: (_interaction, answer) => {
-  return answer.trim().length > 0;
- },
+ open: () => false,
 };
 
 export function evaluateUniversalAnswer(item: UniversalExerciseItem, userAnswer: string): boolean {
