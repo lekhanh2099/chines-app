@@ -31,18 +31,19 @@ export function useDictationTtsPrefetch({
  );
  const synthesisRate = sequenceSynthesisRate(rate);
  const key = JSON.stringify([voice, synthesisRate, texts]);
- const [progress, setProgress] = useState({ key: "", done: 0, running: false });
+ const [progress, setProgress] = useState({ key: "", done: 0, running: false, missing: texts });
  const controllerRef = useRef<AbortController>(null);
 
  const restore = useEffectEvent(async (controller: AbortController) => {
   if (!voice || !texts.length) return;
+  const missing: string[] = [];
   for (const text of texts) {
    if (controller.signal.aborted) return;
    if (!(await getCachedAudio(buildCacheKey(text, voice, synthesisRate)))) {
-    return { key, done: 0, running: false };
+    missing.push(text);
    }
   }
-  return { key, done: texts.length, running: false };
+  return { key, done: texts.length - missing.length, running: false, missing };
  });
 
  useEffect(() => {
@@ -55,14 +56,16 @@ export function useDictationTtsPrefetch({
  }, [key]);
 
  const start = () => {
-  if (!voice) return;
+  if (!voice || (progress.key === key && progress.running)) return;
   controllerRef.current?.abort();
   const controller = new AbortController();
   controllerRef.current = controller;
   void requestStoragePersistence();
-  const queue = [...texts];
-  let done = 0;
-  setProgress({ key, done: 0, running: true });
+  const missing = progress.key === key ? progress.missing : texts;
+  const queue = [...missing];
+  const failed: string[] = [];
+  let done = texts.length - queue.length;
+  setProgress({ key, done, running: true, missing });
   const worker = async () => {
    for (let text = queue.shift(); text !== undefined; text = queue.shift()) {
     if (controller.signal.aborted) return;
@@ -70,17 +73,21 @@ export function useDictationTtsPrefetch({
      await prefetchTTSAudio(text, voice, synthesisRate);
      if (controller.signal.aborted) return;
      // Playback may succeed even if IndexedDB refused the write.
-     if (!(await getCachedAudio(buildCacheKey(text, voice, synthesisRate)))) continue;
+     if (!(await getCachedAudio(buildCacheKey(text, voice, synthesisRate)))) {
+      failed.push(text);
+      continue;
+     }
     } catch {
+     failed.push(text);
      continue;
     }
     if (controller.signal.aborted) return;
     done += 1;
-    setProgress({ key, done, running: true });
+    setProgress({ key, done, running: true, missing });
    }
   };
   void Promise.all(Array.from({ length: PARALLEL_REQUESTS }, worker)).then(() => {
-   if (!controller.signal.aborted) setProgress({ key, done, running: false });
+   if (!controller.signal.aborted) setProgress({ key, done, running: false, missing: failed });
   });
  };
 
