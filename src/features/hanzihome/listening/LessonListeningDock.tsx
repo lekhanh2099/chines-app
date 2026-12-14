@@ -96,6 +96,7 @@ function SourcePicker({
   </div>
  );
  const SourceIcon = current.audio ? Headphones : Volume2;
+ const hasMultipleAudioTracks = sources.filter((source) => Boolean(source.audio)).length > 1;
  const trigger = (
   <Button
    variant="ghost"
@@ -103,7 +104,7 @@ function SourcePicker({
    align="start"
    className="min-w-0 max-w-full"
    aria-label={t("tracksLabel")}
-   title={current.label}
+   title={hasMultipleAudioTracks ? `${current.label} (Shift+← / Shift+→)` : current.label}
   >
    <SourceIcon className="hidden size-5 shrink-0 text-primary sm:block" />
    <span className="grid min-w-0">

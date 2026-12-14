@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound, permanentRedirect } from "next/navigation";
 
-import { HanziHomePage as HanziHomeFeaturePage } from "@/features/hanzihome/HanziHomePage";
-import {
- getCourseTextbookCatalog,
- getTextbookCatalog,
- isListeningSkillBookKey,
-} from "@/features/hanzihome/static-json/textbook-catalog";
+import { HanziHomeTextbookEntry } from "@/features/hanzihome/HanziHomeTextbookEntry";
+import { buildTextbookHref } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
+import { getStudyTextbookCatalog } from "@/features/hanzihome/static-json/textbook-catalog";
 import { legacyCourseLessonHref } from "@/features/hanzihome/static-json/course-legacy-routes";
 import { isAppLocale, localizePathname } from "@/i18n/config";
 
@@ -47,14 +44,23 @@ export default async function HanziHomePage({
  });
  if (convertedCourseHref) permanentRedirect(localizePathname(convertedCourseHref, locale));
 
- return (
-  <HanziHomeFeaturePage
-   textbooks={[
-    ...getCourseTextbookCatalog(),
-    ...getTextbookCatalog().filter(
-     (book) => book.key !== "tm2" && !isListeningSkillBookKey(book.key),
-    ),
-   ]}
-  />
- );
+ if (first(query.courseId) === "hanzihome-studio-grammar") {
+  const levelMatch = /^hanzihome-studio-grammar:(?:book|lesson):(HSK[1-6])$/u.exec(
+   first(query.bookId) ?? first(query.lessonId) ?? "",
+  );
+  const target = levelMatch ? `/hsk/grammar?level=${levelMatch[1]}` : "/hsk/grammar";
+  permanentRedirect(localizePathname(target, locale));
+ }
+
+ const collectionParam = first(query.collection);
+ if (collectionParam) {
+  const matchedBook = getStudyTextbookCatalog().find(
+   (book) => book.id === collectionParam || book.key === collectionParam,
+  );
+  if (matchedBook) {
+   permanentRedirect(localizePathname(buildTextbookHref(matchedBook.key, 1), locale));
+  }
+ }
+
+ return <HanziHomeTextbookEntry />;
 }

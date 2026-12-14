@@ -24,6 +24,7 @@ import {
 import { cn } from "@/lib/utils";
 import { LessonListeningDock } from "./LessonListeningDock";
 import { useAudioCueSequence } from "./AudioCueSequence";
+import { useLessonAudioShortcuts } from "./lesson-audio-shortcuts";
 import {
  findSharedCueAudio,
  getSharedCueAudio,
@@ -115,6 +116,7 @@ function listeningBarClassName(sticky: boolean) {
 
 /** Small steps keep a listener on the sentence they were replaying. */
 const SEEK_STEP_SECONDS = 2;
+const LARGE_SEEK_STEP_SECONDS = 5;
 
 function formatAudioClock(seconds: number) {
  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -122,6 +124,109 @@ function formatAudioClock(seconds: number) {
  const minutes = Math.floor(totalSeconds / 60);
  const remainder = totalSeconds % 60;
  return `${minutes}:${remainder < 10 ? "0" : ""}${remainder}`;
+}
+
+function useAutoPlayOnMount({
+ autoPlay,
+ startPlayback,
+ onAutoPlayConsumed,
+}: {
+ autoPlay: boolean;
+ startPlayback: () => void;
+ onAutoPlayConsumed?: () => void;
+}) {
+ const callbacksRef = useRef({ startPlayback, onAutoPlayConsumed });
+ useEffect(() => {
+  callbacksRef.current = { startPlayback, onAutoPlayConsumed };
+ });
+
+ useEffect(() => {
+  if (!autoPlay) return;
+  const frame = window.requestAnimationFrame(() => {
+   callbacksRef.current.onAutoPlayConsumed?.();
+   callbacksRef.current.startPlayback();
+  });
+  return () => window.cancelAnimationFrame(frame);
+ }, [autoPlay]);
+}
+
+function LessonAudioSeekSlider({
+ dock,
+ labelId,
+ ariaLabel,
+ currentTime,
+ effectiveDuration,
+ progressRatio,
+ onSeekTo,
+}: {
+ dock: boolean;
+ labelId?: string;
+ ariaLabel: string;
+ currentTime: number;
+ effectiveDuration: number;
+ progressRatio: number;
+ onSeekTo: (nextSeconds: number) => void;
+}) {
+ const seekFromClientX = (bar: HTMLDivElement, clientX: number) => {
+  if (effectiveDuration <= 0) return;
+  const rect = bar.getBoundingClientRect();
+  if (rect.width <= 0) return;
+  const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+  onSeekTo(ratio * effectiveDuration);
+ };
+
+ return (
+  <div
+   role="slider"
+   tabIndex={0}
+   aria-labelledby={labelId}
+   aria-label={ariaLabel}
+   aria-valuemin={0}
+   aria-valuemax={Math.round(effectiveDuration)}
+   aria-valuenow={Math.round(currentTime)}
+   aria-valuetext={`${formatAudioClock(currentTime)} / ${formatAudioClock(effectiveDuration)}`}
+   className="relative flex h-7 min-w-0 flex-1 cursor-pointer items-center touch-none select-none"
+   onPointerDown={(event) => {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    seekFromClientX(event.currentTarget, event.clientX);
+   }}
+   onPointerMove={(event) => {
+    if (event.buttons !== 1) return;
+    seekFromClientX(event.currentTarget, event.clientX);
+   }}
+   onKeyDown={(event) => {
+    if (event.key === "ArrowLeft") {
+     event.preventDefault();
+     onSeekTo(currentTime - SEEK_STEP_SECONDS);
+    } else if (event.key === "ArrowRight") {
+     event.preventDefault();
+     onSeekTo(currentTime + SEEK_STEP_SECONDS);
+    } else if (event.key === "Home") {
+     event.preventDefault();
+     onSeekTo(0);
+    } else if (event.key === "End" && effectiveDuration > 0) {
+     event.preventDefault();
+     onSeekTo(effectiveDuration);
+    }
+   }}
+  >
+   <div
+    className={cn(
+     "w-full rounded-full",
+     dock ? "h-1 bg-border-strong" : "h-1.5 overflow-hidden bg-surface-muted",
+    )}
+   >
+    <div
+     className="relative h-full rounded-full bg-primary transition-[width] duration-75"
+     style={{ width: `${progressRatio * 100}%` }}
+    >
+     {dock ? (
+      <span className="absolute top-1/2 right-0 size-3 translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
+     ) : null}
+    </div>
+   </div>
+  </div>
+ );
 }
 
 type LessonAudioPlayerProps = {
@@ -145,13 +250,22 @@ function LessonRecording({
  footer,
  onPlayingChange,
  dock,
+ autoPlay = false,
+ onAutoPlayConsumed,
+ onPreviousTrack,
+ onNextTrack,
 }: LessonAudioPlayerProps & {
  dock?: Omit<ComponentProps<typeof LessonListeningDock>, "recording">;
+ autoPlay?: boolean;
+ onAutoPlayConsumed?: () => void;
+ onPreviousTrack?: () => void;
+ onNextTrack?: () => void;
 }) {
  const t = useTranslations("BusinessChinese");
  const stopRef = useRef<() => void>(() => {});
  const labelId = useId();
  const [isPlaying, setIsPlaying] = useState(false);
+ const [pausedByShortcut, setPausedByShortcut] = useState(false);
  const { audioRef, currentTime, setCurrentTime, rateIndex, setRateIndex, duration, setDuration } =
   useRecordingResume(audio);
  const [hasError, setHasError] = useState(false);
@@ -160,6 +274,8 @@ function LessonRecording({
  const effectiveDuration = duration > 0 ? duration : (audio.durationSec ?? 0);
  const progressRatio =
   effectiveDuration > 0 ? Math.min(1, Math.max(0, currentTime / effectiveDuration)) : 0;
+ const canControlWithShortcuts = isPlaying || pausedByShortcut;
+ const hasTrackNavigation = Boolean(onPreviousTrack || onNextTrack);
 
  useEffect(() => {
   const stop = () => {
@@ -168,6 +284,7 @@ function LessonRecording({
     element.pause();
    }
    setIsPlaying(false);
+   setPausedByShortcut(false);
   };
   stopRef.current = stop;
   const unregister = registerLessonAudioStop(stop);
@@ -187,15 +304,11 @@ function LessonRecording({
   setCurrentTime(clamped);
  };
 
- const togglePlayback = () => {
+ const startPlayback = () => {
   const element = audioRef.current;
   if (!element) return;
-  if (!element.paused) {
-   element.pause();
-   setIsPlaying(false);
-   return;
-  }
   setHasError(false);
+  setPausedByShortcut(false);
   pauseOtherLessonAudio(stopRef.current);
   if (element.error) {
    element.load();
@@ -207,6 +320,7 @@ function LessonRecording({
     .then(() => setIsPlaying(true))
     .catch(() => {
      setIsPlaying(false);
+     setPausedByShortcut(false);
      setHasError(true);
     });
   } else {
@@ -214,22 +328,61 @@ function LessonRecording({
   }
  };
 
- const cyclePlaybackRate = () => {
-  const nextIndex = (rateIndex + 1) % PLAYBACK_RATES.length;
-  const nextRate = PLAYBACK_RATES[nextIndex] ?? 1;
-  setRateIndex(nextIndex);
+ const pausePlayback = (keepShortcutControl: boolean) => {
+  const element = audioRef.current;
+  if (element && !element.paused) {
+   element.pause();
+  }
+  setIsPlaying(false);
+  setPausedByShortcut(keepShortcutControl);
+ };
+
+ const togglePlayback = (fromShortcut = false) => {
+  const element = audioRef.current;
+  if (!element) return;
+  if (!element.paused) {
+   pausePlayback(fromShortcut);
+   return;
+  }
+  startPlayback();
+ };
+
+ const setPlaybackRateIndex = (nextIndex: number) => {
+  const clampedIndex = Math.min(PLAYBACK_RATES.length - 1, Math.max(0, nextIndex));
+  const nextRate = PLAYBACK_RATES[clampedIndex] ?? 1;
+  setRateIndex(clampedIndex);
   if (audioRef.current) {
    audioRef.current.playbackRate = nextRate;
   }
  };
 
- const seekFromClientX = (bar: HTMLDivElement, clientX: number) => {
-  if (effectiveDuration <= 0) return;
-  const rect = bar.getBoundingClientRect();
-  if (rect.width <= 0) return;
-  const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-  seekTo(ratio * effectiveDuration);
+ const cyclePlaybackRate = () => {
+  setPlaybackRateIndex((rateIndex + 1) % PLAYBACK_RATES.length);
  };
+
+ useAutoPlayOnMount({ autoPlay, startPlayback, onAutoPlayConsumed });
+
+ useLessonAudioShortcuts({
+  enabled: canControlWithShortcuts,
+  handlers: {
+   hasTrackNavigation,
+   toggle: () => togglePlayback(true),
+   seekBack: () => seekTo(currentTime - SEEK_STEP_SECONDS),
+   seekForward: () => seekTo(currentTime + SEEK_STEP_SECONDS),
+   seekBackLarge: () => seekTo(currentTime - LARGE_SEEK_STEP_SECONDS),
+   seekForwardLarge: () => seekTo(currentTime + LARGE_SEEK_STEP_SECONDS),
+   previousTrack: () => {
+    if (onPreviousTrack) onPreviousTrack();
+    else seekTo(0);
+   },
+   nextTrack: () => {
+    onNextTrack?.();
+   },
+   rateDown: () => setPlaybackRateIndex(rateIndex - 1),
+   rateUp: () => setPlaybackRateIndex(rateIndex + 1),
+   release: () => pausePlayback(false),
+  },
+ });
 
  const media = (
   <audio
@@ -245,6 +398,7 @@ function LessonRecording({
    onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
    onEnded={() => {
     setIsPlaying(false);
+    setPausedByShortcut(false);
     onPlayingChange?.(false);
    }}
    onPause={() => {
@@ -253,10 +407,12 @@ function LessonRecording({
    }}
    onPlay={() => {
     setIsPlaying(true);
+    setPausedByShortcut(false);
     onPlayingChange?.(true);
    }}
    onError={() => {
     setIsPlaying(false);
+    setPausedByShortcut(false);
     setHasError(true);
     onPlayingChange?.(false);
    }}
@@ -267,9 +423,12 @@ function LessonRecording({
    type="button"
    size={dock ? "icon-round" : "icon-toolbar"}
    variant={dock || isPlaying ? "default" : "secondary"}
+   data-lesson-audio-transport=""
    aria-label={isPlaying ? t("audio.pause") : t("audio.play")}
+   aria-keyshortcuts="Space"
    aria-pressed={isPlaying}
-   onClick={togglePlayback}
+   title={`${isPlaying ? t("audio.pause") : t("audio.play")} (Space)`}
+   onClick={() => togglePlayback(false)}
   >
    {isPlaying ? (
     <Pause className={cn("size-4", dock && "fill-current")} aria-hidden="true" />
@@ -283,70 +442,35 @@ function LessonRecording({
    type="button"
    size="icon-toolbar"
    variant="ghost"
+   data-lesson-audio-transport=""
    aria-label={t("audio.rewind")}
+   aria-keyshortcuts="ArrowLeft"
+   title={`${t("audio.rewind")} (←)`}
    onClick={() => seekTo(currentTime - SEEK_STEP_SECONDS)}
   >
    <RotateCcw className={dock ? "size-4" : "size-3.5"} aria-hidden="true" />
   </Button>
  );
  const seek = (
-  <div
-   role="slider"
-   tabIndex={0}
-   aria-labelledby={dock || trackPicker ? undefined : labelId}
-   aria-label={t("audio.seek")}
-   aria-valuemin={0}
-   aria-valuemax={Math.round(effectiveDuration)}
-   aria-valuenow={Math.round(currentTime)}
-   aria-valuetext={`${formatAudioClock(currentTime)} / ${formatAudioClock(effectiveDuration)}`}
-   className="relative flex h-7 min-w-0 flex-1 cursor-pointer items-center touch-none select-none"
-   onPointerDown={(event) => {
-    event.currentTarget.setPointerCapture(event.pointerId);
-    seekFromClientX(event.currentTarget, event.clientX);
-   }}
-   onPointerMove={(event) => {
-    if (event.buttons !== 1) return;
-    seekFromClientX(event.currentTarget, event.clientX);
-   }}
-   onKeyDown={(event) => {
-    if (event.key === "ArrowLeft") {
-     event.preventDefault();
-     seekTo(currentTime - SEEK_STEP_SECONDS);
-    } else if (event.key === "ArrowRight") {
-     event.preventDefault();
-     seekTo(currentTime + SEEK_STEP_SECONDS);
-    } else if (event.key === "Home") {
-     event.preventDefault();
-     seekTo(0);
-    } else if (event.key === "End" && effectiveDuration > 0) {
-     event.preventDefault();
-     seekTo(effectiveDuration);
-    }
-   }}
-  >
-   <div
-    className={cn(
-     "w-full rounded-full",
-     dock ? "h-1 bg-border-strong" : "h-1.5 overflow-hidden bg-surface-muted",
-    )}
-   >
-    <div
-     className="relative h-full rounded-full bg-primary transition-[width] duration-75"
-     style={{ width: `${progressRatio * 100}%` }}
-    >
-     {dock ? (
-      <span className="absolute top-1/2 right-0 size-3 translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
-     ) : null}
-    </div>
-   </div>
-  </div>
+  <LessonAudioSeekSlider
+   dock={Boolean(dock)}
+   labelId={dock || trackPicker ? undefined : labelId}
+   ariaLabel={t("audio.seek")}
+   currentTime={currentTime}
+   effectiveDuration={effectiveDuration}
+   progressRatio={progressRatio}
+   onSeekTo={seekTo}
+  />
  );
  const forward = (
   <Button
    type="button"
    size="icon-toolbar"
    variant="ghost"
+   data-lesson-audio-transport=""
    aria-label={t("audio.forward")}
+   aria-keyshortcuts="ArrowRight"
+   title={`${t("audio.forward")} (→)`}
    onClick={() => seekTo(currentTime + SEEK_STEP_SECONDS)}
   >
    <RotateCw className={dock ? "size-4" : "size-3.5"} aria-hidden="true" />
@@ -357,7 +481,10 @@ function LessonRecording({
    type="button"
    size="compact"
    variant="ghost"
+   data-lesson-audio-transport=""
    aria-label={t("audio.speed", { rate })}
+   aria-keyshortcuts="[ ]"
+   title={`${t("audio.speed", { rate })} ([ / ])`}
    onClick={cyclePlaybackRate}
    className="shrink-0 tabular-nums"
   >
@@ -579,6 +706,7 @@ export function LessonListeningBar({
  sticky?: boolean;
 }) {
  const [playingSourceId, setPlayingSourceId] = useState("");
+ const [autoPlaySourceId, setAutoPlaySourceId] = useState("");
  const hydrated = useSyncExternalStore(
   subscribeHydration,
   () => true,
@@ -595,6 +723,21 @@ export function LessonListeningBar({
  const current =
   sources.find((source) => source.id === (playingSourceId || activeSourceId)) ?? sources[0];
  if (!current) return null;
+
+ const audioSources = sources.filter((source) => Boolean(source.audio));
+ const currentAudioIndex = audioSources.findIndex((source) => source.id === current.id);
+ const previousAudioSource =
+  currentAudioIndex > 0 ? audioSources[currentAudioIndex - 1] : undefined;
+ const nextAudioSource =
+  currentAudioIndex >= 0 && currentAudioIndex < audioSources.length - 1
+   ? audioSources[currentAudioIndex + 1]
+   : undefined;
+
+ const switchTrackAndPlay = (targetId: string) => {
+  setAutoPlaySourceId(targetId);
+  setPlayingSourceId(targetId);
+  onSelectSource(targetId);
+ };
 
  const dock = {
   sources,
@@ -613,6 +756,7 @@ export function LessonListeningBar({
   },
   readAloudControls,
   onSelectSource: (sourceId: string) => {
+   setAutoPlaySourceId("");
    setPlayingSourceId("");
    onSelectSource(sourceId);
   },
@@ -624,6 +768,12 @@ export function LessonListeningBar({
    key={current.audio.src}
    audio={current.audio}
    dock={dock}
+   autoPlay={autoPlaySourceId === current.id}
+   onAutoPlayConsumed={() => setAutoPlaySourceId("")}
+   onPreviousTrack={
+    previousAudioSource ? () => switchTrackAndPlay(previousAudioSource.id) : undefined
+   }
+   onNextTrack={nextAudioSource ? () => switchTrackAndPlay(nextAudioSource.id) : undefined}
    onPlayingChange={(playing) => setPlayingSourceId(playing ? current.id : "")}
   />
  );

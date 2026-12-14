@@ -23,10 +23,6 @@ export const CATEGORIES = HANZIHOME_SEARCH_CATEGORIES;
 const QUICK_ACCESS_ITEM_IDS = [
  "lessons",
  "skillsHub",
- "businessChinese",
- "chineseBridge",
- "readingComprehension",
- "spokenChinese",
  "inspector",
  "radicals",
  "notes",

@@ -33,9 +33,6 @@ const localeCases = [
   locale: "vi",
   personalGroup: "Cá nhân",
   moreCluster: "Thêm",
-  chineseBridge: "Nhịp cầu Hán ngữ",
-  readingComprehension: "Đọc hiểu",
-  spokenChinese: "Khẩu ngữ Trung cấp 1",
   dataQuality: "Chất lượng dữ liệu",
   apiDocs: "API & tích hợp",
   tts: "Giọng đọc",
@@ -44,9 +41,6 @@ const localeCases = [
  locale: AppLocale;
  personalGroup: string;
  moreCluster: string;
- chineseBridge: string;
- readingComprehension: string;
- spokenChinese: string;
  dataQuality: string;
  apiDocs: string;
  tts: string;
@@ -61,17 +55,7 @@ describe("Sidebar translations", () => {
 
  it.each(localeCases)(
   "renders configured navigation labels for $locale instead of message keys",
-  async ({
-   locale,
-   personalGroup,
-   moreCluster,
-   chineseBridge,
-   readingComprehension,
-   spokenChinese,
-   dataQuality,
-   apiDocs,
-   tts,
-  }) => {
+  async ({ locale, personalGroup, moreCluster, dataQuality, apiDocs, tts }) => {
    const messages = await loadAppMessages(locale);
    const markup = renderToStaticMarkup(
     <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
@@ -86,11 +70,7 @@ describe("Sidebar translations", () => {
    expect(markup).toContain('src="/zhuo-app.svg"');
    expect(markup).toContain(`aria-label="${messages.Shell.navigation.items.home}"`);
    expect(markup).not.toContain('class="brand-mark');
-   expect(markup).toContain('id="sidebar-section-textbooks"');
-   expect(markup).toContain(messages.Shell.navigation.sections.textbooks);
-   expect(markup).toContain(chineseBridge);
-   expect(markup).toContain(readingComprehension);
-   expect(markup).toContain(spokenChinese);
+   expect(markup).not.toContain('id="sidebar-section-textbooks"');
    expect(markup).not.toContain(dataQuality);
    expect(markup).not.toContain(apiDocs);
    expect(markup).not.toContain(tts);
@@ -181,51 +161,44 @@ describe("Sidebar translations", () => {
    `aria-label="Mở ${messages.Shell.navigation.sidebarLabel.toLowerCase()}"`,
   );
   expect(markup).toMatch(/<button(?=[^>]*data-variant="ghost")(?=[^>]*aria-label="Mở )/);
-  expect(markup).toMatch(
-   /<button(?=[^>]*data-variant="navigationRail")(?=[^>]*data-active="true")/,
-  );
+  expect(markup).toMatch(/<a(?=[^>]*data-variant="navigationRail")(?=[^>]*aria-current="page")/);
+  expect(markup).toContain(`aria-label="${messages.Shell.navigation.sections.hskReading}"`);
+  expect(markup).toContain(`aria-label="${messages.Shell.navigation.sections.learningMore}"`);
+  expect(markup).toContain(`aria-label="${messages.Shell.navigation.groups.personal}"`);
   // Prevent layout-thrashing width transitions and header height jumps on collapse.
   const asideTag = markup.match(/<aside[^>]*>/)?.[0] ?? "";
   expect(asideTag).not.toContain("transition-all");
   expect(markup).toContain("flex h-14 shrink-0 items-center border-b border-border-subtle");
  });
 
- it.each(["/hsk/han-thuong-mai", "/hsk/nhip-cau-han-ngu", "/hsk/doc-hieu", "/hsk/khau-ngu-tc1"])(
-  "activates one matching textbook or lesson library link on %s",
-  async (pathname) => {
-   currentPathname = pathname;
-   const messages = await loadAppMessages("vi");
-   const markup = renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-     <ThemeProvider>
-      <Sidebar canManageContent={false} />
-     </ThemeProvider>
-    </NextIntlClientProvider>,
-   );
-   const activeLinks = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
+ it.each([
+  "/hsk/han-thuong-mai",
+  "/hsk/nhip-cau-han-ngu",
+  "/hsk/doc-hieu",
+  "/hsk/khau-ngu-tc1",
+  "/textbooks/hanyu-q2-shang",
+ ])("activates the unified lessons entry for %s", async (pathname) => {
+  currentPathname = pathname;
+  const messages = await loadAppMessages("vi");
+  const markup = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <ThemeProvider>
+     <Sidebar canManageContent={false} />
+    </ThemeProvider>
+   </NextIntlClientProvider>,
+  );
+  const activeLinks = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
 
-   expect(activeLinks).toHaveLength(1);
-   expect(activeLinks[0]).toContain(`href="${pathname}"`);
-   expect(activeLinks[0]).not.toContain('href="/hsk"');
-   expect(markup).toContain('id="sidebar-section-textbooks"');
-   const textbookSection = markup.split('id="sidebar-section-textbooks"')[1] ?? "";
-   expect(markup.indexOf('id="sidebar-section-textbooks"')).toBeLessThan(
-    markup.indexOf('id="sidebar-section-hsk-reading"'),
-   );
-   // The active textbook stays in place inside its opened disclosure.
-   expect(markup).toMatch(
-    /<button(?=[^>]*aria-expanded="true")(?=[^>]*aria-controls="sidebar-section-textbooks")/,
-   );
-   expect(markup).toMatch(
-    /<button(?=[^>]*aria-expanded="false")(?=[^>]*aria-controls="sidebar-section-hsk-reading")/,
-   );
-   expect(textbookSection.split('id="sidebar-section-hsk-reading"')[0]).toContain(
-    `href="${pathname}"`,
-   );
-   expect(markup).not.toContain(messages.Shell.search.quickAccess);
-   currentPathname = "/skills";
-  },
- );
+  expect(activeLinks).toHaveLength(1);
+  expect(activeLinks[0]).toContain('href="/hanzihome"');
+  expect(activeLinks[0]).not.toContain('href="/hsk"');
+  expect(markup).not.toContain('id="sidebar-section-textbooks"');
+  expect(markup).toMatch(
+   /<button(?=[^>]*aria-expanded="false")(?=[^>]*aria-controls="sidebar-section-hsk-reading")/,
+  );
+  expect(markup).not.toContain(messages.Shell.search.quickAccess);
+  currentPathname = "/skills";
+ });
 
  it.each(["/hsk/han-thuong-mai", "/hsk/nhip-cau-han-ngu", "/hsk/doc-hieu", "/hsk/khau-ngu-tc1"])(
   "keeps the mobile lesson entry active for %s",
@@ -235,7 +208,7 @@ describe("Sidebar translations", () => {
    const markup = renderToStaticMarkup(
     <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
      <ThemeProvider>
-      <MobileBottomNavigation canManageContent={false} />
+      <MobileBottomNavigation />
      </ThemeProvider>
     </NextIntlClientProvider>,
    );
@@ -253,7 +226,7 @@ describe("Sidebar translations", () => {
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <ThemeProvider>
-     <MobileBottomNavigation canManageContent={false} />
+     <MobileBottomNavigation />
     </ThemeProvider>
    </NextIntlClientProvider>,
   );
@@ -262,11 +235,41 @@ describe("Sidebar translations", () => {
    expect(markup).toContain(`>${label}</span>`);
   }
   expect(markup).toContain(`>${messages.Shell.navigation.more}</span>`);
+  expect(markup).toContain('href="/more"');
   expect(markup).toContain("h-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))]");
   expect(markup.match(/data-size="icon"/g)).toHaveLength(5);
   expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
   expect(markup.match(/data-variant="navigationRail"/g)).toHaveLength(5);
   expect(markup).not.toContain("app-active-item");
+ });
+
+ it("marks the More bottom link as current on /more and active on secondary routes", async () => {
+  const messages = await loadAppMessages("vi");
+
+  currentPathname = "/more";
+  const moreMarkup = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <ThemeProvider>
+     <MobileBottomNavigation />
+    </ThemeProvider>
+   </NextIntlClientProvider>,
+  );
+  const moreCurrentLinks = moreMarkup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
+  expect(moreCurrentLinks).toHaveLength(1);
+  expect(moreCurrentLinks[0]).toContain('href="/more"');
+
+  currentPathname = "/more/account";
+  const accountMarkup = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <ThemeProvider>
+     <MobileBottomNavigation />
+    </ThemeProvider>
+   </NextIntlClientProvider>,
+  );
+  expect(accountMarkup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? []).toHaveLength(0);
+  expect(accountMarkup).toMatch(/<a(?=[^>]*href="\/more")(?=[^>]*data-active="true")/);
+
+  currentPathname = "/skills";
  });
 
  it("keeps the lesson library active inside a catalog lesson workspace", async () => {
@@ -309,7 +312,7 @@ describe("Sidebar translations", () => {
   const mobileMarkup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <ThemeProvider>
-     <MobileBottomNavigation canManageContent={false} />
+     <MobileBottomNavigation />
     </ThemeProvider>
    </NextIntlClientProvider>,
   );
@@ -376,8 +379,8 @@ describe("Sidebar translations", () => {
 
  it.each([
   { pathname: "/notes", expanded: false, iconTone: "text-foreground-muted" },
-  { pathname: "/hsk/han-thuong-mai", expanded: true, iconTone: "text-primary" },
- ])("marks the textbook disclosure icon for its route on $pathname", async (testCase) => {
+  { pathname: "/hsk/grammar", expanded: true, iconTone: "text-primary" },
+ ])("marks the HSK disclosure icon for its route on $pathname", async (testCase) => {
   currentPathname = testCase.pathname;
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
@@ -388,7 +391,7 @@ describe("Sidebar translations", () => {
    </NextIntlClientProvider>,
   );
   const disclosure = markup.match(
-   /<button(?=[^>]*aria-controls="sidebar-section-textbooks")[^>]*>.*?<\/button>/,
+   /<button(?=[^>]*aria-controls="sidebar-section-hsk-reading")[^>]*>.*?<\/button>/,
   )?.[0];
 
   expect(disclosure).toContain(`aria-expanded="${testCase.expanded}"`);
@@ -487,6 +490,9 @@ describe("Tactile sidebar", () => {
   expect(current[0]).toContain(`data-variant="${collapsed ? "railDock" : "tactileNav"}"`);
   if (collapsed) {
    expect(markup).toContain(messages.Shell.navigation.expandContext);
+   expect(markup).toContain(`aria-label="${messages.Shell.navigation.sections.hskReading}"`);
+   expect(markup).toContain(`aria-label="${messages.Shell.navigation.sections.learningMore}"`);
+   expect(markup).toContain(`aria-label="${messages.Shell.navigation.groups.personal}"`);
    expect(markup).not.toContain('id="sidebar-section-textbooks"');
   }
  });
@@ -538,7 +544,7 @@ describe("reading focus", () => {
     <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
      <ThemeProvider>
       <Sidebar canManageContent />
-      <MobileBottomNavigation canManageContent />
+      <MobileBottomNavigation />
      </ThemeProvider>
     </NextIntlClientProvider>,
    );

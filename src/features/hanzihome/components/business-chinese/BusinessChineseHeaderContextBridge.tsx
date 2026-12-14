@@ -17,6 +17,7 @@ import {
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
+import { BusinessChineseBookSelector } from "./BusinessChineseBookSelector";
 import { BusinessChineseLessonActions } from "./BusinessChineseWorkspaceToolbar";
 import { BusinessChineseLessonSelector } from "./BusinessChineseLessonSelector";
 
@@ -48,28 +49,43 @@ export function BusinessChineseHeaderContextBridge({
      aria-label={t("lessonSelectLabel")}
      className="min-w-0 max-w-full justify-self-start"
     >
-     <AppHeaderBreadcrumbItem className="hidden 2xl:inline-flex shrink-0">
-      <AppHeaderBreadcrumbLink
-       href={parentHref}
-       disabled={focusModeEnabled}
-       className="shrink-0"
-       title={libraryLabel}
-      >
-       {libraryLabel}
-      </AppHeaderBreadcrumbLink>
-     </AppHeaderBreadcrumbItem>
-     <AppHeaderBreadcrumbSeparator className="hidden 2xl:inline-flex" />
-     <AppHeaderBreadcrumbItem className="hidden sm:inline-flex min-w-0 shrink-0">
-      <AppHeaderBreadcrumbLink
-       href={buildTextbookHref(lesson.bookKey, 1)}
-       disabled={focusModeEnabled}
-       className="max-w-[10rem] sm:max-w-[14rem] truncate font-medium text-foreground shrink-0"
-       title={selectedBook?.label ?? lesson.bookLabel}
-      >
-       {selectedBook?.label ?? lesson.bookLabel}
-      </AppHeaderBreadcrumbLink>
-     </AppHeaderBreadcrumbItem>
-     <AppHeaderBreadcrumbSeparator className="hidden sm:inline-flex" />
+     {isSkillsHubBook ? (
+      <>
+       <AppHeaderBreadcrumbItem className="hidden 2xl:inline-flex shrink-0">
+        <AppHeaderBreadcrumbLink
+         href={parentHref}
+         disabled={focusModeEnabled}
+         className="shrink-0"
+         title={libraryLabel}
+        >
+         {libraryLabel}
+        </AppHeaderBreadcrumbLink>
+       </AppHeaderBreadcrumbItem>
+       <AppHeaderBreadcrumbSeparator className="hidden 2xl:inline-flex" />
+       <AppHeaderBreadcrumbItem className="hidden sm:inline-flex min-w-0 shrink-0">
+        <AppHeaderBreadcrumbLink
+         href={buildTextbookHref(lesson.bookKey, 1)}
+         disabled={focusModeEnabled}
+         className="max-w-[10rem] sm:max-w-[14rem] truncate font-medium text-foreground shrink-0"
+         title={selectedBook?.label ?? lesson.bookLabel}
+        >
+         {selectedBook?.label ?? lesson.bookLabel}
+        </AppHeaderBreadcrumbLink>
+       </AppHeaderBreadcrumbItem>
+       <AppHeaderBreadcrumbSeparator className="hidden sm:inline-flex" />
+      </>
+     ) : (
+      <>
+       <AppHeaderBreadcrumbItem className="min-w-0 shrink-0">
+        <BusinessChineseBookSelector
+         currentBookKey={lesson.bookKey}
+         currentBookLabel={selectedBook?.label ?? lesson.bookLabel}
+         focusModeEnabled={focusModeEnabled}
+        />
+       </AppHeaderBreadcrumbItem>
+       <AppHeaderBreadcrumbSeparator />
+      </>
+     )}
      <AppHeaderBreadcrumbItem className="min-w-0">
       <BusinessChineseLessonSelector
        books={books}
@@ -87,6 +103,7 @@ export function BusinessChineseHeaderContextBridge({
   [
    books,
    focusModeEnabled,
+   isSkillsHubBook,
    lesson,
    parentHref,
    selectedBook,

@@ -1,7 +1,6 @@
 import {
  BookMarked,
  BookOpenCheck,
- BookOpenText,
  Brain,
  FileCode2,
  GraduationCap,
@@ -10,7 +9,6 @@ import {
  Landmark,
  Layers3,
  LayoutGrid,
- LibraryBig,
  ListTree,
  NotebookPen,
  NotebookTabs,
@@ -66,26 +64,6 @@ export const navigationItems = {
   icon: ListTree,
   href: "/hsk/grammar",
  },
- businessChinese: {
-  messageKey: "navigation.items.businessChinese",
-  icon: BookOpenText,
-  href: "/hsk/han-thuong-mai",
- },
- chineseBridge: {
-  messageKey: "navigation.items.chineseBridge",
-  icon: BookOpenText,
-  href: "/hsk/nhip-cau-han-ngu",
- },
- readingComprehension: {
-  messageKey: "navigation.items.readingComprehension",
-  icon: BookOpenText,
-  href: "/hsk/doc-hieu",
- },
- spokenChinese: {
-  messageKey: "navigation.items.spokenChinese",
-  icon: BookOpenText,
-  href: "/hsk/khau-ngu-tc1",
- },
  humanities: {
   messageKey: "navigation.items.humanities",
   icon: Landmark,
@@ -134,10 +112,6 @@ export const navigationItems = {
  skillsHub: NavigationItemConfig;
  hskReading: NavigationItemConfig;
  hskGrammar: NavigationItemConfig;
- businessChinese: NavigationItemConfig;
- chineseBridge: NavigationItemConfig;
- readingComprehension: NavigationItemConfig;
- spokenChinese: NavigationItemConfig;
  humanities: NavigationItemConfig;
  personalLearning: NavigationItemConfig;
  notebook: NavigationItemConfig;
@@ -192,14 +166,6 @@ export const navigationGroups = [
     collapsible: false,
     labelled: true,
     itemIds: ["notes", "radicals", "inspector"],
-   },
-   {
-    id: "textbooks",
-    messageKey: "navigation.sections.textbooks",
-    icon: LibraryBig,
-    collapsible: true,
-    labelled: false,
-    itemIds: ["businessChinese", "chineseBridge", "readingComprehension", "spokenChinese"],
    },
    {
     id: "hsk-reading",
@@ -264,4 +230,3 @@ export const mobileNavigationItemIds = [
  "skillsHub",
  "notes",
 ] satisfies readonly NavigationItemId[];
-export const mobileUtilityItemIds = ["settings"] satisfies readonly NavigationItemId[];

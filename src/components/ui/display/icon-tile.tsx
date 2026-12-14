@@ -13,6 +13,7 @@ const iconTileVariants = cva(
     info: "border border-info/20 bg-info-subtle text-info-text",
     success: "border border-success/20 bg-success-subtle text-success-text",
     warning: "border border-warning/25 bg-warning-subtle text-warning-text",
+    danger: "border border-danger/20 bg-danger-subtle text-danger-text",
     inverse: "app-brand-gradient border border-transparent text-text-inverse shadow-theme-sm",
    },
    size: {

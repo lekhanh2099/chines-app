@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { HanziHomeWorkspace } from "@/features/hanzihome/HanziHomeWorkspace";
+import { RadicalsPageView } from "@/features/hanzihome/RadicalsPageView";
 
 export async function generateMetadata(): Promise<Metadata> {
  const t = await getTranslations("Shell.navigation.items");
@@ -8,5 +8,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RadicalsPage() {
- return <HanziHomeWorkspace forcedModule="radicals" />;
+ return <RadicalsPageView />;
 }

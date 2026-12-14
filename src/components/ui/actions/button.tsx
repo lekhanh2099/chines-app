@@ -75,6 +75,7 @@ const buttonVariants = cva("group/button ui-btn", {
    tabRail:
     "h-10 min-h-10 gap-1.5 px-2.5 text-sm [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-h-11",
    quickSettings: "min-h-10 gap-2 px-2 text-sm [@media(pointer:coarse)]:min-h-11",
+   tile: "min-h-11 h-auto flex-col gap-1.5 rounded-lg px-1 py-2 text-xs",
   },
   align: {
    center: "justify-center text-center",
@@ -105,6 +106,10 @@ const buttonVariants = cva("group/button ui-btn", {
    variant: ["outline", "secondary", "surface", "surfaceCard"],
    class:
     "tactile:not-aria-invalid:border-transparent tactile:not-aria-invalid:hover:border-border-strong tactile:hover:shadow-tactile-pill tactile:bg-surface-raised/85 tactile:shadow-tactile-card tactile:hover:bg-surface-raised",
+  },
+  {
+   size: "tile",
+   class: "justify-start text-center",
   },
  ],
  defaultVariants: {

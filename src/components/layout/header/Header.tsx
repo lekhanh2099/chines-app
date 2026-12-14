@@ -45,7 +45,9 @@ type BreadcrumbMessageKey =
  | "breadcrumbs.htmlArtifacts"
  | "breadcrumbs.apiDocs"
  | "breadcrumbs.notes"
- | "breadcrumbs.sharedNote";
+ | "breadcrumbs.sharedNote"
+ | "breadcrumbs.more"
+ | "breadcrumbs.account";
 
 type SimpleHeaderBreadcrumb = {
  labelKey: BreadcrumbMessageKey;
@@ -170,6 +172,13 @@ function getSimpleHeaderBreadcrumb(pathname: string): SimpleHeaderBreadcrumb | n
  if (pathname === "/hanzihome") return { labelKey: "breadcrumbs.hanzihome" };
  if (pathname === "/html-artifacts") return { labelKey: "breadcrumbs.htmlArtifacts" };
  if (pathname === "/api-docs") return { labelKey: "breadcrumbs.apiDocs" };
+ if (pathname === "/more") return { labelKey: "breadcrumbs.more" };
+ if (pathname === "/more/account") {
+  return {
+   parent: { labelKey: "breadcrumbs.more", href: "/more" },
+   labelKey: "breadcrumbs.account",
+  };
+ }
  if (pathname.startsWith("/note/")) {
   return {
    parent: { labelKey: "breadcrumbs.notes", href: "/notes" },
