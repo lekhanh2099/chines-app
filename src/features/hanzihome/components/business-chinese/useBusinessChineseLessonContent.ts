@@ -42,8 +42,8 @@ export function useBusinessChineseLessonSections(lesson: TextbookLesson, activeV
   [contentSections, lesson.vocab],
  );
  const visibleSections = useMemo(
-  () => businessChineseVisibleSections(contentSections, activeView),
-  [activeView, contentSections],
+  () => businessChineseVisibleSections(contentSections, activeView, lesson.bookKey),
+  [activeView, contentSections, lesson.bookKey],
  );
  return { pairedTranslations, contentSections, canonicalVocabularyTableIds, visibleSections };
 }

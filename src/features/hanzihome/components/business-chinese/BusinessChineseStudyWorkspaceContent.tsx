@@ -9,9 +9,10 @@ import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll
 import { type SegmentedControlItem } from "@/components/ui/forms/segmented-control";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import type {
- TextbookBookSummary,
- TextbookLesson,
+import {
+ isListeningSkillBookKey,
+ type TextbookBookSummary,
+ type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { ReaderServicesContext, useReaderDisplay } from "@/features/reader/runtime/reader-context";
 import { cn } from "@/lib/utils";
@@ -188,7 +189,7 @@ export function BusinessChineseStudyWorkspaceContent({
  }, [pendingSectionId, selectSection]);
  const tabSectionMenu = (tabKey: string) => {
   if (!SECTION_MENU_TABS.has(tabKey)) return null;
-  const sections = businessChineseVisibleSections(contentSections, tabKey);
+  const sections = businessChineseVisibleSections(contentSections, tabKey, lesson.bookKey);
   if (sections.length < 2) return null;
   return (
    <TabSectionMenu
@@ -205,9 +206,11 @@ export function BusinessChineseStudyWorkspaceContent({
   );
  };
 
- const hasListeningDock = activeView === "text" && hasTextRecording(lesson);
+ const isStandaloneTextReaderView =
+  activeView === "text" && !isListeningSkillBookKey(lesson.bookKey);
+ const hasListeningDock = isStandaloneTextReaderView && hasTextRecording(lesson);
  const tabCapacity = useWorkspaceTabCapacity({
-  hasInlineToolbar: activeView === "text" && !hasListeningDock,
+  hasInlineToolbar: isStandaloneTextReaderView && !hasListeningDock,
  });
  const { visibleTabs, overflowTabs } = splitWorkspaceTabs(
   tabs,

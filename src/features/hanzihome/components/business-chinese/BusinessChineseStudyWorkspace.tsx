@@ -4,9 +4,10 @@ import { useEffect, useMemo } from "react";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { buildBusinessChineseReaderDocument } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
-import type {
- TextbookBookSummary,
- TextbookLesson,
+import {
+ isListeningSkillBookKey,
+ type TextbookBookSummary,
+ type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
@@ -57,7 +58,7 @@ export function BusinessChineseStudyWorkspace({
   setActiveView,
  } = lessonView;
  const hasWideToolbar = useBusinessChineseWideToolbar();
- const placeToolbarInLayout = activeView === "text";
+ const placeToolbarInLayout = activeView === "text" && !isListeningSkillBookKey(lesson.bookKey);
  const readerDocument = useMemo(
   () => buildBusinessChineseReaderDocument(lesson, activeView),
   [activeView, lesson],

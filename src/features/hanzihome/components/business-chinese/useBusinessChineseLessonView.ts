@@ -106,9 +106,10 @@ export function useBusinessChineseLessonView({
      contentSections,
      dictationSourceCount,
      lesson.vocab.length,
+     lesson.bookKey,
     ),
    ),
-  [contentSections, dictationSourceCount, lesson.vocab.length, t],
+  [contentSections, dictationSourceCount, lesson.bookKey, lesson.vocab.length, t],
  );
 
  const [optimisticTab, setOptimisticTab] = useState<string | null>(null);
