@@ -23,6 +23,7 @@ export type AmbientPipDictationCardProps = {
  readonly lessonTitle?: string;
  readonly initialMode?: DictationMode;
  readonly isSentenceDictation?: boolean;
+ readonly initialSectionId?: string;
  readonly onClose?: () => void;
  readonly isFloatingInApp?: boolean;
  readonly isInline?: boolean;
@@ -34,6 +35,7 @@ export function AmbientPipDictationCard({
  lessonTitle = "Nghe chép từ vựng",
  initialMode,
  isSentenceDictation = false,
+ initialSectionId,
  onClose,
  isFloatingInApp = false,
  isInline = false,
@@ -42,6 +44,8 @@ export function AmbientPipDictationCard({
  const session = useAmbientPipDictationSession({
   items,
   initialMode: isSentenceDictation ? "zh-to-zh" : initialMode,
+  isSentenceDictation,
+  syncedSectionId: initialSectionId,
  });
  const rootRef = useAmbientPipDictationKeyboard(session);
  useAmbientPipDictationSpeech(session);

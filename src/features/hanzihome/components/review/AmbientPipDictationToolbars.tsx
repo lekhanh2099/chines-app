@@ -6,6 +6,7 @@ import {
  ChevronDown,
  ChevronLeft,
  ChevronRight,
+ Keyboard,
  RotateCcw,
  Shuffle,
  Volume2,
@@ -14,7 +15,14 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
+import { Typography } from "@/components/ui/display/typography";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import {
+ BasePopover,
+ BasePopoverPopup,
+ BasePopoverPositioner,
+ BasePopoverTrigger,
+} from "@/components/ui/overlays/base-popover";
 import {
  DropdownMenu,
  DropdownMenuContent,
@@ -29,11 +37,76 @@ import {
  TooltipTrigger,
 } from "@/components/ui/overlays/tooltip";
 import { cn } from "@/lib/utils";
-import { pipDictationModeOptions } from "./pip-dictation-utils";
+import { ALL_PIP_DICTATION_SECTION_ID, pipDictationModeOptions } from "./pip-dictation-utils";
 import type { AmbientPipDictationCardProps } from "./AmbientPipDictationCard";
 import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession";
 
-/** Window title, progress badge and mode / rate / shuffle / auto-speak / close controls. */
+type PipShortcutRow = readonly [keys: string, label: string];
+
+/** Non-modal shortcut reference popover portaled inside the card's own window. */
+function PipDictationShortcutLegend({
+ container,
+ isSentenceDictation,
+ hasRecording,
+}: {
+ container: HTMLElement | undefined;
+ isSentenceDictation: boolean;
+ hasRecording: boolean;
+}) {
+ const unit = isSentenceDictation ? "câu" : "từ";
+ const rows: PipShortcutRow[] = [
+  ["Ctrl", "Phát / tạm dừng"],
+  ["⌥/Alt R", "Nghe lại từ đầu"],
+  ...(hasRecording ? ([["⌥/Alt ← →", "Tua lùi / tới 2 giây"]] satisfies PipShortcutRow[]) : []),
+  ["⌥/Alt ↑ ↓", "Tăng / giảm tốc độ"],
+  ["⌥/Alt L", "Bật / tắt lặp lại"],
+  ["⌥/Alt H", "Hiện / ẩn gợi ý"],
+  ["Ctrl/⌘ ← →", `Chuyển ${unit} trước / sau`],
+  ["Enter", `Kiểm tra / sang ${unit} tiếp`],
+  ["Esc", "Sửa lại (hoặc dừng phát)"],
+ ];
+
+ return (
+  <BasePopover.Root modal={false}>
+   <BasePopoverTrigger appearance="hint" aria-label="Phím tắt nghe chép" title="Phím tắt nghe chép">
+    <Keyboard className="size-3.5" aria-hidden="true" />
+   </BasePopoverTrigger>
+   <BasePopover.Portal container={container}>
+    <BasePopoverPositioner
+     side="bottom"
+     align="end"
+     sideOffset={6}
+     collisionPadding={10}
+     positionMethod="fixed"
+    >
+     <BasePopoverPopup variant="menu" initialFocus={false} finalFocus={false}>
+      <div className="grid gap-2.5">
+       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 gap-y-1.5">
+        {rows.map(([keys, label]) => (
+         <div key={keys} className="contents">
+          <kbd>
+           <Badge size="sm" casing="natural">
+            {keys}
+           </Badge>
+          </kbd>
+          <Typography as="span" variant="caption" tone="muted">
+           {label}
+          </Typography>
+         </div>
+        ))}
+       </div>
+       <Typography as="p" variant="caption" tone="muted" scale="fine" emphasis="italic">
+        Phím thường và số 1–6 luôn dành cho bộ gõ tiếng Trung khi đang nhập.
+       </Typography>
+      </div>
+     </BasePopoverPopup>
+    </BasePopoverPositioner>
+   </BasePopover.Portal>
+  </BasePopover.Root>
+ );
+}
+
+/** Window title, progress badge and mode / rate / shuffle / auto-speak / shortcuts / close controls. */
 export function AmbientPipDictationHeader({
  session,
  lessonTitle,
@@ -55,7 +128,12 @@ export function AmbientPipDictationHeader({
   totalCount,
   isRetryingMistakes,
   dictationMode,
+  sectionOptions,
+  selectedSectionId,
+  allSectionItemCount,
+  hasRecording,
   handleSelectDictationMode,
+  handleSelectSection,
   handleCycleRate,
   speechRate,
   isShuffled,
@@ -67,6 +145,8 @@ export function AmbientPipDictationHeader({
  const activeMode =
   pipDictationModeOptions.find((option) => option.mode === dictationMode) ??
   pipDictationModeOptions[0];
+ const activeSection = sectionOptions.find((section) => section.id === selectedSectionId);
+ const activeSectionLabel = activeSection ? activeSection.label : `Tất cả (${allSectionItemCount})`;
  const modeTitleLabel = isSentenceDictation
   ? isRetryingMistakes
    ? `${lessonTitle} (Luyện câu sai)`
@@ -96,6 +176,57 @@ export function AmbientPipDictationHeader({
 
     <div className="flex min-w-0 flex-wrap items-center gap-1">
      {extraHeaderActions}
+
+     {isSentenceDictation && sectionOptions.length > 1 ? (
+      <DropdownMenu modal={false}>
+       <DropdownMenuTrigger asChild>
+        <Button
+         type="button"
+         variant="outline"
+         size="compact"
+         title={activeSectionLabel}
+         aria-label={`Chọn phần bài khóa: ${activeSectionLabel}`}
+        >
+         <span className="max-w-32 truncate">{activeSectionLabel}</span>
+         <ChevronDown className="size-3.5 shrink-0" />
+        </Button>
+       </DropdownMenuTrigger>
+       <DropdownMenuContent
+        align="end"
+        density="compact"
+        className="w-max max-w-72 min-w-0"
+        container={rootElement?.ownerDocument.body}
+       >
+        <DropdownMenuRadioGroup value={selectedSectionId} onValueChange={handleSelectSection}>
+         {sectionOptions.map((section) => (
+          <DropdownMenuRadioItem
+           key={section.id}
+           value={section.id}
+           tone={section.id === selectedSectionId ? "accent" : "default"}
+          >
+           <span className="grid gap-0.5">
+            <span className="truncate">{section.label}</span>
+            <StudyInstructionText as="span" variant="caption" tone="muted" weight="medium">
+             {`${section.count} câu`}
+            </StudyInstructionText>
+           </span>
+          </DropdownMenuRadioItem>
+         ))}
+         <DropdownMenuRadioItem
+          value={ALL_PIP_DICTATION_SECTION_ID}
+          tone={selectedSectionId === ALL_PIP_DICTATION_SECTION_ID ? "accent" : "default"}
+         >
+          <span className="grid gap-0.5">
+           <span>Tất cả bài khóa</span>
+           <StudyInstructionText as="span" variant="caption" tone="muted" weight="medium">
+            {`${allSectionItemCount} câu`}
+           </StudyInstructionText>
+          </span>
+         </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+       </DropdownMenuContent>
+      </DropdownMenu>
+     ) : null}
 
      {!isSentenceDictation && activeMode ? (
       <DropdownMenu modal={false}>
@@ -147,8 +278,9 @@ export function AmbientPipDictationHeader({
       type="button"
       variant="ghost"
       size="compact"
+      className="tabular-nums"
       onClick={handleCycleRate}
-      title={`Tốc độ đọc: ${speechRate}x (Bấm để đổi 0.8x / 1.0x / 1.2x)`}
+      title={`Tốc độ đọc: ${speechRate}x (Bấm để đổi hoặc Alt+↑/↓)`}
       aria-label={`Tốc độ đọc ${speechRate}x`}
      >
       <span>{`${speechRate}x`}</span>
@@ -200,6 +332,12 @@ export function AmbientPipDictationHeader({
        <VolumeX className="size-3.5" />
       )}
      </Button>
+
+     <PipDictationShortcutLegend
+      container={rootElement?.ownerDocument.body}
+      isSentenceDictation={isSentenceDictation}
+      hasRecording={hasRecording}
+     />
 
      {onClose ? (
       <Button
@@ -275,7 +413,7 @@ export function AmbientPipDictationFooter({
     <div className="flex items-center gap-1.5">
      <FooterIconButton
       variant="outline"
-      label={`${unit} trước (←)`}
+      label={`${unit} trước (Ctrl/⌘ ←)`}
       container={container}
       disabled={currentIndex === 0 && !isCompleted}
       onMouseDown={keepFocusOnMouseDown}

@@ -105,6 +105,7 @@ export function BusinessChineseReviewView({
       titleZh={lesson.bookLabel}
       onOpenPip={() => handleTogglePip(hasSentenceDictation ? "sentence-dictation" : "dictation")}
       isPipActive={isAnyPipOpen && (pipMode === "sentence-dictation" || pipMode === "dictation")}
+      onSelectedSourceChange={pip.setDictationSectionId}
      />
     ) : undefined
    }

@@ -174,6 +174,7 @@ export function dictationSourcesToPipItems(
     category: label,
     tone: "",
     detailSections: [],
+    dictationSectionId: source.id,
     ...(entry.audio ? { recording: entry.audio } : {}),
    });
   }

@@ -125,6 +125,8 @@ export type HanziHomeVocabItem = Omit<DeepVocabularyItem, "examples"> & {
  editMeta?: HanziHomeEditableRecordMeta;
  /** Textbook recording of a sentence-dictation item; played instead of TTS. */
  recording?: DictationAudioClip;
+ /** Dictation section id (e.g. main text vs. reading passage) for sentence-dictation items. */
+ dictationSectionId?: string;
 };
 
 export type GrammarViewModel = {

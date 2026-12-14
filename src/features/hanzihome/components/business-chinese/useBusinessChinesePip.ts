@@ -18,6 +18,7 @@ export function useBusinessChinesePip() {
  } = useDocumentPip();
  const [isInAppFloatingOpen, setIsInAppFloatingOpen] = useState(false);
  const [pipMode, setPipMode] = useState<UniversalPipMode>("vocab");
+ const [dictationSectionId, setDictationSectionId] = useState<string | undefined>(undefined);
 
  const handleTogglePip = useCallback(
   async (targetMode: UniversalPipMode = "vocab") => {
@@ -53,6 +54,8 @@ export function useBusinessChinesePip() {
   isInAppFloatingOpen,
   setIsInAppFloatingOpen,
   pipMode,
+  dictationSectionId,
+  setDictationSectionId,
   handleTogglePip,
  };
 }

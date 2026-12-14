@@ -29,6 +29,7 @@ export type UniversalAmbientPipProps = {
  readonly lessonTitle?: string;
  readonly vocabItems?: readonly HanziHomeVocabItem[];
  readonly sentenceDictationItems?: readonly HanziHomeVocabItem[];
+ readonly initialSentenceSectionId?: string;
  readonly grammarItems?: readonly PipGrammarPoint[];
  readonly practiceItems?: readonly UniversalExerciseItem[];
  readonly onClose?: () => void;
@@ -43,6 +44,7 @@ export function UniversalAmbientPip({
  lessonTitle = "Ôn tập bài học",
  vocabItems = [],
  sentenceDictationItems = [],
+ initialSentenceSectionId,
  grammarItems = [],
  practiceItems = [],
  onClose,
@@ -159,11 +161,12 @@ export function UniversalAmbientPip({
  if (activeMode === "sentence-dictation" && sentenceDictationItems.length > 0) {
   return (
    <AmbientPipDictationCard
-    key="sentence-dictation"
+    key={`sentence-dictation:${initialSentenceSectionId ?? "all"}`}
     items={sentenceDictationItems}
     lessonTitle={lessonTitle}
     initialMode="zh-to-zh"
     isSentenceDictation
+    initialSectionId={initialSentenceSectionId}
     onClose={onClose}
     isFloatingInApp={isFloatingInApp}
     isInline={isInline}

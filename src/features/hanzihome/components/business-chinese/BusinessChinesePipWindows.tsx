@@ -23,8 +23,15 @@ export function BusinessChinesePipWindows({
  grammarItems: UniversalAmbientPipProps["grammarItems"];
  practiceItems: UniversalAmbientPipProps["practiceItems"];
 }) {
- const { isPipOpen, pipWindow, closePip, isInAppFloatingOpen, setIsInAppFloatingOpen, pipMode } =
-  pip;
+ const {
+  isPipOpen,
+  pipWindow,
+  closePip,
+  isInAppFloatingOpen,
+  setIsInAppFloatingOpen,
+  pipMode,
+  dictationSectionId,
+ } = pip;
  return (
   <>
    {isPipOpen && pipWindow
@@ -35,6 +42,7 @@ export function BusinessChinesePipWindows({
         lessonTitle={lessonTitle}
         vocabItems={vocabItems}
         sentenceDictationItems={sentenceDictationItems}
+        initialSentenceSectionId={dictationSectionId}
         grammarItems={grammarItems}
         practiceItems={practiceItems}
         onClose={closePip}
@@ -50,6 +58,7 @@ export function BusinessChinesePipWindows({
      lessonTitle={lessonTitle}
      vocabItems={vocabItems}
      sentenceDictationItems={sentenceDictationItems}
+     initialSentenceSectionId={dictationSectionId}
      grammarItems={grammarItems}
      practiceItems={practiceItems}
      onClose={() => setIsInAppFloatingOpen(false)}
