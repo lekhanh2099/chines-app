@@ -35,6 +35,7 @@ function ExercisePromptHeader({
  promptSpeechSegments,
  audioCue,
  displayMode,
+ speakable = true,
 }: {
  blockId: string;
  displayPrompt: string;
@@ -42,6 +43,7 @@ function ExercisePromptHeader({
  promptSpeechSegments: readonly string[];
  audioCue?: TextbookLesson["sections"][number]["blocks"][number]["audioCue"];
  displayMode: LessonDisplayMode;
+ speakable?: boolean;
 }) {
  const t = useTranslations("BusinessChinese");
  const promptTurns = parseExercisePromptTurns(displayPrompt, promptTranslation);
@@ -56,6 +58,7 @@ function ExercisePromptHeader({
       displayMode={displayMode}
       compactHanzi
       learnerContent
+      speakable={speakable}
       variant="body"
      />
      {promptTranslation && displayMode.showMeaning ? (
@@ -130,6 +133,7 @@ function ExercisePromptHeader({
        displayMode={displayMode}
        compactHanzi
        learnerContent
+       speakable={speakable}
        variant="body"
       />
       {turn.translation && displayMode.showMeaning ? (
@@ -146,14 +150,51 @@ function ExercisePromptHeader({
  );
 }
 
+function ExerciseAnswerPanel({
+ blockId,
+ answerLines,
+ displayMode,
+ speakable,
+}: {
+ blockId: string;
+ answerLines: ReadonlyArray<{ source: string; translation: string }>;
+ displayMode: LessonDisplayMode;
+ speakable: boolean;
+}) {
+ return (
+  <div className="rounded-lg bg-surface-muted/50 px-2 py-1.5">
+   {answerLines.map(({ source, translation }, index) => (
+    <div key={`${blockId}:answer:${index}`}>
+     <SpeakableBusinessChineseText
+      pronunciationId={index === 0 ? `${blockId}:answer` : `${blockId}:answer:${index}`}
+      text={source}
+      displayMode={displayMode}
+      compactHanzi
+      learnerContent
+      speakable={speakable}
+      variant="body"
+     />
+     {translation && displayMode.showMeaning ? (
+      <TranslationText variant="body" tone="muted" weight="medium" leading="relaxed">
+       {translation}
+      </TranslationText>
+     ) : null}
+    </div>
+   ))}
+  </div>
+ );
+}
+
 export function BusinessChineseExercise({
  block,
  displayMode,
  pairedAnswer = "",
+ speakable = true,
 }: {
  block: TextbookLesson["sections"][number]["blocks"][number];
  displayMode: LessonDisplayMode;
  pairedAnswer?: string;
+ speakable?: boolean;
 }) {
  const t = useTranslations("BusinessChinese");
  const [revealed, setRevealed] = useState(false);
@@ -168,7 +209,8 @@ export function BusinessChineseExercise({
   evaluatePracticeAnswer("", parsed),
  );
  const answerVisible = displayMode.showAnswers || revealed;
- const promptSpeechSegments = getChineseSpeechSegments(parsed.displayPrompt);
+ const canSpeak = speakable && !block.audioCue;
+ const promptSpeechSegments = canSpeak ? getChineseSpeechSegments(parsed.displayPrompt) : [];
  const promptTranslation = block.translation?.trim() ?? "";
  const isTrueFalseChoice =
   parsed.choices.length === 2 &&
@@ -220,6 +262,7 @@ export function BusinessChineseExercise({
     promptSpeechSegments={promptSpeechSegments}
     audioCue={block.audioCue}
     displayMode={displayMode}
+    speakable={canSpeak}
    />
    {previousCorrect !== undefined ? (
     <Badge variant={previousCorrect ? "success" : "warning"} size="md" casing="natural">
@@ -311,6 +354,7 @@ export function BusinessChineseExercise({
           text={choiceText.source}
           displayMode={displayMode}
           learnerContent
+          speakable={canSpeak}
           variant="body"
          />
          {choiceText.translation && displayMode.showMeaning ? (
@@ -423,25 +467,12 @@ export function BusinessChineseExercise({
     </Button>
    ) : null}
    {answerVisible ? (
-    <div className="rounded-lg bg-surface-muted/50 px-2 py-1.5">
-     {answerLines.map(({ source, translation }, index) => (
-      <div key={`${block.id}:answer:${index}`}>
-       <SpeakableBusinessChineseText
-        pronunciationId={index === 0 ? `${block.id}:answer` : `${block.id}:answer:${index}`}
-        text={source}
-        displayMode={displayMode}
-        compactHanzi
-        learnerContent
-        variant="body"
-       />
-       {translation && displayMode.showMeaning ? (
-        <TranslationText variant="body" tone="muted" weight="medium" leading="relaxed">
-         {translation}
-        </TranslationText>
-       ) : null}
-      </div>
-     ))}
-    </div>
+    <ExerciseAnswerPanel
+     blockId={block.id}
+     answerLines={answerLines}
+     displayMode={displayMode}
+     speakable={canSpeak}
+    />
    ) : null}
   </article>
  );

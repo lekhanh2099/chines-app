@@ -391,4 +391,58 @@ describe("standalone Reader facade", () => {
   expect(html.match(/<wbr\/><ruby class="whitespace-nowrap"/g)).toHaveLength(rubyUnitCount);
   expect(html).toContain("leading-[1.7]");
  });
+
+ it("omits the toolbar when hideToolbar is enabled and disables double-click TTS in speechDisabledSectionIds", async () => {
+  const messages = await loadAppMessages("vi");
+  const html = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages}>
+    <Reader
+     data={{
+      id: "mixed-audio",
+      language: "zh-CN",
+      source: { kind: "article", sourceId: "mixed-audio" },
+      title: "Mixed",
+      sections: [
+       { id: "recorded", title: "Recorded", segmentIds: ["seg-recorded"] },
+       { id: "tts-only", title: "TTS", segmentIds: ["seg-tts"] },
+      ],
+      segments: [
+       {
+        id: "seg-recorded",
+        sectionId: "recorded",
+        kind: "paragraph",
+        zh: "你好。",
+        pinyin: "nǐ hǎo",
+       },
+       {
+        id: "seg-tts",
+        sectionId: "tts-only",
+        kind: "paragraph",
+        zh: "再见。",
+        pinyin: "zài jiàn",
+       },
+      ],
+      metadata: [],
+      capabilities: ["pinyin"],
+     }}
+     services={{
+      speech: { speak: async () => ({ completed: true, cancelled: false }), stop: () => {} },
+      speechDisabledSectionIds: new Set(["recorded"]),
+      toolbar: { hideToolbar: true },
+     }}
+    />
+   </NextIntlClientProvider>,
+  );
+
+  expect(html).not.toContain("data-reader-toolbar");
+  const articles = html.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
+  expect(articles).toHaveLength(2);
+  const [recordedArticle, ttsArticle] = articles;
+  expect(recordedArticle).not.toContain(
+   messages.Reader.document.text.playFromCharacterDoubleClick.replace("{character}", "你"),
+  );
+  expect(ttsArticle).toContain(
+   `aria-description="${messages.Reader.document.text.playFromCharacterDoubleClick.replace("{character}", "再")}"`,
+  );
+ });
 });
