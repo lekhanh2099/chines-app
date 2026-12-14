@@ -100,16 +100,16 @@ describe("navigation configuration", () => {
   ).toEqual(["hskReading", "hskGrammar"]);
  });
 
- it("exposes the four extended textbooks while retaining the lesson library aliases", () => {
+ it("keeps all textbook routes under the single lessons destination without a duplicate section", () => {
   expect(
-   navigationGroups[0]?.sections.find((section) => section.id === "textbooks")?.itemIds,
-  ).toEqual(["businessChinese", "chineseBridge", "readingComprehension", "spokenChinese"]);
+   navigationGroups[0]?.sections.find((section) => section.id === "textbooks"),
+  ).toBeUndefined();
   expect(navigationItems.lessons.href).toBe("/hanzihome");
   expect(navigationItems.lessons.aliases).toEqual([
-   navigationItems.businessChinese.href,
-   navigationItems.chineseBridge.href,
-   navigationItems.readingComprehension.href,
-   navigationItems.spokenChinese.href,
+   "/hsk/han-thuong-mai",
+   "/hsk/nhip-cau-han-ngu",
+   "/hsk/doc-hieu",
+   "/hsk/khau-ngu-tc1",
   ]);
  });
 
@@ -130,13 +130,9 @@ describe("navigation configuration", () => {
   expect(navigationItems.settings.aliases).toEqual(["/tts", "/data-quality", "/api-docs"]);
  });
 
- it("uses canonical HSK and textbook destinations", () => {
+ it("uses canonical HSK destinations", () => {
   expect(navigationItems.hskReading.href).toBe("/hsk");
   expect(navigationItems.hskGrammar.href).toBe("/hsk/grammar");
-  expect(navigationItems.businessChinese.href).toBe("/hsk/han-thuong-mai");
-  expect(navigationItems.chineseBridge.href).toBe("/hsk/nhip-cau-han-ngu");
-  expect(navigationItems.readingComprehension.href).toBe("/hsk/doc-hieu");
-  expect(navigationItems.spokenChinese.href).toBe("/hsk/khau-ngu-tc1");
  });
 
  it("hides engineering destinations without the HanziHome content capability", () => {

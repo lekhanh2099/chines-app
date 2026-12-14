@@ -49,7 +49,7 @@ export default async function AppLayout({
     <AppScrollViewport className="page-shell nova-page scrollbar-soft">
      {children}
     </AppScrollViewport>
-    <MobileBottomNavigation canManageContent={canManageContent} />
+    <MobileBottomNavigation />
    </AppShellFrame>
   </UnsavedDraftNavigationGuard>
  );

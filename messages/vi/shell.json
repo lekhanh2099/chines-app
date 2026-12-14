@@ -129,7 +129,9 @@
   "htmlArtifacts": "Tệp HTML",
   "apiDocs": "API & tích hợp",
   "notes": "Ghi chú",
-  "sharedNote": "Chia sẻ"
+  "sharedNote": "Chia sẻ",
+  "more": "Thêm",
+  "account": "Tài khoản của tôi"
  },
  "profile": {
   "open": "Mở hồ sơ",
@@ -238,5 +240,28 @@
   "description": "Bạn có bài tập chưa nộp. Bạn có chắc chắn muốn rời đi?",
   "stay": "Ở lại",
   "leave": "Rời đi"
+ },
+ "morePage": {
+  "title": "Thêm",
+  "accountCardAria": "Mở tài khoản của tôi",
+  "sections": {
+   "studyAndReference": "Học liệu & Tra cứu",
+   "personal": "Cá nhân"
+  },
+  "actions": {
+   "account": "Tài khoản"
+  },
+  "account": {
+   "title": "Tài khoản của tôi",
+   "backToMore": "Quay lại Thêm",
+   "emailLabel": "Email",
+   "providerLabel": "Đăng nhập bằng",
+   "openSettings": "Mở cài đặt ứng dụng",
+   "sessionsTitle": "Phiên đăng nhập",
+   "currentDevice": "Thiết bị này",
+   "activeSession": "Đang sử dụng",
+   "thisDeviceBadge": "Máy này",
+   "signOutOthersDescription": "Đăng xuất tài khoản khỏi các trình duyệt và thiết bị khác."
+  }
  }
 }

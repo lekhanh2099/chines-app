@@ -4,8 +4,7 @@ import { Fragment, useEffect, useState, type MouseEvent, type ReactNode } from "
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
-import { ChevronRight, LockKeyhole, Menu, Moon, Sun } from "lucide-react";
-import { toast } from "sonner";
+import { ChevronRight, LayoutGrid } from "lucide-react";
 
 import { AppLogoMark } from "@/components/layout/navigation/AppLogoMark";
 import { BrandWordmark } from "@/components/layout/navigation/BrandWordmark";
@@ -14,7 +13,6 @@ import { TactileSidebar } from "@/components/layout/navigation/TactileSidebar";
 import {
  filterNavigationGroupsForContentCapability,
  mobileNavigationItemIds,
- mobileUtilityItemIds,
  navigationItems,
  type NavigationGroupConfig,
  type NavigationItemConfig,
@@ -23,7 +21,6 @@ import {
 import {
  groupHasActiveRoute,
  isActive,
- isAliasRoute,
  shouldBlockActiveNavigation,
 } from "@/components/layout/navigation/sidebar-route-matching";
 import { PanelToggleButton } from "@/components/layout/workspace/panel-toggle-button";
@@ -38,20 +35,12 @@ import {
 } from "@/components/ui/overlays/dropdown-menu";
 import { Separator } from "@/components/ui/layout/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/overlays/tooltip";
-import {
- Dialog,
- DialogBody,
- DialogContent,
- DialogHeader,
- DialogTitle,
-} from "@/components/ui/overlays/dialog";
 import { Typography } from "@/components/ui/display/typography";
 import { focusRingClassName } from "@/components/ui/focus-ring";
 import { useTheme } from "@/components/layout/theme/ThemeProvider";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { appShellStore } from "@/stores/shell/app-shell-store";
-import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { globalSearchStore } from "@/stores/search/global-search-store";
 import { readingFocusStore, selectReadingFocusActive } from "@/stores/shell/reading-focus-store";
 import { navigationPendingStore } from "@/stores/shell/navigation-pending-store";
@@ -68,7 +57,6 @@ function NavRow({
  nested = false,
  tactile = false,
  dock = false,
- onNavigate,
 }: {
  itemId: NavigationItemId;
  active: boolean;
@@ -76,7 +64,6 @@ function NavRow({
  nested?: boolean;
  tactile?: boolean;
  dock?: boolean;
- onNavigate?: () => void;
 }) {
  const t = useTranslations("Shell");
  const item = navigationItems[itemId];
@@ -86,26 +73,13 @@ function NavRow({
  const label = t(item.messageKey);
  const pendingHref = useSelector(navigationPendingStore, (state) => state.pendingHref);
  const isPendingThisItem = pendingHref === item.href;
- const shortcut = onNavigate && !nested;
 
  const row = (
   <Button
-   variant={
-    dock
-     ? "railDock"
-     : tactile
-       ? "tactileNav"
-       : onNavigate
-         ? active
-          ? "navigationActive"
-          : "navigation"
-         : "navigationRail"
-   }
-   size={
-    collapsed ? "icon-sm" : shortcut ? "sm" : onNavigate ? "menu" : nested ? "compact" : "toolbar"
-   }
-   align={collapsed || shortcut ? "center" : "between"}
-   wrap={shortcut ? "normal" : "nowrap"}
+   variant={dock ? "railDock" : tactile ? "tactileNav" : "navigationRail"}
+   size={collapsed ? "icon-sm" : nested ? "compact" : "toolbar"}
+   align={collapsed ? "center" : "between"}
+   wrap="nowrap"
    asChild
    aria-current={active ? "page" : undefined}
    data-active={dock && active ? true : undefined}
@@ -133,33 +107,18 @@ function NavRow({
       return;
      }
      navigationPendingStore.actions.startNavigation(item.href);
-     onNavigate?.();
     }}
    >
-    <div
-     className={cn(
-      "flex min-w-0 items-center",
-      shortcut ? "flex-col gap-1" : nested ? "gap-2" : "gap-2.5",
-     )}
-    >
+    <div className={cn("flex min-w-0 items-center", nested ? "gap-2" : "gap-2.5")}>
      <Icon
       className={cn(
        "shrink-0",
        nested ? "size-3.5" : "size-4",
-       !dock && (active ? "text-primary" : "text-foreground-muted"),
+       active ? "text-primary" : dock ? undefined : "text-foreground-muted",
       )}
      />
-     {shortcut ? (
-      <Typography as="span" variant="caption" tone="inherit">
-       {itemId === "skillsHub" ? t("navigation.mobileItems.skillsHub") : label}
-      </Typography>
-     ) : !collapsed ? (
-      <span className="truncate">{label}</span>
-     ) : null}
+     {!collapsed ? <span className="truncate">{label}</span> : null}
     </div>
-    {active && !collapsed && onNavigate && nested ? (
-     <span aria-hidden="true" className="size-1.5 rounded-full bg-primary shrink-0" />
-    ) : null}
    </Link>
   </Button>
  );
@@ -180,7 +139,6 @@ function NavDisclosure({
  icon: Icon,
  open,
  hasActiveRoute,
- mobile = false,
  onToggle,
  children,
 }: {
@@ -189,16 +147,15 @@ function NavDisclosure({
  icon: NavigationItemConfig["icon"];
  open: boolean;
  hasActiveRoute: boolean;
- mobile?: boolean;
  onToggle: () => void;
  children: ReactNode;
 }) {
  return (
-  <div className={cn("grid content-start", mobile && "sm:col-span-2")}>
+  <div className="grid content-start">
    <Button
     type="button"
     variant="navigationRail"
-    size={mobile ? "touch" : "toolbar"}
+    size="toolbar"
     align="between"
     className="w-full min-w-0"
     aria-expanded={open}
@@ -230,10 +187,7 @@ function NavDisclosure({
    </Button>
    {/* Stays mounted so every destination remains in the document while folded. */}
    <div hidden={!open} className="pl-4.5 pt-0.5 pb-1">
-    <div
-     id={id}
-     className={cn("grid gap-0.5 border-l border-border-subtle pl-2.5", mobile && "sm:grid-cols-2")}
-    >
+    <div id={id} className="grid gap-0.5 border-l border-border-subtle pl-2.5">
      {children}
     </div>
    </div>
@@ -241,47 +195,62 @@ function NavDisclosure({
  );
 }
 
-function CollapsedGroupMenu({
- group,
+function CollapsedSectionMenu({
+ label,
+ icon: Icon,
+ sections,
+ active,
+ dock = false,
  pathname,
  searchParams,
 }: {
- group: NavigationGroup;
+ label: string;
+ icon: NavigationItemConfig["icon"];
+ sections: NavigationGroup["sections"];
+ active: boolean;
+ dock?: boolean;
  pathname: string;
  searchParams: URLSearchParams;
 }) {
  const t = useTranslations("Shell");
  const pendingHref = useSelector(navigationPendingStore, (state) => state.pendingHref);
- const GroupIcon = group.icon;
- const groupLabel = t(group.messageKey);
- const active = groupHasActiveRoute(group, pathname, searchParams);
+ const triggerButton = (
+  <Button
+   type="button"
+   variant={dock ? "railDock" : "navigationRail"}
+   size="icon-sm"
+   align="center"
+   data-active={active || undefined}
+   aria-label={label}
+   title={dock ? undefined : label}
+  >
+   <Icon data-icon="inline-start" className={active ? "text-primary" : undefined} />
+  </Button>
+ );
 
  return (
   <DropdownMenu>
-   <DropdownMenuTrigger asChild>
-    <Button
-     type="button"
-     variant="navigationRail"
-     size="icon-sm"
-     align="center"
-     data-active={active || undefined}
-     aria-label={groupLabel}
-     title={groupLabel}
-    >
-     <GroupIcon data-icon="inline-start" className={active ? "text-primary" : undefined} />
-    </Button>
-   </DropdownMenuTrigger>
+   {dock ? (
+    <Tooltip>
+     <TooltipTrigger asChild>
+      <DropdownMenuTrigger asChild>{triggerButton}</DropdownMenuTrigger>
+     </TooltipTrigger>
+     <TooltipContent side="right">{label}</TooltipContent>
+    </Tooltip>
+   ) : (
+    <DropdownMenuTrigger asChild>{triggerButton}</DropdownMenuTrigger>
+   )}
    <DropdownMenuContent side="right" align="start" width="md">
-    <DropdownMenuLabel>{groupLabel}</DropdownMenuLabel>
-    {group.sections.map((section, sectionIndex) => (
+    <DropdownMenuLabel>{label}</DropdownMenuLabel>
+    {sections.map((section, sectionIndex) => (
      <Fragment key={section.id}>
       {sectionIndex > 0 ? <DropdownMenuSeparator /> : null}
-      {section.collapsible || section.labelled ? (
+      {sections.length > 1 && (section.collapsible || section.labelled) ? (
        <DropdownMenuLabel>{t(section.messageKey)}</DropdownMenuLabel>
       ) : null}
       {section.itemIds.map((itemId) => {
        const item = navigationItems[itemId];
-       const Icon = item.icon;
+       const ItemIcon = item.icon;
        const itemActive = isActive(pathname, searchParams, itemId);
        const isPendingThisItem = pendingHref === item.href;
        return (
@@ -307,7 +276,7 @@ function CollapsedGroupMenu({
            navigationPendingStore.actions.startNavigation(item.href);
           }}
          >
-          <Icon aria-hidden="true" />
+          <ItemIcon aria-hidden="true" />
           <Typography as="span" clamp="one" className="min-w-0 flex-1">
            {t(item.messageKey)}
           </Typography>
@@ -319,6 +288,82 @@ function CollapsedGroupMenu({
     ))}
    </DropdownMenuContent>
   </DropdownMenu>
+ );
+}
+
+function CollapsedNavigation({
+ groups,
+ pathname,
+ searchParams,
+ dock,
+}: {
+ groups: readonly NavigationGroup[];
+ pathname: string;
+ searchParams: URLSearchParams;
+ dock: boolean;
+}) {
+ const t = useTranslations("Shell");
+ const divider = dock ? (
+  <span aria-hidden="true" className="tactile:h-px tactile:w-6 tactile:bg-inverse-surface-raised" />
+ ) : (
+  <Separator className="w-6" />
+ );
+
+ return (
+  <>
+   {groups.map((group, groupIndex) => {
+    if (group.id !== "learning") {
+     return (
+      <Fragment key={group.id}>
+       {groupIndex > 0 ? divider : null}
+       <CollapsedSectionMenu
+        label={t(group.messageKey)}
+        icon={group.icon}
+        sections={group.sections}
+        active={groupHasActiveRoute(group, pathname, searchParams)}
+        dock={dock}
+        pathname={pathname}
+        searchParams={searchParams}
+       />
+      </Fragment>
+     );
+    }
+
+    const firstFolded = group.sections.find((section) => section.collapsible);
+    return (
+     <Fragment key={group.id}>
+      {groupIndex > 0 ? divider : null}
+      {group.sections.map((section, sectionIndex) => (
+       <Fragment key={section.id}>
+        {section === firstFolded || (section.labelled && sectionIndex > 0) ? divider : null}
+        {section.collapsible ? (
+         <CollapsedSectionMenu
+          label={t(section.messageKey)}
+          icon={section.icon}
+          sections={[section]}
+          active={section.itemIds.some((id) => isActive(pathname, searchParams, id))}
+          dock={dock}
+          pathname={pathname}
+          searchParams={searchParams}
+         />
+        ) : (
+         section.itemIds.map((itemId) => (
+          <NavRow
+           key={itemId}
+           itemId={itemId}
+           active={isActive(pathname, searchParams, itemId)}
+           collapsed
+           tactile={dock}
+           dock={dock}
+          />
+         ))
+        )}
+       </Fragment>
+      ))}
+     </Fragment>
+    );
+   })}
+  </>
  );
 }
 
@@ -484,22 +529,14 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
     settingsTrigger={
      <SidebarSettingsMenu collapsed={isCollapsed} tactile active={pathname === "/settings"} />
     }
-    renderDockItem={(itemId) => {
-     const active =
-      isActive(pathname, searchParams, itemId) ||
-      (itemId === "lessons" &&
-       (isAliasRoute(itemId, pathname) || activeDisclosureIds.includes("hsk-reading")));
-     return (
-      <NavRow
-       key={itemId}
-       itemId={itemId}
-       active={active}
-       collapsed={isCollapsed}
-       tactile
-       dock={isCollapsed}
-      />
-     );
-    }}
+    dockNavigation={
+     <CollapsedNavigation
+      groups={visibleNavigationGroups}
+      pathname={pathname}
+      searchParams={searchParams}
+      dock
+     />
+    }
    >
     {expandedNavigation}
    </TactileSidebar>
@@ -552,14 +589,12 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
        <AppLogoMark />
       </Link>
       <Separator className="w-6" />
-      {visibleNavigationGroups.map((group) => (
-       <CollapsedGroupMenu
-        key={group.id}
-        group={group}
-        pathname={pathname}
-        searchParams={searchParams}
-       />
-      ))}
+      <CollapsedNavigation
+       groups={visibleNavigationGroups}
+       pathname={pathname}
+       searchParams={searchParams}
+       dock={false}
+      />
      </div>
     ) : (
      expandedNavigation
@@ -577,240 +612,108 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
  );
 }
 
-export function MobileBottomNavigation({ canManageContent }: { canManageContent: boolean }) {
+export function MobileBottomNavigation() {
  const t = useTranslations("Shell");
- const { theme, toggleTheme } = useTheme();
  const pendingHref = useSelector(navigationPendingStore, (state) => state.pendingHref);
- const visibleNavigationGroups = filterNavigationGroupsForContentCapability(canManageContent);
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
  const isReadingFocused = useSelector(readingFocusStore, selectReadingFocusActive);
- const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const pathname = usePathname();
  const searchParams = useSearchParams();
- const [moreOpen, setMoreOpen] = useState(false);
- const [expandedSections, setExpandedSections] = useState<string[]>([]);
  const lessonsActive =
   isActive(pathname, searchParams, "lessons") || navigationItems.lessons.aliases.includes(pathname);
  const primaryRouteActive = mobileNavigationItemIds.some((itemId) =>
   itemId === "lessons" ? lessonsActive : isActive(pathname, searchParams, itemId),
  );
- const moreActive = !primaryRouteActive;
+ const isMorePage = pathname === "/more";
+ const moreSectionActive = !primaryRouteActive;
+ const isPendingMore = pendingHref === "/more";
 
  if (isContentFullscreen || isReadingFocused) return null;
 
  return (
-  <>
-   <nav
-    aria-label={t("navigation.aria.quick")}
-    className="nova-shell-header z-40 h-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] shrink-0 border-t border-border-subtle px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
-   >
-    <div className="mx-auto grid h-full w-full max-w-md grid-cols-5 items-center gap-0.5">
-     {mobileNavigationItemIds.map((itemId) => {
-      const item = navigationItems[itemId];
-      const Icon = item.icon;
-      const active =
-       itemId === "lessons" ? lessonsActive : isActive(pathname, searchParams, itemId);
-      const label = t(`navigation.mobileItems.${itemId}`);
-      const isPendingThisItem = pendingHref === item.href;
+  <nav
+   aria-label={t("navigation.aria.quick")}
+   className="nova-shell-header z-40 h-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] shrink-0 border-t border-border-subtle px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
+  >
+   <div className="mx-auto grid h-full w-full max-w-md grid-cols-5 items-center gap-0.5">
+    {mobileNavigationItemIds.map((itemId) => {
+     const item = navigationItems[itemId];
+     const Icon = item.icon;
+     const active = itemId === "lessons" ? lessonsActive : isActive(pathname, searchParams, itemId);
+     const label = t(`navigation.mobileItems.${itemId}`);
+     const isPendingThisItem = pendingHref === item.href;
 
-      return (
-       <Button
-        key={itemId}
-        variant="navigationRail"
-        size="icon"
-        asChild
-        aria-current={active ? "page" : undefined}
-        aria-busy={isPendingThisItem ? "true" : undefined}
-        aria-label={label}
-        title={label}
-        className={cn("w-full min-w-0", isPendingThisItem && "pointer-events-none opacity-80")}
+     return (
+      <Button
+       key={itemId}
+       variant="navigationRail"
+       size="icon"
+       asChild
+       aria-current={active ? "page" : undefined}
+       aria-busy={isPendingThisItem ? "true" : undefined}
+       aria-label={label}
+       title={label}
+       className={cn("w-full min-w-0", isPendingThisItem && "pointer-events-none opacity-80")}
+      >
+       <Link
+        href={item.href}
+        onClick={(event) => {
+         if (
+          shouldBlockActiveNavigation({
+           itemId,
+           active,
+           pathname,
+           searchParams,
+           isPending: isPendingThisItem,
+          })
+         ) {
+          event.preventDefault();
+          return;
+         }
+         navigationPendingStore.actions.startNavigation(item.href);
+        }}
        >
-        <Link
-         href={item.href}
-         onClick={(event) => {
-          if (
-           shouldBlockActiveNavigation({
-            itemId,
-            active,
-            pathname,
-            searchParams,
-            isPending: isPendingThisItem,
-           })
-          ) {
-           event.preventDefault();
-           return;
-          }
-          navigationPendingStore.actions.startNavigation(item.href);
-         }}
-        >
-         <span className="flex min-w-0 flex-col items-center gap-0.5">
-          <Icon />
-          <Typography as="span" variant="caption" tone="inherit" scale="micro" clamp="one">
-           {label}
-          </Typography>
-         </span>
-        </Link>
-       </Button>
-      );
-     })}
+        <span className="flex min-w-0 flex-col items-center gap-0.5">
+         <Icon />
+         <Typography as="span" variant="caption" tone="inherit" scale="micro" clamp="one">
+          {label}
+         </Typography>
+        </span>
+       </Link>
+      </Button>
+     );
+    })}
 
-     <Button
-      type="button"
-      variant="navigationRail"
-      data-active={moreActive || undefined}
-      size="icon"
-      aria-expanded={moreOpen}
-      aria-haspopup="dialog"
-      aria-label={t("navigation.openAll")}
-      title={t("navigation.more")}
-      className="w-full min-w-0"
-      onClick={() => {
-       setExpandedSections(
-        visibleNavigationGroups.flatMap((group) =>
-         group.sections
-          .filter(
-           (section) =>
-            section.collapsible &&
-            section.itemIds.some((id) => isActive(pathname, searchParams, id)),
-          )
-          .map((section) => section.id),
-        ),
-       );
-       setMoreOpen(true);
+    <Button
+     variant="navigationRail"
+     size="icon"
+     asChild
+     aria-current={isMorePage ? "page" : undefined}
+     data-active={!isMorePage && moreSectionActive ? true : undefined}
+     aria-busy={isPendingMore ? "true" : undefined}
+     aria-label={t("navigation.more")}
+     title={t("navigation.more")}
+     className={cn("w-full min-w-0", isPendingMore && "pointer-events-none opacity-80")}
+    >
+     <Link
+      href="/more"
+      onClick={(event) => {
+       if (isMorePage || isPendingMore) {
+        event.preventDefault();
+        return;
+       }
+       navigationPendingStore.actions.startNavigation("/more");
       }}
      >
       <span className="flex min-w-0 flex-col items-center gap-0.5">
-       <Menu />
+       <LayoutGrid />
        <Typography as="span" variant="caption" tone="inherit" scale="micro" clamp="one">
         {t("navigation.more")}
        </Typography>
       </span>
-     </Button>
-    </div>
-   </nav>
-
-   <Dialog open={moreOpen} onOpenChange={setMoreOpen}>
-    <DialogContent size="md" aria-describedby={undefined}>
-     <DialogHeader>
-      <DialogTitle>{t("navigation.sheetTitle")}</DialogTitle>
-     </DialogHeader>
-     <DialogBody>
-      <div className="grid grid-cols-2 gap-2 border-b border-border-subtle pb-3">
-       <Typography as="h2" variant="overline" tone="muted" className="sr-only">
-        {t("header.quickSettings")}
-       </Typography>
-       <Button
-        type="button"
-        variant={theme === "dark" ? "active" : "outline"}
-        size="touch"
-        wrap="normal"
-        aria-label={t("header.darkTheme")}
-        aria-pressed={theme === "dark"}
-        onClick={toggleTheme}
-        className="w-full"
-       >
-        {theme === "dark" ? <Moon data-icon="inline-start" /> : <Sun data-icon="inline-start" />}
-        {t("header.darkThemeShort")}
-       </Button>
-       <Button
-        type="button"
-        variant={focusModeEnabled ? "active" : "outline"}
-        size="touch"
-        wrap="normal"
-        aria-label={t("header.focusMode")}
-        aria-pressed={focusModeEnabled}
-        onClick={() => {
-         if (!focusModeEnabled) {
-          toast.warning(t("header.focusModeWarning"), { duration: 5200 });
-         }
-         focusModeStore.actions.setEnabled(!focusModeEnabled);
-        }}
-        className="w-full"
-       >
-        <LockKeyhole data-icon="inline-start" />
-        {t("header.focusModeShort")}
-       </Button>
-      </div>
-      <nav
-       aria-label={t("navigation.aria.all")}
-       className="grid grid-cols-3 content-start gap-x-1 gap-y-3"
-      >
-       {visibleNavigationGroups.map((group) => (
-        <section
-         key={group.id}
-         className={cn(
-          "grid content-start gap-1",
-          group.id === "learning" ? "col-span-3 sm:grid-cols-2 sm:gap-x-3" : "col-span-2",
-         )}
-         aria-label={t(group.messageKey)}
-        >
-         {group.sections.map((section) => {
-          const items = section.itemIds.map((itemId) => (
-           <NavRow
-            key={itemId}
-            itemId={itemId}
-            active={isActive(pathname, searchParams, itemId)}
-            collapsed={false}
-            nested={section.collapsible}
-            onNavigate={() => setMoreOpen(false)}
-           />
-          ));
-          if (section.collapsible) {
-           const open = expandedSections.includes(section.id);
-           return (
-            <NavDisclosure
-             key={section.id}
-             id={`mobile-section-${section.id}`}
-             mobile
-             label={t(section.messageKey)}
-             icon={section.icon}
-             hasActiveRoute={section.itemIds.some((id) => isActive(pathname, searchParams, id))}
-             open={open}
-             onToggle={() =>
-              setExpandedSections((previous) =>
-               open ? previous.filter((id) => id !== section.id) : [...previous, section.id],
-              )
-             }
-            >
-             {items}
-            </NavDisclosure>
-           );
-          }
-          return (
-           <div key={section.id} className="grid gap-1">
-            <Typography
-             as="h2"
-             variant="overline"
-             tone="muted"
-             className={cn("px-2.5", section.labelled && "max-sm:pt-2")}
-            >
-             {t(section.labelled ? section.messageKey : group.messageKey)}
-            </Typography>
-            <div
-             className={cn("grid gap-1", group.id === "learning" ? "grid-cols-3" : "grid-cols-2")}
-            >
-             {items}
-            </div>
-           </div>
-          );
-         })}
-        </section>
-       ))}
-       <div className="grid content-end">
-        {mobileUtilityItemIds.map((itemId) => (
-         <NavRow
-          key={itemId}
-          itemId={itemId}
-          active={isActive(pathname, searchParams, itemId)}
-          collapsed={false}
-          onNavigate={() => setMoreOpen(false)}
-         />
-        ))}
-       </div>
-      </nav>
-     </DialogBody>
-    </DialogContent>
-   </Dialog>
-  </>
+     </Link>
+    </Button>
+   </div>
+  </nav>
  );
 }

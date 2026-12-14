@@ -4,19 +4,9 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
 
-import type { NavigationItemId } from "@/components/layout/navigation/navigation-config";
 import { Button } from "@/components/ui/actions/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/overlays/tooltip";
 import { cn } from "@/lib/utils";
-
-const dockItems: readonly NavigationItemId[] = [
- "home",
- "lessons",
- "skillsHub",
- "notes",
- "radicals",
- "inspector",
-];
 
 export function TactileSidebar({
  isCollapsed,
@@ -24,7 +14,7 @@ export function TactileSidebar({
  onOpenSearch,
  brand,
  settingsTrigger,
- renderDockItem,
+ dockNavigation,
  children,
 }: {
  isCollapsed: boolean;
@@ -32,7 +22,7 @@ export function TactileSidebar({
  onOpenSearch: () => void;
  brand: ReactNode;
  settingsTrigger: ReactNode;
- renderDockItem: (itemId: NavigationItemId) => ReactNode;
+ dockNavigation: ReactNode;
  children: ReactNode;
 }) {
  const t = useTranslations("Shell");
@@ -90,7 +80,7 @@ export function TactileSidebar({
        className="tactile:h-px tactile:w-6 tactile:bg-inverse-surface-raised"
       />
       <nav aria-label={t("navigation.aria.dock")} className="flex flex-col items-center gap-1">
-       {dockItems.map(renderDockItem)}
+       {dockNavigation}
       </nav>
      </div>
     </div>

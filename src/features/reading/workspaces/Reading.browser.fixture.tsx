@@ -7,8 +7,6 @@ import { MobileBottomNavigation, Sidebar } from "@/components/layout/navigation/
 import { AppScrollViewport } from "@/components/layout/scroll/AppScrollViewport";
 import { ThemeProvider } from "@/components/layout/theme/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/overlays/tooltip";
-import { HanziHomeLibraryHome } from "@/features/hanzihome/HanziHomeLibraryHome";
-import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { TextSectionView } from "@/features/hanzihome/components/lesson-overview/TextSection";
@@ -68,7 +66,6 @@ const settingsWrites: Parameters<ReturnType<typeof actualUseLearningState>["upda
 const supabase = createClient<Database>(window.location.origin, "fixture-key", {
  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
 });
-let libraryMount = 0;
 let learningLoading = false;
 let learningError = false;
 const requests: Parameters<ReaderSpeechService["speak"]>[0][] = [];
@@ -296,66 +293,6 @@ function ParentProbe(props: ComponentProps<typeof ReaderDocumentStudy>) {
  );
 }
 const harness = {
- async mountLibrary(
-  locale: AppLocale = "vi",
-  recent = false,
-  isLoading = false,
-  settings: ReturnType<typeof actualUseLearningState>["state"]["settings"] = {},
-  isError = false,
- ) {
-  libraryMount += 1;
-  learningLoading = isLoading;
-  learningError = isError;
-  queryClient.clear();
-  routePrefetches.length = 0;
-  settingsWrites.length = 0;
-  learningState = {
-   ...emptyLearningState,
-   settings: {
-    ...(recent
-     ? { lastCourseId: "course-a", lastLessonId: "lesson-a1", lastModule: "grammar" }
-     : {}),
-    ...settings,
-   },
-  };
-  listeners.forEach((listener) => listener());
-  const messages = await loadAppMessages(locale);
-  window.history.replaceState(null, "", "/hanzihome");
-  root.render(
-   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-     <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
-      <ThemeProvider>
-       <TooltipProvider>
-        <div className="app-shell flex h-dvh w-full min-w-0 items-stretch overflow-hidden bg-background text-foreground">
-         <HanziTypographyPreferenceBridge />
-         <Sidebar canManageContent={false} />
-         <div className="flex h-dvh min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-          <Header />
-          <AppScrollViewport className="page-shell nova-page scrollbar-soft">
-           <HanziHomeLibraryHome
-            key={libraryMount}
-            textbooks={getTextbookCatalog().filter((book) => book.key !== "tm2")}
-           />
-          </AppScrollViewport>
-          <MobileBottomNavigation canManageContent={false} />
-         </div>
-        </div>
-       </TooltipProvider>
-      </ThemeProvider>
-     </NextIntlClientProvider>
-    </QueryClientProvider>
-   </StrictMode>,
-  );
- },
- refreshLibrary: async (includePermissions = false) => {
-  await queryClient.invalidateQueries({ queryKey: hanzihomeQueryKeys.catalog(true, false) });
-  if (includePermissions)
-   await queryClient.invalidateQueries({ queryKey: hanzihomeQueryKeys.canEdit });
- },
- refreshLibraryCovers: () =>
-  queryClient.invalidateQueries({ queryKey: hanzihomeQueryKeys.libraryCovers }),
-
  async mountBusiness(
   bookKey: TextbookLesson["bookKey"] = "doc-hieu",
   locale: AppLocale = "vi",
@@ -407,7 +344,7 @@ const harness = {
            <AppScrollViewport className="page-shell nova-page scrollbar-soft">
             {workspace}
            </AppScrollViewport>
-           <MobileBottomNavigation canManageContent={false} />
+           <MobileBottomNavigation />
           </div>
          </div>
         </TooltipProvider>

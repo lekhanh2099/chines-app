@@ -81,7 +81,10 @@ export function matchesHref(
  }
 
  if (base === "/hanzihome") {
-  return pathname === "/hanzihome" && searchParams.get("module") !== "radicals";
+  return (
+   (pathname === "/hanzihome" && searchParams.get("module") !== "radicals") ||
+   pathname.startsWith("/textbooks/")
+  );
  }
 
  if (base === "/hsk") {
@@ -106,17 +109,6 @@ export function isActive(
  searchParams: URLSearchParams,
  itemId: NavigationItemId,
 ) {
- if (
-  itemId === "lessons" &&
-  [
-   navigationItems.businessChinese.href,
-   navigationItems.chineseBridge.href,
-   navigationItems.readingComprehension.href,
-   navigationItems.spokenChinese.href,
-  ].includes(pathname)
- ) {
-  return false;
- }
  const item: NavigationItemConfig = navigationItems[itemId];
  return [item.href, ...(item.aliases ?? [])].some((href) =>
   matchesHref(pathname, searchParams, href, item.match ?? "exact"),

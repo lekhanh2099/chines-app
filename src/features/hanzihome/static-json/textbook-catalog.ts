@@ -160,6 +160,16 @@ export function getTextbookCatalogForBookKeys(bookKeys: readonly TextbookLesson[
  return bookKeys.flatMap((key) => catalog.filter((book) => book.key === key));
 }
 
+/** All study textbooks exposed in the unified textbook selector (excludes hidden tm2 and listening skill books). */
+export function getStudyTextbookCatalog() {
+ return [
+  ...getCourseTextbookCatalog(),
+  ...getTextbookCatalog().filter(
+   (book) => book.key !== "tm2" && !isListeningSkillBookKey(book.key),
+  ),
+ ];
+}
+
 export type TextbookLesson = z.infer<typeof textbookLessonSchema>;
 export type TextbookBookSummary = ReturnType<typeof getTextbookCatalog>[number];
 export type BusinessChineseLesson = z.infer<typeof businessChineseLessonSchema>;

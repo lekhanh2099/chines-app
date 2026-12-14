@@ -145,7 +145,6 @@ Các test opt-in dùng Chromium harness hiện hữu. Normal `test:run` có th�
 | Notes                     | [NoteEditor](../../src/features/notes/hooks/NoteEditor.browser.test.ts), [NoteOwner](../../src/features/notes/hooks/NoteOwner.browser.test.ts) | `NOTES_BROWSER_TEST=1`              |
 | PDF, retained regression  | [Annotations](../../src/features/reading/pdf/PdfAnnotations.browser.test.ts)                                                                   | `PDF_BROWSER_TEST=1`                |
 | TTS preview               | [Preview](../../src/features/hanzihome/tts/TtsAudioPreview.browser.test.ts)                                                                    | `TTS_BROWSER_TEST=1`                |
-| Listening                 | [Exercises](../../src/features/hanzihome/listening/ListeningExercises.browser.test.ts)                                                         | `LISTENING_BROWSER_TEST=1`          |
 | Recording                 | [ShadowingRecorder](../../src/features/reading/hooks/ShadowingRecorder.browser.test.ts)                                                        | `RECORDER_BROWSER_TEST=1`           |
 | Reading sources           | [Reading](../../src/features/reading/workspaces/Reading.browser.test.ts)                                                                       | `READER_BROWSER_TEST=1`             |
 | Reader runtime            | [Reader](../../src/features/reader/runtime/Reader.browser.test.ts)                                                                             | `READER_BROWSER_TEST=1`             |
