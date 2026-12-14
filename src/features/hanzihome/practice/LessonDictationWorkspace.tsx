@@ -21,6 +21,7 @@ type LessonDictationWorkspaceProps = {
  titleZh?: string;
  onOpenPip?: () => void;
  isPipActive?: boolean;
+ onSelectedSourceChange?: (sourceId: string) => void;
 };
 
 /** Lesson dictation: pick a section of the lesson, then practise it. */
@@ -31,6 +32,7 @@ export function LessonDictationWorkspace({
  titleZh,
  onOpenPip,
  isPipActive = false,
+ onSelectedSourceChange,
 }: LessonDictationWorkspaceProps) {
  const t = useTranslations("Dictation.lesson");
  const tts = useSharedMandarinTts();
@@ -55,6 +57,11 @@ export function LessonDictationWorkspace({
   return () => window.cancelAnimationFrame(frame);
  }, [sourceKey]);
  const selectedSource = sources.find((source) => source.id === selectedSourceId) ?? sources[0];
+ const activeSourceId = selectedSource?.id;
+
+ useEffect(() => {
+  if (activeSourceId) onSelectedSourceChange?.(activeSourceId);
+ }, [activeSourceId, onSelectedSourceChange]);
 
  if (!selectedSource || selectedSource.entries.length === 0) {
   return (

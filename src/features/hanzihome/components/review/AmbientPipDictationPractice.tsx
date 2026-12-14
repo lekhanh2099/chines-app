@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Eye, EyeOff, Volume2 } from "lucide-react";
+import { Eye, EyeOff, Pause, Play, Repeat, RotateCcw, Volume2 } from "lucide-react";
 import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
@@ -11,88 +11,103 @@ import {
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { formatDictationSpeed } from "@/features/dictation/dictation-workspace-utils";
+import {
+ SENTENCE_SEEK_SECONDS,
+ formatPlaybackClock,
+} from "@/features/hanzihome/practice/lesson-dictation/lesson-dictation-model";
 import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
 import { cn } from "@/lib/utils";
 import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession";
 
-/** Active word: audio and hint controls, checked feedback, and a persistently mounted input. */
-export function AmbientPipDictationPractice({
+/** Audio transport buttons, hint toggle and recording progress bar above the input. */
+function AmbientPipDictationTransportBar({
  session,
- isSentenceDictation = false,
+ isSentenceDictation,
+ isMeaningMode,
+ displayMeaning,
+ hasHintContent,
 }: {
  session: AmbientPipDictationSession;
- isSentenceDictation?: boolean;
+ isSentenceDictation: boolean;
+ isMeaningMode: boolean;
+ displayMeaning: string;
+ hasHintContent: boolean;
 }) {
  const {
   dictationMode,
-  currentItem,
-  currentIndex,
-  answer,
-  isChecked,
-  attempt,
+  isLooping,
+  isPlaying,
+  hasRecording,
+  elapsedSec,
+  durationSec,
   showHint,
-  inputRef,
   playCurrentAudio,
   playSecondaryAudio,
+  handleTogglePlayback,
+  handleSeekBack,
+  handleSeekForward,
+  handleToggleLoop,
   handleToggleHint,
-  handleAnswerChange,
-  handleCheck,
-  handleNext,
-  handleEditAgain,
  } = session;
- const isComposingRef = useRef(false);
- const displayMeaning = getVocabDisplayMeaning(currentItem);
- const isMeaningMode = !isSentenceDictation && dictationMode === "meaning-to-zh";
- const hasHintContent = Boolean(
-  currentItem.pinyin || currentItem.meaning.hanviet || (!isMeaningMode && displayMeaning),
- );
-
- // A short window cannot show the prompt, the result and the input at once:
- // after checking, bring the input back into view so Enter has a visible target.
- useEffect(() => {
-  if (isChecked) scrollAppContentToElement(inputRef.current, { block: "nearest" });
- }, [inputRef, isChecked]);
-
+ const recordingProgress =
+  hasRecording && durationSec > 0 ? Math.min(1, Math.max(0, elapsedSec / durationSec)) : 0;
  const keepInputFocusOnMouseDown = (event: React.MouseEvent<HTMLButtonElement>) => {
   event.preventDefault();
  };
 
- const submitCurrent = () => {
-  if (isChecked) {
-   handleNext();
-  } else {
-   handleCheck();
-  }
- };
-
- const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-  event.preventDefault();
-  if (isComposingRef.current) return;
-  submitCurrent();
- };
-
- const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-  if (event.nativeEvent.isComposing || isComposingRef.current) return;
-  if (event.key === "Escape" && isChecked) {
-   event.preventDefault();
-   handleEditAgain();
-   return;
-  }
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "r") {
-   event.preventDefault();
-   playCurrentAudio();
-  }
- };
-
  return (
-  <div className="grid gap-2.5">
-   {/* Once checked, the result repeats the meaning, so the prompt steps aside to save height. */}
-   {isMeaningMode && !isChecked ? <MeaningPrompt session={session} /> : null}
+  <div className="grid gap-1.5">
+   <div className="flex flex-wrap items-center justify-between gap-1.5">
+    <div className="flex flex-wrap items-center gap-1">
+     {!isMeaningMode ? (
+      <Button
+       type="button"
+       variant={isPlaying ? "active" : "default"}
+       size="compact"
+       onMouseDown={keepInputFocusOnMouseDown}
+       onClick={handleTogglePlayback}
+       aria-label={isPlaying ? "Tạm dừng (Ctrl)" : "Phát (Ctrl)"}
+       aria-pressed={isPlaying}
+       title={isPlaying ? "Tạm dừng (Ctrl)" : "Phát (Ctrl)"}
+      >
+       {isPlaying ? (
+        <Pause className="size-3.5" aria-hidden="true" />
+       ) : (
+        <Play className="size-3.5" aria-hidden="true" />
+       )}
+      </Button>
+     ) : null}
 
-   {/* Audio Play Trigger & Hint Area */}
-   <div className="flex items-center justify-between gap-2">
-    <div className="flex items-center gap-1.5">
+     {hasRecording && !isMeaningMode ? (
+      <>
+       <Button
+        type="button"
+        variant="outline"
+        size="compact"
+        className="tabular-nums"
+        onMouseDown={keepInputFocusOnMouseDown}
+        onClick={handleSeekBack}
+        aria-label={`Tua lùi ${SENTENCE_SEEK_SECONDS} giây (Alt+←)`}
+        title={`Tua lùi ${SENTENCE_SEEK_SECONDS} giây (Alt+←)`}
+       >
+        {`−${SENTENCE_SEEK_SECONDS}s`}
+       </Button>
+       <Button
+        type="button"
+        variant="outline"
+        size="compact"
+        className="tabular-nums"
+        onMouseDown={keepInputFocusOnMouseDown}
+        onClick={handleSeekForward}
+        aria-label={`Tua tới ${SENTENCE_SEEK_SECONDS} giây (Alt+→)`}
+        title={`Tua tới ${SENTENCE_SEEK_SECONDS} giây (Alt+→)`}
+       >
+        {`+${SENTENCE_SEEK_SECONDS}s`}
+       </Button>
+      </>
+     ) : null}
+
      <Button
       type="button"
       variant="outline"
@@ -101,13 +116,20 @@ export function AmbientPipDictationPractice({
       onClick={playCurrentAudio}
       title={
        isMeaningMode
-        ? "Nghe phát âm đáp án (Ctrl+R)"
+        ? "Nghe phát âm đáp án (Alt+R / Ctrl+R)"
         : dictationMode === "vi-to-zh"
-          ? "Nghe nghĩa tiếng Việt (Ctrl+R)"
-          : "Nghe phát âm tiếng Trung (Ctrl+R)"
+          ? "Nghe nghĩa tiếng Việt (Alt+R / Ctrl+R)"
+          : "Nghe lại từ đầu (Alt+R / Ctrl+R)"
       }
      >
-      <Volume2 className={cn("size-3.5", dictationMode === "vi-to-zh" && "text-primary")} />
+      {isMeaningMode || dictationMode === "vi-to-zh" ? (
+       <Volume2
+        className={cn("size-3.5", dictationMode === "vi-to-zh" && "text-primary")}
+        aria-hidden="true"
+       />
+      ) : (
+       <RotateCcw className="size-3.5" aria-hidden="true" />
+      )}
       <span>
        {isMeaningMode ? (
         <>Nghe đáp án</>
@@ -122,6 +144,22 @@ export function AmbientPipDictationPractice({
        )}
       </span>
      </Button>
+
+     {!isMeaningMode ? (
+      <Button
+       type="button"
+       variant={isLooping ? "active" : "ghost"}
+       size="compact"
+       onMouseDown={keepInputFocusOnMouseDown}
+       onClick={handleToggleLoop}
+       aria-label={isLooping ? "Tắt lặp lại (Alt+L)" : "Bật lặp lại (Alt+L)"}
+       aria-pressed={isLooping}
+       title={isLooping ? "Đang lặp lại (Alt+L)" : "Lặp lại câu hiện tại (Alt+L)"}
+      >
+       <Repeat className="size-3.5" aria-hidden="true" />
+       <span className="hidden sm:inline">Lặp</span>
+      </Button>
+     ) : null}
 
      {!isMeaningMode && (!isSentenceDictation || displayMeaning) ? (
       <Button
@@ -155,13 +193,105 @@ export function AmbientPipDictationPractice({
       size="compact"
       onMouseDown={keepInputFocusOnMouseDown}
       onClick={handleToggleHint}
+      title={showHint ? "Ẩn gợi ý (Alt+H)" : "Hiện gợi ý (Alt+H)"}
       aria-label={showHint ? "Ẩn gợi ý nghĩa" : "Hiện gợi ý nghĩa"}
      >
-      {showHint ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+      {showHint ? (
+       <EyeOff className="size-3.5" aria-hidden="true" />
+      ) : (
+       <Eye className="size-3.5" aria-hidden="true" />
+      )}
       <span>{showHint ? "Ẩn gợi ý" : "Gợi ý"}</span>
      </Button>
     ) : null}
    </div>
+
+   {hasRecording && !isMeaningMode ? (
+    <div className="flex items-center gap-2">
+     <div
+      role="progressbar"
+      aria-label="Tiến độ đoạn ghi âm"
+      aria-valuemin={0}
+      aria-valuemax={Math.round(durationSec * 10) / 10}
+      aria-valuenow={Math.round(elapsedSec * 10) / 10}
+      className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-surface-muted"
+     >
+      <div
+       className="absolute inset-y-0 left-0 rounded-full bg-primary transition-[width] duration-75"
+       style={{ width: `${recordingProgress * 100}%` }}
+      />
+     </div>
+     <StudyInstructionText variant="caption" tone="muted" className="shrink-0 tabular-nums">
+      {`${formatPlaybackClock(elapsedSec)} / ${formatPlaybackClock(durationSec)}`}
+     </StudyInstructionText>
+    </div>
+   ) : null}
+  </div>
+ );
+}
+
+/** Active word: audio and hint controls, checked feedback, and a persistently mounted input. */
+export function AmbientPipDictationPractice({
+ session,
+ isSentenceDictation = false,
+}: {
+ session: AmbientPipDictationSession;
+ isSentenceDictation?: boolean;
+}) {
+ const {
+  dictationMode,
+  currentItem,
+  currentIndex,
+  answer,
+  isChecked,
+  attempt,
+  hasRecording,
+  showHint,
+  inputRef,
+  handleAnswerChange,
+  handleCheck,
+  handleNext,
+ } = session;
+ const isComposingRef = useRef(false);
+ const displayMeaning = getVocabDisplayMeaning(currentItem);
+ const isMeaningMode = !isSentenceDictation && dictationMode === "meaning-to-zh";
+ const hasHintContent = Boolean(
+  currentItem.pinyin || currentItem.meaning.hanviet || (!isMeaningMode && displayMeaning),
+ );
+
+ // A short window cannot show the prompt, the result and the input at once:
+ // after checking, bring the input back into view so Enter has a visible target.
+ useEffect(() => {
+  if (isChecked) scrollAppContentToElement(inputRef.current, { block: "nearest" });
+ }, [inputRef, isChecked]);
+
+ const submitCurrent = () => {
+  if (isChecked) {
+   handleNext();
+  } else {
+   handleCheck();
+  }
+ };
+
+ const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+  if (isComposingRef.current) return;
+  submitCurrent();
+ };
+
+ return (
+  <div className="grid gap-2.5">
+   {/* Once checked, the result repeats the meaning, so the prompt steps aside to save height. */}
+   {isMeaningMode && !isChecked ? <MeaningPrompt session={session} /> : null}
+
+   {/* Audio Transport & Hint Area */}
+   <AmbientPipDictationTransportBar
+    session={session}
+    isSentenceDictation={isSentenceDictation}
+    isMeaningMode={isMeaningMode}
+    displayMeaning={displayMeaning}
+    hasHintContent={hasHintContent}
+   />
 
    {/* Hint Display (if toggled before checking) */}
    {showHint && !isChecked && hasHintContent && !isMeaningMode ? (
@@ -211,6 +341,7 @@ export function AmbientPipDictationPractice({
      autoCapitalize="off"
      autoCorrect="off"
      spellCheck={false}
+     aria-keyshortcuts="Enter Control Alt+KeyR Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown Alt+KeyL Alt+KeyH Control+ArrowLeft Control+ArrowRight"
      placeholder={
       isChecked
        ? "Bấm Enter để qua phần tiếp theo hoặc gõ để sửa..."
@@ -234,16 +365,17 @@ export function AmbientPipDictationPractice({
       isComposingRef.current = false;
      }}
      onChange={(e) => handleAnswerChange(e.target.value)}
-     onKeyDown={handleKeyDown}
     />
     <StudyInstructionText variant="caption" tone="muted" className="hidden text-center sm:block">
      {isChecked
-      ? "Enter để sang phần tiếp theo · Gõ tiếp để sửa lại · Esc để sửa"
+      ? "Enter sang tiếp · Gõ để sửa · Esc sửa lại · Ctrl phát/dừng"
       : isMeaningMode
-        ? "Bấm Enter để kiểm tra · Gợi ý hiện pinyin + Hán Việt"
-        : dictationMode === "vi-to-zh"
-          ? "Bấm Enter để kiểm tra · Ctrl+R nghe tiếng Việt"
-          : "Bấm Enter để kiểm tra · Ctrl+R để nghe lại"}
+        ? "Enter kiểm tra · Alt+H gợi ý · Ctrl/⌘ ←→ chuyển phần"
+        : hasRecording
+          ? "Ctrl phát/dừng · Alt+R nghe lại · Alt+←→ tua 2s · Alt+L lặp · Enter kiểm tra"
+          : dictationMode === "vi-to-zh"
+            ? "Ctrl phát/dừng · Alt+R nghe tiếng Việt · Alt+L lặp · Enter kiểm tra"
+            : "Ctrl phát/dừng · Alt+R nghe lại · Alt+L lặp · Enter kiểm tra"}
     </StudyInstructionText>
    </form>
   </div>

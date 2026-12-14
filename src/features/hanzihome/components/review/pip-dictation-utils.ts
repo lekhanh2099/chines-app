@@ -4,6 +4,47 @@ import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 
 export type DictationMode = "zh-to-zh" | "vi-to-zh" | "meaning-to-zh";
 
+export const ALL_PIP_DICTATION_SECTION_ID = "__all__";
+
+export type PipDictationSectionOption = {
+ readonly id: string;
+ readonly label: string;
+ readonly count: number;
+};
+
+/** Distinct sentence-dictation sections in source order. */
+export function pipDictationSectionOptions(
+ items: readonly HanziHomeVocabItem[],
+): PipDictationSectionOption[] {
+ const byId = new Map<string, { label: string; count: number }>();
+ for (const item of items) {
+  const id = item.dictationSectionId;
+  if (!id) continue;
+  const existing = byId.get(id);
+  if (existing) {
+   existing.count += 1;
+  } else {
+   byId.set(id, { label: item.category || item.pos.raw_vi || id, count: 1 });
+  }
+ }
+ return Array.from(byId.entries()).map(([id, value]) => ({
+  id,
+  label: value.label,
+  count: value.count,
+ }));
+}
+
+/** Resolves a requested section id against available sections, falling back to all items. */
+export function resolvePipDictationSectionId(
+ requestedId: string | undefined,
+ sections: readonly PipDictationSectionOption[],
+): string {
+ if (requestedId && sections.some((section) => section.id === requestedId)) {
+  return requestedId;
+ }
+ return ALL_PIP_DICTATION_SECTION_ID;
+}
+
 /** Header menu order, labels and descriptions for the three word-dictation modes. */
 export const pipDictationModeOptions: ReadonlyArray<{
  mode: DictationMode;
