@@ -451,6 +451,27 @@ describe("Business Chinese study policies", () => {
   expect(businessChineseTabAvailable("review", content, 0, 0)).toBe(true);
   expect(businessChineseTabAvailable("text", content, 0, 0)).toBe(true);
   expect(businessChineseTabAvailable("vocab", content, 0, 1)).toBe(true);
+  const listeningSections: TextbookLesson["sections"] = [
+   { id: "short-abcd", title: "Nghe hiểu ngắn", category: "practice", blocks: [block] },
+   { id: "main-text", title: "Bài khóa chính", category: "text", blocks: [block] },
+   { id: "main-practice", title: "Bài tập bài khóa chính", category: "practice", blocks: [block] },
+   { id: "ext-1", title: "Nghe mở rộng 1", category: "text", blocks: [block] },
+   { id: "ext-1-practice", title: "Bài tập mở rộng 1", category: "practice", blocks: [block] },
+  ];
+  expect(businessChineseTabAvailable("practice", listeningSections, 1, 0, "nghe-han-ngu-3")).toBe(
+   false,
+  );
+  expect(businessChineseTabAvailable("practice", listeningSections, 1, 0, "nhip-cau")).toBe(true);
+  expect(
+   businessChineseVisibleSections(listeningSections, "text", "nghe-han-ngu-3").map(
+    (section) => section.id,
+   ),
+  ).toEqual(["main-text", "main-practice", "ext-1", "ext-1-practice"]);
+  expect(
+   businessChineseVisibleSections(listeningSections, "text", "nhip-cau").map(
+    (section) => section.id,
+   ),
+  ).toEqual(["main-text", "ext-1"]);
   const vocab: TextbookLesson["vocab"] = [
    {
     id: "word",

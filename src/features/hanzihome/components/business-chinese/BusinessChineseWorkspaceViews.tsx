@@ -3,7 +3,10 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { Typography } from "@/components/ui/display/typography";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import {
+ isListeningSkillBookKey,
+ type TextbookLesson,
+} from "@/features/hanzihome/static-json/textbook-catalog";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import { cn } from "@/lib/utils";
 import { BusinessChineseOverviewCard } from "./BusinessChineseOverviewCard";
@@ -90,6 +93,8 @@ export function BusinessChineseWorkspaceViews({
 }) {
  const { pairedTranslations, contentSections, canonicalVocabularyTableIds, visibleSections } =
   lessonSections;
+ const isStandaloneTextReaderView =
+  activeView === "text" && !isListeningSkillBookKey(lesson.bookKey);
 
  return (
   <div className={cn("grid min-w-0 gap-3 pb-4", focusMode && "mx-auto w-full max-w-5xl")}>
@@ -106,7 +111,7 @@ export function BusinessChineseWorkspaceViews({
     />
    ) : null}
 
-   {activeView === "text" ? (
+   {isStandaloneTextReaderView ? (
     <div data-textbook-document className="grid w-full min-w-0 gap-3 pt-3">
      {hasTextRecording(lesson) ? (
       <BusinessChineseTextListeningBar lesson={lesson} readAloudControls={readerToolbar} />
@@ -151,7 +156,7 @@ export function BusinessChineseWorkspaceViews({
     />
    ) : null}
 
-   {activeView !== "text" &&
+   {!isStandaloneTextReaderView &&
    activeView !== "notes" &&
    activeView !== "review" &&
    activeView !== "vocab" ? (

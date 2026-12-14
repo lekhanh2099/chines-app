@@ -1,4 +1,7 @@
-import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import {
+ isListeningSkillBookKey,
+ type TextbookLesson,
+} from "@/features/hanzihome/static-json/textbook-catalog";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import type { ReaderAnnotation } from "@/features/reader/runtime/reader-services";
@@ -365,7 +368,11 @@ export function businessChineseTabAvailable(
  sections: TextbookLesson["sections"],
  dictationCount: number,
  vocabularyCount: number,
+ bookKey?: TextbookLesson["bookKey"],
 ) {
+ if (bookKey !== undefined && isListeningSkillBookKey(bookKey) && key === "practice") {
+  return false;
+ }
  const hasTextSection = sections.some((section) => section.category === "text");
  return (
   key === "all" ||
@@ -397,9 +404,19 @@ export function businessChineseVisibleBlocks(
 export function businessChineseVisibleSections(
  sections: TextbookLesson["sections"],
  activeView: string,
+ bookKey?: TextbookLesson["bookKey"],
 ) {
+ const includePairedListeningPractice =
+  activeView === "text" && bookKey !== undefined && isListeningSkillBookKey(bookKey);
  return sections
-  .filter((section) => activeView === "all" || section.category === activeView)
+  .filter(
+   (section, index) =>
+    activeView === "all" ||
+    section.category === activeView ||
+    (includePairedListeningPractice &&
+     section.category === "practice" &&
+     sections[index - 1]?.category === "text"),
+  )
   .flatMap((section) => {
    if (section.category !== "grammar") return [section];
 

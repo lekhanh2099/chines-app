@@ -1259,7 +1259,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   15_000,
  );
 
- it("shows dictation-only review and hides vocab/grammar tabs for Nghe Hán ngữ 3", () => {
+ it("shows dictation-only review, pairs text questions in Bài khóa, and hides vocab/grammar/practice tabs for Nghe Hán ngữ 3", () => {
   const lesson = getTextbookLesson("nghe-han-ngu-3", 1);
   if (!lesson) throw new Error("Expected Lesson 1 of nghe-han-ngu-3.");
   const books = getTextbookCatalog().filter((book) => book.key === "nghe-han-ngu-3");
@@ -1274,6 +1274,33 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   expect(reviewMarkup).not.toContain("Luyện dịch");
   expect(reviewMarkup).not.toContain("Thẻ Flashcard");
   expect(reviewMarkup).not.toContain("Chép từ");
+  expect(reviewMarkup).not.toContain(">Bài tập<");
+
+  mockParams = new URLSearchParams("lesson=1&tab=notes");
+  const notesMarkup = renderWorkspace(
+   <BusinessChineseStudyWorkspace books={books} lesson={lesson} />,
+  );
+  expect(notesMarkup).toContain("Ghi chú");
+  expect(notesMarkup).not.toContain(">Bài tập<");
+
+  mockParams = new URLSearchParams("lesson=1&tab=text");
+  const textMarkup = renderWorkspace(
+   <BusinessChineseStudyWorkspace books={books} lesson={lesson} />,
+  );
+  expect(textMarkup).toContain("Bài khóa chính");
+  expect(textMarkup).toContain("Bài tập bài khóa chính");
+  expect(textMarkup).toContain("Bài tập Nghe mở rộng (1)");
+  expect(textMarkup).toContain("Bài tập Nghe mở rộng (2)");
+  expect(textMarkup).not.toContain("Nghe hiểu ngắn · Chọn đáp án (ABCD)");
+  expect(textMarkup).not.toContain(">Bài tập<");
+
+  mockParams = new URLSearchParams("lesson=1&tab=practice");
+  const practiceFallbackMarkup = renderWorkspace(
+   <BusinessChineseStudyWorkspace books={books} lesson={lesson} />,
+  );
+  expect(practiceFallbackMarkup).toContain("Toàn bài");
+  expect(practiceFallbackMarkup).toContain("Nghe hiểu ngắn · Chọn đáp án (ABCD)");
+  expect(practiceFallbackMarkup).not.toContain(">Bài tập<");
 
   mockParams = new URLSearchParams("lesson=1&tab=vocab");
   const vocabFallbackMarkup = renderWorkspace(
