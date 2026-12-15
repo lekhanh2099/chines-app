@@ -108,6 +108,10 @@ describe("extractTextbookDictationSections", () => {
     "tm3",
     index + 1,
    ]),
+   ...Array.from({ length: 6 }, (_, index): [TextbookLesson["bookKey"], number] => [
+    "nghe-han-ngu-3",
+    index + 1,
+   ]),
   ];
   for (const [book, number] of lessons) {
    const lesson = getTextbookLesson(book, number);
@@ -124,6 +128,8 @@ describe("extractTextbookDictationSections", () => {
   ["nhip-cau", 12, 65],
   ["tm3", 1, 29],
   ["tm3", 10, 39],
+  ["nghe-han-ngu-3", 1, 29],
+  ["nghe-han-ngu-3", 6, 26],
  ];
 
  it.each(recordedLessons)(
@@ -136,7 +142,9 @@ describe("extractTextbookDictationSections", () => {
    expect(recorded).toHaveLength(cues);
    for (const [index, entry] of recorded.entries()) {
     const audio = entry.audio;
-    expect(audio?.src).toMatch(/^\/audio\/(nhip-cau|han-thuong-mai-3)\/l\d{2}-text\.mp3$/);
+    expect(audio?.src).toMatch(
+     /^\/audio\/(nhip-cau|han-thuong-mai-3|nghe-han-ngu-3)\/l\d{2}-(?:text|main-text)\.mp3$/,
+    );
     expect(audio && audio.endSec > audio.startSec).toBe(true);
     const previous = recorded[index - 1]?.audio;
     if (previous && audio) expect(audio.startSec).toBeGreaterThanOrEqual(previous.startSec);
@@ -144,4 +152,22 @@ describe("extractTextbookDictationSections", () => {
    expect(recorded.every((entry) => dictationSentenceKey(entry.zh).length > 0)).toBe(true);
   },
  );
+
+ it("exposes section.audio as passageAudio fallback when sentence cues are absent", () => {
+  const lesson: TextbookLesson = {
+   ...lessonWithBlocks([{ id: "p1", type: "paragraph", text: "你好。", rows: [] }]),
+   sections: [
+    {
+     id: "recorded-without-cues",
+     title: "一、课文",
+     category: "text",
+     audio: { src: "/audio/sample.mp3", label: "Audio", durationSec: 42 },
+     blocks: [{ id: "p1", type: "paragraph", text: "你好。", rows: [] }],
+    },
+   ],
+  };
+  const [section] = extractTextbookDictationSections(lesson);
+  expect(section?.passageAudio).toEqual({ src: "/audio/sample.mp3", startSec: 0, endSec: 42 });
+  expect(section?.entries[0]?.audio).toBeUndefined();
+ });
 });

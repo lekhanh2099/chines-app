@@ -408,6 +408,7 @@ export type DictationSource = {
  id: string;
  label: string;
  entries: Array<{ id: string; zh: string; pinyin: string; vi: string; audio?: DictationAudioClip }>;
+ passageAudio?: DictationAudioClip;
 };
 
 export function dictationSourcesFromLesson(
@@ -442,6 +443,7 @@ export function dictationSourcesFromTextbook(
  return extractTextbookDictationSections(lesson).map((section) => ({
   id: section.id,
   label: section.label,
+  ...(section.passageAudio ? { passageAudio: section.passageAudio } : {}),
   entries: section.entries.map((entry) => ({
    ...entry,
    pinyin: formatContextualReadingPinyin(

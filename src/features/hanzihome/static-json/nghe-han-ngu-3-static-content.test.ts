@@ -105,6 +105,7 @@ describe("nghe-han-ngu-3 static listening content", () => {
   const publicDir = path.join(process.cwd(), "public");
   let sectionAudioCount = 0;
   let blockCueCount = 0;
+  let sentenceCueCount = 0;
 
   for (const number of [1, 2, 3, 4, 5, 6]) {
    const lesson = getTextbookLesson("nghe-han-ngu-3", number);
@@ -118,16 +119,24 @@ describe("nghe-han-ngu-3 static listening content", () => {
      expect(existsSync(path.join(publicDir, section.audio.src))).toBe(true);
     }
     for (const block of section.blocks) {
-     if (!block.audioCue) continue;
-     blockCueCount += 1;
-     expect(existsSync(path.join(publicDir, block.audioCue.src))).toBe(true);
-     expect(block.audioCue.startSec).toBeGreaterThanOrEqual(0);
-     expect(block.audioCue.endSec).toBeGreaterThan(block.audioCue.startSec);
+     if (block.audioCue) {
+      blockCueCount += 1;
+      expect(existsSync(path.join(publicDir, block.audioCue.src))).toBe(true);
+      expect(block.audioCue.startSec).toBeGreaterThanOrEqual(0);
+      expect(block.audioCue.endSec).toBeGreaterThan(block.audioCue.startSec);
+     }
+     for (const cue of block.sentenceAudioCues ?? []) {
+      sentenceCueCount += 1;
+      expect(existsSync(path.join(publicDir, cue.src))).toBe(true);
+      expect(cue.startSec).toBeGreaterThanOrEqual(0);
+      expect(cue.endSec).toBeGreaterThan(cue.startSec);
+     }
     }
    }
   }
 
   expect(sectionAudioCount).toBe(40);
   expect(blockCueCount).toBe(117);
+  expect(sentenceCueCount).toBe(289);
  });
 });

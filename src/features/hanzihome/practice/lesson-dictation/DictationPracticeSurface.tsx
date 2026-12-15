@@ -13,6 +13,7 @@ import {
  type DictationAttempt,
 } from "@/features/dictation/dictation-session";
 import { buildDictationDiff } from "@/features/hanzihome/practice/dictation-comparison";
+import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { prefetchTTSAudio, sequenceSynthesisRate } from "@/hooks/tts/tts-audio-request";
 import { splitSpeechSegments } from "@/hooks/tts/tts-text";
 import { DEFAULT_MANDARIN_VOICE } from "@/hooks/useTTS";
@@ -61,12 +62,17 @@ const draftSchema = z.strictObject({
 
 function useDictationSession(
  entries: readonly LessonDictationEntry[],
+ passageAudio: DictationAudioClip | undefined,
  referenceTitle: string,
  checkedIds: ReadonlySet<string>,
  passageChecked: boolean,
 ) {
+ const defaultMode =
+  passageAudio !== undefined && entries.every((entry) => entry.audio === undefined)
+   ? LessonDictationMode.Passage
+   : LessonDictationMode.Sentence;
  const [activeIndex, setActiveIndex] = useState(0);
- const [mode, setMode] = useState(LessonDictationMode.Sentence);
+ const [mode, setMode] = useState(defaultMode);
  const [answers, setAnswers] = useState<ReadonlyMap<string, string>>(() => new Map());
  const [passageAnswer, setPassageAnswer] = useState("");
 
@@ -74,6 +80,7 @@ function useDictationSession(
  const activeEntry = entries[effectiveIndex];
  const playback = useLessonDictationPlayback({
   entries,
+  passageAudio,
   activeIndex: effectiveIndex,
   mode,
   onActiveIndexChange: setActiveIndex,
@@ -85,7 +92,7 @@ function useDictationSession(
  const restorePosition = useEffectEvent(() => {
   if (loadedPosition && loadedPosition !== positionKey) {
    setActiveIndex(0);
-   setMode(LessonDictationMode.Sentence);
+   setMode(defaultMode);
    setAnswers(new Map());
    setPassageAnswer("");
   }
@@ -181,10 +188,12 @@ function useDictationSession(
  */
 export function DictationPracticeSurface({
  entries,
+ passageAudio,
  referenceTitle,
  onAttempt,
 }: {
  entries: readonly LessonDictationEntry[];
+ passageAudio?: DictationAudioClip;
  referenceTitle: string;
  onAttempt?: (attempt: DictationAttempt) => void;
 }) {
@@ -209,13 +218,22 @@ export function DictationPracticeSurface({
   setAnswers,
   passageAnswer,
   setPassageAnswer,
- } = useDictationSession(entries, referenceTitle, checkedIds, passageResults.length > 0);
+ } = useDictationSession(
+  entries,
+  passageAudio,
+  referenceTitle,
+  checkedIds,
+  passageResults.length > 0,
+ );
 
  const { selectedVoiceName, loadVoices, rate } = tts;
  const voice = selectedVoiceName || DEFAULT_MANDARIN_VOICE;
  const ttsPrefetch = useDictationTtsPrefetch({ entries, voice, rate });
 
- const upcoming = entries.slice(effectiveIndex, effectiveIndex + 4).filter((entry) => !entry.audio);
+ const upcoming =
+  playback.usesRecording && mode === LessonDictationMode.Passage
+   ? []
+   : entries.slice(effectiveIndex, effectiveIndex + 4).filter((entry) => !entry.audio);
  const upcomingKey = upcoming.length ? JSON.stringify(upcoming.map((entry) => entry.zh)) : "";
  const prepareUpcoming = useEffectEvent(() => {
   for (const text of upcoming.flatMap((entry) => splitSpeechSegments([entry.zh]))) {
