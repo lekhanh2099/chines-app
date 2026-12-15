@@ -155,7 +155,21 @@
        "type": "paragraph",
        "text": "人际交往中，常常会有些迎来送往，这时候我们怎么做才会比较得体呢？听听对话中是怎么说的。",
        "translation": "Trong giao tiếp giữa người với người, thường có những dịp đón người đến, tiễn người đi. Lúc ấy chúng ta làm thế nào mới tương đối đúng mực? Hãy nghe xem trong hội thoại nói thế nào.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 3.06,
+         "endSec": 13.3,
+         "label": "人际交往中，常常会有些迎来送往，这时候我们怎么做才会比较得体呢？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 13.62,
+         "endSec": 16.72,
+         "label": "听听对话中是怎么说的。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-main-p2",
@@ -163,7 +177,63 @@
        "text": "老师，我有一个问题。您刚才说中国人见面的时候问候别人，除了可以说“你好！”以外，更多的时候是看到别人做什么就问什么。比如看到别人去上课，就可以说“上课去啊？”看到朋友去食堂，就可以说“吃饭去啊？”那么，送客人的时候，是不是除了“再见！”，也有别的说法呢？好像只说一句“再见！”，有点儿生硬。",
        "translation": "Thưa thầy/cô, em có một câu hỏi. Vừa rồi thầy/cô nói khi người Trung Quốc gặp nhau và chào hỏi người khác, ngoài việc có thể nói “Xin chào!” ra, nhiều lúc hơn là thấy người khác làm gì thì hỏi về việc đó. Chẳng hạn thấy người khác đi học thì có thể nói “Đi học à?”; thấy bạn đi đến nhà ăn thì có thể nói “Đi ăn cơm à?”. Vậy khi tiễn khách, có phải ngoài “Tạm biệt!” ra cũng còn cách nói khác không ạ? Hình như nếu chỉ nói một câu “Tạm biệt!” thì hơi cứng nhắc.",
        "rows": [],
-       "speaker": "学生"
+       "speaker": "学生",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 17.96,
+         "endSec": 20.68,
+         "label": "老师，我有一个问题。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 21.1,
+         "endSec": 27.42,
+         "label": "您刚才说中国人见面的时候问候别人，除了可以说“你好！”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 27.42,
+         "endSec": 32.62,
+         "label": "以外，更多的时候是看到别人做什么就问什么。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 33.6,
+         "endSec": 38.96,
+         "label": "比如看到别人去上课，就可以说“上课去啊？”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 39.66,
+         "endSec": 44.18,
+         "label": "看到朋友去食堂，就可以说“吃饭去啊？”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 45.06,
+         "endSec": 49.06,
+         "label": "那么，送客人的时候，是不是除了“再见！”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 49.06,
+         "endSec": 51.24,
+         "label": "，也有别的说法呢？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 52.02,
+         "endSec": 53.98,
+         "label": "好像只说一句“再见！”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 53.98,
+         "endSec": 55.74,
+         "label": "，有点儿生硬。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-main-p3",
@@ -171,7 +241,69 @@
        "text": "有啊。中国人送客人的时候，有一些基本的礼节。首先，要等客人先站起来，主人才可以站起来，不然，好像急着让客人走似的，同时还要客气一下：“再玩儿一会儿吧，着什么急呢？”“你难得来一趟，别说走就走啊！”等等。如果正是吃饭的时候，还要邀请客人一起吃饭，吃了饭再走。要是客人一定要走，那么主人一般把客人送出门口，而且不能马上关上门；不然的话，好像主人不欢迎这位客人。中国人一般是把客人送到尽可能远的地方，送下几层楼，直到外边的马路上。如果是重要的客人，甚至会送到车站。告别的时候还要说“慢走，有时间来玩儿”等等。",
        "translation": "Có chứ. Khi tiễn khách, người Trung Quốc có một số lễ tiết cơ bản. Trước hết, phải đợi khách đứng dậy trước thì chủ nhà mới có thể đứng dậy; nếu không, trông cứ như đang vội muốn khách đi vậy. Đồng thời còn phải khách sáo một chút: “Ở chơi thêm một lát nhé, vội gì chứ?”, “Bạn hiếm khi mới đến được một chuyến, đừng nói đi là đi ngay chứ!” vân vân. Nếu đúng vào giờ ăn thì còn phải mời khách cùng ăn cơm, ăn xong rồi hãy đi. Nếu khách nhất định phải đi thì chủ nhà thường tiễn khách ra ngoài cửa, hơn nữa không được đóng cửa ngay; nếu không, trông như chủ nhà không chào đón vị khách này vậy. Người Trung Quốc thường tiễn khách đến nơi xa nhất có thể, tiễn xuống vài tầng lầu, cho đến tận đường bên ngoài. Nếu là khách quan trọng thì thậm chí còn tiễn đến nhà ga. Khi từ biệt còn phải nói “Đi thong thả nhé, có thời gian lại đến chơi” vân vân.",
        "rows": [],
-       "speaker": "老师"
+       "speaker": "老师",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 56.22,
+         "endSec": 57.08,
+         "label": "有啊。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 57.08,
+         "endSec": 61.5,
+         "label": "中国人送客人的时候，有一些基本的礼节。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 62.38,
+         "endSec": 76.92,
+         "label": "首先，要等客人先站起来，主人才可以站起来，不然，好像急着让客人走似的，同时还要客气一下：“再玩儿一会儿吧，着什么急呢？”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 77.3,
+         "endSec": 80.4,
+         "label": "“你难得来一趟，别说走就走啊！”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 80.4,
+         "endSec": 80.96,
+         "label": "等等。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 82.14,
+         "endSec": 88.36,
+         "label": "如果正是吃饭的时候，还要邀请客人一起吃饭，吃了饭再走。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 89.0,
+         "endSec": 102.34,
+         "label": "要是客人一定要走，那么主人一般把客人送出门口，而且不能马上关上门；不然的话，好像主人不欢迎这位客人。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 103.42,
+         "endSec": 111.68,
+         "label": "中国人一般是把客人送到尽可能远的地方，送下几层楼，直到外边的马路上。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 112.56,
+         "endSec": 116.62,
+         "label": "如果是重要的客人，甚至会送到车站。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 116.62,
+         "endSec": 122.3,
+         "label": "告别的时候还要说“慢走，有时间来玩儿”等等。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-main-p4",
@@ -179,7 +311,15 @@
        "text": "我以前真没注意过这些。",
        "translation": "Trước đây em thực sự chưa từng chú ý đến những điều này.",
        "rows": [],
-       "speaker": "学生"
+       "speaker": "学生",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 122.92,
+         "endSec": 125.62,
+         "label": "我以前真没注意过这些。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-main-p5",
@@ -187,7 +327,21 @@
        "text": "当然，如果是跟你年纪差不多或者比你年轻的朋友，就比较随便一些。你可以说：“我不送了啊，有时间过来玩儿。”",
        "translation": "Dĩ nhiên, nếu là bạn bè tuổi xấp xỉ bạn hoặc trẻ hơn bạn thì sẽ thoải mái hơn một chút. Bạn có thể nói: “Tôi không tiễn nữa nhé, có thời gian lại qua chơi.”",
        "rows": [],
-       "speaker": "老师"
+       "speaker": "老师",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 125.62,
+         "endSec": 132.9,
+         "label": "当然，如果是跟你年纪差不多或者比你年轻的朋友，就比较随便一些。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 132.9,
+         "endSec": 138.14,
+         "label": "你可以说：“我不送了啊，有时间过来玩儿。”"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-main-p6",
@@ -195,7 +349,15 @@
        "text": "如果我是客人，该说些什么呢？",
        "translation": "Nếu em là khách thì nên nói những gì ạ?",
        "rows": [],
-       "speaker": "学生"
+       "speaker": "学生",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 138.14,
+         "endSec": 141.34,
+         "label": "如果我是客人，该说些什么呢？"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-main-p7",
@@ -203,7 +365,15 @@
        "text": "你说“不用送了”“别客气”都可以。",
        "translation": "Bạn nói “Không cần tiễn đâu” hoặc “Đừng khách sáo” đều được.",
        "rows": [],
-       "speaker": "老师"
+       "speaker": "老师",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 141.34,
+         "endSec": 145.84,
+         "label": "你说“不用送了”“别客气”都可以。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-main-p8",
@@ -211,7 +381,21 @@
        "text": "噢，那我以后就知道怎么做了。谢谢老师。",
        "translation": "À, vậy sau này em biết phải làm thế nào rồi. Cảm ơn thầy/cô.",
        "rows": [],
-       "speaker": "学生"
+       "speaker": "学生",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 145.84,
+         "endSec": 150.0,
+         "label": "噢，那我以后就知道怎么做了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 150.0,
+         "endSec": 151.46,
+         "label": "谢谢老师。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-main-p9",
@@ -219,7 +403,15 @@
        "text": "不用谢。",
        "translation": "Không cần cảm ơn.",
        "rows": [],
-       "speaker": "老师"
+       "speaker": "老师",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-main-text.mp3",
+         "startSec": 151.46,
+         "endSec": 152.68,
+         "label": "不用谢。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -478,21 +670,99 @@
        "type": "paragraph",
        "text": "如果家里来了客人，怎么招待客人呢？招待客人的时候都有什么礼节呢？",
        "translation": "Nếu có khách đến nhà, phải tiếp đãi khách thế nào? Khi tiếp đãi khách có những lễ tiết gì?",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 1.78,
+         "endSec": 6.1,
+         "label": "如果家里来了客人，怎么招待客人呢？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 6.46,
+         "endSec": 10.14,
+         "label": "招待客人的时候都有什么礼节呢？"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-ext1-p2",
        "type": "paragraph",
        "text": "中国人一般首先要请客人喝茶。给客人倒茶的时候，不能把茶杯倒满，倒大半杯就可以了。给客人送茶的时候，一只手端着杯子，一只手扶着杯子底，不能用一只手抓着杯子的口，这样是不想让客人喝的意思。另外还要注意，不要不停地给客人加茶，因为这样做的意思是觉得客人在这儿的时间太长了，应该走了。跟客人聊天儿的时候，也不要总是看表，这也是让客人走的意思。",
        "translation": "Người Trung Quốc thường trước hết phải mời khách uống trà. Khi rót trà cho khách, không được rót đầy cốc, rót hơn nửa cốc là được. Khi đưa trà cho khách, một tay nâng cốc, một tay đỡ đáy cốc; không được dùng một tay nắm miệng cốc, làm vậy có ý không muốn khách uống. Ngoài ra còn phải chú ý, đừng liên tục châm trà cho khách, vì làm như vậy có ý cảm thấy khách đã ở đây quá lâu, nên đi rồi. Khi trò chuyện với khách cũng đừng cứ xem đồng hồ, việc đó cũng mang ý muốn khách ra về.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 11.22,
+         "endSec": 15.06,
+         "label": "中国人一般首先要请客人喝茶。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 15.78,
+         "endSec": 22.64,
+         "label": "给客人倒茶的时候，不能把茶杯倒满，倒大半杯就可以了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 23.26,
+         "endSec": 36.3,
+         "label": "给客人送茶的时候，一只手端着杯子，一只手扶着杯子底，不能用一只手抓着杯子的口，这样是不想让客人喝的意思。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 37.06,
+         "endSec": 48.58,
+         "label": "另外还要注意，不要不停地给客人加茶，因为这样做的意思是觉得客人在这儿的时间太长了，应该走了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 49.38,
+         "endSec": 56.18,
+         "label": "跟客人聊天儿的时候，也不要总是看表，这也是让客人走的意思。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-ext1-p3",
        "type": "paragraph",
        "text": "如果留客人在家里吃饭，少不了要喝酒。给客人倒酒的时候，一定要倒得很满才行，“满杯酒，半杯茶”嘛。而给客人盛饭的时候，就不要盛得太满；如果太满，表示不想让客人吃第二碗。要是有鱼，那么鱼头要对着客人，表示尊敬。还有，主人不能很快吃完，让客人一个人在那儿吃，而要陪着客人，主人应该是最后一个吃完的。",
        "translation": "Nếu giữ khách ở lại nhà ăn cơm thì không thể thiếu việc uống rượu. Khi rót rượu cho khách, nhất định phải rót thật đầy mới được, bởi có câu “rượu đầy chén, trà nửa chén” mà. Còn khi đơm cơm cho khách thì đừng đơm quá đầy; nếu quá đầy, biểu thị không muốn khách ăn bát thứ hai. Nếu có cá thì đầu cá phải hướng về phía khách, biểu thị sự tôn trọng. Ngoài ra, chủ nhà không được ăn xong rất nhanh, để khách ăn một mình ở đó, mà phải ăn cùng khách; chủ nhà nên là người ăn xong cuối cùng.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 57.16,
+         "endSec": 61.7,
+         "label": "如果留客人在家里吃饭，少不了要喝酒。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 61.7,
+         "endSec": 70.18,
+         "label": "给客人倒酒的时候，一定要倒得很满才行，“满杯酒，半杯茶”嘛。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 70.82,
+         "endSec": 80.32,
+         "label": "而给客人盛饭的时候，就不要盛得太满；如果太满，表示不想让客人吃第二碗。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 80.74,
+         "endSec": 86.84,
+         "label": "要是有鱼，那么鱼头要对着客人，表示尊敬。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-1.mp3",
+         "startSec": 87.32,
+         "endSec": 99.82,
+         "label": "还有，主人不能很快吃完，让客人一个人在那儿吃，而要陪着客人，主人应该是最后一个吃完的。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -620,21 +890,81 @@
        "type": "paragraph",
        "text": "朋友见面，总要握手表示友好。但是握手也有一定的学问。在一般情况下，应该等女士、年龄大的人或职位高的人先伸出手，男士、年龄小的或职位低的人才能伸出手。家里客人来的时候，主人应该先伸出手表示欢迎；而客人走的时候，应该等客人先伸出手，否则有想让客人赶快离开的意思。",
        "translation": "Bạn bè gặp nhau thường phải bắt tay để biểu thị sự thân thiện. Tuy nhiên, bắt tay cũng có những phép tắc nhất định. Trong tình huống thông thường, nên đợi phụ nữ, người lớn tuổi hoặc người có chức vụ cao đưa tay ra trước thì nam giới, người ít tuổi hoặc người có chức vụ thấp mới có thể đưa tay ra. Khi khách đến nhà, chủ nhà nên đưa tay ra trước để biểu thị sự chào đón; còn khi khách đi, nên đợi khách đưa tay ra trước, nếu không sẽ có ý muốn khách mau chóng rời đi.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-2.mp3",
+         "startSec": 2.06,
+         "endSec": 6.1,
+         "label": "朋友见面，总要握手表示友好。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-2.mp3",
+         "startSec": 6.5,
+         "endSec": 9.48,
+         "label": "但是握手也有一定的学问。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-2.mp3",
+         "startSec": 9.92,
+         "endSec": 23.42,
+         "label": "在一般情况下，应该等女士、年龄大的人或职位高的人先伸出手，男士、年龄小的或职位低的人才能伸出手。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-2.mp3",
+         "startSec": 24.16,
+         "endSec": 39.98,
+         "label": "家里客人来的时候，主人应该先伸出手表示欢迎；而客人走的时候，应该等客人先伸出手，否则有想让客人赶快离开的意思。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-ext2-p2",
        "type": "paragraph",
        "text": "跟别人握手，应该摘掉手套，不然很不礼貌。男士与女士握手时应该轻轻地握，这样是表示尊敬。一般情况下，如果不是老朋友见面，最好不要用两只手去握对方的一只手。",
        "translation": "Khi bắt tay người khác, nên tháo găng tay ra, nếu không sẽ rất bất lịch sự. Khi nam giới bắt tay phụ nữ nên nắm nhẹ, như vậy là biểu thị sự tôn trọng. Trong tình huống thông thường, nếu không phải bạn cũ gặp nhau thì tốt nhất đừng dùng hai tay nắm một tay của đối phương.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-2.mp3",
+         "startSec": 40.9,
+         "endSec": 46.02,
+         "label": "跟别人握手，应该摘掉手套，不然很不礼貌。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-2.mp3",
+         "startSec": 46.68,
+         "endSec": 53.66,
+         "label": "男士与女士握手时应该轻轻地握，这样是表示尊敬。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-2.mp3",
+         "startSec": 54.08,
+         "endSec": 63.78,
+         "label": "一般情况下，如果不是老朋友见面，最好不要用两只手去握对方的一只手。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l1-ext2-p3",
        "type": "paragraph",
        "text": "跟外国人握手的时候，一定不要用左手。还有，一定不要跟两个人同时握手，西方人认为这是不吉利的。",
        "translation": "Khi bắt tay người nước ngoài, nhất định không dùng tay trái. Ngoài ra, nhất định không bắt tay hai người cùng lúc; người phương Tây cho rằng như vậy là không may mắn.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-2.mp3",
+         "startSec": 64.6,
+         "endSec": 69.4,
+         "label": "跟外国人握手的时候，一定不要用左手。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l01-ext-2.mp3",
+         "startSec": 69.86,
+         "endSec": 78.34,
+         "label": "还有，一定不要跟两个人同时握手，西方人认为这是不吉利的。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -920,7 +1250,27 @@
        "type": "paragraph",
        "text": "一个月前，老周一家从原来的胡同搬到了现在的楼房。本来这是一件值得高兴的事儿，可是老周的妻子却由此生出了很多烦恼。请听录音。",
        "translation": "Một tháng trước, gia đình ông Chu chuyển từ khu ngõ cũ đến nhà nhiều tầng hiện nay. Vốn đây là chuyện đáng vui, nhưng vợ ông Chu lại vì thế mà nảy sinh nhiều phiền não. Mời nghe bài ghi âm.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 0.88,
+         "endSec": 10.16,
+         "label": "一个月前，老周一家从原来的胡同搬到了现在的楼房。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 10.96,
+         "endSec": 20.16,
+         "label": "本来这是一件值得高兴的事儿，可是老周的妻子却由此生出了很多烦恼。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 20.5,
+         "endSec": 22.1,
+         "label": "请听录音。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l2-main-p2",
@@ -928,7 +1278,15 @@
        "text": "搬到这儿一个多月了，总觉得有点儿不习惯，好像少了点儿什么。",
        "translation": "Chuyển đến đây hơn một tháng rồi mà cứ cảm thấy hơi không quen, hình như thiếu thiếu thứ gì đó.",
        "rows": [],
-       "speaker": "女"
+       "speaker": "女",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 23.92,
+         "endSec": 30.44,
+         "label": "搬到这儿一个多月了，总觉得有点儿不习惯，好像少了点儿什么。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l2-main-p3",
@@ -936,7 +1294,33 @@
        "text": "我知道，你爱热闹。以前住四合院的时候，一个院子里住着好几家人，一天不知道见多少次面，对别人家的事比对自己家的事还清楚呢。下了班，大家聊聊天儿，说说自己遇到的新鲜事，觉得大家在一起很轻松。现在住楼房呢，虽然邻居也不比以前少，咱们这个单元里就有二十来户，可是每家的门都关着，别说聊天儿了，就连邻居的面也很少见，所以你就觉得不习惯了，对不对？",
        "translation": "Anh biết, em thích náo nhiệt. Trước kia khi ở tứ hợp viện, trong một sân có đến mấy gia đình cùng ở, một ngày không biết gặp mặt bao nhiêu lần, chuyện nhà người khác còn rõ hơn chuyện nhà mình nữa. Tan làm, mọi người trò chuyện, kể những chuyện mới mẻ mình gặp được, cảm thấy ở cùng nhau rất thoải mái. Còn bây giờ ở nhà nhiều tầng, tuy hàng xóm cũng không ít hơn trước, riêng đơn nguyên của chúng ta đã có khoảng hai mươi hộ, nhưng cửa nhà nào cũng đóng. Đừng nói đến trò chuyện, ngay cả mặt hàng xóm cũng hiếm khi thấy, vì vậy em mới cảm thấy không quen, đúng không?",
        "rows": [],
-       "speaker": "男"
+       "speaker": "男",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 31.48,
+         "endSec": 33.22,
+         "label": "我知道，你爱热闹。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 33.86,
+         "endSec": 46.14,
+         "label": "以前住四合院的时候，一个院子里住着好几家人，一天不知道见多少次面，对别人家的事比对自己家的事还清楚呢。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 46.9,
+         "endSec": 54.68,
+         "label": "下了班，大家聊聊天儿，说说自己遇到的新鲜事，觉得大家在一起很轻松。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 56.18,
+         "endSec": 76.24,
+         "label": "现在住楼房呢，虽然邻居也不比以前少，咱们这个单元里就有二十来户，可是每家的门都关着，别说聊天儿了，就连邻居的面也很少见，所以你就觉得不习惯了，对不对？"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l2-main-p4",
@@ -944,7 +1328,57 @@
        "text": "还是你了解我。从前住四合院的时候，总想着什么时候能住上楼房，面积可以大一点儿。现在住上楼房了，又觉得以前住平房的日子挺好的。那时候跟邻居关系多好啊！谁家有点儿事，不用张嘴，大家就过来帮忙。“远亲不如近邻”嘛。以前张大爷、李大妈他们可没少帮咱们看孩子、买菜什么的。以后恐怕没有这么好的邻居啦！",
        "translation": "Vẫn là anh hiểu em. Trước kia ở tứ hợp viện, cứ nghĩ bao giờ mới có thể được ở nhà nhiều tầng, diện tích có thể lớn hơn một chút. Bây giờ được ở nhà nhiều tầng rồi, lại thấy những ngày trước kia ở nhà một tầng cũng khá tốt. Khi đó quan hệ với hàng xóm tốt biết bao! Nhà nào có chút việc, không cần mở lời nhờ, mọi người đã sang giúp. “Họ hàng xa không bằng láng giềng gần” mà. Trước kia bác Trương, bác Lý đã giúp chúng ta trông con, mua thức ăn này nọ không ít lần. Sau này e rằng không còn hàng xóm tốt như vậy nữa!",
        "rows": [],
-       "speaker": "女"
+       "speaker": "女",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 76.94,
+         "endSec": 78.68,
+         "label": "还是你了解我。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 78.68,
+         "endSec": 87.2,
+         "label": "从前住四合院的时候，总想着什么时候能住上楼房，面积可以大一点儿。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 87.2,
+         "endSec": 92.58,
+         "label": "现在住上楼房了，又觉得以前住平房的日子挺好的。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 93.4,
+         "endSec": 96.6,
+         "label": "那时候跟邻居关系多好啊！"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 97.04,
+         "endSec": 101.48,
+         "label": "谁家有点儿事，不用张嘴，大家就过来帮忙。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 101.84,
+         "endSec": 103.84,
+         "label": "“远亲不如近邻”嘛。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 104.68,
+         "endSec": 110.98,
+         "label": "以前张大爷、李大妈他们可没少帮咱们看孩子、买菜什么的。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 111.46,
+         "endSec": 114.7,
+         "label": "以后恐怕没有这么好的邻居啦！"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l2-main-p5",
@@ -952,7 +1386,33 @@
        "text": "以前的邻居确实不错。不过我有时候想，可能那种关系也太亲密了，都没有一点儿隐私。住楼房也没什么不好。我觉得最好的邻居不是那种总是来关心帮助你的人，而是那种平时不过问你的事，你需要帮助的时候才热心帮助你的人。",
        "translation": "Hàng xóm trước kia quả thực tốt. Có điều đôi khi anh nghĩ, có lẽ quan hệ kiểu đó cũng quá thân thiết, đến một chút riêng tư cũng không có. Ở nhà nhiều tầng cũng chẳng có gì không tốt. Anh thấy hàng xóm tốt nhất không phải kiểu người lúc nào cũng đến quan tâm, giúp đỡ em, mà là kiểu người bình thường không hỏi han chuyện của em, đến khi em cần giúp đỡ mới nhiệt tình giúp em.",
        "rows": [],
-       "speaker": "男"
+       "speaker": "男",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 115.6,
+         "endSec": 118.12,
+         "label": "以前的邻居确实不错。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 118.6,
+         "endSec": 126.76,
+         "label": "不过我有时候想，可能那种关系也太亲密了，都没有一点儿隐私。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 127.58,
+         "endSec": 129.84,
+         "label": "住楼房也没什么不好。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-main-text.mp3",
+         "startSec": 130.4,
+         "endSec": 142.48,
+         "label": "我觉得最好的邻居不是那种总是来关心帮助你的人，而是那种平时不过问你的事，你需要帮助的时候才热心帮助你的人。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -1192,21 +1652,99 @@
        "type": "paragraph",
        "text": "我对门儿的这家邻居姓李，一家三口。丈夫做什么工作不太清楚，每天都是开着一辆红色的小汽车，很早就出门，晚上总是11点以后才回家，很神秘的样子。妻子是大夫，经过她家门口总是有一种气味，就像医院里经常闻到的那种。儿子小名叫涛涛，大概有八九岁的样子，每次见到人都很有礼貌地叫声“叔叔好”“阿姨好”，很招人喜爱。",
        "translation": "Nhà hàng xóm đối diện nhà tôi họ Lý, có ba người. Người chồng làm công việc gì thì không rõ lắm; mỗi ngày đều lái một chiếc ô tô nhỏ màu đỏ, ra khỏi nhà rất sớm, buổi tối luôn sau 11 giờ mới về nhà, trông rất bí ẩn. Người vợ là bác sĩ, mỗi khi đi qua cửa nhà cô ấy luôn có một mùi giống loại mùi thường ngửi thấy trong bệnh viện. Con trai có tên ở nhà là Đào Đào, trông khoảng tám, chín tuổi; mỗi lần gặp người khác đều lễ phép chào “Cháu chào chú”, “Cháu chào cô”, rất được mọi người yêu mến.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 2.26,
+         "endSec": 7.54,
+         "label": "我对门儿的这家邻居姓李，一家三口。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 7.84,
+         "endSec": 22.24,
+         "label": "丈夫做什么工作不太清楚，每天都是开着一辆红色的小汽车，很早就出门，晚上总是11点以后才回家，很神秘的样子。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 22.82,
+         "endSec": 31.32,
+         "label": "妻子是大夫，经过她家门口总是有一种气味，就像医院里经常闻到的那种。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 32.06,
+         "endSec": 44.44,
+         "label": "儿子小名叫涛涛，大概有八九岁的样子，每次见到人都很有礼貌地叫声“叔叔好”“阿姨好”，很招人喜爱。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l2-ext1-p2",
        "type": "paragraph",
        "text": "楼下那家住着母女二人。母亲姓齐，离婚后自己带着女儿生活。女儿在上幼儿园，每天都打扮得漂漂亮亮的，蹦蹦跳跳，无忧无虑、天真无邪的样子。而母亲脸色不好，一看就知道是因为营养不好，身上穿的也总是那两件旧衣服。",
        "translation": "Nhà tầng dưới có hai mẹ con sinh sống. Người mẹ họ Tề, sau khi ly hôn tự nuôi con gái. Con gái đang học mẫu giáo, mỗi ngày đều ăn mặc rất xinh xắn, nhảy nhót tung tăng, trông vô tư, ngây thơ trong sáng. Còn người mẹ sắc mặt không tốt, nhìn một cái là biết do dinh dưỡng không tốt, trên người cũng luôn mặc hai bộ quần áo cũ ấy.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 45.96,
+         "endSec": 48.9,
+         "label": "楼下那家住着母女二人。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 48.9,
+         "endSec": 54.1,
+         "label": "母亲姓齐，离婚后自己带着女儿生活。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 54.94,
+         "endSec": 64.46,
+         "label": "女儿在上幼儿园，每天都打扮得漂漂亮亮的，蹦蹦跳跳，无忧无虑、天真无邪的样子。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 65.22,
+         "endSec": 75.54,
+         "label": "而母亲脸色不好，一看就知道是因为营养不好，身上穿的也总是那两件旧衣服。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l2-ext1-p3",
        "type": "paragraph",
        "text": "楼上住的是一位老人，姓季。据说是很有名的大学教授。以前有一套很大的房子，但自从老伴儿死了以后，老教授说什么也不住在那套房子里了，就换到了现在这套小了很多的房子里。老教授很少下楼，除了有一个小保姆每天定时给他做做家务以外，差不多听不到楼上有什么声音。",
        "translation": "Tầng trên có một cụ già họ Quý. Nghe nói ông là giáo sư đại học rất nổi tiếng. Trước kia ông có một căn nhà rất lớn, nhưng kể từ khi bạn đời mất, ông nhất quyết không ở căn nhà ấy nữa, liền chuyển đến căn nhà hiện tại nhỏ hơn rất nhiều. Vị giáo sư già rất ít xuống lầu; ngoài một cô giúp việc trẻ mỗi ngày đến đúng giờ làm việc nhà cho ông ra, hầu như không nghe thấy âm thanh gì từ tầng trên.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 76.94,
+         "endSec": 80.68,
+         "label": "楼上住的是一位老人，姓季。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 81.06,
+         "endSec": 84.32,
+         "label": "据说是很有名的大学教授。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 85.04,
+         "endSec": 98.76,
+         "label": "以前有一套很大的房子，但自从老伴儿死了以后，老教授说什么也不住在那套房子里了，就换到了现在这套小了很多的房子里。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-1.mp3",
+         "startSec": 99.7,
+         "endSec": 111.06,
+         "label": "老教授很少下楼，除了有一个小保姆每天定时给他做做家务以外，差不多听不到楼上有什么声音。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -1291,7 +1829,27 @@
        "type": "paragraph",
        "text": "我的家在农村，那儿风景美极了。我们家后边不远就是一座山，山上种着很多树，整个山都是绿色的。我们家的东边有一条小河，河的对面是另外一个村子，那个村子里有一所小学，我小时候就在那儿上学。",
        "translation": "Nhà tôi ở nông thôn, phong cảnh ở đó đẹp vô cùng. Cách nhà tôi không xa về phía sau là một ngọn núi, trên núi trồng rất nhiều cây, cả ngọn núi đều xanh. Phía đông nhà tôi có một con sông nhỏ, bên kia sông là một làng khác, trong làng đó có một trường tiểu học, hồi nhỏ tôi học ngay ở đó.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 6.58,
+         "endSec": 11.16,
+         "label": "我的家在农村，那儿风景美极了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 11.94,
+         "endSec": 21.18,
+         "label": "我们家后边不远就是一座山，山上种着很多树，整个山都是绿色的。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 22.48,
+         "endSec": 37.48,
+         "label": "我们家的东边有一条小河，河的对面是另外一个村子，那个村子里有一所小学，我小时候就在那儿上学。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l2-ext2-d2-sub",
@@ -1304,7 +1862,45 @@
        "type": "paragraph",
        "text": "我是来北京打工的。租了一间不到十平米的房子，租金还算便宜，因为周围的环境不好。房子在一个饭馆的后边，而且跟饭馆的厨房挨着，那边做饭的声音，我听得清清楚楚。一直到晚上十二点以后才能稍微安静一点儿，我也就只能每天十二点以后休息。白天也不敢多睡，七点多我就得去上班啊。再说，饭馆前边就是马路，白天汽车的声音吵得我根本不能睡觉。",
        "translation": "Tôi đến Bắc Kinh làm thuê. Tôi thuê một căn phòng chưa đến mười mét vuông, tiền thuê cũng tương đối rẻ, vì môi trường xung quanh không tốt. Căn phòng ở phía sau một nhà hàng, hơn nữa sát ngay bếp nhà hàng; tiếng nấu ăn bên đó tôi nghe rõ mồn một. Mãi đến sau 12 giờ đêm mới có thể yên tĩnh hơn một chút, tôi cũng chỉ có thể nghỉ ngơi sau 12 giờ mỗi ngày. Ban ngày cũng không dám ngủ nhiều, hơn 7 giờ tôi đã phải đi làm rồi. Vả lại phía trước nhà hàng chính là đường lớn, tiếng xe ban ngày ồn đến mức tôi hoàn toàn không thể ngủ được.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 53.52,
+         "endSec": 55.58,
+         "label": "我是来北京打工的。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 55.7,
+         "endSec": 65.26,
+         "label": "租了一间不到十平米的房子，租金还算便宜，因为周围的环境不好。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 65.64,
+         "endSec": 76.54,
+         "label": "房子在一个饭馆的后边，而且跟饭馆的厨房挨着，那边做饭的声音，我听得清清楚楚。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 77.6,
+         "endSec": 87.14,
+         "label": "一直到晚上十二点以后才能稍微安静一点儿，我也就只能每天十二点以后休息。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 88.14,
+         "endSec": 94.06,
+         "label": "白天也不敢多睡，七点多我就得去上班啊。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 94.76,
+         "endSec": 102.74,
+         "label": "再说，饭馆前边就是马路，白天汽车的声音吵得我根本不能睡觉。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l2-ext2-d3-sub",
@@ -1317,7 +1913,51 @@
        "type": "paragraph",
        "text": "我姓钱，在这个四合院里住了二十多年了。我住的是北边的三个房间。我跟妻子还有儿子住在一起。东边房里原来住的是老王一家，两年前，老王到国外跟大儿子一起生活了，现在房子是王家的二儿子住着。西边的房子是老刘的，前几年，老刘在别的地方买了楼房，这儿的房子就出租了，现在是小李一家住着。南边的房子是老马家，也是三个房间。一年多以前，房子后边新修了一条马路，他们就把靠东边的两个房间改成了一个小商店，老两口挤在西边的一间房子里。",
        "translation": "Tôi họ Tiền, đã sống trong tứ hợp viện này hơn hai mươi năm rồi. Tôi ở ba căn phòng phía bắc, sống cùng vợ và con trai. Trong các phòng phía đông vốn là gia đình ông Vương; hai năm trước ông Vương ra nước ngoài sống cùng con trai cả rồi, bây giờ con trai thứ hai nhà họ Vương đang ở. Nhà phía tây là của ông Lưu; mấy năm trước ông Lưu mua nhà lầu ở nơi khác, căn nhà ở đây liền cho thuê, hiện là gia đình Tiểu Lý đang ở. Nhà phía nam là của ông Mã, cũng có ba phòng. Hơn một năm trước, phía sau nhà mới xây một con đường, họ liền cải tạo hai phòng sát phía đông thành một cửa hàng nhỏ, hai vợ chồng già chen chúc trong một căn phòng phía tây.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 119.16,
+         "endSec": 124.6,
+         "label": "我姓钱，在这个四合院里住了二十多年了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 124.86,
+         "endSec": 128.28,
+         "label": "我住的是北边的三个房间。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 129.08,
+         "endSec": 132.52,
+         "label": "我跟妻子还有儿子住在一起。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 133.66,
+         "endSec": 149.22,
+         "label": "东边房里原来住的是老王一家，两年前，老王到国外跟大儿子一起生活了，现在房子是王家的二儿子住着。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 150.08,
+         "endSec": 164.32,
+         "label": "西边的房子是老刘的，前几年，老刘在别的地方买了楼房，这儿的房子就出租了，现在是小李一家住着。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 165.16,
+         "endSec": 171.04,
+         "label": "南边的房子是老马家，也是三个房间。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l02-ext-2.mp3",
+         "startSec": 171.86,
+         "endSec": 188.9,
+         "label": "一年多以前，房子后边新修了一条马路，他们就把靠东边的两个房间改成了一个小商店，老两口挤在西边的一间房子里。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -1767,7 +2407,27 @@
        "type": "paragraph",
        "text": "你来中国多长时间了？在这段时间里有没有发现中国跟你们国家有什么不同？你听，乔治就发现了很多不同的地方。",
        "translation": "Bạn đã đến Trung Quốc bao lâu rồi? Trong khoảng thời gian này, bạn có phát hiện Trung Quốc và nước bạn có điểm gì khác nhau không? Hãy nghe xem, George đã phát hiện rất nhiều điểm khác nhau.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 3.38,
+         "endSec": 6.16,
+         "label": "你来中国多长时间了？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 6.64,
+         "endSec": 13.02,
+         "label": "在这段时间里有没有发现中国跟你们国家有什么不同？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 13.7,
+         "endSec": 18.84,
+         "label": "你听，乔治就发现了很多不同的地方。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p2",
@@ -1775,7 +2435,15 @@
        "text": "小李，我来中国这么长时间了，发现中国跟我们英国有很多地方不同。",
        "translation": "Tiểu Lý, tôi đã đến Trung Quốc lâu như vậy rồi, nhận thấy Trung Quốc và nước Anh của chúng tôi có rất nhiều điểm khác nhau.",
        "rows": [],
-       "speaker": "乔治"
+       "speaker": "乔治",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 19.88,
+         "endSec": 28.16,
+         "label": "小李，我来中国这么长时间了，发现中国跟我们英国有很多地方不同。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p3",
@@ -1783,7 +2451,15 @@
        "text": "你说说看。",
        "translation": "Bạn thử nói xem.",
        "rows": [],
-       "speaker": "小李"
+       "speaker": "小李",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 29.12,
+         "endSec": 30.5,
+         "label": "你说说看。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p4",
@@ -1791,7 +2467,15 @@
        "text": "就说名字吧，你们的名字是姓在前，名在后，跟我们国家正相反。",
        "translation": "Nói về tên đi. Họ tên của các bạn là họ ở trước, tên ở sau, hoàn toàn ngược với nước chúng tôi.",
        "rows": [],
-       "speaker": "乔治"
+       "speaker": "乔治",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 31.21,
+         "endSec": 39.98,
+         "label": "就说名字吧，你们的名字是姓在前，名在后，跟我们国家正相反。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p5",
@@ -1799,7 +2483,27 @@
        "text": "对。中国人总是按从大到小的顺序说。比如日期，我们是先说年，然后是月、日；介绍自己的时候，常常先说自己是哪个单位或哪个学校的，然后再说自己的名字；还有，写通信地址的时候，顺序也是先写国家、城市、区、街道、房号，最后才是名字。",
        "translation": "Đúng. Người Trung Quốc luôn nói theo thứ tự từ lớn đến nhỏ. Ví dụ ngày tháng, chúng tôi nói năm trước, sau đó là tháng, ngày; khi tự giới thiệu, thường nói trước mình thuộc đơn vị nào hoặc trường nào, sau đó mới nói tên mình; còn khi viết địa chỉ liên lạc, thứ tự cũng là viết quốc gia, thành phố, quận, đường phố, số nhà trước, cuối cùng mới là tên.",
        "rows": [],
-       "speaker": "小李"
+       "speaker": "小李",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 41.24,
+         "endSec": 41.92,
+         "label": "对。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 41.92,
+         "endSec": 46.34,
+         "label": "中国人总是按从大到小的顺序说。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 46.85,
+         "endSec": 79.0,
+         "label": "比如日期，我们是先说年，然后是月、日；介绍自己的时候，常常先说自己是哪个单位或哪个学校的，然后再说自己的名字；还有，写通信地址的时候，顺序也是先写国家、城市、区、街道、房号，最后才是名字。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p6",
@@ -1807,7 +2511,21 @@
        "text": "对，这跟我们国家也不一样。不过送信的时候，我觉得还是中国人通信地址的写法更方便。",
        "translation": "Đúng, điều này cũng không giống nước chúng tôi. Tuy nhiên khi đưa thư, tôi thấy vẫn là cách viết địa chỉ của người Trung Quốc thuận tiện hơn.",
        "rows": [],
-       "speaker": "乔治"
+       "speaker": "乔治",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 80.14,
+         "endSec": 83.06,
+         "label": "对，这跟我们国家也不一样。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 83.48,
+         "endSec": 90.34,
+         "label": "不过送信的时候，我觉得还是中国人通信地址的写法更方便。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p7",
@@ -1815,7 +2533,15 @@
        "text": "对，我也是这么认为的。",
        "translation": "Đúng, tôi cũng nghĩ như vậy.",
        "rows": [],
-       "speaker": "小李"
+       "speaker": "小李",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 91.5,
+         "endSec": 94.2,
+         "label": "对，我也是这么认为的。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p8",
@@ -1823,7 +2549,27 @@
        "text": "还有，中国人的年龄我觉得很难猜。有一次，看到一个中国人，我觉得他也就是三十多岁，可是他说他的儿子都已经结婚了。这样的话，他应该是五十岁左右。",
        "translation": "Còn nữa, tôi thấy tuổi của người Trung Quốc rất khó đoán. Có lần nhìn thấy một người Trung Quốc, tôi nghĩ ông ấy cũng chỉ hơn ba mươi tuổi thôi, nhưng ông ấy nói con trai mình đã kết hôn rồi cơ. Nếu vậy thì ông ấy hẳn khoảng năm mươi tuổi.",
        "rows": [],
-       "speaker": "乔治"
+       "speaker": "乔治",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 95.88,
+         "endSec": 99.52,
+         "label": "还有，中国人的年龄我觉得很难猜。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 100.36,
+         "endSec": 110.04,
+         "label": "有一次，看到一个中国人，我觉得他也就是三十多岁，可是他说他的儿子都已经结婚了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 110.52,
+         "endSec": 114.08,
+         "label": "这样的话，他应该是五十岁左右。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p9",
@@ -1831,7 +2577,33 @@
        "text": "你知道吗？中国人也觉得外国人的年龄很难猜呢。常常是外国人把中国人的年龄猜小了，而中国人呢，常常把外国人的年龄猜大了。我想这可能跟胡子有关系。",
        "translation": "Bạn biết không? Người Trung Quốc cũng thấy tuổi của người nước ngoài rất khó đoán đấy. Thường thì người nước ngoài đoán tuổi người Trung Quốc thấp hơn thực tế, còn người Trung Quốc thì thường đoán tuổi người nước ngoài cao hơn thực tế. Tôi nghĩ điều này có thể liên quan đến râu.",
        "rows": [],
-       "speaker": "小李"
+       "speaker": "小李",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 115.0,
+         "endSec": 116.32,
+         "label": "你知道吗？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 116.58,
+         "endSec": 121.26,
+         "label": "中国人也觉得外国人的年龄很难猜呢。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 121.74,
+         "endSec": 132.68,
+         "label": "常常是外国人把中国人的年龄猜小了，而中国人呢，常常把外国人的年龄猜大了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 133.18,
+         "endSec": 137.24,
+         "label": "我想这可能跟胡子有关系。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p10",
@@ -1839,7 +2611,15 @@
        "text": "这有什么关系呢？",
        "translation": "Điều này có liên quan gì chứ?",
        "rows": [],
-       "speaker": "乔治"
+       "speaker": "乔治",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 137.88,
+         "endSec": 139.7,
+         "label": "这有什么关系呢？"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p11",
@@ -1847,7 +2627,21 @@
        "text": "除了老人，一般的中国男人很少留胡子；西方人呢，年轻人留胡子的不少。这样一来，外国人就会觉得中国人比他们的实际年龄小，中国人觉得外国人要比他们的实际年龄大。",
        "translation": "Ngoài người già ra, đàn ông Trung Quốc bình thường rất ít để râu; còn người phương Tây thì không ít người trẻ để râu. Như vậy, người nước ngoài sẽ thấy người Trung Quốc trẻ hơn tuổi thực của họ, còn người Trung Quốc thấy người nước ngoài lớn tuổi hơn tuổi thực của họ.",
        "rows": [],
-       "speaker": "小李"
+       "speaker": "小李",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 139.86,
+         "endSec": 150.52,
+         "label": "除了老人，一般的中国男人很少留胡子；西方人呢，年轻人留胡子的不少。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 151.32,
+         "endSec": 164.2,
+         "label": "这样一来，外国人就会觉得中国人比他们的实际年龄小，中国人觉得外国人要比他们的实际年龄大。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-main-p12",
@@ -1855,7 +2649,15 @@
        "text": "这样说来，可能也有这方面的原因。",
        "translation": "Nói như vậy thì có lẽ cũng có nguyên nhân về phương diện này.",
        "rows": [],
-       "speaker": "乔治"
+       "speaker": "乔治",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-main-text.mp3",
+         "startSec": 164.92,
+         "endSec": 168.36,
+         "label": "这样说来，可能也有这方面的原因。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -2068,21 +2870,63 @@
        "type": "paragraph",
        "text": "不知道你注意到没有，请客人吃饭的时候，对座位的安排，中国和西方有很大不同。",
        "translation": "Không biết bạn đã chú ý chưa, khi mời khách ăn cơm, về việc sắp xếp chỗ ngồi, Trung Quốc và phương Tây có sự khác biệt rất lớn.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-1.mp3",
+         "startSec": 3.12,
+         "endSec": 12.32,
+         "label": "不知道你注意到没有，请客人吃饭的时候，对座位的安排，中国和西方有很大不同。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-ext1-p2",
        "type": "paragraph",
        "text": "中国人习惯用圆桌，请朋友来家里吃饭的时候，男女主人一般坐在一起。最重要的位置是正门对面的座位，当然给最重要的客人坐，重要的女客人坐在她丈夫的右边。而在西方国家一般用长方桌子，男主人和女主人分别坐在桌子的两端。最重要的位置是男主人右边的座位和女主人右边的座位，最重要的男客人坐在女主人右边的座位，最重要的女客人坐在男主人的右边。",
        "translation": "Người Trung Quốc quen dùng bàn tròn; khi mời bạn đến nhà ăn cơm, nam và nữ chủ nhà thường ngồi cùng nhau. Vị trí quan trọng nhất là chỗ đối diện cửa chính, đương nhiên dành cho vị khách quan trọng nhất ngồi; nữ khách quan trọng ngồi bên phải chồng mình. Còn ở các nước phương Tây, thường dùng bàn chữ nhật, nam chủ nhà và nữ chủ nhà lần lượt ngồi ở hai đầu bàn. Vị trí quan trọng nhất là chỗ bên phải nam chủ nhà và chỗ bên phải nữ chủ nhà; nam khách quan trọng nhất ngồi ở chỗ bên phải nữ chủ nhà, nữ khách quan trọng nhất ngồi bên phải nam chủ nhà.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-1.mp3",
+         "startSec": 13.64,
+         "endSec": 22.2,
+         "label": "中国人习惯用圆桌，请朋友来家里吃饭的时候，男女主人一般坐在一起。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-1.mp3",
+         "startSec": 22.96,
+         "endSec": 35.28,
+         "label": "最重要的位置是正门对面的座位，当然给最重要的客人坐，重要的女客人坐在她丈夫的右边。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-1.mp3",
+         "startSec": 36.12,
+         "endSec": 45.58,
+         "label": "而在西方国家一般用长方桌子，男主人和女主人分别坐在桌子的两端。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-1.mp3",
+         "startSec": 46.4,
+         "endSec": 63.14,
+         "label": "最重要的位置是男主人右边的座位和女主人右边的座位，最重要的男客人坐在女主人右边的座位，最重要的女客人坐在男主人的右边。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-ext1-p3",
        "type": "paragraph",
        "text": "总之，中国夫妇一般坐在一起，西方国家却是把夫妇分开；西方国家尽量不让两名男子或两名女子坐在一起，中国人却尽量让男的坐在一起，女的坐在一起。",
        "translation": "Tóm lại, vợ chồng người Trung Quốc thường ngồi cùng nhau, các nước phương Tây lại tách vợ chồng ra; các nước phương Tây cố gắng không để hai người nam hoặc hai người nữ ngồi cùng nhau, còn người Trung Quốc lại cố gắng để nam ngồi cùng nhau, nữ ngồi cùng nhau.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-1.mp3",
+         "startSec": 63.9,
+         "endSec": 84.9,
+         "label": "总之，中国夫妇一般坐在一起，西方国家却是把夫妇分开；西方国家尽量不让两名男子或两名女子坐在一起，中国人却尽量让男的坐在一起，女的坐在一起。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -2203,21 +3047,63 @@
        "type": "paragraph",
        "text": "人们在谈话的时候，常常会有各种各样的身体动作，如脸上的表情、眼睛的动作、肩膀的动作、胳膊及手的动作，等等，尤其是手的动作最多，而且也最生动。如果你仔细观察一下中国人谈话时手的动作，也许会发现和你们的有很多不同。",
        "translation": "Khi trò chuyện, người ta thường có đủ loại động tác cơ thể, như biểu cảm trên mặt, động tác của mắt, vai, cánh tay và bàn tay, vân vân; đặc biệt động tác của tay là nhiều nhất và cũng sinh động nhất. Nếu bạn quan sát kỹ động tác tay của người Trung Quốc khi trò chuyện, có lẽ sẽ phát hiện có rất nhiều điểm khác với động tác của các bạn.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-2.mp3",
+         "startSec": 2.8,
+         "endSec": 23.98,
+         "label": "人们在谈话的时候，常常会有各种各样的身体动作，如脸上的表情、眼睛的动作、肩膀的动作、胳膊及手的动作，等等，尤其是手的动作最多，而且也最生动。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-2.mp3",
+         "startSec": 24.76,
+         "endSec": 35.08,
+         "label": "如果你仔细观察一下中国人谈话时手的动作，也许会发现和你们的有很多不同。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-ext2-p2",
        "type": "paragraph",
        "text": "首先，中国人表示数字从0到10的方法，特别是6到10的方法，也许有些特别，中国人完全可以用一只手表示出来。如中国人一般伸出拇指和小指，表示“6”；把拇指、食指和中指捏在一起，表示“7”；“8”的表示方法是伸出拇指和食指，好像汉字“八”的写法；“9”是把食指钩起来；“10”，或者是握紧拳头，或者是伸开五个手指，然后翻动一次手掌。",
        "translation": "Trước hết, cách người Trung Quốc biểu thị các số từ 0 đến 10, đặc biệt từ 6 đến 10, có lẽ hơi đặc biệt: người Trung Quốc hoàn toàn có thể dùng một tay biểu thị. Chẳng hạn, họ thường duỗi ngón cái và ngón út để biểu thị “6”; chụm ngón cái, ngón trỏ và ngón giữa để biểu thị “7”; cách biểu thị “8” là duỗi ngón cái và ngón trỏ, giống cách viết chữ Hán “八”; “9” là móc ngón trỏ lại; “10” thì hoặc nắm chặt bàn tay, hoặc xòe năm ngón rồi lật lòng bàn tay một lần.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-2.mp3",
+         "startSec": 36.68,
+         "endSec": 51.46,
+         "label": "首先，中国人表示数字从0到10的方法，特别是6到10的方法，也许有些特别，中国人完全可以用一只手表示出来。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-2.mp3",
+         "startSec": 51.46,
+         "endSec": 87.9,
+         "label": "如中国人一般伸出拇指和小指，表示“6”；把拇指、食指和中指捏在一起，表示“7”；“8”的表示方法是伸出拇指和食指，好像汉字“八”的写法；“9”是把食指钩起来；“10”，或者是握紧拳头，或者是伸开五个手指，然后翻动一次手掌。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l3-ext2-p3",
        "type": "paragraph",
        "text": "再比如，中国人招呼别人过来的时候，是手掌向下朝自己的方向挥动；表示自己的时候是用食指指着自己的鼻子；提醒别人注意看的时候，是先指指自己的眼睛，然后指指要注意的东西；别人给自己倒茶倒酒的时候呢，中国人习惯地用手掌侧放在杯子的一侧，有时还用食指和中指在桌子上轻轻地敲几下，表示感谢，等等。所有这些，是不是和你们国家有所不同呢？",
        "translation": "Lại ví dụ, khi người Trung Quốc gọi người khác lại đây thì để lòng bàn tay hướng xuống và vẫy về phía mình; khi biểu thị bản thân thì dùng ngón trỏ chỉ vào mũi mình; khi nhắc người khác chú ý nhìn thì trước tiên chỉ vào mắt mình, sau đó chỉ vào thứ cần chú ý; còn khi người khác rót trà, rót rượu cho mình, người Trung Quốc quen đặt nghiêng bàn tay ở một bên cốc, đôi khi còn dùng ngón trỏ và ngón giữa gõ nhẹ vài cái trên bàn để biểu thị sự cảm ơn, vân vân. Tất cả những điều này có phải hơi khác với nước các bạn không?",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-2.mp3",
+         "startSec": 88.96,
+         "endSec": 134.92,
+         "label": "再比如，中国人招呼别人过来的时候，是手掌向下朝自己的方向挥动；表示自己的时候是用食指指着自己的鼻子；提醒别人注意看的时候，是先指指自己的眼睛，然后指指要注意的东西；别人给自己倒茶倒酒的时候呢，中国人习惯地用手掌侧放在杯子的一侧，有时还用食指和中指在桌子上轻轻地敲几下，表示感谢，等等。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l03-ext-2.mp3",
+         "startSec": 135.76,
+         "endSec": 141.14,
+         "label": "所有这些，是不是和你们国家有所不同呢？"
+        }
+       ]
       }
      ],
      "audio": {
@@ -2440,7 +3326,21 @@
        "type": "paragraph",
        "text": "好朋友要结婚了，送什么东西做礼物呢？请听下面的对话。",
        "translation": "Bạn thân sắp kết hôn rồi, nên tặng thứ gì làm quà đây? Mời nghe đoạn hội thoại sau.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 3.18,
+         "endSec": 9.0,
+         "label": "好朋友要结婚了，送什么东西做礼物呢？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 9.44,
+         "endSec": 11.82,
+         "label": "请听下面的对话。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p2",
@@ -2448,7 +3348,21 @@
        "text": "哎，今天小刘告诉我，他和玉兰10月1号结婚，请咱们全家去喝喜酒呢。咱们总不能空手去吧？",
        "translation": "Này, hôm nay Tiểu Lưu nói với em rằng cậu ấy và Ngọc Lan kết hôn vào ngày 1 tháng 10, mời cả nhà chúng ta đi dự tiệc cưới đấy. Chúng ta đâu thể đi tay không được nhỉ?",
        "rows": [],
-       "speaker": "女"
+       "speaker": "女",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 13.56,
+         "endSec": 22.14,
+         "label": "哎，今天小刘告诉我，他和玉兰10月1号结婚，请咱们全家去喝喜酒呢。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 22.8,
+         "endSec": 25.28,
+         "label": "咱们总不能空手去吧？"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p3",
@@ -2456,7 +3370,15 @@
        "text": "那当然了。",
        "translation": "Đương nhiên rồi.",
        "rows": [],
-       "speaker": "男"
+       "speaker": "男",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 25.38,
+         "endSec": 26.7,
+         "label": "那当然了。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p4",
@@ -2464,7 +3386,15 @@
        "text": "可是我觉得给别人买个合适的礼物很难，不知道别人喜欢什么。",
        "translation": "Nhưng em thấy mua một món quà phù hợp cho người khác rất khó, không biết người ta thích gì.",
        "rows": [],
-       "speaker": "女"
+       "speaker": "女",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 27.6,
+         "endSec": 34.14,
+         "label": "可是我觉得给别人买个合适的礼物很难，不知道别人喜欢什么。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p5",
@@ -2472,7 +3402,33 @@
        "text": "要我说啊，什么都不用买，送他们点儿钱就行。用一个红包装起来，不是挺好看的吗？拿到钱，人家想买什么就买什么，多合适啊！你买的礼物，说不定人家还不喜欢呢。",
        "translation": "Theo anh thì chẳng cần mua gì cả, tặng họ chút tiền là được. Đựng vào một bao lì xì, chẳng phải khá đẹp sao? Nhận được tiền, người ta muốn mua gì thì mua, phù hợp biết bao! Quà em mua, biết đâu người ta còn không thích nữa cơ.",
        "rows": [],
-       "speaker": "男"
+       "speaker": "男",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 34.52,
+         "endSec": 39.52,
+         "label": "要我说啊，什么都不用买，送他们点儿钱就行。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 39.52,
+         "endSec": 43.46,
+         "label": "用一个红包装起来，不是挺好看的吗？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 43.82,
+         "endSec": 48.96,
+         "label": "拿到钱，人家想买什么就买什么，多合适啊！"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 49.42,
+         "endSec": 52.88,
+         "label": "你买的礼物，说不定人家还不喜欢呢。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p6",
@@ -2480,7 +3436,21 @@
        "text": "话是这么说，可是送钱没有什么纪念意义吧？应该送一个既有用又有纪念意义的礼物。",
        "translation": "Nói thì là nói vậy, nhưng tặng tiền chẳng có ý nghĩa kỷ niệm gì nhỉ? Nên tặng một món quà vừa hữu dụng vừa có ý nghĩa kỷ niệm.",
        "rows": [],
-       "speaker": "女"
+       "speaker": "女",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 52.88,
+         "endSec": 58.68,
+         "label": "话是这么说，可是送钱没有什么纪念意义吧？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 59.0,
+         "endSec": 63.38,
+         "label": "应该送一个既有用又有纪念意义的礼物。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p7",
@@ -2488,7 +3458,15 @@
        "text": "你说咱们到电视台给他们点一首歌，怎么样？",
        "translation": "Em thấy chúng ta đến đài truyền hình yêu cầu phát tặng họ một bài hát, thế nào?",
        "rows": [],
-       "speaker": "男"
+       "speaker": "男",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 64.64,
+         "endSec": 68.64,
+         "label": "你说咱们到电视台给他们点一首歌，怎么样？"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p8",
@@ -2496,7 +3474,15 @@
        "text": "好是好，不过，点歌要提前半个月，现在来不及了。",
        "translation": "Hay thì hay đấy, nhưng yêu cầu phát bài hát phải đặt trước nửa tháng, bây giờ không kịp nữa rồi.",
        "rows": [],
-       "speaker": "女"
+       "speaker": "女",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 69.34,
+         "endSec": 75.42,
+         "label": "好是好，不过，点歌要提前半个月，现在来不及了。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p9",
@@ -2504,7 +3490,21 @@
        "text": "要不，把家里那套“夫妻茶杯”送给他们，做结婚礼物正合适。两个杯子就像夫妻俩，而且既可以用来喝茶，又有纪念意义。",
        "translation": "Hay là tặng họ bộ “cốc trà vợ chồng” ở nhà, làm quà cưới thì vừa hợp. Hai chiếc cốc giống như hai vợ chồng, hơn nữa vừa có thể dùng để uống trà, vừa có ý nghĩa kỷ niệm.",
        "rows": [],
-       "speaker": "男"
+       "speaker": "男",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 75.42,
+         "endSec": 82.42,
+         "label": "要不，把家里那套“夫妻茶杯”送给他们，做结婚礼物正合适。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 82.78,
+         "endSec": 89.78,
+         "label": "两个杯子就像夫妻俩，而且既可以用来喝茶，又有纪念意义。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p10",
@@ -2512,7 +3512,21 @@
        "text": "“夫妻茶杯”？那可是你从国外带回来的，咱们自己都舍不得用呢！",
        "translation": "“Cốc trà vợ chồng” à? Đó là bộ anh mang từ nước ngoài về cơ mà, ngay cả chính chúng ta cũng không nỡ dùng đấy!",
        "rows": [],
-       "speaker": "女"
+       "speaker": "女",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 90.12,
+         "endSec": 91.38,
+         "label": "“夫妻茶杯”？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 91.7,
+         "endSec": 96.82,
+         "label": "那可是你从国外带回来的，咱们自己都舍不得用呢！"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p11",
@@ -2520,7 +3534,15 @@
        "text": "既然是真心送别人礼物，当然就要送自己最喜欢的东西了。",
        "translation": "Đã thật lòng tặng quà người khác thì đương nhiên phải tặng thứ mình thích nhất rồi.",
        "rows": [],
-       "speaker": "男"
+       "speaker": "男",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 97.3,
+         "endSec": 103.08,
+         "label": "既然是真心送别人礼物，当然就要送自己最喜欢的东西了。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-main-p12",
@@ -2528,7 +3550,15 @@
        "text": "好吧，听你的。",
        "translation": "Được rồi, nghe theo anh vậy.",
        "rows": [],
-       "speaker": "女"
+       "speaker": "女",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-main-text.mp3",
+         "startSec": 103.42,
+         "endSec": 105.22,
+         "label": "好吧，听你的。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -2751,42 +3781,156 @@
        "type": "paragraph",
        "text": "大学校园是一个小社会，在这个小社会里也需要社交，不过，跟外面的大社会有一些不同。在外面的大社会，人们大多送一些有实用价值的东西作礼物；而校园内则大多是送精神礼物。",
        "translation": "Khuôn viên đại học là một xã hội nhỏ; trong xã hội nhỏ này cũng cần giao tiếp xã hội, tuy nhiên có một số điểm khác với xã hội lớn bên ngoài. Trong xã hội lớn bên ngoài, người ta phần lớn tặng những thứ có giá trị sử dụng làm quà; còn trong trường thì phần lớn tặng quà tinh thần.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 2.52,
+         "endSec": 14.9,
+         "label": "大学校园是一个小社会，在这个小社会里也需要社交，不过，跟外面的大社会有一些不同。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 15.72,
+         "endSec": 27.4,
+         "label": "在外面的大社会，人们大多送一些有实用价值的东西作礼物；而校园内则大多是送精神礼物。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-ext1-p2",
        "type": "paragraph",
        "text": "第一是送书。这是校园内最普遍也最有历史传统的交际方式。一本书往往成为祝贺朋友生日、庆祝同学毕业的礼物。大学生们认为送书既高雅又有实用价值，而且还有纪念意义。",
        "translation": "Thứ nhất là tặng sách. Đây là cách giao tiếp phổ biến nhất và có truyền thống lâu đời nhất trong trường. Một cuốn sách thường trở thành món quà chúc mừng sinh nhật bạn bè hoặc chúc mừng bạn học tốt nghiệp. Sinh viên cho rằng tặng sách vừa thanh nhã vừa có giá trị sử dụng, hơn nữa còn có ý nghĩa kỷ niệm.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 28.32,
+         "endSec": 30.18,
+         "label": "第一是送书。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 30.18,
+         "endSec": 36.22,
+         "label": "这是校园内最普遍也最有历史传统的交际方式。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 36.68,
+         "endSec": 43.14,
+         "label": "一本书往往成为祝贺朋友生日、庆祝同学毕业的礼物。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 43.64,
+         "endSec": 52.46,
+         "label": "大学生们认为送书既高雅又有实用价值，而且还有纪念意义。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-ext1-p3",
        "type": "paragraph",
        "text": "第二是送鲜花。年轻人很喜欢这种方式。几乎在每一所大学校园的周围都有不少鲜花店，大学生们在这里选择合适的花，送给自己的朋友。",
        "translation": "Thứ hai là tặng hoa tươi. Người trẻ rất thích cách này. Xung quanh hầu như mỗi trường đại học đều có không ít cửa hàng hoa tươi; sinh viên chọn những bông hoa phù hợp ở đây để tặng bạn bè mình.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 53.62,
+         "endSec": 55.7,
+         "label": "第二是送鲜花。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 55.7,
+         "endSec": 58.9,
+         "label": "年轻人很喜欢这种方式。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 58.9,
+         "endSec": 70.68,
+         "label": "几乎在每一所大学校园的周围都有不少鲜花店，大学生们在这里选择合适的花，送给自己的朋友。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-ext1-p4",
        "type": "paragraph",
        "text": "第三是电话问候。现在手机越来越普及，而且打电话比写信更直接、更及时。一声亲切的问候，通过电话马上就能传送给对方，这是书信做不到的。",
        "translation": "Thứ ba là hỏi thăm qua điện thoại. Hiện nay điện thoại di động ngày càng phổ biến, hơn nữa gọi điện trực tiếp và kịp thời hơn viết thư. Một lời hỏi thăm thân thiết có thể lập tức truyền đến đối phương qua điện thoại; đây là điều thư từ không làm được.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 72.28,
+         "endSec": 74.72,
+         "label": "第三是电话问候。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 75.26,
+         "endSec": 82.9,
+         "label": "现在手机越来越普及，而且打电话比写信更直接、更及时。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 82.9,
+         "endSec": 91.84,
+         "label": "一声亲切的问候，通过电话马上就能传送给对方，这是书信做不到的。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-ext1-p5",
        "type": "paragraph",
        "text": "第四是点歌点唱。很多大学生是广播节目的热心听众。为朋友、为家人、为老师点播一首歌曲也是他们经常用的一种方式。",
        "translation": "Thứ tư là yêu cầu phát bài hát. Rất nhiều sinh viên là thính giả nhiệt thành của các chương trình phát thanh. Yêu cầu phát một bài hát tặng bạn bè, người nhà, thầy cô cũng là một cách họ thường dùng.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 92.66,
+         "endSec": 96.02,
+         "label": "第四是点歌点唱。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 96.68,
+         "endSec": 100.72,
+         "label": "很多大学生是广播节目的热心听众。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 100.72,
+         "endSec": 109.7,
+         "label": "为朋友、为家人、为老师点播一首歌曲也是他们经常用的一种方式。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-ext1-p6",
        "type": "paragraph",
        "text": "第五是开晚会。每到重要的日子，同学、朋友们聚在一起，或者开一个晚会，或者去舞厅、卡拉OK厅跳舞、唱歌，大家又开心，又增进了了解，这也是校园内一种重要的交友方式。",
        "translation": "Thứ năm là tổ chức tiệc tối. Mỗi khi đến ngày quan trọng, bạn học và bạn bè tụ họp lại, hoặc tổ chức một buổi liên hoan, hoặc đến vũ trường, phòng karaoke để nhảy múa, ca hát; mọi người vừa vui vẻ vừa tăng thêm sự hiểu biết về nhau. Đây cũng là một cách kết bạn quan trọng trong trường.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 110.52,
+         "endSec": 112.92,
+         "label": "第五是开晚会。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-1.mp3",
+         "startSec": 112.92,
+         "endSec": 133.64,
+         "label": "每到重要的日子，同学、朋友们聚在一起，或者开一个晚会，或者去舞厅、卡拉OK厅跳舞、唱歌，大家又开心，又增进了了解，这也是校园内一种重要的交友方式。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -2865,28 +4009,90 @@
        "type": "paragraph",
        "text": "中国人去朋友家做客，空手去总是不好意思的，多少总要带着点儿礼物。可是礼物送给谁、送什么，这些都要好好考虑。",
        "translation": "Người Trung Quốc đến nhà bạn làm khách, đi tay không thường cảm thấy ngại, ít nhiều cũng phải mang chút quà. Nhưng tặng quà cho ai, tặng thứ gì, những điều này đều phải cân nhắc kỹ.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-2.mp3",
+         "startSec": 3.02,
+         "endSec": 12.72,
+         "label": "中国人去朋友家做客，空手去总是不好意思的，多少总要带着点儿礼物。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-2.mp3",
+         "startSec": 13.2,
+         "endSec": 20.22,
+         "label": "可是礼物送给谁、送什么，这些都要好好考虑。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-ext2-p2",
        "type": "paragraph",
        "text": "礼物当然可以送给朋友本人。如果朋友家里有老人或者孩子，那么给他们送礼物也是一样的。因为在中国家庭中，老人和孩子是应该特别关心的，给老人买点儿吃的，或者给孩子买点儿吃的、穿的、玩儿的，都可以。",
        "translation": "Quà đương nhiên có thể tặng chính người bạn. Nếu nhà bạn có người già hoặc trẻ em thì tặng quà cho họ cũng như vậy. Vì trong gia đình Trung Quốc, người già và trẻ em là những người nên được đặc biệt quan tâm, mua chút đồ ăn cho người già, hoặc mua chút đồ ăn, đồ mặc, đồ chơi cho trẻ em, đều được.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-2.mp3",
+         "startSec": 21.56,
+         "endSec": 24.88,
+         "label": "礼物当然可以送给朋友本人。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-2.mp3",
+         "startSec": 25.4,
+         "endSec": 34.0,
+         "label": "如果朋友家里有老人或者孩子，那么给他们送礼物也是一样的。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-2.mp3",
+         "startSec": 34.0,
+         "endSec": 50.44,
+         "label": "因为在中国家庭中，老人和孩子是应该特别关心的，给老人买点儿吃的，或者给孩子买点儿吃的、穿的、玩儿的，都可以。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-ext2-p3",
        "type": "paragraph",
        "text": "当然，你也可以买礼物给这家的女主人。如果你送一份很独特的礼物给女主人，朋友也会很高兴；但是如果你是男性，跟你朋友的年龄差不多，最好不要只送给朋友妻子礼物。要是想不出什么特别的礼物，买点儿新鲜的水果也是不错的。",
        "translation": "Dĩ nhiên, bạn cũng có thể mua quà cho nữ chủ nhà. Nếu bạn tặng nữ chủ nhà một món quà rất độc đáo thì người bạn cũng sẽ rất vui; nhưng nếu bạn là nam giới, tuổi gần bằng người bạn của mình, thì tốt nhất không chỉ tặng quà riêng cho vợ bạn. Nếu không nghĩ ra món quà gì đặc biệt, mua chút trái cây tươi cũng không tồi.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-2.mp3",
+         "startSec": 52.18,
+         "endSec": 57.18,
+         "label": "当然，你也可以买礼物给这家的女主人。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-2.mp3",
+         "startSec": 58.02,
+         "endSec": 75.26,
+         "label": "如果你送一份很独特的礼物给女主人，朋友也会很高兴；但是如果你是男性，跟你朋友的年龄差不多，最好不要只送给朋友妻子礼物。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-2.mp3",
+         "startSec": 75.26,
+         "endSec": 82.82,
+         "label": "要是想不出什么特别的礼物，买点儿新鲜的水果也是不错的。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l4-ext2-p4",
        "type": "paragraph",
        "text": "送礼物不一定要花很多钱，重要的是你的心意。",
        "translation": "Tặng quà không nhất định phải tốn nhiều tiền, quan trọng là tấm lòng của bạn.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l04-ext-2.mp3",
+         "startSec": 83.66,
+         "endSec": 90.7,
+         "label": "送礼物不一定要花很多钱，重要的是你的心意。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -3109,49 +4315,195 @@
        "type": "paragraph",
        "text": "当我们遇到困难时，一位陌生人默默地伸出了一双援助的手，这时我们心里除了感激，还是感激。请听这个发生在火车上的故事。",
        "translation": "Khi chúng ta gặp khó khăn, một người xa lạ lặng lẽ đưa tay giúp đỡ, lúc ấy trong lòng chúng ta ngoài sự biết ơn ra vẫn chỉ là sự biết ơn. Mời nghe câu chuyện xảy ra trên tàu hỏa này.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 3.32,
+         "endSec": 16.36,
+         "label": "当我们遇到困难时，一位陌生人默默地伸出了一双援助的手，这时我们心里除了感激，还是感激。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 16.92,
+         "endSec": 20.82,
+         "label": "请听这个发生在火车上的故事。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-main-p2",
        "type": "paragraph",
        "text": "那年暑假我回家，火车过了郑州车站不久，我就发现钱包没了。我找遍了周围的每一个地方，都没有。这样一来，以后的几天我就没钱买吃的了。可是我并没有告诉别人。",
        "translation": "Kỳ nghỉ hè năm ấy tôi về nhà. Không lâu sau khi tàu qua ga Trịnh Châu, tôi phát hiện ví tiền đã mất. Tôi tìm khắp từng chỗ xung quanh mà đều không có. Như vậy, mấy ngày sau đó tôi sẽ không có tiền mua đồ ăn nữa. Nhưng tôi không hề nói cho người khác biết.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 22.26,
+         "endSec": 30.96,
+         "label": "那年暑假我回家，火车过了郑州车站不久，我就发现钱包没了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 30.96,
+         "endSec": 35.3,
+         "label": "我找遍了周围的每一个地方，都没有。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 35.76,
+         "endSec": 41.24,
+         "label": "这样一来，以后的几天我就没钱买吃的了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 41.94,
+         "endSec": 44.94,
+         "label": "可是我并没有告诉别人。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-main-p3",
        "type": "paragraph",
        "text": "我对面的那个男人是刚从郑州上车的，穿着很随便，上车以后就专心地看他手里的一份杂志。",
        "translation": "Người đàn ông ngồi đối diện tôi vừa lên tàu từ Trịnh Châu, ăn mặc rất tùy ý. Sau khi lên tàu, ông ấy liền chăm chú đọc cuốn tạp chí trong tay.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 46.18,
+         "endSec": 58.14,
+         "label": "我对面的那个男人是刚从郑州上车的，穿着很随便，上车以后就专心地看他手里的一份杂志。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-main-p4",
        "type": "paragraph",
        "text": "车到西安的时候，我已经非常饿了，好在身上还有半包烟，于是我就一支接一支地抽了起来。最后一支烟抽完了，我的胃开始难受起来，于是我就不停地喝水。邻座的一位妇女递给我一个苹果，说：“小伙子，别太节省了，吃点儿水果吧。”不知道为什么，我没有要她的苹果，其实我心里别提有多想吃了。",
        "translation": "Khi tàu đến Tây An, tôi đã rất đói. May mà trên người vẫn còn nửa bao thuốc lá, thế là tôi hút hết điếu này đến điếu khác. Hút xong điếu cuối cùng, dạ dày tôi bắt đầu khó chịu, thế là tôi cứ uống nước liên tục. Một phụ nữ ngồi cạnh đưa cho tôi một quả táo và nói: “Cậu thanh niên, đừng tiết kiệm quá, ăn chút trái cây đi.” Không biết vì sao, tôi không nhận quả táo của bà, thực ra trong lòng tôi muốn ăn biết bao nhiêu.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 59.2,
+         "endSec": 71.68,
+         "label": "车到西安的时候，我已经非常饿了，好在身上还有半包烟，于是我就一支接一支地抽了起来。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 72.64,
+         "endSec": 81.14,
+         "label": "最后一支烟抽完了，我的胃开始难受起来，于是我就不停地喝水。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 81.64,
+         "endSec": 91.06,
+         "label": "邻座的一位妇女递给我一个苹果，说：“小伙子，别太节省了，吃点儿水果吧。”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 91.96,
+         "endSec": 100.3,
+         "label": "不知道为什么，我没有要她的苹果，其实我心里别提有多想吃了。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-main-p5",
        "type": "paragraph",
        "text": "夜里我睡着了，等我醒来，发现小桌子上放着两瓶啤酒、一只烤鸭。对面的男人点着了一支烟，对我笑了笑说：“我很少吸烟，不过生日例外。来，陪我喝瓶酒。”说着就把一瓶酒递到我手里。我想了想说：“谢谢你的生日，谢谢你的生日。”",
        "translation": "Ban đêm tôi ngủ thiếp đi. Khi tỉnh lại, tôi phát hiện trên chiếc bàn nhỏ có đặt hai chai bia và một con vịt quay. Người đàn ông đối diện châm một điếu thuốc, mỉm cười với tôi rồi nói: “Tôi rất ít hút thuốc, nhưng sinh nhật là ngoại lệ. Nào, uống một chai bia với tôi.” Vừa nói ông ấy vừa đưa một chai bia vào tay tôi. Tôi suy nghĩ một lát rồi nói: “Cảm ơn sinh nhật của ông, cảm ơn sinh nhật của ông.”",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 101.24,
+         "endSec": 110.96,
+         "label": "夜里我睡着了，等我醒来，发现小桌子上放着两瓶啤酒、一只烤鸭。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 111.52,
+         "endSec": 121.3,
+         "label": "对面的男人点着了一支烟，对我笑了笑说：“我很少吸烟，不过生日例外。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 121.3,
+         "endSec": 124.12,
+         "label": "来，陪我喝瓶酒。”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 124.96,
+         "endSec": 128.56,
+         "label": "说着就把一瓶酒递到我手里。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 129.22,
+         "endSec": 135.2,
+         "label": "我想了想说：“谢谢你的生日，谢谢你的生日。”"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-main-p6",
        "type": "paragraph",
        "text": "两瓶酒，半只烤鸭，我吃得饱饱的。过了没有多久，对面的男人就到了下车的地方。他整理好行李，把他的那本杂志递给我，说：“你到家的路还很长，留给你慢慢看吧，别弄丢了。”然后就下了车。",
        "translation": "Hai chai bia, nửa con vịt quay, tôi ăn no căng bụng. Chưa qua bao lâu, người đàn ông đối diện đã đến nơi phải xuống tàu. Ông ấy thu xếp hành lý xong, đưa cuốn tạp chí của mình cho tôi rồi nói: “Đường về nhà của cậu còn rất dài, để lại cho cậu từ từ đọc nhé, đừng làm mất.” Sau đó ông ấy xuống tàu.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 136.2,
+         "endSec": 140.92,
+         "label": "两瓶酒，半只烤鸭，我吃得饱饱的。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 141.66,
+         "endSec": 146.5,
+         "label": "过了没有多久，对面的男人就到了下车的地方。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 147.2,
+         "endSec": 159.38,
+         "label": "他整理好行李，把他的那本杂志递给我，说：“你到家的路还很长，留给你慢慢看吧，别弄丢了。”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 159.94,
+         "endSec": 161.84,
+         "label": "然后就下了车。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-main-p7",
        "type": "paragraph",
        "text": "想着刚才的事和他下车前的话，我突然想到，他的“生日”会不会是他故意安排的？而且……我急忙翻开手里的杂志，果然，那里夹着一张一百元的钞票。",
        "translation": "Nghĩ đến chuyện vừa rồi và lời ông ấy nói trước khi xuống tàu, tôi đột nhiên nghĩ: liệu “sinh nhật” của ông ấy có phải là do ông ấy cố tình sắp đặt không? Hơn nữa… Tôi vội mở cuốn tạp chí trong tay ra. Quả nhiên, trong đó có kẹp một tờ tiền một trăm tệ.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 162.74,
+         "endSec": 172.8,
+         "label": "想着刚才的事和他下车前的话，我突然想到，他的“生日”会不会是他故意安排的？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-main-text.mp3",
+         "startSec": 173.38,
+         "endSec": 182.78,
+         "label": "而且……我急忙翻开手里的杂志，果然，那里夹着一张一百元的钞票。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -3386,42 +4738,132 @@
        "type": "paragraph",
        "text": "一个秋天的夜晚，我坐上了从广州开往上海的第28次列车。",
        "translation": "Một đêm mùa thu, tôi lên chuyến tàu số 28 từ Quảng Châu đi Thượng Hải.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 3.64,
+         "endSec": 10.76,
+         "label": "一个秋天的夜晚，我坐上了从广州开往上海的第28次列车。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-ext1-p2",
        "type": "paragraph",
        "text": "我躺在卧铺上看杂志，听到一个温柔的声音：“小姑娘，喜欢吃这个吗？”我一看，原来是对面卧铺上的那个中年妇女，手里正拿着一个红苹果对我说话。我笑笑，摇摇头。但她还是把苹果放在我的枕头旁边，我只好说声“谢谢”。",
        "translation": "Tôi nằm trên giường tàu đọc tạp chí, nghe thấy một giọng nói dịu dàng: “Cô bé, có thích ăn cái này không?” Tôi nhìn xem, hóa ra là người phụ nữ trung niên ở giường đối diện, đang cầm một quả táo đỏ trong tay và nói với tôi. Tôi mỉm cười, lắc đầu. Nhưng bà vẫn đặt quả táo bên cạnh gối tôi, tôi đành nói một tiếng “Cảm ơn”.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 11.72,
+         "endSec": 20.94,
+         "label": "我躺在卧铺上看杂志，听到一个温柔的声音：“小姑娘，喜欢吃这个吗？”"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 21.76,
+         "endSec": 32.06,
+         "label": "我一看，原来是对面卧铺上的那个中年妇女，手里正拿着一个红苹果对我说话。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 33.52,
+         "endSec": 35.92,
+         "label": "我笑笑，摇摇头。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 36.48,
+         "endSec": 42.66,
+         "label": "但她还是把苹果放在我的枕头旁边，我只好说声“谢谢”。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-ext1-p3",
        "type": "paragraph",
        "text": "到了晚上，我拿起那个红苹果，那是一个很大很漂亮的苹果。她不认识我，为什么送给我呢？我开始警惕起来，脑子里出现了小时候听过的故事：白雪公主吃了陌生人送的苹果，结果中了毒……我把苹果放下，打算明天早上还给她。",
        "translation": "Đến tối, tôi cầm quả táo đỏ ấy lên; đó là một quả táo rất to và rất đẹp. Bà không quen tôi, tại sao lại tặng cho tôi nhỉ? Tôi bắt đầu cảnh giác, trong đầu hiện lên câu chuyện từng nghe hồi nhỏ: Công chúa Bạch Tuyết ăn quả táo người lạ tặng, kết quả bị trúng độc… Tôi đặt quả táo xuống, định sáng mai trả lại cho bà.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 44.46,
+         "endSec": 51.7,
+         "label": "到了晚上，我拿起那个红苹果，那是一个很大很漂亮的苹果。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 52.5,
+         "endSec": 56.08,
+         "label": "她不认识我，为什么送给我呢？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 56.62,
+         "endSec": 74.54,
+         "label": "我开始警惕起来，脑子里出现了小时候听过的故事：白雪公主吃了陌生人送的苹果，结果中了毒……我把苹果放下，打算明天早上还给她。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-ext1-p4",
        "type": "paragraph",
        "text": "第二天，当我醒来时，发现对面的卧铺已经空了，苹果还在我的枕头旁边，下面还压着一张纸条：“小姑娘，你好！这个苹果是我到广州开会的时候，一位朋友送给我女儿的，可我女儿在北京上大学。昨天一见到你，就觉得你很像我的女儿，一样留着长发，一样长着大眼睛，一样穿着牛仔裤，一样喜欢躺着看书，于是我猜想，你也和我女儿一样喜欢吃苹果……”",
        "translation": "Ngày hôm sau, khi tỉnh dậy, tôi phát hiện giường đối diện đã trống, quả táo vẫn ở bên gối tôi, bên dưới còn đè một mẩu giấy: “Cô bé, chào cháu! Quả táo này là một người bạn tặng cho con gái tôi khi tôi đến Quảng Châu họp, nhưng con gái tôi học đại học ở Bắc Kinh. Hôm qua vừa gặp cháu, tôi đã thấy cháu rất giống con gái tôi, cùng để tóc dài, cùng có đôi mắt to, cùng mặc quần bò, cùng thích nằm đọc sách; thế là tôi đoán cháu cũng thích ăn táo giống con gái tôi…”",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 76.42,
+         "endSec": 92.94,
+         "label": "第二天，当我醒来时，发现对面的卧铺已经空了，苹果还在我的枕头旁边，下面还压着一张纸条：“小姑娘，你好！"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 93.6,
+         "endSec": 103.94,
+         "label": "这个苹果是我到广州开会的时候，一位朋友送给我女儿的，可我女儿在北京上大学。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 104.76,
+         "endSec": 125.16,
+         "label": "昨天一见到你，就觉得你很像我的女儿，一样留着长发，一样长着大眼睛，一样穿着牛仔裤，一样喜欢躺着看书，于是我猜想，你也和我女儿一样喜欢吃苹果……”"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-ext1-p5",
        "type": "paragraph",
        "text": "我很不好意思，她把我想象得同她女儿一样可爱，我却没有把她想象得像母亲那样可以信任。",
        "translation": "Tôi rất ngượng ngùng. Bà hình dung tôi đáng yêu giống như con gái bà, còn tôi lại không hình dung bà là người đáng tin như mẹ mình.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 127.14,
+         "endSec": 139.38,
+         "label": "我很不好意思，她把我想象得同她女儿一样可爱，我却没有把她想象得像母亲那样可以信任。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-ext1-p6",
        "type": "paragraph",
        "text": "苹果送到嘴边的时候，我感到自己得到的不仅仅是一个苹果。",
        "translation": "Khi đưa quả táo đến bên miệng, tôi cảm thấy thứ mình nhận được không chỉ là một quả táo.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-1.mp3",
+         "startSec": 140.92,
+         "endSec": 149.3,
+         "label": "苹果送到嘴边的时候，我感到自己得到的不仅仅是一个苹果。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -3507,14 +4949,60 @@
        "type": "paragraph",
        "text": "小时候在学校的课堂上，老师问问题的时候，无论我会不会回答，都会举手。这样做了很多次，老师都没有问到我。可是后来有一天，老师叫我起来回答问题的时候，我却回答不上来，周围的同学都在偷偷地笑话我。",
        "translation": "Hồi nhỏ trong lớp học ở trường, khi giáo viên hỏi, bất kể tôi có biết trả lời hay không, tôi đều giơ tay. Tôi đã làm như vậy nhiều lần mà giáo viên đều chưa gọi đến tôi. Nhưng về sau có một hôm, khi giáo viên gọi tôi đứng dậy trả lời câu hỏi, tôi lại không trả lời được, các bạn xung quanh đều đang lén cười nhạo tôi.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-2.mp3",
+         "startSec": 2.02,
+         "endSec": 11.9,
+         "label": "小时候在学校的课堂上，老师问问题的时候，无论我会不会回答，都会举手。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-2.mp3",
+         "startSec": 12.46,
+         "endSec": 16.88,
+         "label": "这样做了很多次，老师都没有问到我。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-2.mp3",
+         "startSec": 17.5,
+         "endSec": 29.96,
+         "label": "可是后来有一天，老师叫我起来回答问题的时候，我却回答不上来，周围的同学都在偷偷地笑话我。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l5-ext2-p2",
        "type": "paragraph",
        "text": "下课以后，老师找到我，问我为什么要这样做，我说，如果老师问问题的时候我不举手，同学们会以为我不会，说我笨。于是老师就和我约好：如果我真会的时候，就高高地举起我的左手；如果不会的时候，就举起我的右手。从那以后，每当我举起左手的时候，老师总是尽量让我回答问题。慢慢地，我越来越多地举起我的左手，而且也能越来越好地回答老师的问题，我也从一个被别人笑话的学生变成了一个好学生。",
        "translation": "Sau giờ học, giáo viên tìm tôi, hỏi vì sao tôi lại làm như thế. Tôi nói nếu khi giáo viên hỏi mà tôi không giơ tay, các bạn sẽ tưởng tôi không biết, nói tôi ngốc. Thế là giáo viên thỏa thuận với tôi: nếu tôi thật sự biết trả lời, thì giơ cao tay trái; nếu không biết thì giơ tay phải. Từ đó về sau, mỗi khi tôi giơ tay trái, giáo viên luôn cố gắng để tôi trả lời câu hỏi. Dần dần, tôi giơ tay trái ngày càng nhiều, hơn nữa cũng có thể trả lời câu hỏi của giáo viên ngày càng tốt, tôi cũng từ một học sinh bị người khác cười nhạo trở thành một học sinh giỏi.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-2.mp3",
+         "startSec": 30.66,
+         "endSec": 45.42,
+         "label": "下课以后，老师找到我，问我为什么要这样做，我说，如果老师问问题的时候我不举手，同学们会以为我不会，说我笨。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-2.mp3",
+         "startSec": 46.1,
+         "endSec": 59.72,
+         "label": "于是老师就和我约好：如果我真会的时候，就高高地举起我的左手；如果不会的时候，就举起我的右手。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-2.mp3",
+         "startSec": 60.58,
+         "endSec": 68.64,
+         "label": "从那以后，每当我举起左手的时候，老师总是尽量让我回答问题。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l05-ext-2.mp3",
+         "startSec": 69.5,
+         "endSec": 85.36,
+         "label": "慢慢地，我越来越多地举起我的左手，而且也能越来越好地回答老师的问题，我也从一个被别人笑话的学生变成了一个好学生。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -3737,14 +5225,36 @@
        "type": "paragraph",
        "text": "在当代都市中，生活着一批已经过了法定的结婚年龄，但仍然没有成家的未婚青年。他们对婚姻和家庭抱着什么样的态度呢？",
        "translation": "Trong các đô thị đương đại, có một nhóm thanh niên chưa kết hôn đã qua độ tuổi kết hôn theo pháp luật nhưng vẫn chưa lập gia đình. Họ có thái độ như thế nào đối với hôn nhân và gia đình?",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 2.96,
+         "endSec": 13.6,
+         "label": "在当代都市中，生活着一批已经过了法定的结婚年龄，但仍然没有成家的未婚青年。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 14.14,
+         "endSec": 18.78,
+         "label": "他们对婚姻和家庭抱着什么样的态度呢？"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-main-p2",
        "type": "paragraph",
        "text": "首先，记者采访了三位女士。",
        "translation": "Trước hết, phóng viên đã phỏng vấn ba người phụ nữ.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 23.24,
+         "endSec": 26.76,
+         "label": "首先，记者采访了三位女士。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-main-p3",
@@ -3752,7 +5262,39 @@
        "text": "我姓叶，是公司的职员。我现在还没有结婚的打算，因为学习很忙，我在读MBA。和父母不在一个城市，有时就觉得寂寞。这种时候，我也会有结婚的想法，但很快就过去了，因为我有太多的事要做。再说我不能因为寂寞就去结婚啊。",
        "translation": "Tôi họ Diệp, là nhân viên công ty. Hiện tại tôi vẫn chưa có dự định kết hôn, vì việc học rất bận, tôi đang học MBA. Không ở cùng thành phố với cha mẹ, đôi khi tôi cảm thấy cô đơn. Những lúc như vậy tôi cũng có ý nghĩ kết hôn, nhưng rất nhanh ý nghĩ đó lại qua đi, vì tôi có quá nhiều việc phải làm. Vả lại tôi không thể chỉ vì cô đơn mà đi kết hôn chứ.",
        "rows": [],
-       "speaker": "女1"
+       "speaker": "女1",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 27.96,
+         "endSec": 30.92,
+         "label": "我姓叶，是公司的职员。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 31.28,
+         "endSec": 37.22,
+         "label": "我现在还没有结婚的打算，因为学习很忙，我在读MBA。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 38.42,
+         "endSec": 42.52,
+         "label": "和父母不在一个城市，有时就觉得寂寞。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 43.04,
+         "endSec": 52.02,
+         "label": "这种时候，我也会有结婚的想法，但很快就过去了，因为我有太多的事要做。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 52.02,
+         "endSec": 56.66,
+         "label": "再说我不能因为寂寞就去结婚啊。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-main-p4",
@@ -3760,7 +5302,33 @@
        "text": "我叫聂丽，是记者。我在北京已经工作两年了，工作稳定以后就开始考虑结婚的事了，因为我觉得单身的生活太不稳定了。可是一直没有遇到合适的，总觉得找一个合适的人太难了。身边的男孩子，因为太熟悉了，所以对他们没有感觉；而别人介绍的呢，又觉得太陌生了。",
        "translation": "Tôi tên Nhiếp Lệ, là phóng viên. Tôi đã làm việc ở Bắc Kinh hai năm rồi. Sau khi công việc ổn định, tôi liền bắt đầu cân nhắc chuyện kết hôn, vì tôi thấy cuộc sống độc thân quá thiếu ổn định. Nhưng mãi vẫn chưa gặp được người phù hợp, cứ cảm thấy tìm một người phù hợp quá khó. Những chàng trai bên cạnh, vì quá quen thuộc nên tôi không có cảm giác yêu đương với họ; còn những người do người khác giới thiệu thì lại cảm thấy quá xa lạ.",
        "rows": [],
-       "speaker": "女2"
+       "speaker": "女2",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 58.22,
+         "endSec": 61.12,
+         "label": "我叫聂丽，是记者。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 61.12,
+         "endSec": 74.8,
+         "label": "我在北京已经工作两年了，工作稳定以后就开始考虑结婚的事了，因为我觉得单身的生活太不稳定了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 74.8,
+         "endSec": 82.8,
+         "label": "可是一直没有遇到合适的，总觉得找一个合适的人太难了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 82.8,
+         "endSec": 95.2,
+         "label": "身边的男孩子，因为太熟悉了，所以对他们没有感觉；而别人介绍的呢，又觉得太陌生了。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-main-p5",
@@ -3768,14 +5336,48 @@
        "text": "我姓列，在外企工作。我现在对结婚的事越来越小心。我已经谈了十多个男朋友了，但没有一个成的。从去年到现在，我看到不少朋友都离婚了，所以我对结婚有点儿害怕。",
        "translation": "Tôi họ Liệt, làm việc tại doanh nghiệp nước ngoài. Bây giờ tôi ngày càng thận trọng với chuyện kết hôn. Tôi đã quen hơn mười người bạn trai rồi, nhưng không có mối nào thành. Từ năm ngoái đến nay, tôi thấy không ít bạn bè đều đã ly hôn, vì thế tôi hơi sợ việc kết hôn.",
        "rows": [],
-       "speaker": "女3"
+       "speaker": "女3",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 96.76,
+         "endSec": 99.28,
+         "label": "我姓列，在外企工作。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 99.28,
+         "endSec": 102.94,
+         "label": "我现在对结婚的事越来越小心。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 102.94,
+         "endSec": 108.16,
+         "label": "我已经谈了十多个男朋友了，但没有一个成的。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 108.16,
+         "endSec": 116.16,
+         "label": "从去年到现在，我看到不少朋友都离婚了，所以我对结婚有点儿害怕。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-main-p6",
        "type": "paragraph",
        "text": "然后，记者又采访了三位男士。",
        "translation": "Sau đó, phóng viên lại phỏng vấn ba người đàn ông.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 118.14,
+         "endSec": 122.26,
+         "label": "然后，记者又采访了三位男士。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-main-p7",
@@ -3783,7 +5385,27 @@
        "text": "我是李华，在机场工作。我觉得婚姻是一种可有可无的东西。另外我对现在的女孩子不太理解，她们对物质的要求很高，跟她们很难有共同语言。",
        "translation": "Tôi là Lý Hoa, làm việc ở sân bay. Tôi thấy hôn nhân là thứ có cũng được, không có cũng được. Ngoài ra tôi không hiểu các cô gái hiện nay lắm; họ có yêu cầu rất cao về vật chất, rất khó có tiếng nói chung với họ.",
        "rows": [],
-       "speaker": "男1"
+       "speaker": "男1",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 123.78,
+         "endSec": 126.86,
+         "label": "我是李华，在机场工作。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 127.5,
+         "endSec": 131.46,
+         "label": "我觉得婚姻是一种可有可无的东西。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 132.52,
+         "endSec": 142.02,
+         "label": "另外我对现在的女孩子不太理解，她们对物质的要求很高，跟她们很难有共同语言。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-main-p8",
@@ -3791,7 +5413,33 @@
        "text": "我姓黎，在剧场工作。我很想结婚，在街上看见别人一家三口高高兴兴的，这时候我就想，我要是有个家该多好啊！但是没有钱，没有房子，怎么结婚呢？不过我现在不着急，我觉得男人应该35岁以后结婚，那时候各方面条件成熟了，人也成熟了。",
        "translation": "Tôi họ Lê, làm việc tại nhà hát. Tôi rất muốn kết hôn. Trên đường thấy gia đình ba người của người khác vui vẻ, lúc ấy tôi nghĩ, giá mà mình có một gia đình thì tốt biết bao! Nhưng không có tiền, không có nhà, làm sao kết hôn được chứ? Tuy nhiên bây giờ tôi không vội, tôi thấy đàn ông nên kết hôn sau 35 tuổi, lúc ấy điều kiện mọi mặt đã chín muồi, con người cũng đã trưởng thành.",
        "rows": [],
-       "speaker": "男2"
+       "speaker": "男2",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 143.7,
+         "endSec": 146.48,
+         "label": "我姓黎，在剧场工作。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 147.1,
+         "endSec": 158.72,
+         "label": "我很想结婚，在街上看见别人一家三口高高兴兴的，这时候我就想，我要是有个家该多好啊！"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 158.72,
+         "endSec": 163.5,
+         "label": "但是没有钱，没有房子，怎么结婚呢？"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 163.5,
+         "endSec": 177.5,
+         "label": "不过我现在不着急，我觉得男人应该35岁以后结婚，那时候各方面条件成熟了，人也成熟了。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-main-p9",
@@ -3799,7 +5447,21 @@
        "text": "我叫立华，是中学老师。我现在比以前更想结婚了，因为年龄大了，需要结婚了。",
        "translation": "Tôi tên Lập Hoa, là giáo viên trung học. Bây giờ tôi muốn kết hôn hơn trước rồi, vì tuổi đã lớn, cần kết hôn rồi.",
        "rows": [],
-       "speaker": "男3"
+       "speaker": "男3",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 179.12,
+         "endSec": 182.74,
+         "label": "我叫立华，是中学老师。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-main-text.mp3",
+         "startSec": 183.4,
+         "endSec": 190.74,
+         "label": "我现在比以前更想结婚了，因为年龄大了，需要结婚了。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -3991,7 +5653,45 @@
        "text": "我叫刘英。因为我是研究生毕业，所以我选择的对象应该是硕士毕业或是博士毕业，我觉得这是最重要的。另外，我身高一米六七，那他最少要在一米七五以上吧。当然，他还要懂生活、爱家庭。我自己业余时间喜欢旅游和做饭。我自己觉得我是一个比较可爱的、文静的女孩。",
        "translation": "Tôi tên Lưu Anh. Vì tôi tốt nghiệp cao học nên đối tượng tôi lựa chọn nên tốt nghiệp thạc sĩ hoặc tiến sĩ, tôi thấy đây là điều quan trọng nhất. Ngoài ra, tôi cao 1,67 m, vậy anh ấy ít nhất phải từ 1,75 m trở lên nhỉ. Dĩ nhiên, anh ấy còn phải biết sống, yêu gia đình. Thời gian rảnh tôi thích du lịch và nấu ăn. Bản thân tôi thấy mình là một cô gái khá đáng yêu, trầm tĩnh.",
        "rows": [],
-       "speaker": "刘英"
+       "speaker": "刘英",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 2.88,
+         "endSec": 4.32,
+         "label": "我叫刘英。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 4.42,
+         "endSec": 16.04,
+         "label": "因为我是研究生毕业，所以我选择的对象应该是硕士毕业或是博士毕业，我觉得这是最重要的。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 16.58,
+         "endSec": 23.44,
+         "label": "另外，我身高一米六七，那他最少要在一米七五以上吧。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 24.14,
+         "endSec": 27.94,
+         "label": "当然，他还要懂生活、爱家庭。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 27.94,
+         "endSec": 32.48,
+         "label": "我自己业余时间喜欢旅游和做饭。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 32.48,
+         "endSec": 38.1,
+         "label": "我自己觉得我是一个比较可爱的、文静的女孩。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext1-p2",
@@ -3999,7 +5699,33 @@
        "text": "我叫安静。我选择伴侣首先要考虑的是他这个人怎么样，也就是说人品好不好；再就是他的职业。至于学历，我觉得无所谓，但也不要低于大学毕业。跟别的女孩比，我可能比较独立，我也希望他是一个独立、稳重的男人。",
        "translation": "Tôi tên An Tĩnh. Khi lựa chọn bạn đời, trước hết tôi phải cân nhắc con người anh ấy thế nào, tức là phẩm chất có tốt không; tiếp đến là nghề nghiệp của anh ấy. Còn về học vấn, tôi thấy không quan trọng lắm, nhưng cũng không nên thấp hơn trình độ tốt nghiệp đại học. So với những cô gái khác, có lẽ tôi khá độc lập, tôi cũng mong anh ấy là một người đàn ông độc lập, chững chạc.",
        "rows": [],
-       "speaker": "安静"
+       "speaker": "安静",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 39.68,
+         "endSec": 41.22,
+         "label": "我叫安静。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 41.22,
+         "endSec": 52.44,
+         "label": "我选择伴侣首先要考虑的是他这个人怎么样，也就是说人品好不好；再就是他的职业。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 52.86,
+         "endSec": 59.48,
+         "label": "至于学历，我觉得无所谓，但也不要低于大学毕业。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 59.9,
+         "endSec": 68.42,
+         "label": "跟别的女孩比，我可能比较独立，我也希望他是一个独立、稳重的男人。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext1-p3",
@@ -4007,7 +5733,39 @@
        "text": "我姓陆，叫陆大勇。我很喜欢运动。我选择对象，要先看她是不是很健康，这是最重要的。还有就是她的家庭环境，我的看法是家庭环境相似的人，比较容易互相了解。我觉得理想中的她应该是健康、善良、漂亮的女人。",
        "translation": "Tôi họ Lục, tên Lục Đại Dũng. Tôi rất thích vận động. Khi chọn đối tượng, trước tiên phải xem cô ấy có khỏe mạnh không, đây là điều quan trọng nhất. Còn nữa là môi trường gia đình của cô ấy. Quan điểm của tôi là những người có môi trường gia đình tương tự thì tương đối dễ hiểu nhau. Tôi thấy người phụ nữ lý tưởng của mình nên khỏe mạnh, lương thiện và xinh đẹp.",
        "rows": [],
-       "speaker": "陆大勇"
+       "speaker": "陆大勇",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 69.82,
+         "endSec": 72.76,
+         "label": "我姓陆，叫陆大勇。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 73.26,
+         "endSec": 75.14,
+         "label": "我很喜欢运动。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 75.14,
+         "endSec": 81.9,
+         "label": "我选择对象，要先看她是不是很健康，这是最重要的。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 82.26,
+         "endSec": 90.92,
+         "label": "还有就是她的家庭环境，我的看法是家庭环境相似的人，比较容易互相了解。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 90.92,
+         "endSec": 97.96,
+         "label": "我觉得理想中的她应该是健康、善良、漂亮的女人。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext1-p4",
@@ -4015,7 +5773,39 @@
        "text": "我叫时超，时间的“时”，超过的“超”。我是博士毕业，但我不要求她有很高的学历，只要漂亮就行，因为我长得不怎么样。另外她最好会做家务。我平时喜欢音乐和下棋，也喜欢跟朋友一起去郊游。我自己认为我应该算是个可以依靠的男人。",
        "translation": "Tôi tên Thời Siêu, “Thời” trong thời gian, “Siêu” trong vượt qua. Tôi tốt nghiệp tiến sĩ, nhưng không yêu cầu cô ấy có học vấn rất cao, chỉ cần xinh đẹp là được, vì tôi trông không được đẹp lắm. Ngoài ra, cô ấy tốt nhất nên biết làm việc nhà. Bình thường tôi thích âm nhạc và chơi cờ, cũng thích cùng bạn bè đi chơi ngoại ô. Tôi tự cho rằng mình có lẽ được xem là một người đàn ông có thể dựa vào.",
        "rows": [],
-       "speaker": "时超"
+       "speaker": "时超",
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 99.88,
+         "endSec": 104.48,
+         "label": "我叫时超，时间的“时”，超过的“超”。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 105.02,
+         "endSec": 114.94,
+         "label": "我是博士毕业，但我不要求她有很高的学历，只要漂亮就行，因为我长得不怎么样。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 115.74,
+         "endSec": 118.2,
+         "label": "另外她最好会做家务。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 118.76,
+         "endSec": 124.16,
+         "label": "我平时喜欢音乐和下棋，也喜欢跟朋友一起去郊游。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-1.mp3",
+         "startSec": 124.78,
+         "endSec": 129.32,
+         "label": "我自己认为我应该算是个可以依靠的男人。"
+        }
+       ]
       }
      ],
      "audio": {
@@ -4034,56 +5824,204 @@
        "type": "paragraph",
        "text": "有一个叫蔡福的人，从小父母就死了，家里也没有其他的亲人。为了生活，十六岁的时候，他就离开自己的家乡，到外地去工作了。",
        "translation": "Có một người tên Thái Phúc, cha mẹ mất từ khi ông còn nhỏ, trong nhà cũng không có người thân nào khác. Để mưu sinh, năm mười sáu tuổi ông đã rời quê mình, đến nơi khác làm việc.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 1.96,
+         "endSec": 9.48,
+         "label": "有一个叫蔡福的人，从小父母就死了，家里也没有其他的亲人。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 10.12,
+         "endSec": 17.42,
+         "label": "为了生活，十六岁的时候，他就离开自己的家乡，到外地去工作了。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext2-p2",
        "type": "paragraph",
        "text": "时间过得很快，几十年一下子就过去了。当家乡的人快要忘记他的时候，他突然回来了。大家都有点儿吃惊，更让人吃惊的是，蔡福这些年在外边赚了一百多万。",
        "translation": "Thời gian trôi rất nhanh, mấy chục năm thoắt cái đã qua. Khi người ở quê sắp quên ông thì ông đột nhiên trở về. Mọi người đều hơi kinh ngạc; điều khiến người ta kinh ngạc hơn là những năm qua Thái Phúc đã kiếm được hơn một triệu ở bên ngoài.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 18.36,
+         "endSec": 23.26,
+         "label": "时间过得很快，几十年一下子就过去了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 23.66,
+         "endSec": 29.04,
+         "label": "当家乡的人快要忘记他的时候，他突然回来了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 29.94,
+         "endSec": 38.42,
+         "label": "大家都有点儿吃惊，更让人吃惊的是，蔡福这些年在外边赚了一百多万。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext2-p3",
        "type": "paragraph",
        "text": "回村后不久，蔡福就建了一座非常漂亮的小楼房。不过，他也有遗憾的事，就是这么多年在外只顾挣钱，耽误了娶媳妇。这时，一个人待在空房子里，更觉得孤单寂寞。于是有人给他出主意，说现在时兴在报纸上登征婚广告，凭你这么好的条件，找个年轻姑娘不成问题。",
        "translation": "Không lâu sau khi về làng, Thái Phúc đã xây một căn nhà lầu nhỏ rất đẹp. Tuy nhiên ông cũng có điều tiếc nuối, đó là bao nhiêu năm ở ngoài chỉ mải kiếm tiền, làm lỡ việc lấy vợ. Lúc này, ở một mình trong căn nhà trống, ông càng cảm thấy cô đơn, hiu quạnh. Thế là có người góp ý cho ông, nói bây giờ đang thịnh hành đăng quảng cáo tìm bạn đời trên báo; với điều kiện tốt như ông, tìm một cô gái trẻ không thành vấn đề.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 39.42,
+         "endSec": 45.2,
+         "label": "回村后不久，蔡福就建了一座非常漂亮的小楼房。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 45.78,
+         "endSec": 54.54,
+         "label": "不过，他也有遗憾的事，就是这么多年在外只顾挣钱，耽误了娶媳妇。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 55.3,
+         "endSec": 61.14,
+         "label": "这时，一个人待在空房子里，更觉得孤单寂寞。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 61.58,
+         "endSec": 74.28,
+         "label": "于是有人给他出主意，说现在时兴在报纸上登征婚广告，凭你这么好的条件，找个年轻姑娘不成问题。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext2-p4",
        "type": "paragraph",
        "text": "蔡福心想，这倒是个好主意。于是他请人写了一个征婚广告：",
        "translation": "Thái Phúc nghĩ bụng, đây quả là một ý kiến hay. Thế là ông nhờ người viết một quảng cáo tìm bạn đời:",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 75.74,
+         "endSec": 78.9,
+         "label": "蔡福心想，这倒是个好主意。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 78.9,
+         "endSec": 83.34,
+         "label": "于是他请人写了一个征婚广告："
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext2-p5",
        "type": "paragraph",
        "text": "蔡福，男，六十二岁，未婚，有小楼房一座，存款一百万，想找一位年轻漂亮的未婚女性为伴。有意者请和某省某县某乡某村本人联系。",
        "translation": "Thái Phúc, nam, 62 tuổi, chưa kết hôn, có một căn nhà lầu nhỏ, tiền gửi tiết kiệm một triệu, muốn tìm một phụ nữ chưa kết hôn trẻ đẹp làm bạn đời. Ai có ý xin liên hệ trực tiếp với tôi tại thôn…, xã…, huyện…, tỉnh…",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 84.24,
+         "endSec": 97.06,
+         "label": "蔡福，男，六十二岁，未婚，有小楼房一座，存款一百万，想找一位年轻漂亮的未婚女性为伴。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 97.06,
+         "endSec": 103.4,
+         "label": "有意者请和某省某县某乡某村本人联系。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext2-p6",
        "type": "paragraph",
        "text": "广告登出来以后，一直没有姑娘给他来信。",
        "translation": "Sau khi quảng cáo được đăng, mãi vẫn không có cô gái nào gửi thư cho ông.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 104.52,
+         "endSec": 109.26,
+         "label": "广告登出来以后，一直没有姑娘给他来信。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext2-p7",
        "type": "paragraph",
        "text": "蔡福有点儿失望。他想了两个晚上，终于想出了原因，他想是姑娘们觉得他太老了，于是他把征婚广告中的年龄少写了十岁，其他的内容不变，又在报纸上登了出来。可是又过了许多天，仍然没有来信。",
        "translation": "Thái Phúc hơi thất vọng. Ông suy nghĩ hai đêm, cuối cùng nghĩ ra nguyên nhân; ông nghĩ là các cô gái thấy ông quá già. Thế là ông ghi tuổi trong quảng cáo tìm bạn đời ít đi mười tuổi, các nội dung khác không thay đổi, rồi lại đăng lên báo. Nhưng lại qua rất nhiều ngày, vẫn không có thư đến.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 110.1,
+         "endSec": 111.84,
+         "label": "蔡福有点儿失望。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 111.84,
+         "endSec": 129.82,
+         "label": "他想了两个晚上，终于想出了原因，他想是姑娘们觉得他太老了，于是他把征婚广告中的年龄少写了十岁，其他的内容不变，又在报纸上登了出来。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 130.82,
+         "endSec": 135.08,
+         "label": "可是又过了许多天，仍然没有来信。"
+        }
+       ]
       },
       {
        "id": "nghe-han-ngu-3-l6-ext2-p8",
        "type": "paragraph",
        "text": "蔡福又把征婚广告中的年龄少写了十岁。广告刚登出来不久，他就收到了很多信，里边还有很多年轻姑娘的照片。他心中非常高兴，都不知道该选哪个姑娘好了。可是在他高兴的时候，突然接到一封报社给他的信，他连忙打开，只见上面写着：蔡福先生，因为我们工作中的错误，前几天登出的广告中把您的年龄写成了九十二岁，非常抱歉。我们会在最近的报纸上更正过来。",
        "translation": "Thái Phúc lại ghi tuổi trong quảng cáo tìm bạn đời ít đi mười tuổi. Quảng cáo vừa đăng không lâu, ông đã nhận được rất nhiều thư, bên trong còn có ảnh của rất nhiều cô gái trẻ. Trong lòng ông rất vui, đến mức không biết nên chọn cô nào. Nhưng đúng lúc đang vui, ông đột nhiên nhận được một bức thư của tòa soạn, vội vàng mở ra, chỉ thấy bên trên viết: Thưa ông Thái Phúc, do sai sót trong công việc của chúng tôi, trong quảng cáo đăng mấy ngày trước chúng tôi đã viết tuổi ông thành 92, rất xin lỗi. Chúng tôi sẽ đính chính trên số báo gần nhất.",
-       "rows": []
+       "rows": [],
+       "sentenceAudioCues": [
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 136.34,
+         "endSec": 140.98,
+         "label": "蔡福又把征婚广告中的年龄少写了十岁。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 141.38,
+         "endSec": 149.8,
+         "label": "广告刚登出来不久，他就收到了很多信，里边还有很多年轻姑娘的照片。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 150.26,
+         "endSec": 155.74,
+         "label": "他心中非常高兴，都不知道该选哪个姑娘好了。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 156.6,
+         "endSec": 179.0,
+         "label": "可是在他高兴的时候，突然接到一封报社给他的信，他连忙打开，只见上面写着：蔡福先生，因为我们工作中的错误，前几天登出的广告中把您的年龄写成了九十二岁，非常抱歉。"
+        },
+        {
+         "src": "/audio/nghe-han-ngu-3/l06-ext-2.mp3",
+         "startSec": 179.0,
+         "endSec": 183.26,
+         "label": "我们会在最近的报纸上更正过来。"
+        }
+       ]
       }
      ],
      "audio": {

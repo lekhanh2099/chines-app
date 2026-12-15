@@ -6,6 +6,7 @@ import {
  calculateChineseAccuracy,
  normalizeChineseAnswer,
 } from "@/features/hanzihome/practice/text-comparison";
+import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import type { DictationSource } from "@/features/hanzihome/practice/translation-practice";
 import { analyzeContextualPronunciation } from "@/lib/pronunciation/contextual-pronunciation";
 import { getPolyphonicAlternatives, pinyinBase } from "@/lib/pronunciation/pinyin-engine";
@@ -34,18 +35,34 @@ export function stepPlaybackRate(rate: number, direction: number): number {
  return DICTATION_PLAYBACK_RATES[next] ?? rate;
 }
 
-/** Whole-passage recording span when every entry is recorded in the same audio file. */
+/** Whole-passage recording span when every entry is recorded in the same file, or section fallback. */
 export function passageAudioSpan(
  entries: readonly LessonDictationEntry[],
+ fallbackAudio?: DictationAudioClip,
 ): { src: string; startSec: number; endSec: number } | null {
  const first = entries[0]?.audio;
- if (first === undefined) return null;
- let endSec = first.endSec;
- for (const entry of entries) {
-  if (entry.audio === undefined || entry.audio.src !== first.src) return null;
-  endSec = Math.max(endSec, entry.audio.endSec);
+ if (first !== undefined) {
+  let endSec = first.endSec;
+  let allRecordedInSameFile = true;
+  for (const entry of entries) {
+   if (entry.audio === undefined || entry.audio.src !== first.src) {
+    allRecordedInSameFile = false;
+    break;
+   }
+   endSec = Math.max(endSec, entry.audio.endSec);
+  }
+  if (allRecordedInSameFile) {
+   return { src: first.src, startSec: first.startSec, endSec };
+  }
  }
- return { src: first.src, startSec: first.startSec, endSec };
+ if (fallbackAudio && fallbackAudio.endSec > fallbackAudio.startSec) {
+  return {
+   src: fallbackAudio.src,
+   startSec: fallbackAudio.startSec,
+   endSec: fallbackAudio.endSec,
+  };
+ }
+ return null;
 }
 
 /** Index of the entry heard at `timeSec` of a passage recording. */

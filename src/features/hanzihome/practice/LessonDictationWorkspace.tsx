@@ -86,7 +86,10 @@ export function LessonDictationWorkspace({
     sources={sources}
     selectedSource={selectedSource}
     lessonTitle={lessonTitle}
-    hasRecording={selectedSource.entries.some((entry) => entry.audio !== undefined)}
+    hasRecording={
+     selectedSource.entries.some((entry) => entry.audio !== undefined) ||
+     selectedSource.passageAudio !== undefined
+    }
     isPipActive={isPipActive}
     onSelectSource={(sourceId) =>
      requestNavigation(() => {
@@ -104,6 +107,7 @@ export function LessonDictationWorkspace({
    <DictationPracticeSurface
     key={selectedSource.id}
     entries={selectedSource.entries}
+    passageAudio={selectedSource.passageAudio}
     referenceTitle={selectedSource.label}
    />
   </div>

@@ -38,9 +38,16 @@ describe("lesson dictation model", () => {
   expect(stepPlaybackRate(0.6, -1)).toBe(0.6);
  });
 
- it("finds the passage span only when every sentence shares one recording", () => {
+ it("finds the passage span from sentence cues or falls back to section passageAudio", () => {
   expect(passageAudioSpan(recorded)).toEqual({ src: "/audio/l11.mp3", startSec: 1, endSec: 6 });
   expect(passageAudioSpan([...recorded, { id: "c", zh: "好。", pinyin: "", vi: "" }])).toBeNull();
+  expect(
+   passageAudioSpan([{ id: "c", zh: "好。", pinyin: "", vi: "" }], {
+    src: "/audio/section.mp3",
+    startSec: 0,
+    endSec: 45,
+   }),
+  ).toEqual({ src: "/audio/section.mp3", startSec: 0, endSec: 45 });
  });
 
  it("maps a playback time to the sentence being heard", () => {

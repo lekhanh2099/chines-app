@@ -4,6 +4,7 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react"
 
 import { claimAudioFocus, releaseAudioFocus } from "@/lib/audio/audio-focus";
 
+import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 import {
  LessonDictationMode,
@@ -25,11 +26,13 @@ const LOOP_GAP_MS = 450;
  */
 export function useLessonDictationPlayback({
  entries,
+ passageAudio,
  activeIndex,
  mode,
  onActiveIndexChange,
 }: {
  entries: readonly LessonDictationEntry[];
+ passageAudio?: DictationAudioClip;
  activeIndex: number;
  mode: LessonDictationMode;
  onActiveIndexChange: (index: number) => void;
@@ -48,7 +51,8 @@ export function useLessonDictationPlayback({
  const [pauseAfterSentence, setPauseAfterSentence] = useState(false);
  const [rate, setRate] = useState(tts.rate);
 
- const passageSpan = passageAudioSpan(entries);
+ const passageSpan = passageAudioSpan(entries, passageAudio);
+ const hasSentenceRecordings = entries.every((entry) => entry.audio !== undefined);
  const activeEntry = entries[activeIndex];
  const usesRecording =
   mode === LessonDictationMode.Passage ? passageSpan !== null : activeEntry?.audio !== undefined;
@@ -214,9 +218,8 @@ export function useLessonDictationPlayback({
    return;
   }
   const clip = entries[index]?.audio;
-  if (!clip) return;
   passageIndexRef.current = index;
-  startAudio(ensureAudio(passageSpan.src), clip.startSec);
+  startAudio(ensureAudio(passageSpan.src), clip ? clip.startSec : passageSpan.startSec);
  };
 
  const togglePlayback = () => {
@@ -249,7 +252,13 @@ export function useLessonDictationPlayback({
    return;
   }
   const clip = activeEntry?.audio;
-  if (element && clip && passageIndexRef.current === activeIndex) {
+  if (
+   element &&
+   passageSpan &&
+   element.currentTime >= passageSpan.startSec &&
+   element.currentTime < passageSpan.endSec - 0.05 &&
+   (clip ? passageIndexRef.current === activeIndex : element.currentTime > passageSpan.startSec)
+  ) {
    resumeAudio(element);
    return;
   }
@@ -267,7 +276,7 @@ export function useLessonDictationPlayback({
   );
   element.currentTime = next;
   setCurrentSec(next);
-  if (mode === LessonDictationMode.Passage) {
+  if (mode === LessonDictationMode.Passage && hasSentenceRecordings) {
    const index = passageEntryIndexAt(entries, next);
    passageIndexRef.current = index;
    if (index !== activeIndex) onActiveIndexChange(index);

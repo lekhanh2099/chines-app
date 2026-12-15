@@ -23,6 +23,8 @@ export type TextbookDictationTextSection = {
  id: string;
  label: string;
  entries: TextbookDictationEntry[];
+ /** Whole-section recording fallback when sentence-level timestamps are unavailable. */
+ passageAudio?: DictationAudioClip;
 };
 
 const CLOSING_PUNCTUATION = new Set(["”", "’", "」", "』", "）", ")"]);
@@ -160,10 +162,16 @@ export function extractTextbookDictationSections(
   }
 
   if (entries.length > 0) {
+   const durationSec = section.audio?.durationSec;
+   const passageAudio =
+    section.audio && durationSec !== undefined && durationSec > 0
+     ? { src: section.audio.src, startSec: 0, endSec: durationSec }
+     : undefined;
    sources.push({
     id: section.id,
     label,
     entries,
+    ...(passageAudio ? { passageAudio } : {}),
    });
   }
  }
