@@ -337,6 +337,7 @@ export function BusinessChineseSectionsView({
           document={sectionDocuments.get(section.id) ?? textReaderDocument}
           services={index === 0 ? firstSectionServices : otherSectionServices}
           stickyToolbar={!section.audio}
+          disableSpeech={Boolean(section.audio)}
          />
         </div>
        ) : shouldDeferSection ? (

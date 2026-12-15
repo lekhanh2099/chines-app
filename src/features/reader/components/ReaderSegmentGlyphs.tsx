@@ -85,7 +85,10 @@ export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): Lear
      item.end >= grapheme.index + grapheme.segment.length &&
      segment.zh.slice(item.start, item.end) === item.text,
    );
-   const playable = Boolean(services.speech) && /\p{Script=Han}/u.test(grapheme.segment);
+   const sectionAllowsSpeech =
+    Boolean(services.speech) &&
+    !(segment.sectionId !== undefined && services.speechDisabledSectionIds?.has(segment.sectionId));
+   const playable = sectionAllowsSpeech && /\p{Script=Han}/u.test(grapheme.segment);
    return {
     highlighted: annotation !== undefined,
     highlightColor: annotation?.color ?? "",

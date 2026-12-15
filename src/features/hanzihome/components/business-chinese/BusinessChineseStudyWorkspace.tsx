@@ -67,6 +67,18 @@ export function BusinessChineseStudyWorkspace({
   () => businessChineseReaderVocabulary(collectTextbookLessonVocabulary(lesson)),
   [lesson],
  );
+ const audioSectionIds = useMemo(
+  () =>
+   new Set(
+    lesson.sections.filter((section) => Boolean(section.audio)).map((section) => section.id),
+   ),
+  [lesson.sections],
+ );
+ const allTextSectionsHaveAudio = useMemo(() => {
+  if (activeView !== "text") return false;
+  const textSections = lesson.sections.filter((section) => section.category === "text");
+  return textSections.length > 0 && textSections.every((section) => Boolean(section.audio));
+ }, [activeView, lesson.sections]);
  useBusinessChineseLessonResume(lessonView);
  useReadingFocusWorkspace();
 
@@ -75,6 +87,7 @@ export function BusinessChineseStudyWorkspace({
    placeToolbarInLayout,
    compactContent: true,
    vocabulary,
+   speechDisabledSectionIds: audioSectionIds,
    toolbar: {
     hidePinyinToggle: true,
     hideTranslationToggle: true,
@@ -113,6 +126,7 @@ export function BusinessChineseStudyWorkspace({
    bookKey,
    displayMode,
    vocabulary,
+   audioSectionIds,
   ],
  );
 
@@ -126,6 +140,7 @@ export function BusinessChineseStudyWorkspace({
      document={readerDocument}
      bookKey={bookKey}
      services={workspaceReaderServices}
+     disableSpeech={allTextSectionsHaveAudio}
     />
    </ReaderPronunciationSessionProvider>
   </MandarinTtsProvider>

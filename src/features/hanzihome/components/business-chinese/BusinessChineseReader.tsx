@@ -12,12 +12,15 @@ export function BusinessChineseReader({
  bookKey,
  services,
  stickyToolbar = true,
+ disableSpeech = false,
 }: {
  document: ReaderDocumentModel;
  bookKey: string;
  services?: ReaderServices;
  /** Off under a sticky audio player, so the two bars never stack over the text. */
  stickyToolbar?: boolean;
+ /** Disables TTS playback and read-aloud toolbar when the section has its own audio recording. */
+ disableSpeech?: boolean;
 }) {
  const integration = useLessonReader({
   document,
@@ -28,6 +31,7 @@ export function BusinessChineseReader({
   () => ({
    ...integration.services,
    ...services,
+   ...(disableSpeech ? { speech: undefined } : {}),
    compactContent: true,
    toolbar: {
     stickyOffset: "page",
@@ -37,6 +41,12 @@ export function BusinessChineseReader({
     ...integration.services.toolbar,
     ...services?.toolbar,
     ...(stickyToolbar ? {} : { stickyOffset: "none" }),
+    ...(disableSpeech
+     ? {
+        hideSegmentNavigation: true,
+        hideToolbar: !services?.toolbar?.leadingActions && !services?.toolbar?.actions,
+       }
+     : {}),
    },
    renderReader: ({ content, toolbar }) => {
     const workspace = services?.renderReader ? (
@@ -61,6 +71,7 @@ export function BusinessChineseReader({
    integration.updateDisplay,
    services,
    stickyToolbar,
+   disableSpeech,
   ],
  );
 

@@ -33,6 +33,8 @@ export type ReaderServices = {
   hideTranslationToggle?: boolean;
   /** Hides previous / segment counter / next / restart (the surface offers its own navigation). */
   hideSegmentNavigation?: boolean;
+  /** Hides the entire reader toolbar when the surface already provides its own audio player. */
+  hideToolbar?: boolean;
  };
  renderReader?: (input: { content: ReactNode; toolbar: ReactNode }) => ReactNode;
  placeToolbarInLayout?: boolean;
@@ -41,6 +43,8 @@ export type ReaderServices = {
  renderSegment?: (input: { segment: ReaderSegment; content: ReactNode }) => ReactNode;
  renderSection?: (input: { section: ReaderSection; content: ReactNode }) => ReactNode;
  speech?: ReaderSpeechService;
+ /** Reader section IDs that have real audio recordings and must not trigger TTS playback. */
+ speechDisabledSectionIds?: ReadonlySet<string>;
  lookup?: (selection: ReaderSelection) => void;
  annotations?: {
   items: readonly ReaderAnnotation[];

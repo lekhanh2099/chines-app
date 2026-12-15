@@ -54,10 +54,17 @@ function ReaderFrame({ className }: { className?: string }) {
  const t = useTranslations("Reader.study.chrome.surface");
  const commands = useReaderCommands();
  const { actions } = useReaderStore();
- const { speech, renderReader, placeToolbarInLayout } = useReaderServices();
+ const { speech, speechDisabledSectionIds, toolbar, renderReader, placeToolbarInLayout } =
+  useReaderServices();
  const inlineToolbar = Boolean(renderReader && placeToolbarInLayout);
+ const hideToolbar = Boolean(toolbar?.hideToolbar);
  const status = useReaderSelector((state) => state.playback.status);
  const focus = useReaderSelector((state) => state.ui.focusMode);
+ const activeSectionId = useReaderSelector((state) => {
+  const segmentId = state.navigation.activeSegmentId ?? "";
+  return state.content.segmentsById[segmentId]?.sectionId ?? "";
+ });
+ const canSpeakActiveSection = Boolean(speech) && !speechDisabledSectionIds?.has(activeSectionId);
  const content = (
   <section
    aria-label={t("aria")}
@@ -79,7 +86,7 @@ function ReaderFrame({ className }: { className?: string }) {
      )
     )
      return;
-    if (event.key === " " && speech) {
+    if (event.key === " " && canSpeakActiveSection) {
      event.preventDefault();
      if (status === "playing") commands.pause();
      else if (status === "paused") commands.resume();
@@ -114,11 +121,14 @@ function ReaderFrame({ className }: { className?: string }) {
     event.clipboardData.setData("text/plain", fragment.textContent ?? "");
    }}
   >
-   {inlineToolbar ? null : <ReaderToolbar />}
+   {inlineToolbar || hideToolbar ? null : <ReaderToolbar />}
    <ReaderContent />
   </section>
  );
  return renderReader
-  ? renderReader({ content, toolbar: inlineToolbar ? <ReaderToolbar inline /> : null })
+  ? renderReader({
+     content,
+     toolbar: inlineToolbar && !hideToolbar ? <ReaderToolbar inline /> : null,
+    })
   : content;
 }

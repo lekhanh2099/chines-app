@@ -101,7 +101,7 @@ export function BusinessChineseSection({
        weight="black"
        compactHanzi
        learnerContent={learnerContent}
-       speakable={section.category !== "practice"}
+       speakable={section.category !== "practice" && !section.audio}
       />
      </header>
     ) : null}
@@ -177,7 +177,7 @@ export function BusinessChineseSection({
           weight="black"
           grammar={section.category === "grammar"}
           practice={section.category === "practice"}
-          speakable={section.category !== "practice"}
+          speakable={section.category !== "practice" && !section.audio && !block.audioCue}
          />
         );
         if (!block.audioCue) return subheadingNode;
@@ -202,6 +202,7 @@ export function BusinessChineseSection({
           block={block}
           displayMode={displayMode}
           pairedAnswer={pairedAnswers.get(block.id)}
+          speakable={!section.audio && !block.audioCue}
          />
         );
        }
@@ -224,7 +225,7 @@ export function BusinessChineseSection({
              text={phrase}
              displayMode={displayMode}
              learnerContent
-             speakable
+             speakable={!section.audio && !block.audioCue}
              variant="body"
             />
            </div>
@@ -244,6 +245,7 @@ export function BusinessChineseSection({
          weight={section.category === "grammar" ? "normal" : undefined}
          grammar={section.category === "grammar"}
          practice={section.category === "practice"}
+         speakable={!section.audio && !block.audioCue}
         />
        );
       });

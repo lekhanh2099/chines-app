@@ -1067,14 +1067,23 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    const markup = renderWorkspace(
     <BusinessChineseStudyWorkspace books={getTextbookCatalog()} lesson={lesson} />,
    );
+   const hasUnrecordedTextSection = lesson.sections.some(
+    (section) => section.category === "text" && !section.audio,
+   );
    expect(markup).not.toContain(businessChineseMessages.sidebarLabel);
    expect(markup).not.toContain(businessChineseMessages.bookSelectLabel);
    expect(markup).not.toContain("<aside");
    expect(markup).not.toContain("xl:grid-cols-[3.25rem_minmax(0,1fr)]");
    expect(markup).toContain("Trong trang");
-   expect(markup).toContain("Nghe bài");
+   if (hasUnrecordedTextSection) {
+    expect(markup).toContain("Nghe bài");
+   } else {
+    expect(markup).not.toContain("Nghe bài");
+   }
    expect(markup).toContain("2xl:grid-cols-[15rem_minmax(0,1fr)]");
-   expect(markup.indexOf("Trong trang")).toBeLessThan(markup.indexOf("data-reader-toolbar"));
+   if (markup.includes("data-reader-toolbar")) {
+    expect(markup.indexOf("Trong trang")).toBeLessThan(markup.indexOf("data-reader-toolbar"));
+   }
    expect(markup).toContain('<span class="min-w-0 truncate">');
   },
   15_000,
@@ -1812,5 +1821,57 @@ describe("textbook persisted settings and view", fullLessonRenderTimeout, () => 
   expect(
    readerDocumentMock.mock.calls.some(([document]) => document.id === `${lesson1.id}:text`),
   ).toBe(true);
+ });
+
+ it("omits TTS toolbar and double-click TTS in listening sections that have real audio", () => {
+  const books = getTextbookCatalog();
+  const lesson = getTextbookLesson("nghe-han-ngu-3", 1);
+  if (!lesson) throw new Error("Expected Nghe Hán ngữ 3 lesson 1.");
+  mockParams = new URLSearchParams("lesson=1&tab=text");
+
+  const markup = renderWorkspace(<BusinessChineseStudyWorkspace books={books} lesson={lesson} />);
+  expect(markup).toContain("<audio");
+  expect(markup).not.toContain("Nghe bài");
+  expect(markup).not.toContain("Nhấn đúp để đọc từ chữ");
+ });
+
+ it("disables double-click TTS only in recorded sections on mixed-audio text tabs", () => {
+  const books = getTextbookCatalog();
+  const baseLesson = getTextbookLesson("tm3", 1);
+  if (!baseLesson) throw new Error("Expected Hán thương mại 3 lesson 1.");
+  const textSections = baseLesson.sections.filter((section) => section.category === "text");
+  const recordedSection = textSections.find((section) => Boolean(section.audio));
+  if (!recordedSection) throw new Error("Expected a recorded text section.");
+  const unrecordedSection = {
+   ...recordedSection,
+   id: `${recordedSection.id}-tts-fallback`,
+   title: "Fallback text without audio",
+   audio: undefined,
+   blocks: recordedSection.blocks.slice(0, 1).map((block) => ({
+    ...block,
+    id: `${block.id}-tts-fallback`,
+   })),
+  };
+  const mixedLesson = {
+   ...baseLesson,
+   sections: [recordedSection, unrecordedSection],
+  };
+  mockParams = new URLSearchParams("lesson=1&tab=text");
+
+  const markup = renderWorkspace(
+   <BusinessChineseStudyWorkspace books={books} lesson={mixedLesson} />,
+  );
+  const recordedMarkup =
+   markup.match(
+    new RegExp(`<section[^>]*data-reader-section="${recordedSection.id}"[\\s\\S]*?</section>`),
+   )?.[0] ?? "";
+  const unrecordedMarkup =
+   markup.match(
+    new RegExp(`<section[^>]*data-reader-section="${unrecordedSection.id}"[\\s\\S]*?</section>`),
+   )?.[0] ?? "";
+
+  expect(recordedMarkup).not.toBe("");
+  expect(recordedMarkup).not.toContain("Nhấn đúp để đọc từ chữ");
+  expect(unrecordedMarkup).toContain("Nhấn đúp để đọc từ chữ");
  });
 });
