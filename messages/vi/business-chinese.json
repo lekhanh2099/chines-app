@@ -1,5 +1,9 @@
 {
  "bookSelectLabel": "Chọn giáo trình",
+ "pinnedBooks": "Giáo trình đã ghim",
+ "pinnedBooksCount": "Đã ghim ({count})",
+ "pinBook": "Ghim giáo trình",
+ "unpinBook": "Bỏ ghim giáo trình",
  "lessonSelectLabel": "Chọn bài học",
  "bookLabel": "Quyển",
  "sidebarLabel": "Quyển và bài",

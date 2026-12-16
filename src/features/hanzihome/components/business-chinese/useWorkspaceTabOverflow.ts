@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 
 /**
  * How many lesson/article tabs fit comfortably on the tab row:
- * 1 on phones, scaled for tablets, and all tabs once horizontal room is available
- * (reserving extra space only when an inline reader toolbar sits on the same row).
+ * 3–4 on phones when the row has no inline toolbar (1 before hydration or with an inline toolbar),
+ * scaled for tablets, and all tabs once horizontal room is available.
  */
 export function useWorkspaceTabCapacity({
  hasInlineToolbar = false,
@@ -17,6 +17,7 @@ export function useWorkspaceTabCapacity({
   const wideDesktop = window.matchMedia("(min-width: 80rem)");
   const medium = window.matchMedia("(min-width: 46rem)");
   const tablet = window.matchMedia("(min-width: 40rem)");
+  const mobileWide = window.matchMedia("(min-width: 23rem)");
   const update = () => {
    if (hasInlineToolbar) {
     setTabCapacity(
@@ -24,16 +25,20 @@ export function useWorkspaceTabCapacity({
     );
     return;
    }
-   setTabCapacity(medium.matches ? Number.MAX_SAFE_INTEGER : tablet.matches ? 5 : 1);
+   setTabCapacity(
+    medium.matches ? Number.MAX_SAFE_INTEGER : tablet.matches ? 5 : mobileWide.matches ? 4 : 3,
+   );
   };
   update();
   wideDesktop.addEventListener("change", update);
   medium.addEventListener("change", update);
   tablet.addEventListener("change", update);
+  mobileWide.addEventListener("change", update);
   return () => {
    wideDesktop.removeEventListener("change", update);
    medium.removeEventListener("change", update);
    tablet.removeEventListener("change", update);
+   mobileWide.removeEventListener("change", update);
   };
  }, [hasInlineToolbar]);
  return tabCapacity;

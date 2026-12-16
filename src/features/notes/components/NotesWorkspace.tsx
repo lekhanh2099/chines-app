@@ -177,6 +177,7 @@ export function NotesWorkspace() {
    {libraryError}
    <WorkspaceCommandHeader
     title={t("title")}
+    hideTitle
     meta={
      <Typography as="span" variant="caption" tone="muted">
       {t("count", { count: notes.length })}

@@ -15,10 +15,14 @@ vi.mock("@/i18n/navigation", () => ({
  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 
+let mockLearningState = emptyLearningState;
+const mockUpdateSettings = vi.fn();
+
 vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
  useLearningState: () => ({
-  state: emptyLearningState,
+  state: mockLearningState,
   isLoading: false,
+  updateSettings: mockUpdateSettings,
  }),
 }));
 
@@ -89,5 +93,37 @@ describe("BusinessChineseBookSelector", () => {
   expect(markup).toContain("Nhịp cầu Hán ngữ");
   expect(markup).toContain("Đọc hiểu");
   expect(markup).toContain("Khẩu ngữ Trung cấp 1");
+  expect(markup).toContain(`aria-label="${messages.BusinessChinese.pinBook}"`);
+ });
+
+ it("shows pinned textbooks in a dedicated top group with unpin controls", async () => {
+  mockLearningState = {
+   ...emptyLearningState,
+   settings: {
+    ...emptyLearningState.settings,
+    pinnedBooks: ["tm3", "nhip-cau"],
+   },
+  };
+  try {
+   const messages = await loadAppMessages("vi");
+   const markup = renderToStaticMarkup(
+    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <BusinessChineseBookSelector
+      currentBookKey="tm3"
+      currentBookLabel="Hán thương mại 3"
+      focusModeEnabled={false}
+     />
+    </NextIntlClientProvider>,
+   );
+
+   const pinnedHeading = messages.BusinessChinese.pinnedBooksCount.replace("{count}", "2");
+   expect(markup).toContain(pinnedHeading);
+   expect(markup.indexOf(pinnedHeading)).toBeLessThan(
+    markup.indexOf(messages.Common.library.groups.hanyu.title),
+   );
+   expect(markup).toContain(`aria-label="${messages.BusinessChinese.unpinBook}"`);
+  } finally {
+   mockLearningState = emptyLearningState;
+  }
  });
 });

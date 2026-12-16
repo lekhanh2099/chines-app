@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 
 type WorkspaceCommandHeaderProps = {
  title: ReactNode;
+ hideTitle?: boolean;
  description?: ReactNode;
  meta?: ReactNode;
  search?: ReactNode;
@@ -15,6 +16,7 @@ type WorkspaceCommandHeaderProps = {
 
 export function WorkspaceCommandHeader({
  title,
+ hideTitle = false,
  description,
  meta,
  search,
@@ -38,7 +40,7 @@ export function WorkspaceCommandHeader({
        tone="default"
        weight="bold"
        clamp="one"
-       className="min-w-0"
+       className={hideTitle ? "sr-only" : "min-w-0"}
       >
        {title}
       </Typography>

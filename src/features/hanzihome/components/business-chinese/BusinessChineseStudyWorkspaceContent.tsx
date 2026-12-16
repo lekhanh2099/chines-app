@@ -72,8 +72,6 @@ export function BusinessChineseStudyWorkspaceContent({
  initialReviewMode = "flashcard",
  onActiveViewChange,
  tabs,
- isLessonBookmarked,
- onToggleLessonBookmark,
  readerContent,
  readerToolbar,
  hasWideToolbar,
@@ -86,8 +84,6 @@ export function BusinessChineseStudyWorkspaceContent({
  initialReviewMode?: BusinessChineseReviewMode;
  onActiveViewChange: (value: string) => void;
  tabs: SegmentedControlItem<string>[];
- isLessonBookmarked: boolean;
- onToggleLessonBookmark: () => void;
  readerContent: ReactNode;
  readerToolbar: ReactNode;
  hasWideToolbar: boolean;
@@ -242,12 +238,7 @@ export function BusinessChineseStudyWorkspaceContent({
   <LessonExerciseResultsProvider lessonId={lesson.id}>
    <BusinessChineseAnnotationsContext.Provider value={annotationsContextValue}>
     <ReaderServicesContext.Provider value={readerServicesValue}>
-     <BusinessChineseHeaderContextBridge
-      books={books}
-      lesson={lesson}
-      isLessonBookmarked={isLessonBookmarked}
-      onToggleLessonBookmark={onToggleLessonBookmark}
-     />
+     <BusinessChineseHeaderContextBridge books={books} lesson={lesson} />
      <div className="hanzihome-static-page hanzihome-workspace-page min-w-0">
       <div className="hanzihome-workspace-shell flex w-full max-w-full flex-col gap-2">
        <BusinessChineseLessonHeading books={books} lesson={lesson} />

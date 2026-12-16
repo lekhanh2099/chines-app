@@ -18,7 +18,6 @@ import { useOptionalClientSession } from "@/components/providers/QueryProvider";
 import { ActionCard } from "@/components/ui/actions/action-card";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Label } from "@/components/ui/forms/label";
-import { PageHeader } from "@/components/ui/layout/page-header";
 import { Separator } from "@/components/ui/layout/separator";
 import { Switch } from "@/components/ui/forms/switch";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
@@ -93,7 +92,9 @@ export function SettingsPageContent({
  return (
   <PageContainer>
    <div className="grid w-full min-w-0 gap-3">
-    <PageHeader title={t("title")} density="compact" />
+    <Typography as="h1" variant="pageTitle" className="sr-only">
+     {t("title")}
+    </Typography>
 
     <Tabs<z.infer<typeof SettingsSectionSchema>>
      className="w-full min-w-0"
