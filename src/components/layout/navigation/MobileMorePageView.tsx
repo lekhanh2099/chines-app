@@ -4,7 +4,7 @@ import { useContext, useState } from "react";
 import { QueryClientContext } from "@tanstack/react-query";
 import { useSelector } from "@tanstack/react-store";
 import { useLocale, useTranslations } from "next-intl";
-import { ChevronRight, LockKeyhole, LogOut, Moon, Sun, UserRound } from "lucide-react";
+import { ChevronRight, LockKeyhole, LogOut, Moon, Search, Sun, UserRound } from "lucide-react";
 import { toast } from "sonner";
 
 import { getAccountProfile, signOutLocalSession } from "@/components/layout/header/profile-account";
@@ -24,6 +24,7 @@ import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { globalSearchStore } from "@/stores/search/global-search-store";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { navigationPendingStore } from "@/stores/shell/navigation-pending-store";
 
@@ -184,7 +185,7 @@ export function MobileMorePageView({ canManageContent }: { canManageContent: boo
  return (
   <PageContainer>
    <div className="grid w-full gap-4 pb-4">
-    <Typography as="h1" variant="pageTitle">
+    <Typography as="h1" variant="pageTitle" className="sr-only">
      {t("morePage.title")}
     </Typography>
 
@@ -227,6 +228,14 @@ export function MobileMorePageView({ canManageContent }: { canManageContent: boo
       <Card variant="section" padding="lg">
        <nav aria-label={t("morePage.sections.studyAndReference")}>
         <ul className="grid grid-cols-4 gap-x-1 gap-y-3 sm:grid-cols-5 lg:grid-cols-4">
+         <li className="min-w-0">
+          <MoreActionTile
+           label={t("morePage.actions.search")}
+           icon={Search}
+           tone="accent"
+           onClick={globalSearchStore.actions.openSearch}
+          />
+         </li>
          {studyItems.map((itemId) => {
           const item = navigationItems[itemId];
           return (

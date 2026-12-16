@@ -1,13 +1,11 @@
 "use client";
 
-import { Headphones } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
-import { PageHeader } from "@/components/ui/layout/page-header";
 import { Link } from "@/i18n/navigation";
 
 import { SkillsHubReadingSection } from "./components/SkillsHubReadingSection";
@@ -29,11 +27,10 @@ export function SkillsHubPage({ canManageContent }: { canManageContent: boolean 
  return (
   <PageContainer>
    <div className="grid min-w-0 gap-3">
-    <div className="flex min-w-0 flex-wrap items-center gap-3">
-     <IconTile tone="accent" size="sm">
-      <Headphones aria-hidden="true" />
-     </IconTile>
-     <PageHeader title={t("header.title")} density="compact" className="min-w-0 flex-[1_1_10rem]" />
+    <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+     <Typography as="h1" variant="pageTitle" className="sr-only">
+      {t("header.title")}
+     </Typography>
      <SkillsHubWeekStrip />
     </div>
 

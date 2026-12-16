@@ -54,6 +54,7 @@ describe("MobileMorePageView", () => {
   expect(markup).not.toContain('href="/skills"');
   expect(markup).not.toContain('href="/notes"');
   expect(markup).not.toContain('href="/html-artifacts"');
+  expect(markup).toContain(messages.Shell.morePage.actions.search);
   expect(markup).toContain(messages.Shell.header.darkThemeShort);
   expect(markup).toContain(messages.Shell.header.focusModeShort);
   expect(markup).toContain(messages.Common.actions.signOut);

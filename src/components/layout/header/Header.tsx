@@ -2,12 +2,10 @@
 
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 import { LockKeyhole, Search, SlidersHorizontal, WifiOff } from "lucide-react";
-import { type User } from "@supabase/supabase-js";
 import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
 import { toast } from "sonner";
 
-import { useClientSession } from "@/components/providers/QueryProvider";
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import {
@@ -34,9 +32,10 @@ import {
 } from "./app-header-breadcrumb";
 import { FocusModeRouteGuard } from "../navigation/FocusModeRouteGuard";
 import { NotificationBell } from "./NotificationBell";
-import { ProfileSettingsMenu } from "./ProfileSettingsMenu";
 
 type BreadcrumbMessageKey =
+ | "breadcrumbs.home"
+ | "breadcrumbs.skillsHub"
  | "breadcrumbs.study"
  | "breadcrumbs.notebook"
  | "breadcrumbs.settings"
@@ -64,7 +63,6 @@ type HeaderProps = {
 };
 
 export function Header({ actions, quickSettingsExtras, quickListeningExtras }: HeaderProps = {}) {
- const { user } = useClientSession();
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
  const pathname = usePathname();
  const searchParams = useSearchParams();
@@ -110,7 +108,6 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
      <HeaderUtilityArea
       hideSearch={false}
       focusModeEnabled={focusModeEnabled}
-      user={user}
       onOpenSearch={globalSearchStore.actions.openSearch}
       onFocusModeEnabledChange={setFocusModeEnabled}
       actions={actions}
@@ -147,7 +144,7 @@ function SimpleRouteBreadcrumb({ breadcrumb }: { breadcrumb: SimpleHeaderBreadcr
  const label = t(breadcrumb.labelKey);
 
  return (
-  <AppHeaderBreadcrumb className="hidden min-w-0 md:inline-flex">
+  <AppHeaderBreadcrumb className="inline-flex min-w-0">
    {breadcrumb.parent ? (
     <>
      <AppHeaderBreadcrumbItem>
@@ -166,6 +163,9 @@ function SimpleRouteBreadcrumb({ breadcrumb }: { breadcrumb: SimpleHeaderBreadcr
 }
 
 function getSimpleHeaderBreadcrumb(pathname: string): SimpleHeaderBreadcrumb | null {
+ if (pathname === "/") return { labelKey: "breadcrumbs.home" };
+ if (pathname === "/skills") return { labelKey: "breadcrumbs.skillsHub" };
+ if (pathname === "/notes") return { labelKey: "breadcrumbs.notes" };
  if (pathname === "/notebook") return { labelKey: "breadcrumbs.notebook" };
  if (pathname === "/settings") return { labelKey: "breadcrumbs.settings" };
  if (pathname === "/radicals") return { labelKey: "breadcrumbs.radicals" };
@@ -191,7 +191,6 @@ function getSimpleHeaderBreadcrumb(pathname: string): SimpleHeaderBreadcrumb | n
 function HeaderUtilityArea({
  hideSearch,
  focusModeEnabled,
- user,
  onOpenSearch,
  onFocusModeEnabledChange,
  actions,
@@ -200,7 +199,6 @@ function HeaderUtilityArea({
 }: {
  hideSearch: boolean;
  focusModeEnabled: boolean;
- user?: User | null;
  onOpenSearch: () => void;
  onFocusModeEnabledChange: (enabled: boolean) => void;
  actions?: ReactNode;
@@ -223,7 +221,7 @@ function HeaderUtilityArea({
      aria-label={t("header.openSearch")}
      title={t("header.search")}
      size="icon"
-     className="tactile:lg:hidden"
+     className="hidden lg:inline-flex tactile:lg:hidden"
     >
      <Search />
     </Button>
@@ -245,6 +243,7 @@ function HeaderUtilityArea({
        id="header-quick-settings-trigger"
        aria-label={studyControlsLabel}
        title={studyControlsLabel}
+       className="hidden lg:inline-flex"
       />
      }
     >
@@ -295,7 +294,6 @@ function HeaderUtilityArea({
      </BasePopoverPositioner>
     </BasePopover.Portal>
    </BasePopover.Root>
-   <ProfileSettingsMenu user={user} focusModeEnabled={focusModeEnabled} className="lg:hidden" />
   </div>
  );
 }

@@ -50,8 +50,6 @@ export function BusinessChineseStudyWorkspace({
   bookKey,
   shouldRestoreLesson,
   displayMode,
-  isLessonBookmarked,
-  handleToggleCurrentLessonBookmark,
   tabs,
   activeView,
   initialReviewMode,
@@ -102,8 +100,6 @@ export function BusinessChineseStudyWorkspace({
      initialReviewMode={initialReviewMode}
      onActiveViewChange={setActiveView}
      tabs={tabs}
-     isLessonBookmarked={isLessonBookmarked}
-     onToggleLessonBookmark={handleToggleCurrentLessonBookmark}
      readerContent={content}
      readerToolbar={toolbar}
      hasWideToolbar={hasWideToolbar}
@@ -120,8 +116,6 @@ export function BusinessChineseStudyWorkspace({
    initialReviewMode,
    setActiveView,
    tabs,
-   isLessonBookmarked,
-   handleToggleCurrentLessonBookmark,
    hasWideToolbar,
    bookKey,
    displayMode,

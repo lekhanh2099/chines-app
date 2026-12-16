@@ -18,7 +18,6 @@ import {
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 import { BusinessChineseBookSelector } from "./BusinessChineseBookSelector";
-import { BusinessChineseLessonActions } from "./BusinessChineseWorkspaceToolbar";
 import { BusinessChineseLessonSelector } from "./BusinessChineseLessonSelector";
 
 const headerOwnerId = "business-chinese-study";
@@ -26,13 +25,9 @@ const headerOwnerId = "business-chinese-study";
 export function BusinessChineseHeaderContextBridge({
  books,
  lesson,
- isLessonBookmarked,
- onToggleLessonBookmark,
 }: {
  books: TextbookBookSummary[];
  lesson: TextbookLesson;
- isLessonBookmarked: boolean;
- onToggleLessonBookmark: () => void;
 }) {
  const t = useTranslations("BusinessChinese");
  const tNavigation = useTranslations("Shell.navigation.items");
@@ -76,7 +71,7 @@ export function BusinessChineseHeaderContextBridge({
       </>
      ) : (
       <>
-       <AppHeaderBreadcrumbItem className="min-w-0 shrink-0">
+       <AppHeaderBreadcrumbItem className="min-w-0 shrink">
         <BusinessChineseBookSelector
          currentBookKey={lesson.bookKey}
          currentBookLabel={selectedBook?.label ?? lesson.bookLabel}
@@ -86,7 +81,7 @@ export function BusinessChineseHeaderContextBridge({
        <AppHeaderBreadcrumbSeparator />
       </>
      )}
-     <AppHeaderBreadcrumbItem className="min-w-0">
+     <AppHeaderBreadcrumbItem className="min-w-0 flex-1 sm:flex-none">
       <BusinessChineseLessonSelector
        books={books}
        lesson={lesson}
@@ -94,24 +89,9 @@ export function BusinessChineseHeaderContextBridge({
       />
      </AppHeaderBreadcrumbItem>
     </AppHeaderBreadcrumb>
-    <BusinessChineseLessonActions
-     isLessonBookmarked={isLessonBookmarked}
-     onToggleLessonBookmark={onToggleLessonBookmark}
-    />
    </>
   ),
-  [
-   books,
-   focusModeEnabled,
-   isSkillsHubBook,
-   lesson,
-   parentHref,
-   selectedBook,
-   t,
-   libraryLabel,
-   isLessonBookmarked,
-   onToggleLessonBookmark,
-  ],
+  [books, focusModeEnabled, isSkillsHubBook, lesson, parentHref, selectedBook, t, libraryLabel],
  );
 
  useEffect(() => {

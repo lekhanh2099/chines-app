@@ -119,6 +119,8 @@
   }
  },
  "breadcrumbs": {
+  "home": "Trang chủ",
+  "skillsHub": "Luyện kỹ năng",
   "study": "Học",
   "reader": "Trang học",
   "notebook": "Sổ tay",
@@ -249,7 +251,8 @@
    "personal": "Cá nhân"
   },
   "actions": {
-   "account": "Tài khoản"
+   "account": "Tài khoản",
+   "search": "Tìm kiếm"
   },
   "account": {
    "title": "Tài khoản của tôi",

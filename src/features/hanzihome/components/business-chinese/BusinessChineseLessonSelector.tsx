@@ -123,10 +123,11 @@ export function BusinessChineseLessonSelector({
     <Button
      type="button"
      variant="ghost"
+     size="toolbar"
      disabled={focusModeEnabled}
      aria-label={t("lessonSelectLabel")}
      className={cn(
-      "w-auto min-w-[9rem] max-w-[min(20rem,44vw)] justify-between md:max-w-[min(24rem,35vw)] xl:max-w-[28rem]",
+      "w-auto min-w-0 max-w-full justify-between sm:min-w-[9rem] sm:max-w-[min(20rem,44vw)] md:max-w-[min(24rem,35vw)] xl:max-w-[28rem]",
      )}
     >
      <span className="flex min-w-0 items-center gap-1.5 truncate">

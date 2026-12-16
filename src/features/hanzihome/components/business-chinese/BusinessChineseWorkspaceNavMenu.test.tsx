@@ -9,7 +9,6 @@ import {
  type BusinessChineseNavTab,
 } from "./BusinessChineseWorkspaceNavMenu";
 import { CompactSectionNavigation } from "./BusinessChineseSectionNavigation";
-import { BusinessChineseLessonActions } from "./BusinessChineseWorkspaceToolbar";
 
 vi.mock("@/components/ui/overlays/dropdown-menu", () => {
  const content = ({ children }: { children?: ReactNode }) => <>{children}</>;
@@ -63,36 +62,21 @@ describe("BusinessChineseWorkspaceNavMenu", () => {
   expect(markup).toBe("");
  });
 
- it.each(appLocales)(
-  "renders navigation and lesson utilities through real %s messages",
-  async (locale) => {
-   const messages = await loadAppMessages(locale);
-   for (const isLessonBookmarked of [false, true]) {
-    const markup = renderToStaticMarkup(
-     <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
-      <BusinessChineseWorkspaceNavMenu
-       tabs={mockTabs}
-       activeView="text"
-       onActiveViewChange={vi.fn()}
-      />
-      <BusinessChineseLessonActions
-       isLessonBookmarked={isLessonBookmarked}
-       onToggleLessonBookmark={vi.fn()}
-      />
-     </NextIntlClientProvider>,
-    );
-    expect(markup).toContain(messages.BusinessChinese.moreSectionsLabel);
-    expect(markup).toContain(messages.BusinessChinese.lessonOptions);
-    expect(markup).not.toContain(messages.BusinessChinese.voiceSettings.replaceAll("&", "&amp;"));
-    expect(markup).toContain(
-     isLessonBookmarked
-      ? messages.BusinessChinese.unbookmarkLesson
-      : messages.BusinessChinese.bookmarkLesson,
-    );
-    expect(markup).not.toContain("BusinessChinese.");
-   }
-  },
- );
+ it.each(appLocales)("renders overflow navigation through real %s messages", async (locale) => {
+  const messages = await loadAppMessages(locale);
+  const markup = renderToStaticMarkup(
+   <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <BusinessChineseWorkspaceNavMenu
+     tabs={mockTabs}
+     activeView="text"
+     onActiveViewChange={vi.fn()}
+    />
+   </NextIntlClientProvider>,
+  );
+  expect(markup).toContain(messages.BusinessChinese.moreSectionsLabel);
+  expect(markup).not.toContain(messages.BusinessChinese.voiceSettings.replaceAll("&", "&amp;"));
+  expect(markup).not.toContain("BusinessChinese.");
+ });
 
  it("wraps mixed Hanzi and punctuation inside a single span in Trong trang menu items", async () => {
   const messages = await loadAppMessages("vi");
