@@ -4,10 +4,15 @@ import { getTextbookLesson } from "@/features/hanzihome/static-json/business-chi
 import {
  type AttemptResult,
  initialPipDictationMode,
+ isPipDictationOtherDeckWord,
  nextPipDictationSpeechRate,
+ pipDictationMissedChars,
+ pipDictationRequeuePosition,
  pipDictationSummaryStats,
+ shiftPipDictationAttempts,
  shuffledPipDictationIndices,
 } from "./pip-dictation-utils";
+import { buildDictationDiff } from "@/features/hanzihome/practice/dictation-comparison";
 
 function result(score: number, responseMs: number): AttemptResult {
  return { score, responseMs, diff: [] };
@@ -44,6 +49,7 @@ describe("pip dictation helpers", () => {
    accuracy: 100,
    avgCpm: 0,
    perfectCount: 0,
+   wordCount: 3,
    mistakes: [],
   });
 
@@ -58,5 +64,52 @@ describe("pip dictation helpers", () => {
   expect(stats.avgCpm).toBe(first.hanzi.length * 60);
   expect(stats.mistakes).toEqual([second, third]);
   expect(stats.perfectCount).toBe(0);
+ });
+
+ it("counts a word queued again once, graded by its first answer", () => {
+  const lesson = getTextbookLesson("nhip-cau", 5);
+  if (lesson === null) throw new Error("fixture lesson missing");
+  const [first, second] = textbookLessonToReviewLesson(lesson).vocab;
+  if (!first || !second) throw new Error("fixture vocab missing");
+
+  const stats = pipDictationSummaryStats(
+   [first, second, first],
+   new Map([
+    [0, result(0, 0)],
+    [1, result(100, 0)],
+    [2, result(100, 0)],
+   ]),
+  );
+  expect(stats.wordCount).toBe(2);
+  expect(stats.accuracy).toBe(50);
+  expect(stats.mistakes).toEqual([first]);
+  expect(stats.perfectCount).toBe(1);
+ });
+
+ it("lists the expected characters an answer got wrong", () => {
+  expect(pipDictationMissedChars(buildDictationDiff("存款", "存歀"))).toBe("款");
+  expect(pipDictationMissedChars(buildDictationDiff("护照", "护"))).toBe("照");
+  expect(pipDictationMissedChars(buildDictationDiff("护照", "护照了"))).toBe("");
+  expect(pipDictationMissedChars(buildDictationDiff("护照", "护照"))).toBe("");
+ });
+
+ it("recognises an answer that is another word of the deck", () => {
+  const deck = new Set(["存款", "取款"]);
+  expect(isPipDictationOtherDeckWord(" 取款 ", "存款", deck)).toBe(true);
+  expect(isPipDictationOtherDeckWord("存款", "存款", deck)).toBe(false);
+  expect(isPipDictationOtherDeckWord("存歀", "存款", deck)).toBe(false);
+ });
+
+ it("queues a wrong word four cards later and shifts later attempts", () => {
+  expect(pipDictationRequeuePosition(2, 10)).toBe(6);
+  expect(pipDictationRequeuePosition(8, 10)).toBe(10);
+  const shifted = shiftPipDictationAttempts(
+   new Map([
+    [1, result(100, 0)],
+    [6, result(50, 0)],
+   ]),
+   6,
+  );
+  expect(Array.from(shifted.keys())).toEqual([1, 7]);
  });
 });

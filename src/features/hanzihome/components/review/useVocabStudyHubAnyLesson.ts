@@ -1,10 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
-import type { BookmarkedTextbookGroup, StudyBundle } from "./vocab-hub-adapter";
+import type {
+ BookmarkedLessonEntry,
+ BookmarkedTextbookGroup,
+ StudyBundle,
+} from "./vocab-hub-adapter";
 import {
  buildTextbookLessonGroups,
  findAnyLessonOption,
@@ -15,8 +19,9 @@ const loadTextbookStudy = () => import("./vocab-hub-adapter");
 const NO_TEXTBOOK_GROUPS: readonly BookmarkedTextbookGroup[] = [];
 
 /**
- * Owns the PiP "any lesson" source: lesson summaries of the library textbooks for
- * the picker (only while this source is active), the picked lesson and its deck. Picking a lesson never bookmarks it or touches workspace resume state.
+ * Owns the "Theo giáo trình" source: lesson summaries of the library textbooks for the
+ * checklist (only while this source is active), the checked lessons and their deck.
+ * Checking a lesson never bookmarks it or touches workspace resume state.
  */
 export function useVocabStudyHubAnyLesson({ enabled }: { enabled: boolean }) {
  const t = useTranslations("BusinessChinese.vocabHub.anyLesson");
@@ -31,36 +36,45 @@ export function useVocabStudyHubAnyLesson({ enabled }: { enabled: boolean }) {
   enabled,
   staleTime: Number.POSITIVE_INFINITY,
  });
- const [selection, setSelection] = useState("");
+ const [checkedLessonIds, setCheckedLessonIds] = useState<readonly string[]>([]);
+ const textbookGroups = textbookGroupsData ?? NO_TEXTBOOK_GROUPS;
 
- const groups = useMemo(
-  () => buildTextbookLessonGroups(textbookGroupsData ?? NO_TEXTBOOK_GROUPS),
-  [textbookGroupsData],
- );
- const option = useMemo(() => findAnyLessonOption(groups, selection), [groups, selection]);
- const staticLessonId = enabled && option ? option.lessonId : "";
- const staticEntry = useMemo(
-  () =>
-   (textbookGroupsData ?? NO_TEXTBOOK_GROUPS)
-    .flatMap((group) => group.lessons)
-    .find((lesson) => lesson.id === staticLessonId),
-  [staticLessonId, textbookGroupsData],
- );
+ const groups = useMemo(() => buildTextbookLessonGroups(textbookGroups), [textbookGroups]);
+ const checkedEntries = useMemo(() => {
+  const checked = new Set(checkedLessonIds);
+  return textbookGroups
+   .flatMap((group) => group.lessons)
+   .filter((lesson) => checked.has(lesson.id));
+ }, [checkedLessonIds, textbookGroups]);
+ const selection = checkedLessonIds.join(",");
+ // Every checked lesson must still exist; the first one stands for the whole pick.
+ const option =
+  checkedEntries.length > 0 && checkedEntries.length === checkedLessonIds.length
+   ? findAnyLessonOption(groups, `static:${checkedEntries[0]?.id ?? ""}`)
+   : undefined;
+ const loadedEntries = enabled && option ? checkedEntries : [];
+ const setLessonsChecked = useCallback((lessonIds: readonly string[], checked: boolean) => {
+  setCheckedLessonIds((current) =>
+   checked
+    ? [...current, ...lessonIds.filter((id) => !current.includes(id))]
+    : current.filter((id) => !lessonIds.includes(id)),
+  );
+ }, []);
 
- // Same key and data as a single bookmarked lesson's deck; no placeholder data,
- // so a new pick never shows the previous lesson's deck while loading.
+ // Same key and data as the bookmarked lessons' deck; no placeholder data, so a new
+ // pick never shows the previous deck while loading.
  const {
   data: staticBundle,
   isPending: isStaticBundlePending,
   isError: isStaticBundleError,
   refetch: refetchStaticBundle,
  } = useQuery({
-  queryKey: hanzihomeQueryKeys.bookmarkedTextbookBundle(staticEntry ? [staticEntry.id] : []),
-  queryFn: async () =>
-   (await loadTextbookStudy()).buildStudyBundleFromBookmarkedLessons(
-    staticEntry ? [staticEntry] : [],
-   ),
-  enabled: Boolean(staticEntry),
+  queryKey: hanzihomeQueryKeys.bookmarkedTextbookBundle(loadedEntries.map((lesson) => lesson.id)),
+  queryFn: async () => ({
+   ...(await (await loadTextbookStudy()).buildStudyBundleFromBookmarkedLessons(loadedEntries)),
+   title: describeCheckedLessons(loadedEntries),
+  }),
+  enabled: loadedEntries.length > 0,
   staleTime: Number.POSITIVE_INFINITY,
  });
 
@@ -101,9 +115,10 @@ export function useVocabStudyHubAnyLesson({ enabled }: { enabled: boolean }) {
 
  return {
   groups,
-  selection,
-  setSelection,
-  selectedLabel: option?.label ?? "",
+  textbookGroups,
+  checkedLessonIds,
+  checkedVocabCount: checkedEntries.reduce((sum, lesson) => sum + lesson.vocabCount, 0),
+  setLessonsChecked,
   isSummaryLoading,
   isSummaryError,
   bundle: deck.bundle,
@@ -111,4 +126,11 @@ export function useVocabStudyHubAnyLesson({ enabled }: { enabled: boolean }) {
   canRetry: deck.canRetry || isSummaryError,
   retry,
  };
+}
+
+/** "Hán thương mại 3 · Bài 1" for one lesson, "Hán thương mại 3 · 3 bài" for several. */
+function describeCheckedLessons(lessons: readonly BookmarkedLessonEntry[]) {
+ const books = [...new Set(lessons.map((lesson) => lesson.bookLabel))].join(", ");
+ const only = lessons.length === 1 ? lessons[0] : undefined;
+ return only ? `${only.bookLabel} · ${only.title}` : `${books} · ${lessons.length} bài`;
 }

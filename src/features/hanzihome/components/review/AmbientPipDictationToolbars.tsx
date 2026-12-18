@@ -25,9 +25,11 @@ import {
 } from "@/components/ui/overlays/base-popover";
 import {
  DropdownMenu,
+ DropdownMenuCheckboxItem,
  DropdownMenuContent,
  DropdownMenuRadioGroup,
  DropdownMenuRadioItem,
+ DropdownMenuSeparator,
  DropdownMenuTrigger,
 } from "@/components/ui/overlays/dropdown-menu";
 import {
@@ -106,6 +108,90 @@ function PipDictationShortcutLegend({
  );
 }
 
+/** Word-dictation mode menu, with the weak-words-only deck when any word is weak. */
+function PipDictationModeMenu({
+ session,
+ container,
+}: {
+ session: AmbientPipDictationSession;
+ container: HTMLElement | undefined;
+}) {
+ const {
+  dictationMode,
+  handleSelectDictationMode,
+  isWeakOnly,
+  weakWordCount,
+  handleToggleWeakOnly,
+ } = session;
+ const activeMode =
+  pipDictationModeOptions.find((option) => option.mode === dictationMode) ??
+  pipDictationModeOptions[0];
+ if (!activeMode) return null;
+ const showWeakOnlyOption = isWeakOnly || weakWordCount > 0;
+ return (
+  <DropdownMenu modal={false}>
+   <DropdownMenuTrigger asChild>
+    <Button
+     type="button"
+     variant="outline"
+     size="compact"
+     aria-label={`Chế độ chép từ: ${activeMode.label}`}
+    >
+     <span className="sm:hidden">{activeMode.shortLabel}</span>
+     <span className="hidden whitespace-nowrap sm:inline">{activeMode.label}</span>
+     <ChevronDown className="size-3.5" />
+    </Button>
+   </DropdownMenuTrigger>
+   <DropdownMenuContent
+    align="end"
+    density="compact"
+    className="w-max min-w-0"
+    container={container}
+   >
+    <DropdownMenuRadioGroup
+     value={dictationMode}
+     onValueChange={(value) => {
+      const next = pipDictationModeOptions.find((option) => option.mode === value);
+      if (next) handleSelectDictationMode(next.mode);
+     }}
+    >
+     {pipDictationModeOptions.map((option) => (
+      <DropdownMenuRadioItem
+       key={option.mode}
+       value={option.mode}
+       tone={option.mode === dictationMode ? "accent" : "default"}
+      >
+       <span className="grid gap-0.5">
+        <span className="whitespace-nowrap">{option.label}</span>
+        <StudyInstructionText as="span" variant="caption" tone="muted" weight="medium">
+         {option.description}
+        </StudyInstructionText>
+       </span>
+      </DropdownMenuRadioItem>
+     ))}
+    </DropdownMenuRadioGroup>
+    {showWeakOnlyOption ? (
+     <>
+      <DropdownMenuSeparator />
+      <DropdownMenuCheckboxItem
+       checked={isWeakOnly}
+       onCheckedChange={() => handleToggleWeakOnly()}
+       tone={isWeakOnly ? "accent" : "default"}
+      >
+       <span className="grid gap-0.5">
+        <span className="whitespace-nowrap">Chỉ từ yếu</span>
+        <StudyInstructionText as="span" variant="caption" tone="muted" weight="medium">
+         {`${weakWordCount} từ hay sai, gõ chậm hoặc nhầm`}
+        </StudyInstructionText>
+       </span>
+      </DropdownMenuCheckboxItem>
+     </>
+    ) : null}
+   </DropdownMenuContent>
+  </DropdownMenu>
+ );
+}
+
 /** Window title, progress badge and mode / rate / shuffle / auto-speak / shortcuts / close controls. */
 export function AmbientPipDictationHeader({
  session,
@@ -127,12 +213,10 @@ export function AmbientPipDictationHeader({
   currentIndex,
   totalCount,
   isRetryingMistakes,
-  dictationMode,
   sectionOptions,
   selectedSectionId,
   allSectionItemCount,
   hasRecording,
-  handleSelectDictationMode,
   handleSelectSection,
   handleCycleRate,
   speechRate,
@@ -140,11 +224,12 @@ export function AmbientPipDictationHeader({
   handleToggleShuffle,
   handleToggleAutoSpeak,
   isAutoSpeak,
+  isCurrentWordWeak,
+  isWeakOnly,
+  doneCount,
  } = session;
+ const progressRatio = totalCount > 0 ? Math.min(1, doneCount / totalCount) : 0;
  const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null);
- const activeMode =
-  pipDictationModeOptions.find((option) => option.mode === dictationMode) ??
-  pipDictationModeOptions[0];
  const activeSection = sectionOptions.find((section) => section.id === selectedSectionId);
  const activeSectionLabel = activeSection ? activeSection.label : `Tất cả (${allSectionItemCount})`;
  const modeTitleLabel = isSentenceDictation
@@ -153,17 +238,43 @@ export function AmbientPipDictationHeader({
    : lessonTitle
   : isRetryingMistakes
     ? `${lessonTitle} (Luyện từ sai)`
-    : lessonTitle;
+    : isWeakOnly
+      ? `${lessonTitle} (Từ yếu)`
+      : lessonTitle;
  return (
   <div
    ref={setRootElement}
-   className="border-b border-border-default/40 bg-surface-muted/30 px-3 py-1.5"
+   className="relative border-b border-border-default/40 bg-surface-muted/30 px-3 py-1.5"
   >
+   <div
+    role="progressbar"
+    aria-label={isSentenceDictation ? "Số câu đã làm" : "Số từ đã làm"}
+    aria-valuemin={0}
+    aria-valuemax={totalCount}
+    aria-valuenow={doneCount}
+    className="absolute inset-x-0 top-0 h-0.5 bg-surface-muted"
+   >
+    <div
+     className="h-full bg-primary transition-[width] duration-300"
+     style={{ width: `${progressRatio * 100}%` }}
+    />
+   </div>
    <div className="flex flex-wrap items-center justify-between gap-2">
     <div className="flex min-w-0 flex-auto items-center gap-1.5">
      <Badge variant="accent" size="sm" casing="natural" className="shrink-0">
       {isCompleted ? "Xong" : `${currentIndex + 1}/${totalCount}`}
      </Badge>
+     {isCurrentWordWeak && !isCompleted ? (
+      <Badge
+       variant="danger"
+       size="sm"
+       casing="natural"
+       className="shrink-0"
+       title="Từ này bạn hay viết sai"
+      >
+       hay sai
+      </Badge>
+     ) : null}
      <StudyInstructionText
       tone="secondary"
       weight="bold"
@@ -228,50 +339,8 @@ export function AmbientPipDictationHeader({
       </DropdownMenu>
      ) : null}
 
-     {!isSentenceDictation && activeMode ? (
-      <DropdownMenu modal={false}>
-       <DropdownMenuTrigger asChild>
-        <Button
-         type="button"
-         variant="outline"
-         size="compact"
-         aria-label={`Chế độ chép từ: ${activeMode.label}`}
-        >
-         <span className="sm:hidden">{activeMode.shortLabel}</span>
-         <span className="hidden whitespace-nowrap sm:inline">{activeMode.label}</span>
-         <ChevronDown className="size-3.5" />
-        </Button>
-       </DropdownMenuTrigger>
-       <DropdownMenuContent
-        align="end"
-        density="compact"
-        className="w-max min-w-0"
-        container={rootElement?.ownerDocument.body}
-       >
-        <DropdownMenuRadioGroup
-         value={dictationMode}
-         onValueChange={(value) => {
-          const next = pipDictationModeOptions.find((option) => option.mode === value);
-          if (next) handleSelectDictationMode(next.mode);
-         }}
-        >
-         {pipDictationModeOptions.map((option) => (
-          <DropdownMenuRadioItem
-           key={option.mode}
-           value={option.mode}
-           tone={option.mode === dictationMode ? "accent" : "default"}
-          >
-           <span className="grid gap-0.5">
-            <span className="whitespace-nowrap">{option.label}</span>
-            <StudyInstructionText as="span" variant="caption" tone="muted" weight="medium">
-             {option.description}
-            </StudyInstructionText>
-           </span>
-          </DropdownMenuRadioItem>
-         ))}
-        </DropdownMenuRadioGroup>
-       </DropdownMenuContent>
-      </DropdownMenu>
+     {!isSentenceDictation ? (
+      <PipDictationModeMenu session={session} container={rootElement?.ownerDocument.body} />
      ) : null}
 
      <Button

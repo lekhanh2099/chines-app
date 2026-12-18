@@ -4,9 +4,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { AmbientPipDictationCard } from "./AmbientPipDictationCard";
 import { pipDictationSectionOptions } from "./pip-dictation-utils";
 import {
+ pipDictationVoicePackRequests,
  runPipDictationShortcut,
  type PipDictationShortcutContext,
 } from "./useAmbientPipDictationEffects";
+import { recordVocabAttempt } from "./vocab-weakness-store";
+import {
+ DEFAULT_VIETNAMESE_VOICE,
+ sanitizeSpeechTextForVoice,
+} from "@/features/hanzihome/hooks/useFastMandarinSpeech";
+import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 import { dictationSourcesToPipItems } from "./vocab-hub-custom";
 import { textbookLessonToReviewLesson } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
 import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
@@ -269,16 +276,75 @@ describe("runPipDictationShortcut", () => {
  });
 
  it("maps Escape to edit-again when checked, stop when playing, and ignores when idle", () => {
-  const checkedCtx = makeShortcutContext({ isChecked: true, isPlaying: true });
+  const checkedCtx = makeShortcutContext({
+   isChecked: true,
+   isPlaying: true,
+  });
   expect(runPipDictationShortcut(keyEvent("Escape", "Escape"), true, checkedCtx)).toBe(true);
   expect(checkedCtx.handleEditAgain).toHaveBeenCalledTimes(1);
   expect(checkedCtx.stop).not.toHaveBeenCalled();
 
-  const playingCtx = makeShortcutContext({ isChecked: false, isPlaying: true });
+  const playingCtx = makeShortcutContext({
+   isChecked: false,
+   isPlaying: true,
+  });
   expect(runPipDictationShortcut(keyEvent("Escape", "Escape"), true, playingCtx)).toBe(true);
   expect(playingCtx.stop).toHaveBeenCalledTimes(1);
 
   const idleCtx = makeShortcutContext({ isChecked: false, isPlaying: false });
   expect(runPipDictationShortcut(keyEvent("Escape", "Escape"), true, idleCtx)).toBe(false);
+ });
+});
+
+describe("AmbientPipDictationCard silent grading", () => {
+ const lesson = getTextbookLesson("nhip-cau", 5);
+ if (!lesson) throw new Error("Lesson not found");
+ const vocab = textbookLessonToReviewLesson(lesson).vocab;
+
+ it("starts with the weak word, tags it and shows the session progress bar", () => {
+  const weakWord = vocab[3];
+  if (!weakWord) throw new Error("fixture vocab missing");
+  recordVocabAttempt({
+   hanzi: weakWord.hanzi,
+   score: 0,
+   responseMs: 1000,
+   usedHint: false,
+   missedChars: weakWord.hanzi,
+   confusedWithOtherWord: false,
+  });
+
+  const html = renderToStaticMarkup(
+   createElement(AmbientPipDictationCard, {
+    items: vocab,
+    initialMode: "meaning-to-zh",
+   }),
+  );
+
+  expect(html).toContain(getVocabDisplayMeaning(weakWord));
+  expect(html).toContain("hay sai");
+  expect(html).toContain('aria-label="Số từ đã làm"');
+  expect(html).toContain(`aria-valuemax="${vocab.length}"`);
+  expect(html).toContain('aria-valuenow="0"');
+ });
+});
+
+describe("pipDictationVoicePackRequests", () => {
+ it("asks for each word's Mandarin and cleaned Vietnamese voice once", () => {
+  const lesson = getTextbookLesson("nhip-cau", 5);
+  if (!lesson) throw new Error("Lesson not found");
+  const [first] = textbookLessonToReviewLesson(lesson).vocab;
+  if (!first) throw new Error("fixture vocab missing");
+
+  const requests = pipDictationVoicePackRequests([first, first], "zh-CN-XiaoxiaoNeural");
+  expect(requests).toEqual([
+   {
+    text: sanitizeSpeechTextForVoice(first.hanzi, "zh-CN-XiaoxiaoNeural"),
+    voice: "zh-CN-XiaoxiaoNeural",
+   },
+   {
+    text: sanitizeSpeechTextForVoice(getVocabDisplayMeaning(first), DEFAULT_VIETNAMESE_VOICE),
+    voice: DEFAULT_VIETNAMESE_VOICE,
+   },
+  ]);
  });
 });

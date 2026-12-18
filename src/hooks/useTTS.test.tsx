@@ -15,6 +15,12 @@ import {
  dialogueVoiceStore,
 } from "@/stores/speech/dialogue-voice-store";
 
+// The vocabulary voice pack has no clip for these texts, so speech goes to synthesis.
+vi.mock("@/lib/audio/voice-pack", () => ({
+ voicePackClipUrl: async () => "",
+ loadVoicePackClip: async () => new Blob(),
+}));
+
 vi.mock("@/lib/audio/tts-cache", () => ({
  buildCacheKey: (text: string, voice: string, rate: number) => `${voice}:${rate}:${text}`,
  getCachedAudio: vi.fn(async () => null),

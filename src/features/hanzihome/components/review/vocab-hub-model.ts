@@ -3,11 +3,18 @@ import {
  type ItWebQuickPreset,
  type ItWebVocabCorpus,
 } from "@/features/hanzihome/static-json/it-web-vocab-static-content";
+import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 import type { BookmarkedTextbookGroup, StudyBundle } from "./vocab-hub-adapter";
 import {
  buildExercisesFromVocabItems,
  customVocabListToHanziHomeVocabItems,
 } from "./vocab-hub-custom";
+import {
+ isHardVocabEntry,
+ isWeakVocabEntry,
+ vocabWeaknessEntry,
+ type VocabWeaknessMap,
+} from "./vocab-weakness-store";
 
 export type HubSourceMode = "it-quick" | "bookmarked-lessons" | "custom-vault" | "lessons";
 
@@ -96,4 +103,52 @@ export function buildCustomVaultBundle(
   grammarItems: [],
   practiceItems,
  };
+}
+
+/**
+ * The scope selector value ("all" | "book:<bookKey>" | "lesson:<lessonId>") that names the
+ * checked lessons, or "custom" when the checked set is none of those scopes.
+ */
+export function describeBookmarkedScope(
+ selectedLessons: BookmarkedTextbookGroup["lessons"],
+ bookmarkedGroups: readonly BookmarkedTextbookGroup[],
+ allBookmarkedLessons: BookmarkedTextbookGroup["lessons"],
+): string {
+ if (selectedLessons.length === allBookmarkedLessons.length) return "all";
+ const [onlyLesson] = selectedLessons;
+ if (selectedLessons.length === 1 && onlyLesson) return `lesson:${onlyLesson.id}`;
+ const selectedIds = new Set(selectedLessons.map((lesson) => lesson.id));
+ const matchedGroup = bookmarkedGroups.find(
+  (group) =>
+   group.lessons.length === selectedLessons.length &&
+   group.lessons.every((lesson) => selectedIds.has(lesson.id)),
+ );
+ return matchedGroup ? `book:${matchedGroup.bookKey}` : "custom";
+}
+
+/** Strips the "BÀI 1:" prefix that textbook lesson titles repeat before their own title. */
+export function stripLessonNumberPrefix(title: string) {
+ return title.replace(/^bài\s*\d+\s*[:：.·-]?\s*/iu, "").trim();
+}
+
+/**
+ * Applies a vocabulary filter chip ("all" | "weak" | "hard" | "lesson:<lessonId>") using the
+ * silent dictation grading for the weak and hard chips.
+ */
+export function filterHubVocab<T extends Pick<HanziHomeVocabItem, "hanzi" | "lessonId">>(
+ items: readonly T[],
+ filter: string,
+ weaknessMap: VocabWeaknessMap,
+): readonly T[] {
+ if (filter === "weak") {
+  return items.filter((item) => isWeakVocabEntry(vocabWeaknessEntry(weaknessMap, item.hanzi)));
+ }
+ if (filter === "hard") {
+  return items.filter((item) => isHardVocabEntry(vocabWeaknessEntry(weaknessMap, item.hanzi)));
+ }
+ if (filter.startsWith("lesson:")) {
+  const lessonId = filter.slice("lesson:".length);
+  return items.filter((item) => item.lessonId === lessonId);
+ }
+ return items;
 }

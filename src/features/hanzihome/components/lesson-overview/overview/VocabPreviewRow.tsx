@@ -45,11 +45,6 @@ export function VocabPreviewRow({
  footerAction?: ReactNode;
  children?: ReactNode;
 }) {
- const t = useTranslations("Vocab.cards");
- const learning = useLearningState();
- const customVocabList = learning.state.settings.customVocab ?? [];
- const isSavedToVault = customVocabList.some((word) => word.hanzi.trim() === hanzi.trim());
-
  const posTags = parsePartOfSpeech(category);
  const isLongWord = Array.from(hanzi.trim()).length > LONG_WORD_LENGTH;
 
@@ -107,29 +102,59 @@ export function VocabPreviewRow({
      <WordOccurrencesHint hanzi={hanzi} />
      <CharacterNoteHint text={hanzi} />
      {footerAction}
-     <Button
-      type="button"
-      variant={isSavedToVault ? "active" : "ghost"}
-      size="compact"
-      onClick={() =>
-       learning.toggleCustomVocabByHanzi({
-        hanzi,
-        pinyin,
-        meaning: rawMeaning || meaning || hanzi,
-        hanviet: rawHanviet || hanviet || undefined,
-        pos: category || undefined,
-       })
-      }
-      title={isSavedToVault ? t("savedInVaultTitle") : t("saveToVaultTitle")}
-      aria-label={
-       isSavedToVault ? t("removeFromVaultAria", { hanzi }) : t("saveToVaultAria", { hanzi })
-      }
-     >
-      {isSavedToVault ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
-     </Button>
+     <VocabVaultToggleButton
+      hanzi={hanzi}
+      pinyin={pinyin}
+      meaning={rawMeaning || meaning || hanzi}
+      hanviet={rawHanviet || hanviet}
+      category={category}
+     />
     </div>
    </div>
    {children}
   </Card>
+ );
+}
+
+/** Saves a word to, or removes it from, the learner's own vocabulary vault. */
+export function VocabVaultToggleButton({
+ hanzi,
+ pinyin,
+ meaning,
+ hanviet,
+ category,
+}: {
+ hanzi: string;
+ pinyin: string;
+ meaning: string;
+ hanviet: string;
+ category: string;
+}) {
+ const t = useTranslations("Vocab.cards");
+ const learning = useLearningState();
+ const customVocabList = learning.state.settings.customVocab ?? [];
+ const isSavedToVault = customVocabList.some((word) => word.hanzi.trim() === hanzi.trim());
+
+ return (
+  <Button
+   type="button"
+   variant={isSavedToVault ? "active" : "ghost"}
+   size="compact"
+   onClick={() =>
+    learning.toggleCustomVocabByHanzi({
+     hanzi,
+     pinyin,
+     meaning,
+     hanviet: hanviet || undefined,
+     pos: category || undefined,
+    })
+   }
+   title={isSavedToVault ? t("savedInVaultTitle") : t("saveToVaultTitle")}
+   aria-label={
+    isSavedToVault ? t("removeFromVaultAria", { hanzi }) : t("saveToVaultAria", { hanzi })
+   }
+  >
+   {isSavedToVault ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
+  </Button>
  );
 }

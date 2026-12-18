@@ -14,6 +14,12 @@ import {
  FastSpeechSuspendedContext,
 } from "./useFastMandarinSpeech";
 
+// The vocabulary voice pack has no clip for these texts, so speech goes to synthesis.
+vi.mock("@/lib/audio/voice-pack", () => ({
+ voicePackClipUrl: async () => "",
+ loadVoicePackClip: async () => new Blob(),
+}));
+
 function createMockVoice(name: string, lang: string): SpeechSynthesisVoice {
  return {
   default: false,

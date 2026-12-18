@@ -4,6 +4,10 @@ import { claimAudioFocus } from "@/lib/audio/audio-focus";
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { DEFAULT_MANDARIN_VOICE, MANDARIN_VOICE_STORAGE_KEY } from "@/hooks/useTTS";
 import { prefetchTTSAudio } from "@/hooks/tts/tts-audio-request";
+import { voicePackClipUrl } from "@/lib/audio/voice-pack";
+import { cleanMandarinSpeechText, cleanVietnameseSpeechText } from "@/lib/speech/speech-text-clean";
+
+export { cleanMandarinSpeechText, cleanVietnameseSpeechText };
 
 export const DEFAULT_VIETNAMESE_VOICE = "vi-VN-HoaiMyNeural";
 
@@ -21,56 +25,6 @@ export function normalizeSpeechRate(rate: number): number {
   }
  }
  return bestRate;
-}
-
-export function cleanVietnameseSpeechText(text: string): string {
- return text
-  .replace(/(?:^|(?<=[\s(,;]))VD\s*:/giu, "Ví dụ:")
-  .replace(/(?:^|(?<=[\s(,;]))đt\.?(?=\s|$|[),;])/giu, "động từ")
-  .replace(/(?:^|(?<=[\s(,;]))dt\.?(?=\s|$|[),;])/giu, "danh từ")
-  .replace(/(?:^|(?<=[\s(,;]))tt\.?(?=\s|$|[),;])/giu, "tính từ")
-  .replace(/(?:^|(?<=[\s(,;]))pt\.?(?=\s|$|[),;])/giu, "phó từ")
-  .replace(/(?:^|(?<=[\s(,;]))lt\.?(?=\s|$|[),;])/giu, "lượng từ")
-  .replace(/[\u4e00-\u9fff]+/gu, " ")
-  .replace(/[，。！？；：、“”‘’（）【】《》〈〉]/gu, " ")
-  .replace(/[_＿]{2,}/gu, ", ")
-  .replace(/(?:…+|\.{2,})/gu, ", ")
-  .replace(/\s*(?:\/|→|➔|=>|;)\s*/gu, ", ")
-  .replace(/\(\s*[,;.]*\s*\)/gu, "")
-  .replace(/\[\s*[,;.]*\s*\]/gu, "")
-  .replace(/\s+,/gu, ",")
-  .replace(/(?:,\s*){2,}/gu, ", ")
-  .replace(/^\s*[,;.]+\s*|\s*[,;]+\s*$/gu, "")
-  .replace(/\s+/gu, " ")
-  .trim();
-}
-
-export function cleanMandarinSpeechText(text: string): string {
- const withoutNumbering = text
-  .replace(/^\s*(?:\([0-9一二三四五六七八九十]+\)|[①②③④⑤⑥⑦⑧⑨⑩]|\d+[.、)）])\s*/u, "")
-  .replace(/[_＿]{2,}/gu, "，")
-  .replace(/…+/gu, "，")
-  .replace(/\([^()\u4e00-\u9fff]*[A-Za-zÀ-ỹ][^()\u4e00-\u9fff]*\)/gu, "")
-  .replace(/（[^（）\u4e00-\u9fff]*[A-Za-zÀ-ỹ][^（）\u4e00-\u9fff]*）/gu, "")
-  .replace(/\[[^[\]\u4e00-\u9fff]*[A-Za-zÀ-ỹ][^[\]\u4e00-\u9fff]*\]/gu, "")
-  .trim();
-
- if (/[\u4e00-\u9fff]/u.test(withoutNumbering) && /[À-ỹ]/u.test(withoutNumbering)) {
-  const chineseChunks = (
-   withoutNumbering.match(/[\p{Script=Han}\p{Number}%％，。！？；：、“”‘’《》]+/gu) ?? []
-  )
-   .map((segment) => segment.trim())
-   .filter((segment) => /[\u4e00-\u9fff]/u.test(segment));
-  if (chineseChunks.length > 0) {
-   return chineseChunks.join("，");
-  }
- }
-
- return withoutNumbering
-  .replace(/(?:，\s*){2,}/gu, "，")
-  .replace(/^\s*，+\s*|\s*，+\s*$/gu, "")
-  .replace(/\s+/gu, " ")
-  .trim();
 }
 
 export function sanitizeSpeechTextForVoice(text: string, voice: string): string {
@@ -448,13 +402,21 @@ export function useFastMandarinSpeech() {
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
-    void fetchMandarinAudioBlob(currentSegment.text, currentSegment.voice, rate, controller.signal)
-     .then((blob) => {
+    void Promise.all([
+     fetchMandarinAudioBlob(currentSegment.text, currentSegment.voice, rate, controller.signal),
+     voicePackClipUrl(
+      sanitizeSpeechTextForVoice(currentSegment.text, currentSegment.voice),
+      currentSegment.voice,
+     ),
+    ])
+     .then(([blob, packUrl]) => {
       if (runId !== runIdRef.current) return;
       if (blob && typeof Audio !== "undefined") {
        const url = URL.createObjectURL(blob);
        currentObjectUrlRef.current = url;
        const audio = new Audio(url);
+       // Synthesized speech is generated at `rate`; a voice-pack clip is recorded at natural speed.
+       if (packUrl) audio.playbackRate = rate;
        currentAudioRef.current = audio;
 
        const proceedNext = () => {

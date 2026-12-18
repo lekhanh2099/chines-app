@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { FolderPlus, PictureInPicture2 } from "lucide-react";
@@ -9,26 +9,21 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
-import {
- Select,
- SelectContent,
- SelectGroup,
- SelectItem,
- SelectTrigger,
- SelectValue,
-} from "@/components/ui/forms/select";
 import { Card } from "@/components/ui/layout/card";
 import { useDocumentPip } from "@/features/hanzihome/hooks/useDocumentPip";
 import { cn } from "@/lib/utils";
 import type { UniversalPipMode } from "./UniversalAmbientPip";
 import { UnifiedVocabStudyHubInlineFlow } from "./UnifiedVocabStudyHubInlineFlow";
+import { UnifiedVocabStudyHubLessonPicker } from "./UnifiedVocabStudyHubLessonPicker";
 import {
  AnyLessonScopeSelect,
  BookmarkedLessonScopeSelect,
  ItVocabScopeSelect,
 } from "./UnifiedVocabStudyHubScopeSelects";
+import { VocabHubSourceSelect } from "./UnifiedVocabStudyHubSourceSelect";
 import { useVocabStudyHubDeck } from "./useVocabStudyHubDeck";
-import { parseSourceMode, type HubSourceMode } from "./vocab-hub-model";
+import type { HubSourceMode } from "./vocab-hub-model";
+import { countVocabWeakness, useVocabWeaknessMap } from "./vocab-weakness-store";
 
 const CustomVocabVaultManager = dynamic(
  () => import("./CustomVocabVaultManager").then((module) => module.CustomVocabVaultManager),
@@ -51,7 +46,8 @@ export function UnifiedVocabStudyHub({
  defaultSource = "bookmarked-lessons",
  defaultOpenInline = false,
 }: UnifiedVocabStudyHubProps) {
- const tAnyLesson = useTranslations("BusinessChinese.vocabHub.anyLesson");
+ const tHub = useTranslations("BusinessChinese.vocabHub.workspace");
+ const weaknessMap = useVocabWeaknessMap();
 
  // Custom Vault Drawer State
  const [isVaultDrawerOpen, setIsVaultDrawerOpen] = useState<boolean>(false);
@@ -67,6 +63,10 @@ export function UnifiedVocabStudyHub({
   closePip,
  } = useDocumentPip();
 
+ const deck = useVocabStudyHubDeck({
+  defaultSource,
+  shouldLoadBundle: defaultOpenInline || isPipOpen || isInAppFloatingOpen,
+ });
  const {
   learning,
   customVocabItems,
@@ -79,7 +79,6 @@ export function UnifiedVocabStudyHub({
   isBookmarkedBundleLoaded,
   isBookmarkedBundlePending,
   sourceMode,
-  setUserSelectedSource,
   itCorpus,
   itSelection,
   setItSelection,
@@ -87,10 +86,7 @@ export function UnifiedVocabStudyHub({
   setBookmarkedSelection,
   anyLesson,
   activeBundle,
- } = useVocabStudyHubDeck({
-  defaultSource,
-  shouldLoadBundle: defaultOpenInline || isPipOpen || isInAppFloatingOpen,
- });
+ } = deck;
 
  const handleLaunchPip = useCallback(async () => {
   if (isPipOpen) {
@@ -107,7 +103,6 @@ export function UnifiedVocabStudyHub({
  }, [isPipOpen, isPipSupported, openPip]);
 
  const hasActiveVocab = activeBundle.vocabItems.length > 0;
- const hasActivePractice = activeBundle.practiceItems.length > 0;
  const isDeferredBookmarkedSummary =
   sourceMode === "bookmarked-lessons" &&
   selectedBookmarkedLessons.length > 0 &&
@@ -115,15 +110,6 @@ export function UnifiedVocabStudyHub({
  const canLaunchPip = hasActiveVocab || isDeferredBookmarkedSummary;
  const isLoadingBookmarkedPip =
   sourceMode === "bookmarked-lessons" && isBookmarkedBundlePending && !hasActiveVocab;
-
- const sourceModeLabel =
-  sourceMode === "bookmarked-lessons"
-   ? `Bài đã mark (${totalBookmarkedLessons})`
-   : sourceMode === "it-quick"
-     ? `Học nhanh IT (${itCorpus.meta.vocabCount})`
-     : sourceMode === "lessons"
-       ? tAnyLesson("source")
-       : `Kho riêng (${customVocabItems.length})`;
 
  // The "any lesson" source shows its placeholder/loading/error/missing/empty
  // state instead of a deck summary, so no stale counts appear under a new pick.
@@ -141,158 +127,273 @@ export function UnifiedVocabStudyHub({
      ? selectedBookmarkedTitle
      : activeBundle.title;
 
+ const lessonLabels = useMemo(() => {
+  const checkedLibraryIds = new Set(anyLesson.checkedLessonIds);
+  const labelledLessons = [
+   ...selectedBookmarkedLessons,
+   ...anyLesson.textbookGroups
+    .flatMap((group) => group.lessons)
+    .filter((lesson) => checkedLibraryIds.has(lesson.id)),
+  ];
+  const isMultiBook = new Set(labelledLessons.map((lesson) => lesson.bookKey)).size > 1;
+  return new Map([
+   ...labelledLessons.map((lesson): [string, string] => [
+    lesson.id,
+    isMultiBook
+     ? tHub("lessonInBook", { book: lesson.bookLabel, number: lesson.number })
+     : tHub("lessonNumber", { number: lesson.number }),
+   ]),
+   ...itCorpus.groups.map((group): [string, string] => [group.id, group.label]),
+  ]);
+ }, [
+  anyLesson.checkedLessonIds,
+  anyLesson.textbookGroups,
+  itCorpus.groups,
+  selectedBookmarkedLessons,
+  tHub,
+ ]);
+ const selectedWordCount = hasActiveVocab
+  ? activeBundle.vocabItems.length
+  : isDeferredBookmarkedSummary
+    ? selectedBookmarkedVocabCount
+    : 0;
+ const weakness = countVocabWeakness(activeBundle.vocabItems, weaknessMap);
+ const selectionSummary =
+  selectedWordCount > 0
+   ? [
+      tHub("summaryWords", { count: selectedWordCount }),
+      weakness.weak > 0 ? tHub("summaryWeak", { count: weakness.weak }) : "",
+      weakness.hard > 0 ? tHub("summaryHard", { count: weakness.hard }) : "",
+     ]
+      .filter(Boolean)
+      .join(" · ")
+   : tHub("summaryEmpty");
+ const isPipActive = isPipOpen || isInAppFloatingOpen;
+ const isLoadingInlineDeck =
+  sourceMode === "bookmarked-lessons" &&
+  isBookmarkedBundlePending &&
+  selectedBookmarkedLessons.length > 0;
+ const inlineStatus = sourceMode === "lessons" ? anyLesson.status : "";
+
+ const vaultManager =
+  sourceMode === "custom-vault" && (isVaultDrawerOpen || customVocabItems.length === 0) ? (
+   <CustomVocabVaultManager
+    items={customVocabItems}
+    onAddItems={learning.addCustomVocab}
+    onUpdateItem={learning.updateCustomVocab}
+    onRemoveItem={learning.removeCustomVocab}
+   />
+  ) : null;
+
  return (
   <section
    aria-labelledby="unified-vocab-hub-heading"
    className={cn("grid w-full min-w-0 gap-3", !defaultOpenInline && "h-full")}
   >
-   <Card
-    variant="section"
-    padding="md"
-    className={cn("flex min-w-0 flex-col justify-between gap-3", !defaultOpenInline && "h-full")}
-   >
-    {/* Top Block: Left Eyebrow + Right Source Selector + Middle Title */}
-    <div className="grid min-w-0 gap-1.5">
-     <div className="flex items-center justify-between gap-2">
-      <span className="flex items-center gap-1.5 text-xs font-bold text-text-muted">
-       <PictureInPicture2 className="size-3.5 text-primary" />
-       <span>Học từ vựng & Bài tập PiP</span>
-      </span>
-
-      <Select
-       value={sourceMode}
-       onValueChange={(value) => setUserSelectedSource(parseSourceMode(value))}
-      >
-       <SelectTrigger
-        size="compact"
-        aria-label="Chọn nguồn từ vựng"
-        className="max-w-44 min-w-0 shrink-0"
-       >
-        <SelectValue placeholder={sourceModeLabel}>{sourceModeLabel}</SelectValue>
-       </SelectTrigger>
-       <SelectContent align="end">
-        <SelectGroup>
-         <SelectItem value="bookmarked-lessons">
-          {`Bài đã mark (${totalBookmarkedLessons})`}
-         </SelectItem>
-         <SelectItem value="it-quick">{`Học nhanh IT (${itCorpus.meta.vocabCount})`}</SelectItem>
-         <SelectItem value="custom-vault">{`Kho riêng (${customVocabItems.length})`}</SelectItem>
-         <SelectItem value="lessons">{tAnyLesson("source")}</SelectItem>
-        </SelectGroup>
-       </SelectContent>
-      </Select>
-     </div>
-
-     <Typography
-      id="unified-vocab-hub-heading"
-      as="h3"
-      variant="body"
-      weight="black"
-      clamp={defaultOpenInline ? undefined : "one"}
-      aria-live="polite"
-     >
-      {headingText}
-     </Typography>
-    </div>
-
-    {/* Bottom Block: 1 Scope Select on Left + 1 Primary Button on Right */}
-    <div
-     className={cn(
-      "flex items-center justify-between gap-2 border-t border-border-default/60 pt-2",
-      defaultOpenInline && "flex-wrap",
-     )}
-    >
-     <div className={cn("min-w-0 flex-1", defaultOpenInline && "basis-full sm:basis-auto")}>
-      {sourceMode === "bookmarked-lessons" ? (
-       <BookmarkedLessonScopeSelect
-        bookmarkedGroups={bookmarkedGroups}
-        bookmarkedSelection={bookmarkedSelection}
-        setBookmarkedSelection={setBookmarkedSelection}
-        bookmarkedSelectionLabel={bookmarkedSelectionLabel}
-        totalBookmarkedLessons={totalBookmarkedLessons}
-        allBookmarkedVocabCount={allBookmarkedVocabCount}
-       />
-      ) : null}
-
-      {sourceMode === "it-quick" ? (
-       <ItVocabScopeSelect
-        itCorpus={itCorpus}
-        itSelection={itSelection}
-        setItSelection={setItSelection}
-       />
-      ) : null}
-
-      {sourceMode === "lessons" ? <AnyLessonScopeSelect anyLesson={anyLesson} /> : null}
-
-      {sourceMode === "custom-vault" ? (
-       <Button
-        type="button"
-        size="compact"
-        variant={isVaultDrawerOpen ? "active" : "outline"}
-        onClick={() => setIsVaultDrawerOpen((prev) => !prev)}
-       >
-        <FolderPlus className="size-3.5" />
-        <span>
-         {isVaultDrawerOpen ? "Ẩn quản lý kho" : `Thêm / Sửa kho (${customVocabItems.length})`}
-        </span>
-       </Button>
-      ) : null}
-     </div>
-
-     <Button
-      type="button"
-      size="compact"
-      variant={isPipOpen || isInAppFloatingOpen ? "active" : "default"}
-      disabled={!canLaunchPip}
-      onClick={handleLaunchPip}
-     >
-      <PictureInPicture2 className="size-3.5" />
-      <span>Mở PiP học ngay</span>
-     </Button>
-    </div>
-
-    {/* Collapsible Custom Vocab Manager */}
-    {sourceMode === "custom-vault" && (isVaultDrawerOpen || customVocabItems.length === 0) ? (
-     <div className="border-t border-border-default/60 pt-2.5">
-      <CustomVocabVaultManager
-       items={customVocabItems}
-       onAddItems={learning.addCustomVocab}
-       onUpdateItem={learning.updateCustomVocab}
-       onRemoveItem={learning.removeCustomVocab}
+   {defaultOpenInline ? (
+    <>
+     <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[minmax(17rem,20rem)_minmax(0,1fr)]">
+      <UnifiedVocabStudyHubLessonPicker
+       deck={deck}
+       selectionTitle={
+        sourceMode === "bookmarked-lessons" ? selectedBookmarkedTitle : activeBundle.title
+       }
+       selectedWordCount={selectedWordCount}
+       isVaultDrawerOpen={isVaultDrawerOpen}
+       onToggleVaultDrawer={() => setIsVaultDrawerOpen((prev) => !prev)}
+       isPipActive={isPipActive}
+       canLaunchPip={canLaunchPip}
+       onLaunchPip={handleLaunchPip}
       />
-     </div>
-    ) : null}
-   </Card>
 
-   {defaultOpenInline && (hasActiveVocab || hasActivePractice) ? (
-    <UnifiedVocabStudyHubInlineFlow
-     key={`${sourceMode}:${bookmarkedSelection}:${itSelection}:${anyLesson.selection}`}
-     isExternalOpen={isPipOpen || isInAppFloatingOpen}
-     activeBundle={activeBundle}
-     onReturnFromExternal={() => {
-      if (isPipOpen) closePip();
-      if (isInAppFloatingOpen) setIsInAppFloatingOpen(false);
-     }}
-    />
-   ) : null}
-
-   {/* Document PiP Portal */}
-   {isPipOpen && pipWindow
-    ? createPortal(
-       isLoadingBookmarkedPip ? (
-        <Card padding="md">
-         <AppLoading variant="section" />
+      <div className="grid min-w-0 gap-3">
+       {vaultManager ? (
+        <Card variant="section" padding="md">
+         {vaultManager}
         </Card>
+       ) : null}
+       {inlineStatus ? (
+        <Card variant="subtle" padding="md">
+         <Typography variant="bodySmall" tone="muted">
+          {inlineStatus}
+         </Typography>
+        </Card>
+       ) : isLoadingInlineDeck && !hasActiveVocab ? (
+        <AppLoading variant="section" />
+       ) : (
+        <UnifiedVocabStudyHubInlineFlow
+         key={`${sourceMode}:${itSelection}:${anyLesson.checkedLessonIds.join(",")}`}
+         headingId="unified-vocab-hub-heading"
+         summary={selectionSummary}
+         action={
+          <Button
+           type="button"
+           size="toolbar"
+           variant={isPipActive ? "active" : "outline"}
+           disabled={!canLaunchPip}
+           title={tHub("continueTitle")}
+           onClick={handleLaunchPip}
+          >
+           <PictureInPicture2 />
+           <span>{isPipActive ? tHub("learningInPip") : tHub("continue")}</span>
+          </Button>
+         }
+         isExternalOpen={isPipActive}
+         activeBundle={activeBundle}
+         lessonLabels={lessonLabels}
+         onReturnFromExternal={() => {
+          if (isPipOpen) closePip();
+          if (isInAppFloatingOpen) setIsInAppFloatingOpen(false);
+         }}
+        />
+       )}
+      </div>
+     </div>
+    </>
+   ) : (
+    <Card
+     variant="section"
+     padding="md"
+     className="flex h-full min-w-0 flex-col justify-between gap-3"
+    >
+     {/* Top Block: Left Eyebrow + Right Source Selector + Middle Title */}
+     <div className="grid min-w-0 gap-1.5">
+      <div className="flex items-center justify-between gap-2">
+       <span className="flex items-center gap-1.5 text-xs font-bold text-text-muted">
+        <PictureInPicture2 className="size-3.5 text-primary" />
+        <span>Học từ vựng & Bài tập PiP</span>
+       </span>
+       <VocabHubSourceSelect deck={deck} className="max-w-44 min-w-0 shrink-0" />
+      </div>
+
+      <Typography
+       id="unified-vocab-hub-heading"
+       as="h3"
+       variant="body"
+       weight="black"
+       clamp="one"
+       aria-live="polite"
+      >
+       {headingText}
+      </Typography>
+     </div>
+
+     {/* Bottom Block: 1 Scope Select on Left + 1 Primary Button on Right */}
+     <div className="flex items-center justify-between gap-2 border-t border-border-default/60 pt-2">
+      <div className="min-w-0 flex-1">
+       {sourceMode === "bookmarked-lessons" ? (
+        <BookmarkedLessonScopeSelect
+         bookmarkedGroups={bookmarkedGroups}
+         bookmarkedSelection={bookmarkedSelection}
+         setBookmarkedSelection={setBookmarkedSelection}
+         bookmarkedSelectionLabel={bookmarkedSelectionLabel}
+         totalBookmarkedLessons={totalBookmarkedLessons}
+         allBookmarkedVocabCount={allBookmarkedVocabCount}
+        />
+       ) : null}
+
+       {sourceMode === "it-quick" ? (
+        <ItVocabScopeSelect
+         itCorpus={itCorpus}
+         itSelection={itSelection}
+         setItSelection={setItSelection}
+        />
+       ) : null}
+
+       {sourceMode === "lessons" ? <AnyLessonScopeSelect anyLesson={anyLesson} /> : null}
+
+       {sourceMode === "custom-vault" ? (
+        <Button
+         type="button"
+         size="compact"
+         variant={isVaultDrawerOpen ? "active" : "outline"}
+         onClick={() => setIsVaultDrawerOpen((prev) => !prev)}
+        >
+         <FolderPlus className="size-3.5" />
+         <span>
+          {isVaultDrawerOpen
+           ? tHub("vaultHide")
+           : tHub("vaultManage", { count: customVocabItems.length })}
+         </span>
+        </Button>
+       ) : null}
+      </div>
+
+      <Button
+       type="button"
+       size="compact"
+       variant={isPipActive ? "active" : "default"}
+       disabled={!canLaunchPip}
+       onClick={handleLaunchPip}
+      >
+       <PictureInPicture2 className="size-3.5" />
+       <span>Mở PiP học ngay</span>
+      </Button>
+     </div>
+
+     {/* Collapsible Custom Vocab Manager */}
+     {vaultManager ? (
+      <div className="border-t border-border-default/60 pt-2.5">{vaultManager}</div>
+     ) : null}
+    </Card>
+   )}
+
+   <VocabHubPipSurfaces
+    pipWindow={isPipOpen ? pipWindow : null}
+    isFloatingOpen={isInAppFloatingOpen}
+    isLoading={isLoadingBookmarkedPip}
+    deckKey={`${sourceMode}-${activeBundle.title}-${activeFlowMode}`}
+    initialMode={activeFlowMode}
+    activeBundle={activeBundle}
+    onClosePip={closePip}
+    onCloseFloating={() => setIsInAppFloatingOpen(false)}
+   />
+  </section>
+ );
+}
+
+/** The deck studied in the Document PiP window, or in the in-app floating fallback. */
+function VocabHubPipSurfaces({
+ pipWindow,
+ isFloatingOpen,
+ isLoading,
+ deckKey,
+ initialMode,
+ activeBundle,
+ onClosePip,
+ onCloseFloating,
+}: {
+ pipWindow: ReturnType<typeof useDocumentPip>["pipWindow"];
+ isFloatingOpen: boolean;
+ isLoading: boolean;
+ deckKey: string;
+ initialMode: UniversalPipMode;
+ activeBundle: ReturnType<typeof useVocabStudyHubDeck>["activeBundle"];
+ onClosePip: () => void;
+ onCloseFloating: () => void;
+}) {
+ const loading = (
+  <Card padding="md">
+   <AppLoading variant="section" />
+  </Card>
+ );
+
+ return (
+  <>
+   {pipWindow
+    ? createPortal(
+       isLoading ? (
+        loading
        ) : (
         <UniversalAmbientPip
-         key={`pip-${sourceMode}-${activeBundle.title}-${activeFlowMode}`}
-         initialMode={activeFlowMode}
+         key={`pip-${deckKey}`}
+         initialMode={initialMode}
          lessonTitle={activeBundle.title}
          vocabItems={activeBundle.vocabItems}
          sentenceDictationItems={activeBundle.sentenceDictationItems}
          grammarItems={activeBundle.grammarItems}
          practiceItems={activeBundle.practiceItems}
-         onClose={closePip}
+         onClose={onClosePip}
          portalContainer={pipWindow.document.body}
         />
        ),
@@ -300,26 +401,23 @@ export function UnifiedVocabStudyHub({
       )
     : null}
 
-   {/* In-App Floating PiP Fallback */}
-   {isInAppFloatingOpen ? (
-    isLoadingBookmarkedPip ? (
-     <Card padding="md">
-      <AppLoading variant="section" />
-     </Card>
+   {isFloatingOpen ? (
+    isLoading ? (
+     loading
     ) : (
      <UniversalAmbientPip
-      key={`floating-${sourceMode}-${activeBundle.title}-${activeFlowMode}`}
-      initialMode={activeFlowMode}
+      key={`floating-${deckKey}`}
+      initialMode={initialMode}
       lessonTitle={activeBundle.title}
       vocabItems={activeBundle.vocabItems}
       sentenceDictationItems={activeBundle.sentenceDictationItems}
       grammarItems={activeBundle.grammarItems}
       practiceItems={activeBundle.practiceItems}
-      onClose={() => setIsInAppFloatingOpen(false)}
+      onClose={onCloseFloating}
       isFloatingInApp
      />
     )
    ) : null}
-  </section>
+  </>
  );
 }

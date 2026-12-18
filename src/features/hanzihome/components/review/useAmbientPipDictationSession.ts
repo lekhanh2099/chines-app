@@ -21,15 +21,46 @@ import {
  type AttemptResult,
  type DictationMode,
  initialPipDictationMode,
+ isPipDictationOtherDeckWord,
  nextPipDictationSpeechRate,
+ pipDictationMissedChars,
+ pipDictationRequeuePosition,
  pipDictationSectionOptions,
  pipDictationSummaryStats,
  resolvePipDictationSectionId,
+ shiftPipDictationAttempts,
  shuffledPipDictationIndices,
  rememberPipDictationMode,
 } from "./pip-dictation-utils";
+import {
+ countVocabWeakness,
+ isWeakVocabEntry,
+ orderVocabByWeakness,
+ readVocabWeaknessSnapshot,
+ recordVocabAttempt,
+ useVocabWeaknessMap,
+ vocabWeaknessEntry,
+ type VocabWeaknessMap,
+} from "./vocab-weakness-store";
 
 const LOOP_GAP_MS = 450;
+
+/**
+ * Session order as indexes into the deck order, grown when a word answered wrong is queued again.
+ * Only applies while the deck still has `baseLength` items.
+ */
+type PipDictationQueue = {
+ readonly baseLength: number;
+ readonly order: readonly number[];
+ /** Deck indexes already queued again this session; each word comes back at most once. */
+ readonly requeued: readonly number[];
+};
+
+const unusedPipDictationQueue: PipDictationQueue = {
+ baseLength: -1,
+ order: [],
+ requeued: [],
+};
 
 /** Owns PiP dictation audio playback: recording clips, TTS, play/pause, seek, loop and speed. */
 function usePipDictationPlayback({
@@ -277,6 +308,130 @@ function usePipDictationPlayback({
  };
 }
 
+/**
+ * Owns the PiP dictation deck: retry-mistakes and weak-only subsets, weak-first or shuffled order, and
+ * words answered wrong queued again later in the session.
+ */
+function usePipDictationDeck({
+ items,
+ sectionScopedItems,
+ isWordDictation,
+}: {
+ items: readonly HanziHomeVocabItem[];
+ sectionScopedItems: readonly HanziHomeVocabItem[];
+ isWordDictation: boolean;
+}) {
+ const [mistakesItems, setMistakesItems] = useState<readonly HanziHomeVocabItem[] | null>(null);
+ const [shuffledIndices, setShuffledIndices] = useState<readonly number[] | null>(null);
+ const [isWeakOnly, setIsWeakOnly] = useState(false);
+ const [queue, setQueue] = useState<PipDictationQueue>(unusedPipDictationQueue);
+ // The grading as of session start: the order and the "hay sai" tags stay put while new answers are recorded.
+ const [sessionWeakness, setSessionWeakness] = useState<VocabWeaknessMap>(() =>
+  readVocabWeaknessSnapshot(),
+ );
+ const weaknessMap = useVocabWeaknessMap();
+
+ const weakWordCount = useMemo(
+  () => (isWordDictation ? countVocabWeakness(sectionScopedItems, weaknessMap).weak : 0),
+  [isWordDictation, sectionScopedItems, weaknessMap],
+ );
+
+ const baseItems = useMemo<readonly HanziHomeVocabItem[]>(() => {
+  if (mistakesItems) return mistakesItems;
+  if (!isWeakOnly || !isWordDictation) return sectionScopedItems;
+  const weakItems = sectionScopedItems.filter((item) =>
+   isWeakVocabEntry(vocabWeaknessEntry(sessionWeakness, item.hanzi)),
+  );
+  return weakItems.length > 0 ? weakItems : sectionScopedItems;
+ }, [isWeakOnly, isWordDictation, mistakesItems, sectionScopedItems, sessionWeakness]);
+
+ // Shuffled when asked, otherwise book order with the weak words first.
+ const orderedItems = useMemo<readonly HanziHomeVocabItem[]>(() => {
+  if (shuffledIndices && shuffledIndices.length === baseItems.length) {
+   return shuffledIndices.map((idx) => baseItems[idx] ?? baseItems[0]);
+  }
+  return isWordDictation ? orderVocabByWeakness(baseItems, sessionWeakness) : baseItems;
+ }, [baseItems, isWordDictation, sessionWeakness, shuffledIndices]);
+
+ const isQueueCurrent = queue.baseLength === orderedItems.length;
+ const queueOrder = useMemo<readonly number[]>(
+  () =>
+   isQueueCurrent ? queue.order : Array.from({ length: orderedItems.length }, (_, index) => index),
+  [isQueueCurrent, orderedItems.length, queue.order],
+ );
+ const requeuedIndexes = useMemo<readonly number[]>(
+  () => (isQueueCurrent ? queue.requeued : []),
+  [isQueueCurrent, queue.requeued],
+ );
+
+ const activeItems = useMemo<readonly HanziHomeVocabItem[]>(
+  () => queueOrder.map((idx) => orderedItems[idx] ?? orderedItems[0]),
+  [orderedItems, queueOrder],
+ );
+ const deckHanzi = useMemo(() => new Set(items.map((item) => item.hanzi)), [items]);
+
+ /** Where the word at `currentIndex` comes back after a wrong answer; -1 once it already has. */
+ const requeuePositionAfter = useCallback(
+  (currentIndex: number) => {
+   const deckIndex = queueOrder[currentIndex];
+   if (!isWordDictation || deckIndex === undefined || requeuedIndexes.includes(deckIndex)) {
+    return -1;
+   }
+   return pipDictationRequeuePosition(currentIndex, queueOrder.length);
+  },
+  [isWordDictation, queueOrder, requeuedIndexes],
+ );
+
+ /** Queues the word at `currentIndex` again at queue position `position`. */
+ const requeueAt = useCallback(
+  (currentIndex: number, position: number) => {
+   const deckIndex = queueOrder[currentIndex];
+   if (deckIndex === undefined) return;
+   setQueue({
+    baseLength: orderedItems.length,
+    order: [...queueOrder.slice(0, position), deckIndex, ...queueOrder.slice(position)],
+    requeued: [...requeuedIndexes, deckIndex],
+   });
+  },
+  [orderedItems.length, queueOrder, requeuedIndexes],
+ );
+
+ /** A fresh deck: the latest grading, book order (weak first), nothing queued again. */
+ const resetDeck = useCallback((nextMistakesItems: readonly HanziHomeVocabItem[] | null) => {
+  setMistakesItems(nextMistakesItems);
+  setShuffledIndices(null);
+  setQueue(unusedPipDictationQueue);
+  setSessionWeakness(readVocabWeaknessSnapshot());
+ }, []);
+
+ const toggleShuffle = useCallback(() => {
+  setShuffledIndices((prev) =>
+   prev !== null ? null : shuffledPipDictationIndices(baseItems.length),
+  );
+  setQueue(unusedPipDictationQueue);
+  setSessionWeakness(readVocabWeaknessSnapshot());
+ }, [baseItems.length]);
+
+ const toggleWeakOnly = useCallback(() => {
+  setIsWeakOnly((prev) => !prev);
+ }, []);
+
+ return {
+  activeItems,
+  deckHanzi,
+  sessionWeakness,
+  weakWordCount,
+  isWeakOnly,
+  isRetryingMistakes: mistakesItems !== null,
+  isShuffled: shuffledIndices !== null,
+  requeuePositionAfter,
+  requeueAt,
+  resetDeck,
+  toggleShuffle,
+  toggleWeakOnly,
+ };
+}
+
 /** Owns the PiP dictation session: word order, answer/check state, attempts and playback. */
 export function useAmbientPipDictationSession({
  items,
@@ -301,8 +456,6 @@ export function useAmbientPipDictationSession({
  const [dictationMode, setDictationMode] = useState<DictationMode>(() =>
   initialPipDictationMode(initialMode),
  );
- const [mistakesItems, setMistakesItems] = useState<readonly HanziHomeVocabItem[] | null>(null);
- const [shuffledIndices, setShuffledIndices] = useState<readonly number[] | null>(null);
  const [currentIndex, setCurrentIndex] = useState(0);
  const [answer, setAnswer] = useState("");
  const [isChecked, setIsChecked] = useState(false);
@@ -315,6 +468,7 @@ export function useAmbientPipDictationSession({
  const [showHint, setShowHint] = useState(false);
 
  const startTimeRef = useRef<number | null>(null);
+ const hintUsedRef = useRef(false);
  const autoNextTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
  const inputRef = useRef<HTMLInputElement>(null);
 
@@ -326,19 +480,26 @@ export function useAmbientPipDictationSession({
   return filtered.length > 0 ? filtered : items;
  }, [activeSectionId, isSentenceDictation, items]);
 
- const isRetryingMistakes = mistakesItems !== null;
- const baseItems = mistakesItems ?? sectionScopedItems;
- const isShuffled = shuffledIndices !== null;
-
- const activeItems = useMemo<readonly HanziHomeVocabItem[]>(() => {
-  if (shuffledIndices && shuffledIndices.length === baseItems.length) {
-   return shuffledIndices.map((idx) => baseItems[idx] ?? baseItems[0]);
-  }
-  return baseItems;
- }, [baseItems, shuffledIndices]);
+ const isWordDictation = !isSentenceDictation;
+ const deck = usePipDictationDeck({ items, sectionScopedItems, isWordDictation });
+ const {
+  activeItems,
+  deckHanzi,
+  sessionWeakness,
+  requeuePositionAfter,
+  requeueAt,
+  resetDeck,
+  toggleShuffle,
+  toggleWeakOnly,
+ } = deck;
 
  const totalCount = activeItems.length;
  const currentItem = activeItems[currentIndex] ?? activeItems[0];
+ const isCurrentWordWeak =
+  isWordDictation && currentItem !== undefined
+   ? isWeakVocabEntry(vocabWeaknessEntry(sessionWeakness, currentItem.hanzi))
+   : false;
+ const doneCount = isCompleted ? totalCount : sessionAttempts.size;
 
  const playback = usePipDictationPlayback({
   currentItem,
@@ -358,20 +519,26 @@ export function useAmbientPipDictationSession({
   inputRef.current?.focus({ preventScroll: true });
  }, []);
 
+ /** Clears the answer, result and hint for a fresh card. */
+ const resetCard = useCallback(() => {
+  setAnswer("");
+  setIsChecked(false);
+  setAttempt(null);
+  setShowHint(false);
+  startTimeRef.current = null;
+  hintUsedRef.current = false;
+ }, []);
+
  const handleSelectDictationMode = useCallback(
   (mode: DictationMode) => {
    cancelAutoNext();
    stop();
    rememberPipDictationMode(mode);
    setDictationMode(mode);
-   setAnswer("");
-   setIsChecked(false);
-   setAttempt(null);
-   setShowHint(false);
-   startTimeRef.current = null;
+   resetCard();
    focusInput();
   },
-  [cancelAutoNext, focusInput, stop],
+  [cancelAutoNext, focusInput, resetCard, stop],
  );
 
  const handleNext = useCallback(() => {
@@ -385,13 +552,9 @@ export function useAmbientPipDictationSession({
   }
 
   setCurrentIndex((prev) => prev + 1);
-  setAnswer("");
-  setIsChecked(false);
-  setAttempt(null);
-  setShowHint(false);
-  startTimeRef.current = null;
+  resetCard();
   focusInput();
- }, [cancelAutoNext, currentIndex, focusInput, stop, totalCount]);
+ }, [cancelAutoNext, currentIndex, focusInput, resetCard, stop, totalCount]);
 
  const handlePrev = useCallback(() => {
   if (totalCount === 0) return;
@@ -405,13 +568,9 @@ export function useAmbientPipDictationSession({
   }
 
   setCurrentIndex((prev) => Math.max(0, prev - 1));
-  setAnswer("");
-  setIsChecked(false);
-  setAttempt(null);
-  setShowHint(false);
-  startTimeRef.current = null;
+  resetCard();
   focusInput();
- }, [cancelAutoNext, focusInput, isCompleted, stop, totalCount]);
+ }, [cancelAutoNext, focusInput, isCompleted, resetCard, stop, totalCount]);
 
  const handleAnswerChange = (value: string) => {
   if (isChecked) {
@@ -438,10 +597,26 @@ export function useAmbientPipDictationSession({
   setAttempt(result);
   setIsChecked(true);
 
+  // Silent grading: only the first check of a card counts, not edits re-checked afterwards.
+  const isFirstCheck = !sessionAttempts.has(currentIndex);
+  const requeuePosition = isFirstCheck && score < 100 ? requeuePositionAfter(currentIndex) : -1;
+  if (isWordDictation && isFirstCheck) {
+   recordVocabAttempt({
+    hanzi: currentItem.hanzi,
+    score,
+    // No recorded start time reads as not slow.
+    responseMs: responseMs ?? 0,
+    usedHint: hintUsedRef.current,
+    missedChars: pipDictationMissedChars(diff),
+    confusedWithOtherWord: isPipDictationOtherDeckWord(answer, currentItem.hanzi, deckHanzi),
+   });
+  }
+  if (requeuePosition >= 0) requeueAt(currentIndex, requeuePosition);
+
   setSessionAttempts((prev) => {
    const next = new Map(prev);
    next.set(currentIndex, result);
-   return next;
+   return requeuePosition >= 0 ? shiftPipDictationAttempts(next, requeuePosition) : next;
   });
 
   focusInput();
@@ -459,10 +634,15 @@ export function useAmbientPipDictationSession({
   cancelAutoNext,
   currentItem,
   currentIndex,
+  deckHanzi,
   dictationMode,
   focusInput,
   handleNext,
   isAutoSpeak,
+  isWordDictation,
+  requeueAt,
+  requeuePositionAfter,
+  sessionAttempts,
   speakHanzi,
   speechRate,
   totalCount,
@@ -479,28 +659,20 @@ export function useAmbientPipDictationSession({
  const handleToggleShuffle = useCallback(() => {
   cancelAutoNext();
   stop();
-  setShuffledIndices((prev) => {
-   if (prev !== null) {
-    return null;
-   }
-   return shuffledPipDictationIndices(baseItems.length);
-  });
+  toggleShuffle();
   setCurrentIndex(0);
   setSessionAttempts(new Map());
-  setAnswer("");
-  setIsChecked(false);
-  setAttempt(null);
-  setShowHint(false);
-  startTimeRef.current = null;
- }, [baseItems.length, cancelAutoNext, stop]);
+  resetCard();
+ }, [cancelAutoNext, resetCard, stop, toggleShuffle]);
 
  const handleToggleAutoSpeak = useCallback(() => {
   setIsAutoSpeak((prev) => !prev);
  }, []);
 
  const handleToggleHint = useCallback(() => {
-  setShowHint((prev) => !prev);
- }, []);
+  if (!showHint) hintUsedRef.current = true;
+  setShowHint(!showHint);
+ }, [showHint]);
 
  const summaryStats = useMemo(
   () => pipDictationSummaryStats(activeItems, sessionAttempts),
@@ -511,18 +683,13 @@ export function useAmbientPipDictationSession({
   (nextMistakesItems: readonly HanziHomeVocabItem[] | null) => {
    cancelAutoNext();
    stop();
-   setMistakesItems(nextMistakesItems);
-   setShuffledIndices(null);
+   resetDeck(nextMistakesItems);
    setSessionAttempts(new Map());
    setIsCompleted(false);
    setCurrentIndex(0);
-   setAnswer("");
-   setIsChecked(false);
-   setAttempt(null);
-   setShowHint(false);
-   startTimeRef.current = null;
+   resetCard();
   },
-  [cancelAutoNext, stop],
+  [cancelAutoNext, resetCard, resetDeck, stop],
  );
 
  const handleRetryMistakes = useCallback(() => {
@@ -533,6 +700,12 @@ export function useAmbientPipDictationSession({
  const handleRestartAll = useCallback(() => {
   restartSession(null);
  }, [restartSession]);
+
+ const handleToggleWeakOnly = useCallback(() => {
+  toggleWeakOnly();
+  restartSession(null);
+  focusInput();
+ }, [focusInput, restartSession, toggleWeakOnly]);
 
  const handleSelectSection = useCallback(
   (sectionId: string) => {
@@ -559,8 +732,12 @@ export function useAmbientPipDictationSession({
   isAutoSpeak,
   showHint,
   inputRef,
-  isRetryingMistakes,
-  isShuffled,
+  isRetryingMistakes: deck.isRetryingMistakes,
+  isShuffled: deck.isShuffled,
+  isWeakOnly: deck.isWeakOnly,
+  weakWordCount: deck.weakWordCount,
+  isCurrentWordWeak,
+  doneCount,
   activeItems,
   totalCount,
   currentItem,
@@ -575,6 +752,7 @@ export function useAmbientPipDictationSession({
   handleToggleShuffle,
   handleToggleAutoSpeak,
   handleToggleHint,
+  handleToggleWeakOnly,
   summaryStats,
   handleRetryMistakes,
   handleRestartAll,

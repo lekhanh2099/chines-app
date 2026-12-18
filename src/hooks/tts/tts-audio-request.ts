@@ -1,4 +1,5 @@
 import { buildCacheKey, getCachedAudio, setCachedAudio } from "@/lib/audio/tts-cache";
+import { loadVoicePackClip, voicePackClipUrl } from "@/lib/audio/voice-pack";
 import { recordTtsCacheRead } from "@/lib/storage/storage-persistence";
 import { TTS_AUTH_ERROR_MESSAGE } from "./tts-contract";
 
@@ -21,7 +22,10 @@ export function prefetchTTSAudio(text: string, voice: string, rate: number) {
  return request;
 }
 
-/** Reads synthesized audio from the cache, or requests it from `/api/tts` and caches it. */
+/**
+ * Plays the pre-generated voice-pack clip when the pack has `text` (vocabulary words and meanings);
+ * otherwise reads synthesized audio from the cache, or requests it from `/api/tts` and caches it.
+ */
 export async function loadTTSAudio(
  text: string,
  voiceName: string,
@@ -34,6 +38,16 @@ export async function loadTTSAudio(
   const blob = await pending;
   if (controller.signal.aborted) throw new Error("TTS preparation cancelled");
   return blob;
+ }
+ const packUrl = await voicePackClipUrl(text, voiceName);
+ if (controller.signal.aborted) throw new Error("TTS preparation cancelled");
+ if (packUrl) {
+  try {
+   return await loadVoicePackClip(packUrl, controller.signal);
+  } catch (error) {
+   if (controller.signal.aborted) throw error;
+   // An unreadable clip falls back to synthesized speech below.
+  }
  }
  const cached = await getCachedAudio(cacheKey);
  if (controller.signal.aborted) throw new Error("TTS preparation cancelled");
