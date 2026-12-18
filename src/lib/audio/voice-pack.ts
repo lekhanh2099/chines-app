@@ -1,6 +1,6 @@
 /**
- * Pre-generated vocabulary voices (scripts/voice-pack): local-model clips served from
- * NEXT_PUBLIC_VOICE_PACK_URL (a public storage bucket) when set, otherwise from public/audio/voice-pack.
+ * Pre-generated vocabulary voices (scripts/voice-pack): local-model clips served from the public
+ * Storage bucket "voice-pack" of the app's Supabase project (public/audio/voice-pack without one).
  * A text in the pack plays its clip instead of being synthesized by /api/tts. Clips live in Cache Storage
  * once fetched, so a downloaded lesson keeps its voices offline and apart from the TTS cache's eviction.
  */
@@ -21,11 +21,13 @@ const manifestSchema = z.object({
  vi: z.record(z.string(), z.string()),
 });
 
-const configuredBase = z
+const supabaseUrl = z
  .url()
- .safeParse(process.env.NEXT_PUBLIC_VOICE_PACK_URL)
+ .safeParse(process.env.NEXT_PUBLIC_SUPABASE_URL)
  .data?.replace(/\/+$/, "");
-const packBase = configuredBase || VOICE_PACK_BASE_PATH;
+const packBase = supabaseUrl
+ ? `${supabaseUrl}/storage/v1/object/public/voice-pack`
+ : VOICE_PACK_BASE_PATH;
 const manifestUrl = `${packBase}/manifest.json`;
 
 const manifestRequests = new Map<

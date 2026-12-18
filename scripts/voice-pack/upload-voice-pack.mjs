@@ -3,8 +3,7 @@
 // Run name-voice-pack.mts first. Creates the bucket when it is missing, uploads only the clips the
 // bucket lacks, then index.tsv and manifest.json. A clip's name ends in a hash of its text, so a
 // file never changes and can be cached for a year.
-// The app reads the bucket once NEXT_PUBLIC_VOICE_PACK_URL is set to
-// <NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/voice-pack
+// The app reads <NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/voice-pack.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
