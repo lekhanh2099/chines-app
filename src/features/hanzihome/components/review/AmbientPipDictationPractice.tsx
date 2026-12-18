@@ -15,8 +15,8 @@ import {
  SENTENCE_SEEK_SECONDS,
  formatPlaybackClock,
 } from "@/features/hanzihome/practice/lesson-dictation/lesson-dictation-model";
-import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
-import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
+import { getVocabDisplayMeaning, getVocabHanziCount } from "@/features/hanzihome/utils/vocab-item";
+import { parsePartOfSpeech, parseWordClasses } from "@/features/hanzihome/utils/part-of-speech";
 import { cn } from "@/lib/utils";
 import type { AttemptResult } from "./pip-dictation-utils";
 import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession";
@@ -260,6 +260,12 @@ export function AmbientPipDictationPractice({
  const hasHintContent = Boolean(
   currentItem.pinyin || currentItem.meaning.hanviet || (!isMeaningMode && displayMeaning),
  );
+ const hintPosTags = isSentenceDictation
+  ? []
+  : parseWordClasses(currentItem.pos.raw_cn, currentItem.pos.raw_vi);
+ const hanziCount = getVocabHanziCount(currentItem);
+ // How many characters to type, so 疯 and 疯狂 (both "điên") stay distinguishable by ear.
+ const wordLength = hanziCount > 0 ? `${hanziCount} chữ Hán` : "chữ Hán";
 
  // A short window cannot show the prompt, the result and the input at once:
  // after checking, bring the input back into view so Enter has a visible target.
@@ -299,6 +305,11 @@ export function AmbientPipDictationPractice({
    {showHint && !isChecked && hasHintContent && !isMeaningMode ? (
     <div className="max-h-24 overflow-y-auto rounded-lg border border-border-default/50 bg-bg-subtle p-2 text-center">
      <div className="flex flex-wrap items-center justify-center gap-2">
+      {hintPosTags.map((tag) => (
+       <Badge key={tag.key} variant={tag.tone.badge} size="sm" casing="natural">
+        {tag.vi}
+       </Badge>
+      ))}
       {currentItem.pinyin ? (
        <StudyInstructionText tone="accent" weight="bold">
         {currentItem.pinyin}
@@ -350,9 +361,9 @@ export function AmbientPipDictationPractice({
        : isSentenceDictation
          ? "Gõ câu tiếng Trung rồi bấm Enter..."
          : isMeaningMode
-           ? "Nhìn nghĩa, gõ chữ Hán rồi bấm Enter..."
+           ? `Nhìn nghĩa, gõ ${wordLength} rồi bấm Enter...`
            : dictationMode === "vi-to-zh"
-             ? "Nghe nghĩa tiếng Việt, gõ chữ Hán..."
+             ? `Nghe nghĩa tiếng Việt, gõ ${wordLength}...`
              : "Gõ chữ Hán rồi bấm Enter..."
      }
      aria-label={

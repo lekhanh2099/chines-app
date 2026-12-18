@@ -7,10 +7,9 @@ Runs on the Mac with the local models, one language per run, each in the Python 
       ~/kd-studio/library/tools/vieneu/.venv/bin/python scripts/voice-pack/generate-voice-pack.py <tsv> --lang vi
 
 Each clip is written atomically and named by its id, so a stopped run resumes where it stopped and a new textbook
-only voices what is missing. The manifest is rebuilt from the folder after every run.
+only voices what is missing. Afterwards name-voice-pack.mts renames the new clips and rewrites manifest.json.
 """
 import argparse
-import json
 import subprocess
 import sys
 import tempfile
@@ -93,13 +92,6 @@ def vieneu_voice():
     return voice
 
 
-def write_manifest():
-    manifest = {lang: sorted(p.stem for p in (PACK / lang).glob("*.mp3") if not p.stem.endswith(".tmp"))
-                for lang in ("zh", "vi")}
-    (PACK / "manifest.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n", encoding="utf-8")
-    return {lang: len(ids) for lang, ids in manifest.items()}
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("tsv")
@@ -112,7 +104,7 @@ def main():
         todo = todo[: args.limit]
     (PACK / args.lang).mkdir(parents=True, exist_ok=True)
     if not todo:
-        print("nothing to voice", write_manifest())
+        print("nothing to voice")
         return
     voice = qwen_voice() if args.lang == "zh" else vieneu_voice()
     started, done, failed = time.time(), 0, []
@@ -134,9 +126,7 @@ def main():
             if index % 25 == 0 or index == len(todo):
                 rate = (time.time() - started) / index
                 print(f"{index}/{len(todo)} done={done} failed={len(failed)} {rate:.2f}s/clip", flush=True)
-                if index % 200 == 0:
-                    write_manifest()
-    print("manifest", write_manifest())
+    print("next: node scripts/voice-pack/name-voice-pack.mts")
     if failed:
         print("failed clips:\n" + "\n".join(failed))
 

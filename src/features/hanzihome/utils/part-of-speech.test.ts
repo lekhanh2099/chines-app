@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parsePartOfSpeech } from "./part-of-speech";
+import { parsePartOfSpeech, spokenPartOfSpeech } from "./part-of-speech";
 
 const labels = (...raw: string[]) =>
  parsePartOfSpeech(...raw).map((tag) => (tag.cn ? `${tag.cn} ${tag.vi}` : tag.vi));
@@ -45,5 +45,14 @@ describe("parsePartOfSpeech", () => {
   expect(noun?.tone.label).toBe("accent");
   expect(verb?.tone.label).toBe("success");
   expect(adjective?.tone.label).toBe("warning");
+ });
+});
+
+describe("spokenPartOfSpeech", () => {
+ it("reads Chinese abbreviations and Vietnamese labels as Vietnamese names", () => {
+  expect(spokenPartOfSpeech("形")).toBe("Tính từ");
+  expect(spokenPartOfSpeech("动、名")).toBe("Động từ, Danh từ");
+  expect(spokenPartOfSpeech("")).toBe("");
+  expect(spokenPartOfSpeech("Cốt lõi IT")).toBe("");
  });
 });

@@ -15,7 +15,10 @@ import { calculateChineseAccuracy } from "@/features/hanzihome/practice/text-com
 import { dictationResponseMs } from "@/features/dictation/dictation-workspace-utils";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 import type { AmbientPipDictationCardProps } from "./AmbientPipDictationCard";
-import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
+import {
+ getVocabDisplayMeaning,
+ spokenItemPartOfSpeech,
+} from "@/features/hanzihome/utils/vocab-item";
 import {
  ALL_PIP_DICTATION_SECTION_ID,
  type AttemptResult,
@@ -120,17 +123,20 @@ function usePipDictationPlayback({
 
  /** The textbook recording when the item has one, otherwise Mandarin TTS. */
  const speakHanzi = useCallback(
-  (item: HanziHomeVocabItem, rate: number, allowLoop = false) => {
+  (item: HanziHomeVocabItem, rate: number, allowLoop = false, onFinish?: () => void) => {
    clearLoopTimer();
    if (item.recording) {
     ttsRunRef.current += 1;
     setIsTtsPlaying(false);
     stopSpeech();
-    playClip(item.recording, rate, allowLoop ? scheduleLoopIfEnabled : undefined);
+    playClip(item.recording, rate, allowLoop ? scheduleLoopIfEnabled : onFinish);
     return;
    }
    stopClip();
-   if (!item.hanzi) return;
+   if (!item.hanzi) {
+    onFinish?.();
+    return;
+   }
    const run = ttsRunRef.current + 1;
    ttsRunRef.current = run;
    setIsTtsPlaying(true);
@@ -141,6 +147,7 @@ function usePipDictationPlayback({
      if (ttsRunRef.current !== run) return;
      setIsTtsPlaying(false);
      if (allowLoop) scheduleLoopIfEnabled();
+     onFinish?.();
     },
    });
   },
@@ -148,20 +155,34 @@ function usePipDictationPlayback({
  );
 
  const speakVietnamese = useCallback(
-  (text: string, rate: number, allowLoop = false) => {
+  (text: string, rate: number, allowLoop = false, lead = "") => {
    clearLoopTimer();
    stopClip();
    const run = ttsRunRef.current + 1;
    ttsRunRef.current = run;
    setIsTtsPlaying(true);
-   speak(text, {
+   const speakText = () =>
+    speak(text, {
+     rate,
+     lang: "vi-VN",
+     voice: DEFAULT_VIETNAMESE_VOICE,
+     onFinish: () => {
+      if (ttsRunRef.current !== run) return;
+      setIsTtsPlaying(false);
+      if (allowLoop) scheduleLoopIfEnabled();
+     },
+    });
+   if (!lead) {
+    speakText();
+    return;
+   }
+   // The part of speech is its own clip, so each meaning keeps its pre-generated voice clip.
+   speak(lead, {
     rate,
     lang: "vi-VN",
     voice: DEFAULT_VIETNAMESE_VOICE,
     onFinish: () => {
-     if (ttsRunRef.current !== run) return;
-     setIsTtsPlaying(false);
-     if (allowLoop) scheduleLoopIfEnabled();
+     if (ttsRunRef.current === run) speakText();
     },
    });
   },
@@ -185,7 +206,7 @@ function usePipDictationPlayback({
   if (dictationMode === "vi-to-zh") {
    const viMeaning = getVocabDisplayMeaning(currentItem);
    if (viMeaning) {
-    speakVietnamese(viMeaning, speechRate, true);
+    speakVietnamese(viMeaning, speechRate, true, spokenItemPartOfSpeech(currentItem));
    }
   } else {
    speakHanzi(currentItem, speechRate, dictationMode !== "meaning-to-zh");
@@ -203,7 +224,7 @@ function usePipDictationPlayback({
   } else {
    const viMeaning = getVocabDisplayMeaning(currentItem);
    if (viMeaning) {
-    speakVietnamese(viMeaning, speechRate, false);
+    speakVietnamese(viMeaning, speechRate, false, spokenItemPartOfSpeech(currentItem));
    }
   }
  }, [currentItem, dictationMode, speakHanzi, speakVietnamese, speechRate]);
@@ -620,14 +641,18 @@ export function useAmbientPipDictationSession({
   });
 
   focusInput();
-  // Meaning mode never speaks before checking, so the answer is revealed by ear only now.
-  if (dictationMode === "meaning-to-zh" && isAutoSpeak) {
-   speakHanzi(currentItem, speechRate, false);
-  }
-
-  if (score === 100 && totalCount > 1) {
+  // Only "Nghe Trung" played the Chinese before checking; the other modes read the answer now,
+  // and a right answer moves on once it has been heard.
+  const speaksAnswer = dictationMode !== "zh-to-zh" && isAutoSpeak;
+  const goToNextWhenCorrect = () => {
+   if (score !== 100 || totalCount <= 1) return;
    cancelAutoNext();
-   autoNextTimerRef.current = setTimeout(handleNext, 1200);
+   autoNextTimerRef.current = setTimeout(handleNext, speaksAnswer ? 500 : 1200);
+  };
+  if (speaksAnswer) {
+   speakHanzi(currentItem, speechRate, false, goToNextWhenCorrect);
+  } else {
+   goToNextWhenCorrect();
   }
  }, [
   answer,

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { voicePackClipId, voicePackClipPath, voicePackLanguage } from "./voice-pack-key";
+import {
+ voicePackClipId,
+ voicePackClipPath,
+ voicePackFileStem,
+ voicePackLanguage,
+ voicePackSlug,
+} from "./voice-pack-key";
 
 describe("voice pack keys", () => {
  it("maps Mandarin and Vietnamese voices to their pack language", () => {
@@ -14,7 +20,15 @@ describe("voice pack keys", () => {
   expect(id).toMatch(/^[0-9a-f]{14}$/u);
   expect(voicePackClipId("zh", "  开户 ")).toBe(id);
   expect(voicePackClipId("vi", "开户")).not.toBe(id);
-  expect(voicePackClipPath("zh", id)).toBe(`/audio/voice-pack/zh/${id}.mp3`);
+  expect(voicePackClipPath("zh", "kaihu-0a1b2c")).toBe("/audio/voice-pack/zh/kaihu-0a1b2c.mp3");
+ });
+
+ it("names a clip file after its pinyin or Vietnamese text, in plain ASCII", () => {
+  expect(voicePackSlug("kāihù")).toBe("kaihu");
+  expect(voicePackSlug("Tính từ, Danh từ")).toBe("tinh-tu-danh-tu");
+  expect(voicePackSlug("điên")).toBe("dien");
+  expect(voicePackSlug("…")).toBe("clip");
+  expect(voicePackFileStem("fēng", "0ca7dfff70f86a")).toBe("feng-0ca7df");
  });
 
  it("matches the ids the generator scripts wrote", () => {

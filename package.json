@@ -54,6 +54,8 @@
   "content:radical-characters": "node scripts/build-radical-characters.mjs",
   "content:textbook-catalog": "node scripts/build-textbook-catalog.mjs",
   "voice-pack:collect": "node scripts/voice-pack/collect-voice-pack.mts",
+  "voice-pack:name": "node scripts/voice-pack/name-voice-pack.mts",
+  "voice-pack:upload": "node scripts/voice-pack/upload-voice-pack.mjs",
   "content:check": "node scripts/build-radical-characters.mjs --check && node scripts/build-textbook-catalog.mjs --check",
   "content:build-courses": "COURSE_EXPORT_DIR=\"${COURSE_EXPORT_DIR:-$HOME/Documents/AI-Handoffs/chines-app/course-export}\" vitest run src/features/hanzihome/course-conversion/build-course-books.generator.test.ts",
   "ui:check": "node scripts/check-ui-standards.mjs",

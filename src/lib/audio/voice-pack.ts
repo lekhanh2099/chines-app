@@ -1,12 +1,13 @@
 /**
- * Pre-generated vocabulary voices (scripts/voice-pack): local-model clips served from public/audio/voice-pack.
+ * Pre-generated vocabulary voices (scripts/voice-pack): local-model clips served from
+ * NEXT_PUBLIC_VOICE_PACK_URL (a public storage bucket) when set, otherwise from public/audio/voice-pack.
  * A text in the pack plays its clip instead of being synthesized by /api/tts. Clips live in Cache Storage
  * once fetched, so a downloaded lesson keeps its voices offline and apart from the TTS cache's eviction.
  */
 import { z } from "zod";
 
 import {
- VOICE_PACK_MANIFEST_PATH,
+ VOICE_PACK_BASE_PATH,
  voicePackClipId,
  voicePackClipPath,
  voicePackLanguage,
@@ -14,28 +15,42 @@ import {
 
 const CACHE_NAME = "voice-pack-v1";
 const PARALLEL_DOWNLOADS = 6;
-const manifestSchema = z.object({ zh: z.array(z.string()), vi: z.array(z.string()) });
+/** Clip id (hash of the text) → file name without ".mp3", per language. */
+const manifestSchema = z.object({
+ zh: z.record(z.string(), z.string()),
+ vi: z.record(z.string(), z.string()),
+});
 
-const manifestRequests = new Map<string, Promise<ReadonlyMap<string, ReadonlySet<string>>>>();
+const configuredBase = z
+ .url()
+ .safeParse(process.env.NEXT_PUBLIC_VOICE_PACK_URL)
+ .data?.replace(/\/+$/, "");
+const packBase = configuredBase || VOICE_PACK_BASE_PATH;
+const manifestUrl = `${packBase}/manifest.json`;
+
+const manifestRequests = new Map<
+ string,
+ Promise<ReadonlyMap<string, ReadonlyMap<string, string>>>
+>();
 
 function loadManifest() {
- const pending = manifestRequests.get(VOICE_PACK_MANIFEST_PATH);
+ const pending = manifestRequests.get(manifestUrl);
  if (pending) return pending;
- const request = fetch(VOICE_PACK_MANIFEST_PATH)
+ const request = fetch(manifestUrl)
   .then((response) => (response.ok ? response.json() : {}))
   .then((body) => {
    const parsed = manifestSchema.safeParse(body);
-   const ids = parsed.success ? parsed.data : { zh: [], vi: [] };
+   const files = parsed.success ? parsed.data : { zh: {}, vi: {} };
    return new Map([
-    ["zh", new Set(ids.zh)],
-    ["vi", new Set(ids.vi)],
+    ["zh", new Map(Object.entries(files.zh))],
+    ["vi", new Map(Object.entries(files.vi))],
    ]);
   })
   .catch(() => {
-   manifestRequests.delete(VOICE_PACK_MANIFEST_PATH);
-   return new Map<string, ReadonlySet<string>>();
+   manifestRequests.delete(manifestUrl);
+   return new Map<string, ReadonlyMap<string, string>>();
   });
- manifestRequests.set(VOICE_PACK_MANIFEST_PATH, request);
+ manifestRequests.set(manifestUrl, request);
  return request;
 }
 
@@ -45,7 +60,8 @@ export async function voicePackClipUrl(text: string, voice: string): Promise<str
  if (!language) return "";
  const id = voicePackClipId(language, text);
  const manifest = await loadManifest();
- return manifest.get(language)?.has(id) ? voicePackClipPath(language, id) : "";
+ const stem = manifest.get(language)?.get(id);
+ return stem ? voicePackClipPath(language, stem, packBase) : "";
 }
 
 async function fetchCachedClip(url: string, signal?: AbortSignal) {

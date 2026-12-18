@@ -18,6 +18,7 @@ import { dictationSourcesToPipItems } from "./vocab-hub-custom";
 import { textbookLessonToReviewLesson } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
 import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { getTextbookLesson } from "@/features/hanzihome/static-json/business-chinese-static-content";
+import { getVocabHanziCount } from "@/features/hanzihome/utils/vocab-item";
 
 vi.mock("@/features/speech/MandarinTtsProvider", () => ({
  useMandarinTtsControls: () => ({
@@ -194,7 +195,10 @@ describe("AmbientPipDictationCard", () => {
   expect(html).toContain("Việt ➔ Hán");
   expect(html).toContain("Nghe tiếng Việt");
   expect(html).toContain("(Ctrl+R)");
-  expect(html).toContain("Nghe nghĩa tiếng Việt, gõ chữ Hán...");
+  const [first] = reviewLesson.vocab;
+  if (!first) throw new Error("fixture vocab missing");
+  // The prompt says how many characters to type, since one meaning can fit 疯 and 疯狂.
+  expect(html).toContain(`Nghe nghĩa tiếng Việt, gõ ${getVocabHanziCount(first)} chữ Hán...`);
   expect(html).toContain("🇨🇳 Trung");
  });
 
@@ -211,7 +215,7 @@ describe("AmbientPipDictationCard", () => {
 
   expect(html).toContain("Nhìn nghĩa ➔ Hán");
   expect(html).toContain("Nghe đáp án");
-  expect(html).toContain("Nhìn nghĩa, gõ chữ Hán rồi bấm Enter...");
+  expect(html).toContain(`Nhìn nghĩa, gõ ${getVocabHanziCount(first)} chữ Hán rồi bấm Enter...`);
   expect(html).not.toContain("Nghe thêm nghĩa tiếng Việt");
   expect(html).not.toContain(`>${first.hanzi}<`);
   expect(html).toContain('aria-label="Kiểm tra (Enter)"');
