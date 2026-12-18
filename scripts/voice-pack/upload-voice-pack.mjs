@@ -3,11 +3,14 @@
 // Run name-voice-pack.mts first. Creates the bucket when it is missing, uploads only the clips the
 // bucket lacks, then index.tsv and manifest.json. A clip's name ends in a hash of its text, so a
 // file never changes and can be cached for a year.
-// The app reads <NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/voice-pack.
+// Everything goes under the VOICE_PACK_REVISION folder, which the app reads at
+// <NEXT_PUBLIC_SUPABASE_URL>/storage/v1/object/public/voice-pack/<revision>.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { createClient } from "@supabase/supabase-js";
+
+import { VOICE_PACK_REVISION } from "../../src/lib/speech/voice-pack-key.ts";
 
 const BUCKET = "voice-pack";
 const PARALLEL_UPLOADS = 8;
@@ -41,21 +44,24 @@ async function listNames(folder) {
  }
 }
 
-async function uploadAll(paths, options) {
+async function uploadAll(files, options) {
  let done = 0;
  let failed = 0;
- const queue = [...paths];
+ const queue = [...files];
  async function worker() {
-  for (let path = queue.shift(); path; path = queue.shift()) {
+  for (let file = queue.shift(); file; file = queue.shift()) {
    const { error } = await storage
     .from(BUCKET)
-    .upload(path, readFileSync(join(packDir, path)), { ...options, upsert: true });
+    .upload(`${VOICE_PACK_REVISION}/${file}`, readFileSync(join(packDir, file)), {
+     ...options,
+     upsert: true,
+    });
    if (error) {
     failed += 1;
-    console.error(`${path}: ${error.message}`);
+    console.error(`${file}: ${error.message}`);
    }
    done += 1;
-   if (done % 500 === 0) console.log(`${done}/${paths.length}`);
+   if (done % 500 === 0) console.log(`${done}/${files.length}`);
   }
  }
  await Promise.all(Array.from({ length: PARALLEL_UPLOADS }, worker));
@@ -65,7 +71,7 @@ async function uploadAll(paths, options) {
 let failed = 0;
 const manifest = JSON.parse(readFileSync(join(packDir, "manifest.json"), "utf8"));
 for (const language of ["zh", "vi"]) {
- const existing = await listNames(language);
+ const existing = await listNames(`${VOICE_PACK_REVISION}/${language}`);
  const missing = Object.values(manifest[language])
   .map((stem) => `${stem}.mp3`)
   .filter((name) => !existing.has(name))

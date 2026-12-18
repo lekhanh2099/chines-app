@@ -8,12 +8,13 @@ import { z } from "zod";
 
 import {
  VOICE_PACK_BASE_PATH,
+ VOICE_PACK_REVISION,
  voicePackClipId,
  voicePackClipPath,
  voicePackLanguage,
 } from "@/lib/speech/voice-pack-key";
 
-const CACHE_NAME = "voice-pack-v1";
+const CACHE_NAME = `voice-pack-${VOICE_PACK_REVISION}`;
 const PARALLEL_DOWNLOADS = 6;
 /** Clip id (hash of the text) → file name without ".mp3", per language. */
 const manifestSchema = z.object({
@@ -26,7 +27,7 @@ const supabaseUrl = z
  .safeParse(process.env.NEXT_PUBLIC_SUPABASE_URL)
  .data?.replace(/\/+$/, "");
 const packBase = supabaseUrl
- ? `${supabaseUrl}/storage/v1/object/public/voice-pack`
+ ? `${supabaseUrl}/storage/v1/object/public/voice-pack/${VOICE_PACK_REVISION}`
  : VOICE_PACK_BASE_PATH;
 const manifestUrl = `${packBase}/manifest.json`;
 
@@ -66,7 +67,26 @@ export async function voicePackClipUrl(text: string, voice: string): Promise<str
  return stem ? voicePackClipPath(language, stem, packBase) : "";
 }
 
+let staleCachesCleared = false;
+
+/** Drops the clips of earlier pack revisions, which no manifest points to any more. */
+function clearStaleCaches() {
+ if (staleCachesCleared) return;
+ staleCachesCleared = true;
+ void caches
+  .keys()
+  .then((names) =>
+   Promise.all(
+    names
+     .filter((name) => name.startsWith("voice-pack-") && name !== CACHE_NAME)
+     .map((name) => caches.delete(name)),
+   ),
+  )
+  .catch(() => undefined);
+}
+
 async function fetchCachedClip(url: string, signal?: AbortSignal) {
+ clearStaleCaches();
  const cache = await caches.open(CACHE_NAME);
  const cached = await cache.match(url);
  if (cached) return cached.blob();

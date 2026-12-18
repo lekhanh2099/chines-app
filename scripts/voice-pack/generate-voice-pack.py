@@ -36,10 +36,13 @@ def duration(path):
     return float(out or 0)
 
 
-def finish(raw_wav, dst):
-    """Trim silence at both ends, even out loudness, then encode a small mono mp3."""
+def finish(raw_wav, dst, lead_trim=0.0):
+    """Trim silence at both ends, even out loudness, then encode a small mono mp3.
+    lead_trim drops that many seconds from the start first: Qwen3-TTS opens every clip with a ~30 ms
+    thump, which would otherwise count as sound, survive the silence trim and play as a pop."""
     tmp = dst.with_suffix(".tmp.mp3")
-    ffmpeg("-i", str(raw_wav), "-af",
+    lead = f"atrim=start={lead_trim},asetpts=PTS-STARTPTS," if lead_trim else ""
+    ffmpeg("-i", str(raw_wav), "-af", lead +
            "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
            "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
            "loudnorm=I=-17:TP=-1.5:LRA=7,apad=pad_dur=0.12",
@@ -118,7 +121,7 @@ def main():
                     print("error", clip_id, text, error, file=sys.stderr, flush=True)
                     continue
                 if plausible(duration(raw), text, args.lang):
-                    finish(raw, dst)
+                    finish(raw, dst, lead_trim=0.04 if args.lang == "zh" else 0.0)
                     done += 1
                     break
             else:
