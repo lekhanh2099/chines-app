@@ -5,6 +5,11 @@
  */
 
 export const VOICE_PACK_BASE_PATH = "/audio/voice-pack";
+/**
+ * Folder of the current clips in the Storage bucket. Clips are cached for a year, so re-encoded
+ * clips go to a new folder instead of replacing files a browser may already hold.
+ */
+export const VOICE_PACK_REVISION = "v2";
 export const VOICE_PACK_LANGUAGES: readonly string[] = ["zh", "vi"];
 
 /** "zh" for a Mandarin voice, "vi" for a Vietnamese one, "" when the pack has no voice for it. */
