@@ -55,3 +55,6 @@ next-env.d.ts
 
 # Agent worktrees (Claude Code)
 /.claude/worktrees/
+
+# Generated vocabulary voices: kept on disk and in the Supabase bucket voice-pack, not in git
+/public/audio/voice-pack/

@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import {
  DEFAULT_VIETNAMESE_VOICE,
+ FastSpeechSuspendedContext,
  prefetchMandarinAudio,
+ sanitizeSpeechTextForVoice,
 } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
+import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
+import { DEFAULT_MANDARIN_VOICE, MANDARIN_VOICE_STORAGE_KEY } from "@/hooks/useTTS";
+import { downloadVoicePackClips, type VoicePackRequest } from "@/lib/audio/voice-pack";
 import {
  createListeningHotkeyHandlers,
  resolveListeningShortcut,
@@ -291,4 +296,56 @@ export function useAmbientPipDictationSpeech({
    stop();
   };
  }, [cancelAutoNext, stop]);
+}
+
+function storedMandarinVoice() {
+ try {
+  return window.localStorage.getItem(MANDARIN_VOICE_STORAGE_KEY) || DEFAULT_MANDARIN_VOICE;
+ } catch {
+  return DEFAULT_MANDARIN_VOICE;
+ }
+}
+
+/**
+ * The voice-pack clips word dictation can play for `items`: the Mandarin word (unless the textbook
+ * recording plays instead) and its Vietnamese meaning, cleaned the way the speech path cleans them.
+ */
+export function pipDictationVoicePackRequests(
+ items: readonly HanziHomeVocabItem[],
+ mandarinVoice: string,
+): VoicePackRequest[] {
+ const requests: VoicePackRequest[] = [];
+ const seen = new Set<string>();
+ const add = (text: string, voice: string) => {
+  const cleaned = sanitizeSpeechTextForVoice(text.trim(), voice);
+  const key = `${voice}\n${cleaned}`;
+  if (!cleaned || seen.has(key)) return;
+  seen.add(key);
+  requests.push({ text: cleaned, voice });
+ };
+ for (const item of items) {
+  if (item.recording === undefined) add(item.hanzi, mandarinVoice);
+  add(getVocabDisplayMeaning(item), DEFAULT_VIETNAMESE_VOICE);
+ }
+ return requests;
+}
+
+/**
+ * Stores the deck's pre-generated voices on this device in the background so word dictation keeps
+ * its voices offline. Skipped for sentence dictation and while this card's speech is suspended.
+ */
+export function useAmbientPipDictationVoicePack(
+ items: readonly HanziHomeVocabItem[],
+ isSentenceDictation: boolean,
+) {
+ const isSuspended = useContext(FastSpeechSuspendedContext);
+ useEffect(() => {
+  if (isSentenceDictation || isSuspended || items.length === 0) return;
+  const controller = new AbortController();
+  const requests = pipDictationVoicePackRequests(items, storedMandarinVoice());
+  void downloadVoicePackClips(requests, undefined, controller.signal).catch(() => {
+   // Missing clips fall back to synthesized speech when played.
+  });
+  return () => controller.abort();
+ }, [isSentenceDictation, isSuspended, items]);
 }

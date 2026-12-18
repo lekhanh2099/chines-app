@@ -15,9 +15,10 @@ import {
  SENTENCE_SEEK_SECONDS,
  formatPlaybackClock,
 } from "@/features/hanzihome/practice/lesson-dictation/lesson-dictation-model";
-import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
-import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
+import { getVocabDisplayMeaning, getVocabHanziCount } from "@/features/hanzihome/utils/vocab-item";
+import { parsePartOfSpeech, parseWordClasses } from "@/features/hanzihome/utils/part-of-speech";
 import { cn } from "@/lib/utils";
+import type { AttemptResult } from "./pip-dictation-utils";
 import type { AmbientPipDictationSession } from "./useAmbientPipDictationSession";
 
 /** Audio transport buttons, hint toggle and recording progress bar above the input. */
@@ -135,7 +136,8 @@ function AmbientPipDictationTransportBar({
         <>Nghe đáp án</>
        ) : dictationMode === "vi-to-zh" ? (
         <>
-         Nghe tiếng Việt<span className="hidden sm:inline"> (Ctrl+R)</span>
+         Nghe tiếng Việt
+         <span className="hidden sm:inline"> (Ctrl+R)</span>
         </>
        ) : (
         <>
@@ -258,6 +260,12 @@ export function AmbientPipDictationPractice({
  const hasHintContent = Boolean(
   currentItem.pinyin || currentItem.meaning.hanviet || (!isMeaningMode && displayMeaning),
  );
+ const hintPosTags = isSentenceDictation
+  ? []
+  : parseWordClasses(currentItem.pos.raw_cn, currentItem.pos.raw_vi);
+ const hanziCount = getVocabHanziCount(currentItem);
+ // How many characters to type, so 疯 and 疯狂 (both "điên") stay distinguishable by ear.
+ const wordLength = hanziCount > 0 ? `${hanziCount} chữ Hán` : "chữ Hán";
 
  // A short window cannot show the prompt, the result and the input at once:
  // after checking, bring the input back into view so Enter has a visible target.
@@ -297,6 +305,11 @@ export function AmbientPipDictationPractice({
    {showHint && !isChecked && hasHintContent && !isMeaningMode ? (
     <div className="max-h-24 overflow-y-auto rounded-lg border border-border-default/50 bg-bg-subtle p-2 text-center">
      <div className="flex flex-wrap items-center justify-center gap-2">
+      {hintPosTags.map((tag) => (
+       <Badge key={tag.key} variant={tag.tone.badge} size="sm" casing="natural">
+        {tag.vi}
+       </Badge>
+      ))}
       {currentItem.pinyin ? (
        <StudyInstructionText tone="accent" weight="bold">
         {currentItem.pinyin}
@@ -348,9 +361,9 @@ export function AmbientPipDictationPractice({
        : isSentenceDictation
          ? "Gõ câu tiếng Trung rồi bấm Enter..."
          : isMeaningMode
-           ? "Nhìn nghĩa, gõ chữ Hán rồi bấm Enter..."
+           ? `Nhìn nghĩa, gõ ${wordLength} rồi bấm Enter...`
            : dictationMode === "vi-to-zh"
-             ? "Nghe nghĩa tiếng Việt, gõ chữ Hán..."
+             ? `Nghe nghĩa tiếng Việt, gõ ${wordLength}...`
              : "Gõ chữ Hán rồi bấm Enter..."
      }
      aria-label={
@@ -430,6 +443,46 @@ function MeaningPrompt({ session }: { session: AmbientPipDictationSession }) {
  );
 }
 
+/**
+ * Word answer per character, by text colour only: right characters green, wrong ones red with the
+ * correct character under them.
+ */
+function AmbientPipWordDiff({ diff }: { diff: AttemptResult["diff"] }) {
+ return (
+  <>
+   {diff.map((token, idx) => {
+    const isMatch = token.kind === "match";
+    const typed = token.kind === "missing" ? "＿" : token.value;
+    const correct = token.kind === "extra" ? "" : (token.expected ?? "");
+    return (
+     <span
+      key={`${idx}-${token.kind}-${token.value}`}
+      className="inline-grid justify-items-center leading-none"
+      title={isMatch ? undefined : correct ? `Đúng là ${correct}` : "Thừa chữ này"}
+     >
+      <span
+       className={cn(
+        "font-hanzi text-3xl font-black",
+        isMatch ? "text-success-text" : "text-danger-text",
+        token.kind === "extra" && "line-through opacity-75",
+       )}
+      >
+       {typed}
+      </span>
+      {/* Every column keeps the second line so right and wrong characters stay level. */}
+      <span
+       className={cn("font-hanzi text-base font-bold text-success-text", isMatch && "invisible")}
+       aria-hidden={isMatch}
+      >
+       {correct || "\u00a0"}
+      </span>
+     </span>
+    );
+   })}
+  </>
+ );
+}
+
 /** Checked attempt: hero Hanzi or character diff, score / speed badges and the correct answer. */
 function AmbientPipDictationResult({
  session,
@@ -461,6 +514,8 @@ function AmbientPipDictationResult({
      >
       {currentItem.hanzi}
      </HanziText>
+    ) : !isSentenceDictation ? (
+     <AmbientPipWordDiff diff={attempt.diff} />
     ) : (
      attempt.diff.map((token, idx) => (
       <span

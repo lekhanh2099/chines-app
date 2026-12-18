@@ -88,24 +88,35 @@ export function BookmarkedLessonScopeSelect({
 }
 
 /**
- * Picker for any single lesson, grouped by course/book (HanziHome catalog first,
- * then library textbooks). Nothing is selected until the learner picks a lesson.
+ * Compact picker for one lesson of the library textbooks, grouped by book. Picking a lesson
+ * replaces the checked lessons; nothing is selected until the learner picks one.
  */
 export function AnyLessonScopeSelect({ anyLesson }: { anyLesson: VocabStudyHubDeck["anyLesson"] }) {
  const t = useTranslations("BusinessChinese.vocabHub.anyLesson");
  const hasOptions = anyLesson.groups.length > 0;
+ const onlyCheckedId = anyLesson.checkedLessonIds.length === 1 ? anyLesson.checkedLessonIds[0] : "";
+ const options = anyLesson.groups.flatMap((group) => group.lessons);
+ const selected = options.find((option) => option.lessonId === onlyCheckedId);
 
  return (
   <div className="flex min-w-0 flex-wrap items-center gap-2">
    {hasOptions ? (
-    <Select value={anyLesson.selection} onValueChange={anyLesson.setSelection}>
+    <Select
+     value={selected?.value ?? ""}
+     onValueChange={(value) => {
+      const lessonId = options.find((option) => option.value === value)?.lessonId;
+      if (!lessonId) return;
+      anyLesson.setLessonsChecked(anyLesson.checkedLessonIds, false);
+      anyLesson.setLessonsChecked([lessonId], true);
+     }}
+    >
      <SelectTrigger
       size="compact"
       aria-label={t("selectLabel")}
       className="w-full max-w-72 min-w-0"
      >
       <SelectValue placeholder={t("placeholder")}>
-       {anyLesson.selectedLabel || t("placeholder")}
+       {selected?.label || t("placeholder")}
       </SelectValue>
      </SelectTrigger>
      <SelectContent align="start">

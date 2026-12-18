@@ -15,8 +15,7 @@ export function AmbientPipDictationSummary({
  session: AmbientPipDictationSession;
  isSentenceDictation?: boolean;
 }) {
- const { isRetryingMistakes, activeItems, summaryStats, handleRetryMistakes, handleRestartAll } =
-  session;
+ const { isRetryingMistakes, summaryStats, handleRetryMistakes, handleRestartAll } = session;
  const unitLabel = isSentenceDictation ? "câu" : "từ";
  return (
   <div className="grid gap-3 rounded-xl border border-border-default/60 bg-bg-subtle p-3.5 text-center">
@@ -28,7 +27,7 @@ export function AmbientPipDictationSummary({
      {isRetryingMistakes ? "Hoàn thành phần luyện lại!" : "Hoàn thành bài luyện!"}
     </Typography>
     <StudyInstructionText variant="caption" tone="muted">
-     {`Đã hoàn thành ${activeItems.length} ${isSentenceDictation ? "câu" : "từ vựng"}`}
+     {`Đã hoàn thành ${summaryStats.wordCount} ${isSentenceDictation ? "câu" : "từ vựng"}`}
     </StudyInstructionText>
    </div>
 

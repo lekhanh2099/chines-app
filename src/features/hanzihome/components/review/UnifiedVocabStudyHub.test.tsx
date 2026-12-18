@@ -37,6 +37,7 @@ import {
 } from "./vocab-hub-custom";
 import { UnifiedVocabStudyHub } from "./UnifiedVocabStudyHub";
 import { UnifiedVocabStudyHubInlineFlow } from "./UnifiedVocabStudyHubInlineFlow";
+import { vocabWeaknessStore } from "./vocab-weakness-store";
 
 const { mockLearningState } = vi.hoisted(() => ({
  mockLearningState: {
@@ -137,7 +138,11 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
     <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
      <QueryClientProvider client={new QueryClient()}>
       <UnifiedVocabStudyHubInlineFlow
+       headingId="vocab-hub-test-heading"
+       summary="1 từ"
+       action={null}
        activeBundle={{ ...bundle, vocabItems: [item] }}
+       lessonLabels={new Map([[item.lessonId ?? "", "Bài 1"]])}
        isExternalOpen={false}
        onReturnFromExternal={() => undefined}
       />
@@ -150,6 +155,11 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
     .join("");
    expect(emphasizedGlyphs).toContain("坚持下去");
    expect(markup).toContain("Dù có khó khăn gì cũng phải kiên trì đến cùng.");
+   // The card names its lesson and offers the word's speaker; no SRS status is shown.
+   expect(markup).toContain(">Bài 1</span>");
+   expect(markup).toContain("Từ vựng");
+   expect(markup).not.toContain("hay sai");
+   expect(markup).not.toContain("Từ yếu");
   } finally {
    fetchMock.mockRestore();
   }
@@ -345,11 +355,62 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
    </NextIntlClientProvider>,
   );
   expect(markup).toContain("Học từ vựng &amp; Bài tập PiP");
-  expect(markup).toContain("Bài đã mark (1)");
+  expect(markup).toContain("Bài đã đánh dấu (1)");
   expect(markup).toContain("Ôn tất cả (1 bài · 70 từ)");
   expect(markup).toContain("Mở PiP học ngay");
   expect(markup).toContain("Chọn nguồn từ vựng");
   expect(markup).toContain("Chọn bài học đã đánh dấu");
+ });
+
+ it("renders the inline workspace: lesson checklist, selection summary, weak tags and chips", async () => {
+  const messages = await loadAppMessages("vi");
+  const bookmarkedLessonIds = ["nhip-cau-lesson-01", "doc-hieu-lesson-01"];
+  const groups = getBookmarkedTextbookGroups(bookmarkedLessonIds);
+  const lessons = groups.flatMap((group) => group.lessons);
+  const fetchMock = serveBundledLessons();
+  const bundle = await buildStudyBundleFromBookmarkedLessons(lessons).finally(() =>
+   fetchMock.mockRestore(),
+  );
+  const [weakWord, hardWord] = bundle.vocabItems;
+  if (!weakWord || !hardWord) throw new Error("Expected bookmarked vocabulary");
+  const graded = { slow: 0, hints: 0, confused: 0, missedChars: "", updatedAt: 1 };
+  vocabWeaknessStore.setState(() => ({
+   [weakWord.hanzi]: { ...graded, score: 2, wrong: 1, seen: 1 },
+   [hardWord.hanzi]: { ...graded, score: 8, wrong: 4, seen: 4 },
+  }));
+  const queryClient = new QueryClient();
+  queryClient.setQueryData(
+   hanzihomeQueryKeys.bookmarkedTextbookGroups(bookmarkedLessonIds),
+   groups,
+  );
+  queryClient.setQueryData(
+   hanzihomeQueryKeys.bookmarkedTextbookBundle(lessons.map((lesson) => lesson.id)),
+   bundle,
+  );
+  try {
+   const markup = renderToStaticMarkup(
+    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <QueryClientProvider client={queryClient}>
+      <UnifiedVocabStudyHub defaultOpenInline />
+     </QueryClientProvider>
+    </NextIntlClientProvider>,
+   );
+   expect(markup).toContain(`Đã chọn ${bundle.vocabItems.length} từ · 2 từ yếu · 1 từ khó`);
+   expect(markup).toContain(">Làm tiếp</span>");
+   expect(markup).toContain(">Chọn bài</h2>");
+   expect(markup).toContain("Chọn nguồn từ vựng");
+   expect(markup).toContain("Chọn tất cả");
+   expect(markup).toContain(`Đã chọn ${lessons.length} bài · ${bundle.vocabItems.length} từ`);
+   expect(markup).toContain(">Bỏ chọn</button>");
+   expect(markup).toContain("Học trong PiP");
+   expect(markup).toContain("Từ yếu 2");
+   expect(markup).toContain("Từ khó 1");
+   expect(markup).toContain(">hay sai</span>");
+   // No spaced-repetition UI: only the silent grading is shown.
+   expect(markup).not.toMatch(/đến hạn|Đang học<|>Thuộc<|>Mới</u);
+  } finally {
+   vocabWeaknessStore.setState(() => ({}));
+  }
  });
 
  it.each([

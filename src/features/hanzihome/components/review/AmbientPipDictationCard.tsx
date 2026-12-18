@@ -13,6 +13,7 @@ import type { DictationMode } from "./pip-dictation-utils";
 import {
  useAmbientPipDictationKeyboard,
  useAmbientPipDictationSpeech,
+ useAmbientPipDictationVoicePack,
 } from "./useAmbientPipDictationEffects";
 import { useAmbientPipDictationSession } from "./useAmbientPipDictationSession";
 
@@ -49,6 +50,7 @@ export function AmbientPipDictationCard({
  });
  const rootRef = useAmbientPipDictationKeyboard(session);
  useAmbientPipDictationSpeech(session);
+ useAmbientPipDictationVoicePack(items, isSentenceDictation);
  const { currentItem, isCompleted } = session;
 
  if (!currentItem && !isCompleted) {

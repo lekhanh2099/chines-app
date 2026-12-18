@@ -4,9 +4,13 @@ import type { BookmarkedTextbookGroup } from "./vocab-hub-adapter";
 import {
  buildCustomVaultBundle,
  buildItQuickBundle,
+ describeBookmarkedScope,
+ filterHubVocab,
  parseSourceMode,
  selectBookmarkedLessons,
+ stripLessonNumberPrefix,
 } from "./vocab-hub-model";
+import type { VocabWeaknessMap } from "./vocab-weakness-store";
 
 const lessonA = {
  id: "a-1",
@@ -82,5 +86,65 @@ describe("buildCustomVaultBundle", () => {
    grammarItems: [],
    practiceItems: [],
   });
+ });
+});
+
+describe("describeBookmarkedScope", () => {
+ it("names the checked lessons as the compact selector scope", () => {
+  expect(describeBookmarkedScope(allLessons, groups, allLessons)).toBe("all");
+  expect(describeBookmarkedScope([lessonB], groups, allLessons)).toBe("lesson:b-1");
+  expect(describeBookmarkedScope([], groups, allLessons)).toBe("custom");
+ });
+
+ it("recognises a whole book and round-trips through selectBookmarkedLessons", () => {
+  const lessonA2 = { ...lessonA, id: "a-2", number: 2 };
+  const bookGroups: readonly BookmarkedTextbookGroup[] = [
+   { ...groups[0], lessons: [lessonA, lessonA2], totalVocabCount: 6 },
+   { bookKey: "doc-hieu", bookLabel: "Đọc hiểu", lessons: [lessonB], totalVocabCount: 3 },
+  ];
+  const lessons = [lessonA, lessonA2, lessonB];
+  const scope = describeBookmarkedScope([lessonA, lessonA2], bookGroups, lessons);
+  expect(scope).toBe("book:nhip-cau");
+  expect(selectBookmarkedLessons(scope, bookGroups, lessons)).toEqual([lessonA, lessonA2]);
+ });
+});
+
+describe("stripLessonNumberPrefix", () => {
+ it("drops the repeated lesson number and keeps the lesson's own title", () => {
+  expect(stripLessonNumberPrefix("BÀI 1: 开户汇款")).toBe("开户汇款");
+  expect(stripLessonNumberPrefix("Bài 12 · 租金可以再便宜一点儿吗？")).toBe(
+   "租金可以再便宜一点儿吗？",
+  );
+  expect(stripLessonNumberPrefix("开户汇款")).toBe("开户汇款");
+ });
+});
+
+describe("filterHubVocab", () => {
+ const words = [
+  { hanzi: "开户", lessonId: "a-1" },
+  { hanzi: "汇款", lessonId: "a-1" },
+  { hanzi: "护照", lessonId: "b-1" },
+ ];
+ const graded = { slow: 0, hints: 0, confused: 0, missedChars: "", updatedAt: 1 };
+ // One wrong answer makes a word weak; four wrong answers while still weak make it hard.
+ const weaknessMap: VocabWeaknessMap = {
+  开户: { ...graded, score: 1, wrong: 0, seen: 3 },
+  汇款: { ...graded, score: 2, wrong: 1, seen: 1 },
+  护照: { ...graded, score: 8, wrong: 4, seen: 4 },
+ };
+
+ it("keeps every word for 'all' and narrows to one lesson", () => {
+  expect(filterHubVocab(words, "all", weaknessMap)).toBe(words);
+  expect(filterHubVocab(words, "lesson:b-1", weaknessMap).map((word) => word.hanzi)).toEqual([
+   "护照",
+  ]);
+ });
+
+ it("uses the silent grading for weak and hard words", () => {
+  expect(filterHubVocab(words, "weak", weaknessMap).map((word) => word.hanzi)).toEqual([
+   "汇款",
+   "护照",
+  ]);
+  expect(filterHubVocab(words, "hard", weaknessMap).map((word) => word.hanzi)).toEqual(["护照"]);
  });
 });

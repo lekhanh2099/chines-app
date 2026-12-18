@@ -228,3 +228,18 @@ export function parsePartOfSpeech(...rawLabels: ReadonlyArray<string | undefined
  if (tags.length === 0 && fallback) tags.push(fallback);
  return tags;
 }
+
+/**
+ * Only the standard word classes (名, 动, 形 …), without free-form labels such as "Cốt lõi IT"
+ * that some sources keep in the part-of-speech field.
+ */
+export function parseWordClasses(...rawLabels: ReadonlyArray<string | undefined>) {
+ return parsePartOfSpeech(...rawLabels).filter((tag) => tag.cn !== "");
+}
+
+/** The Vietnamese word-class names read aloud before a meaning, e.g. "Động từ, Danh từ". */
+export function spokenPartOfSpeech(...rawLabels: ReadonlyArray<string | undefined>) {
+ return parseWordClasses(...rawLabels)
+  .map((tag) => tag.vi)
+  .join(", ");
+}

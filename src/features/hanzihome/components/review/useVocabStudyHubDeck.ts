@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
@@ -10,6 +10,7 @@ import type { BookmarkedTextbookGroup, StudyBundle } from "./vocab-hub-adapter";
 import {
  buildCustomVaultBundle,
  buildItQuickBundle,
+ describeBookmarkedScope,
  selectBookmarkedLessons,
  type HubSourceMode,
 } from "./vocab-hub-model";
@@ -77,12 +78,41 @@ export function useVocabStudyHubDeck({
  const itCorpus = useMemo(() => getItWebVocabCorpus(), []);
  const [itSelection, setItSelection] = useState<string>("preset:core20");
 
- // Bookmarked Textbook Scope State ("all" | "book:<bookKey>" | "lesson:<lessonId>")
- const [bookmarkedSelection, setBookmarkedSelection] = useState<string>("all");
+ // Bookmarked lessons are checked by default; the learner unchecks the ones to skip, so a
+ // lesson bookmarked later joins the selection without another step.
+ const [excludedLessonIds, setExcludedLessonIds] = useState<readonly string[]>([]);
 
  const selectedBookmarkedLessons = useMemo(
-  () => selectBookmarkedLessons(bookmarkedSelection, bookmarkedGroups, allBookmarkedLessons),
-  [allBookmarkedLessons, bookmarkedGroups, bookmarkedSelection],
+  () => allBookmarkedLessons.filter((lesson) => !excludedLessonIds.includes(lesson.id)),
+  [allBookmarkedLessons, excludedLessonIds],
+ );
+ // Scope value for the compact selector ("all" | "book:<bookKey>" | "lesson:<lessonId>" | "custom").
+ const bookmarkedSelection = useMemo(
+  () => describeBookmarkedScope(selectedBookmarkedLessons, bookmarkedGroups, allBookmarkedLessons),
+  [allBookmarkedLessons, bookmarkedGroups, selectedBookmarkedLessons],
+ );
+ const setBookmarkedSelection = useCallback(
+  (scope: string) => {
+   const chosenIds = new Set(
+    selectBookmarkedLessons(scope, bookmarkedGroups, allBookmarkedLessons).map(
+     (lesson) => lesson.id,
+    ),
+   );
+   setExcludedLessonIds(
+    allBookmarkedLessons.filter((lesson) => !chosenIds.has(lesson.id)).map((lesson) => lesson.id),
+   );
+  },
+  [allBookmarkedLessons, bookmarkedGroups],
+ );
+ const setBookmarkedLessonsChecked = useCallback(
+  (lessonIds: readonly string[], checked: boolean) => {
+   setExcludedLessonIds((excluded) =>
+    checked
+     ? excluded.filter((id) => !lessonIds.includes(id))
+     : [...excluded, ...lessonIds.filter((id) => !excluded.includes(id))],
+   );
+  },
+  [],
  );
 
  const bookmarkedBundleQuery = useQuery({
@@ -153,6 +183,7 @@ export function useVocabStudyHubDeck({
   setItSelection,
   bookmarkedSelection,
   setBookmarkedSelection,
+  setBookmarkedLessonsChecked,
   anyLesson,
   activeBundle,
  };

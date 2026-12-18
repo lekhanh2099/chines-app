@@ -46,7 +46,8 @@ export function VocabularyStoreWorkspace({
  const t = useTranslations("Inspector.store");
  const router = useRouter();
  const pathname = usePathname();
- const [isStudyOpen, setIsStudyOpen] = useState(false);
+ // Studying by lesson is the landing view; a search or page link opens the whole store.
+ const [isStudyOpen, setIsStudyOpen] = useState(!query && page <= 1);
  const [view, setView] = useState<RadicalCharacterView>("grid");
  const [draft, setDraft] = useState(query);
  const [syncedQuery, setSyncedQuery] = useState(query);
