@@ -79,7 +79,7 @@ export function buildDailyReadingActivityEntries(input: {
 }
 
 export function getDailyReadingLearningSummary(reading: DailyReading) {
- const states = Object.values(reading.enrichment);
+ const states = [reading.enrichment.translation, reading.enrichment.vocabulary];
  const ready = states.filter((state) => state.status === "ready").length;
  const running = states.some((state) => state.status === "running");
  const attention = states.some((state) => state.status === "failed" || state.status === "blocked");

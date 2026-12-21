@@ -110,7 +110,7 @@ const dailyReadingArticleParagraphSchema = z.strictObject({
 
 const dailyReadingArticleSchema = z.strictObject({
  titleZh: nonEmptyTextSchema.max(240),
- paragraphs: z.array(dailyReadingArticleParagraphSchema).min(3).max(80),
+ paragraphs: z.array(dailyReadingArticleParagraphSchema).min(1).max(80),
  hanCharacterCount: z.number().int().positive(),
  fingerprint: z.string().regex(/^[0-9a-f]{8}$/u),
 });
@@ -127,7 +127,7 @@ export const dailyReadingTranslationDataSchema = z.strictObject({
     roleVi: z.string().max(500),
    }),
   )
-  .min(3)
+  .min(1)
   .max(80),
 });
 
@@ -281,7 +281,7 @@ export const dailyReadingLegacySettingsSchema = dailyReadingSettingsBaseSchema.e
  schemaVersion: z.literal("2.0.0"),
 });
 
-export const dailyReadingSettingsSchema = dailyReadingSettingsBaseSchema.extend({
+export const dailyReadingPreviousSettingsSchema = dailyReadingSettingsBaseSchema.extend({
  schemaVersion: z.literal("2.1.0"),
  translationEnabled: z.boolean(),
  vocabularyEnabled: z.boolean(),
@@ -290,6 +290,17 @@ export const dailyReadingSettingsSchema = dailyReadingSettingsBaseSchema.extend(
  vocabularyCount: z.number().int().min(1).max(24),
  grammarCount: z.number().int().min(1).max(10),
  questionsCount: z.number().int().min(5).max(12),
+});
+
+export const dailyReadingSettingsSchema = dailyReadingPreviousSettingsSchema.extend({
+ schemaVersion: z.literal("2.2.0"),
+ agentPromptTemplate: nonEmptyTextSchema.max(8_000),
+});
+
+export const dailyReadingCaptureUrlRequestSchema = z.strictObject({
+ url: z.url(),
+ topic: dailyReadingTopicSchema.optional(),
+ targetLevel: dailyReadingLevelSchema,
 });
 
 const dailyReadingCaptureHistoryItemSchema = z.strictObject({
@@ -336,7 +347,7 @@ export const dailyReadingPreviousLedgerSchema = z.strictObject({
 });
 
 export const dailyReadingLedgerSchema = z.strictObject({
- schemaVersion: z.literal("2.2.0"),
+ schemaVersion: z.literal("3.0.0"),
  items: z.array(dailyReadingSchema).max(120),
  captureRuns: z.array(dailyReadingCaptureRunSchema).max(400),
  enrichmentRuns: z.array(dailyReadingEnrichmentRunSchema).max(800),
@@ -355,5 +366,9 @@ export type DailyReadingFreshnessDays = z.output<typeof dailyReadingFreshnessDay
 export type DailyReadingLengthPreference = z.output<typeof dailyReadingLengthPreferenceSchema>;
 export type DailyReadingNoMatchBehavior = z.output<typeof dailyReadingNoMatchBehaviorSchema>;
 export type DailyReadingSettings = z.output<typeof dailyReadingSettingsSchema>;
+export type DailyReadingPreviousSettings = z.output<typeof dailyReadingPreviousSettingsSchema>;
 export type DailyReadingLegacySettings = z.output<typeof dailyReadingLegacySettingsSchema>;
 export type DailyReadingCaptureResponse = z.output<typeof dailyReadingCaptureResponseSchema>;
+export type DailyReadingCaptureUrlRequest = z.output<typeof dailyReadingCaptureUrlRequestSchema>;
+export type DailyReadingTranslationData = z.output<typeof dailyReadingTranslationDataSchema>;
+export type DailyReadingVocabularyData = z.output<typeof dailyReadingVocabularyDataSchema>;

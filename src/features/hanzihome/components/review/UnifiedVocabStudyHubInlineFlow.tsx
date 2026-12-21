@@ -108,11 +108,46 @@ export function UnifiedVocabStudyHubInlineFlow({
   setPage(1);
  };
 
+ const renderPager = () =>
+  pageCount > 1 ? (
+   <nav aria-label={tPager("pagerAria")} className="flex items-center gap-1">
+    <Button
+     type="button"
+     variant="outline"
+     size="icon-toolbar"
+     disabled={currentPage === 1}
+     onClick={() => setPage(currentPage - 1)}
+     aria-label={tPager("previous")}
+    >
+     <ChevronLeft />
+    </Button>
+    <Typography
+     as="span"
+     variant="label"
+     tone="muted"
+     className="px-1.5 tabular-nums"
+     aria-live="polite"
+    >
+     {tPager("page", { page: currentPage, pageCount })}
+    </Typography>
+    <Button
+     type="button"
+     variant="outline"
+     size="icon-toolbar"
+     disabled={currentPage === pageCount}
+     onClick={() => setPage(currentPage + 1)}
+     aria-label={tPager("next")}
+    >
+     <ChevronRight />
+    </Button>
+   </nav>
+  ) : null;
+
  return (
-  <div className="grid min-w-0 gap-3">
+  <div className="grid min-w-0 gap-3.5">
    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-    <div className="flex min-w-0 items-baseline gap-2">
-     <Typography id={headingId} as="h2" variant="sectionTitle">
+    <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+     <Typography id={headingId} as="h2" variant="sectionTitle" weight="bold">
       {tHub("wordsTitle")}
      </Typography>
      <Typography
@@ -127,14 +162,15 @@ export function UnifiedVocabStudyHubInlineFlow({
     </div>
     {action}
    </div>
-   <div hidden={isExternalOpen} className="grid min-w-0 gap-3">
+   <div hidden={isExternalOpen} className="grid min-w-0 gap-3.5">
     {lessonChips.length > 1 || weakness.weak > 0 ? (
      <div
       role="group"
       aria-label={tHub("filterAria")}
-      className="flex gap-2 overflow-x-auto pb-1 *:shrink-0"
+      className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5 *:shrink-0"
      >
       <Chip
+       size="sm"
        variant={activeFilter === "all" ? "accent" : "outline"}
        pressed={activeFilter === "all"}
        onClick={() => selectFilter("all")}
@@ -143,6 +179,7 @@ export function UnifiedVocabStudyHubInlineFlow({
       </Chip>
       {weakness.weak > 0 ? (
        <Chip
+        size="sm"
         variant="warning"
         pressed={activeFilter === "weak"}
         onClick={() => selectFilter("weak")}
@@ -152,6 +189,7 @@ export function UnifiedVocabStudyHubInlineFlow({
       ) : null}
       {weakness.hard > 0 ? (
        <Chip
+        size="sm"
         variant="danger"
         pressed={activeFilter === "hard"}
         onClick={() => selectFilter("hard")}
@@ -159,10 +197,14 @@ export function UnifiedVocabStudyHubInlineFlow({
         {tHub("filterHard", { count: weakness.hard })}
        </Chip>
       ) : null}
+      {lessonChips.length > 1 ? (
+       <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border-subtle" />
+      ) : null}
       {lessonChips.length > 1
        ? lessonChips.map((chip) => (
           <Chip
            key={chip.lessonId}
+           size="sm"
            variant={activeFilter === `lesson:${chip.lessonId}` ? "accent" : "outline"}
            pressed={activeFilter === `lesson:${chip.lessonId}`}
            onClick={() => selectFilter(`lesson:${chip.lessonId}`)}
@@ -182,67 +224,37 @@ export function UnifiedVocabStudyHubInlineFlow({
      </Card>
     ) : (
      <>
-      <VocabularyListToolbar
-       totalCount={vocabItems.length}
-       resultCount={matches.length}
-       query={query}
-       onQueryChange={(value) => {
-        setQuery(value);
-        setPage(1);
-       }}
-       actions={
-        <>
-         <SegmentedControl<RadicalCharacterView>
-          value={view}
-          items={[
-           { key: "grid", label: tHub("grid"), icon: LayoutGrid },
-           { key: "list", label: tHub("list"), icon: List },
-          ]}
-          onChange={setView}
-          density="toolbar"
-          aria-label={tHub("viewAria")}
-          className="w-auto"
-         />
-         {pageCount > 1 ? (
-          <nav aria-label={tPager("pagerAria")} className="flex items-center gap-1">
-           <Button
-            type="button"
-            variant="outline"
-            size="icon-toolbar"
-            disabled={currentPage === 1}
-            onClick={() => setPage(currentPage - 1)}
-            aria-label={tPager("previous")}
-           >
-            <ChevronLeft />
-           </Button>
-           <Typography
-            as="span"
-            variant="label"
-            tone="muted"
-            className="tabular-nums"
-            aria-live="polite"
-           >
-            {tPager("page", { page: currentPage, pageCount })}
-           </Typography>
-           <Button
-            type="button"
-            variant="outline"
-            size="icon-toolbar"
-            disabled={currentPage === pageCount}
-            onClick={() => setPage(currentPage + 1)}
-            aria-label={tPager("next")}
-           >
-            <ChevronRight />
-           </Button>
-          </nav>
-         ) : null}
-        </>
-       }
-      />
+      <Card variant="subtle" padding="sm">
+       <VocabularyListToolbar
+        totalCount={vocabItems.length}
+        resultCount={matches.length}
+        query={query}
+        onQueryChange={(value) => {
+         setQuery(value);
+         setPage(1);
+        }}
+        actions={
+         <>
+          <SegmentedControl<RadicalCharacterView>
+           value={view}
+           items={[
+            { key: "grid", label: tHub("grid"), icon: LayoutGrid },
+            { key: "list", label: tHub("list"), icon: List },
+           ]}
+           onChange={setView}
+           density="toolbar"
+           aria-label={tHub("viewAria")}
+           className="w-auto"
+          />
+          {renderPager()}
+         </>
+        }
+       />
+      </Card>
       {matches.length === 0 ? (
        <VocabularyNoResults query={query} />
       ) : view === "grid" ? (
-       <div className="grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-3">
+       <div className="grid min-w-0 grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
         {pageItems.map((item) => (
          <VocabHubWordCard
           key={item.runtimeId}
@@ -255,7 +267,7 @@ export function UnifiedVocabStudyHubInlineFlow({
       ) : (
        <div className="grid min-w-0 gap-2">
         {pageItems.map((item) => (
-         <VocabHubWordCard
+         <VocabHubWordRow
           key={item.runtimeId}
           item={item}
           lessonLabel={lessonLabels.get(item.lessonId ?? "") ?? ""}
@@ -264,6 +276,9 @@ export function UnifiedVocabStudyHubInlineFlow({
         ))}
        </div>
       )}
+      {pageCount > 1 && matches.length > 0 ? (
+       <div className="flex justify-end pt-1">{renderPager()}</div>
+      ) : null}
      </>
     )}
    </div>
@@ -294,8 +309,8 @@ export function UnifiedVocabStudyHubInlineFlow({
 }
 
 /**
- * One word, laid out like the approved design: source and save controls on top, big Hanzi with
- * its speaker, pinyin, the meaning, then the first example sentence with the word highlighted.
+ * One word card in the 3-column grid: source & utility actions on top, prominent Hanzi with
+ * speaker, accent pinyin + Hán-Việt, clear meaning, and a balanced contextual example below.
  */
 function VocabHubWordCard({
  item,
@@ -309,61 +324,77 @@ function VocabHubWordCard({
  const t = useTranslations("BusinessChinese.vocabHub.workspace");
  const example = item.examples[0];
  const meaning = getVocabDisplayMeaning(item);
+ const hanviet = item.meaning.hanviet?.trim() ?? "";
  const isLongWord = Array.from(item.hanzi.trim()).length > LONG_WORD_LENGTH;
 
  return (
-  <Card variant="vocabulary" padding="md" className="flex h-full min-w-0 flex-col gap-1">
+  <Card variant="vocabulary" padding="md" className="flex h-full min-w-0 flex-col gap-2">
    <div className="flex min-w-0 items-center justify-between gap-2">
-    <Typography as="span" variant="bodySmall" tone="muted" clamp="one">
-     {lessonLabel}
-    </Typography>
-    <div className="flex shrink-0 items-center">
+    <div className="flex min-w-0 items-center gap-1.5">
+     <Typography as="span" variant="bodySmall" tone="muted" clamp="one">
+      {lessonLabel}
+     </Typography>
      {isWeak ? (
       <Badge variant="danger" size="sm" casing="natural" title={t("weakTagTitle")}>
        {t("weakTag")}
       </Badge>
      ) : null}
+    </div>
+    <div className="flex shrink-0 items-center gap-0.5">
      <WordOccurrencesHint hanzi={item.hanzi} />
      <CharacterNoteHint text={item.hanzi} />
      <VocabVaultToggleButton
       hanzi={item.hanzi}
       pinyin={item.pinyin}
       meaning={meaning || item.hanzi}
-      hanviet={item.meaning.hanviet}
+      hanviet={hanviet}
       category={item.pos.raw_vi}
      />
     </div>
    </div>
-   <div className="flex min-w-0 items-center gap-1">
-    <HanziText
-     as="span"
-     size={isLongWord ? "card" : "review"}
-     weight="black"
-     leading="none"
-     wrapping="breakWords"
-    >
-     <ContextualHanzi text={item.hanzi} pinyin={item.pinyin} pinyinVisible={false} />
-    </HanziText>
-    <MandarinSpeakButton text={item.hanzi} />
+
+   <div className="grid min-w-0 gap-1">
+    <div className="flex min-w-0 items-center gap-1.5">
+     <HanziText
+      as="span"
+      size={isLongWord ? "card" : "review"}
+      weight="black"
+      leading="none"
+      wrapping="breakWords"
+     >
+      <ContextualHanzi text={item.hanzi} pinyin={item.pinyin} pinyinVisible={false} />
+     </HanziText>
+     <MandarinSpeakButton text={item.hanzi} />
+    </div>
+    {item.pinyin || hanviet ? (
+     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+      {item.pinyin ? (
+       <PinyinText as="span" tone="accent" weight="bold">
+        {item.pinyin}
+       </PinyinText>
+      ) : null}
+      {hanviet ? (
+       <StudyInstructionText as="span" variant="bodySmall" tone="purple" transform="uppercase">
+        {hanviet}
+       </StudyInstructionText>
+      ) : null}
+     </div>
+    ) : null}
+    {meaning ? (
+     <StudyInstructionText variant="body" tone="default" weight="semibold" wrapping="preWrap">
+      {meaning}
+     </StudyInstructionText>
+    ) : null}
    </div>
-   {item.pinyin ? (
-    <PinyinText as="span" tone="muted">
-     {item.pinyin}
-    </PinyinText>
-   ) : null}
-   {meaning ? (
-    <StudyInstructionText variant="body" tone="default" weight="semibold" wrapping="preWrap">
-     {meaning}
-    </StudyInstructionText>
-   ) : null}
+
    {example ? (
-    <div className="mt-auto grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
+    <div className="mt-auto grid min-w-0 gap-1 border-t border-border-subtle pt-2.5">
      {example.source_ref && example.source_ref !== lessonLabel ? (
-      <Typography variant="bodySmall" tone="muted">
+      <Typography as="p" variant="bodySmall" tone="muted" clamp="one">
        {example.source_ref}
       </Typography>
      ) : null}
-     <HanziText as="p" size="inherit" variant="cardTitle" leading="relaxed" wrapping="preWrap">
+     <HanziText as="p" size="small" leading="relaxed" wrapping="preWrap">
       <ContextualHanzi text={example.zh} pinyin={example.pinyin} keyword={item.hanzi} />
      </HanziText>
      {example.vi ? (
@@ -373,6 +404,93 @@ function VocabHubWordCard({
      ) : null}
     </div>
    ) : null}
+  </Card>
+ );
+}
+
+/** Compact horizontal row for List view: scan headword, meaning, and example side by side. */
+function VocabHubWordRow({
+ item,
+ lessonLabel,
+ isWeak,
+}: {
+ item: HanziHomeVocabItem;
+ lessonLabel: string;
+ isWeak: boolean;
+}) {
+ const t = useTranslations("BusinessChinese.vocabHub.workspace");
+ const example = item.examples[0];
+ const meaning = getVocabDisplayMeaning(item);
+ const hanviet = item.meaning.hanviet?.trim() ?? "";
+
+ return (
+  <Card variant="vocabulary" padding="sm" className="min-w-0">
+   <div className="grid min-w-0 gap-2.5 md:grid-cols-[minmax(11rem,14rem)_minmax(0,1fr)_auto] md:items-start">
+    <div className="grid min-w-0 gap-0.5">
+     <div className="flex min-w-0 items-center gap-1">
+      <HanziText as="span" size="card" weight="black" leading="none" wrapping="breakWords">
+       <ContextualHanzi text={item.hanzi} pinyin={item.pinyin} pinyinVisible={false} />
+      </HanziText>
+      <MandarinSpeakButton text={item.hanzi} />
+     </div>
+     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+      {item.pinyin ? (
+       <PinyinText as="span" tone="accent" weight="bold">
+        {item.pinyin}
+       </PinyinText>
+      ) : null}
+      {hanviet ? (
+       <StudyInstructionText as="span" variant="bodySmall" tone="purple" transform="uppercase">
+        {hanviet}
+       </StudyInstructionText>
+      ) : null}
+     </div>
+    </div>
+
+    <div className="grid min-w-0 gap-1">
+     {meaning ? (
+      <StudyInstructionText variant="body" tone="default" weight="semibold" wrapping="preWrap">
+       {meaning}
+      </StudyInstructionText>
+     ) : null}
+     {example ? (
+      <div className="grid min-w-0 gap-0.5">
+       <HanziText as="p" size="small" leading="relaxed" wrapping="preWrap">
+        <ContextualHanzi text={example.zh} pinyin={example.pinyin} keyword={item.hanzi} />
+       </HanziText>
+       {example.vi ? (
+        <TranslationText variant="bodySmall" tone="muted" clamp="one" title={example.vi}>
+         {example.vi}
+        </TranslationText>
+       ) : null}
+      </div>
+     ) : null}
+    </div>
+
+    <div className="flex shrink-0 flex-wrap items-center justify-between gap-1.5 md:flex-col md:items-end">
+     <div className="flex items-center gap-1.5">
+      {isWeak ? (
+       <Badge variant="danger" size="sm" casing="natural" title={t("weakTagTitle")}>
+        {t("weakTag")}
+       </Badge>
+      ) : null}
+      <Typography as="span" variant="bodySmall" tone="muted" clamp="one">
+       {lessonLabel}
+      </Typography>
+     </div>
+     <div className="flex items-center gap-0.5">
+      <WordOccurrencesHint hanzi={item.hanzi} />
+      <CharacterNoteHint text={item.hanzi} />
+      <VocabVaultToggleButton
+       hanzi={item.hanzi}
+       pinyin={item.pinyin}
+       meaning={meaning || item.hanzi}
+       hanviet={hanviet}
+       category={item.pos.raw_vi}
+      />
+     </div>
+    </div>
+   </div>
   </Card>
  );
 }

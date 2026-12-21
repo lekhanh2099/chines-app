@@ -15,6 +15,7 @@ vi.mock("@/components/providers/QueryProvider", () => ({
 
 import type { AppLocale } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
+import { defaultDailyReadingSettings } from "@/features/daily-reading/model/daily-reading.settings";
 import {
  dailyReadingSchema,
  type DailyReading,
@@ -141,14 +142,12 @@ vi.mock("@/features/daily-reading/services/daily-reading.client", () => ({
   enrichmentRuns: [],
  }),
  useDailyReadingSettings: () => ({
-  settings: {
-   captureTime: { hour: 7, minute: 0 },
-   autoEnrich: true,
-  },
+  settings: defaultDailyReadingSettings,
   update: vi.fn(),
  }),
  captureDailyReadingNow: vi.fn(),
- reconcilePendingDailyReadingEnrichmentJobs: vi.fn(),
+ captureDailyReadingFromUrlNow: vi.fn(),
+ saveManualDailyReadingText: vi.fn(),
 }));
 
 vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
@@ -234,6 +233,8 @@ describe("DailyReadingLibrary UI enhancements", () => {
 
   expect(markup).toContain('role="tablist"');
   expect(markup).not.toContain("hanzihome-liquid-toolbar");
+  expect(markup).toContain(messages.DailyReading.manualFetch.title);
+  expect(markup).toContain(messages.DailyReading.management.deleteAll);
   expect(markup).toContain("Tìm bài đọc...");
   expect(markup).toContain("1 bài");
   expect(markup).toContain("中越经贸合作迎来新发展");

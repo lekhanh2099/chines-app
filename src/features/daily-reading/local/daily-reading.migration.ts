@@ -146,7 +146,7 @@ export function migrateLegacyDailyReadingLedger(input: {
  runs: readonly LegacyDailyReadingRun[];
 }): DailyReadingLedger {
  return dailyReadingLedgerSchema.parse({
-  schemaVersion: "2.2.0",
+  schemaVersion: "3.0.0",
   items: input.items.map(migrateLegacyDailyReadingItem),
   captureRuns: [],
   enrichmentRuns: [],
@@ -156,7 +156,7 @@ export function migrateLegacyDailyReadingLedger(input: {
 
 export function migrateDailyReadingLedger(input: DailyReadingLegacyLedger) {
  return dailyReadingLedgerSchema.parse({
-  schemaVersion: "2.2.0",
+  schemaVersion: "3.0.0",
   items: input.items,
   captureRuns: input.captureRuns,
   enrichmentRuns: [],
@@ -166,7 +166,7 @@ export function migrateDailyReadingLedger(input: DailyReadingLegacyLedger) {
 
 export function migrateDailyReadingPreviousLedger(input: DailyReadingPreviousLedger) {
  return dailyReadingLedgerSchema.parse({
-  schemaVersion: "2.2.0",
+  schemaVersion: "3.0.0",
   items: input.items,
   captureRuns: input.captureRuns,
   enrichmentRuns: input.enrichmentRuns.map((run) => ({

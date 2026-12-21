@@ -1,33 +1,32 @@
 "use client";
 
-import { FileText, History, Search, Settings } from "lucide-react";
+import { FileText, History, Settings, Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/actions/button";
-import { Card } from "@/components/ui/layout/card";
 import { PageHeader } from "@/components/ui/layout/page-header";
-import { Spinner } from "@/components/ui/feedback/spinner";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 import { DailyReadingActivityLog } from "@/features/daily-reading/components/DailyReadingActivityLog";
 import { DailyReadingArticleList } from "@/features/daily-reading/components/DailyReadingArticleList";
+import { DailyReadingManualFetchCard } from "@/features/daily-reading/components/DailyReadingManualFetchCard";
 import {
  filterDailyReadingArticles,
  type LibraryView,
 } from "@/features/daily-reading/components/daily-reading-library-utils";
+import { clearDailyReadingHistory } from "@/features/daily-reading/local/daily-reading-storage.client";
 import {
  captureDailyReadingNow,
  useDailyReadingLibrary,
  useDailyReadingSettings,
 } from "@/features/daily-reading/services/daily-reading.client";
-import { enrichDailyReadingLearningSupport } from "@/features/daily-reading/enrichment/daily-reading-enrichment.client";
+import type { DailyReading } from "@/features/daily-reading/model/daily-reading.schemas";
 import { buildDailyReadingActivityEntries } from "@/features/daily-reading/model/daily-reading-view-model";
-import { resolveDailyReadingReleaseState } from "@/features/daily-reading/model/daily-reading.scheduler";
 
 export { DailyReadingView } from "@/features/daily-reading/components/DailyReadingView";
 
@@ -38,17 +37,9 @@ export function DailyReadingLibrary() {
  const pathname = usePathname();
  const searchParams = useSearchParams();
  const library = useDailyReadingLibrary();
- const { settings } = useDailyReadingSettings();
+ const { settings, update } = useDailyReadingSettings();
  const [capturing, setCapturing] = useState(false);
  const view: LibraryView = searchParams.get("view") === "activity" ? "activity" : "articles";
- const release = resolveDailyReadingReleaseState(new Date(), settings.captureTime);
- const scheduledToday = library.items.some(
-  (item) => item.releaseKind === "scheduled" && item.publishedDate === release.dateKey,
- );
- const activeCaptureRun = library.captureRuns.find(
-  (run) => run.date === release.dateKey && run.status === "pending",
- );
- const latestTodayCaptureRun = library.captureRuns.find((run) => run.date === release.dateKey);
  const activityEntries = useMemo(
   () =>
    buildDailyReadingActivityEntries({
@@ -66,19 +57,6 @@ export function DailyReadingLibrary() {
    }),
   [locale],
  );
- const captureTime = `${String(settings.captureTime.hour).padStart(2, "0")}:${String(settings.captureTime.minute).padStart(2, "0")}`;
- const todayStatus =
-  activeCaptureRun !== undefined
-   ? t("library.status.todayRunning")
-   : scheduledToday
-     ? t("library.status.todayReady")
-     : latestTodayCaptureRun?.status === "failed"
-       ? t("library.status.todayFailed")
-       : !settings.autoCaptureEnabled
-         ? t("library.status.manualOnly")
-         : release.isDue
-           ? t("library.status.todayDue")
-           : t("library.status.todayWaiting");
 
  function readingHref(id: string) {
   const next = new URLSearchParams(searchParams.toString());
@@ -99,15 +77,16 @@ export function DailyReadingLibrary() {
   [library.items, articleSearchQuery],
  );
 
+ function openSavedArticle(reading: DailyReading) {
+  router.push(readingHref(reading.id), { scroll: false });
+ }
+
  async function captureArticle() {
   setCapturing(true);
   try {
    const reading = await captureDailyReadingNow("manual");
    toast.success(t("settings.toast.articleReady", { title: reading.article.titleZh }));
-   router.push(readingHref(reading.id), { scroll: false });
-   if (settings.autoEnrichmentEnabled) {
-    void enrichDailyReadingLearningSupport(reading.id).catch(() => undefined);
-   }
+   openSavedArticle(reading);
   } catch (error) {
    toast.error(error instanceof Error ? error.message : t("settings.toast.captureFailed"));
   } finally {
@@ -122,34 +101,21 @@ export function DailyReadingLibrary() {
     title={t("header.title")}
     description={t("library.description")}
     actions={
-     <>
-      <Button type="button" variant="outline" size="toolbar" asChild>
-       <Link href="/settings?section=ai&panel=daily-reading" prefetch={false}>
-        <Settings data-icon="inline-start" />
-        {t("actions.openSettings")}
-       </Link>
-      </Button>
-      <Button
-       type="button"
-       size="toolbar"
-       onClick={() => void captureArticle()}
-       disabled={capturing}
-      >
-       {capturing ? <Spinner data-icon="inline-start" /> : <Search data-icon="inline-start" />}
-       {capturing ? t("actions.findingArticle") : t("actions.findNewArticle")}
-      </Button>
-     </>
+     <Button type="button" variant="outline" size="toolbar" asChild>
+      <Link href="/settings?section=ai&panel=daily-reading" prefetch={false}>
+       <Settings data-icon="inline-start" />
+       {t("actions.openSettings")}
+      </Link>
+     </Button>
     }
    />
 
-   <DailyReadingLibraryStatus
-    todayStatus={todayStatus}
-    scheduleLabel={
-     settings.autoCaptureEnabled
-      ? t("library.status.scheduleEnabled", { time: captureTime })
-      : t("library.status.scheduleDisabled")
-    }
-    libraryCount={library.items.length}
+   <DailyReadingManualFetchCard
+    settings={settings}
+    updateSettings={update}
+    capturingNews={capturing}
+    onCaptureNews={() => void captureArticle()}
+    onArticleSaved={openSavedArticle}
    />
 
    <Tabs
@@ -167,21 +133,35 @@ export function DailyReadingLibrary() {
       filteredArticles={filteredArticles}
       articleSearchQuery={articleSearchQuery}
       onArticleSearchQueryChange={setArticleSearchQuery}
-      capturing={capturing}
-      onCapture={() => void captureArticle()}
       readingHref={readingHref}
       dateFormatter={dateFormatter}
      />
     </TabsContent>
     <TabsContent value="activity" className="pt-3">
      <div className="grid gap-3">
-      <div className="grid gap-1">
-       <Typography as="h2" variant="sectionTitle" weight="bold">
-        {t("activity.title")}
-       </Typography>
-       <Typography variant="bodySmall" tone="muted">
-        {t("activity.description")}
-       </Typography>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+       <div className="grid gap-1">
+        <Typography as="h2" variant="sectionTitle" weight="bold">
+         {t("activity.title")}
+        </Typography>
+        <Typography variant="bodySmall" tone="muted">
+         {t("activity.description")}
+        </Typography>
+       </div>
+       {activityEntries.length > 0 ? (
+        <Button
+         type="button"
+         variant="outline"
+         size="toolbar"
+         onClick={() => {
+          const cleared = clearDailyReadingHistory();
+          if (cleared > 0) toast.success(t("activity.historyCleared"));
+         }}
+        >
+         <Trash2 data-icon="inline-start" />
+         {t("activity.clearHistory")}
+        </Button>
+       ) : null}
       </div>
       <DailyReadingActivityLog
        entries={activityEntries}
@@ -193,41 +173,5 @@ export function DailyReadingLibrary() {
     </TabsContent>
    </Tabs>
   </div>
- );
-}
-
-function DailyReadingLibraryStatus({
- todayStatus,
- scheduleLabel,
- libraryCount,
-}: {
- todayStatus: string;
- scheduleLabel: string;
- libraryCount: number;
-}) {
- const t = useTranslations("DailyReading");
- return (
-  <Card variant="subtle" padding="md" className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-   <div className="grid min-w-0 gap-1">
-    <Typography variant="caption" tone="muted" weight="bold">
-     {t("library.status.todayLabel")}
-    </Typography>
-    <Typography weight="semibold">{todayStatus}</Typography>
-   </div>
-   <div className="grid min-w-0 gap-1">
-    <Typography variant="caption" tone="muted" weight="bold">
-     {t("library.status.scheduleLabel")}
-    </Typography>
-    <Typography weight="semibold">{scheduleLabel}</Typography>
-   </div>
-   <div className="grid min-w-0 gap-1">
-    <Typography variant="caption" tone="muted" weight="bold">
-     {t("library.status.libraryLabel")}
-    </Typography>
-    <Typography weight="semibold">
-     {t("settings.capture.libraryCount", { count: libraryCount })}
-    </Typography>
-   </div>
-  </Card>
  );
 }

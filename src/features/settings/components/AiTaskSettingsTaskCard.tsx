@@ -65,12 +65,12 @@ export function AiTaskSettingsTaskCard({
  return (
   <Card
    id={task.id === "lookup.deep" ? "lookup-deep" : task.id}
-   variant="default"
+   variant="subtle"
    padding="md"
-   className="grid gap-4"
+   className="grid gap-3"
   >
-   <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-    <div className="grid gap-1">
+   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+    <div className="grid gap-0.5">
      <Typography as="h3" variant="cardTitle" weight="bold">
       {t(`tasks.${copyKey}.title`)}
      </Typography>
@@ -96,26 +96,6 @@ export function AiTaskSettingsTaskCard({
       {t("checkRuntime")}
      </Button>
      {isSaving ? <Spinner /> : null}
-    </div>
-   </div>
-   <div className="grid gap-2 text-sm md:grid-cols-3">
-    <div>
-     <Typography variant="caption" tone="muted">
-      {t("dataSent")}
-     </Typography>
-     <Typography variant="bodySmall">{t(`tasks.${copyKey}.data`)}</Typography>
-    </div>
-    <div>
-     <Typography variant="caption" tone="muted">
-      {t("expectedOutput")}
-     </Typography>
-     <Typography variant="bodySmall">{t(`tasks.${copyKey}.output`)}</Typography>
-    </div>
-    <div>
-     <Typography variant="caption" tone="muted">
-      {t("storage")}
-     </Typography>
-     <Typography variant="bodySmall">{t(`tasks.${copyKey}.storage`)}</Typography>
     </div>
    </div>
    <div className="grid gap-3 md:grid-cols-2">

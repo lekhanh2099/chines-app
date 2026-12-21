@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
 import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { DailyReadingTranslationProgressEvent } from "@/features/daily-reading/enrichment/daily-reading-enrichment.schemas";
+import { isManualLocalDailyReadingUrl } from "@/features/daily-reading/model/daily-reading-agent-prompt";
 import type { DailyReading } from "@/features/daily-reading/model/daily-reading.schemas";
 
 export function DailyReadingTranslationProgressNotice({
@@ -86,11 +87,13 @@ export function DailyReadingSourcePanel({
      {t("source.fallbackNotice")}
     </Typography>
    )}
-   <Button type="button" variant="outline" size="toolbar" asChild className="justify-self-start">
-    <a href={reading.source.url} target="_blank" rel="noreferrer">
-     {t("generated.source.open")}
-    </a>
-   </Button>
+   {!isManualLocalDailyReadingUrl(reading.source.url) ? (
+    <Button type="button" variant="outline" size="toolbar" asChild className="justify-self-start">
+     <a href={reading.source.url} target="_blank" rel="noreferrer">
+      {t("generated.source.open")}
+     </a>
+    </Button>
+   ) : null}
   </Card>
  );
 }

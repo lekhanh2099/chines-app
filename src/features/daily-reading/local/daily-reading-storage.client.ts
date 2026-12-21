@@ -3,22 +3,15 @@
 import { decodeJson, encodeJson } from "@/lib/schema/storage";
 
 import {
- legacyDailyReadingLedgerSchema,
  legacyDailyReadingSettingsSchema,
  type LegacyDailyReadingSettings,
 } from "@/features/daily-reading/model/daily-reading-legacy.schemas";
 import {
- migrateLegacyDailyReadingLedger,
- migrateDailyReadingLedger,
- migrateDailyReadingPreviousLedger,
-} from "@/features/daily-reading/local/daily-reading.migration";
-import {
  dailyReadingCaptureRunSchema,
  dailyReadingEnrichmentRunSchema,
  dailyReadingLedgerSchema,
- dailyReadingLegacyLedgerSchema,
- dailyReadingPreviousLedgerSchema,
  dailyReadingLegacySettingsSchema,
+ dailyReadingPreviousSettingsSchema,
  dailyReadingSchema,
  dailyReadingSettingsSchema,
  type DailyReading,
@@ -26,11 +19,14 @@ import {
  type DailyReadingEnrichmentRun,
  type DailyReadingLedger,
  type DailyReadingSettings,
+ type DailyReadingTranslationData,
+ type DailyReadingVocabularyData,
 } from "@/features/daily-reading/model/daily-reading.schemas";
 import {
  defaultDailyReadingSettings,
  migrateLegacyDailyReadingSettings,
  migrateDailyReadingSettings,
+ migratePreviousDailyReadingSettings,
 } from "@/features/daily-reading/model/daily-reading.settings";
 
 const ledgerStorageKey = "chines-app:daily-reading";
@@ -58,7 +54,7 @@ export type DailyReadingEnrichmentStateUpdate =
  | { module: "questions"; state: DailyReading["enrichment"]["questions"] };
 
 const emptyLedger = dailyReadingLedgerSchema.parse({
- schemaVersion: "2.2.0",
+ schemaVersion: "3.0.0",
  items: [],
  captureRuns: [],
  enrichmentRuns: [],
@@ -100,24 +96,8 @@ function isQuotaError(error: Error) {
  );
 }
 
-function preserveCorruptValue(raw: string) {
- try {
-  window.localStorage.setItem(
-   recoveryStorageKey,
-   JSON.stringify({ capturedAt: new Date().toISOString(), raw: raw.slice(0, 250_000) }),
-  );
- } catch {
-  // Recovery is best-effort. The untouched legacy ledgers remain migration fallbacks.
- }
-}
-
 function decodeLedger(raw: string) {
- const current = decodeJson(raw, dailyReadingLedgerSchema);
- if (current !== null) return current;
- const previous = decodeJson(raw, dailyReadingPreviousLedgerSchema);
- if (previous !== null) return migrateDailyReadingPreviousLedger(previous);
- const legacy = decodeJson(raw, dailyReadingLegacyLedgerSchema);
- return legacy === null ? null : migrateDailyReadingLedger(legacy);
+ return decodeJson(raw, dailyReadingLedgerSchema);
 }
 
 function compactLedger(
@@ -128,7 +108,7 @@ function compactLedger(
  legacyRunLimit: number,
 ): DailyReadingLedger {
  return dailyReadingLedgerSchema.parse({
-  schemaVersion: "2.2.0",
+  schemaVersion: "3.0.0",
   items: [...ledger.items]
    .sort((left, right) => right.capturedAt.localeCompare(left.capturedAt))
    .slice(0, itemLimit),
@@ -194,17 +174,22 @@ function persistLedger(value: DailyReadingLedger, notify = true) {
  );
 }
 
-function migrateLegacyLedger(): DailyReadingLedger {
- if (typeof window === "undefined") return emptyLedger;
- const raw = window.localStorage.getItem(legacyLedgerStorageKey);
- if (raw === null) return emptyLedger;
- const legacy = decodeJson(raw, legacyDailyReadingLedgerSchema);
- if (legacy === null) return emptyLedger;
- const migrated = migrateLegacyDailyReadingLedger({ items: legacy.items, runs: legacy.runs });
+function clearLegacyLedgerKeys() {
  try {
-  return persistLedger(migrated, false);
+  window.localStorage.removeItem(previousLedgerStorageKey);
+  window.localStorage.removeItem(legacyLedgerStorageKey);
+  window.localStorage.removeItem(recoveryStorageKey);
  } catch {
-  return migrated;
+  // Best-effort cleanup of deprecated keys.
+ }
+}
+
+function resetToCleanLedger(): DailyReadingLedger {
+ clearLegacyLedgerKeys();
+ try {
+  return persistLedger(emptyLedger, false);
+ } catch {
+  return emptyLedger;
  }
 }
 
@@ -212,23 +197,19 @@ function readLedger(): DailyReadingLedger {
  if (typeof window === "undefined") return emptyLedger;
  try {
   const raw = window.localStorage.getItem(ledgerStorageKey);
-  const previousRaw = window.localStorage.getItem(previousLedgerStorageKey);
-  const persisted = raw ?? previousRaw;
-  if (persisted === null) return migrateLegacyLedger();
-  const parsed = decodeLedger(persisted);
-  if (parsed !== null && raw === null) {
-   try {
-    return persistLedger(parsed, false);
-   } catch {
-    return parsed;
-   }
+  if (raw !== null) {
+   const parsed = decodeLedger(raw);
+   if (parsed !== null) return parsed;
+   return resetToCleanLedger();
   }
-  if (parsed !== null) return parsed;
-  preserveCorruptValue(persisted);
-  window.localStorage.removeItem(ledgerStorageKey);
-  return migrateLegacyLedger();
+  const hasLegacy =
+   window.localStorage.getItem(previousLedgerStorageKey) !== null ||
+   window.localStorage.getItem(legacyLedgerStorageKey) !== null ||
+   window.localStorage.getItem(recoveryStorageKey) !== null;
+  if (hasLegacy) return resetToCleanLedger();
+  return emptyLedger;
  } catch {
-  return migrateLegacyLedger();
+  return emptyLedger;
  }
 }
 
@@ -341,6 +322,70 @@ export function removeAllDailyReadingArticles() {
   items: [],
  });
  return removedCount;
+}
+
+export function clearDailyReadingHistory() {
+ const ledger = readLedger();
+ const totalRuns =
+  ledger.captureRuns.length + ledger.enrichmentRuns.length + ledger.legacyRuns.length;
+ if (totalRuns === 0) return 0;
+ persistLedger({
+  ...ledger,
+  captureRuns: [],
+  enrichmentRuns: [],
+  legacyRuns: [],
+ });
+ return totalRuns;
+}
+
+export function updateDailyReadingManualEnrichment(
+ articleId: string,
+ input: {
+  translation: DailyReadingTranslationData | null;
+  vocabulary: DailyReadingVocabularyData | null;
+ },
+) {
+ const ledger = readLedger();
+ const target = ledger.items.find((item) => item.id === articleId);
+ if (target === undefined) {
+  throw new Error("Không tìm thấy bài Daily Reading để lưu bản dịch và từ vựng.");
+ }
+ const updatedAt = new Date().toISOString();
+ const generatedBy = {
+  provider: "manual-agent",
+  model: "imported-json",
+ };
+ const updated = dailyReadingSchema.parse({
+  ...target,
+  enrichment: {
+   ...target.enrichment,
+   ...(input.translation !== null
+    ? {
+       translation: {
+        status: "ready",
+        data: input.translation,
+        updatedAt,
+        generatedBy,
+       },
+      }
+    : {}),
+   ...(input.vocabulary !== null
+    ? {
+       vocabulary: {
+        status: "ready",
+        data: input.vocabulary,
+        updatedAt,
+        generatedBy,
+       },
+      }
+    : {}),
+  },
+ });
+ persistLedger({
+  ...ledger,
+  items: ledger.items.map((item) => (item.id === articleId ? updated : item)),
+ });
+ return updated;
 }
 
 export function saveDailyReadingCaptureRun(run: DailyReadingCaptureRun) {
@@ -484,15 +529,33 @@ export function readDailyReadingSettings(): DailyReadingSettings {
   if (raw !== null) {
    const parsed = decodeJson(raw, dailyReadingSettingsSchema);
    if (parsed !== null) return parsed;
+   const previousVersion = decodeJson(raw, dailyReadingPreviousSettingsSchema);
+   if (previousVersion !== null) {
+    const migrated = migratePreviousDailyReadingSettings(previousVersion);
+    try {
+     return writeSettings(migrated, false);
+    } catch {
+     return migrated;
+    }
+   }
   }
   const previousRaw = window.localStorage.getItem(previousSettingsStorageKey);
   if (previousRaw !== null) {
-   const previous = decodeJson(previousRaw, dailyReadingSettingsSchema);
-   if (previous !== null) {
+   const previousCurrent = decodeJson(previousRaw, dailyReadingSettingsSchema);
+   if (previousCurrent !== null) {
     try {
-     return writeSettings(previous, false);
+     return writeSettings(previousCurrent, false);
     } catch {
-     return previous;
+     return previousCurrent;
+    }
+   }
+   const previous = decodeJson(previousRaw, dailyReadingPreviousSettingsSchema);
+   if (previous !== null) {
+    const migrated = migratePreviousDailyReadingSettings(previous);
+    try {
+     return writeSettings(migrated, false);
+    } catch {
+     return migrated;
     }
    }
   }

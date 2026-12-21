@@ -2,8 +2,9 @@
 
 import {
  Activity,
+ ChevronDown,
+ ChevronUp,
  KeyRound,
- ListTodo,
  MessageCircle,
  Newspaper,
  Save,
@@ -27,6 +28,7 @@ import {
  DialogTitle,
 } from "@/components/ui/overlays/dialog";
 import type { SegmentedControlItem } from "@/components/ui/forms/segmented-control";
+import { Separator } from "@/components/ui/layout/separator";
 import { Spinner } from "@/components/ui/feedback/spinner";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Textarea } from "@/components/ui/forms/textarea";
@@ -69,6 +71,7 @@ export function AiSettingsWorkspace({
  const navigationT = useTranslations("AiSettings");
  const router = useRouter();
  const panel = resolveAiSettingsPanel(panelValue);
+ const [activityOpen, setActivityOpen] = useState(panelValue === "usage");
  const [lookupPromptOpen, setLookupPromptOpen] = useState(panelValue === "advanced");
  const needsLookupSettings = lookupPromptOpen;
  const [wordLookupPrompt, setWordLookupPrompt] = useState(DEFAULT_WORD_LOOKUP_PROMPT);
@@ -80,7 +83,7 @@ export function AiSettingsWorkspace({
 
  useEffect(() => {
   if (panelValue !== "advanced") return;
-  router.replace("/settings?section=ai&panel=tasks#lookup-deep", { scroll: false });
+  router.replace("/settings?section=ai&panel=providers#lookup-deep", { scroll: false });
  }, [panelValue, router]);
 
  useEffect(() => {
@@ -191,9 +194,9 @@ export function AiSettingsWorkspace({
  const hasUnsavedPromptChanges = hasUnsavedWordPrompt || hasUnsavedSentencePrompt;
  const tabItems: SegmentedControlItem<AiSettingsPanel>[] = [
   {
-   key: AiSettingsPanelSchema.enum.tasks,
-   label: navigationT("tabs.tasks"),
-   icon: ListTodo,
+   key: AiSettingsPanelSchema.enum.providers,
+   label: navigationT("tabs.providers"),
+   icon: KeyRound,
   },
   {
    key: AiSettingsPanelSchema.enum.conversation,
@@ -204,16 +207,6 @@ export function AiSettingsWorkspace({
    key: AiSettingsPanelSchema.enum["daily-reading"],
    label: navigationT("tabs.dailyReading"),
    icon: Newspaper,
-  },
-  {
-   key: AiSettingsPanelSchema.enum.providers,
-   label: navigationT("tabs.providers"),
-   icon: KeyRound,
-  },
-  {
-   key: AiSettingsPanelSchema.enum.usage,
-   label: navigationT("tabs.usage"),
-   icon: Activity,
   },
  ];
 
@@ -228,8 +221,44 @@ export function AiSettingsWorkspace({
     router.push(`/settings?section=ai&panel=${nextPanel}`, { scroll: false });
    }}
   >
-   <TabsContent value={AiSettingsPanelSchema.enum.tasks} className="grid gap-6 pt-5">
+   <TabsContent value={AiSettingsPanelSchema.enum.providers} className="grid gap-6 pt-5">
+    <ApiKeyManagerSection />
+    <Separator />
     <AiTaskSettingsSection onCustomizeLookup={() => setLookupPromptOpen(true)} />
+    <Separator />
+    <section className="grid gap-3" aria-labelledby="ai-activity-disclosure-heading">
+     <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="grid min-w-0 gap-1">
+       <Typography as="h2" id="ai-activity-disclosure-heading" variant="sectionTitle" weight="bold">
+        {navigationT("activity.title")}
+       </Typography>
+       <Typography as="p" variant="bodySmall" tone="muted">
+        {navigationT("activity.description")}
+       </Typography>
+      </div>
+      <Button
+       type="button"
+       variant="outline"
+       size="toolbar"
+       aria-expanded={activityOpen}
+       aria-controls="ai-activity-panel"
+       onClick={() => setActivityOpen((value) => !value)}
+      >
+       <Activity data-icon="inline-start" />
+       {activityOpen ? navigationT("activity.hide") : navigationT("activity.show")}
+       {activityOpen ? (
+        <ChevronUp data-icon="inline-end" />
+       ) : (
+        <ChevronDown data-icon="inline-end" />
+       )}
+      </Button>
+     </div>
+     {activityOpen ? (
+      <div id="ai-activity-panel" className="pt-1">
+       <AiActivitySettings />
+      </div>
+     ) : null}
+    </section>
    </TabsContent>
 
    <TabsContent value={AiSettingsPanelSchema.enum.conversation} className="grid gap-6 pt-5">
@@ -238,14 +267,6 @@ export function AiSettingsWorkspace({
 
    <TabsContent value={AiSettingsPanelSchema.enum["daily-reading"]} className="grid gap-6 pt-5">
     {dailyReadingSettings}
-   </TabsContent>
-
-   <TabsContent value={AiSettingsPanelSchema.enum.providers} className="grid gap-6 pt-5">
-    <ApiKeyManagerSection />
-   </TabsContent>
-
-   <TabsContent value={AiSettingsPanelSchema.enum.usage} className="grid gap-6 pt-5">
-    <AiActivitySettings />
    </TabsContent>
 
    <Dialog open={lookupPromptOpen} onOpenChange={setLookupPromptOpen}>

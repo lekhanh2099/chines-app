@@ -1,7 +1,7 @@
 "use client";
 
 import { useSelector } from "@tanstack/react-store";
-import { PlugZap, ShieldCheck, Volume2 } from "lucide-react";
+import { ChevronDown, ChevronUp, PlugZap, ShieldCheck, Volume2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
  useEffect,
@@ -16,6 +16,8 @@ import { z } from "zod";
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { useOptionalClientSession } from "@/components/providers/QueryProvider";
 import { ActionCard } from "@/components/ui/actions/action-card";
+import { Button } from "@/components/ui/actions/button";
+import { Card } from "@/components/ui/layout/card";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Label } from "@/components/ui/forms/label";
 import { Separator } from "@/components/ui/layout/separator";
@@ -82,6 +84,7 @@ export function SettingsPageContent({
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const { setEnabled: setFocusModeEnabled } = focusModeStore.actions;
  const userId = useOptionalClientSession()?.userId;
+ const [deviceInfoOpen, setDeviceInfoOpen] = useState(false);
  const [metrics, setMetrics] = useState(readStudyMetrics);
  useEffect(() => {
   if (section !== "app") return;
@@ -116,7 +119,7 @@ export function SettingsPageContent({
      onValueChange={(nextSection) => {
       const href =
        nextSection === SettingsSectionSchema.enum.ai
-        ? "/settings?section=ai&panel=conversation"
+        ? "/settings?section=ai&panel=providers"
         : `/settings?section=${nextSection}`;
       router.push(href, { scroll: false });
      }}
@@ -148,10 +151,32 @@ export function SettingsPageContent({
        </div>
       </section>
       <Separator />
-      <section className="grid gap-2">
-       <SectionHeading title={t("device.title")} description={t("device.description")} />
-       {isHydrated ? (
-        <div className="grid gap-1">
+      <section className="grid gap-3">
+       <div className="flex flex-wrap items-center justify-between gap-2">
+        <Typography as="h2" variant="label" tone="muted" weight="bold">
+         {t("device.title")}
+        </Typography>
+        <Button
+         type="button"
+         variant="ghost"
+         size="compact"
+         aria-expanded={deviceInfoOpen}
+         aria-controls="settings-device-metrics"
+         onClick={() => setDeviceInfoOpen((value) => !value)}
+        >
+         {deviceInfoOpen ? t("device.hide") : t("device.show")}
+         {deviceInfoOpen ? (
+          <ChevronUp data-icon="inline-end" />
+         ) : (
+          <ChevronDown data-icon="inline-end" />
+         )}
+        </Button>
+       </div>
+       {deviceInfoOpen && isHydrated ? (
+        <Card id="settings-device-metrics" variant="subtle" padding="md" className="grid gap-1.5">
+         <Typography variant="caption" tone="muted">
+          {t("device.description")}
+         </Typography>
          <Typography variant="bodySmall">
           {t("device.reloads", { reloads: metrics.reloads, opens: metrics.opens })}
          </Typography>
@@ -169,7 +194,7 @@ export function SettingsPageContent({
              })
            : t("device.noCache")}
          </Typography>
-        </div>
+        </Card>
        ) : null}
       </section>
      </TabsContent>
