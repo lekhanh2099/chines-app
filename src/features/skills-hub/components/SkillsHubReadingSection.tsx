@@ -10,7 +10,6 @@ import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
 import { Spinner } from "@/components/ui/feedback/spinner";
 import { Card } from "@/components/ui/layout/card";
-import { enrichDailyReadingLearningSupport } from "@/features/daily-reading/enrichment/daily-reading-enrichment.client";
 import { getTopicTranslationKey } from "@/features/daily-reading/components/daily-reading-library-utils";
 import {
  getDailyReadingServerSnapshot,
@@ -18,10 +17,7 @@ import {
  subscribeDailyReading,
 } from "@/features/daily-reading/local/daily-reading-storage.client";
 import type { DailyReading } from "@/features/daily-reading/model/daily-reading.schemas";
-import {
- captureDailyReadingNow,
- useDailyReadingSettings,
-} from "@/features/daily-reading/services/daily-reading.client";
+import { captureDailyReadingNow } from "@/features/daily-reading/services/daily-reading.client";
 import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { Link } from "@/i18n/navigation";
 
@@ -43,17 +39,13 @@ export function SkillsHubReadingSection() {
   getDailyReadingServerSnapshot,
  );
 
- const { settings } = useDailyReadingSettings();
  const [isCapturing, setIsCapturing] = useState(false);
 
  // The notification bell reports what the search found, or why it found nothing.
  const findAnotherArticle = async () => {
   setIsCapturing(true);
   try {
-   const reading = await captureDailyReadingNow("manual");
-   if (settings.autoEnrichmentEnabled) {
-    void enrichDailyReadingLearningSupport(reading.id).catch(() => undefined);
-   }
+   await captureDailyReadingNow("manual");
   } catch {
    // A failed search is recorded in the reading ledger, which the bell reads.
   } finally {

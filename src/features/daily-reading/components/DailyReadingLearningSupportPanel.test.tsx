@@ -6,44 +6,17 @@ import { describe, expect, it, vi } from "vitest";
 import type { AppLocale } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 
+import { defaultDailyReadingSettings } from "@/features/daily-reading/model/daily-reading.settings";
 import { dailyReadingSchema } from "@/features/daily-reading/model/daily-reading.schemas";
 
 vi.mock("@/i18n/navigation", () => ({
  Link: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
-vi.mock("@/features/settings/components/AddApiKeyDialog", () => ({
- AddApiKeyDialog: ({ trigger }: { trigger: ReactNode }) => trigger,
-}));
-vi.mock("@/features/ai-runtime/useAiRuntimeReadiness", () => ({
- useAiRuntimeReadiness: () => ({
-  data: {
-   status: "ready",
-   taskRuntimes: [
-    "daily-reading.translation",
-    "daily-reading.vocabulary",
-    "daily-reading.grammar",
-    "daily-reading.questions",
-   ].map((taskId) => ({
-    taskId,
-    status: "ready",
-    receipt: {
-     taskId,
-     provider: "gemini",
-     model: "models/gemini-3.5-flash",
-     keyId: "11111111-1111-4111-8111-111111111111",
-     keyLabel: "Gemini",
-     resolutionSource: "assigned",
-    },
-   })),
-  },
-  isPending: false,
-  isError: false,
-  isFetching: false,
-  refetch: vi.fn(),
- }),
-}));
 vi.mock("@/features/daily-reading/services/daily-reading.client", () => ({
- useDailyReadingLibrary: () => ({ enrichmentRuns: [] }),
+ useDailyReadingSettings: () => ({
+  settings: defaultDailyReadingSettings,
+  update: vi.fn(),
+ }),
 }));
 
 import { DailyReadingLearningSupportPanel } from "@/features/daily-reading/components/DailyReadingLearningSupportPanel";
@@ -83,19 +56,21 @@ const reading = dailyReadingSchema.parse({
  },
 });
 
-describe("Daily Reading learning support translations", () => {
- it.each(locales)("renders all module controls without raw message keys for %s", async (locale) => {
-  const messages = await loadAppMessages(locale);
-  const markup = renderToStaticMarkup(
-   <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <DailyReadingLearningSupportPanel reading={reading} />
-   </NextIntlClientProvider>,
-  );
+describe("Daily Reading manual agent enrichment panel", () => {
+ it.each(locales)(
+  "renders prompt copy and JSON import controls without raw message keys for %s",
+  async (locale) => {
+   const messages = await loadAppMessages(locale);
+   const markup = renderToStaticMarkup(
+    <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <DailyReadingLearningSupportPanel reading={reading} />
+    </NextIntlClientProvider>,
+   );
 
-  expect(markup).toContain(messages.DailyReading.enrichment.modules.translation.title);
-  expect(markup).toContain(messages.DailyReading.enrichment.modules.vocabulary.title);
-  expect(markup).toContain(messages.DailyReading.enrichment.modules.grammar.title);
-  expect(markup).toContain(messages.DailyReading.enrichment.modules.questions.title);
-  expect(markup).not.toContain("DailyReading.");
- });
+   expect(markup).toContain(messages.DailyReading.manualEnrichment.step1.title);
+   expect(markup).toContain(messages.DailyReading.manualEnrichment.actions.copyPrompt);
+   expect(markup).toContain(messages.DailyReading.manualEnrichment.step2.inputPlaceholder);
+   expect(markup).not.toContain("DailyReading.");
+  },
+ );
 });

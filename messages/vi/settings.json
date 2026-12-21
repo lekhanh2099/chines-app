@@ -25,6 +25,8 @@
  },
  "device": {
   "title": "Hoạt động trên thiết bị này",
+  "show": "Xem chi tiết",
+  "hide": "Thu gọn",
   "description": "Số liệu chỉ lưu trên máy. Lượt tải lại gồm cả khi bạn tự tải lại trang. Thời gian tính đến lúc mở đúng màn hình học.",
   "reloads": "Tải lại trang {reloads}/{opens} lần mở ứng dụng",
   "resume": "Đã mở lại màn hình học {count} lần · Lần gần nhất mất {ms} ms",
@@ -121,8 +123,8 @@
   "characters": "{count} ký tự"
  },
  "apiKeys": {
-  "title": "API key cá nhân cho Xem chi tiết",
-  "description": "Tất cả model trong phần này đều cần API key cá nhân. Provider có thể cấp quota miễn phí, nhưng app vẫn cần key để gọi API. Khi request lỗi, app không tự đổi key hoặc model.",
+  "title": "API Keys cá nhân",
+  "description": "Quản lý khóa API và chọn model mặc định cho từng nhà cung cấp. Khi có lỗi, app không tự đổi key hay model.",
   "add": "Thêm API key",
   "added": "Đã thêm API key.",
   "dialogTitle": "Thêm API key mới",

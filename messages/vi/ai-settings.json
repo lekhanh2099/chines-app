@@ -1,9 +1,9 @@
 {
  "tabs": {
   "tasks": "Tác vụ AI",
-  "conversation": "Hội thoại & bộ nhớ",
-  "dailyReading": "Bài đọc mỗi ngày",
-  "providers": "API Keys",
+  "conversation": "Hội thoại & Bộ nhớ",
+  "dailyReading": "Prompt Bài đọc",
+  "providers": "API Keys & Tác vụ",
   "usage": "Hoạt động",
   "aria": "Các phần cài đặt AI"
  },
@@ -50,7 +50,7 @@
    "assigned-key-unavailable": "Key được phân công không còn hoạt động",
    "assigned-model-unavailable": "Model được phân công không còn khả dụng"
   },
-  "groups": { "main": "Tác vụ chính", "advanced": "Nâng cao" },
+  "groups": { "main": "Tác vụ chính", "advanced": "Tác vụ bộ nhớ nền" },
   "modes": { "auto": "Auto", "assigned": "Assigned", "disabled": "Disabled" },
   "tasks": {
    "conversationReply": {
@@ -126,7 +126,9 @@
   }
  },
  "activity": {
-  "title": "Hoạt động AI",
+  "title": "Lịch sử gọi AI",
+  "show": "Xem lịch sử",
+  "hide": "Thu gọn",
   "description": "Metadata 90 ngày; không lưu prompt, nội dung tra, transcript, output hay raw provider error.",
   "clear": "Xóa lịch sử",
   "taskFilter": "Lọc theo tác vụ",

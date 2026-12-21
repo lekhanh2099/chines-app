@@ -102,7 +102,7 @@ export function findDailyReading(items: readonly DailyReading[], id: string) {
 }
 
 export function availableTabs(reading: DailyReading): readonly DailyReadingTab[] {
- const tabs: DailyReadingTab[] = ["reader", "notes", "support"];
+ const tabs: DailyReadingTab[] = ["reader", "support", "notes"];
  if (reading.enrichment.vocabulary.status === "ready") tabs.push("vocabulary");
  if (
   reading.article.paragraphs.length > 0 ||
@@ -111,8 +111,6 @@ export function availableTabs(reading: DailyReading): readonly DailyReadingTab[]
  ) {
   tabs.push("review");
  }
- if (reading.enrichment.grammar.status === "ready") tabs.push("grammar");
- if (reading.enrichment.questions.status === "ready") tabs.push("questions");
  tabs.push("source");
  return tabs;
 }
@@ -213,8 +211,7 @@ export function learningStatusVariant(
 ): ComponentProps<typeof Badge>["variant"] {
  const summary = getDailyReadingLearningSummary(reading);
  if (summary.complete) return "success";
- if (summary.running) return "info";
- if (summary.attention) return "warning";
+ if (summary.ready > 0) return "info";
  return "default";
 }
 

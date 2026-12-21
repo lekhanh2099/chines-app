@@ -1000,6 +1000,15 @@ export const currentApiInventory = [
   internalReason: "Daily Reading state is owned by the authenticated HanziHome reader.",
  }),
  inventoryEntry({
+  currentPath: "/api/daily-reading/capture-url",
+  methods: ["POST"],
+  source: "route",
+  group: "HanziHome đọc",
+  exposure: "internal-only",
+  v1Path: null,
+  internalReason: "Manual Daily Reading URL extraction runs only for signed-in app sessions.",
+ }),
+ inventoryEntry({
   currentPath: "/api/hanzihome/reader/annotations/[annotationId]",
   methods: ["DELETE", "PATCH"],
   source: "route",

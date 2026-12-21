@@ -11,13 +11,11 @@ discover → extract → validate/rerank → persist source article → readable
 
 Article acquisition success khác AI enrichment success. Missing/disabled key, quota, invalid provider response hoặc failed module không được hide/invalidate article đã captured. Captured Chinese article immutable; AI enrichments không rewrite source text.
 
-## Scheduler và settings
+## Manual fetch và prompt agent ngoài
 
-[Scheduler agent](../../src/features/daily-reading/runtime/DailyReadingSchedulerAgent.tsx) chạy theo authenticated visible browser session, không phải server cron. Default capture time 10:00 `Asia/Ho_Chi_Minh`, user settings có thể đổi; next visible session thực hiện catch-up khi policy cho phép. Persisted scheduled article là ngày capture thành công dù enrichment lỗi. Existing generation lock điều phối multiple tabs; không claim source acquisition chạy khi mọi app/browser session đã đóng.
+[Manual fetch card](../../src/features/daily-reading/components/DailyReadingManualFetchCard.tsx) cho phép người dùng chủ động lấy bài theo 3 cách (tìm từ nguồn báo chí đã review, trích xuất từ đường dẫn bài báo qua `/api/daily-reading/capture-url`, hoặc dán trực tiếp văn bản tiếng Trung) — không chạy nền theo lịch tự động và không tự động dịch sau khi lưu.
 
-Settings gồm capture time, HSK level, freshness, topics/reviewed sources, preferred length, diversity/recent-article avoidance, no-match skip/bounded expansion và auto enrichment. Internal quality/bounds vẫn app-owned; settings không mở publisher allowlist hoặc bypass quality validation.
-
-Source test/capture không cần AI key; missing key chỉ chặn learning support và dùng existing Add API Key recovery. Reader dùng được khi enrichment idle/blocked/failed; ready learning modules hiển thị khi data sẵn sàng. Interface tách Source article và AI learning support; source criteria dùng existing progressive disclosure.
+[Agent prompt & JSON import](../../src/features/daily-reading/model/daily-reading-agent-prompt.ts) và [bảng Dịch & Từ vựng](../../src/features/daily-reading/components/DailyReadingLearningSupportPanel.tsx) dựng prompt kèm nguyên văn + `paragraphId` + schema JSON chuẩn của app để người dùng copy cho agent ngoài xử lý, sau đó dán JSON kết quả để validate theo Zod và lưu trực tiếp vào bài đọc. Settings (`2.2.0`) lưu mẫu prompt, trình độ HSK mục tiêu, số lượng từ vựng và tiêu chí tìm bài thủ công. Internal quality/bounds vẫn app-owned; settings không mở publisher allowlist hoặc bypass quality validation.
 
 ## Discovery/extraction
 

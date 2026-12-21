@@ -592,6 +592,131 @@ export async function discoverDailyReadingSource(
  );
 }
 
+function isPublicArticleUrl(rawUrl: string): URL | null {
+ try {
+  const parsed = new URL(rawUrl);
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+  const hostname = parsed.hostname.toLowerCase();
+  if (
+   hostname === "localhost" ||
+   hostname.endsWith(".localhost") ||
+   hostname.endsWith(".local") ||
+   hostname.endsWith(".internal") ||
+   hostname === "::1" ||
+   hostname.startsWith("[::1]") ||
+   hostname.startsWith("127.") ||
+   hostname.startsWith("10.") ||
+   hostname.startsWith("192.168.") ||
+   hostname.startsWith("169.254.") ||
+   hostname === "0.0.0.0" ||
+   /^172\.(?:1[6-9]|2\d|3[01])\./u.test(hostname) ||
+   /^\[?(?:fc|fd|fe[89ab])/iu.test(hostname)
+  ) {
+   return null;
+  }
+  return parsed;
+ } catch {
+  return null;
+ }
+}
+
+export async function extractDailyReadingFromUrl(input: {
+ url: string;
+ topic?: DailyReadingTopic;
+}): Promise<{
+ selection: DailyReadingSelectedSource | null;
+ errorDetail: string;
+}> {
+ const parsedUrl = isPublicArticleUrl(input.url);
+ if (parsedUrl === null) {
+  return {
+   selection: null,
+   errorDetail: "URL không hợp lệ hoặc không thuộc trang công khai (chỉ hỗ trợ http/https).",
+  };
+ }
+
+ const fetched = await fetchText(
+  parsedUrl.toString(),
+  articleTimeoutMilliseconds,
+  "text/html,application/xhtml+xml",
+ );
+ if (fetched.failure !== null) {
+  return {
+   selection: null,
+   errorDetail: `Không thể tải nội dung từ URL (${fetched.failure}).`,
+  };
+ }
+ if (!fetched.contentType.includes("text/html")) {
+  return {
+   selection: null,
+   errorDetail: "URL không trả về trang HTML bài báo hợp lệ.",
+  };
+ }
+
+ const finalUrlObj = isPublicArticleUrl(fetched.finalUrl || parsedUrl.toString());
+ if (finalUrlObj === null) {
+  return {
+   selection: null,
+   errorDetail: "URL chuyển hướng sang địa chỉ không hợp lệ.",
+  };
+ }
+
+ const document = extractDailyReadingSourceDocument(fetched.text);
+ if (document === null || document.paragraphsZh.length === 0 || document.hanCharacters < 20) {
+  return {
+   selection: null,
+   errorDetail:
+    "Không trích xuất được nội dung bài tiếng Trung từ trang này. Hãy thử dán trực tiếp văn bản tiếng Trung.",
+  };
+ }
+
+ const titleZh = (document.pageTitleZh || document.paragraphsZh[0]?.slice(0, 60) || "").trim();
+ if (titleZh.length === 0) {
+  return {
+   selection: null,
+   errorDetail: "Không tìm thấy tiêu đề bài báo từ trang này.",
+  };
+ }
+
+ const hostname = finalUrlObj.hostname.toLowerCase();
+ const publisher = publisherForDailyReadingDomain(hostname) || hostname.replace(/^www\./u, "");
+ const publishedAt = document.pagePublishedAt || new Date().toISOString();
+ const topic = input.topic ?? resolveDailyReadingTopic(titleZh);
+ const legacyEvidence = document.extractedTextZh.slice(0, legacyEvidenceCharacterLimit).trim();
+ const source = dailyReadingSourceCandidateSchema.parse({
+  titleZh: titleZh.slice(0, 240),
+  publisher: publisher.slice(0, 120),
+  url: finalUrlObj.toString(),
+  publishedAt,
+  topic,
+  extractedTextZh: legacyEvidence,
+ });
+
+ return {
+  selection: {
+   source,
+   paragraphsZh: document.paragraphsZh,
+   extractionMethod: document.extractionMethod,
+   quality: {
+    accepted: true,
+    rejection: null,
+    score: 100,
+    hanCharacters: document.hanCharacters,
+    paragraphCount: document.paragraphsZh.length,
+    chineseDensity: document.chineseDensity,
+    coherentParagraphRatio: 1,
+    titleBodyCoverage: 1,
+    pageTitleSimilarity: 1,
+    ageDays: 0,
+    extractionMethod: document.extractionMethod,
+   },
+   metadataScore: 100,
+   finalScore: 100,
+  },
+  errorDetail: "",
+ };
+}
+
 export function formatDailyReadingSourceReport(report: DailyReadingSourceDiscoveryReport) {
  const failures = Object.entries(report.extractionFailures)
   .filter(([, count]) => count > 0)

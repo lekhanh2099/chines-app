@@ -5,7 +5,6 @@ import { UnsavedDraftNavigationGuard } from "@/components/layout/navigation/Unsa
 import { AppShellFrame } from "@/components/layout/shell/AppShellFrame";
 import { AppNotificationToasts } from "@/components/layout/runtime/AppNotificationToasts";
 import { DailyReadingNotificationAgent } from "@/features/daily-reading/runtime/DailyReadingNotificationAgent";
-import { DailyReadingSchedulerAgent } from "@/features/daily-reading/runtime/DailyReadingSchedulerAgent";
 import {
  GlobalHeaderStudyDialogs,
  GlobalHeaderStudySettingsItems,
@@ -35,7 +34,6 @@ export default async function AppLayout({
    <LearningStateSyncAgent />
    <HanziTypographyPreferenceBridge />
    <DialogueVoicePreferenceBridge />
-   <DailyReadingSchedulerAgent />
    <DailyReadingNotificationAgent />
    <ShadowingScriptAgent />
    <AppNotificationToasts />

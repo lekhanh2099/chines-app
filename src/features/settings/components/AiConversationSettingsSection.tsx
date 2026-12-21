@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { Label } from "@/components/ui/forms/label";
@@ -131,31 +130,6 @@ export function AiConversationSettingsSection() {
   <>
    <section className="grid min-w-0 gap-5">
     <SectionHeading title={t("title")} description={t("description")} />
-
-    <section className="grid gap-3" aria-labelledby="ai-conversation-overview-heading">
-     <Typography id="ai-conversation-overview-heading" as="h3" variant="cardTitle" weight="bold">
-      {t("overview.title")}
-     </Typography>
-     <div className="grid gap-3 sm:grid-cols-3">
-      <OverviewFact
-       label={t("overview.character")}
-       value={characterName}
-       detail={overview.character?.city || undefined}
-      />
-      <OverviewFact
-       label={t("overview.relationship")}
-       value={relationshipLabel}
-       detail={overview.relationship?.nickname || undefined}
-      />
-      <OverviewFact
-       label={t("overview.memory")}
-       value={preferences.memoryEnabled ? t("overview.memoryOn") : t("overview.memoryOff")}
-       status={preferences.memoryEnabled ? "success" : "warning"}
-      />
-     </div>
-    </section>
-
-    <Separator />
 
     <section className="grid gap-4" aria-labelledby="ai-conversation-defaults-heading">
      <div className="grid gap-1">
@@ -328,42 +302,6 @@ function SectionHeading({ title, description }: { title: string; description: st
     {description}
    </Typography>
   </header>
- );
-}
-
-function OverviewFact({
- label,
- value,
- detail,
- status,
-}: {
- label: string;
- value: string;
- detail?: string;
- status?: "success" | "warning";
-}) {
- return (
-  <div className="grid min-w-0 gap-1">
-   <Typography variant="caption" tone="muted">
-    {label}
-   </Typography>
-   {status ? (
-    <div>
-     <Badge variant={status} size="sm" casing="natural">
-      {value}
-     </Badge>
-    </div>
-   ) : (
-    <Typography weight="semibold" clamp="one">
-     {value}
-    </Typography>
-   )}
-   {detail ? (
-    <Typography variant="caption" tone="muted" clamp="one">
-     {detail}
-    </Typography>
-   ) : null}
-  </div>
  );
 }
 

@@ -109,7 +109,7 @@
  },
  "settings": {
   "title": "Daily Reading",
-  "description": "Cấu hình cách app tìm bài nguồn và phần hỗ trợ AI. Trạng thái, thư viện và lịch sử tác vụ nằm ở màn hình Daily Reading.",
+  "description": "Cấu hình mẫu prompt copy cho agent ngoài, nguồn báo và tiêu chí tìm bài thủ công.",
   "tabs": {
    "overview": "Tổng quan",
    "pipeline": "Tiến trình",
@@ -196,8 +196,8 @@
    "settingFailed": "Không thể lưu cài đặt Daily Reading trên thiết bị này."
   },
   "capture": {
-   "title": "Bài nguồn",
-   "description": "Chọn lịch tìm kiếm và loại bài app sẽ tìm. Một bài đã lưu được xem là hoàn tất ngay cả khi chưa có phần AI.",
+   "title": "Kiểm tra nguồn báo chí",
+   "description": "Bài nguồn tiếng Trung chỉ được tìm khi bạn bấm thủ công; app không tự động tìm bài hoặc tự động dịch.",
    "autoTitle": "Tự tìm một bài mỗi ngày",
    "autoDescription": "Khi tới giờ đã chọn, app sẽ tìm bài mới; nếu app đang đóng, lần mở tiếp theo sẽ chạy bù.",
    "timeLabel": "Giờ tìm bài",
@@ -277,18 +277,108 @@
    "sourcesDescription": "Chỉ tìm trong danh sách nguồn đã được review và allowlist.",
    "atLeastOneTopic": "Cần giữ ít nhất một chủ đề.",
    "atLeastOneSource": "Cần giữ ít nhất một nguồn."
+  },
+  "prompt": {
+   "title": "Prompt mẫu cho Agent ngoài (Từ vựng & Bản dịch)",
+   "description": "Tùy chỉnh mẫu prompt sẽ được copy trong từng bài đọc để gửi cho agent ngoài xử lý đúng format JSON của app.",
+   "vocabularyCountHint": "Số lượng từ vựng mục tiêu sẽ chèn vào prompt copy (1–24 từ).",
+   "templateLabel": "Nội dung prompt mẫu",
+   "templatePlaceholder": "Nhập mẫu prompt dùng để copy gửi cho agent...",
+   "placeholdersLabel": "Biến tự động thay thế:",
+   "save": "Lưu mẫu prompt",
+   "reset": "Khôi phục mặc định",
+   "emptyError": "Mẫu prompt không được để trống.",
+   "saved": "Đã lưu mẫu prompt mới.",
+   "resetDone": "Đã khôi phục mẫu prompt mặc định."
   }
  },
  "actions": {
   "findNewArticle": "Tìm bài mới",
   "findingArticle": "Đang tìm bài",
-  "openSettings": "Cài đặt Daily Reading"
+  "openSettings": "Cài đặt Prompt"
+ },
+ "manualFetch": {
+  "title": "Lấy bài đọc thủ công",
+  "description": "Chỉ lấy nguyên văn tiếng Trung chuẩn và lưu vào thư viện. Không tự động dịch hay gọi AI chạy ngầm.",
+  "modesAria": "Chọn cách lấy bài đọc thủ công",
+  "topicLabel": "Chủ đề",
+  "modes": {
+   "news": "Tìm từ báo chí",
+   "url": "Tải từ link",
+   "paste": "Dán văn bản"
+  },
+  "news": {
+   "filterSummary": "Chủ đề ({topics}/{totalTopics}) · Nguồn ({sources}/{totalSources})"
+  },
+  "url": {
+   "label": "Đường dẫn bài báo tiếng Trung",
+   "placeholder": "https://www.chinanews.com.cn/...",
+   "autoTopic": "Tự nhận diện theo tiêu đề",
+   "hint": "Hệ thống sẽ trích xuất nguyên văn các đoạn tiếng Trung từ trang web và lưu thẳng vào máy.",
+   "submit": "Tải bài từ link",
+   "loading": "Đang trích xuất bài",
+   "failed": "Không thể tải bài từ đường dẫn này."
+  },
+  "paste": {
+   "titleLabel": "Tiêu đề tiếng Trung",
+   "titlePlaceholder": "Để trống sẽ tự lấy từ dòng đầu tiên",
+   "publisherLabel": "Tên nguồn (không bắt buộc)",
+   "publisherPlaceholder": "Ví dụ: Nhân Dân Nhật Báo, Blog cá nhân...",
+   "bodyLabel": "Nội dung tiếng Trung (mỗi đoạn một dòng)",
+   "bodyPlaceholder": "Dán các đoạn văn tiếng Trung vào đây...",
+   "hint": "Bài dán thủ công được lưu ngay trên thiết bị, sau đó bạn có thể copy prompt dịch & từ vựng.",
+   "submit": "Lưu bài đọc",
+   "failed": "Không thể lưu bài đọc vừa dán."
+  }
+ },
+ "manualEnrichment": {
+  "title": "Từ vựng & Bản dịch (Agent ngoài)",
+  "description": "Copy prompt đã gắn sẵn bài nguồn + schema JSON đúng type của app cho agent xử lý, sau đó dán JSON kết quả vào để lưu.",
+  "status": {
+   "translationReady": "Đã có bản dịch",
+   "translationEmpty": "Chưa có bản dịch",
+   "vocabularyReady": "{count} từ vựng",
+   "vocabularyEmpty": "Chưa có từ vựng"
+  },
+  "step1": {
+   "title": "Bước 1: Copy prompt cho Agent",
+   "description": "Prompt đã tự động chèn đủ {paragraphs} đoạn nguyên văn, đúng paragraphId nguồn và yêu cầu {vocabularyCount} từ vựng theo JSON schema của app.",
+   "previewAria": "Xem trước nội dung prompt sẽ copy"
+  },
+  "step2": {
+   "title": "Bước 2: Dán JSON kết quả & Lưu",
+   "description": "Dán JSON từ agent vào bên dưới (hỗ trợ cả khối ```json ... ```). App sẽ kiểm tra khớp paragraphId và lưu ngay vào bài đọc.",
+   "inputLabel": "JSON bản dịch & từ vựng",
+   "inputPlaceholder": "Dán JSON kết quả từ agent (gồm translation và/hoặc vocabulary) vào đây..."
+  },
+  "actions": {
+   "editPromptTemplate": "Chỉnh prompt mẫu",
+   "copyPrompt": "Copy prompt đầy đủ",
+   "copied": "Đã copy prompt",
+   "showPreview": "Xem trước prompt",
+   "hidePreview": "Ẩn xem trước",
+   "loadCurrentJson": "Nạp JSON hiện tại",
+   "validateAndSave": "Kiểm tra & Lưu vào bài đọc",
+   "clearInput": "Xóa ô nhập"
+  },
+  "toast": {
+   "promptCopied": "Đã copy prompt kèm nguyên văn và schema JSON.",
+   "copyFailed": "Không thể tự copy vào clipboard. Bạn hãy copy trực tiếp trong khung xem trước.",
+   "savedBoth": "Đã lưu bản dịch và {count} từ vựng vào bài đọc.",
+   "savedTranslation": "Đã lưu bản dịch vào bài đọc.",
+   "savedVocabulary": "Đã lưu {count} từ vựng vào bài đọc.",
+   "saveFailed": "Không thể lưu dữ liệu vào bài đọc."
+  }
  },
  "library": {
-  "description": "Bài nguồn tiếng Trung được lưu trước. Dịch, từ vựng, ngữ pháp và câu hỏi là phần hỗ trợ AI riêng, có thể tạo sau.",
+  "description": "Tìm bài báo tiếng Trung thủ công, tải từ link hoặc dán trực tiếp. Sau đó copy prompt cho agent tạo bản dịch & từ vựng đúng format rồi lưu lại.",
   "autoOn": "Tự tìm bài đang bật",
   "autoOff": "Chỉ tìm bài thủ công",
   "learningReady": "{ready}/{total} phần hỗ trợ đã có",
+  "articleCount": "{count} bài",
+  "searchPlaceholder": "Tìm bài đọc...",
+  "searchResults": "({count} kết quả)",
+  "noSearchResults": "Không tìm thấy bài đọc nào khớp với “{query}”",
   "tabs": {
    "articles": "Bài đã tìm",
    "activity": "Hoạt động",
@@ -309,10 +399,11 @@
   },
   "article": {
    "sourceReady": "Bài nguồn sẵn sàng",
-   "learningComplete": "AI đã đủ",
-   "learningRunning": "AI đang tạo",
-   "learningAttention": "AI cần xử lý",
-   "learningPending": "AI {ready}/{total}"
+   "sourceOnly": "Chưa có dịch & từ vựng",
+   "learningComplete": "Đủ dịch & từ vựng",
+   "learningRunning": "Đang cập nhật",
+   "learningAttention": "Chưa có dịch & từ vựng",
+   "learningPending": "{ready}/{total} dịch & từ vựng"
   }
  },
  "activity": {
@@ -326,6 +417,8 @@
   "enrichmentDetail": "{module}",
   "openArticle": "Mở bài",
   "retryCapture": "Tìm lại",
+  "clearHistory": "Xóa lịch sử",
+  "historyCleared": "Đã xóa lịch sử hoạt động.",
   "startedAt": "Bắt đầu {time}",
   "timeRange": "Bắt đầu {start} · Kết thúc {end}",
   "status": {
@@ -343,7 +436,7 @@
   }
  },
  "detail": {
-  "supportTab": "Hỗ trợ AI",
+  "supportTab": "Dịch & Từ vựng",
   "capturedMeta": "Đã lưu {time} · {publisher} · {minutes} phút",
   "translationRunning": "Bản dịch đang tạo",
   "temporaryTranslation": "Bản dịch tạm — chưa lưu",
@@ -357,7 +450,7 @@
   "dialogDescription": "Xem và xóa các bài đã lưu trên thiết bị này. Xóa bài không xóa lịch sử tìm bài hoặc lịch sử AI.",
   "emptyTitle": "Chưa có bài đã lưu",
   "emptyDescription": "Khi tìm được bài mới, bài sẽ xuất hiện tại đây.",
-  "learningState": "Hỗ trợ AI: {ready}/{total} phần sẵn sàng",
+  "learningState": "Dịch & từ vựng: {ready}/{total} phần sẵn sàng",
   "deleteArticle": "Xóa bài",
   "deleteAll": "Xóa tất cả bài",
   "close": "Đóng",

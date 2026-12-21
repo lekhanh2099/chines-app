@@ -318,12 +318,15 @@ function LessonChecklist({
    <div
     role="group"
     aria-label={t("lessonListAria")}
-    className="grid max-h-[min(60vh,32rem)] min-w-0 gap-1 overflow-y-auto scrollbar-soft"
+    className="grid max-h-[min(56vh,30rem)] min-w-0 gap-2 overflow-y-auto pr-1 scrollbar-soft"
    >
-    {visibleGroups.map((group) => (
-     <div key={group.bookKey} className="grid min-w-0 gap-1">
+    {visibleGroups.map((group, groupIndex) => (
+     <div
+      key={group.bookKey}
+      className={cn("grid min-w-0 gap-1", groupIndex > 0 && "border-t border-border-subtle pt-2")}
+     >
       {showBookHeadings ? (
-       <Typography as="p" variant="caption" tone="muted">
+       <Typography as="p" variant="bodySmall" tone="muted" className="px-2">
         {group.bookLabel}
        </Typography>
       ) : null}
@@ -334,20 +337,22 @@ function LessonChecklist({
         <label
          key={lesson.id}
          className={cn(
-          "flex min-w-0 cursor-pointer items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-bg-subtle",
-          isChecked && "bg-accent-subtle hover:bg-accent-subtle",
+          "flex min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border px-2.5 py-1.5 transition-colors",
+          isChecked
+           ? "border-border-default/80 bg-bg-subtle/80 hover:bg-bg-subtle"
+           : "border-transparent hover:bg-bg-subtle/50",
          )}
         >
          <Checkbox
           checked={isChecked}
           onCheckedChange={(checked) => onCheckedChange([lesson.id], checked === true)}
          />
-         <span className="grid min-w-0 flex-1">
-          <Typography as="span" variant="label">
+         <span className="grid min-w-0 flex-1 gap-0.5">
+          <Typography as="span" variant="label" weight="semibold">
            {t("lessonNumber", { number: lesson.number })}
           </Typography>
           {lessonTitle ? (
-           <HanziAwareText text={lessonTitle} variant="bodySmall" tone="secondary" clamp="one" />
+           <HanziAwareText text={lessonTitle} variant="bodySmall" tone="muted" clamp="one" />
           ) : null}
          </span>
          <Typography as="span" variant="bodySmall" tone="muted" className="shrink-0 tabular-nums">

@@ -22,7 +22,6 @@ import { useMandarinReaderSpeechService } from "@/features/speech/MandarinTtsPro
 import { useReaderSessionPronunciation } from "@/features/reading/hooks/useReaderSessionPronunciation";
 import { DailyReadingLearningSupportPanel } from "@/features/daily-reading/components/DailyReadingLearningSupportPanel";
 import { DailyReadingReaderTab } from "@/features/daily-reading/components/DailyReadingReaderTab";
-import { DailyReadingQuestions } from "@/features/daily-reading/components/DailyReadingQuestions";
 import {
  DailyReadingMasthead,
  DailyReadingViewHeader,
@@ -32,11 +31,7 @@ import {
  DailyReadingVocabPip,
 } from "@/features/daily-reading/components/DailyReadingVocabPip";
 import { DailyReadingVocabularyTab } from "@/features/daily-reading/components/DailyReadingVocabularyTab";
-import {
- DailyReadingGrammarList,
- DailyReadingSourcePanel,
- DailyReadingTranslationProgressNotice,
-} from "@/features/daily-reading/components/DailyReadingDetailPanels";
+import { DailyReadingSourcePanel } from "@/features/daily-reading/components/DailyReadingDetailPanels";
 import {
  analyzeDailyReadingText,
  availableTabs,
@@ -52,7 +47,6 @@ import {
 import { useDailyReadingAnnotations } from "@/features/daily-reading/hooks/useDailyReadingAnnotations";
 import { useDailyReadingHeaderBreadcrumb } from "@/features/daily-reading/hooks/useDailyReadingHeaderBreadcrumb";
 import { useDailyReadingPip } from "@/features/daily-reading/hooks/useDailyReadingPip";
-import { useDailyReadingTranslationProgress } from "@/features/daily-reading/hooks/useDailyReadingTranslationProgress";
 import { useDailyReadingLibrary } from "@/features/daily-reading/services/daily-reading.client";
 import { buildDailyReadingReaderDocument } from "@/features/daily-reading/model/daily-reading-view-model";
 import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
@@ -94,30 +88,7 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
  const tabCapacity = useWorkspaceTabCapacity({ hasInlineToolbar: tab === "reader" });
  const translation =
   reading?.enrichment.translation.status === "ready" ? reading.enrichment.translation.data : null;
- const translationRun = library.enrichmentRuns.find(
-  (run) =>
-   reading !== null &&
-   run.articleId === reading.id &&
-   run.articleFingerprint === reading.article.fingerprint &&
-   run.module === "translation",
- );
- const translationProgressEvents = useDailyReadingTranslationProgress({
-  translationRunId: translationRun?.runId ?? "",
-  translationWorkflowRunId:
-   translationRun?.status === "pending" || translationRun?.status === "failed"
-    ? translationRun.workflowRunId
-    : "",
-  streamArticleId: reading?.id ?? "",
-  streamArticleFingerprint: reading?.article.fingerprint ?? "",
- });
- const transientTranslationParagraphs = translationProgressEvents.flatMap(
-  (event) => event.paragraphs,
- );
- const latestTranslationProgress = translationProgressEvents.at(-1);
- const readerDocument =
-  reading === null
-   ? null
-   : buildDailyReadingReaderDocument(reading, transientTranslationParagraphs);
+ const readerDocument = reading === null ? null : buildDailyReadingReaderDocument(reading, []);
  const titlePronunciation =
   reading === null ? null : analyzeDailyReadingText(reading.article.titleZh);
  const pronunciation = useReaderSessionPronunciation(readerDocument?.segments ?? [], true);
@@ -272,12 +243,6 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
          titlePronunciation={titlePronunciation}
          shortDateFormatter={shortDateFormatter}
         />
-        {latestTranslationProgress !== undefined && translation === null ? (
-         <DailyReadingTranslationProgressNotice
-          failed={translationRun?.status === "failed"}
-          progress={latestTranslationProgress}
-         />
-        ) : null}
         {content}
        </TabsContent>
 
@@ -290,10 +255,6 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
 
        <TabsContent value="support" className="pt-3">
         <DailyReadingLearningSupportPanel reading={reading} />
-       </TabsContent>
-
-       <TabsContent value="questions" className="pt-3">
-        <DailyReadingQuestions reading={reading} />
        </TabsContent>
 
        <TabsContent value="vocabulary" className="pt-3">
@@ -352,10 +313,6 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
           },
          }}
         />
-       </TabsContent>
-
-       <TabsContent value="grammar" className="pt-3">
-        <DailyReadingGrammarList reading={reading} />
        </TabsContent>
 
        <TabsContent value="source" className="pt-3">

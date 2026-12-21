@@ -6,11 +6,16 @@ import {
 } from "@/features/daily-reading/model/daily-reading-collection-policy";
 import {
  discoverDailyReadingSourceWithPolicy,
+ extractDailyReadingFromUrl,
  type DailyReadingSelectedSource,
  type DailyReadingSourceDiscoveryReport,
 } from "@/features/daily-reading/source/daily-reading-source.server";
 import { vietnamDailyReadingDateKey } from "@/features/daily-reading/model/daily-reading.scheduler";
-import type { DailyReadingGenerationKind } from "@/features/daily-reading/model/daily-reading.schemas";
+import type {
+ DailyReadingGenerationKind,
+ DailyReadingLevel,
+ DailyReadingTopic,
+} from "@/features/daily-reading/model/daily-reading.schemas";
 import { createDailyReadingFingerprint } from "@/features/daily-reading/local/daily-reading.migration";
 import {
  dailyReadingSchema,
@@ -35,7 +40,7 @@ function estimatedMinutesForHanCount(hanCharacters: number) {
 
 export function buildCapturedDailyReading(input: {
  selection: DailyReadingSelectedSource;
- settings: DailyReadingSettings;
+ settings: Pick<DailyReadingSettings, "targetLevel">;
  mode: DailyReadingGenerationKind;
  now?: Date;
 }): DailyReading {
@@ -115,5 +120,31 @@ export async function captureDailyReadingArticle(input: {
    mode: input.mode,
   }),
   report: discovery.report,
+ };
+}
+
+export async function captureDailyReadingFromUrl(input: {
+ url: string;
+ topic?: DailyReadingTopic;
+ targetLevel: DailyReadingLevel;
+}): Promise<{
+ reading: DailyReading | null;
+ errorDetail: string;
+}> {
+ const extracted = await extractDailyReadingFromUrl({
+  url: input.url,
+  topic: input.topic,
+ });
+ if (extracted.selection === null) {
+  return { reading: null, errorDetail: extracted.errorDetail };
+ }
+
+ return {
+  reading: buildCapturedDailyReading({
+   selection: extracted.selection,
+   settings: { targetLevel: input.targetLevel },
+   mode: "manual",
+  }),
+  errorDetail: "",
  };
 }

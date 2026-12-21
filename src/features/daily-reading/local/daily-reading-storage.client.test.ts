@@ -218,9 +218,9 @@ describe("Daily Reading storage", () => {
   expect(saved?.enrichment.questions.status).toBe("idle");
  });
 
- it("migrates the previous versioned ledger into canonical storage", async () => {
+ it("resets pre-3.0 legacy ledgers to a clean empty 3.0.0 library on upgrade", async () => {
   values.set(
-   "chines-app:daily-reading:v2",
+   "chines-app:daily-reading",
    JSON.stringify({
     schemaVersion: "2.2.0",
     items: [article],
@@ -229,11 +229,16 @@ describe("Daily Reading storage", () => {
     legacyRuns: [],
    }),
   );
+  values.set(
+   "chines-app:daily-reading:v2",
+   JSON.stringify({ schemaVersion: "2.2.0", items: [article] }),
+  );
   vi.resetModules();
   const storage = await import("@/features/daily-reading/local/daily-reading-storage.client");
 
-  expect(storage.getDailyReadingSnapshot().items).toEqual([article]);
+  expect(storage.getDailyReadingSnapshot().items).toEqual([]);
   expect(values.has("chines-app:daily-reading")).toBe(true);
+  expect(values.has("chines-app:daily-reading:v2")).toBe(false);
  });
 
  it("blocks fresh/succeeded capture attempts but allows immediate interrupted recovery", () => {

@@ -1,295 +1,262 @@
 "use client";
 
-import { KeyRound, RefreshCcw, Settings, Sparkles } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { Check, ChevronDown, ChevronUp, Copy, FileJson, Save, Settings } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
+import { Label } from "@/components/ui/forms/label";
 import { Separator } from "@/components/ui/layout/separator";
-import { Spinner } from "@/components/ui/feedback/spinner";
+import { Textarea } from "@/components/ui/forms/textarea";
 import { Typography } from "@/components/ui/display/typography";
-import { useAiRuntimeReadiness } from "@/features/ai-runtime/useAiRuntimeReadiness";
-import { AddApiKeyDialog } from "@/features/settings/components/AddApiKeyDialog";
 import { Link } from "@/i18n/navigation";
-import type { AiTaskRuntimePreview } from "@/lib/ai/ai-task-contract";
 
-import { useDailyReadingLibrary } from "@/features/daily-reading/services/daily-reading.client";
+import { updateDailyReadingManualEnrichment } from "@/features/daily-reading/local/daily-reading-storage.client";
 import {
- enrichDailyReadingLearningSupport,
- enrichDailyReadingModule,
-} from "@/features/daily-reading/enrichment/daily-reading-enrichment.client";
-import type {
- DailyReading,
- DailyReadingEnrichmentModule,
-} from "@/features/daily-reading/model/daily-reading.schemas";
-
-import {
- configForModule,
- moduleConfigs,
- needsKeyManagement,
- taskIdForModule,
- type EnrichmentState,
-} from "./daily-reading-learning-support-model";
-import { DailyReadingEnrichmentModuleRow } from "./DailyReadingEnrichmentModuleRow";
-
-type PendingAction = DailyReadingEnrichmentModule | "all" | null;
+ buildDailyReadingAgentPrompt,
+ exportDailyReadingManualEnrichmentJson,
+ parseDailyReadingManualEnrichmentImport,
+} from "@/features/daily-reading/model/daily-reading-agent-prompt";
+import type { DailyReading } from "@/features/daily-reading/model/daily-reading.schemas";
+import { useDailyReadingSettings } from "@/features/daily-reading/services/daily-reading.client";
 
 export function DailyReadingLearningSupportPanel({ reading }: { reading: DailyReading }) {
  const t = useTranslations("DailyReading");
- const locale = useLocale();
- const runtime = useAiRuntimeReadiness();
- const library = useDailyReadingLibrary();
- const [pendingAction, setPendingAction] = useState<PendingAction>(null);
- const dateFormatter = useMemo(
-  () =>
-   new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
-    timeStyle: "short",
-   }),
-  [locale],
- );
- const readyCount = moduleConfigs.filter(
-  ({ module }) => reading.enrichment[module].status === "ready",
- ).length;
- const hasRunningModule = moduleConfigs.some(
-  ({ module }) => reading.enrichment[module].status === "running",
- );
- const allReady = readyCount === moduleConfigs.length;
- const runtimeMissingKey = runtime.data?.status === "missing-key";
- const runtimeStorageUnavailable = runtime.data?.status === "storage-unavailable";
- const runtimeCanRecoverByAddingKey =
-  runtime.data?.status === "storage-unavailable" && runtime.data.reason === "credential-unreadable";
- const runtimeReady = runtime.data?.status === "ready";
+ const { settings } = useDailyReadingSettings();
+ const [copied, setCopied] = useState(false);
+ const [previewOpen, setPreviewOpen] = useState(false);
+ const [jsonDraft, setJsonDraft] = useState("");
+ const [errorMessage, setErrorMessage] = useState("");
+ const [warnings, setWarnings] = useState<readonly string[]>([]);
 
- async function runModule(module: DailyReadingEnrichmentModule) {
-  setPendingAction(module);
+ const renderedPrompt = useMemo(
+  () => buildDailyReadingAgentPrompt(reading, settings),
+  [reading, settings],
+ );
+ const translationReady = reading.enrichment.translation.status === "ready";
+ const vocabularyCount =
+  reading.enrichment.vocabulary.status === "ready"
+   ? reading.enrichment.vocabulary.data.items.length
+   : 0;
+ const vocabularyReady = vocabularyCount > 0;
+ const hasExistingData = translationReady || vocabularyReady;
+
+ async function handleCopyPrompt() {
   try {
-   const updated = await enrichDailyReadingModule(reading.id, module);
-   if (updated.enrichment[module].status === "ready") {
-    const config = configForModule(module);
+   await navigator.clipboard.writeText(renderedPrompt);
+   setCopied(true);
+   toast.success(t("manualEnrichment.toast.promptCopied"));
+   window.setTimeout(() => setCopied(false), 2_000);
+  } catch {
+   setPreviewOpen(true);
+   toast.error(t("manualEnrichment.toast.copyFailed"));
+  }
+ }
+
+ function handleLoadExistingJson() {
+  setJsonDraft(exportDailyReadingManualEnrichmentJson(reading));
+  setErrorMessage("");
+  setWarnings([]);
+ }
+
+ function handleSaveJson() {
+  const parsed = parseDailyReadingManualEnrichmentImport(jsonDraft, reading);
+  if (!parsed.ok) {
+   setErrorMessage(parsed.error);
+   setWarnings([]);
+   return;
+  }
+
+  try {
+   updateDailyReadingManualEnrichment(reading.id, {
+    translation: parsed.translation,
+    vocabulary: parsed.vocabulary,
+   });
+   setErrorMessage("");
+   setWarnings(parsed.warnings);
+   setJsonDraft("");
+   if (parsed.translation !== null && parsed.vocabulary !== null) {
+    toast.success(t("manualEnrichment.toast.savedBoth", { count: parsed.vocabulary.items.length }));
+   } else if (parsed.translation !== null) {
+    toast.success(t("manualEnrichment.toast.savedTranslation"));
+   } else if (parsed.vocabulary !== null) {
     toast.success(
-     config === undefined
-      ? t("enrichment.toast.moduleReadyFallback")
-      : t("enrichment.toast.moduleReady", { module: t(config.titleKey) }),
+     t("manualEnrichment.toast.savedVocabulary", { count: parsed.vocabulary.items.length }),
     );
-   } else if (updated.enrichment[module].status === "running") {
-    toast.success(t("enrichment.toast.queued"));
    }
   } catch (error) {
-   toast.error(error instanceof Error ? error.message : t("enrichment.toast.failed"));
-  } finally {
-   setPendingAction(null);
+   setErrorMessage(error instanceof Error ? error.message : t("manualEnrichment.toast.saveFailed"));
   }
- }
-
- async function runAll() {
-  setPendingAction("all");
-  try {
-   const updated = await enrichDailyReadingLearningSupport(reading.id);
-   const completed = moduleConfigs.filter(
-    ({ module }) => updated.enrichment[module].status === "ready",
-   ).length;
-   if (completed === moduleConfigs.length) toast.success(t("enrichment.toast.allReady"));
-   else toast.success(t("enrichment.toast.queued"));
-  } catch (error) {
-   toast.error(error instanceof Error ? error.message : t("enrichment.toast.failed"));
-  } finally {
-   setPendingAction(null);
-  }
- }
-
- function addKeyAction(label: string, onSaved?: () => void) {
-  return (
-   <AddApiKeyDialog
-    onSaved={onSaved}
-    trigger={
-     <Button type="button" size="compact">
-      <KeyRound data-icon="inline-start" />
-      {label}
-     </Button>
-    }
-   />
-  );
- }
-
- function retryModuleButton(module: DailyReadingEnrichmentModule, state: EnrichmentState) {
-  const isPending = pendingAction === module || pendingAction === "all";
-  return (
-   <Button
-    type="button"
-    variant={state.status === "idle" ? "outline" : "secondary"}
-    size="compact"
-    onClick={() => void runModule(module)}
-    disabled={isPending || hasRunningModule}
-   >
-    {isPending ? (
-     <Spinner data-icon="inline-start" />
-    ) : state.status === "idle" ? (
-     <Sparkles data-icon="inline-start" />
-    ) : (
-     <RefreshCcw data-icon="inline-start" />
-    )}
-    {state.status === "idle" ? t("enrichment.actions.create") : t("enrichment.actions.retry")}
-   </Button>
-  );
- }
-
- function manageKeysButton() {
-  return (
-   <Button type="button" variant="outline" size="compact" asChild>
-    <Link href="/settings?section=ai&panel=providers" prefetch={false}>
-     <Settings data-icon="inline-start" />
-     {t("enrichment.actions.manageKeys")}
-    </Link>
-   </Button>
-  );
- }
-
- function configureTaskButton(module: DailyReadingEnrichmentModule) {
-  return (
-   <Button type="button" variant="outline" size="compact" asChild>
-    <Link href={`/settings?section=ai&panel=tasks#${taskIdForModule(module)}`} prefetch={false}>
-     <Settings data-icon="inline-start" />
-     {t("enrichment.actions.configureTask")}
-    </Link>
-   </Button>
-  );
- }
-
- function moduleAction(
-  module: DailyReadingEnrichmentModule,
-  state: EnrichmentState,
-  taskRuntime: AiTaskRuntimePreview | undefined,
- ) {
-  if (state.status === "running") return null;
-  if (runtime.isPending || runtime.isError) return null;
-  if (taskRuntime?.status === "task-disabled") return configureTaskButton(module);
-
-  if (runtimeMissingKey) {
-   return addKeyAction(t("enrichment.actions.addKey"), () => void runModule(module));
-  }
-  if (runtimeCanRecoverByAddingKey) {
-   return addKeyAction(t("enrichment.actions.addReplacementKey"), () => void runModule(module));
-  }
-  if (runtimeStorageUnavailable) return manageKeysButton();
-  if (taskRuntime && taskRuntime.status !== "ready") return manageKeysButton();
-
-  if (runtimeReady && needsKeyManagement(state)) {
-   return (
-    <>
-     {retryModuleButton(module, state)}
-     {manageKeysButton()}
-    </>
-   );
-  }
-  return retryModuleButton(module, state);
- }
-
- function primaryAction() {
-  if (allReady) return null;
-  if (runtime.isPending) {
-   return (
-    <Button type="button" variant="outline" size="compact" disabled>
-     <Spinner data-icon="inline-start" />
-     {t("enrichment.actions.checkingRuntime")}
-    </Button>
-   );
-  }
-  if (runtime.isError) {
-   return (
-    <Button
-     type="button"
-     variant="outline"
-     size="compact"
-     onClick={() => void runtime.refetch()}
-     disabled={runtime.isFetching}
-    >
-     {runtime.isFetching ? (
-      <Spinner data-icon="inline-start" />
-     ) : (
-      <RefreshCcw data-icon="inline-start" />
-     )}
-     {t("enrichment.actions.checkRuntimeAgain")}
-    </Button>
-   );
-  }
-  if (runtimeMissingKey) {
-   return addKeyAction(t("enrichment.actions.addKeyAndCreate"), () => void runAll());
-  }
-  if (runtimeCanRecoverByAddingKey) {
-   return addKeyAction(t("enrichment.actions.addReplacementKey"), () => void runAll());
-  }
-  if (runtimeStorageUnavailable) return manageKeysButton();
-
-  return (
-   <Button
-    type="button"
-    size="compact"
-    onClick={() => void runAll()}
-    disabled={pendingAction !== null || hasRunningModule}
-   >
-    {pendingAction === "all" || hasRunningModule ? (
-     <Spinner data-icon="inline-start" />
-    ) : (
-     <Sparkles data-icon="inline-start" />
-    )}
-    {readyCount === 0 ? t("enrichment.actions.createAll") : t("enrichment.actions.completeMissing")}
-   </Button>
-  );
  }
 
  return (
-  <Card variant="subtle" padding="md" className="grid min-w-0 gap-3">
+  <Card variant="subtle" padding="md" className="grid min-w-0 gap-4">
    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-    <div className="grid min-w-0 gap-1" aria-live="polite">
+    <div className="grid min-w-0 gap-1.5">
      <div className="flex flex-wrap items-center gap-2">
       <Typography as="h2" variant="cardTitle" weight="bold">
-       {t("enrichment.title")}
+       {t("manualEnrichment.title")}
       </Typography>
-      <Badge variant={allReady ? "success" : hasRunningModule ? "info" : "default"} size="sm">
-       {t("enrichment.summary", { ready: readyCount, total: moduleConfigs.length })}
+      <Badge variant={translationReady ? "success" : "default"} size="sm" casing="natural">
+       {translationReady
+        ? t("manualEnrichment.status.translationReady")
+        : t("manualEnrichment.status.translationEmpty")}
+      </Badge>
+      <Badge variant={vocabularyReady ? "success" : "default"} size="sm" casing="natural">
+       {vocabularyReady
+        ? t("manualEnrichment.status.vocabularyReady", { count: vocabularyCount })
+        : t("manualEnrichment.status.vocabularyEmpty")}
       </Badge>
      </div>
      <Typography as="p" variant="bodySmall" tone="muted">
-      {t("enrichment.description")}
+      {t("manualEnrichment.description")}
      </Typography>
-     {runtimeMissingKey ? (
-      <Typography as="p" variant="caption" tone="warning">
-       {t("enrichment.runtimeMissing")}
-      </Typography>
-     ) : runtimeStorageUnavailable ? (
-      <Typography as="p" variant="caption" tone="warning">
-       {t("enrichment.runtimeStorageUnavailable")}
-      </Typography>
-     ) : null}
     </div>
-    <div className="flex flex-wrap items-center gap-2">{primaryAction()}</div>
+
+    <Button type="button" variant="outline" size="compact" asChild className="shrink-0 self-start">
+     <Link href="/settings?section=ai&panel=daily-reading" prefetch={false}>
+      <Settings data-icon="inline-start" />
+      {t("manualEnrichment.actions.editPromptTemplate")}
+     </Link>
+    </Button>
    </div>
 
    <Separator />
 
-   <div className="grid gap-x-5 gap-y-2 sm:grid-cols-2">
-    {moduleConfigs.map((config) => {
-     const state = reading.enrichment[config.module];
-     const taskRuntime = runtime.data?.taskRuntimes.find(
-      (preview) => preview.taskId === taskIdForModule(config.module),
-     );
-     return (
-      <DailyReadingEnrichmentModuleRow
-       key={config.module}
-       config={config}
-       reading={reading}
-       enrichmentRuns={library.enrichmentRuns}
-       taskRuntime={taskRuntime}
-       dateFormatter={dateFormatter}
-       action={moduleAction(config.module, state, taskRuntime)}
-      />
-     );
-    })}
-   </div>
+   <section className="grid gap-3" aria-labelledby="daily-reading-copy-prompt-heading">
+    <div className="grid gap-1">
+     <Typography as="h3" id="daily-reading-copy-prompt-heading" weight="bold">
+      {t("manualEnrichment.step1.title")}
+     </Typography>
+     <Typography as="p" variant="bodySmall" tone="muted">
+      {t("manualEnrichment.step1.description", {
+       paragraphs: reading.article.paragraphs.length,
+       vocabularyCount: settings.vocabularyCount,
+      })}
+     </Typography>
+    </div>
+
+    <div className="flex flex-wrap items-center gap-2">
+     <Button type="button" size="toolbar" onClick={() => void handleCopyPrompt()}>
+      {copied ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
+      {copied ? t("manualEnrichment.actions.copied") : t("manualEnrichment.actions.copyPrompt")}
+     </Button>
+     <Button
+      type="button"
+      variant="outline"
+      size="toolbar"
+      aria-expanded={previewOpen}
+      aria-controls="daily-reading-prompt-preview"
+      onClick={() => setPreviewOpen((value) => !value)}
+     >
+      {previewOpen ? (
+       <ChevronUp data-icon="inline-start" />
+      ) : (
+       <ChevronDown data-icon="inline-start" />
+      )}
+      {previewOpen
+       ? t("manualEnrichment.actions.hidePreview")
+       : t("manualEnrichment.actions.showPreview")}
+     </Button>
+    </div>
+
+    {previewOpen ? (
+     <Textarea
+      id="daily-reading-prompt-preview"
+      font="mono"
+      density="compact"
+      rows={12}
+      readOnly
+      value={renderedPrompt}
+      aria-label={t("manualEnrichment.step1.previewAria")}
+     />
+    ) : null}
+   </section>
+
+   <Separator />
+
+   <section className="grid gap-3" aria-labelledby="daily-reading-paste-json-heading">
+    <div className="flex flex-wrap items-start justify-between gap-2">
+     <div className="grid gap-1">
+      <Typography as="h3" id="daily-reading-paste-json-heading" weight="bold">
+       {t("manualEnrichment.step2.title")}
+      </Typography>
+      <Typography as="p" variant="bodySmall" tone="muted">
+       {t("manualEnrichment.step2.description")}
+      </Typography>
+     </div>
+     {hasExistingData ? (
+      <Button type="button" variant="outline" size="compact" onClick={handleLoadExistingJson}>
+       <FileJson data-icon="inline-start" />
+       {t("manualEnrichment.actions.loadCurrentJson")}
+      </Button>
+     ) : null}
+    </div>
+
+    <div className="grid gap-2">
+     <Label htmlFor="daily-reading-manual-json-input" variant="label" weight="semibold">
+      {t("manualEnrichment.step2.inputLabel")}
+     </Label>
+     <Textarea
+      id="daily-reading-manual-json-input"
+      font="mono"
+      density="comfortable"
+      rows={12}
+      value={jsonDraft}
+      onChange={(event) => {
+       setJsonDraft(event.currentTarget.value);
+       if (errorMessage) setErrorMessage("");
+      }}
+      placeholder={t("manualEnrichment.step2.inputPlaceholder")}
+      aria-invalid={errorMessage.length > 0}
+     />
+    </div>
+
+    {errorMessage ? (
+     <Typography as="p" variant="bodySmall" tone="danger" role="alert">
+      {errorMessage}
+     </Typography>
+    ) : null}
+
+    {warnings.length > 0 ? (
+     <div className="grid gap-1">
+      {warnings.map((warning) => (
+       <Typography key={warning} as="p" variant="caption" tone="warning">
+        {warning}
+       </Typography>
+      ))}
+     </div>
+    ) : null}
+
+    <div className="flex flex-wrap items-center gap-2">
+     <Button
+      type="button"
+      size="toolbar"
+      onClick={handleSaveJson}
+      disabled={jsonDraft.trim().length === 0}
+     >
+      <Save data-icon="inline-start" />
+      {t("manualEnrichment.actions.validateAndSave")}
+     </Button>
+     {jsonDraft.trim().length > 0 ? (
+      <Button
+       type="button"
+       variant="ghost"
+       size="toolbar"
+       onClick={() => {
+        setJsonDraft("");
+        setErrorMessage("");
+        setWarnings([]);
+       }}
+      >
+       {t("manualEnrichment.actions.clearInput")}
+      </Button>
+     ) : null}
+    </div>
+   </section>
   </Card>
  );
 }

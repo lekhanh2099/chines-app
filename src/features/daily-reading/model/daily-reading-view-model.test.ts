@@ -113,12 +113,12 @@ describe("Daily Reading presentation model", () => {
   expect(document.segments[2]?.role).toBe("Kết luận");
  });
 
- it("derives one compact learning status without hiding partial success", () => {
+ it("derives one compact translation and vocabulary status without hiding partial success", () => {
   expect(getDailyReadingLearningSummary(readingFixture())).toEqual({
    ready: 1,
-   total: 4,
+   total: 2,
    running: false,
-   attention: true,
+   attention: false,
    complete: false,
   });
  });

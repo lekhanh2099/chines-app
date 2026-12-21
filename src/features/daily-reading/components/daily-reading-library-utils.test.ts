@@ -65,11 +65,11 @@ describe("Daily Reading library utils", () => {
   expect(findDailyReading([reading], "missing")).toBeNull();
  });
 
- it("only offers enrichment tabs whose module is ready alongside review", () => {
+ it("only offers translation/vocabulary workflow tabs alongside review", () => {
   expect(availableTabs(readingFixture())).toEqual([
    "reader",
-   "notes",
    "support",
+   "notes",
    "review",
    "source",
   ]);

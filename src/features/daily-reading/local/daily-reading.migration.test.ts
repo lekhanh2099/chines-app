@@ -248,7 +248,7 @@ describe("Daily Reading legacy migration", () => {
 
   const migrated = migrateDailyReadingPreviousLedger(previous);
 
-  expect(migrated.schemaVersion).toBe("2.2.0");
+  expect(migrated.schemaVersion).toBe("3.0.0");
   expect(migrated.enrichmentRuns[0]).toMatchObject({
    startedAt: "2026-08-19T03:00:00.000Z",
    reused: false,

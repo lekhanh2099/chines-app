@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { RefreshCcw } from "lucide-react";
+import { ChevronDown, ChevronUp, RefreshCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -13,7 +13,6 @@ import { aiTaskGroupSchema, type AiTaskAssignment, type AiTaskId } from "@/lib/a
 
 import { AiTaskSettingsTaskCard } from "./AiTaskSettingsTaskCard";
 
-const taskGroups = [aiTaskGroupSchema.enum.main, aiTaskGroupSchema.enum.advanced];
 const taskSettingsQueryKey = ["settings", "ai-tasks"];
 
 import {
@@ -30,6 +29,7 @@ export function AiTaskSettingsSection({ onCustomizeLookup }: { onCustomizeLookup
  const t = useTranslations("AiSettings.taskRouting");
  const queryClient = useQueryClient();
  const [runtimeChecks, setRuntimeChecks] = useState<AiTaskRuntimeCheckResponse[]>([]);
+ const [advancedOpen, setAdvancedOpen] = useState(false);
  const taskSettingsQuery = useQuery({
   queryKey: taskSettingsQueryKey,
   retry: false,
@@ -119,8 +119,14 @@ export function AiTaskSettingsSection({ onCustomizeLookup }: { onCustomizeLookup
   );
  }
 
+ const visibleTasks = data.tasks.filter((task) => !task.id.startsWith("daily-reading."));
+ const mainTasks = visibleTasks.filter((task) => task.group === aiTaskGroupSchema.enum.main);
+ const advancedTasks = visibleTasks.filter(
+  (task) => task.group === aiTaskGroupSchema.enum.advanced,
+ );
+
  return (
-  <div className="grid gap-5">
+  <div className="grid gap-4">
    <header className="grid gap-1">
     <Typography as="h2" variant="sectionTitle" weight="bold">
      {t("title")}
@@ -134,29 +140,63 @@ export function AiTaskSettingsSection({ onCustomizeLookup }: { onCustomizeLookup
      </Typography>
     ) : null}
    </header>
-   {taskGroups.map((group) => (
-    <section key={group} className="grid gap-3" aria-labelledby={`ai-task-group-${group}`}>
-     <Typography as="h3" id={`ai-task-group-${group}`} variant="cardTitle" weight="bold">
-      {t(`groups.${group}`)}
-     </Typography>
-     {data.tasks
-      .filter((task) => task.group === group)
-      .map((task) => (
-       <AiTaskSettingsTaskCard
-        key={task.id}
-        task={task}
-        keys={data.keys}
-        runtimeChecks={runtimeChecks}
-        isSaving={savingTaskId === task.id}
-        isChecking={checkingTaskId === task.id}
-        checkRequestFailed={checkMutation.isError && checkMutation.variables === task.id}
-        onCheck={(taskId) => checkMutation.mutate(taskId)}
-        onSave={save}
-        onCustomizeLookup={onCustomizeLookup}
-       />
-      ))}
-    </section>
-   ))}
+
+   <div className="grid gap-3">
+    {mainTasks.map((task) => (
+     <AiTaskSettingsTaskCard
+      key={task.id}
+      task={task}
+      keys={data.keys}
+      runtimeChecks={runtimeChecks}
+      isSaving={savingTaskId === task.id}
+      isChecking={checkingTaskId === task.id}
+      checkRequestFailed={checkMutation.isError && checkMutation.variables === task.id}
+      onCheck={(taskId) => checkMutation.mutate(taskId)}
+      onSave={save}
+      onCustomizeLookup={onCustomizeLookup}
+     />
+    ))}
+   </div>
+
+   {advancedTasks.length > 0 ? (
+    <div className="grid gap-3">
+     <div>
+      <Button
+       type="button"
+       variant="outline"
+       size="compact"
+       aria-expanded={advancedOpen}
+       aria-controls="ai-advanced-tasks"
+       onClick={() => setAdvancedOpen((value) => !value)}
+      >
+       {advancedOpen ? (
+        <ChevronUp data-icon="inline-start" />
+       ) : (
+        <ChevronDown data-icon="inline-start" />
+       )}
+       {t("groups.advanced")} ({advancedTasks.length})
+      </Button>
+     </div>
+     {advancedOpen ? (
+      <div id="ai-advanced-tasks" className="grid gap-3">
+       {advancedTasks.map((task) => (
+        <AiTaskSettingsTaskCard
+         key={task.id}
+         task={task}
+         keys={data.keys}
+         runtimeChecks={runtimeChecks}
+         isSaving={savingTaskId === task.id}
+         isChecking={checkingTaskId === task.id}
+         checkRequestFailed={checkMutation.isError && checkMutation.variables === task.id}
+         onCheck={(taskId) => checkMutation.mutate(taskId)}
+         onSave={save}
+         onCustomizeLookup={onCustomizeLookup}
+        />
+       ))}
+      </div>
+     ) : null}
+    </div>
+   ) : null}
   </div>
  );
 }

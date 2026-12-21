@@ -1,16 +1,18 @@
 import { defaultDailyReadingSourceIds } from "@/features/daily-reading/source/daily-reading-source-catalog";
+import { defaultDailyReadingAgentPromptTemplate } from "@/features/daily-reading/model/daily-reading-agent-prompt";
 import { DAILY_READING_PUBLISH_HOUR } from "@/features/daily-reading/model/daily-reading.scheduler";
 import type { LegacyDailyReadingSettings } from "@/features/daily-reading/model/daily-reading-legacy.schemas";
 import { dailyReadingTopicSchema } from "@/features/daily-reading/model/daily-reading.schemas";
 import {
  dailyReadingSettingsSchema,
  type DailyReadingLegacySettings,
+ type DailyReadingPreviousSettings,
  type DailyReadingSettings,
 } from "@/features/daily-reading/model/daily-reading.schemas";
 
 export const defaultDailyReadingSettings: DailyReadingSettings = dailyReadingSettingsSchema.parse({
- schemaVersion: "2.1.0",
- autoCaptureEnabled: true,
+ schemaVersion: "2.2.0",
+ autoCaptureEnabled: false,
  captureTime: {
   hour: DAILY_READING_PUBLISH_HOUR,
   minute: 0,
@@ -23,22 +25,22 @@ export const defaultDailyReadingSettings: DailyReadingSettings = dailyReadingSet
  avoidRecentlyRead: true,
  noMatchBehavior: "skip-day",
  targetLevel: "HSK5",
- autoEnrichmentEnabled: true,
+ autoEnrichmentEnabled: false,
  translationEnabled: true,
  vocabularyEnabled: true,
- grammarEnabled: true,
- questionsEnabled: true,
+ grammarEnabled: false,
+ questionsEnabled: false,
  vocabularyCount: 12,
  grammarCount: 4,
  questionsCount: 6,
+ agentPromptTemplate: defaultDailyReadingAgentPromptTemplate,
 });
 
-export function migrateDailyReadingSettings(
- settings: DailyReadingLegacySettings,
+export function migratePreviousDailyReadingSettings(
+ settings: DailyReadingPreviousSettings,
 ): DailyReadingSettings {
  return dailyReadingSettingsSchema.parse({
   ...defaultDailyReadingSettings,
-  autoCaptureEnabled: settings.autoCaptureEnabled,
   captureTime: settings.captureTime,
   freshnessDays: settings.freshnessDays,
   selectedTopics: settings.selectedTopics,
@@ -48,7 +50,26 @@ export function migrateDailyReadingSettings(
   avoidRecentlyRead: settings.avoidRecentlyRead,
   noMatchBehavior: settings.noMatchBehavior,
   targetLevel: settings.targetLevel,
-  autoEnrichmentEnabled: settings.autoEnrichmentEnabled,
+  vocabularyCount: settings.vocabularyCount,
+  grammarCount: settings.grammarCount,
+  questionsCount: settings.questionsCount,
+ });
+}
+
+export function migrateDailyReadingSettings(
+ settings: DailyReadingLegacySettings,
+): DailyReadingSettings {
+ return dailyReadingSettingsSchema.parse({
+  ...defaultDailyReadingSettings,
+  captureTime: settings.captureTime,
+  freshnessDays: settings.freshnessDays,
+  selectedTopics: settings.selectedTopics,
+  selectedSources: settings.selectedSources,
+  preferredLength: settings.preferredLength,
+  preferTopicDiversity: settings.preferTopicDiversity,
+  avoidRecentlyRead: settings.avoidRecentlyRead,
+  noMatchBehavior: settings.noMatchBehavior,
+  targetLevel: settings.targetLevel,
  });
 }
 
@@ -57,7 +78,6 @@ export function migrateLegacyDailyReadingSettings(
 ): DailyReadingSettings {
  return dailyReadingSettingsSchema.parse({
   ...defaultDailyReadingSettings,
-  autoCaptureEnabled: settings.autoGenerateEnabled,
   targetLevel: settings.preferredLevel,
  });
 }

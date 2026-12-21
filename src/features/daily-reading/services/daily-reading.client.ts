@@ -3,16 +3,17 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 import {
- dailyReadingErrorResponseSchema,
- type DailyReadingErrorCode,
- type DailyReadingGenerationKind,
-} from "@/features/daily-reading/model/daily-reading.schemas";
-import {
  dailyReadingCaptureResponseSchema,
+ dailyReadingErrorResponseSchema,
  type DailyReading,
  type DailyReadingCaptureResponse,
  type DailyReadingCaptureStage,
+ type DailyReadingErrorCode,
+ type DailyReadingGenerationKind,
+ type DailyReadingLevel,
+ type DailyReadingTopic,
 } from "@/features/daily-reading/model/daily-reading.schemas";
+import { buildManualDailyReadingArticle } from "@/features/daily-reading/model/daily-reading-agent-prompt";
 import { vietnamDailyReadingDateKey } from "@/features/daily-reading/model/daily-reading.scheduler";
 import {
  getDailyReadingServerSnapshot,
@@ -218,6 +219,66 @@ export async function captureDailyReadingNow(
   }
   throw error;
  }
+}
+
+export async function captureDailyReadingFromUrlNow(input: {
+ url: string;
+ topic?: DailyReadingTopic;
+ targetLevel: DailyReadingLevel;
+}): Promise<DailyReading> {
+ if (navigator.onLine === false) {
+  throw new DailyReadingClientError("offline", "Thiết bị đang offline.");
+ }
+
+ try {
+  return await withDailyReadingGenerationLock(async () => {
+   const controller = new AbortController();
+   const timeout = window.setTimeout(() => controller.abort(), 60_000);
+   try {
+    const response = await fetch("/api/daily-reading/capture-url", {
+     method: "POST",
+     headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+     },
+     credentials: "include",
+     cache: "no-store",
+     signal: controller.signal,
+     body: JSON.stringify(input),
+    });
+    if (!response.ok) throw await decodeFailure(response);
+    const parsed = dailyReadingCaptureResponseSchema.safeParse(await response.json());
+    if (!parsed.success) {
+     throw new DailyReadingClientError(
+      "source-extraction-failed",
+      "Server trả bài nguồn Daily Reading không đúng contract.",
+     );
+    }
+    return saveDailyReadingArticle(parsed.data.reading);
+   } catch (error) {
+    throw normalizeCaptureClientError(error, "Tải bài từ đường dẫn quá 60 giây và đã được hủy.");
+   } finally {
+    window.clearTimeout(timeout);
+   }
+  });
+ } catch (error) {
+  if (error instanceof DailyReadingGenerationBusyError) {
+   throw new DailyReadingClientError("generation-busy", error.message);
+  }
+  throw error;
+ }
+}
+
+export function saveManualDailyReadingText(input: {
+ titleZh: string;
+ bodyZh: string;
+ publisher?: string;
+ sourceUrl?: string;
+ topic: DailyReadingTopic;
+ targetLevel: DailyReadingLevel;
+}): DailyReading {
+ const article = buildManualDailyReadingArticle(input);
+ return saveDailyReadingArticle(article);
 }
 
 export function useDailyReadingLibrary() {

@@ -192,7 +192,7 @@ export function UnifiedVocabStudyHub({
   >
    {defaultOpenInline ? (
     <>
-     <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[minmax(17rem,20rem)_minmax(0,1fr)]">
+     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]">
       <UnifiedVocabStudyHubLessonPicker
        deck={deck}
        selectionTitle={
