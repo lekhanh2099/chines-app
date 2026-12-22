@@ -100,10 +100,11 @@ export function BusinessChineseVocabView({
        <Button
         type="button"
         size="toolbar"
+        className="gap-0 @xs/vocab:gap-1.5"
         aria-label={t("vocabReview.startReview")}
         onClick={() => onActiveViewChange("review")}
        >
-        <Layers data-icon="inline-start" className="hidden @xs/vocab:block" />
+        <Layers data-icon="inline-start" className="size-0 @xs/vocab:size-4" />
         <span className="@2xl/vocab:hidden">{t("vocabReview.startReviewCompact")}</span>
         <span className="hidden @2xl/vocab:inline">{t("vocabReview.startReview")}</span>
        </Button>

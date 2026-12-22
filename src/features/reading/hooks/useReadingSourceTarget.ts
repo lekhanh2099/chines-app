@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { useSearchParams } from "next/navigation";
 import { useOptionalClientSession } from "@/components/providers/QueryProvider";
 import {
  useReaderCommands,
  useReaderRegistry,
  useReaderSelector,
 } from "@/features/reader/runtime/reader-context";
+import { useAddressQuery } from "@/hooks/useAddressQuery";
 import { parseReaderSourceTarget } from "../model/reading-source-target";
 
 // Source offsets, persisted marks and browser Text ranges all use UTF-16.
@@ -28,7 +28,7 @@ function textPointAt(root: HTMLElement, targetOffset: number) {
 }
 
 export function useReadingSourceTarget(readerVisible: boolean) {
- const search = useSearchParams().toString();
+ const search = useAddressQuery();
  const target = useMemo(() => parseReaderSourceTarget(new URLSearchParams(search)), [search]);
  const commands = useReaderCommands();
  const registry = useReaderRegistry();

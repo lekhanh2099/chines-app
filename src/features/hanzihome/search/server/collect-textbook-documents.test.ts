@@ -49,7 +49,7 @@ describe("collectTextbookDocuments", () => {
   if (!section || !block) throw new Error("Missing Đọc hiểu 团聚 fixture");
   const document = byId.get(`textbook-block:${block.id}`);
   expect(document?.item.kind).toBe("lesson_text");
-  expect(document?.item.href).toBe(`/hsk/doc-hieu?lesson=2&tab=text#${block.id}`);
+  expect(document?.item.href).toBe(`/hsk/doc-hieu/2?tab=text#${block.id}`);
   expect(document?.body).toContain("团聚");
   expect(document?.body).toContain("đoàn tụ");
   expect(document?.item.subtitle).toContain("Đọc hiểu");
@@ -64,7 +64,7 @@ describe("collectTextbookDocuments", () => {
   if (!block) throw new Error("Missing Đọc hiểu exercise fixture");
   const document = byId.get(`textbook-block:${block.id}`);
   expect(document?.item.kind).toBe("exercise");
-  expect(document?.item.href).toBe(`/hsk/doc-hieu?lesson=2&tab=practice#${block.id}`);
+  expect(document?.item.href).toBe(`/hsk/doc-hieu/2?tab=practice#${block.id}`);
   expect(document?.body).toContain("团聚");
   expect(document?.body).not.toContain("✓");
  });

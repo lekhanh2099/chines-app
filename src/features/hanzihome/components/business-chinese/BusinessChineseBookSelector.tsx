@@ -32,11 +32,7 @@ function resolveBookResumeHref(
  const resume = bookResume?.[`static:${book.id}`];
  const matchedLesson = book.lessons.find((item) => item.id === resume?.lessonId);
  const targetLesson = matchedLesson ?? book.lessons[0];
- const href = buildTextbookHref(book.key, targetLesson?.number ?? 1);
- if (matchedLesson && resume?.module) {
-  return `${href}&tab=${encodeURIComponent(resume.module)}`;
- }
- return href;
+ return buildTextbookHref(book.key, targetLesson?.number ?? 1, matchedLesson && resume?.module);
 }
 
 function BookDropdownRow({

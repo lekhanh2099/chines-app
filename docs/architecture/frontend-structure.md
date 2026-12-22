@@ -185,14 +185,14 @@ Layout components may compose patterns and primitives. They do not own feature
 business data except route-context composition explicitly assigned to the app
 shell.
 
-| Folder        | Responsibility                                                                          |
-| ------------- | --------------------------------------------------------------------------------------- |
-| `header/`     | Header, breadcrumb and profile menu.                                                    |
-| `navigation/` | Sidebar/mobile navigation, route map, logo and focus guard.                             |
-| `scroll/`     | AppScrollViewport, scroll positioning, chrome scroll state and near-viewport detection. |
-| `theme/`      | ThemeProvider and the persisted theme contract.                                         |
-| `runtime/`    | AppToaster and PWA service-worker lifecycle integration.                                |
-| `workspace/`  | Page/section composition, command header and panel controls.                            |
+| Folder        | Responsibility                                                                   |
+| ------------- | -------------------------------------------------------------------------------- |
+| `header/`     | Header, breadcrumb and profile menu.                                             |
+| `navigation/` | Sidebar/mobile navigation, route map, logo and focus guard.                      |
+| `scroll/`     | AppScrollViewport, scroll positioning, scroll state and near-viewport detection. |
+| `theme/`      | ThemeProvider and the persisted theme contract.                                  |
+| `runtime/`    | AppToaster and PWA service-worker lifecycle integration.                         |
+| `workspace/`  | Page/section composition, command header and panel controls.                     |
 
 Tests stay next to the corresponding owner. Moving Header or navigation must
 not move feature search data, route toolbar registrations or scroll ownership
@@ -269,10 +269,34 @@ Owns CI/release checks, audits and import tooling.
   hydrates: the pages sit behind a Suspense boundary, and React then hydrates
   everything behind it in one blocking task. Apply the first browser-only value in
   a transition (`src/hooks/useClientValue.ts`).
+- An agent that runs on every page does not read stored lists, such as saved articles or
+  scripts, while the page starts: that takes a slow phone a noticeable moment. If its work
+  begins with reading, load its code with `startLate` (`src/lib/start-late.ts`).
 - A page that shows a long learner text provides a glyph budget
-  (`src/features/reader/components/glyph-budget.ts`). The first screen arrives
-  complete; later texts stay plain, at the same anchors and size, until the learner
+  (`src/features/reader/components/glyph-budget.tsx`). The first screen arrives
+  complete; later texts stay plain, at the same anchors and font size, until the learner
   comes near them.
+- Content that can also open in the browser, such as a lesson tab, is wrapped in the
+  `LongView` of the same file. The server's HTML still holds every block. In the browser
+  only the blocks on screen are complete at the first paint; a `DeferredBlock` shows a light
+  stand-in with the same text and anchors until the learner comes near it.
+- Content that waits has an estimated height: text gets taller with its Pinyin. Move to an
+  element with `scrollAppContentToElement`, which jumps over such content, completes what it
+  brings on screen and then puts the element in its place.
+
+### Lesson pages
+
+- Every textbook lesson has an address of its own, such as `/hsk/doc-hieu/4`, and its page is
+  built with the deployment, so the CDN answers without running a function.
+  `src/lib/textbook-address.ts` owns these addresses and turns older `?lesson=4` links into
+  them; `resolveTextbookPage` finds the lesson, or answers not found.
+- The open tab is part of the query, because the browser switches tabs by itself. A page that
+  is loaded with a tab is rewritten to `/hsk/doc-hieu/4/vocab` (`next.config.ts`). That page is
+  rendered when it is first asked for after a deployment, and kept.
+- What a prerendered page shows for the query is read with `src/hooks/useAddressQuery.ts`.
+  `useSearchParams` would leave everything up to the nearest Suspense boundary out of the page.
+- `<Link>` fetches a prerendered page completely as soon as it is visible. Turn that off with
+  `prefetch={false}` for lists of lessons.
 
 ### Content the browser keeps
 
@@ -295,6 +319,10 @@ Owns CI/release checks, audits and import tooling.
   page only stands in when it cannot be reached or stays silent for three seconds.
 - Name a page to `savePageForOffline` only if the server renders it without learner
   data; `studyResumeHref` lists those pages. The sign-in page removes saved pages.
+- The installed app starts at the home page and continues with the lesson that was open last.
+  `STUDY_START_SCRIPT` (`src/components/layout/shell/study-start.ts`) goes there before the
+  home page is drawn. On a home page from the saved copies, which the service worker marks with
+  `data-saved-page`, `StudyResumeAgent` first looks whether the lesson can be opened.
 - Without a network every link loads a whole page. What happens once per start of the
   installed app is remembered in `sessionStorage`, not in a ref or a module.
 - An expired session that cannot be renewed yet is still the learner's, although

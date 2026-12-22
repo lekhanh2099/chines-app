@@ -130,14 +130,13 @@ it.runIf(process.env.NOTES_BROWSER_TEST === "1").each([true, false])(
       await route.fulfill({
        json: id
         ? note?.user_id === owner
-         ? note
+         ? { ...note, lesson_note_links: [] }
          : null
-        : [...notes.values()].filter((item) => item.user_id === owner),
+        : [...notes.values()]
+           .filter((item) => item.user_id === owner)
+           .map((item) => ({ ...item, lesson_note_links: [] })),
       });
-     } else if (
-      requestUrl.pathname.endsWith("/lesson_note_links") ||
-      requestUrl.pathname.endsWith("/note_folders")
-     ) {
+     } else if (requestUrl.pathname.endsWith("/note_folders")) {
       await route.fulfill({ json: [] });
      } else {
       unexpected.push(requestUrl.pathname);

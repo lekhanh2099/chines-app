@@ -141,7 +141,9 @@ async function savePages({ build, pages, files }) {
   const headers = new Headers(response.headers);
   headers.set(BUILD_HEADER, build);
   headers.set(FILES_HEADER, [...needed].join(" "));
-  await kept.put(address, new Response(html, { headers }));
+  // Tells the page that it did not come from the server (src/components/layout/shell/study-start.ts).
+  const page = html.replace("<html", "<html data-saved-page");
+  await kept.put(address, new Response(page, { headers }));
  }
  await dropOldest(PAGES, MAX_PAGES, addresses);
  await dropUnusedFiles();

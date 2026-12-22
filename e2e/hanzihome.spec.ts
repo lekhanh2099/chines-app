@@ -101,7 +101,7 @@ test("keeps the learner while an expired session cannot be renewed", async ({ pa
  await login(page, accountA);
  await page.clock.setFixedTime(Date.now() + 2 * 60 * 60 * 1_000);
  await page.route("**/auth/v1/token?*", (route) => route.abort());
- await page.goto("/vi/hsk/han-thuong-mai?lesson=1");
+ await page.goto("/vi/hsk/han-thuong-mai/1");
  await page.getByRole("button", { name: "Mở hồ sơ" }).click();
  await expect(page.getByText(accountA.email, { exact: true })).toBeVisible({ timeout: 15_000 });
 });
@@ -144,6 +144,32 @@ test("searches static textbooks through the authenticated global search", async 
  expect(search.counts.all).toBeGreaterThanOrEqual(search.results.length);
 });
 
+test("opens the lesson text again at the passage the learner was reading", async ({ page }) => {
+ await login(page, accountA);
+ await page.goto("/vi/hsk/doc-hieu/1?tab=text");
+ const passages = page.getByRole("tabpanel").locator("[data-reader-segment]");
+ const reading = passages.and(page.locator('[data-active="true"]'));
+ await passages.nth(20).evaluate((passage) => passage.scrollIntoView({ block: "start" }));
+ await expect(passages.first()).toHaveAttribute("data-active", "false");
+ const passage = await reading.getAttribute("data-reader-segment");
+
+ await page.getByRole("tab", { name: "Từ vựng", exact: true }).click();
+ await expect(reading).toHaveCount(0);
+ await page.getByRole("tab", { name: "Bài khóa", exact: true }).click();
+ await expect(reading).toHaveAttribute("data-reader-segment", passage ?? "");
+ const distanceFromMiddle = () =>
+  reading.evaluate((element) => {
+   let box = element.parentElement;
+   while (box && box.scrollHeight <= box.clientHeight) box = box.parentElement;
+   const middle = (item: Element) => {
+    const { top, bottom } = item.getBoundingClientRect();
+    return (top + bottom) / 2;
+   };
+   return box ? Math.abs(middle(element) - middle(box)) : Number.POSITIVE_INFINITY;
+  });
+ await expect.poll(distanceFromMiddle).toBeLessThan(2);
+});
+
 test.describe("study pages with the service worker", () => {
  test.use({ serviceWorkers: "allow" });
 
@@ -174,7 +200,7 @@ test.describe("study pages with the service worker", () => {
    { path: "doc-hieu", key: "doc-hieu" },
    { path: "khau-ngu-tc1", key: "khau-ngu" },
   ]) {
-   const pageResponse = await page.goto(`/vi/hsk/${book.path}?lesson=1&tab=text`);
+   const pageResponse = await page.goto(`/vi/hsk/${book.path}/1?tab=text`);
    expect(pageResponse?.status()).toBe(200);
    await expect(page.getByRole("tab", { selected: true }).first()).toBeVisible();
    const lessonResponse = await page.request.get(`/api/hanzihome/textbooks/${book.key}/lessons/1`);
@@ -187,7 +213,7 @@ test.describe("study pages with the service worker", () => {
   page,
  }) => {
   test.setTimeout(90_000);
-  const lesson = "/vi/hsk/han-thuong-mai?lesson=1";
+  const lesson = "/vi/hsk/han-thuong-mai/1";
   const savedPages = () =>
    page.evaluate(async () => {
     const pages = await (await caches.open("hanzihome-static-pages")).keys();
@@ -200,14 +226,14 @@ test.describe("study pages with the service worker", () => {
    .toEqual(expect.arrayContaining([lesson, "/vi"]));
 
   await context.setOffline(true);
-  await page.goto(`${lesson}&tab=text`);
+  await page.goto(`${lesson}?tab=text`);
   const tabs = page.getByRole("tab");
   await expect(tabs.filter({ hasText: "Bài khóa" })).toHaveAttribute("aria-selected", "true");
   await tabs.filter({ hasText: "Từ vựng" }).click();
   await expect(tabs.filter({ hasText: "Từ vựng" })).toHaveAttribute("aria-selected", "true");
   await page.goto("/vi");
   await expect(page).toHaveTitle("Trang học");
-  await expect(page.goto("/vi/hsk/han-thuong-mai?lesson=2")).rejects.toThrow("net::ERR_");
+  await expect(page.goto("/vi/hsk/han-thuong-mai/2")).rejects.toThrow("net::ERR_");
 
   await context.setOffline(false);
   await page.goto("/vi/settings?section=app");

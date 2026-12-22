@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const script = readFileSync(new URL("../../../../public/sw.js", import.meta.url), "utf8");
 const origin = "https://study.example";
-const lesson = "/vi/hsk/han-thuong-mai?lesson=3";
+const lesson = "/vi/hsk/han-thuong-mai/3";
 const [pagesCache, filesCache, audioCache] = [
  "hanzihome-static-pages",
  "hanzihome-static-files",
@@ -196,7 +196,7 @@ describe("installing the worker", () => {
   for (const event of [
    worker.request("/api/learning-state"),
    worker.request("/api/hanzihome/practice/attempts?surface=exercise"),
-   worker.request("/vi/hsk/han-thuong-mai?_rsc=abc"),
+   worker.request("/vi/hsk/han-thuong-mai/3?_rsc=abc"),
    worker.request("/audio/lesson.mp3", { method: "POST" }),
    worker.request("https://storage.example/_next/static/a.js"),
   ]) {
@@ -230,12 +230,12 @@ describe("opening a page", () => {
  it("opens the saved lesson on any tab when the server cannot be reached", async () => {
   const site = server();
   const worker = startWorker(site);
-  await worker.savePages({ pages: [`${lesson}&tab=vocabulary`] });
+  await worker.savePages({ pages: [`${lesson}?tab=vocab`] });
   site.online = false;
 
   expect(await (await worker.open(lesson))?.text()).toBe("current");
-  expect(await (await worker.open(`${lesson}&tab=text#line-4`))?.text()).toBe("current");
-  await expect(worker.open("/vi/hsk/han-thuong-mai?lesson=4")).rejects.toThrow("Failed to fetch");
+  expect(await (await worker.open(`${lesson}?tab=text#line-4`))?.text()).toBe("current");
+  await expect(worker.open("/vi/hsk/han-thuong-mai/4")).rejects.toThrow("Failed to fetch");
  });
 
  it("leads the bare address to the home page when the server cannot be reached", async () => {
@@ -315,12 +315,23 @@ describe("saving pages", () => {
   for (const path of Object.keys(files)) expect((await worker.load(path))?.ok).toBe(true);
  });
 
+ it("marks the saved copy, which says nothing about the connection", async () => {
+  const site = new Server({ [lesson]: () => page('<html lang="vi">lesson</html>') });
+  const worker = startWorker(site);
+  await worker.savePages();
+  expect(await (await worker.open(lesson))?.text()).toBe('<html lang="vi">lesson</html>');
+
+  site.online = false;
+  const saved = '<html data-saved-page lang="vi">lesson</html>';
+  expect(await (await worker.open(lesson))?.text()).toBe(saved);
+ });
+
  it("asks for a page once per deployment, but keeps files that were loaded since", async () => {
   const site = new Server({ ...files, [lesson]: () => page("lesson") });
   const worker = startWorker(site);
   await worker.savePages();
   await worker.savePages({
-   pages: [`${lesson}&tab=text`],
+   pages: [`${lesson}?tab=text`],
    files: ["/_next/static/chunks/main-1.js"],
   });
   await worker.savePages({ build: "two" });
@@ -354,7 +365,7 @@ describe("saving pages", () => {
 
  it("drops the oldest pages but the home page, and old files that no saved page needs", async () => {
   const home = "/vi";
-  const pages = Array.from({ length: 41 }, (_, index) => `/vi/hsk/doc-hieu?lesson=${index}`);
+  const pages = Array.from({ length: 41 }, (_, index) => `/vi/hsk/doc-hieu/${index}`);
   const old = Array.from({ length: 810 }, (_, index) => `/_next/static/chunks/old-${index}.js`);
   const site = new Server({
    "/_next/static/chunks/shared.js": () => versionedFile("shared"),

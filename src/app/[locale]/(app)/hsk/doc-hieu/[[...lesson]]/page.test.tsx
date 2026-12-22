@@ -11,11 +11,14 @@ import {
  getTextbookLesson,
 } from "@/features/hanzihome/static-json/business-chinese-static-content";
 
-import ReadingComprehensionPage from "./page";
+import ReadingComprehensionPage, { generateStaticParams } from "./page";
+
+const openPage = (...lesson: string[]) =>
+ ReadingComprehensionPage({ params: Promise.resolve({ locale: "vi", lesson }) });
 
 describe("ReadingComprehensionPage", () => {
- it("defaults to Đọc hiểu, Bài 1 with the selected lesson detail", async () => {
-  const result = await ReadingComprehensionPage({ searchParams: Promise.resolve({}) });
+ it("opens Đọc hiểu, Bài 1 at the address of the book", async () => {
+  const result = await openPage();
   const lesson = getTextbookLesson("doc-hieu", 1);
 
   expect(lesson?.sections.length).toBeGreaterThan(0);
@@ -26,41 +29,23 @@ describe("ReadingComprehensionPage", () => {
   });
  });
 
- it("selects the final lesson without switching to another curriculum", async () => {
-  const result = await ReadingComprehensionPage({
-   searchParams: Promise.resolve({ book: "tm3", lesson: "18" }),
-  });
+ it("builds a page for the book and for each of its 18 lessons", async () => {
+  expect(generateStaticParams()).toEqual([
+   { lesson: [] },
+   ...Array.from({ length: 18 }, (_, index) => ({ lesson: [String(index + 1)] })),
+  ]);
   const lesson = getTextbookLesson("doc-hieu", 18);
 
   expect(lesson?.sections.length).toBeGreaterThan(0);
-  expect(result).toHaveProperty("props.lesson", lesson);
-  expect(result).toMatchObject({
-   key: lesson?.id,
-   props: { lesson: { bookKey: "doc-hieu", number: 18 } },
-  });
+  expect(await openPage("18")).toHaveProperty("props.lesson", lesson);
  });
 
- it.each(["bad", "1x", "0", "-1", "19", "1.5", "", "Infinity"])(
-  "falls back to Bài 1 for invalid lesson query %s",
-  async (lesson) => {
-   const result = await ReadingComprehensionPage({ searchParams: Promise.resolve({ lesson }) });
-
-   expect(result).toHaveProperty("props.lesson", getTextbookLesson("doc-hieu", 1));
-  },
- );
-
- it("falls back to Bài 1 for repeated lesson query values", async () => {
-  const result = await ReadingComprehensionPage({
-   searchParams: Promise.resolve({ lesson: ["2", "18"] }),
-  });
-
-  expect(result).toHaveProperty("props.lesson", getTextbookLesson("doc-hieu", 1));
+ it("has no page for a lesson that is not in the book", async () => {
+  await expect(openPage("19")).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
  });
 
  it("passes the scoped textbook book as summary without unrelated lesson detail", async () => {
-  const result = await ReadingComprehensionPage({
-   searchParams: Promise.resolve({ lesson: "2" }),
-  });
+  const result = await openPage("2");
   const catalog = getTextbookCatalogForBookKeys(["doc-hieu"]);
 
   expect(result).toHaveProperty("props.books", catalog);

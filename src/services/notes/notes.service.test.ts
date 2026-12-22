@@ -47,64 +47,78 @@ function listNote(index: number): Omit<NoteListItem, "links"> {
   revision: 0,
  };
 }
+/** The row the database answers with: the note and the lesson links embedded in it. */
+function linkedNoteRow(index: number) {
+ return {
+  ...listNote(index),
+  lesson_note_links: [
+   {
+    note_id: `note-${String(index).padStart(4, "0")}`,
+    target_type: "hanzihome_lesson",
+    target_key: `lesson-${index}`,
+    relation_type: "main",
+    updated_at: "2026-10-05T00:00:00Z",
+   },
+  ],
+ };
+}
 describe("Notes complete collection reads", () => {
- it("loads 1001 notes across the configured row cap and bounds each link-ID batch", async () => {
-  const notes = Array.from({ length: 1001 }, (_, index) => listNote(index));
+ it("loads 1001 notes with their own lesson links in one request per page", async () => {
+  const notes = Array.from({ length: 1001 }, (_, index) => linkedNoteRow(index));
   fetchRequest.mockImplementation(async (input) => {
    const url = requestUrl(input);
-   if (url.pathname.endsWith("/notes")) {
-    const from = Number(url.searchParams.get("offset") ?? 0);
-    const limit = Number(url.searchParams.get("limit"));
-    expect(limit).toBe(1000);
-    expect(url.searchParams.get("order")).toBe("updated_at.desc,id.asc");
-    return Response.json(notes.slice(from, from + limit));
-   }
-   const ids = url.searchParams.get("note_id")?.slice(4, -1).split(",") ?? [];
-   expect(ids.length).toBeLessThanOrEqual(200);
-   expect(url.searchParams.get("limit")).toBe("1000");
-   return Response.json([]);
+   expect(url.pathname).toBe("/rest/v1/notes");
+   const from = Number(url.searchParams.get("offset") ?? 0);
+   const limit = Number(url.searchParams.get("limit"));
+   expect(limit).toBe(1000);
+   expect(url.searchParams.get("order")).toBe("updated_at.desc,id.asc");
+   expect(url.searchParams.get("user_id")).toBe("eq.user-1");
+   expect(url.searchParams.get("lesson_note_links.user_id")).toBe("eq.user-1");
+   expect(url.searchParams.get("lesson_note_links.order")).toBe("id.asc");
+   return Response.json(notes.slice(from, from + limit));
   });
   const result = await getUserNotes(client, "user-1");
   expect(result).toHaveLength(1001);
-  expect(result.at(-1)?.id).toBe("note-1000");
-  expect(
-   fetchRequest.mock.calls.filter(([input]) => requestUrl(input).pathname.endsWith("/notes")),
-  ).toHaveLength(2);
-  expect(
-   fetchRequest.mock.calls.filter(([input]) =>
-    requestUrl(input).pathname.endsWith("/lesson_note_links"),
-   ),
-  ).toHaveLength(6);
+  expect(result.at(-1)).toEqual({
+   ...listNote(1000),
+   links: [
+    {
+     noteId: "note-1000",
+     targetType: "hanzihome_lesson",
+     targetKey: "lesson-1000",
+     relationType: "main",
+     updatedAt: "2026-10-05T00:00:00Z",
+    },
+   ],
+  });
+  expect(fetchRequest).toHaveBeenCalledTimes(2);
  });
  it("preserves the category filter on every page", async () => {
   fetchRequest.mockImplementation(async (input) => {
    const url = requestUrl(input);
-   if (!url.pathname.endsWith("/notes")) return Response.json([]);
    expect(url.searchParams.get("category")).toBe("eq.general");
    const from = Number(url.searchParams.get("offset") ?? 0);
    return Response.json(
-    from === 0 ? Array.from({ length: 1000 }, (_, index) => listNote(index)) : [listNote(1000)],
+    from === 0
+     ? Array.from({ length: 1000 }, (_, index) => linkedNoteRow(index))
+     : [linkedNoteRow(1000)],
    );
   });
   await expect(getNotesByCategory(client, "user-1", "general")).resolves.toHaveLength(1001);
  });
- it("rejects a failed later page and a failed link read instead of returning partial data", async () => {
+ it("rejects a failed later page and rows without links instead of returning partial data", async () => {
   fetchRequest.mockImplementation(async (input) => {
    const url = requestUrl(input);
    if (url.searchParams.get("offset") === "0")
-    return Response.json(Array.from({ length: 1000 }, (_, index) => listNote(index)));
+    return Response.json(Array.from({ length: 1000 }, (_, index) => linkedNoteRow(index)));
    return Response.json(
     { code: "42501", message: "Denied", details: "", hint: "" },
     { status: 403 },
    );
   });
   await expect(getUserNotes(client, "user-1")).rejects.toMatchObject({ code: "42501" });
-  fetchRequest.mockImplementation(async (input) =>
-   requestUrl(input).pathname.endsWith("/notes")
-    ? Response.json([listNote(0)])
-    : Response.json({ code: "42501", message: "Denied", details: "", hint: "" }, { status: 403 }),
-  );
-  await expect(getUserNotes(client, "user-1")).rejects.toMatchObject({ code: "42501" });
+  fetchRequest.mockImplementation(async () => Response.json([listNote(0)]));
+  await expect(getUserNotes(client, "user-1")).rejects.toThrow("lesson_note_links");
  });
  it("loads all folders beyond the configured cap with deterministic ties", async () => {
   fetchRequest.mockImplementation(async (input) => {
@@ -209,11 +223,9 @@ describe("Notes service acknowledgements", () => {
      { code: "40001", message: "NOTE_REVISION_CONFLICT", details: "", hint: "" },
      { status: 409 },
     );
-   if (url.pathname.endsWith("/notes")) {
-    expect(url.searchParams.get("user_id")).toBe("eq.user-1");
-    return Response.json(row);
-   }
-   return Response.json([]);
+   expect(url.pathname).toBe("/rest/v1/notes");
+   expect(url.searchParams.get("user_id")).toBe("eq.user-1");
+   return Response.json({ ...row, lesson_note_links: [] });
   });
   const failure = updateNoteTitle(client, "note-1", "local title", 0, "user-1");
   await expect(failure).rejects.toBeInstanceOf(NoteConflictError);

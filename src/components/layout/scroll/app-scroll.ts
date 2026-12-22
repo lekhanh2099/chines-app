@@ -1,3 +1,5 @@
+import { hasWaitingContent, showContentOnScreen } from "./useNearViewport";
+
 type AppScrollBlock = "start" | "center" | "end" | "nearest";
 
 type ScrollRect = {
@@ -87,56 +89,74 @@ function renderSkippedSection(target: HTMLElement): void {
  );
 }
 
-/**
- * A smooth scroll across skipped sections lays out each of them on the way and ends thousands of
- * pixels beside its target, so on such a page long distances are jumped.
- */
-function resolveScrollBehavior(
- container: HTMLElement,
- top: number,
- requested: ScrollBehavior,
-): ScrollBehavior {
- const isFar = Math.abs(top - container.scrollTop) > container.clientHeight * RENDERED_AHEAD;
- return isFar && container.querySelector(skippedSectionSelector) !== null ? "instant" : requested;
-}
-
-export function scrollAppContentToElement(
- target: HTMLElement | null,
- options: { behavior?: ScrollBehavior; block?: AppScrollBlock; allowViewport?: boolean } = {},
-): void {
- if (target === null) return;
- const container = getScrollContainerForTarget(target);
- if (container === null && (!options.allowViewport || typeof window === "undefined")) return;
-
- renderSkippedSection(target);
+function measureScroll(target: HTMLElement, container: HTMLElement | null, block: AppScrollBlock) {
  const containerRect = container?.getBoundingClientRect() ?? {
   top: 0,
   bottom: window.innerHeight,
   height: window.innerHeight,
  };
  const targetRect = target.getBoundingClientRect();
+ const containerScrollTop = container?.scrollTop ?? window.scrollY;
  const top = resolveAppScrollTargetTop({
-  block: options.block ?? "nearest",
+  block,
   containerClientHeight: container?.clientHeight ?? window.innerHeight,
-  containerScrollTop: container?.scrollTop ?? window.scrollY,
-  containerRect: {
-   top: containerRect.top,
-   bottom: containerRect.bottom,
-   height: containerRect.height,
-  },
-  targetRect: {
-   top: targetRect.top,
-   bottom: targetRect.bottom,
-   height: targetRect.height,
-  },
+  containerScrollTop,
+  containerRect,
+  targetRect,
  });
+ return { top, distance: top - containerScrollTop, containerRect, targetRect };
+}
 
- const behavior = options.behavior ?? "smooth";
- if (container) {
+/**
+ * Whether content on the way to the target, or right above it, still has an estimated height. A
+ * smooth scroll would lay out or complete everything it passes and end beside its target, which
+ * moves meanwhile.
+ */
+function passesEstimatedHeights(
+ container: HTMLElement,
+ { distance, containerRect, targetRect }: ReturnType<typeof measureScroll>,
+): boolean {
+ const isFar = Math.abs(distance) > containerRect.height * RENDERED_AHEAD;
+ if (isFar && container.querySelector(skippedSectionSelector) !== null) return true;
+ // Content turns complete up to one container height ahead (`useNearViewport`).
+ return hasWaitingContent(
+  containerRect.top + Math.min(0, distance) - containerRect.height,
+  Math.max(containerRect.top, targetRect.top),
+ );
+}
+
+export function scrollAppContentToElement(
+ target: HTMLElement | null,
+ {
+  behavior = "smooth",
+  block = "nearest",
+  allowViewport = false,
+ }: { behavior?: ScrollBehavior; block?: AppScrollBlock; allowViewport?: boolean } = {},
+): void {
+ if (target === null) return;
+ const container = getScrollContainerForTarget(target);
+ if (container === null && (!allowViewport || typeof window === "undefined")) return;
+
+ renderSkippedSection(target);
+ const scroll = measureScroll(target, container, block);
+ if (container === null) {
+  document.scrollingElement?.scrollTo({ behavior, left: 0, top: scroll.top });
+  return;
+ }
+ if (!passesEstimatedHeights(container, scroll)) {
+  container.scrollTo({ behavior, left: 0, top: scroll.top });
+  return;
+ }
+ container.scrollTo({ behavior: "instant", left: 0, top: scroll.top });
+ // Still before the paint, but after a React effect that may have asked for this scroll: what is on
+ // screen now turns complete, and the target takes its place again.
+ queueMicrotask(() => {
+  showContentOnScreen();
+  if (!target.isConnected) return;
   container.scrollTo({
-   behavior: resolveScrollBehavior(container, top, behavior),
+   behavior: "instant",
    left: 0,
-   top,
+   top: measureScroll(target, container, block).top,
   });
- } else document.scrollingElement?.scrollTo({ behavior, left: 0, top });
+ });
 }

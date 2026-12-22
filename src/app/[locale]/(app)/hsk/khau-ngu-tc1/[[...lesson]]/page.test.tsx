@@ -10,11 +10,14 @@ import {
  getTextbookLesson,
 } from "@/features/hanzihome/static-json/business-chinese-static-content";
 
-import SpokenChinesePage from "./page";
+import SpokenChinesePage, { generateStaticParams } from "./page";
+
+const openPage = (...lesson: string[]) =>
+ SpokenChinesePage({ params: Promise.resolve({ locale: "vi", lesson }) });
 
 describe("SpokenChinesePage", () => {
- it("opens the first source lesson, Bài 1, by default", async () => {
-  const result = await SpokenChinesePage({ searchParams: Promise.resolve({}) });
+ it("opens the first source lesson, Bài 1, at the address of the book", async () => {
+  const result = await openPage();
   const books = getTextbookCatalogForBookKeys(["khau-ngu"]);
   expect(result).toHaveProperty("props.lesson", getTextbookLesson("khau-ngu", 1));
   expect(result).toHaveProperty("props.books", books);
@@ -34,27 +37,17 @@ describe("SpokenChinesePage", () => {
  });
 
  it.each(Array.from({ length: 24 }, (_, index) => index + 1))(
-  "opens source lesson or review %i without renumbering the twenty core lessons",
+  "builds and opens source lesson or review %i without renumbering the twenty core lessons",
   async (number) => {
-   const result = await SpokenChinesePage({
-    searchParams: Promise.resolve({ book: "tm3", lesson: String(number) }),
-   });
-   expect(result).toHaveProperty("props.lesson", getTextbookLesson("khau-ngu", number));
+   expect(generateStaticParams()).toContainEqual({ lesson: [String(number)] });
+   expect(await openPage(String(number))).toHaveProperty(
+    "props.lesson",
+    getTextbookLesson("khau-ngu", number),
+   );
   },
  );
 
- it.each(["0", "25", "-1", "bad", "3x", "3.5", "", "Infinity"])(
-  "returns to Bài 1 for missing or invalid source lesson %s",
-  async (lesson) => {
-   const result = await SpokenChinesePage({ searchParams: Promise.resolve({ lesson }) });
-   expect(result).toHaveProperty("props.lesson", getTextbookLesson("khau-ngu", 1));
-  },
- );
-
- it("rejects repeated lesson values", async () => {
-  const result = await SpokenChinesePage({
-   searchParams: Promise.resolve({ lesson: ["5", "9"] }),
-  });
-  expect(result).toHaveProperty("props.lesson", getTextbookLesson("khau-ngu", 1));
+ it("has no page for a lesson that is not in the source", async () => {
+  await expect(openPage("25")).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
  });
 });

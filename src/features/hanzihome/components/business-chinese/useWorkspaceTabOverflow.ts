@@ -1,6 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const wideDesktop = "(min-width: 80rem)";
+const medium = "(min-width: 46rem)";
+const tablet = "(min-width: 40rem)";
+const mobileWide = "(min-width: 23rem)";
+
+const matches = (query: string) => window.matchMedia(query).matches;
+
+function subscribeToWidth(onChange: () => void) {
+ const queries = [wideDesktop, medium, tablet, mobileWide].map((query) => window.matchMedia(query));
+ for (const query of queries) query.addEventListener("change", onChange);
+ return () => {
+  for (const query of queries) query.removeEventListener("change", onChange);
+ };
+}
+
+function capacityBesideToolbar() {
+ return matches(wideDesktop)
+  ? Number.MAX_SAFE_INTEGER
+  : matches(medium)
+    ? 5
+    : matches(tablet)
+      ? 3
+      : 1;
+}
+
+function capacityOfWholeRow() {
+ return matches(medium)
+  ? Number.MAX_SAFE_INTEGER
+  : matches(tablet)
+    ? 5
+    : matches(mobileWide)
+      ? 4
+      : 3;
+}
+
+const capacityBeforeHydration = () => 1;
 
 /**
  * How many lesson/article tabs fit comfortably on the tab row:
@@ -12,36 +49,11 @@ export function useWorkspaceTabCapacity({
 }: {
  hasInlineToolbar?: boolean;
 } = {}) {
- const [tabCapacity, setTabCapacity] = useState(1);
- useEffect(() => {
-  const wideDesktop = window.matchMedia("(min-width: 80rem)");
-  const medium = window.matchMedia("(min-width: 46rem)");
-  const tablet = window.matchMedia("(min-width: 40rem)");
-  const mobileWide = window.matchMedia("(min-width: 23rem)");
-  const update = () => {
-   if (hasInlineToolbar) {
-    setTabCapacity(
-     wideDesktop.matches ? Number.MAX_SAFE_INTEGER : medium.matches ? 5 : tablet.matches ? 3 : 1,
-    );
-    return;
-   }
-   setTabCapacity(
-    medium.matches ? Number.MAX_SAFE_INTEGER : tablet.matches ? 5 : mobileWide.matches ? 4 : 3,
-   );
-  };
-  update();
-  wideDesktop.addEventListener("change", update);
-  medium.addEventListener("change", update);
-  tablet.addEventListener("change", update);
-  mobileWide.addEventListener("change", update);
-  return () => {
-   wideDesktop.removeEventListener("change", update);
-   medium.removeEventListener("change", update);
-   tablet.removeEventListener("change", update);
-   mobileWide.removeEventListener("change", update);
-  };
- }, [hasInlineToolbar]);
- return tabCapacity;
+ return useSyncExternalStore(
+  subscribeToWidth,
+  hasInlineToolbar ? capacityBesideToolbar : capacityOfWholeRow,
+  capacityBeforeHydration,
+ );
 }
 
 /** Splits tabs into the visible row (always including the active tab) and the overflow menu. */

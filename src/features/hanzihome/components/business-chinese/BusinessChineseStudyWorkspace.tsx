@@ -31,11 +31,18 @@ import { useReadingFocusWorkspace } from "./useReadingFocusWorkspace";
 export function BusinessChineseStudyWorkspace({
  books: initialBooks,
  lesson: initialLesson,
+ tab = "",
 }: {
  books: TextbookBookSummary[];
  lesson: TextbookLesson;
+ /** The tab that the server already opened in this page. */
+ tab?: string;
 }) {
- const lessonView = useBusinessChineseLessonView({ books: initialBooks, lesson: initialLesson });
+ const lessonView = useBusinessChineseLessonView({
+  books: initialBooks,
+  lesson: initialLesson,
+  tab,
+ });
  // The learner picked another lesson: show the loading state at once; this
  // workspace is replaced when that lesson's page arrives.
  const pendingLessonId = usePendingTextbookLessonId();
@@ -54,6 +61,7 @@ export function BusinessChineseStudyWorkspace({
   activeView,
   initialReviewMode,
   setActiveView,
+  urlTab,
  } = lessonView;
  const hasWideToolbar = useBusinessChineseWideToolbar();
  const placeToolbarInLayout = activeView === "text" && !isListeningSkillBookKey(lesson.bookKey);
@@ -97,6 +105,7 @@ export function BusinessChineseStudyWorkspace({
      books={books}
      lesson={lesson}
      activeView={activeView}
+     urlTab={urlTab}
      initialReviewMode={initialReviewMode}
      onActiveViewChange={setActiveView}
      tabs={tabs}
@@ -113,6 +122,7 @@ export function BusinessChineseStudyWorkspace({
    books,
    lesson,
    activeView,
+   urlTab,
    initialReviewMode,
    setActiveView,
    tabs,

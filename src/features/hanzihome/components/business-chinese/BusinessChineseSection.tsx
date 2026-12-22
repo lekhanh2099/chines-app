@@ -20,12 +20,15 @@ import {
 } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import {
+ DeferredBlock,
  GlyphBudgetProvider,
  splitGlyphBudget,
  useGlyphBudget,
 } from "@/features/reader/components/glyph-budget";
 import { cn } from "@/lib/utils";
+import { BusinessChineseBlockStandIn } from "./BusinessChineseBlockStandIn";
 import { BusinessChineseExercise } from "./BusinessChineseExercise";
+import type { BusinessChineseTextProps } from "./BusinessChineseGlyphText";
 import { BusinessChineseTable } from "./BusinessChineseTable";
 import { BusinessChineseText, SpeakableBusinessChineseText } from "./BusinessChineseText";
 import { BusinessChineseTextBlock } from "./BusinessChineseTextBlock";
@@ -36,6 +39,29 @@ import {
  splitBusinessChineseGrammarExample,
  splitPipePhraseDrill,
 } from "./business-chinese-study-utils";
+
+type LessonSection = TextbookLesson["sections"][number];
+
+/** How the headings and paragraphs of a section are set. */
+function blockTypography(
+ category: LessonSection["category"],
+ { type }: LessonSection["blocks"][number],
+): Pick<BusinessChineseTextProps, "variant" | "weight" | "compactHanzi"> {
+ const compactHanzi = category !== "text" && category !== "vocab";
+ if (type === "subheading") {
+  return {
+   variant: category === "vocab" || category === "grammar" ? "sectionTitle" : "cardTitle",
+   weight: "black",
+   compactHanzi,
+  };
+ }
+ return {
+  variant:
+   category === "vocab" || category === "grammar" || category === "practice" ? "body" : "bodySmall",
+  weight: category === "grammar" ? "normal" : undefined,
+  compactHanzi,
+ };
+}
 
 export function BusinessChineseSection({
  section,
@@ -60,6 +86,10 @@ export function BusinessChineseSection({
  const { pairedAnswers, consumedAnswerBlockIds } = pairPracticeBlankAnswers(
   section.category === "practice" ? visibleBlocks : [],
  );
+ const isExercise = (block: LessonSection["blocks"][number]) =>
+  section.category === "practice" &&
+  block.type === "paragraph" &&
+  (block.text.includes("→") || pairedAnswers.has(block.id));
  const numberedPracticeItem = /^(?:[（(]\d+[）)]|[①-⑳]|\d+[.．、])/u;
  const blockGroups: TextbookLesson["sections"][number]["blocks"][] = [];
  for (const block of visibleBlocks) {
@@ -179,13 +209,7 @@ export function BusinessChineseSection({
           text={block.text}
           translation={block.translation ?? translations.get(block.id)}
           displayMode={sectionDisplayMode}
-          compactHanzi={section.category !== "text" && section.category !== "vocab"}
-          variant={
-           section.category === "vocab" || section.category === "grammar"
-            ? "sectionTitle"
-            : "cardTitle"
-          }
-          weight="black"
+          {...blockTypography(section.category, block)}
           grammar={section.category === "grammar"}
           practice={section.category === "practice"}
           speakable={section.category !== "practice" && !section.audio && !block.audioCue}
@@ -203,10 +227,7 @@ export function BusinessChineseSection({
          </div>
         );
        }
-       if (
-        section.category === "practice" &&
-        (block.text.includes("→") || pairedAnswers.has(block.id))
-       ) {
+       if (isExercise(block)) {
         return (
          <BusinessChineseExercise
           key={block.id}
@@ -251,9 +272,7 @@ export function BusinessChineseSection({
          text={block.text}
          translation={block.translation ?? translations.get(block.id)}
          displayMode={sectionDisplayMode}
-         compactHanzi={section.category !== "text" && section.category !== "vocab"}
-         variant={section.category === "vocab" || learnerContent ? "body" : "bodySmall"}
-         weight={section.category === "grammar" ? "normal" : undefined}
+         {...blockTypography(section.category, block)}
          grammar={section.category === "grammar"}
          practice={section.category === "practice"}
          speakable={!section.audio && !block.audioCue}
@@ -272,7 +291,31 @@ export function BusinessChineseSection({
           {t("content.examples")}
          </Typography>
         ) : null}
-        <GlyphBudgetProvider value={glyphBudgets[groupIndex] ?? 0}>{content}</GlyphBudgetProvider>
+        <GlyphBudgetProvider value={glyphBudgets[groupIndex] ?? 0}>
+         {first.image ? (
+          content
+         ) : (
+          <DeferredBlock
+           standIn={(observe) => (
+            <div ref={observe} className="grid min-w-0 gap-3">
+             {blocks.map((block) => (
+              <BusinessChineseBlockStandIn
+               key={block.id}
+               block={block}
+               exercise={isExercise(block)}
+               translation={block.translation ?? translations.get(block.id)}
+               displayMode={sectionDisplayMode}
+               learnerContent={learnerContent}
+               {...blockTypography(section.category, block)}
+              />
+             ))}
+            </div>
+           )}
+          >
+           {content}
+          </DeferredBlock>
+         )}
+        </GlyphBudgetProvider>
         {grammarExample && groupIndex < blockGroups.length - 1 ? <Separator /> : null}
        </div>
       );

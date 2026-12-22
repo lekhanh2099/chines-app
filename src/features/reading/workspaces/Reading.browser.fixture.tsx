@@ -227,6 +227,9 @@ export function useSearchParams() {
  );
  return new URLSearchParams(search);
 }
+export function getPathname({ href }: { href: string }) {
+ return href;
+}
 export function usePathname() {
  return window.location.pathname.startsWith("/hsk") || window.location.pathname === "/hanzihome"
   ? window.location.pathname
@@ -321,7 +324,7 @@ const harness = {
    listeners.forEach((listener) => listener());
   }
   const messages = await loadAppMessages(locale);
-  window.history.replaceState(null, "", `${buildTextbookHref(bookKey, lesson.number)}&tab=${view}`);
+  window.history.replaceState(null, "", buildTextbookHref(bookKey, lesson.number, view));
   const workspace = (
    <BusinessChineseStudyWorkspace
     key={`${lesson.id}:${locale}:${view}`}

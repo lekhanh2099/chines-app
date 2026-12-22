@@ -148,7 +148,9 @@ describe("Sidebar translations", () => {
   "/hsk/nhip-cau-han-ngu",
   "/hsk/doc-hieu",
   "/hsk/khau-ngu-tc1",
+  "/hsk/khau-ngu-tc1/4",
   "/textbooks/hanyu-q2-shang",
+  "/textbooks/hanyu-q2-shang/12",
  ])("activates the unified lessons entry for %s", async (pathname) => {
   currentPathname = pathname;
   const messages = await loadAppMessages("vi");
@@ -174,25 +176,28 @@ describe("Sidebar translations", () => {
   currentPathname = "/skills";
  });
 
- it.each(["/hsk/han-thuong-mai", "/hsk/nhip-cau-han-ngu", "/hsk/doc-hieu", "/hsk/khau-ngu-tc1"])(
-  "keeps the mobile lesson entry active for %s",
-  async (pathname) => {
-   currentPathname = pathname;
-   const messages = await loadAppMessages("vi");
-   const markup = renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-     <ThemeProvider>
-      <MobileBottomNavigation />
-     </ThemeProvider>
-    </NextIntlClientProvider>,
-   );
-   const activeLinks = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
+ it.each([
+  "/hsk/han-thuong-mai",
+  "/hsk/han-thuong-mai/4",
+  "/hsk/nhip-cau-han-ngu",
+  "/hsk/doc-hieu",
+  "/hsk/khau-ngu-tc1",
+ ])("keeps the mobile lesson entry active for %s", async (pathname) => {
+  currentPathname = pathname;
+  const messages = await loadAppMessages("vi");
+  const markup = renderToStaticMarkup(
+   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <ThemeProvider>
+     <MobileBottomNavigation />
+    </ThemeProvider>
+   </NextIntlClientProvider>,
+  );
+  const activeLinks = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
 
-   expect(activeLinks).toHaveLength(1);
-   expect(activeLinks[0]).toContain('href="/hanzihome"');
-   currentPathname = "/skills";
-  },
- );
+  expect(activeLinks).toHaveLength(1);
+  expect(activeLinks[0]).toContain('href="/hanzihome"');
+  currentPathname = "/skills";
+ });
 
  it.each(localeCases)("shows five labeled mobile destinations for $locale", async ({ locale }) => {
   currentPathname = "/";
@@ -267,6 +272,7 @@ describe("Sidebar translations", () => {
 
  it.each([
   "/skills",
+  "/skills/nghe-han-ngu-3/2",
   "/shadowing",
   "/speaking-drills",
   "/daily-reading",

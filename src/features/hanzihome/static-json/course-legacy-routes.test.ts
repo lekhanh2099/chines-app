@@ -11,18 +11,18 @@ describe("legacy course routes", () => {
     lesson: "3",
     module: "vocab",
    }),
-  ).toBe("/textbooks/hanyu-q2-shang?lesson=3&tab=vocab");
+  ).toBe("/textbooks/hanyu-q2-shang/3?tab=vocab");
  });
 
  it("finds the book of a course that contains the lesson number", () => {
   expect(legacyCourseLessonHref({ courseId: "hanyu-q2", lesson: "20" })).toBe(
-   "/textbooks/hanyu-q2-xia?lesson=20",
+   "/textbooks/hanyu-q2-xia/20",
   );
  });
 
  it("opens the first lesson when the lesson is unknown", () => {
   expect(legacyCourseLessonHref({ courseId: "hanyu-q3" })).toMatch(
-   /^\/textbooks\/hanyu-q3-shang\?lesson=\d+$/u,
+   /^\/textbooks\/hanyu-q3-shang\/\d+$/u,
   );
  });
 
@@ -33,7 +33,7 @@ describe("legacy course routes", () => {
     bookId: "boya-9e-advanced-2",
     lesson: "3",
    }),
-  ).toBe("/textbooks/boya-9e-advanced-2?lesson=3");
+  ).toBe("/textbooks/boya-9e-advanced-2/3");
  });
 
  it("leaves other courses alone", () => {

@@ -207,13 +207,14 @@ and iPad portrait, and verify the wide-desktop menu separately.
 - a word that occurs in more than one lesson, textbook or note shows the reuse marker; a word that occurs once does not;
 - the marker previews meanings on hover or tap and opens the word page on a mouse or keyboard press;
 - the lookup drawer shows the learner's lesson meanings ahead of the dictionary, and nothing when the word is not in the store;
-- a course word links to its lesson in the textbook reader (`/textbooks/[book]?lesson=N&tab=vocab`).
+- a course word links to its lesson in the textbook reader (`/textbooks/[book]/N?tab=vocab`).
 
 ### Pinyin selection
 
 - a drag that starts on ruby Pinyin selects only Pinyin and copies it as plain text (syllables separated by spaces, one line per block);
 - a drag that starts on Hanzi selects Hanzi without Pinyin, and lookup, annotation and Reader copy behave as before;
-- a press outside Pinyin leaves Pinyin selection; a Pinyin drag never opens the pronunciation inspector.
+- a press outside Pinyin leaves Pinyin selection; a Pinyin drag never opens the pronunciation inspector;
+- on a touch screen a long press on Pinyin selects Pinyin, and a scroll or tap that starts there changes nothing.
 
 ### Route changes
 

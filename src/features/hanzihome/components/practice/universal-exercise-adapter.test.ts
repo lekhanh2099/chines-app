@@ -7,7 +7,6 @@ import {
 import type { ContextualVocabDrillItem } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
 import {
  type TextbookLesson,
- getBusinessChineseLesson,
  getTextbookLesson,
 } from "@/features/hanzihome/static-json/business-chinese-static-content";
 
@@ -247,7 +246,7 @@ describe("universal-exercise-adapter", () => {
   });
 
   it("extracts practice items from real textbook lessons", () => {
-   const tm3 = getBusinessChineseLesson("tm3", 1);
+   const tm3 = getTextbookLesson("tm3", 1);
    const tm3Blocks: TextbookLesson["sections"][number]["blocks"][number][] = [];
    if (tm3) {
     tm3.sections.forEach((s) => {

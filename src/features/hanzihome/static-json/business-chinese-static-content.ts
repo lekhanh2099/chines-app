@@ -9,7 +9,6 @@ import {
  businessChineseBookSchema,
  textbookBookSchema,
  textbookLessonSchema,
- type BusinessChineseLesson,
  type TextbookBook,
  type TextbookLesson,
 } from "./textbook-catalog";
@@ -107,14 +106,6 @@ function getBookByKey(key: TextbookLesson["bookKey"]): TextbookBook | null {
   default:
    return null;
  }
-}
-
-export function getBusinessChineseLesson(
- bookKey: BusinessChineseLesson["bookKey"],
- lessonNumber: number,
-): BusinessChineseLesson | null {
- const book = getBusinessChineseCorpus().books.find((item) => item.key === bookKey);
- return book?.lessons.find((lesson) => lesson.number === lessonNumber) ?? null;
 }
 
 /**

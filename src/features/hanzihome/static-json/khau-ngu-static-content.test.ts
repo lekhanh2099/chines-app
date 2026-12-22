@@ -374,7 +374,7 @@ describe("Khẩu ngữ static content", () => {
     .flatMap((section) => section.blocks);
    expect(document.id).toBe(`${lesson.id}:text`);
    expect(document.source.sourceId).toBe(lesson.id);
-   expect(document.source.href).toBe(`/hsk/khau-ngu-tc1?lesson=${lesson.number}`);
+   expect(document.source.href).toBe(`/hsk/khau-ngu-tc1/${lesson.number}`);
    expect(buildTextbookHref(lesson.bookKey, lesson.number)).toBe(document.source.href);
    expect(document.segments.map((segment) => segment.id)).toEqual(
     textBlocks.map((block) => block.id),

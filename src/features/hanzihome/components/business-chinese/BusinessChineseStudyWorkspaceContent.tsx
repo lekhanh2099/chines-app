@@ -3,19 +3,18 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
 import { useSelector } from "@tanstack/react-store";
 import { useTranslations } from "next-intl";
 import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll";
+import { showContentOnScreen } from "@/components/layout/scroll/useNearViewport";
 import { type SegmentedControlItem } from "@/components/ui/forms/segmented-control";
-import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import {
  isListeningSkillBookKey,
  type TextbookBookSummary,
  type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
-import { GlyphBudgetProvider } from "@/features/reader/components/glyph-budget";
+import { LongView } from "@/features/reader/components/glyph-budget";
 import { ReaderServicesContext, useReaderDisplay } from "@/features/reader/runtime/reader-context";
 import { cn } from "@/lib/utils";
 import { readingFocusStore } from "@/stores/shell/reading-focus-store";
@@ -28,10 +27,10 @@ import { type BusinessChineseReviewMode } from "./BusinessChineseReviewView";
 import { useBusinessChineseVocabSearch } from "./BusinessChineseVocabView";
 import { BusinessChineseDesktopTabActions } from "./BusinessChineseWorkspaceToolbar";
 import { hasTextRecording } from "./BusinessChineseTextListeningBar";
-import { BusinessChineseWorkspaceNavMenu } from "./BusinessChineseWorkspaceNavMenu";
+import { BusinessChineseWorkspaceTabs } from "./BusinessChineseWorkspaceTabs";
 import { BusinessChineseWorkspaceViews } from "./BusinessChineseWorkspaceViews";
 import { LessonExerciseResultsProvider } from "./LessonExerciseResults";
-import { splitWorkspaceTabs, useWorkspaceTabCapacity } from "./useWorkspaceTabOverflow";
+import { useWorkspaceTabCapacity } from "./useWorkspaceTabOverflow";
 import { SectionSidePanel, TabSectionMenu } from "./BusinessChineseSectionNavigation";
 import { businessChineseVisibleSections } from "./business-chinese-study-utils";
 
@@ -67,6 +66,7 @@ export function BusinessChineseStudyWorkspaceContent({
  books,
  lesson,
  activeView,
+ urlTab,
  initialReviewMode = "flashcard",
  onActiveViewChange,
  tabs,
@@ -79,6 +79,8 @@ export function BusinessChineseStudyWorkspaceContent({
  books: TextbookBookSummary[];
  lesson: TextbookLesson;
  activeView: string;
+ /** The tab in the address, which follows `activeView` once a switch has landed. */
+ urlTab: string;
  initialReviewMode?: BusinessChineseReviewMode;
  onActiveViewChange: (value: string) => void;
  tabs: SegmentedControlItem<string>[];
@@ -154,6 +156,7 @@ export function BusinessChineseStudyWorkspaceContent({
     block: "start",
     allowViewport: true,
    });
+   showContentOnScreen();
   },
   [revealSection],
  );
@@ -162,7 +165,6 @@ export function BusinessChineseStudyWorkspaceContent({
  // the navigation has landed and the section is in the DOM. The workspace
  // remounts when the URL changes, so the target is handed over at module level.
  const [pendingSection, setPendingSection] = useState(() => sectionAfterTabSwitch);
- const urlTab = useSearchParams().get("tab");
  const pendingSectionId = pendingSection.tab === urlTab ? pendingSection.sectionId : "";
  useEffect(() => {
   if (!pendingSectionId) return;
@@ -205,11 +207,6 @@ export function BusinessChineseStudyWorkspaceContent({
  const tabCapacity = useWorkspaceTabCapacity({
   hasInlineToolbar: isStandaloneTextReaderView && !hasListeningDock,
  });
- const { visibleTabs, overflowTabs } = splitWorkspaceTabs(
-  tabs,
-  activeView,
-  showCompactGrammarToolbar && !hasWideToolbar ? 1 : tabCapacity,
- );
 
  const sectionReaders = useBusinessChineseSectionReaderServices({
   textReaderDocument,
@@ -235,17 +232,11 @@ export function BusinessChineseStudyWorkspaceContent({
      <div className="hanzihome-static-page hanzihome-workspace-page min-w-0">
       <div className="hanzihome-workspace-shell flex w-full max-w-full flex-col gap-2">
        <BusinessChineseLessonHeading books={books} lesson={lesson} />
-       <Tabs
-        value={activeView}
-        items={visibleTabs}
-        onValueChange={onActiveViewChange}
-        overflow={
-         <BusinessChineseWorkspaceNavMenu
-          tabs={overflowTabs}
-          activeView={activeView}
-          onActiveViewChange={onActiveViewChange}
-         />
-        }
+       <BusinessChineseWorkspaceTabs
+        tabs={tabs}
+        capacity={showCompactGrammarToolbar && !hasWideToolbar ? 1 : tabCapacity}
+        activeView={activeView}
+        onActiveViewChange={onActiveViewChange}
         actions={
          <BusinessChineseDesktopTabActions
           readerToolbar={hasListeningDock ? null : readerToolbar}
@@ -263,66 +254,62 @@ export function BusinessChineseStudyWorkspaceContent({
         itemMenu={tabSectionMenu}
         aria-label={t("tabsLabel")}
         className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-2 overflow-hidden"
+        panelClassName={cn(
+         "min-h-0 overflow-hidden",
+         hasListeningDock && "relative",
+         showWideGrammarNavigation &&
+          "grid grid-cols-[auto_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4",
+         showDesktopSectionNavigation &&
+          "2xl:grid 2xl:grid-cols-[auto_minmax(0,1fr)] 2xl:grid-rows-[minmax(0,1fr)] 2xl:gap-4",
+        )}
        >
-        <TabsContent
-         value={activeView}
+        {showWideGrammarNavigation || showDesktopSectionNavigation ? (
+         <SectionSidePanel
+          sections={visibleSections}
+          isGrammar={showGrammarNavigation}
+          pipAction={showGrammarNavigation ? grammarPipAction : undefined}
+          className={showGrammarNavigation ? "flex" : "hidden 2xl:flex"}
+          onSelect={selectSection}
+         />
+        ) : null}
+        {/* The floating player is positioned against the panel, outside the text's scroll space. */}
+        <div
          className={cn(
-          "min-h-0 overflow-hidden",
-          hasListeningDock && "relative",
-          showWideGrammarNavigation &&
-           "grid grid-cols-[auto_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4",
-          showDesktopSectionNavigation &&
-           "2xl:grid 2xl:grid-cols-[auto_minmax(0,1fr)] 2xl:grid-rows-[minmax(0,1fr)] 2xl:gap-4",
+          "h-full min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain pr-1 scrollbar-soft",
+          hasListeningDock ? "pb-24 scroll-pb-24" : "relative",
          )}
         >
-         {showWideGrammarNavigation || showDesktopSectionNavigation ? (
-          <SectionSidePanel
-           sections={visibleSections}
-           isGrammar={showGrammarNavigation}
-           pipAction={showGrammarNavigation ? grammarPipAction : undefined}
-           className={showGrammarNavigation ? "flex" : "hidden 2xl:flex"}
-           onSelect={selectSection}
+         <LongView budget={LESSON_GLYPH_BUDGET}>
+          <BusinessChineseWorkspaceViews
+           lesson={lesson}
+           activeView={activeView}
+           onActiveViewChange={onActiveViewChange}
+           displayMode={displayMode}
+           effectiveDisplayMode={effectiveDisplayMode}
+           readerContent={readerContent}
+           readerToolbar={readerToolbar}
+           bookKey={bookKey}
+           annotationError={annotationError}
+           annotationsError={annotationsError}
+           lessonSections={lessonSections}
+           practice={practice}
+           vocabSearch={vocabSearch}
+           sectionReaders={sectionReaders}
+           textReaderDocument={textReaderDocument}
+           pip={pip}
+           reviewMode={reviewMode}
+           onReviewModeChange={setSelectedReviewMode}
+           onSelectSection={selectSection}
+           revealedSectionIds={revealedSectionIds}
+           onRevealSection={revealSection}
+           showGrammarNavigation={showGrammarNavigation}
+           focusMode={focusMode}
+           isInteractivePracticeOpen={isInteractivePracticeOpen}
+           onInteractivePracticeOpenChange={setIsInteractivePracticeOpen}
           />
-         ) : null}
-         {/* The floating player is positioned against the panel, outside the text's scroll space. */}
-         <div
-          className={cn(
-           "h-full min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain pr-1 scrollbar-soft",
-           hasListeningDock ? "pb-24 scroll-pb-24" : "relative",
-          )}
-         >
-          <GlyphBudgetProvider value={LESSON_GLYPH_BUDGET}>
-           <BusinessChineseWorkspaceViews
-            lesson={lesson}
-            activeView={activeView}
-            onActiveViewChange={onActiveViewChange}
-            displayMode={displayMode}
-            effectiveDisplayMode={effectiveDisplayMode}
-            readerContent={readerContent}
-            readerToolbar={readerToolbar}
-            bookKey={bookKey}
-            annotationError={annotationError}
-            annotationsError={annotationsError}
-            lessonSections={lessonSections}
-            practice={practice}
-            vocabSearch={vocabSearch}
-            sectionReaders={sectionReaders}
-            textReaderDocument={textReaderDocument}
-            pip={pip}
-            reviewMode={reviewMode}
-            onReviewModeChange={setSelectedReviewMode}
-            onSelectSection={selectSection}
-            revealedSectionIds={revealedSectionIds}
-            onRevealSection={revealSection}
-            showGrammarNavigation={showGrammarNavigation}
-            focusMode={focusMode}
-            isInteractivePracticeOpen={isInteractivePracticeOpen}
-            onInteractivePracticeOpenChange={setIsInteractivePracticeOpen}
-           />
-          </GlyphBudgetProvider>
-         </div>
-        </TabsContent>
-       </Tabs>
+         </LongView>
+        </div>
+       </BusinessChineseWorkspaceTabs>
        {selectionPopover}
        {isPipOpen || isInAppFloatingOpen ? (
         <BusinessChinesePipWindows

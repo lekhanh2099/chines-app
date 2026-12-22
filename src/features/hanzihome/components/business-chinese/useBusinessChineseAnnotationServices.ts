@@ -12,7 +12,6 @@ import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import { useReaderSelectionActions } from "@/features/reading/hooks/useReaderSelectionActions";
 import type { BusinessChineseAnnotationsContextValue } from "./business-chinese-annotations-context";
 import {
- businessChinesePronunciationAnalyses,
  businessChineseReaderAnnotations,
  businessChineseReaderVocabulary,
 } from "./business-chinese-study-utils";
@@ -34,10 +33,6 @@ export function useBusinessChineseAnnotationServices(lesson: TextbookLesson) {
   () => businessChineseReaderVocabulary(lesson.vocab),
   [lesson.vocab],
  );
- const analysisBySegmentId = useMemo(
-  () => businessChinesePronunciationAnalyses(textReaderDocument),
-  [textReaderDocument],
- );
  const readerCommands = useReaderCommands();
  const { actions: readerActions } = useReaderStore();
  const parentServices = useReaderServices();
@@ -53,7 +48,6 @@ export function useBusinessChineseAnnotationServices(lesson: TextbookLesson) {
   document: textReaderDocument,
   vocabulary: readerVocabulary,
   stateOwner: "personal",
-  analysisBySegmentId,
   setSaveError: setAnnotationError,
  });
 

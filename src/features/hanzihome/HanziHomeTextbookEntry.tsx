@@ -37,18 +37,25 @@ export function resolveLastStudiedTextbookHref(
  const resume = settings.bookResume?.[`static:${targetBook.id}`];
  const resumeLesson = targetBook.lessons.find((lesson) => lesson.id === resume?.lessonId);
  const targetLesson = resumeLesson ?? targetBook.lessons[0];
- const href = buildTextbookHref(targetBook.key, targetLesson?.number ?? 1);
- if (resumeLesson && resume?.module) {
-  return `${href}&tab=${encodeURIComponent(resume.module)}`;
- }
- return href;
+ return buildTextbookHref(
+  targetBook.key,
+  targetLesson?.number ?? 1,
+  resumeLesson && resume?.module,
+ );
 }
 
+/** Opens the lesson that was studied last. Until then the page only shows that it is loading. */
 export function HanziHomeTextbookEntry() {
  const router = useRouter();
  const learning = useLearningState();
 
  useEffect(() => {
+  // Notes and bookmarks still link to the former course workspace, which this address once was.
+  const query = window.location.search.slice(1);
+  if (query) {
+   router.replace(`/hanzihome/legacy?${query}`);
+   return;
+  }
   if (learning.isLoading) return;
   const target = resolveLastStudiedTextbookHref(getStudyTextbookCatalog(), learning.state.settings);
   router.replace(target);

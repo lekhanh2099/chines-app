@@ -1,19 +1,9 @@
 /*
  * Responsive system overrides.
  *
- * Base component geometry stays with its owner. This file only owns cross-surface
- * viewport adaptations that need to remain synchronized across the app shell and
- * the Lexical reading surface.
+ * Base component geometry stays with its owner. This file only owns viewport
+ * adaptations that the surfaces showing a Lexical document have to share.
  */
-
-/* Reading keeps its own command bar. Reclaim global chrome space while moving
-   down a reader; upward scrolling and keyboard/focus interaction reveal it.
-   No transition is needed, including for reduced-motion users. */
-.app-shell
- > div:has(> [data-app-scroll-viewport][data-reader-chrome="hidden"] [data-reader-segment-id])
- > .nova-shell-header:not(:focus-within) {
- display: none;
-}
 
 @media (max-width: 47.999rem) {
  /* Phone notes are a reading surface first: use the available width instead of

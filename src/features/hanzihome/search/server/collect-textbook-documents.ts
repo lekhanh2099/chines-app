@@ -41,7 +41,7 @@ const blockKindByCategory: Record<TextbookSection["category"], HanziHomeSearchKi
 
 export function textbookTabHref(lesson: TextbookLesson, tab: string, anchorId?: string) {
  const anchor = anchorId ? `#${encodeURIComponent(anchorId)}` : "";
- return `${buildTextbookHref(lesson.bookKey, lesson.number)}&tab=${encodeURIComponent(tab)}${anchor}`;
+ return `${buildTextbookHref(lesson.bookKey, lesson.number, tab)}${anchor}`;
 }
 
 function displayTitle(value: string) {

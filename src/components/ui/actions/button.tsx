@@ -11,6 +11,10 @@ const navigationRailClassName =
 const raisedClassName =
  "border-transparent bg-surface-raised/85 shadow-tactile-card not-aria-invalid:hover:border-border-strong hover:bg-surface-raised hover:shadow-tactile-pill";
 
+/* The side that holds an icon has less space: the icon pulls itself into the padding. A padding that
+   depends on a child needs a `:has()` rule, and with one every text insertion restyles the page. */
+const iconInsetClassName = "*:data-[icon=inline-end]:-mr-0.5 *:data-[icon=inline-start]:-ml-0.5";
+
 const buttonVariants = cva("group/button ui-btn", {
  variants: {
   variant: {
@@ -54,14 +58,12 @@ const buttonVariants = cva("group/button ui-btn", {
    link: "text-primary underline-offset-4 hover:underline",
   },
   size: {
-   touch:
-    "min-h-11 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
+   touch: cn("min-h-11 gap-1.5 px-3", iconInsetClassName),
    compact: "ui-btn-compact",
-   toolbar:
-    "h-9 min-h-9 gap-1.5 rounded-lg px-2.5 text-sm has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+   toolbar: cn("h-9 min-h-9 gap-1.5 rounded-lg px-2.5 text-sm", iconInsetClassName),
    menu: "min-h-12 gap-2.5 rounded-lg px-3 py-2 text-sm",
-   sm: "min-h-11 gap-1 rounded-lg px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-   lg: "min-h-11 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
+   sm: "min-h-11 gap-1 rounded-lg px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg *:data-[icon=inline-end]:-mr-1 *:data-[icon=inline-start]:-ml-1 [&_svg:not([class*='size-'])]:size-3.5",
+   lg: cn("min-h-11 gap-1.5 px-3", iconInsetClassName),
    icon: "size-11",
    "icon-xs": "ui-btn-icon-xs",
    "icon-sm": "size-10 rounded-lg in-data-[slot=button-group]:rounded-lg",

@@ -32,9 +32,7 @@ const allLessons = { courseId: "", bookId: "", lessonId: "", q: "" };
 /** Course vocabulary lives in the database; its lessons are the converted course books. */
 function courseVocabularyHref(bookId: string, lessonNumber: number) {
  const bookKey = courseBookKeySchema.safeParse(bookId);
- return bookKey.success
-  ? `${buildTextbookHref(bookKey.data, lessonNumber)}&tab=vocab`
-  : "/hanzihome";
+ return bookKey.success ? buildTextbookHref(bookKey.data, lessonNumber, "vocab") : "/hanzihome";
 }
 
 function courseRecords(items: readonly AggregateResourceItem[]): VocabularyRecord[] {

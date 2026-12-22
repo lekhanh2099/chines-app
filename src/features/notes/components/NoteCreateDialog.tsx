@@ -110,11 +110,11 @@ export function NoteCreateDialog({
       disabled={focusModeEnabled}
       aria-label={t("create.triggerAria")}
       title={t("create.trigger")}
-      className={triggerClassName}
+      className={cn(compactOnTablet && "gap-0 2xl:gap-1.5", triggerClassName)}
      >
       <FilePlus2 data-icon="inline-start" />
       <span className={cn(compactOnTablet && "hidden 2xl:inline")}>{t("create.trigger")}</span>
-      <ChevronDown data-icon="inline-end" className={cn(compactOnTablet && "hidden 2xl:block")} />
+      <ChevronDown data-icon="inline-end" className={cn(compactOnTablet && "size-0 2xl:size-4")} />
      </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end" width="md">

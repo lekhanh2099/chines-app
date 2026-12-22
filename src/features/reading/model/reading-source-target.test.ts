@@ -7,11 +7,10 @@ import {
 
 describe("reader source targets", () => {
  it.each([
-  "/hsk/han-thuong-mai?book=tm2&lesson=1",
-  "/hsk/nhip-cau-han-ngu?lesson=2",
-  "/hsk/doc-hieu?lesson=3",
-  "/hsk/khau-ngu-tc1?lesson=9",
- ])("preserves the textbook route and lesson for %s", (baseHref) => {
+  "/hsk/han-thuong-mai/1",
+  "/textbooks/hanyu-q2-shang/9?tab=text",
+  "/hsk/doc-hieu?lesson=3&tab=text",
+ ])("keeps the address of the lesson for %s", (baseHref) => {
   const target = {
    source: "reader-highlight",
    documentId: "textbook:text",
@@ -22,8 +21,7 @@ describe("reader source targets", () => {
   const href = new URL(buildReaderSourceHref(target, baseHref), "https://app.example");
   const base = new URL(baseHref, "https://app.example");
   expect(href.pathname).toBe(base.pathname);
-  expect(href.searchParams.get("lesson")).toBe(base.searchParams.get("lesson"));
-  expect(href.searchParams.get("book")).toBe(base.searchParams.get("book"));
+  for (const [key, value] of base.searchParams) expect(href.searchParams.get(key)).toBe(value);
   expect(parseReaderSourceTarget(href.searchParams)).toEqual(target);
  });
  it("round-trips a document paragraph and selected range", () => {

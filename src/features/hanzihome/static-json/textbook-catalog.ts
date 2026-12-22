@@ -172,4 +172,3 @@ export function getStudyTextbookCatalog() {
 
 export type TextbookLesson = z.infer<typeof textbookLessonSchema>;
 export type TextbookBookSummary = ReturnType<typeof getTextbookCatalog>[number];
-export type BusinessChineseLesson = z.infer<typeof businessChineseLessonSchema>;

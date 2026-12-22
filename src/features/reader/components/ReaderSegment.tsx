@@ -22,24 +22,61 @@ import {
  useReaderPlaybackStatus,
  useReaderRegistry,
  useReaderSegment,
- useReaderSegmentIsActive,
+ useReaderSegmentPosition,
  useReaderServices,
 } from "../runtime/reader-context";
+
+function RevealNextButton({
+ stage,
+ hasPinyin,
+ hasMeaning,
+ onReveal,
+}: {
+ stage: RevealStage;
+ hasPinyin: boolean;
+ hasMeaning: boolean;
+ onReveal: (stage: RevealStage) => void;
+}) {
+ const t = useTranslations("Reader.study.chrome.tools");
+ const nextStage = nextAvailableRevealStage(stage, { hasPinyin, hasMeaning });
+ return (
+  <Button
+   variant="ghost"
+   size="touch"
+   disabled={nextStage === stage}
+   onClick={() => onReveal(nextStage)}
+  >
+   {t("revealNext")}
+  </Button>
+ );
+}
+
+function PlaybackProgress({ segmentId }: { segmentId: string }) {
+ const progress = useReaderPlaybackProgress(segmentId);
+ return (
+  <Typography variant="caption" tone="muted" aria-live="off">
+   {Math.round(progress * 100)}%
+  </Typography>
+ );
+}
 
 export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmentId: string }) {
  const { value: display } = useReaderDisplay();
  const services = useReaderServices();
  const registry = useReaderRegistry();
  const segment = useReaderSegment(segmentId);
- const active = useReaderSegmentIsActive(segmentId);
- const progress = useReaderPlaybackProgress(segmentId);
+ const position = useReaderSegmentPosition(segmentId);
+ const active = position !== "";
  const status = useReaderPlaybackStatus(segmentId);
  const isPlayingSegment = status !== "idle";
- const { near, observe } = useDeferredGlyphs();
- const toolsLabels = useTranslations("Reader.study.chrome.tools");
+ // A command or a recording can move to text that is still far away. Its text turns complete at
+ // once, so that a selection made in it holds.
+ const { near, observe } = useDeferredGlyphs(active && position !== "initial");
  const [stage, setStage] = useState<RevealStage>(0);
  const selectionStart = useRef<{ x: number; y: number }>(undefined);
- const providedAnalysis = services.pronunciationReview?.analyses.get(segmentId);
+ // Text that is still plain shows no Pinyin, except what its source has on a line of its own.
+ const review = near || segment?.pinyin ? services.pronunciationReview : undefined;
+ const providedAnalysis = review?.analyses.get(segmentId);
  const analysis = providedAnalysis?.normalizedText === segment?.zh ? providedAnalysis : undefined;
  const annotations =
   services.annotations?.items.filter((item) => item.segmentId === segmentId) ?? [];
@@ -53,14 +90,11 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
   !tapMode &&
   analysis !== undefined &&
   (!segment.pinyin ||
-   segment.pinyin === formatContextualSpokenPinyin(analysis) ||
-   segment.pinyin === formatContextualReadingPinyin(analysis) ||
    analysis.sourcePinyinStatus === "aligned" ||
+   segment.pinyin === formatContextualReadingPinyin(analysis) ||
+   segment.pinyin === formatContextualSpokenPinyin(analysis) ||
    analysis.glyphs.some((glyph) => glyph.evidence.includes("manual-override")));
- const nextStage = nextAvailableRevealStage(stage, {
-  hasPinyin: Boolean(segment.pinyin),
-  hasMeaning: Boolean(segment.vi),
- });
+ const pinyin = segment.pinyin || (inlinePinyin ? "" : review?.pinyinBySegmentId?.get(segmentId));
  const captureSelection = (element: HTMLElement) => {
   if (!services.lookup && !services.annotations) return;
   const selection = captureReaderSelection(element, segment);
@@ -84,6 +118,7 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
      segment={segment}
      analysis={analysis}
      inlinePinyin={inlinePinyin}
+     hasPinyin={Boolean(pinyin)}
      annotations={annotations}
     />
    ) : (
@@ -139,9 +174,9 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
     ) : (
      hanziContent
     )}
-    {(tapMode ? stage === 1 : display.showPinyin && !inlinePinyin) && segment.pinyin ? (
+    {(tapMode ? stage === 1 : display.showPinyin && !inlinePinyin) && pinyin ? (
      <Typography lang="zh-Latn-pinyin" tone="muted" wrapping="preWrap">
-      {segment.pinyin}
+      {pinyin}
      </Typography>
     ) : null}
     {(tapMode ? stage === 2 : display.showMeaning) && segment.vi ? (
@@ -152,21 +187,15 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
      </div>
     ) : null}
     {tapMode ? (
-     <Button
-      variant="ghost"
-      size="touch"
-      disabled={nextStage === stage}
-      onClick={() => setStage(nextStage)}
-     >
-      {toolsLabels("revealNext")}
-     </Button>
+     <RevealNextButton
+      stage={stage}
+      hasPinyin={Boolean(pinyin)}
+      hasMeaning={Boolean(segment.vi)}
+      onReveal={setStage}
+     />
     ) : null}
    </div>
-   {isPlayingSegment ? (
-    <Typography variant="caption" tone="muted" aria-live="off">
-     {Math.round(progress * 100)}%
-    </Typography>
-   ) : null}
+   {isPlayingSegment ? <PlaybackProgress segmentId={segmentId} /> : null}
   </article>
  );
  return services.renderSegment ? services.renderSegment({ segment, content }) : content;

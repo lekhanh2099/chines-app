@@ -9,8 +9,13 @@ import { studyResumeHref } from "./sidebar-route-matching";
 
 describe("navigation configuration", () => {
  it("restores lesson selections and dictation without retaining text or redirects", () => {
+  expect(studyResumeHref("/hsk/doc-hieu/7?tab=text&redirect=elsewhere")).toBe(
+   "/hsk/doc-hieu/7?tab=text",
+  );
+  expect(studyResumeHref("/textbooks/hanyu-q2-shang/3")).toBe("/textbooks/hanyu-q2-shang/3");
+  // Saved before every lesson had a page of its own.
   expect(studyResumeHref("/hsk/doc-hieu?lesson=7&tab=text&redirect=elsewhere")).toBe(
-   "/hsk/doc-hieu?lesson=7&tab=text",
+   "/hsk/doc-hieu/7?tab=text",
   );
   expect(studyResumeHref("/dictation?resume=1&clipId=c+1&mode=passage")).toBe(
    "/dictation?resume=1&clipId=c+1&mode=passage",
@@ -32,6 +37,7 @@ describe("navigation configuration", () => {
    "//example.org",
    "https://example.org",
    "/hsk/../settings",
+   "/hsk/doc-hieu/7/settings",
    "/textbooks/%2F%2Fexample.org",
   ]) {
    expect(studyResumeHref(href)).toBe("");

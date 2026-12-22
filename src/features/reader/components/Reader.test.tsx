@@ -392,6 +392,31 @@ describe("standalone Reader facade", () => {
   expect(html).toContain("leading-[1.7]");
  });
 
+ it("offers the Pinyin toggle for text whose Pinyin is worked out when it is shown", async () => {
+  const messages = await loadAppMessages("vi");
+  const render = (pinyinBySegmentId?: ReadonlyMap<string, string>) =>
+   renderToStaticMarkup(
+    <NextIntlClientProvider locale="vi" messages={messages}>
+     <Reader
+      data={[{ id: "line", zh: "你好。" }]}
+      display={{ value: defaultReaderDisplay, onChange: () => {} }}
+      services={{
+       pronunciationReview: {
+        analyses: new Map(),
+        readingUnitsBySegmentId: new Map(),
+        pinyinBySegmentId,
+        onInspect: () => undefined,
+       },
+      }}
+     />
+    </NextIntlClientProvider>,
+   );
+  const toggle = `aria-label="${messages.Reader.study.chrome.tools.showPinyin}"`;
+
+  expect(render()).not.toContain(toggle);
+  expect(render(new Map([["line", "nǐ hǎo."]]))).toContain(toggle);
+ });
+
  it("omits the toolbar when hideToolbar is enabled and disables double-click TTS in speechDisabledSectionIds", async () => {
   const messages = await loadAppMessages("vi");
   const html = renderToStaticMarkup(

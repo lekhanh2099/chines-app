@@ -102,7 +102,9 @@ export function legacyCourseLessonHref(query: {
  const target = book ?? firstBook;
  const [firstLesson] = target.lessons;
  if (!firstLesson) return null;
- const href = buildTextbookHref(target.key, book ? requested : firstLesson.number);
- const tab = tabByLegacyModule.get(query.module ?? "");
- return tab ? `${href}&tab=${tab}` : href;
+ return buildTextbookHref(
+  target.key,
+  book ? requested : firstLesson.number,
+  tabByLegacyModule.get(query.module ?? ""),
+ );
 }
