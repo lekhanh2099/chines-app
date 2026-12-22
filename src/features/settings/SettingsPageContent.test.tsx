@@ -1,5 +1,6 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
-import type { ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
@@ -8,7 +9,16 @@ import type { AppLocale } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 
 vi.mock("@/i18n/navigation", () => ({
- Link: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
+ Link: ({
+  children,
+  href,
+  className,
+  "aria-current": ariaCurrent,
+ }: Pick<ComponentProps<"a">, "children" | "href" | "className" | "aria-current">) => (
+  <a href={href} className={className} aria-current={ariaCurrent}>
+   {children}
+  </a>
+ ),
  useRouter: () => ({ push: vi.fn() }),
 }));
 
@@ -45,6 +55,7 @@ const voiceStudioLocaleCases = [
 describe("resolveSettingsSection", () => {
  it("keeps supported Settings hub sections addressable", () => {
   expect(resolveSettingsSection("app", false)).toBe("app");
+  expect(resolveSettingsSection("account", false)).toBe("account");
   expect(resolveSettingsSection("reading", false)).toBe("reading");
   expect(resolveSettingsSection("ai", false)).toBe("ai");
   expect(resolveSettingsSection("management", true)).toBe("management");
@@ -52,7 +63,7 @@ describe("resolveSettingsSection", () => {
 
  it("uses the app section for missing or invalid URL values", () => {
   expect(resolveSettingsSection(undefined, false)).toBe("app");
-  expect(resolveSettingsSection("account", false)).toBe("app");
+  expect(resolveSettingsSection("unknown", false)).toBe("app");
  });
 
  it("does not expose the management section without content capability", () => {
@@ -125,7 +136,48 @@ it("keeps the initial switch markup stable before client hydration", async () =>
  );
 
  expect(markup).toMatch(/<button[^>]*aria-checked="false"[^>]*id="focus-mode"/);
- expect(markup).toMatch(/<button[^>]*aria-checked="false"[^>]*id="tactile-ui"/);
- expect(markup).toContain('for="tactile-ui"');
- expect(markup).toContain('aria-describedby="tactile-ui-description"');
+});
+
+async function renderSettings(props: { sectionValue?: string; aiPanelValue?: string }) {
+ const messages = await loadAppMessages("vi");
+ return renderToStaticMarkup(
+  <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+   <QueryClientProvider client={new QueryClient()}>
+    <ThemeProvider>
+     <SettingsPageContent
+      sectionValue={props.sectionValue}
+      aiPanelValue={props.aiPanelValue}
+      canManageContent={false}
+      readingSettings={null}
+      dailyReadingSettings={<p>daily-reading-panel</p>}
+     />
+    </ThemeProvider>
+   </QueryClientProvider>
+  </NextIntlClientProvider>,
+ );
+}
+
+describe("Settings navigation", () => {
+ it("shows the section list on narrow screens until a section is chosen", async () => {
+  const phoneList = /<nav[^>]*class="[^"]*\bmd:hidden\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/;
+  const index = await renderSettings({});
+  expect(index.match(phoneList)?.[1]).toContain('href="/settings?section=account"');
+  expect(index.match(phoneList)?.[1]).not.toContain("aria-current");
+
+  const account = await renderSettings({ sectionValue: "account" });
+  expect(account).not.toMatch(phoneList);
+  expect(account).toMatch(/<a href="\/settings"[^>]*>[\s\S]*?Tất cả cài đặt/);
+  expect(account).toContain("Đăng xuất thiết bị khác");
+ });
+
+ it("marks one current destination and keeps AI panel links addressable", async () => {
+  const markup = await renderSettings({ sectionValue: "ai", aiPanelValue: "daily-reading" });
+
+  expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
+  expect(markup).toMatch(
+   /<a href="\/settings\?section=ai&amp;panel=daily-reading"[^>]*aria-current="page"/,
+  );
+  expect(markup).toContain("daily-reading-panel");
+  expect(markup).not.toContain("section=management");
+ });
 });

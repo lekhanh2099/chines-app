@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { DailyReadingWorkspace } from "@/features/daily-reading/DailyReadingWorkspace";
+import { SkillsHubHeaderContext } from "@/features/skills-hub/SkillsHubHeaderContext";
 import { GeneratedDailyReadingArea } from "@/features/daily-reading/GeneratedDailyReadingArea";
 import {
  getReaderDocument,
@@ -23,9 +24,14 @@ export default async function DailyReadingPage({
 
  if (documentId.length === 0) {
   return (
-   <div className="hanzihome-static-page min-w-0">
-    <GeneratedDailyReadingArea />
-   </div>
+   <>
+    {typeof params.generated === "string" ? null : (
+     <SkillsHubHeaderContext sectionId="dailyReading" />
+    )}
+    <div className="hanzihome-static-page min-w-0">
+     <GeneratedDailyReadingArea />
+    </div>
+   </>
   );
  }
 

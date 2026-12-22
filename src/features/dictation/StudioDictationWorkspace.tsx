@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { useClientSession } from "@/components/providers/QueryProvider";
 import { useUnsavedDraftGuard } from "@/components/layout/navigation/UnsavedDraftNavigationGuard";
 import type { SegmentedControlItem } from "@/components/ui/forms/segmented-control";
-import { Typography } from "@/components/ui/display/typography";
+import { PageHeader } from "@/components/ui/layout/page-header";
 import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
 import type { ReaderDocumentRow } from "@/features/reading/model/reading-resource.schemas";
@@ -214,14 +214,7 @@ export function StudioDictationWorkspace({
 
  return (
   <div className="grid min-w-0 gap-4" style={{ display: ownerReady ? undefined : "none" }}>
-   <div className="grid gap-1">
-    <Typography as="h1" variant="pageTitle" weight="black">
-     {t("heading")}
-    </Typography>
-    <Typography as="p" variant="body" tone="muted">
-     {t("description")}
-    </Typography>
-   </div>
+   <PageHeader hideTitle title={t("heading")} description={t("description")} />
 
    <StudioDictationResumeNotices
     showRecentSource={hasCurrentRecentSource && !practiceStarted && !resumePending}

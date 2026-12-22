@@ -18,12 +18,7 @@ import { ReaderServicesContext, useReaderDisplay } from "@/features/reader/runti
 import { cn } from "@/lib/utils";
 import { readingFocusStore } from "@/stores/shell/reading-focus-store";
 import { BusinessChineseAnnotationsContext } from "./business-chinese-annotations-context";
-import {
- BusinessChineseGrammarNavigationMenu,
- BusinessChineseGrammarNavigationPanel,
- BusinessChineseGrammarNavigationSummary,
- useBusinessChineseGrammarNavigation,
-} from "./BusinessChineseGrammarNavigation";
+import { BusinessChineseGrammarNavigationMenu } from "./BusinessChineseGrammarNavigation";
 import { BusinessChineseHeaderContextBridge } from "./BusinessChineseHeaderContextBridge";
 import { BusinessChineseLessonHeading } from "./BusinessChineseOverviewCard";
 import { type BusinessChineseReviewMode } from "./BusinessChineseReviewView";
@@ -34,7 +29,7 @@ import { BusinessChineseWorkspaceNavMenu } from "./BusinessChineseWorkspaceNavMe
 import { BusinessChineseWorkspaceViews } from "./BusinessChineseWorkspaceViews";
 import { LessonExerciseResultsProvider } from "./LessonExerciseResults";
 import { splitWorkspaceTabs, useWorkspaceTabCapacity } from "./useWorkspaceTabOverflow";
-import { TabSectionMenu } from "./BusinessChineseSectionNavigation";
+import { SectionSidePanel, TabSectionMenu } from "./BusinessChineseSectionNavigation";
 import { businessChineseVisibleSections } from "./business-chinese-study-utils";
 
 import { useBusinessChineseAnnotationServices } from "./useBusinessChineseAnnotationServices";
@@ -99,12 +94,6 @@ export function BusinessChineseStudyWorkspaceContent({
  const reviewMode = selectedReviewMode ?? initialReviewMode;
  const [isInteractivePracticeOpen, setIsInteractivePracticeOpen] = useState(false);
  const [revealedSectionIds, setRevealedSectionIds] = useState<ReadonlySet<string>>(() => new Set());
- const {
-  isOpen: isGrammarNavigationOpen,
-  setIsOpen: setIsGrammarNavigationOpen,
-  triggerRef: grammarNavigationTriggerRef,
-  panelRef: grammarNavigationPanelRef,
- } = useBusinessChineseGrammarNavigation();
  const vocabSearch = useBusinessChineseVocabSearch(lesson.vocab);
 
  const {
@@ -121,11 +110,17 @@ export function BusinessChineseStudyWorkspaceContent({
 
  const lessonSections = useBusinessChineseLessonSections(lesson, activeView);
  const { visibleSections, contentSections } = lessonSections;
+ const isStandaloneTextReaderView =
+  activeView === "text" && !isListeningSkillBookKey(lesson.bookKey);
  const showGrammarNavigation = activeView === "grammar" && visibleSections.length > 0;
  const showWideGrammarNavigation = showGrammarNavigation && hasWideToolbar && !focusMode;
  const showCompactGrammarToolbar = showGrammarNavigation && !showWideGrammarNavigation;
  const showDesktopSectionNavigation =
-  !showGrammarNavigation && !focusMode && visibleSections.length > 1;
+  !showGrammarNavigation &&
+  !focusMode &&
+  visibleSections.length > 1 &&
+  !isStandaloneTextReaderView &&
+  !["notes", "review", "vocab"].includes(activeView);
  const effectiveDisplayMode: LessonDisplayMode = useMemo(
   () => ({
    ...displayMode,
@@ -202,8 +197,6 @@ export function BusinessChineseStudyWorkspaceContent({
   );
  };
 
- const isStandaloneTextReaderView =
-  activeView === "text" && !isListeningSkillBookKey(lesson.bookKey);
  const hasListeningDock = isStandaloneTextReaderView && hasTextRecording(lesson);
  const tabCapacity = useWorkspaceTabCapacity({
   hasInlineToolbar: isStandaloneTextReaderView && !hasListeningDock,
@@ -222,17 +215,13 @@ export function BusinessChineseStudyWorkspaceContent({
   focusMode,
  });
 
- const grammarNavigationSummary = (
-  <BusinessChineseGrammarNavigationSummary
-   sectionCount={visibleSections.length}
-   showPipButton={practice.textbookGrammarPoints.length > 0}
-   isPipActive={(isPipOpen || isInAppFloatingOpen) && pipMode === "grammar"}
-   onOpenPip={() => {
-    setIsGrammarNavigationOpen(false);
-    void handleTogglePip("grammar");
-   }}
-  />
- );
+ const grammarPipAction =
+  practice.textbookGrammarPoints.length > 0
+   ? {
+      isActive: (isPipOpen || isInAppFloatingOpen) && pipMode === "grammar",
+      onOpen: () => void handleTogglePip("grammar"),
+     }
+   : undefined;
 
  return (
   <LessonExerciseResultsProvider lessonId={lesson.id}>
@@ -259,11 +248,8 @@ export function BusinessChineseStudyWorkspaceContent({
           grammarNavigationMenu={
            showCompactGrammarToolbar ? (
             <BusinessChineseGrammarNavigationMenu
-             isOpen={isGrammarNavigationOpen}
-             setIsOpen={setIsGrammarNavigationOpen}
-             triggerRef={grammarNavigationTriggerRef}
-             summary={grammarNavigationSummary}
              sections={visibleSections}
+             pipAction={grammarPipAction}
              onSelect={selectSection}
             />
            ) : null
@@ -280,14 +266,17 @@ export function BusinessChineseStudyWorkspaceContent({
           "min-h-0 overflow-hidden",
           hasListeningDock && "relative",
           showWideGrammarNavigation &&
-           "grid grid-cols-[15rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-3",
+           "grid grid-cols-[auto_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4",
+          showDesktopSectionNavigation &&
+           "2xl:grid 2xl:grid-cols-[auto_minmax(0,1fr)] 2xl:grid-rows-[minmax(0,1fr)] 2xl:gap-4",
          )}
         >
-         {showWideGrammarNavigation ? (
-          <BusinessChineseGrammarNavigationPanel
-           panelRef={grammarNavigationPanelRef}
-           summary={grammarNavigationSummary}
+         {showWideGrammarNavigation || showDesktopSectionNavigation ? (
+          <SectionSidePanel
            sections={visibleSections}
+           isGrammar={showGrammarNavigation}
+           pipAction={showGrammarNavigation ? grammarPipAction : undefined}
+           className={showGrammarNavigation ? "flex" : "hidden 2xl:flex"}
            onSelect={selectSection}
           />
          ) : null}
@@ -320,7 +309,6 @@ export function BusinessChineseStudyWorkspaceContent({
            onSelectSection={selectSection}
            revealedSectionIds={revealedSectionIds}
            onRevealSection={revealSection}
-           showDesktopSectionNavigation={showDesktopSectionNavigation}
            showGrammarNavigation={showGrammarNavigation}
            focusMode={focusMode}
            isInteractivePracticeOpen={isInteractivePracticeOpen}

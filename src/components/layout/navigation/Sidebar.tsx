@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
 import { ChevronRight, LayoutGrid } from "lucide-react";
 
-import { AppLogoMark } from "@/components/layout/navigation/AppLogoMark";
 import { BrandWordmark } from "@/components/layout/navigation/BrandWordmark";
 import { SidebarSettingsMenu } from "@/components/layout/navigation/SidebarSettingsMenu";
 import { TactileSidebar } from "@/components/layout/navigation/TactileSidebar";
@@ -23,7 +22,7 @@ import {
  isActive,
  shouldBlockActiveNavigation,
 } from "@/components/layout/navigation/sidebar-route-matching";
-import { PanelToggleButton } from "@/components/layout/workspace/panel-toggle-button";
+import { SidePanelMiniDivider } from "@/components/layout/workspace/side-panel";
 import { Button } from "@/components/ui/actions/button";
 import {
  DropdownMenu,
@@ -36,8 +35,6 @@ import {
 import { Separator } from "@/components/ui/layout/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/overlays/tooltip";
 import { Typography } from "@/components/ui/display/typography";
-import { focusRingClassName } from "@/components/ui/focus-ring";
-import { useTheme } from "@/components/layout/theme/ThemeProvider";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { appShellStore } from "@/stores/shell/app-shell-store";
@@ -55,15 +52,11 @@ function NavRow({
  active,
  collapsed,
  nested = false,
- tactile = false,
- dock = false,
 }: {
  itemId: NavigationItemId;
  active: boolean;
  collapsed: boolean;
  nested?: boolean;
- tactile?: boolean;
- dock?: boolean;
 }) {
  const t = useTranslations("Shell");
  const item = navigationItems[itemId];
@@ -76,16 +69,16 @@ function NavRow({
 
  const row = (
   <Button
-   variant={dock ? "railDock" : tactile ? "tactileNav" : "navigationRail"}
+   variant="tactileNav"
    size={collapsed ? "icon-sm" : nested ? "compact" : "toolbar"}
    align={collapsed ? "center" : "between"}
    wrap="nowrap"
    asChild
    aria-current={active ? "page" : undefined}
-   data-active={dock && active ? true : undefined}
+   data-active={collapsed && active ? true : undefined}
    aria-busy={isPendingThisItem ? "true" : undefined}
    aria-label={label}
-   title={dock ? undefined : label}
+   title={collapsed ? undefined : label}
    className={cn(
     collapsed ? "w-10" : "w-full min-w-0",
     isPendingThisItem && "pointer-events-none opacity-80",
@@ -97,7 +90,7 @@ function NavRow({
      if (
       shouldBlockActiveNavigation({
        itemId,
-       active: dock ? isActive(pathname, searchParams, itemId) : active,
+       active: collapsed ? isActive(pathname, searchParams, itemId) : active,
        pathname,
        searchParams,
        isPending: isPendingThisItem,
@@ -114,7 +107,7 @@ function NavRow({
       className={cn(
        "shrink-0",
        nested ? "size-3.5" : "size-4",
-       active ? "text-primary" : dock ? undefined : "text-foreground-muted",
+       active ? "text-primary" : collapsed ? undefined : "text-foreground-muted",
       )}
      />
      {!collapsed ? <span className="truncate">{label}</span> : null}
@@ -123,7 +116,7 @@ function NavRow({
   </Button>
  );
 
- if (!dock) return row;
+ if (!collapsed) return row;
  return (
   <Tooltip>
    <TooltipTrigger asChild>{row}</TooltipTrigger>
@@ -200,7 +193,6 @@ function CollapsedSectionMenu({
  icon: Icon,
  sections,
  active,
- dock = false,
  pathname,
  searchParams,
 }: {
@@ -208,7 +200,6 @@ function CollapsedSectionMenu({
  icon: NavigationItemConfig["icon"];
  sections: NavigationGroup["sections"];
  active: boolean;
- dock?: boolean;
  pathname: string;
  searchParams: URLSearchParams;
 }) {
@@ -217,12 +208,11 @@ function CollapsedSectionMenu({
  const triggerButton = (
   <Button
    type="button"
-   variant={dock ? "railDock" : "navigationRail"}
+   variant="tactileNav"
    size="icon-sm"
    align="center"
    data-active={active || undefined}
    aria-label={label}
-   title={dock ? undefined : label}
   >
    <Icon data-icon="inline-start" className={active ? "text-primary" : undefined} />
   </Button>
@@ -230,16 +220,12 @@ function CollapsedSectionMenu({
 
  return (
   <DropdownMenu>
-   {dock ? (
-    <Tooltip>
-     <TooltipTrigger asChild>
-      <DropdownMenuTrigger asChild>{triggerButton}</DropdownMenuTrigger>
-     </TooltipTrigger>
-     <TooltipContent side="right">{label}</TooltipContent>
-    </Tooltip>
-   ) : (
-    <DropdownMenuTrigger asChild>{triggerButton}</DropdownMenuTrigger>
-   )}
+   <Tooltip>
+    <TooltipTrigger asChild>
+     <DropdownMenuTrigger asChild>{triggerButton}</DropdownMenuTrigger>
+    </TooltipTrigger>
+    <TooltipContent side="right">{label}</TooltipContent>
+   </Tooltip>
    <DropdownMenuContent side="right" align="start" width="md">
     <DropdownMenuLabel>{label}</DropdownMenuLabel>
     {sections.map((section, sectionIndex) => (
@@ -295,19 +281,13 @@ function CollapsedNavigation({
  groups,
  pathname,
  searchParams,
- dock,
 }: {
  groups: readonly NavigationGroup[];
  pathname: string;
  searchParams: URLSearchParams;
- dock: boolean;
 }) {
  const t = useTranslations("Shell");
- const divider = dock ? (
-  <span aria-hidden="true" className="tactile:h-px tactile:w-6 tactile:bg-inverse-surface-raised" />
- ) : (
-  <Separator className="w-6" />
- );
+ const divider = <SidePanelMiniDivider />;
 
  return (
   <>
@@ -321,7 +301,6 @@ function CollapsedNavigation({
         icon={group.icon}
         sections={group.sections}
         active={groupHasActiveRoute(group, pathname, searchParams)}
-        dock={dock}
         pathname={pathname}
         searchParams={searchParams}
        />
@@ -342,7 +321,6 @@ function CollapsedNavigation({
           icon={section.icon}
           sections={[section]}
           active={section.itemIds.some((id) => isActive(pathname, searchParams, id))}
-          dock={dock}
           pathname={pathname}
           searchParams={searchParams}
          />
@@ -353,8 +331,6 @@ function CollapsedNavigation({
            itemId={itemId}
            active={isActive(pathname, searchParams, itemId)}
            collapsed
-           tactile={dock}
-           dock={dock}
           />
          ))
         )}
@@ -369,8 +345,6 @@ function CollapsedNavigation({
 
 export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
  const t = useTranslations("Shell");
- const { uiStyle } = useTheme();
- const tactile = uiStyle === "tactile";
  const pendingHref = useSelector(navigationPendingStore, (state) => state.pendingHref);
  const visibleNavigationGroups = filterNavigationGroupsForContentCapability(canManageContent);
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
@@ -434,7 +408,6 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
        active={isActive(pathname, searchParams, itemId)}
        collapsed={false}
        nested={nested}
-       tactile={tactile}
       />
      ));
     const heading = (label: string) => (
@@ -519,96 +492,25 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
   />
  );
 
- if (tactile) {
-  return (
-   <TactileSidebar
-    isCollapsed={isCollapsed}
-    toggleSidebar={toggleSidebar}
-    onOpenSearch={globalSearchStore.actions.openSearch}
-    brand={brand}
-    settingsTrigger={
-     <SidebarSettingsMenu collapsed={isCollapsed} tactile active={pathname === "/settings"} />
-    }
-    dockNavigation={
-     <CollapsedNavigation
-      groups={visibleNavigationGroups}
-      pathname={pathname}
-      searchParams={searchParams}
-      dock
-     />
-    }
-   >
-    {expandedNavigation}
-   </TactileSidebar>
-  );
- }
-
  return (
-  <aside
-   className={cn(
-    "nova-shell-sidebar sticky top-0 hidden h-dvh min-h-0 shrink-0 flex-col overflow-hidden border-r border-border-subtle lg:flex tactile:invisible tactile:lg:h-full",
-    isCollapsed ? "w-16" : "w-60",
-    isCollapsed ? "tactile:lg:w-14" : "tactile:lg:w-60",
-   )}
-  >
-   <div
-    className={cn(
-     "flex h-14 shrink-0 items-center border-b border-border-subtle",
-     isCollapsed ? "justify-center px-2" : "justify-between gap-2 px-4",
-    )}
-   >
-    {isCollapsed ? null : brand}
-    <PanelToggleButton
-     open={!isCollapsed}
-     onOpenChange={toggleSidebar}
-     label={t("navigation.sidebarLabel")}
-     size="md"
-     quiet
-    />
-   </div>
-
-   <nav
-    aria-label={t("navigation.aria.main")}
-    className={cn(
-     "min-h-0 flex-1 overflow-y-auto py-2.5 scrollbar-soft",
-     isCollapsed ? "grid content-start px-1" : "px-3",
-    )}
-   >
-    {isCollapsed ? (
-     <div className="grid content-start justify-items-center gap-1.5">
-      <Link
-       href="/"
-       aria-label={t("navigation.items.home")}
-       className={cn(
-        "group/brand flex size-11 min-h-11 shrink-0 items-center justify-center rounded-lg text-text-primary",
-        focusRingClassName,
-        homePending && "pointer-events-none opacity-80",
-       )}
-       onClick={handleHomeClick}
-      >
-       <AppLogoMark />
-      </Link>
-      <Separator className="w-6" />
-      <CollapsedNavigation
-       groups={visibleNavigationGroups}
-       pathname={pathname}
-       searchParams={searchParams}
-       dock={false}
-      />
-     </div>
-    ) : (
-     expandedNavigation
-    )}
-   </nav>
-   <div
-    className={cn(
-     "shrink-0 border-t border-border-subtle py-2",
-     isCollapsed ? "flex justify-center px-1" : "px-3",
-    )}
-   >
+  <TactileSidebar
+   isCollapsed={isCollapsed}
+   toggleSidebar={toggleSidebar}
+   onOpenSearch={globalSearchStore.actions.openSearch}
+   brand={brand}
+   settingsTrigger={
     <SidebarSettingsMenu collapsed={isCollapsed} active={pathname === "/settings"} />
-   </div>
-  </aside>
+   }
+   dockNavigation={
+    <CollapsedNavigation
+     groups={visibleNavigationGroups}
+     pathname={pathname}
+     searchParams={searchParams}
+    />
+   }
+  >
+   {expandedNavigation}
+  </TactileSidebar>
  );
 }
 

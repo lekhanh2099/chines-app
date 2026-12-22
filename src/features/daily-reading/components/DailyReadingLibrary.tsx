@@ -97,7 +97,7 @@ export function DailyReadingLibrary() {
  return (
   <div className="grid min-w-0 gap-4">
    <PageHeader
-    eyebrow={t("header.eyebrow")}
+    hideTitle
     title={t("header.title")}
     description={t("library.description")}
     actions={

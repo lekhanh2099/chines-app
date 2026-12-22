@@ -9,15 +9,14 @@ import {
  type ThemeMode,
 } from "@/components/layout/theme/theme-contract";
 import { useTheme } from "@/components/layout/theme/ThemeProvider";
+import { SettingsRow, SettingsRowGroup } from "@/components/patterns/settings-row";
 import { Button } from "@/components/ui/actions/button";
-import { Label } from "@/components/ui/forms/label";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
-import { Switch } from "@/components/ui/forms/switch";
 import { Typography } from "@/components/ui/display/typography";
 
 export function AppearanceSettingsSection() {
  const t = useTranslations("Settings.appearance");
- const { mode, palette, uiStyle, setMode, setPalette, setUiStyle } = useTheme();
+ const { mode, palette, setMode, setPalette } = useTheme();
  const themeModeItems: Array<{
   key: ThemeMode;
   label: string;
@@ -51,25 +50,8 @@ export function AppearanceSettingsSection() {
  const selectedPalette = paletteOptions.find((option) => option.value === palette);
 
  return (
-  <section className="grid gap-3">
-   <header className="grid gap-1">
-    <Typography as="h2" variant="sectionTitle" weight="bold">
-     {t("title")}
-    </Typography>
-    <Typography as="p" variant="bodySmall" tone="muted">
-     {t("description")}
-    </Typography>
-   </header>
-
-   <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-    <div className="grid gap-1">
-     <Typography as="h3" variant="label" weight="bold">
-      {t("modeTitle")}
-     </Typography>
-     <Typography as="p" variant="caption" tone="muted">
-      {t("modeDescription")}
-     </Typography>
-    </div>
+  <SettingsRowGroup title={t("title")}>
+   <SettingsRow label={t("modeTitle")} description={t("modeDescription")}>
     <SegmentedControl<ThemeMode>
      value={mode}
      items={themeModeItems}
@@ -79,17 +61,17 @@ export function AppearanceSettingsSection() {
      className="w-auto"
      aria-label={t("modeAria")}
     />
-   </div>
+   </SettingsRow>
 
-   <div className="grid gap-2">
-    <Typography as="h3" variant="label" weight="bold">
+   <div className="grid gap-2 py-3">
+    <Typography as="p" variant="label" weight="medium">
      {t("paletteTitle")}
     </Typography>
 
     <div
      role="group"
      aria-label={t("paletteAria")}
-     className="grid grid-cols-2 gap-1.5 sm:grid-cols-3"
+     className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 xl:grid-cols-4"
     >
      {paletteOptions.map((option) => {
       const selected = palette === option.value;
@@ -98,7 +80,7 @@ export function AppearanceSettingsSection() {
        <Button
         key={option.value}
         type="button"
-        variant={selected ? "segmentedActive" : "ghost"}
+        variant={selected ? "active" : "outline"}
         size="touch"
         align="between"
         wrap="normal"
@@ -125,24 +107,6 @@ export function AppearanceSettingsSection() {
      </Typography>
     ) : null}
    </div>
-
-   <div className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-2.5">
-    <div className="grid min-w-0 gap-1">
-     <Label htmlFor="tactile-ui" variant="label" tone="default" weight="bold">
-      {t("tactileUi")}
-     </Label>
-     <Typography as="p" id="tactile-ui-description" variant="bodySmall" tone="muted">
-      {t("tactileUiDescription")}
-     </Typography>
-    </div>
-    <Switch
-     id="tactile-ui"
-     checked={uiStyle === "tactile"}
-     onCheckedChange={(enabled) => setUiStyle(enabled ? "tactile" : "classic")}
-     aria-describedby="tactile-ui-description"
-     tone="accent"
-    />
-   </div>
-  </section>
+  </SettingsRowGroup>
  );
 }

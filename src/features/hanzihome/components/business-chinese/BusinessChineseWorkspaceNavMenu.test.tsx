@@ -10,6 +10,7 @@ import {
 } from "./BusinessChineseWorkspaceNavMenu";
 import { CompactSectionNavigation } from "./BusinessChineseSectionNavigation";
 
+vi.mock("@/i18n/navigation", () => ({ Link: () => null }));
 vi.mock("@/components/ui/overlays/dropdown-menu", () => {
  const content = ({ children }: { children?: ReactNode }) => <>{children}</>;
  return {

@@ -47,7 +47,7 @@ function SelectTrigger({
  const defaultAppearance =
   "py-2 pr-2 pl-2.5 text-sm data-[size=default]:h-11 data-[size=sm]:h-9 data-[size=compact]:h-7 data-[size=compact]:py-1 data-[size=compact]:text-xs";
  const breadcrumbAppearance =
-  "h-11 min-h-11 border-transparent bg-transparent px-1.5 text-sm font-bold text-text-primary shadow-none hover:bg-bg-subtle focus-visible:bg-bg-subtle data-[state=open]:bg-bg-subtle sm:h-8 sm:min-h-8 sm:px-2 [&_svg]:text-text-muted";
+  "h-11 min-h-11 border-transparent bg-transparent px-1.5 text-sm font-bold text-text-primary focus-visible:bg-bg-subtle data-[state=open]:bg-bg-subtle sm:h-8 sm:min-h-8 sm:px-2 [&_svg]:text-text-muted";
 
  return (
   <SelectPrimitive.Trigger
@@ -59,12 +59,11 @@ function SelectTrigger({
     "inline-flex items-center justify-between gap-1.5 rounded-lg border whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-muted-foreground data-[width=full]:w-full *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     focusRingClassName,
     invalidFocusRingClassName,
-    "tactile:not-aria-invalid:not-disabled:hover:border-border-default tactile:not-disabled:hover:bg-surface-raised tactile:not-disabled:hover:text-foreground tactile:not-disabled:hover:shadow-tactile-card",
+    "not-aria-invalid:not-disabled:hover:border-border-default not-disabled:hover:bg-surface-raised not-disabled:hover:text-foreground not-disabled:hover:shadow-tactile-card",
     variant === "breadcrumb" ? breadcrumbAppearance : defaultAppearance,
-    variant === "default" && "border-input bg-bg-input",
-    variant === "outline" && "ui-btn-outline data-[state=open]:bg-surface-muted",
-    variant !== "breadcrumb" &&
-     "tactile:not-aria-invalid:border-transparent tactile:bg-surface-raised/85 tactile:shadow-tactile-card",
+
+    variant === "outline" && "text-foreground",
+    variant !== "breadcrumb" && "border-transparent bg-surface-raised/85 shadow-tactile-card",
     className,
    )}
    {...props}
@@ -96,7 +95,7 @@ function SelectContent({
     data-slot="select-content"
     data-align-trigger={position === "item-aligned"}
     className={cn(
-     "relative z-120 max-h-[min(24rem,var(--radix-select-content-available-height))] max-w-[calc(100vw-1rem)] min-w-[var(--radix-select-trigger-width)] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto scrollbar-soft rounded-xl border border-border-default bg-popover p-1 text-popover-foreground shadow-theme-lg duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 tactile:border-transparent tactile:bg-surface-raised tactile:shadow-tactile-shell",
+     "relative z-120 max-h-[min(24rem,var(--radix-select-content-available-height))] max-w-[calc(100vw-1rem)] min-w-[var(--radix-select-trigger-width)] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto scrollbar-soft rounded-xl border border-transparent bg-surface-raised p-1 text-popover-foreground shadow-tactile-shell duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
      position === "popper" &&
       "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
      className,
@@ -177,7 +176,7 @@ function SelectScrollUpButton({
   <SelectPrimitive.ScrollUpButton
    data-slot="select-scroll-up-button"
    className={cn(
-    "z-10 flex cursor-default items-center justify-center bg-popover py-1 tactile:bg-surface-raised [&_svg:not([class*='size-'])]:size-4",
+    "z-10 flex cursor-default items-center justify-center bg-surface-raised py-1 [&_svg:not([class*='size-'])]:size-4",
     className,
    )}
    {...props}
@@ -195,7 +194,7 @@ function SelectScrollDownButton({
   <SelectPrimitive.ScrollDownButton
    data-slot="select-scroll-down-button"
    className={cn(
-    "z-10 flex cursor-default items-center justify-center bg-popover py-1 tactile:bg-surface-raised [&_svg:not([class*='size-'])]:size-4",
+    "z-10 flex cursor-default items-center justify-center bg-surface-raised py-1 [&_svg:not([class*='size-'])]:size-4",
     className,
    )}
    {...props}

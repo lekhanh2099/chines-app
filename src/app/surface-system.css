@@ -13,6 +13,7 @@
  --bg-card-hover: var(--surface-hover);
  --bg-elevated: var(--surface-raised);
  --bg-subtle: var(--surface-subtle);
+ --bg-input: var(--surface-subtle);
  --theme-card-background: var(--surface-base);
 
  --study-surface: var(--surface-base);
@@ -31,23 +32,19 @@
  background: var(--surface-base);
 }
 
-[data-ui-style="tactile"] {
- --bg-input: var(--surface-subtle);
-}
-
-[data-ui-style="tactile"] header.nova-shell-header {
+header.nova-shell-header {
  background: transparent;
 }
 
-[data-ui-style="tactile"] .nova-shell-sidebar {
+.nova-shell-sidebar {
  background: var(--theme-shell-canvas);
 }
 
-[data-ui-style="tactile"] .app-active-item:not(:focus-visible) {
+.app-active-item:not(:focus-visible) {
  border-color: oklch(0 0 0 / 0);
 }
 
-[data-ui-style="tactile"] rt .text-warning {
+rt .text-warning {
  color: var(--theme-pinyin-review);
 }
 

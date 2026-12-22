@@ -5,7 +5,7 @@ import "./theme-palettes.css";
 import "./surface-system.css";
 import "./responsive-system.css";
 import { AppErrorFallback } from "@/components/layout/feedback/AppErrorFallback";
-import { DEFAULT_UI_STYLE, THEME_BOOTSTRAP_SCRIPT } from "@/components/layout/theme/theme-contract";
+import { THEME_BOOTSTRAP_SCRIPT } from "@/components/layout/theme/theme-contract";
 
 export default function GlobalError({
  error,
@@ -30,7 +30,6 @@ export default function GlobalError({
    data-theme="light"
    data-theme-mode="system"
    data-palette="editorial"
-   data-ui-style={DEFAULT_UI_STYLE}
    suppressHydrationWarning
    className="font-sans"
   >

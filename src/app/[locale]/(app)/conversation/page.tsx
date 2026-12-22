@@ -12,7 +12,7 @@ export default function ConversationPage() {
  return (
   <>
    <SkillsHubHeaderContext sectionId="conversation" />
-   <div className="hanzihome-static-page h-full min-h-0 min-w-0 p-3 sm:p-5 lg:p-6">
+   <div className="hanzihome-static-page h-full min-h-0 min-w-0">
     <AiConversationWorkspace />
    </div>
   </>

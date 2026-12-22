@@ -1,9 +1,17 @@
 "use client";
 
-import { useId, useState } from "react";
-import { ChevronDown, FolderPlus, PictureInPicture2, RotateCw, Search } from "lucide-react";
+import { useState } from "react";
+import { FolderPlus, ListChecks, PictureInPicture2, RotateCw, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import {
+ SidePanel,
+ SidePanelCount,
+ SidePanelMiniItem,
+ SidePanelSheet,
+ SidePanelTrigger,
+ useSidePanelSize,
+} from "@/components/layout/workspace/side-panel";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { Checkbox } from "@/components/ui/forms/checkbox";
@@ -16,8 +24,7 @@ import {
  SelectTrigger,
  SelectValue,
 } from "@/components/ui/forms/select";
-import { Card } from "@/components/ui/layout/card";
-import { HanziAwareText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import { HanziInlineText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { cn } from "@/lib/utils";
 import { ItVocabScopeSelect } from "./UnifiedVocabStudyHubScopeSelects";
 import { VocabHubSourceSelect } from "./UnifiedVocabStudyHubSourceSelect";
@@ -28,11 +35,12 @@ import { stripLessonNumberPrefix } from "./vocab-hub-model";
 type VocabStudyHubDeck = ReturnType<typeof useVocabStudyHubDeck>;
 
 const ALL_BOOKS = "all";
+const PANEL_ID = "vocab-lessons";
 
 /**
  * The "Chọn bài" column: source, textbook and lesson checkboxes (or the source's own scope
- * picker), the selected summary with "Bỏ chọn", and the PiP launcher. Below `lg` it collapses
- * behind a summary toggle so the word grid stays first on a phone.
+ * picker), the selected summary with "Bỏ chọn", and the PiP launcher. Below `lg` one button
+ * sums up the choice and opens the same content in a sheet, so the words stay first on a phone.
  */
 export function UnifiedVocabStudyHubLessonPicker({
  deck,
@@ -54,8 +62,8 @@ export function UnifiedVocabStudyHubLessonPicker({
  onLaunchPip: () => void;
 }) {
  const t = useTranslations("BusinessChinese.vocabHub.workspace");
- const panelId = useId();
- const [isPanelOpen, setIsPanelOpen] = useState(false);
+ const [isSheetOpen, setIsSheetOpen] = useState(false);
+ const { setIsMini } = useSidePanelSize(PANEL_ID);
  const { sourceMode, selectedBookmarkedLessons } = deck;
  const { anyLesson } = deck;
  const tAny = useTranslations("BusinessChinese.vocabHub.anyLesson");
@@ -77,137 +85,182 @@ export function UnifiedVocabStudyHubLessonPicker({
   if (isLibrary) anyLesson.setLessonsChecked(anyLesson.checkedLessonIds, false);
  };
 
- return (
-  <Card
-   variant="section"
-   padding="md"
-   className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-0 lg:self-start"
-  >
+ const totals = isBookmarked
+  ? t("pickerMeta", {
+     lessons: deck.totalBookmarkedLessons,
+     words: deck.allBookmarkedVocabCount,
+    })
+  : undefined;
+ const content = (
+  <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 px-1">
+   <VocabHubSourceSelect deck={deck} size="sm" className="w-full shrink-0" />
+
+   {isBookmarked ? (
+    <LessonChecklist
+     groups={deck.bookmarkedGroups}
+     selectedIds={new Set(selectedBookmarkedLessons.map((lesson) => lesson.id))}
+     onCheckedChange={deck.setBookmarkedLessonsChecked}
+     emptyText={t("noBookmarks")}
+     startWithFirstBook={false}
+    />
+   ) : null}
+
+   {sourceMode === "it-quick" ? (
+    <ItVocabScopeSelect
+     itCorpus={deck.itCorpus}
+     itSelection={deck.itSelection}
+     setItSelection={deck.setItSelection}
+    />
+   ) : null}
+
+   {isLibrary ? (
+    <LessonChecklist
+     groups={anyLesson.textbookGroups}
+     selectedIds={new Set(anyLesson.checkedLessonIds)}
+     onCheckedChange={anyLesson.setLessonsChecked}
+     emptyText={anyLesson.isSummaryLoading ? tAny("summariesLoading") : tAny("summariesError")}
+     startWithFirstBook
+    />
+   ) : null}
+   {isLibrary && anyLesson.canRetry ? (
+    <Button type="button" size="compact" variant="outline" onClick={anyLesson.retry}>
+     <RotateCw />
+     <span>{tAny("retry")}</span>
+    </Button>
+   ) : null}
+
+   {sourceMode === "custom-vault" ? (
+    <Button
+     type="button"
+     size="toolbar"
+     variant={isVaultDrawerOpen ? "active" : "outline"}
+     aria-expanded={isVaultDrawerOpen}
+     onClick={() => {
+      setIsSheetOpen(false);
+      onToggleVaultDrawer();
+     }}
+    >
+     <FolderPlus />
+     <span>
+      {isVaultDrawerOpen
+       ? t("vaultHide")
+       : t("vaultManage", { count: deck.customVocabItems.length })}
+     </span>
+    </Button>
+   ) : null}
+  </div>
+ );
+ const pipLabel = isPipActive ? t("learningInPip") : t("learnInPip");
+ const footer = (
+  // Two rows in the panel; one row in the sheet, so a phone shows more lessons.
+  <div className="grid min-w-0 flex-1 gap-2 in-data-[slot=side-panel-sheet]:grid-cols-[minmax(0,1fr)_auto] in-data-[slot=side-panel-sheet]:gap-3">
+   <div className="flex min-h-8 min-w-0 items-center justify-between gap-1">
+    <Typography as="p" variant="caption" tone="muted" className="tabular-nums">
+     {isBookmarked || isLibrary
+      ? t("selectedSummary", {
+         lessons: checkedLessonCount,
+         words: isLibrary ? anyLesson.checkedVocabCount : selectedWordCount,
+        })
+      : t("summaryWords", { count: selectedWordCount })}
+    </Typography>
+    {checkedLessonCount > 0 ? (
+     <Button
+      type="button"
+      variant="ghost"
+      size="inline"
+      className="min-h-9 shrink-0 in-data-[slot=side-panel-sheet]:min-h-11"
+      onClick={clearCheckedLessons}
+     >
+      {t("clearSelection")}
+     </Button>
+    ) : null}
+   </div>
    <Button
     type="button"
-    variant="outline"
-    size="toolbar"
-    className="w-full justify-between lg:hidden"
-    aria-expanded={isPanelOpen}
-    aria-controls={panelId}
-    onClick={() => setIsPanelOpen((open) => !open)}
+    size="touch"
+    variant={isPipActive ? "active" : "default"}
+    disabled={!canLaunchPip}
+    onClick={() => {
+     setIsSheetOpen(false);
+     onLaunchPip();
+    }}
    >
-    <span className="min-w-0 truncate">
-     {isBookmarked
-      ? `${selectionTitle} · ${t("pickerMeta", {
-         lessons: selectedBookmarkedLessons.length,
-         words: selectedWordCount,
-        })}`
-      : `${selectionTitle} · ${t("wordCount", { count: selectedWordCount })}`}
-    </span>
-    <span className="flex shrink-0 items-center gap-1">
-     {t("pickerToggle")}
-     <ChevronDown className={cn("transition-transform", isPanelOpen && "rotate-180")} />
-    </span>
+    <PictureInPicture2 />
+    <span>{pipLabel}</span>
    </Button>
+  </div>
+ );
 
-   <div
-    id={panelId}
-    className={cn("min-w-0 flex-col gap-3 lg:flex", isPanelOpen ? "flex" : "hidden")}
-   >
-    <div className="flex items-baseline justify-between gap-2">
-     <Typography as="h2" variant="cardTitle">
-      {t("pickerTitle")}
-     </Typography>
-     {isBookmarked ? (
-      <Typography as="span" variant="bodySmall" tone="muted" className="tabular-nums">
-       {t("pickerMeta", {
-        lessons: deck.totalBookmarkedLessons,
-        words: deck.allBookmarkedVocabCount,
-       })}
-      </Typography>
-     ) : null}
-    </div>
-
-    <VocabHubSourceSelect deck={deck} className="w-full" />
-
-    {isBookmarked ? (
-     <LessonChecklist
-      groups={deck.bookmarkedGroups}
-      selectedIds={new Set(selectedBookmarkedLessons.map((lesson) => lesson.id))}
-      onCheckedChange={deck.setBookmarkedLessonsChecked}
-      emptyText={t("noBookmarks")}
-      startWithFirstBook={false}
-     />
-    ) : null}
-
-    {sourceMode === "it-quick" ? (
-     <ItVocabScopeSelect
-      itCorpus={deck.itCorpus}
-      itSelection={deck.itSelection}
-      setItSelection={deck.setItSelection}
-     />
-    ) : null}
-
-    {isLibrary ? (
-     <LessonChecklist
-      groups={anyLesson.textbookGroups}
-      selectedIds={new Set(anyLesson.checkedLessonIds)}
-      onCheckedChange={anyLesson.setLessonsChecked}
-      emptyText={anyLesson.isSummaryLoading ? tAny("summariesLoading") : tAny("summariesError")}
-      startWithFirstBook
-     />
-    ) : null}
-    {isLibrary && anyLesson.canRetry ? (
-     <Button type="button" size="compact" variant="outline" onClick={anyLesson.retry}>
-      <RotateCw />
-      <span>{tAny("retry")}</span>
-     </Button>
-    ) : null}
-
-    {sourceMode === "custom-vault" ? (
-     <Button
-      type="button"
-      size="toolbar"
-      variant={isVaultDrawerOpen ? "active" : "outline"}
-      aria-expanded={isVaultDrawerOpen}
-      onClick={onToggleVaultDrawer}
-     >
-      <FolderPlus />
-      <span>
-       {isVaultDrawerOpen
-        ? t("vaultHide")
-        : t("vaultManage", { count: deck.customVocabItems.length })}
-      </span>
-     </Button>
-    ) : null}
-
-    <div className="grid gap-2 border-t border-border-default pt-3">
-     <div className="flex items-center justify-between gap-2">
-      <Typography as="p" variant="label" className="tabular-nums">
-       {isBookmarked || isLibrary
-        ? t("selectedSummary", {
-           lessons: checkedLessonCount,
-           words: isLibrary ? anyLesson.checkedVocabCount : selectedWordCount,
-          })
-        : t("summaryWords", { count: selectedWordCount })}
-      </Typography>
-      {checkedLessonCount > 0 ? (
-       <Button type="button" variant="ghost" size="compact" onClick={clearCheckedLessons}>
-        {t("clearSelection")}
-       </Button>
-      ) : null}
-     </div>
-     <Button
-      type="button"
-      size="touch"
-      variant={isPipActive ? "active" : "default"}
+ return (
+  <>
+   <SidePanel
+    panelId={PANEL_ID}
+    label={t("pickerTitle")}
+    count={totals}
+    ownsScroll={false}
+    sticky
+    inset
+    className="hidden lg:flex"
+    footer={footer}
+    miniFooter={
+     <SidePanelMiniItem
+      label={pipLabel}
+      active={isPipActive}
       disabled={!canLaunchPip}
       onClick={onLaunchPip}
      >
       <PictureInPicture2 />
-      <span>{isPipActive ? t("learningInPip") : t("learnInPip")}</span>
-     </Button>
-    </div>
-   </div>
-  </Card>
+     </SidePanelMiniItem>
+    }
+    mini={
+     <>
+      <SidePanelMiniItem label={t("lessonSearch")} onClick={() => setIsMini(false)}>
+       <Search />
+      </SidePanelMiniItem>
+      <SidePanelMiniItem
+       label={`${selectionTitle} · ${t("wordCount", { count: selectedWordCount })}`}
+       active
+       onClick={() => setIsMini(false)}
+      >
+       <ListChecks />
+       {checkedLessonCount > 0 ? <span>{checkedLessonCount}</span> : null}
+      </SidePanelMiniItem>
+     </>
+    }
+   >
+    {content}
+   </SidePanel>
+
+   <SidePanelTrigger
+    label={t("pickerToggle")}
+    icon={<ListChecks />}
+    meta={
+     isBookmarked
+      ? t("pickerMeta", { lessons: selectedBookmarkedLessons.length, words: selectedWordCount })
+      : t("wordCount", { count: selectedWordCount })
+    }
+    className="lg:hidden"
+    onClick={() => setIsSheetOpen(true)}
+   >
+    {selectionTitle}
+   </SidePanelTrigger>
+   <SidePanelSheet
+    open={isSheetOpen}
+    onOpenChange={setIsSheetOpen}
+    label={t("pickerTitle")}
+    count={totals}
+    ownsScroll={false}
+    footer={footer}
+   >
+    {content}
+   </SidePanelSheet>
+  </>
  );
 }
+
+/** 36px in the panel, 44px in the phone sheet, like the shared panel rows. */
+const checkRowClassName =
+ "flex min-h-9 min-w-0 shrink-0 cursor-pointer items-center gap-2.5 rounded-lg px-2 transition-colors hover:bg-surface-raised/70 in-data-[slot=side-panel-sheet]:min-h-11";
 
 /**
  * Textbook filter, lesson search, "Chọn tất cả" and one checkbox per lesson. Serves both the
@@ -264,10 +317,10 @@ function LessonChecklist({
  const showBookHeadings = visibleGroups.length > 1;
 
  return (
-  <div className="grid min-w-0 gap-2">
+  <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
    {groups.length > 1 ? (
     <Select value={bookKey} onValueChange={setBookKey}>
-     <SelectTrigger aria-label={t("bookSelect")} className="w-full min-w-0">
+     <SelectTrigger aria-label={t("bookSelect")} size="sm" className="w-full min-w-0 shrink-0">
       <SelectValue />
      </SelectTrigger>
      <SelectContent align="start">
@@ -287,7 +340,7 @@ function LessonChecklist({
     </Typography>
    )}
 
-   <label className="relative flex min-w-0">
+   <label className="relative flex min-w-0 shrink-0">
     <span className="sr-only">{t("lessonSearch")}</span>
     <Input
      type="search"
@@ -302,7 +355,7 @@ function LessonChecklist({
     <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
    </label>
 
-   <label className="flex min-w-0 cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5">
+   <label className={checkRowClassName}>
     <Checkbox
      checked={allVisibleChecked}
      onCheckedChange={(checked) => onCheckedChange(visibleLessonIds, checked === true)}
@@ -318,12 +371,12 @@ function LessonChecklist({
    <div
     role="group"
     aria-label={t("lessonListAria")}
-    className="grid max-h-[min(56vh,30rem)] min-w-0 gap-2 overflow-y-auto pr-1 scrollbar-soft"
+    className="grid min-h-0 min-w-0 flex-1 content-start gap-2 overflow-y-auto overscroll-contain scrollbar-soft"
    >
     {visibleGroups.map((group, groupIndex) => (
      <div
       key={group.bookKey}
-      className={cn("grid min-w-0 gap-1", groupIndex > 0 && "border-t border-border-subtle pt-2")}
+      className={cn("grid min-w-0 gap-0.5", groupIndex > 0 && "border-t border-border-subtle pt-2")}
      >
       {showBookHeadings ? (
        <Typography as="p" variant="bodySmall" tone="muted" className="px-2">
@@ -336,28 +389,23 @@ function LessonChecklist({
        return (
         <label
          key={lesson.id}
-         className={cn(
-          "flex min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border px-2.5 py-1.5 transition-colors",
-          isChecked
-           ? "border-border-default/80 bg-bg-subtle/80 hover:bg-bg-subtle"
-           : "border-transparent hover:bg-bg-subtle/50",
-         )}
+         title={lesson.title}
+         className={cn(checkRowClassName, isChecked ? "text-text-primary" : "text-text-secondary")}
         >
          <Checkbox
           checked={isChecked}
           onCheckedChange={(checked) => onCheckedChange([lesson.id], checked === true)}
          />
-         <span className="grid min-w-0 flex-1 gap-0.5">
-          <Typography as="span" variant="label" weight="semibold">
-           {t("lessonNumber", { number: lesson.number })}
-          </Typography>
+         <span className="min-w-0 flex-1 truncate text-sm">
+          {t("lessonNumber", { number: lesson.number })}
           {lessonTitle ? (
-           <HanziAwareText text={lessonTitle} variant="bodySmall" tone="muted" clamp="one" />
+           <>
+            {" · "}
+            <HanziInlineText text={lessonTitle} />
+           </>
           ) : null}
          </span>
-         <Typography as="span" variant="bodySmall" tone="muted" className="shrink-0 tabular-nums">
-          {t("wordCount", { count: lesson.vocabCount })}
-         </Typography>
+         <SidePanelCount>{t("wordCount", { count: lesson.vocabCount })}</SidePanelCount>
         </label>
        );
       })}

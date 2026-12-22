@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
+import { PageHeader } from "@/components/ui/layout/page-header";
 import { Typography } from "@/components/ui/display/typography";
 import {
  ReaderHanziText,
@@ -583,17 +584,6 @@ export function HumanitiesTrackWorkspace({
 
  return (
   <div className="grid min-w-0 gap-5">
-   <header className="grid gap-2">
-    <Typography as="span" variant="overline" tone="accent" weight="black">
-     {t("eyebrow")}
-    </Typography>
-    <Typography as="h1" variant="pageTitle" weight="black">
-     {trackTitle}
-    </Typography>
-    <Typography as="p" variant="body" tone="muted" className="max-w-3xl">
-     {trackDescription}
-    </Typography>
-   </header>
    <nav className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label={shellT("navAria")}>
     <Button asChild variant="navigation" wrap="normal">
      <Link href="/humanities">{shellT("nav.program")}</Link>
@@ -605,6 +595,7 @@ export function HumanitiesTrackWorkspace({
      <Link href="/humanities/history">{shellT("nav.history")}</Link>
     </Button>
    </nav>
+   <PageHeader hideTitle title={trackTitle} description={trackDescription} />
    <Card variant="section" padding="md" className="grid gap-3">
     <div className="flex flex-wrap items-start justify-between gap-2">
      <div className="grid gap-1">

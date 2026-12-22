@@ -36,23 +36,25 @@ override generic shadcn or vendor guidance.
 
 ## Canonical patterns
 
-| Pattern           | Source                                    | Status                                         |
-| ----------------- | ----------------------------------------- | ---------------------------------------------- |
-| EmptyState        | `src/components/patterns/empty-state.tsx` | canonical                                      |
-| CommandDialog     | target                                    | deferred until global-search product migration |
-| ResponsiveOverlay | target                                    | deferred until repeated contract is proven     |
+| Pattern           | Source                                     | Status                                         |
+| ----------------- | ------------------------------------------ | ---------------------------------------------- |
+| EmptyState        | `src/components/patterns/empty-state.tsx`  | canonical                                      |
+| SettingsRow       | `src/components/patterns/settings-row.tsx` | canonical settings row and hairline group      |
+| CommandDialog     | target                                     | deferred until global-search product migration |
+| ResponsiveOverlay | target                                     | deferred until repeated contract is proven     |
 
 ## Stable feature-owned compositions
 
 These are product/domain compositions, not replacement primitives.
 
-| Composition                     | Owner                                                                       | Contract                                                                  |
-| ------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| HanziHome workspace bar         | `src/features/hanzihome/components/layout/WorkspaceToolbar.tsx`             | feature chrome; children remain canonical controls                        |
-| HanziHome reader quick menu     | `src/features/hanzihome/HanziHomeReadingSettingsSection.tsx`                | lesson-toolbar-only font/size/reveal/visibility preferences               |
-| HanziHome Header context bridge | `src/features/hanzihome/components/layout/HanziHomeHeaderContextBridge.tsx` | owner-safe lesson breadcrumb registration into shared Header slot         |
-| Skills Hub Header context       | `src/features/skills-hub/SkillsHubHeaderContext.tsx`                        | feature-owned contextual breadcrumb and section switcher into Header slot |
-| HanziHome search bridge         | `src/features/hanzihome/search/HanziHomeGlobalSearchBridge.tsx`             | feature data/results/navigation over shared open/query interaction state  |
+| Composition                        | Owner                                                                       | Contract                                                                  |
+| ---------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| In-page side panel and phone sheet | `src/components/layout/workspace/side-panel.tsx`                            | canonical for every list beside page content; full and mini size          |
+| HanziHome workspace bar            | `src/features/hanzihome/components/layout/WorkspaceToolbar.tsx`             | feature chrome; children remain canonical controls                        |
+| HanziHome reader quick menu        | `src/features/hanzihome/HanziHomeReadingSettingsSection.tsx`                | lesson-toolbar-only font/size/reveal/visibility preferences               |
+| HanziHome Header context bridge    | `src/features/hanzihome/components/layout/HanziHomeHeaderContextBridge.tsx` | owner-safe lesson breadcrumb registration into shared Header slot         |
+| Skills Hub Header context          | `src/features/skills-hub/SkillsHubHeaderContext.tsx`                        | feature-owned contextual breadcrumb and section switcher into Header slot |
+| HanziHome search bridge            | `src/features/hanzihome/search/HanziHomeGlobalSearchBridge.tsx`             | feature data/results/navigation over shared open/query interaction state  |
 
 Do not promote these to `src/components/ui` unless the same semantic contract is
 proven outside the feature.
@@ -122,7 +124,6 @@ The following remain candidates, not approved primitives:
 
 - Alert/callout;
 - feature-neutral command/listbox composite;
-- generic SettingsMenu row anatomy;
 - form field system consolidation;
 - generic CRUD ActionMenu alias.
 

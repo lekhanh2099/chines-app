@@ -3,19 +3,18 @@ import { cn } from "@/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const badgeVariants = cva(
- "inline-flex items-center gap-1.5 rounded-full font-bold tactile:border-transparent [&_svg]:size-3.5 [&_svg]:shrink-0",
+ "inline-flex items-center gap-1.5 rounded-full font-bold border-transparent [&_svg]:size-3.5 [&_svg]:shrink-0",
  {
   variants: {
    variant: {
-    default: "border border-border-default bg-bg-subtle text-text-secondary",
-    accent: "border border-accent/30 bg-accent-subtle text-accent-text",
-    warning: "border border-warning/30 bg-warning-subtle text-warning-text",
-    danger: "border border-danger/30 bg-danger-subtle text-danger-text",
-    success: "border border-success/30 bg-success-subtle text-success-text",
-    info: "border border-info/30 bg-info-subtle text-info-text",
-    purple: "border border-purple/30 bg-purple-subtle text-purple-text",
-    count:
-     "tactile:min-w-5 tactile:justify-center tactile:bg-surface-muted tactile:text-foreground-muted tactile:tabular-nums",
+    default: "border bg-bg-subtle text-text-secondary",
+    accent: "border bg-accent-subtle text-accent-text",
+    warning: "border bg-warning-subtle text-warning-text",
+    danger: "border bg-danger-subtle text-danger-text",
+    success: "border bg-success-subtle text-success-text",
+    info: "border bg-info-subtle text-info-text",
+    purple: "border bg-purple-subtle text-purple-text",
+    count: "min-w-5 justify-center bg-surface-muted text-foreground-muted tabular-nums",
    },
    size: {
     sm: "px-2 py-0.5 text-[0.625rem]",

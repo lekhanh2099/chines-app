@@ -1,4 +1,8 @@
 {
+ "sidePanel": {
+  "collapse": "Thu gọn {label}",
+  "expand": "Mở rộng {label}"
+ },
  "navigation": {
   "aria": {
    "main": "Điều hướng chính",
@@ -65,7 +69,6 @@
    "skillsHub": "Kỹ năng",
    "notes": "Ghi chú"
   },
-  "sidebarLabel": "thanh điều hướng",
   "expandContext": "Mở thanh bên",
   "collapseContext": "Thu gọn thanh bên",
   "more": "Thêm",
@@ -79,7 +82,6 @@
   "studyControls": "Tùy chỉnh hiển thị & nghe",
   "darkTheme": "Giao diện tối",
   "darkThemeShort": "Chế độ tối",
-  "tactileUi": "Trải nghiệm UI mới",
   "pageLookup": "Tra từ trên trang này",
   "focusMode": "Chế độ tập trung",
   "connectionLost": "Mất kết nối",
@@ -90,7 +92,6 @@
   "lessonNavigationAria": "Chuyển nhanh bài học",
   "chooseLessonAria": "Chọn bài học",
   "lessonOption": "Bài {number}: {title}",
-  "openAllSettings": "Mở tất cả cài đặt",
   "showPinyin": "Hiện phiên âm Pinyin",
   "hidePinyin": "Ẩn phiên âm Pinyin",
   "showMeaning": "Hiện bản dịch tiếng Việt",
@@ -119,21 +120,11 @@
   }
  },
  "breadcrumbs": {
-  "home": "Trang chủ",
-  "skillsHub": "Luyện kỹ năng",
-  "study": "Học",
-  "reader": "Trang học",
-  "notebook": "Sổ tay",
-  "settings": "Cài đặt",
-  "radicals": "Bộ thủ",
-  "hanzihome": "Giáo trình",
-  "memoryTips": "Nhắc nhanh",
-  "htmlArtifacts": "Tệp HTML",
-  "apiDocs": "API & tích hợp",
-  "notes": "Ghi chú",
-  "sharedNote": "Chia sẻ",
   "more": "Thêm",
-  "account": "Tài khoản của tôi"
+  "account": "Tài khoản của tôi",
+  "sharedNote": "Chia sẻ",
+  "humanitiesPoetry": "Thơ văn",
+  "humanitiesHistory": "Lịch sử–tư tưởng"
  },
  "profile": {
   "open": "Mở hồ sơ",
@@ -256,12 +247,12 @@
   },
   "account": {
    "title": "Tài khoản của tôi",
-   "backToMore": "Quay lại Thêm",
    "emailLabel": "Email",
    "providerLabel": "Đăng nhập bằng",
    "openSettings": "Mở cài đặt ứng dụng",
    "sessionsTitle": "Phiên đăng nhập",
    "currentDevice": "Thiết bị này",
+   "otherDevices": "Thiết bị khác",
    "activeSession": "Đang sử dụng",
    "thisDeviceBadge": "Máy này",
    "signOutOthersDescription": "Đăng xuất tài khoản khỏi các trình duyệt và thiết bị khác."

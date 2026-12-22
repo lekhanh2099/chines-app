@@ -16,7 +16,7 @@ import { QueryProvider } from "@/components/providers/QueryProvider";
 import { TooltipProvider } from "@/components/ui/overlays/tooltip";
 import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
 import { routing } from "@/i18n/routing";
-import { DEFAULT_UI_STYLE, THEME_BOOTSTRAP_SCRIPT } from "@/components/layout/theme/theme-contract";
+import { THEME_BOOTSTRAP_SCRIPT } from "@/components/layout/theme/theme-contract";
 
 import { PwaServiceWorkerRetirement } from "@/components/layout/runtime/PwaServiceWorkerRetirement";
 import { AutoSyncReconnectBridge } from "@/features/hanzihome/components/layout/AutoSyncReconnectBridge";
@@ -68,7 +68,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
    data-theme="light"
    data-theme-mode="system"
    data-palette="editorial"
-   data-ui-style={DEFAULT_UI_STYLE}
    suppressHydrationWarning
    className="font-sans"
   >

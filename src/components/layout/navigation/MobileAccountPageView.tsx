@@ -1,26 +1,12 @@
 "use client";
 
-import { useContext, useState } from "react";
-import { QueryClientContext } from "@tanstack/react-query";
-import { useLocale, useTranslations } from "next-intl";
-import {
- ChevronLeft,
- LaptopMinimal,
- LogOut,
- Settings,
- ShieldCheck,
- Smartphone,
-} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { LaptopMinimal, LogOut, Settings, ShieldCheck, Smartphone } from "lucide-react";
 
-import {
- getAccountProfile,
- signOutLocalSession,
- signOutOtherSessions,
-} from "@/components/layout/header/profile-account";
+import { AccountAvatar } from "@/components/layout/header/AccountAvatar";
+import { useAccountSession } from "@/components/layout/header/use-account-session";
 import { PageContainer } from "@/components/layout/workspace/page-container";
-import { useOptionalClientSession } from "@/components/providers/QueryProvider";
 import { Button } from "@/components/ui/actions/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/display/avatar";
 import { Badge } from "@/components/ui/display/badge";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
@@ -29,88 +15,21 @@ import { Separator } from "@/components/ui/layout/separator";
 import { Link } from "@/i18n/navigation";
 
 export function MobileAccountPageView() {
- const locale = useLocale();
  const t = useTranslations("Shell");
  const tCommon = useTranslations("Common");
- const session = useOptionalClientSession();
- const queryClient = useContext(QueryClientContext);
- const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null);
- const [isSigningOutOthers, setIsSigningOutOthers] = useState(false);
- const [isSigningOut, setIsSigningOut] = useState(false);
-
- const profile = getAccountProfile(session?.user ?? null, {
-  missingEmail: t("profile.missingEmail"),
-  defaultName: t("profile.defaultName"),
-  locale,
- });
- const showAvatar = Boolean(profile.avatarUrl && failedAvatarUrl !== profile.avatarUrl);
-
- const handleLogoutOthers = async () => {
-  if (!session || isSigningOutOthers) return;
-  setIsSigningOutOthers(true);
-  try {
-   await signOutOtherSessions({
-    supabase: session.supabase,
-    onSuccess: () => {},
-    failedMessage: t("profile.logoutOthersFailed"),
-    successMessage: t("profile.logoutOthersSuccess"),
-   });
-  } finally {
-   setIsSigningOutOthers(false);
-  }
- };
-
- const handleLogout = async () => {
-  if (!session || isSigningOut) return;
-  setIsSigningOut(true);
-  try {
-   await signOutLocalSession({
-    supabase: session.supabase,
-    queryClient,
-    locale,
-    onSuccess: () => {},
-    failedMessage: t("profile.logoutFailed"),
-    successMessage: t("profile.logoutSuccess"),
-   });
-  } finally {
-   setIsSigningOut(false);
-  }
- };
+ const { profile, canSignOut, canSignOutOthers, signOut, signOutOthers } = useAccountSession();
 
  return (
   <PageContainer>
    <div className="grid w-full gap-4 pb-4">
-    <div className="flex items-center gap-2.5">
-     <Button
-      variant="outline"
-      size="icon"
-      asChild
-      aria-label={t("morePage.account.backToMore")}
-      title={t("morePage.account.backToMore")}
-     >
-      <Link href="/more">
-       <ChevronLeft />
-      </Link>
-     </Button>
-     <Typography as="h1" variant="pageTitle">
-      {t("morePage.account.title")}
-     </Typography>
-    </div>
+    <Typography as="h1" variant="pageTitle" className="sr-only">
+     {t("morePage.account.title")}
+    </Typography>
 
     <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
      <Card variant="section" padding="lg" className="grid gap-4">
       <div className="flex items-center gap-3">
-       <Avatar size="lg" tone="accent">
-        {showAvatar && profile.avatarUrl ? (
-         <AvatarImage
-          src={profile.avatarUrl}
-          alt=""
-          referrerPolicy="no-referrer"
-          onError={() => setFailedAvatarUrl(profile.avatarUrl)}
-         />
-        ) : null}
-        <AvatarFallback>{profile.initial}</AvatarFallback>
-       </Avatar>
+       <AccountAvatar profile={profile} size="lg" />
        <div className="grid min-w-0 flex-1 gap-0.5">
         <Typography as="h2" variant="cardTitle" clamp="one">
          {profile.name}
@@ -146,7 +65,7 @@ export function MobileAccountPageView() {
       </dl>
 
       <Button variant="outline" size="touch" asChild className="w-full">
-       <Link href="/settings?section=app">
+       <Link href="/settings">
         <Settings data-icon="inline-start" />
         {t("morePage.account.openSettings")}
        </Link>
@@ -189,8 +108,8 @@ export function MobileAccountPageView() {
         variant="outline"
         size="touch"
         className="w-full"
-        disabled={!session || isSigningOutOthers}
-        onClick={handleLogoutOthers}
+        disabled={!canSignOutOthers}
+        onClick={() => void signOutOthers()}
        >
         <LaptopMinimal data-icon="inline-start" />
         {tCommon("actions.signOutOthers")}
@@ -202,8 +121,8 @@ export function MobileAccountPageView() {
        variant="destructive"
        size="touch"
        className="w-full"
-       disabled={!session || isSigningOut}
-       onClick={handleLogout}
+       disabled={!canSignOut}
+       onClick={() => void signOut()}
       >
        <LogOut data-icon="inline-start" />
        {tCommon("actions.signOut")}

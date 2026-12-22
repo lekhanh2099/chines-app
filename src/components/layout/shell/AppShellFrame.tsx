@@ -64,7 +64,7 @@ export function AppShellFrame({ sidebar, children }: { sidebar: ReactNode; child
   <div
    className={cn(
     "app-shell flex h-dvh w-full min-w-0 items-stretch overflow-hidden bg-background text-foreground",
-    inset && "tactile:lg:bg-shell-canvas tactile:lg:py-2.5 tactile:lg:pr-2.5",
+    inset && "lg:bg-shell-canvas lg:py-2.5 lg:pr-2.5",
    )}
   >
    {sidebar}
@@ -72,7 +72,7 @@ export function AppShellFrame({ sidebar, children }: { sidebar: ReactNode; child
     className={cn(
      "flex h-dvh min-h-0 min-w-0 flex-1 flex-col overflow-hidden",
      inset &&
-      "tactile:lg:h-full tactile:lg:rounded-xl tactile:lg:border tactile:lg:border-transparent tactile:lg:bg-surface tactile:lg:shadow-tactile-shell",
+      "lg:h-full lg:rounded-xl lg:border lg:border-transparent lg:bg-surface lg:shadow-tactile-shell",
     )}
    >
     {children}

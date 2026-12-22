@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -18,9 +19,11 @@ type VocabStudyHubDeck = ReturnType<typeof useVocabStudyHubDeck>;
 /** Picks the hub's word source: bookmarked lessons, IT quick study, private vault or any lesson. */
 export function VocabHubSourceSelect({
  deck,
+ size = "compact",
  className,
 }: {
  deck: VocabStudyHubDeck;
+ size?: ComponentProps<typeof SelectTrigger>["size"];
  className?: string;
 }) {
  const t = useTranslations("BusinessChinese.vocabHub");
@@ -36,7 +39,7 @@ export function VocabHubSourceSelect({
    value={deck.sourceMode}
    onValueChange={(value) => deck.setUserSelectedSource(parseSourceMode(value))}
   >
-   <SelectTrigger size="compact" aria-label={t("workspace.sourceSelect")} className={className}>
+   <SelectTrigger size={size} aria-label={t("workspace.sourceSelect")} className={className}>
     <SelectValue placeholder={labels[deck.sourceMode]}>{labels[deck.sourceMode]}</SelectValue>
    </SelectTrigger>
    <SelectContent align="end">

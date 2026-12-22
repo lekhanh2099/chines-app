@@ -88,7 +88,7 @@ export function RadicalWorkspace({ radicals: catalog }: RadicalWorkspaceProps) {
       </StudyInstructionText>
      </Card>
     ) : (
-     <div className="grid w-full min-w-0 gap-3 p-2 sm:p-3">
+     <div className="grid w-full min-w-0 gap-3 pb-2">
       <section className="grid gap-2" aria-labelledby="radical-list-heading">
        <Typography as="h2" variant="pageTitle" id="radical-list-heading" className="sr-only">
         {t("allRadicals")}

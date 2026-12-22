@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
 
+import { SidePanelMiniDivider } from "@/components/layout/workspace/side-panel";
 import { Button } from "@/components/ui/actions/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/overlays/tooltip";
 import { cn } from "@/lib/utils";
@@ -26,8 +27,6 @@ export function TactileSidebar({
  children: ReactNode;
 }) {
  const t = useTranslations("Shell");
- const dockGroupClass =
-  "tactile:flex tactile:shrink-0 tactile:flex-col tactile:items-center tactile:gap-1 tactile:rounded-xl tactile:border tactile:border-transparent tactile:bg-inverse-surface tactile:py-2 tactile:shadow-tactile-dock";
  const toggleLabel = t(isCollapsed ? "navigation.expandContext" : "navigation.collapseContext");
  const searchLabel = t("header.search");
  const openSearchLabel = t("header.openSearch");
@@ -36,21 +35,16 @@ export function TactileSidebar({
   <aside
    className={cn(
     "nova-shell-sidebar sticky top-0 hidden h-full min-h-0 shrink-0 flex-col overflow-hidden lg:flex",
-    isCollapsed ? "gap-2 tactile:w-14" : "tactile:w-60",
+    isCollapsed ? "w-14" : "w-60",
    )}
   >
    {isCollapsed ? (
-    <div className="flex min-h-0 w-14 flex-1 flex-col overflow-y-auto pr-1 pl-2.5 scrollbar-soft">
-     <div
-      className={cn(
-       dockGroupClass,
-       "motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200",
-      )}
-     >
+    <div className="flex min-h-0 w-14 flex-1 flex-col overflow-y-auto scrollbar-soft">
+     <div className="flex shrink-0 flex-col items-center gap-1 py-2 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
       <Tooltip>
        <TooltipTrigger asChild>
         <Button
-         variant="railDock"
+         variant="navigationRail"
          size="icon-round"
          data-sidebar-toggle
          aria-expanded={false}
@@ -65,7 +59,7 @@ export function TactileSidebar({
       <Tooltip>
        <TooltipTrigger asChild>
         <Button
-         variant="railDock"
+         variant="navigationRail"
          size="icon-round"
          aria-label={openSearchLabel}
          onClick={onOpenSearch}
@@ -75,10 +69,7 @@ export function TactileSidebar({
        </TooltipTrigger>
        <TooltipContent side="right">{searchLabel}</TooltipContent>
       </Tooltip>
-      <span
-       aria-hidden="true"
-       className="tactile:h-px tactile:w-6 tactile:bg-inverse-surface-raised"
-      />
+      <SidePanelMiniDivider />
       <nav aria-label={t("navigation.aria.dock")} className="flex flex-col items-center gap-1">
        {dockNavigation}
       </nav>
@@ -126,8 +117,8 @@ export function TactileSidebar({
        aria-label={t("navigation.aria.main")}
        className={cn(
         "min-h-0 flex-1 overflow-y-auto px-1.5 pt-1 pb-2.5 scrollbar-soft motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200",
-        "tactile:[&>div>section+section]:border-t tactile:[&>div>section+section]:border-border-subtle tactile:[&>div>section+section]:py-2",
-        "tactile:[&_[id=sidebar-section-learning-reference]]:border-t tactile:[&_[id=sidebar-section-learning-reference]]:border-border-subtle tactile:[&_div.border-l]:border-border-default",
+        "[&>div>section+section]:border-t [&>div>section+section]:border-border-subtle [&>div>section+section]:py-2",
+        "[&_[id=sidebar-section-learning-reference]]:border-t [&_[id=sidebar-section-learning-reference]]:border-border-subtle [&_div.border-l]:border-border-default",
        )}
       >
        {children}
@@ -135,8 +126,13 @@ export function TactileSidebar({
      </div>
     </>
    )}
-   <div className={isCollapsed ? "w-14 shrink-0 pr-1 pl-2.5" : "w-60 shrink-0 px-2.5"}>
-    <div className={isCollapsed ? dockGroupClass : "border-t border-border-subtle px-1.5 py-2"}>
+   <div className={isCollapsed ? "w-14 shrink-0 px-2" : "w-60 shrink-0 px-2.5"}>
+    <div
+     className={cn(
+      "border-t border-border-subtle py-2",
+      isCollapsed ? "flex flex-col items-center" : "px-1.5",
+     )}
+    >
      {settingsTrigger}
     </div>
    </div>

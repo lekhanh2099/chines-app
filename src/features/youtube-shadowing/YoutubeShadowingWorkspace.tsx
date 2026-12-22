@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import { ArrowRight, AudioLines, Bookmark, Headphones, Link2, Play } from "lucide-react";
+import { ArrowRight, Bookmark, Headphones, Link2, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
@@ -10,7 +10,6 @@ import { PageContainer } from "@/components/layout/workspace/page-container";
 import { Button } from "@/components/ui/actions/button";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Link } from "@/i18n/navigation";
-import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
 import { PageHeader } from "@/components/ui/layout/page-header";
@@ -506,16 +505,7 @@ export function YoutubeShadowingWorkspace() {
   return (
    <PageContainer>
     <div className="grid min-w-0 gap-4">
-     <div className="flex min-w-0 items-start gap-3 border-b border-border-default pb-4">
-      <IconTile tone="accent" size="md">
-       <AudioLines aria-hidden="true" />
-      </IconTile>
-      <PageHeader
-       title={t("empty.title")}
-       description={t("empty.description")}
-       className="min-w-0 flex-1"
-      />
-     </div>
+     <PageHeader hideTitle title={t("empty.title")} description={t("empty.description")} />
 
      <Card variant="section" padding="lg" className="grid min-w-0 gap-4">
       <YoutubeLinkForm inputRef={linkInputRef} />
@@ -605,7 +595,7 @@ export function YoutubeShadowingWorkspace() {
     )}
 
     <DialogContent size="sm" closeLabel={t("changeVideoDialog.close")}>
-     <DialogHeader className="bg-transparent py-2.5 sm:py-3 sm:pl-5">
+     <DialogHeader className="py-2.5 sm:py-3 sm:pl-5">
       <DialogTitle icon={<Link2 aria-hidden="true" />}>{t("changeVideoDialog.title")}</DialogTitle>
       <DialogDescription className="text-sm font-normal">
        {t("changeVideoDialog.description")}

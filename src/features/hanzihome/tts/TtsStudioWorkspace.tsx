@@ -8,7 +8,7 @@ import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
-import { Typography } from "@/components/ui/display/typography";
+import { PageHeader } from "@/components/ui/layout/page-header";
 import { MandarinTtsControls } from "@/features/hanzihome/listening/MandarinTtsControls";
 import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 import { useClientSession } from "@/components/providers/QueryProvider";
@@ -149,18 +149,11 @@ export function TtsStudioWorkspace({ sourceText = "" }: { sourceText?: string })
 
  return (
   <div className="grid min-w-0 gap-3">
-   <Card variant="section" padding="md" className="grid">
-    <div className="flex flex-wrap items-start justify-between gap-3">
-     <div className="grid gap-1">
-      <Typography as="h1" variant="pageTitle" weight="black">
-       {t("heading")}
-      </Typography>
-      <Typography as="p" variant="body" tone="muted">
-       {sourceText ? t("sourceDescription") : t("description")}
-      </Typography>
-     </div>
-    </div>
-   </Card>
+   <PageHeader
+    hideTitle
+    title={t("heading")}
+    description={sourceText ? t("sourceDescription") : t("description")}
+   />
 
    <Tabs
     value={workspaceTab}

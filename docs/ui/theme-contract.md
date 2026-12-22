@@ -144,20 +144,20 @@ desktop when the environment supports browser rendering.
 `npm run ui:check` enforces the machine-detectable subset. `npm run check` remains the
 complete repository gate.
 
-## 8. Tactile preview
+## 8. Tactile shell and elevation
 
-`classic` is the default UI style. `ThemeProvider` persists the opt-in `tactile`
-style and the locale bootstrap applies `data-ui-style` before hydration. The
-existing mode and palette preferences keep their own keys.
+Tactile is the only UI style; there is no style switch or style attribute. A
+`chines-app-ui-style` value left in a browser by the retired Classic style is ignored.
+The mode and palette preferences keep their own keys.
 
-Tactile uses a low-chroma outer shell canvas, a high-contrast inverse rail and
+The app uses a low-chroma outer shell canvas, a high-contrast inverse rail and
 lightly raised interactive surfaces. Shell, pill, dock, card, and inset shadows are
-registered as semantic tokens and resolve to `none` in Classic. Matte surface
-overrides are scoped to `[data-ui-style="tactile"]` in both theme modes. Mono
+registered as semantic tokens. The base light and dark blocks in `globals.css` own
+the matte surfaces shared by the palettes; only Mono overrides them. Mono
 Light pairs a silver shell with a neutral charcoal dock. Each other palette
 keeps its accent identity with a restrained shell tint.
 
 Check Hanzi and Pinyin contrast against the actual reading surface in all seven
-palettes. Inspect Classic and Tactile on desktop, ultrawide, portrait tablet
-and mobile. Verify that Tactile collapse transitions smoothly and switches
+palettes. Inspect the app on desktop, ultrawide, portrait tablet
+and mobile. Verify that sidebar collapse transitions smoothly and switches
 widths immediately with reduced motion.

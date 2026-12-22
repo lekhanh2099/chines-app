@@ -27,7 +27,7 @@ export function WorkspaceCommandHeader({
  return (
   <header
    className={cn(
-    "sticky top-0 z-20 grid min-w-0 shrink-0 gap-1.5 border-b border-border-subtle bg-background px-2 py-2 sm:px-5 lg:px-7",
+    "sticky top-0 z-20 grid min-w-0 shrink-0 gap-1.5 border-b border-border-subtle bg-background px-3 py-2 sm:px-4 lg:px-5",
     className,
    )}
   >

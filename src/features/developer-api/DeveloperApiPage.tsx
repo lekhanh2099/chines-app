@@ -91,6 +91,7 @@ export function DeveloperApiPage() {
   <PageContainer>
    <div className="grid w-full min-w-0 gap-4">
     <PageHeader
+     hideTitle
      title="API & tích hợp"
      description="Boundary server-to-server cho curl, Postman và service riêng; không dùng browser session hay copy Supabase access token."
     />

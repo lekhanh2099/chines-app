@@ -6,9 +6,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 
+import {
+ SidePanel,
+ SidePanelSheet,
+ SidePanelTrigger,
+} from "@/components/layout/workspace/side-panel";
 import { WorkspaceCommandHeader } from "@/components/layout/workspace/workspace-command-header";
 import { QuickNoteButton } from "@/components/notes/QuickNoteButton";
-import { Button } from "@/components/ui/actions/button";
 import { Input } from "@/components/ui/forms/input";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
@@ -19,13 +23,6 @@ import {
  SelectTrigger,
  SelectValue,
 } from "@/components/ui/forms/select";
-import {
- Dialog,
- DialogBody,
- DialogContent,
- DialogHeader,
- DialogTitle,
-} from "@/components/ui/overlays/dialog";
 import { Typography } from "@/components/ui/display/typography";
 import { useHanziHomeCatalogQuery } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
 import { useNoteFolders } from "@/features/notes/hooks/useNoteLibrary";
@@ -45,6 +42,7 @@ import {
  filterNoteLibrary,
  getNoteLibrarySources,
  getNoteLibraryNavigationAfterFolderDelete,
+ countNoteLibraryView,
 } from "@/features/notes/note-library-utils";
 import type { NoteFolder, NoteListItem } from "@/services/notes/notes.service";
 import { NoteCategorySchema, type NoteCategory } from "@/types/database";
@@ -54,7 +52,11 @@ import { NewNoteStarter } from "./NewNoteStarter";
 import { NoteCreateDialog } from "./NoteCreateDialog";
 import { NoteImportButton } from "./NoteImportButton";
 import { NoteList } from "./NoteList";
-import { NotesLibraryNavigator } from "./NotesLibraryNavigator";
+import {
+ NotesLibraryMiniNavigation,
+ NotesLibraryNavigator,
+ useNoteLibraryViewLabel,
+} from "./NotesLibraryNavigator";
 import { buildLessonLookup } from "./noteContext";
 import { useNoteContextLabels } from "./useNoteContextLabels";
 
@@ -107,6 +109,7 @@ export function NotesWorkspace() {
   () => buildLessonLookup(catalogQuery.data?.lessons ?? []),
   [catalogQuery.data?.lessons],
  );
+ const activeViewLabel = useNoteLibraryViewLabel(activeView, folders);
  const folderNames = useMemo(
   () => new Map(folders.map((folder) => [folder.id, folder.name])),
   [folders],
@@ -157,14 +160,15 @@ export function NotesWorkspace() {
   ) : null;
  if (libraryError && (!notesQuery.data || !foldersQuery.data)) return libraryError;
 
+ const chooseView = (nextView: typeof activeView) => {
+  setNavigation({ activeView: nextView, page: 1 });
+ };
  const navigator = (
   <NotesLibraryNavigator
    notes={notes}
    folders={folders}
    activeView={activeView}
-   onViewChange={(view) => {
-    setNavigation({ activeView: view, page: 1 });
-   }}
+   onViewChange={chooseView}
    onFolderDeleted={(folderId) => {
     setNavigation((current) => getNoteLibraryNavigationAfterFolderDelete(current, folderId));
    }}
@@ -179,9 +183,20 @@ export function NotesWorkspace() {
     title={t("title")}
     hideTitle
     meta={
-     <Typography as="span" variant="caption" tone="muted">
-      {t("count", { count: notes.length })}
-     </Typography>
+     <>
+      <Typography as="span" variant="caption" tone="muted" className="hidden xl:inline">
+       {t("count", { count: notes.length })}
+      </Typography>
+      <SidePanelTrigger
+       label={t("openLibrary")}
+       icon={<Library />}
+       meta={countNoteLibraryView(notes, activeView)}
+       className="w-auto max-w-full xl:hidden"
+       onClick={() => setNavigatorOpen(true)}
+      >
+       {activeViewLabel}
+      </SidePanelTrigger>
+     </>
     }
     description={t("description")}
     search={
@@ -206,15 +221,6 @@ export function NotesWorkspace() {
     }
     controls={
      <>
-      <Button
-       variant="ghost"
-       size="icon-toolbar"
-       className="xl:hidden"
-       aria-label={t("openLibrary")}
-       onClick={() => setNavigatorOpen(true)}
-      >
-       <Library />
-      </Button>
       <QuickNoteButton
        variant="ghost"
        compactOnTablet
@@ -298,10 +304,22 @@ export function NotesWorkspace() {
     </div>
    </WorkspaceCommandHeader>
 
-   <div className="grid min-h-0 flex-1 xl:grid-cols-[13rem_minmax(0,1fr)] 2xl:grid-cols-[15rem_minmax(0,1fr)]">
-    <aside className="hidden min-h-0 overflow-y-auto border-r border-border-subtle px-2.5 py-3 scrollbar-soft xl:block">
+   <div className="grid min-h-0 flex-1 xl:grid-cols-[auto_minmax(0,1fr)]">
+    <SidePanel
+     panelId="notes-library"
+     label={t("library")}
+     count={notes.length}
+     className="hidden xl:flex"
+     mini={
+      <NotesLibraryMiniNavigation
+       folders={folders}
+       activeView={activeView}
+       onViewChange={chooseView}
+      />
+     }
+    >
      {navigator}
-    </aside>
+    </SidePanel>
     <NoteList
      notes={filteredNotes}
      view={view}
@@ -313,14 +331,14 @@ export function NotesWorkspace() {
     />
    </div>
 
-   <Dialog open={navigatorOpen} onOpenChange={setNavigatorOpen}>
-    <DialogContent size="sm" aria-describedby={undefined}>
-     <DialogHeader>
-      <DialogTitle>{t("library")}</DialogTitle>
-     </DialogHeader>
-     <DialogBody>{navigator}</DialogBody>
-    </DialogContent>
-   </Dialog>
+   <SidePanelSheet
+    open={navigatorOpen}
+    onOpenChange={setNavigatorOpen}
+    label={t("library")}
+    count={notes.length}
+   >
+    {navigator}
+   </SidePanelSheet>
   </div>
  );
 }

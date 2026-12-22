@@ -99,10 +99,6 @@
  @apply hover:bg-surface-muted hover:text-foreground aria-expanded:bg-surface-muted aria-expanded:text-foreground;
 }
 
-@utility ui-btn-outline {
- @apply border-border-default bg-transparent text-foreground hover:border-border-strong hover:bg-surface-muted aria-expanded:bg-surface-muted aria-expanded:text-foreground;
-}
-
 @utility ui-btn-compact {
  @apply min-h-8 gap-1 rounded-lg px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5;
  & svg:not([class*="size-"]) {
@@ -124,7 +120,7 @@
 }
 
 @utility ui-chip {
- @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border font-bold whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed disabled:opacity-50 data-[state=on]:border-primary/35 data-[state=on]:ring-2 data-[state=on]:ring-ring/15 outline-none focus-visible:border-ring/60 focus-visible:ring-2 focus-visible:ring-ring/20;
+ @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border font-bold whitespace-nowrap transition-colors select-none disabled:cursor-not-allowed disabled:opacity-50 outline-none focus-visible:border-ring/60 focus-visible:ring-2 focus-visible:ring-ring/20;
  & svg {
   pointer-events: none;
   flex-shrink: 0;
@@ -132,7 +128,6 @@
 }
 
 @custom-variant dark (&:is(.dark *));
-@custom-variant tactile (&:is([data-ui-style="tactile"] *));
 @plugin "@tailwindcss/typography";
 
 @font-face {
@@ -219,19 +214,19 @@
   "Noto Sans CJK SC", sans-serif;
  --font-reading-ma-shan: "Popular Xingkai", "HanziHome Kaiti", "Kaiti SC", "KaiTi", serif;
  --font-reading-xiaowei: "HanziHome Kaiti", "Kaiti SC", "KaiTi", serif;
- --theme-background: oklch(0.978 0.014 255);
- --theme-surface: oklch(0.998 0.003 255);
- --theme-surface-raised: oklch(0.992 0.007 255);
- --theme-surface-muted: oklch(0.958 0.022 255);
- --theme-surface-hover: oklch(0.935 0.034 255);
- --theme-reading-canvas: oklch(0.997 0.004 92);
- --theme-reading-foreground: oklch(0.185 0.027 264);
- --theme-reading-muted: oklch(0.43 0.035 263);
+ --theme-background: oklch(0.988 0.003 255);
+ --theme-surface: oklch(0.992 0.003 255);
+ --theme-surface-raised: oklch(0.999 0.001 255);
+ --theme-surface-muted: oklch(0.948 0.008 255);
+ --theme-surface-hover: oklch(0.916 0.011 255);
+ --theme-reading-canvas: oklch(0.988 0.003 255);
+ --theme-reading-foreground: oklch(0.185 0.018 264);
+ --theme-reading-muted: oklch(0.405 0.027 263);
  --theme-foreground: oklch(0.235 0.035 264);
- --theme-foreground-muted: oklch(0.46 0.038 263);
+ --theme-foreground-muted: oklch(0.425 0.027 263);
  --theme-foreground-subtle: oklch(0.59 0.035 261);
- --theme-border: oklch(0.875 0.029 258);
- --theme-border-subtle: oklch(0.922 0.015 258);
+ --theme-border: oklch(0.845 0.012 255);
+ --theme-border-subtle: oklch(0.892 0.009 255);
  --theme-border-strong: oklch(0.73 0.055 258);
  --theme-primary: oklch(0.565 0.205 258);
  --theme-primary-hover: oklch(0.505 0.225 258);
@@ -248,17 +243,24 @@
  --theme-overlay: oklch(0.17 0.04 264 / 0.48);
  --theme-scrollbar-thumb: oklch(0.66 0.055 258 / 0.62);
  --theme-scrollbar-thumb-hover: oklch(0.53 0.085 258 / 0.82);
- --theme-inverse-surface: oklch(0.22 0.045 264);
- --theme-inverse-surface-raised: oklch(0.27 0.05 264);
+ --theme-inverse-surface: oklch(0.195 0.01 260);
+ --theme-inverse-surface-raised: oklch(0.285 0.012 260);
  --theme-inverse-canvas: oklch(0.15 0.038 264);
  --theme-inverse-foreground: oklch(0.96 0.012 255);
  --theme-inverse-muted: oklch(0.76 0.03 255);
- --theme-shell-canvas: var(--theme-background);
- --theme-shadow-tactile-shell: none;
- --theme-shadow-tactile-pill: none;
- --theme-shadow-tactile-dock: none;
- --theme-shadow-tactile-card: none;
- --theme-shadow-tactile-inset: none;
+ --theme-pinyin-review: oklch(0.455 0.105 72);
+ --theme-shell-canvas: oklch(0.928 0.007 255);
+ --theme-shadow-tactile-shell:
+  0 1px 2px oklch(0.18 0.015 260 / 0.07), 0 8px 24px oklch(0.18 0.015 260 / 0.05),
+  inset 0 1px 0 oklch(1 0 0 / 0.9);
+ --theme-shadow-tactile-pill:
+  0 2px 5px oklch(0.18 0.015 260 / 0.15), 0 1px 1px oklch(0.18 0.015 260 / 0.07),
+  inset 0 1px 0 oklch(1 0 0 / 0.98);
+ --theme-shadow-tactile-dock:
+  0 6px 20px oklch(0.12 0.015 260 / 0.24), inset 0 1px 0 oklch(1 0 0 / 0.14);
+ --theme-shadow-tactile-card:
+  0 1px 2px oklch(0.18 0.015 260 / 0.06), inset 0 1px 0 oklch(1 0 0 / 0.85);
+ --theme-shadow-tactile-inset: inset 0 1px 2px oklch(0.18 0.015 260 / 0.15);
 
  --background: var(--theme-background);
  --foreground: var(--theme-foreground);
@@ -371,19 +373,19 @@
 [data-theme="dark"],
 .dark {
  color-scheme: dark;
- --theme-background: oklch(0.17 0.035 264);
- --theme-surface: oklch(0.198 0.032 264);
- --theme-surface-raised: oklch(0.222 0.035 264);
- --theme-surface-muted: oklch(0.242 0.038 264);
- --theme-surface-hover: oklch(0.278 0.042 264);
- --theme-reading-canvas: oklch(0.205 0.034 264);
- --theme-reading-foreground: oklch(0.97 0.009 255);
- --theme-reading-muted: oklch(0.75 0.03 255);
+ --theme-background: oklch(0.172 0.018 264);
+ --theme-surface: oklch(0.182 0.02 264);
+ --theme-surface-raised: oklch(0.228 0.024 264);
+ --theme-surface-muted: oklch(0.215 0.022 264);
+ --theme-surface-hover: oklch(0.258 0.026 264);
+ --theme-reading-canvas: oklch(0.193 0.018 264);
+ --theme-reading-foreground: oklch(0.978 0.007 255);
+ --theme-reading-muted: oklch(0.773 0.022 255);
  --theme-foreground: oklch(0.95 0.012 255);
- --theme-foreground-muted: oklch(0.77 0.03 255);
+ --theme-foreground-muted: oklch(0.78 0.025 255);
  --theme-foreground-subtle: oklch(0.66 0.035 255);
- --theme-border: oklch(0.305 0.04 264);
- --theme-border-subtle: oklch(0.255 0.032 264);
+ --theme-border: oklch(0.295 0.028 264);
+ --theme-border-subtle: oklch(0.277 0.022 264);
  --theme-border-strong: oklch(0.42 0.055 260);
  --theme-primary: oklch(0.72 0.17 258);
  --theme-primary-hover: oklch(0.78 0.145 258);
@@ -400,64 +402,13 @@
  --theme-overlay: oklch(0.07 0.02 264 / 0.74);
  --theme-scrollbar-thumb: oklch(0.48 0.055 264 / 0.78);
  --theme-scrollbar-thumb-hover: oklch(0.63 0.07 258 / 0.92);
- --theme-inverse-surface: oklch(0.115 0.028 264);
- --theme-inverse-surface-raised: oklch(0.17 0.035 264);
+ --theme-inverse-surface: oklch(0.105 0.012 264);
+ --theme-inverse-surface-raised: oklch(0.225 0.024 264);
  --theme-inverse-canvas: oklch(0.075 0.022 264);
  --theme-inverse-foreground: oklch(0.97 0.008 255);
  --theme-inverse-muted: oklch(0.76 0.03 255);
-
- --shadow-sm: 0 0.0625rem 0.125rem oklch(0.055 0.018 264 / 0.32);
- --shadow-md: 0 0.5rem 1.5rem oklch(0.055 0.018 264 / 0.28);
- --shadow-lg: 0 0.875rem 2.5rem oklch(0.055 0.018 264 / 0.42);
-}
-
-/* Tactile foundations outrank Classic palette selectors on the root only. */
-html[data-ui-style="tactile"][data-theme="light"] {
- --theme-shell-canvas: oklch(0.928 0.007 255);
- --theme-background: oklch(0.988 0.003 255);
- --theme-surface: oklch(0.992 0.003 255);
- --theme-surface-raised: oklch(0.999 0.001 255);
- --theme-surface-muted: oklch(0.948 0.008 255);
- --theme-surface-hover: oklch(0.916 0.011 255);
- --theme-reading-canvas: oklch(0.988 0.003 255);
- --theme-reading-foreground: oklch(0.185 0.018 264);
- --theme-reading-muted: oklch(0.405 0.027 263);
- --theme-pinyin-review: oklch(0.455 0.105 72);
- --theme-foreground-muted: oklch(0.425 0.027 263);
- --theme-border: oklch(0.845 0.012 255);
- --theme-border-subtle: oklch(0.892 0.009 255);
- --theme-inverse-surface: oklch(0.195 0.01 260);
- --theme-inverse-surface-raised: oklch(0.285 0.012 260);
- --theme-shadow-tactile-shell:
-  0 1px 2px oklch(0.18 0.015 260 / 0.07), 0 8px 24px oklch(0.18 0.015 260 / 0.05),
-  inset 0 1px 0 oklch(1 0 0 / 0.9);
- --theme-shadow-tactile-pill:
-  0 2px 5px oklch(0.18 0.015 260 / 0.15), 0 1px 1px oklch(0.18 0.015 260 / 0.07),
-  inset 0 1px 0 oklch(1 0 0 / 0.98);
- --theme-shadow-tactile-dock:
-  0 6px 20px oklch(0.12 0.015 260 / 0.24), inset 0 1px 0 oklch(1 0 0 / 0.14);
- --theme-shadow-tactile-card:
-  0 1px 2px oklch(0.18 0.015 260 / 0.06), inset 0 1px 0 oklch(1 0 0 / 0.85);
- --theme-shadow-tactile-inset: inset 0 1px 2px oklch(0.18 0.015 260 / 0.15);
-}
-
-html[data-ui-style="tactile"][data-theme="dark"],
-html[data-ui-style="tactile"].dark {
  --theme-shell-canvas: oklch(0.132 0.014 264);
- --theme-background: oklch(0.172 0.018 264);
- --theme-surface: oklch(0.182 0.02 264);
- --theme-surface-raised: oklch(0.228 0.024 264);
- --theme-surface-muted: oklch(0.215 0.022 264);
- --theme-surface-hover: oklch(0.258 0.026 264);
- --theme-reading-canvas: oklch(0.193 0.018 264);
- --theme-reading-foreground: oklch(0.978 0.007 255);
- --theme-reading-muted: oklch(0.773 0.022 255);
  --theme-pinyin-review: oklch(0.798 0.132 78);
- --theme-foreground-muted: oklch(0.78 0.025 255);
- --theme-border: oklch(0.295 0.028 264);
- --theme-border-subtle: oklch(0.277 0.022 264);
- --theme-inverse-surface: oklch(0.105 0.012 264);
- --theme-inverse-surface-raised: oklch(0.225 0.024 264);
  --theme-shadow-tactile-shell:
   0 1px 3px oklch(0.04 0.01 264 / 0.45), inset 0 1px 0 oklch(1 0 0 / 0.05);
  --theme-shadow-tactile-pill:
@@ -467,6 +418,10 @@ html[data-ui-style="tactile"].dark {
  --theme-shadow-tactile-card:
   0 1px 2px oklch(0.04 0.01 264 / 0.35), inset 0 1px 0 oklch(1 0 0 / 0.09);
  --theme-shadow-tactile-inset: inset 0 1px 2px oklch(0.04 0.01 264 / 0.44);
+
+ --shadow-sm: 0 0.0625rem 0.125rem oklch(0.055 0.018 264 / 0.32);
+ --shadow-md: 0 0.5rem 1.5rem oklch(0.055 0.018 264 / 0.28);
+ --shadow-lg: 0 0.875rem 2.5rem oklch(0.055 0.018 264 / 0.42);
 }
 
 /* Tailwind v4 Token Registration */
@@ -761,7 +716,8 @@ body {
  overflow-x: clip;
  background: transparent;
  padding-block: var(--space-3) var(--space-4);
- padding-inline: var(--space-2);
+ /* Same inset as PageContainer and the app header title. */
+ padding-inline: var(--space-3);
 }
 
 .hanzihome-workspace-page {
@@ -814,7 +770,7 @@ body {
  }
 
  .hanzihome-static-page {
-  padding-inline: var(--space-3);
+  padding-inline: var(--space-4);
  }
 }
 

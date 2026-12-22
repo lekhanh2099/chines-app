@@ -34,7 +34,7 @@ import type { HtmlArtifactMenuActions } from "./components/HtmlArtifactActionsMe
 import { EditorPane, type Nullable } from "./components/HtmlArtifactEditor";
 import { HtmlArtifactImportDialog } from "./components/HtmlArtifactImportDialog";
 import { PreviewPane, type PreviewMode } from "./components/HtmlArtifactPreview";
-import { DirectoryPane, useHtmlArtifactsDesktopShell } from "./components/HtmlArtifactDirectory";
+import { DirectorySheet, useHtmlArtifactsDesktopShell } from "./components/HtmlArtifactDirectory";
 import {
  InspectorTabSchema,
  RightInspectorPane,
@@ -63,13 +63,8 @@ export function HanziHomeHtmlArtifactsPage() {
  const isDesktopShell = useHtmlArtifactsDesktopShell();
  const [isPublishDialogOpen, setIsPublishDialogOpen] = useState(false);
  const [isFilesSheetOpen, setIsFilesSheetOpen] = useState(false);
- const {
-  expandInspector,
-  inspectorPanelRef,
-  isInspectorMinimized,
-  minimizeInspector,
-  syncInspectorMinimized,
- } = useHtmlArtifactsInspectorPanel();
+ const { inspectorPanelRef, isInspectorMinimized, setInspectorMinimized, syncInspectorMinimized } =
+  useHtmlArtifactsInspectorPanel();
 
  const artifacts = artifactsQuery.artifacts ?? emptyArtifactSummaries;
  const folders = artifactsQuery.folders ?? emptyArtifactFolders;
@@ -136,7 +131,7 @@ export function HanziHomeHtmlArtifactsPage() {
   deleteDialog,
   deleteFolderMutation,
   deleteMutation,
-  requestDeleteActiveFolder,
+  requestDeleteFolder,
   requestDeleteArtifactSummary,
   requestDeleteSelectedArtifact,
   setDeleteDialog,
@@ -169,7 +164,7 @@ export function HanziHomeHtmlArtifactsPage() {
 
  const openDetailsEditor = () => {
   if (isDesktopShell) {
-   if (isInspectorMinimized) expandInspector();
+   if (isInspectorMinimized) setInspectorMinimized(false);
    setInspectorTab("edit");
   } else {
    setMobilePane("edit");
@@ -204,7 +199,6 @@ export function HanziHomeHtmlArtifactsPage() {
    // Progress may have changed on another device: wait for a fresh read before loading the page.
    ((runtimeStateQuery.isPending || !runtimeStateQuery.isFetchedAfterMount) &&
     Boolean(selectedArtifact)),
-  isInspectorMinimized,
   isSaving,
   mode: previewMode,
   runtimeState: runtimeStateQuery.data ?? emptyRuntimeState,
@@ -219,7 +213,6 @@ export function HanziHomeHtmlArtifactsPage() {
   onRuntimeStateChange: queueRuntimeStateSave,
   onSubmit: saveArtifact,
   onToggleFocus: () => setContentFullscreen(!isPreviewFocused),
-  onToggleInspector: isInspectorMinimized ? expandInspector : minimizeInspector,
  };
 
  const directoryPaneProps = {
@@ -242,7 +235,7 @@ export function HanziHomeHtmlArtifactsPage() {
    openDetailsEditor();
   },
   onImportFiles: openImport,
-  onDeleteActiveFolder: requestDeleteActiveFolder,
+  onDeleteFolder: requestDeleteFolder,
   onDragEnd: () => setDragItem(null),
   onDragStart: setDragItem,
   onDropOnFolder: dropOnFolder,
@@ -297,12 +290,12 @@ export function HanziHomeHtmlArtifactsPage() {
    {!isDesktopShell && !isPreviewFocused ? (
     <HtmlArtifactsMobileShell
      activePane={mobilePane}
-     isFilesOpen={isFilesSheetOpen}
-     onFilesOpenChange={setIsFilesSheetOpen}
      onPaneChange={setMobilePane}
-     filesPane={
-      <DirectoryPane
+     filesSheet={
+      <DirectorySheet
        {...directoryPaneProps}
+       open={isFilesSheetOpen}
+       onOpenChange={setIsFilesSheetOpen}
        onCreateArtifact={() => {
         resetForNewArtifact();
         setPreviewMode("editor");
@@ -336,6 +329,7 @@ export function HanziHomeHtmlArtifactsPage() {
    {isDesktopShell && !isPreviewFocused ? (
     <HtmlArtifactsDesktopShell
      inspectorPanelRef={inspectorPanelRef}
+     isInspectorMinimized={isInspectorMinimized}
      onInspectorResize={syncInspectorMinimized}
      previewPane={<PreviewPane {...previewPaneProps} isFocused={isPreviewFocused} />}
      inspectorPane={
@@ -354,7 +348,7 @@ export function HanziHomeHtmlArtifactsPage() {
        onDelete={requestDeleteSelectedArtifact}
        onSelectArtifact={navigateToArtifact}
        onImportFiles={openImport}
-       onExpand={expandInspector}
+       onMinimizedChange={setInspectorMinimized}
        onDraftChange={updateDraftPreview}
        onSubmit={saveArtifact}
        onTabChange={setInspectorTab}

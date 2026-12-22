@@ -294,6 +294,12 @@ A grouping level does not automatically deserve its own border/background.
 description, optional eyebrow/meta/actions and typed density. They do not style
 its internal headings through selectors.
 
+A page shows its title once, in the app header, named as in the sidebar. Its
+content starts right below, on the same left edge as that title. Pages keep
+their `h1` for screen readers with `PageHeader hideTitle`, which leaves only the
+description and actions visible. A visible in-page title is for content that has
+its own name: an article, a document, a character, a persona or an error.
+
 `IconTile` owns decorative icon-container visuals. Typography/learner-text must
 not be used as generic visual wrappers for icon tiles or status pills.
 
@@ -367,8 +373,17 @@ Global settings entry points are intentionally narrow:
 - Header Gear is the single quick-settings entry on phone, tablet and desktop.
   Its non-modal Popover has three Tabs: Display, Listening and General, with
   the full Settings hub link below the panels;
-- Avatar contains identity/provider context and logout;
-- `/settings?section=app|reading|ai` remains the complete settings hub.
+- The sidebar profile row shows avatar, name and provider. Its DropdownMenu holds the
+  account email, Settings, an Appearance submenu (mode and palette) and both sign-out
+  commands;
+- `/settings?section=app|account|reading|ai|management` remains the complete settings hub.
+  AI sections keep `panel=providers|conversation|daily-reading`.
+
+From `md` the hub shows its section list beside the chosen section. Below `md`, bare
+`/settings` is the section list and a chosen section replaces it with a link back.
+Each setting is one `SettingsRow` (`src/components/patterns/settings-row.tsx`): name and
+description first, control last. `SettingsRowGroup` titles a run of rows and draws the
+hairlines. Free-form editors and API key cards keep their own layout.
 
 The textbook workspace publishes Display and Listening controls through the
 existing owned Header toolbar store. Reader commands and learning settings keep
@@ -445,18 +460,40 @@ by Sidebar: do not enable feature columns at the same breakpoint unless both
 remain readable. Home stays one-column on portrait/Sidebar-constrained tablet
 layouts; split main/attention content only when the content area is wide enough.
 
-Tactile is an opt-in presentation of the same app navigation. On `lg+`, its
-56px collapsed dock shows icons for primary routes. Its 224px expanded sidebar
-uses labelled rows. The profile menu contains appearance controls.
-The footer groups Settings and the collapse toggle. Width changes use a short
+On `lg+`, the sidebar has two widths. Its
+56px collapsed dock shows icons for primary routes. Its 240px expanded sidebar
+uses labelled rows. The profile menu in the footer holds Settings and an appearance
+submenu; search and the collapse toggle sit at the top. Width changes use a short
 transition and respect reduced motion. The current route has one
 `aria-current="page"` when represented in the sidebar. The inset shell wraps
 the existing Header and `AppScrollViewport`.
-Reading focus and fullscreen use the full viewport, and tablet and phone keep
-their full-bleed frame and bottom navigation. Tactile Notes may use the compact
-count Badge in library navigation to align the counts beside folder names.
+Reading focus and fullscreen use the full viewport. The sidebar owns search, so the
+Header shows a search button only while reading focus hides the sidebar. Tablet and
+phone keep their full-bleed frame and bottom navigation.
 Tactile surfaces use their fill and elevation to define their edges. Keep
 keyboard focus indicators, validation feedback, and structural dividers visible.
+
+### In-page side panels
+
+Every list beside a page's content (notes library, settings sections, HSK grammar
+points, a lesson's table of contents, the vocabulary lesson picker, HTML files) uses
+`src/components/layout/workspace/side-panel.tsx`. Do not build another aside, collapse
+button or row style.
+
+- `SidePanel` is 240px with labelled rows or 56px with icons or numbers. Each panel
+  remembers its own size through `sidePanelStore` under its `panelId`. Use
+  `SidePanelFrame` only when a resizable layout owns the width, as for HTML files.
+- The panel header has the title, a count and the size toggle. Selects and search go in
+  `toolbar`, actions in `footer`. The mini size keeps every item named by `aria-label`
+  and a tooltip that opens towards the content.
+- Rows are `SidePanelRow` (button) or `SidePanelLinkRow` (link), 36px, with one fill and
+  one icon colour for the selected row. Counts are plain muted numbers.
+- Phones have no mini size. `SidePanelTrigger` shows the current choice and opens
+  `SidePanelSheet` from the bottom edge: rows of at least 44px, a close button, and a
+  grab handle that closes on a downward drag. The sheet closes after a single choice;
+  it stays open while several items are being ticked.
+- The consumer passes the breakpoint (`hidden xl:flex` and `xl:hidden`), chosen so the
+  content stays readable with the global Sidebar open.
 
 Page/section headers let text and actions wrap. Mobile rows protect their
 primary label with `min-w-0`; secondary badges/actions can move below it.

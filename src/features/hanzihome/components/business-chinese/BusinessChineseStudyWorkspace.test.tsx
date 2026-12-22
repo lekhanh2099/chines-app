@@ -31,7 +31,7 @@ import { appLocales } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 import * as exerciseAdapter from "../practice/universal-exercise-adapter";
 import * as pipHook from "@/features/hanzihome/hooks/useDocumentPip";
-import { GrammarSectionNavigation } from "./BusinessChineseSectionNavigation";
+import { SectionNavigation } from "./BusinessChineseSectionNavigation";
 import { businessChineseVisibleSections } from "./business-chinese-study-utils";
 
 const routerPushMock = vi.hoisted(() => vi.fn());
@@ -514,7 +514,8 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   expect(markup).not.toMatch(/<nav\b[^>]* aria-label="Trong trang"/u);
 
   const navigation = renderWorkspace(
-   <GrammarSectionNavigation
+   <SectionNavigation
+    isGrammar
     sections={businessChineseVisibleSections(lesson.sections, "grammar")}
     onSelect={vi.fn()}
    />,
@@ -523,17 +524,9 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    ...navigation.matchAll(/<button\b[^>]* aria-controls="([^"]+)"[^>]*>(.*?)<\/button>/gu),
   ];
 
-  const labels = [
-   "1. ……得慌",
-   "2. 至多",
-   "3. 一……就……",
-   "4. 不仅",
-   "5. 从而",
-   "6. ……过来",
-   "7. 无论",
-   "8. ……下来",
-  ];
+  const labels = ["……得慌", "至多", "一……就……", "不仅", "从而", "……过来", "无论", "……下来"];
   for (const [index, label] of labels.entries()) {
+   expect(buttons[index]?.[2]).toContain(`>${index + 1}</span>`);
    expect(buttons[index]?.[2]).toContain(
     `>${renderToStaticMarkup(<HanziInlineText text={label} />)}<`,
    );
@@ -1072,7 +1065,11 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    );
    expect(markup).not.toContain(businessChineseMessages.sidebarLabel);
    expect(markup).not.toContain(businessChineseMessages.bookSelectLabel);
-   expect(markup).not.toContain("<aside");
+   // The only panel beside the text is the lesson's own table of contents.
+   for (const [panel] of markup.matchAll(/<aside\b[^>]*>/gu)) {
+    expect(panel).toContain('aria-label="Trong trang"');
+    expect(panel).toContain("hidden 2xl:flex");
+   }
    expect(markup).not.toContain("xl:grid-cols-[3.25rem_minmax(0,1fr)]");
    expect(markup).toContain("Trong trang");
    if (hasUnrecordedTextSection) {
@@ -1080,11 +1077,11 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
    } else {
     expect(markup).not.toContain("Nghe bài");
    }
-   expect(markup).toContain("2xl:grid-cols-[15rem_minmax(0,1fr)]");
+   expect(markup).toContain("2xl:grid-cols-[auto_minmax(0,1fr)]");
    if (markup.includes("data-reader-toolbar")) {
     expect(markup.indexOf("Trong trang")).toBeLessThan(markup.indexOf("data-reader-toolbar"));
    }
-   expect(markup).toContain('<span class="min-w-0 truncate">');
+   expect(markup).toContain('<span class="min-w-0 flex-1 truncate');
   },
   15_000,
  );

@@ -51,7 +51,7 @@ export function RadicalCharacterWorkspace({
    <AppHeaderBreadcrumb aria-label={t("breadcrumbAria")} className="min-w-0 max-w-full">
     <AppHeaderBreadcrumbItem className="shrink-0">
      <AppHeaderBreadcrumbLink href="/radicals">
-      {tShell("breadcrumbs.radicals")}
+      {tShell("navigation.items.radicals")}
      </AppHeaderBreadcrumbLink>
     </AppHeaderBreadcrumbItem>
     <AppHeaderBreadcrumbSeparator />

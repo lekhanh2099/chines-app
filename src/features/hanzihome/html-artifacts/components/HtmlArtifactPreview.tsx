@@ -11,8 +11,6 @@ import {
  FileCode2,
  Maximize2,
  Minimize2,
- PanelRightClose,
- PanelRightOpen,
  Upload,
 } from "lucide-react";
 
@@ -47,7 +45,6 @@ export function PreviewPane({
  isDesktop,
  isFocused,
  isDeleting,
- isInspectorMinimized,
  isSaving,
  mode,
  selectedArtifact,
@@ -62,7 +59,6 @@ export function PreviewPane({
  onRetrySync,
  onRuntimeStateChange,
  onSubmit,
- onToggleInspector,
  onToggleFocus,
 }: {
  actions: HtmlArtifactMenuActions;
@@ -74,7 +70,6 @@ export function PreviewPane({
  isDesktop: boolean;
  isFocused: boolean;
  isDeleting: boolean;
- isInspectorMinimized: boolean;
  isSaving: boolean;
  mode: PreviewMode;
  selectedArtifact: Nullable<HtmlArtifact>;
@@ -89,7 +84,6 @@ export function PreviewPane({
  onRetrySync: () => void;
  onRuntimeStateChange: (artifactId: string, state: HtmlArtifactRuntimeState) => void;
  onSubmit: ArtifactSubmitHandler;
- onToggleInspector: () => void;
  onToggleFocus: () => void;
 }) {
  const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -162,18 +156,6 @@ export function PreviewPane({
      />
      {focusButton}
      {menu}
-     {!isFocused ? (
-      <Button
-       type="button"
-       variant="outline"
-       size="icon-toolbar"
-       aria-label={isInspectorMinimized ? "Hiện danh sách tệp" : "Ẩn danh sách tệp"}
-       title={isInspectorMinimized ? "Hiện danh sách tệp" : "Ẩn danh sách tệp"}
-       onClick={onToggleInspector}
-      >
-       {isInspectorMinimized ? <PanelRightOpen /> : <PanelRightClose />}
-      </Button>
-     ) : null}
     </div>
    ) : (
     <div className="flex shrink-0 items-center gap-1.5 border-b border-border-default bg-bg-card px-2 py-1.5">

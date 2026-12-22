@@ -30,23 +30,23 @@ type BasePopoverPopupProps = Omit<React.ComponentProps<typeof Popover.Popup>, "c
 
 const popupVariants: Record<NonNullable<BasePopoverPopupProps["variant"]>, string> = {
  default:
-  "max-w-[calc(100vw-1rem)] rounded-xl border border-border-default bg-bg-elevated shadow-theme-lg",
+  "max-w-[calc(100vw-1rem)] rounded-xl border border-transparent bg-surface-raised shadow-tactile-shell",
  actions:
-  "flex max-w-[calc(100vw-1rem)] items-center gap-1 rounded-xl border border-border-default bg-bg-elevated p-1 shadow-theme-lg",
+  "flex max-w-[calc(100vw-1rem)] items-center gap-1 rounded-xl border border-transparent bg-surface-raised p-1 shadow-tactile-shell",
  lookup:
-  "max-h-[min(36rem,calc(100dvh-1.5rem))] w-80 max-w-[calc(100vw-1rem)] overflow-x-hidden overflow-y-auto rounded-xl border border-border-default bg-bg-elevated shadow-theme-lg scrollbar-soft",
+  "max-h-[min(36rem,calc(100dvh-1.5rem))] w-80 max-w-[calc(100vw-1rem)] overflow-x-hidden overflow-y-auto rounded-xl border border-transparent bg-surface-raised shadow-tactile-shell scrollbar-soft",
  lookupWide:
-  "max-h-[min(36rem,calc(100dvh-1.5rem))] w-[min(34rem,calc(100vw-1.5rem))] overflow-x-hidden overflow-y-auto rounded-xl border border-border-default bg-bg-elevated shadow-theme-lg scrollbar-soft",
+  "max-h-[min(36rem,calc(100dvh-1.5rem))] w-[min(34rem,calc(100vw-1.5rem))] overflow-x-hidden overflow-y-auto rounded-xl border border-transparent bg-surface-raised shadow-tactile-shell scrollbar-soft",
  menu:
-  "grid w-72 max-w-[calc(100vw-1rem)] gap-2 rounded-xl border border-border-default bg-bg-elevated p-2 text-sm shadow-theme-lg",
+  "grid w-72 max-w-[calc(100vw-1rem)] gap-2 rounded-xl border border-transparent bg-surface-raised p-2 text-sm shadow-tactile-shell",
  profile:
-  "max-h-[calc(100dvh-1rem)] w-[min(23rem,calc(100vw-1rem))] overflow-x-hidden overflow-y-auto scrollbar-soft rounded-xl border border-border-default bg-bg-elevated p-2 shadow-theme-lg",
+  "max-h-[calc(100dvh-1rem)] w-[min(23rem,calc(100vw-1rem))] overflow-x-hidden overflow-y-auto scrollbar-soft rounded-xl border border-transparent bg-surface-raised p-2 shadow-tactile-shell",
  mobileActions:
-  "w-[min(19rem,calc(100vw-1rem))] overflow-hidden rounded-xl border border-border-default bg-bg-elevated p-1.5 text-sm shadow-theme-lg",
+  "w-[min(19rem,calc(100vw-1rem))] overflow-hidden rounded-xl border border-transparent bg-surface-raised p-1.5 text-sm shadow-tactile-shell",
  moduleMenu:
-  "max-h-[min(24rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1rem))] overflow-y-auto scrollbar-soft rounded-xl border border-border-default bg-bg-elevated p-1.5 text-sm shadow-theme-lg",
+  "max-h-[min(24rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-1rem))] overflow-y-auto scrollbar-soft rounded-xl border border-transparent bg-surface-raised p-1.5 text-sm shadow-tactile-shell",
  selector:
-  "w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border-default bg-bg-elevated shadow-theme-lg",
+  "w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-transparent bg-surface-raised shadow-tactile-shell",
 };
 
 type BasePopoverTriggerOwnedProps = {
@@ -94,15 +94,7 @@ function BasePopoverPopup({
  variant = BasePopoverVariantSchema.enum.default,
  ...props
 }: BasePopoverPopupProps) {
- return (
-  <Popover.Popup
-   className={cn(
-    popupVariants[variant],
-    "tactile:border-transparent tactile:bg-surface-raised tactile:shadow-tactile-shell",
-   )}
-   {...props}
-  />
- );
+ return <Popover.Popup className={popupVariants[variant]} {...props} />;
 }
 
 export {

@@ -23,6 +23,7 @@ import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { globalSearchStore } from "@/stores/search/global-search-store";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 import { navigationPendingStore } from "@/stores/shell/navigation-pending-store";
+import { readingFocusStore, selectReadingFocusActive } from "@/stores/shell/reading-focus-store";
 import {
  AppHeaderBreadcrumb,
  AppHeaderBreadcrumbItem,
@@ -31,27 +32,13 @@ import {
  AppHeaderBreadcrumbSeparator,
 } from "./app-header-breadcrumb";
 import { FocusModeRouteGuard } from "../navigation/FocusModeRouteGuard";
+import { navigationItems } from "../navigation/navigation-config";
 import { NotificationBell } from "./NotificationBell";
 
-type BreadcrumbMessageKey =
- | "breadcrumbs.home"
- | "breadcrumbs.skillsHub"
- | "breadcrumbs.study"
- | "breadcrumbs.notebook"
- | "breadcrumbs.settings"
- | "breadcrumbs.radicals"
- | "breadcrumbs.hanzihome"
- | "breadcrumbs.htmlArtifacts"
- | "breadcrumbs.apiDocs"
- | "breadcrumbs.notes"
- | "breadcrumbs.sharedNote"
- | "breadcrumbs.more"
- | "breadcrumbs.account";
-
 type SimpleHeaderBreadcrumb = {
- labelKey: BreadcrumbMessageKey;
+ label: string;
  parent?: {
-  labelKey: BreadcrumbMessageKey;
+  label: string;
   href: string;
  };
 };
@@ -64,13 +51,14 @@ type HeaderProps = {
 
 export function Header({ actions, quickSettingsExtras, quickListeningExtras }: HeaderProps = {}) {
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
+ const isReadingFocused = useSelector(readingFocusStore, selectReadingFocusActive);
  const pathname = usePathname();
  const searchParams = useSearchParams();
  const isNavPending = useSelector(navigationPendingStore, (state) => state.isPending);
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const { setEnabled: setFocusModeEnabled } = focusModeStore.actions;
  const headerToolbarContent = useSelector(headerToolbarStore, (state) => state.content);
- const simpleBreadcrumb = getSimpleHeaderBreadcrumb(pathname);
+ const simpleBreadcrumb = useSimpleHeaderBreadcrumb(pathname);
 
  useEffect(() => {
   navigationPendingStore.actions.finishNavigation();
@@ -93,7 +81,7 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
  return (
   <>
    <FocusModeRouteGuard />
-   <header className="nova-shell-header sticky top-0 z-50 flex h-12 w-full max-w-full min-w-0 shrink-0 items-center overflow-hidden border-b border-border-subtle px-2 sm:h-14 sm:px-5 lg:px-7">
+   <header className="nova-shell-header sticky top-0 z-50 flex h-12 w-full max-w-full min-w-0 shrink-0 items-center overflow-hidden border-b border-border-subtle px-1.5 sm:h-14 sm:px-2 lg:px-3">
     {isNavPending ? (
      <div
       role="progressbar"
@@ -106,7 +94,7 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
      <HeaderContextArea toolbarContent={headerToolbarContent} simpleBreadcrumb={simpleBreadcrumb} />
 
      <HeaderUtilityArea
-      hideSearch={false}
+      showSearch={isReadingFocused}
       focusModeEnabled={focusModeEnabled}
       onOpenSearch={globalSearchStore.actions.openSearch}
       onFocusModeEnabledChange={setFocusModeEnabled}
@@ -140,56 +128,66 @@ function HeaderContextArea({
 }
 
 function SimpleRouteBreadcrumb({ breadcrumb }: { breadcrumb: SimpleHeaderBreadcrumb }) {
- const t = useTranslations("Shell");
- const label = t(breadcrumb.labelKey);
-
  return (
   <AppHeaderBreadcrumb className="inline-flex min-w-0">
    {breadcrumb.parent ? (
     <>
      <AppHeaderBreadcrumbItem>
-      <AppHeaderBreadcrumbLink href={breadcrumb.parent.href} title={t(breadcrumb.parent.labelKey)}>
-       {t(breadcrumb.parent.labelKey)}
+      <AppHeaderBreadcrumbLink href={breadcrumb.parent.href} title={breadcrumb.parent.label}>
+       {breadcrumb.parent.label}
       </AppHeaderBreadcrumbLink>
      </AppHeaderBreadcrumbItem>
      <AppHeaderBreadcrumbSeparator />
     </>
    ) : null}
    <AppHeaderBreadcrumbItem className="min-w-0">
-    <AppHeaderBreadcrumbPage title={label}>{label}</AppHeaderBreadcrumbPage>
+    <AppHeaderBreadcrumbPage title={breadcrumb.label}>{breadcrumb.label}</AppHeaderBreadcrumbPage>
    </AppHeaderBreadcrumbItem>
   </AppHeaderBreadcrumb>
  );
 }
 
-function getSimpleHeaderBreadcrumb(pathname: string): SimpleHeaderBreadcrumb | null {
- if (pathname === "/") return { labelKey: "breadcrumbs.home" };
- if (pathname === "/skills") return { labelKey: "breadcrumbs.skillsHub" };
- if (pathname === "/notes") return { labelKey: "breadcrumbs.notes" };
- if (pathname === "/notebook") return { labelKey: "breadcrumbs.notebook" };
- if (pathname === "/settings") return { labelKey: "breadcrumbs.settings" };
- if (pathname === "/radicals") return { labelKey: "breadcrumbs.radicals" };
- if (pathname === "/hanzihome") return { labelKey: "breadcrumbs.hanzihome" };
- if (pathname === "/html-artifacts") return { labelKey: "breadcrumbs.htmlArtifacts" };
- if (pathname === "/api-docs") return { labelKey: "breadcrumbs.apiDocs" };
- if (pathname === "/more") return { labelKey: "breadcrumbs.more" };
+/**
+ * The page title for routes that do not publish their own breadcrumb. Sidebar destinations use
+ * their sidebar name, so the header always agrees with the highlighted row.
+ */
+function useSimpleHeaderBreadcrumb(pathname: string): SimpleHeaderBreadcrumb | null {
+ const t = useTranslations("Shell");
+
+ const navigationItem = Object.values(navigationItems).find((item) => item.href === pathname);
+ if (navigationItem) return { label: t(navigationItem.messageKey) };
+
+ const settings = { label: t("navigation.items.settings"), href: "/settings" };
+ const humanities = { label: t("navigation.items.humanities"), href: "/humanities" };
+ if (pathname === "/tts") return { parent: settings, label: t("navigation.items.tts") };
+ if (pathname === "/data-quality") {
+  return { parent: settings, label: t("navigation.items.dataQuality") };
+ }
+ if (pathname === "/api-docs") return { parent: settings, label: t("navigation.items.apiDocs") };
+ if (pathname === "/humanities/poetry") {
+  return { parent: humanities, label: t("breadcrumbs.humanitiesPoetry") };
+ }
+ if (pathname === "/humanities/history") {
+  return { parent: humanities, label: t("breadcrumbs.humanitiesHistory") };
+ }
+ if (pathname === "/more") return { label: t("breadcrumbs.more") };
  if (pathname === "/more/account") {
   return {
-   parent: { labelKey: "breadcrumbs.more", href: "/more" },
-   labelKey: "breadcrumbs.account",
+   parent: { label: t("breadcrumbs.more"), href: "/more" },
+   label: t("breadcrumbs.account"),
   };
  }
  if (pathname.startsWith("/note/")) {
   return {
-   parent: { labelKey: "breadcrumbs.notes", href: "/notes" },
-   labelKey: "breadcrumbs.sharedNote",
+   parent: { label: t("navigation.items.notes"), href: "/notes" },
+   label: t("breadcrumbs.sharedNote"),
   };
  }
  return null;
 }
 
 function HeaderUtilityArea({
- hideSearch,
+ showSearch,
  focusModeEnabled,
  onOpenSearch,
  onFocusModeEnabledChange,
@@ -197,7 +195,8 @@ function HeaderUtilityArea({
  quickSettingsExtras,
  quickListeningExtras,
 }: {
- hideSearch: boolean;
+ /** The sidebar owns search; the header offers it only while reading focus hides the sidebar. */
+ showSearch: boolean;
  focusModeEnabled: boolean;
  onOpenSearch: () => void;
  onFocusModeEnabledChange: (enabled: boolean) => void;
@@ -213,7 +212,7 @@ function HeaderUtilityArea({
 
  return (
   <div className="relative z-10 flex min-w-0 shrink-0 items-center justify-end gap-0.5 sm:gap-1.5">
-   {!hideSearch ? (
+   {showSearch ? (
     <Button
      type="button"
      variant="ghost"
@@ -221,7 +220,7 @@ function HeaderUtilityArea({
      aria-label={t("header.openSearch")}
      title={t("header.search")}
      size="icon"
-     className="hidden lg:inline-flex tactile:lg:hidden"
+     className="hidden lg:inline-flex"
     >
      <Search />
     </Button>

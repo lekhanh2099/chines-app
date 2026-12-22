@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { appLocales } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 
-import { DEFAULT_UI_STYLE, ThemePaletteSchema, UiStyleSchema } from "./theme-contract";
+import { THEME_BOOTSTRAP_SCRIPT, ThemePaletteSchema } from "./theme-contract";
 
 const globalsCss = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf8");
 const paletteCss = fs.readFileSync(path.join(process.cwd(), "src/app/theme-palettes.css"), "utf8");
@@ -33,52 +33,28 @@ const forbiddenPaletteFoundationProperties = [
 const percentageColorRecipe = /(?:color-mix\([^\n]*%|hsla?\([^\n]*%)/;
 const decorativeGradient = /(?:linear-gradient|radial-gradient|conic-gradient)\(/;
 
-describe("optional UI style", () => {
- it("keeps Classic as the default and accepts only the two supported styles", () => {
-  expect(DEFAULT_UI_STYLE).toBe("classic");
-  expect(UiStyleSchema.options).toEqual(["classic", "tactile"]);
-  expect(UiStyleSchema.safeParse("legacy").success).toBe(false);
- });
-
- it("provides a consistent localized switch name across the two entry points", async () => {
-  for (const locale of appLocales) {
-   const { Shell, Settings } = await loadAppMessages(locale);
-   expect(Shell.header.tactileUi).toBeTruthy();
-   expect(Settings.appearance.tactileUi).toBe(Shell.header.tactileUi);
-   expect(Settings.appearance.tactileUiDescription).toBeTruthy();
-  }
- });
-
- it("keeps matte colors and elevation in the opt-in scope", () => {
-  const tactileSelector = '[data-ui-style="tactile"]';
-  const color = /oklch\([\d.]+ [\d.]+ [\d.]+(?: \/ [\d.]+)?\)/g;
-
+describe("single UI style", () => {
+ it("ignores a stored style preference from the retired Classic interface", () => {
+  expect(THEME_BOOTSTRAP_SCRIPT).not.toContain("ui-style");
   for (const css of [globalsCss, paletteCss, surfaceCss]) {
-   for (const block of css.split("}").filter((rule) => rule.includes(tactileSelector))) {
-    expect(block.replace(color, "")).not.toMatch(
-     /\b(?:oklch|rgb|rgba|hsl|hsla|color-mix)\(|#[\da-f]/i,
-    );
-    expect(block).not.toMatch(decorativeGradient);
-   }
+   expect(css).not.toContain("data-ui-style");
   }
+ });
 
+ it("registers the shell canvas and elevation in both modes and every palette", () => {
   expect(globalsCss).toContain("--color-shell-canvas: var(--theme-shell-canvas);");
-  expect(globalsCss).toContain("--theme-shell-canvas: var(--theme-background);");
   for (const role of ["shell", "pill", "dock", "card", "inset"]) {
    expect(globalsCss).toContain(`--shadow-tactile-${role}: var(--theme-shadow-tactile-${role});`);
-   expect(globalsCss).toContain(`--theme-shadow-tactile-${role}: none;`);
+   expect(globalsCss.split(`--theme-shadow-tactile-${role}:`)).toHaveLength(3);
   }
-
   for (const mode of ["light", "dark"]) {
-   expect(globalsCss).toContain(`${tactileSelector}[data-theme="${mode}"]`);
    for (const palette of ThemePaletteSchema.options.filter((value) => value !== "editorial")) {
-    expect(paletteCss).toContain(
-     `${tactileSelector}[data-theme="${mode}"][data-palette="${palette}"]`,
+    const selector = `[data-theme="${mode}"][data-palette="${palette}"] {`;
+    expect(paletteCss.split(selector)[1]?.split("}")[0], selector).toContain(
+     "--theme-shell-canvas:",
     );
    }
   }
-  expect(paletteCss).toContain("--theme-shell-canvas: oklch(0.895 0.002 250);");
-  expect(paletteCss).toContain("--theme-inverse-surface: oklch(0.17 0 0);");
  });
 });
 
@@ -104,40 +80,27 @@ describe("theme palette contract", () => {
   }
  });
 
- it("keeps Lagoon study surfaces in its palette in both modes", () => {
-  for (const theme of ["light", "dark"]) {
-   const selector = `[data-theme="${theme}"][data-palette="lagoon"] {`;
-   const definitions = paletteCss.split(selector)[1]?.split("}")[0];
-   for (const role of ["surface-raised", "surface-muted", "surface-hover", "reading-canvas"]) {
-    expect(definitions, `${theme}:${role}`).toContain(`--theme-${role}:`);
-   }
-  }
- });
-
  it("ports the Hanzi Studio Editorial Study Workspace foundation", () => {
-  expect(globalsCss).toContain("--theme-background: oklch(0.978 0.014 255)");
-  expect(globalsCss).toContain("--theme-surface: oklch(0.998 0.003 255)");
-  expect(globalsCss).toContain("--theme-reading-canvas: oklch(0.997 0.004 92)");
+  expect(globalsCss).toContain("--theme-background: oklch(0.988 0.003 255)");
+  expect(globalsCss).toContain("--theme-surface: oklch(0.992 0.003 255)");
+  expect(globalsCss).toContain("--theme-reading-canvas: oklch(0.988 0.003 255)");
   expect(globalsCss).toContain("--theme-primary: oklch(0.565 0.205 258)");
   expect(globalsCss).toContain("--theme-accent: oklch(0.58 0.155 188)");
-  expect(globalsCss).toContain("--theme-background: oklch(0.17 0.035 264)");
+  expect(globalsCss).toContain("--theme-background: oklch(0.172 0.018 264)");
   expect(globalsCss).toContain("--theme-primary: oklch(0.72 0.17 258)");
  });
 
- it("keeps the dark Editorial surface steps soft and outline controls transparent at rest", () => {
-  expect(globalsCss).toContain("--theme-surface: oklch(0.198 0.032 264);");
-  expect(globalsCss).toContain("--theme-surface-raised: oklch(0.222 0.035 264);");
-  expect(globalsCss).toContain("--theme-surface-muted: oklch(0.242 0.038 264);");
-  expect(globalsCss).toContain("--theme-surface-hover: oklch(0.278 0.042 264);");
-  expect(globalsCss).toMatch(
-   /@utility ui-btn-outline \{\s+@apply border-border-default bg-transparent /,
-  );
+ it("keeps the dark Editorial surface steps soft", () => {
+  expect(globalsCss).toContain("--theme-surface: oklch(0.182 0.02 264);");
+  expect(globalsCss).toContain("--theme-surface-raised: oklch(0.228 0.024 264);");
+  expect(globalsCss).toContain("--theme-surface-muted: oklch(0.215 0.022 264);");
+  expect(globalsCss).toContain("--theme-surface-hover: oklch(0.258 0.026 264);");
  });
 
  it("registers a quieter border token in both modes and every palette override", () => {
   expect(globalsCss).toContain("--color-border-subtle: var(--theme-border-subtle);");
-  expect(globalsCss).toContain("--theme-border-subtle: oklch(0.922 0.015 258);");
-  expect(globalsCss).toContain("--theme-border-subtle: oklch(0.255 0.032 264);");
+  expect(globalsCss).toContain("--theme-border-subtle: oklch(0.892 0.009 255);");
+  expect(globalsCss).toContain("--theme-border-subtle: oklch(0.277 0.022 264);");
 
   for (const css of [globalsCss, paletteCss]) {
    for (const block of css.split("}").filter((block) => block.includes("--theme-border:"))) {
@@ -189,11 +152,11 @@ describe("theme palette contract", () => {
  });
 
  it("keeps Card variants on the shared source surface ladder", () => {
-  expect(cardSource).toContain('default: "border-border-default bg-surface"');
+  expect(cardSource).toContain('"border-border-subtle bg-surface-raised shadow-tactile-card"');
   expect(cardSource).toContain(
-   'elevated: "border-border-default bg-surface-raised shadow-theme-sm"',
+   'elevated: "border-border-default bg-surface-raised shadow-tactile-shell"',
   );
-  expect(cardSource).toContain('subtle: "border-border-default bg-surface-muted"');
+  expect(cardSource).toContain('"border-border-subtle bg-surface-muted/85 shadow-tactile-card"');
   expect(cardSource).toContain("hover:bg-surface-hover");
   expect(cardSource).not.toContain("themedCardSurface");
  });

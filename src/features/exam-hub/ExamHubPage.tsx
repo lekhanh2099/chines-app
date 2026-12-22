@@ -2,19 +2,11 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import {
- ArrowUpDown,
- BookmarkCheck,
- ClipboardCheck,
- FileWarning,
- Languages,
- MapPin,
-} from "lucide-react";
+import { ArrowUpDown, BookmarkCheck, FileWarning, Languages, MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { PageContainer } from "@/components/layout/workspace/page-container";
 import { Badge } from "@/components/ui/display/badge";
-import { IconTile } from "@/components/ui/display/icon-tile";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { PageHeader } from "@/components/ui/layout/page-header";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
@@ -114,17 +106,7 @@ export function ExamHubPage({
  return (
   <PageContainer>
    <div className="grid min-w-0 gap-4">
-    <div className="flex min-w-0 items-start gap-3">
-     <IconTile tone="accent" size="sm">
-      <ClipboardCheck aria-hidden="true" />
-     </IconTile>
-     <PageHeader
-      density="compact"
-      title={t("header.title")}
-      description={t("header.description")}
-      className="min-w-0 flex-1"
-     />
-    </div>
+    <PageHeader hideTitle title={t("header.title")} description={t("header.description")} />
 
     <Tabs
      aria-label={t("tabs.ariaLabel")}
@@ -181,7 +163,10 @@ export function ExamHubPage({
       },
      ]}
     >
-     <TabsContent value={ExamTabIdSchema.enum["marked-vocab"]}>
+     <TabsContent
+      value={ExamTabIdSchema.enum["marked-vocab"]}
+      className="[--side-panel-inset:14.5rem] [--side-panel-top:3rem]"
+     >
       {activeTab === ExamTabIdSchema.enum["marked-vocab"] ? (
        <UnifiedVocabStudyHub defaultSource="bookmarked-lessons" defaultOpenInline />
       ) : null}

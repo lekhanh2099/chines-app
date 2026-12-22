@@ -8,7 +8,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const dropdownMenuContentVariants = cva(
- "z-120 max-h-[min(24rem,var(--radix-dropdown-menu-content-available-height))] max-w-[calc(100vw-1rem)] origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border border-border-default bg-bg-elevated text-text-primary shadow-theme-lg outline-none scrollbar-soft data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 tactile:border-transparent tactile:bg-surface-raised tactile:shadow-tactile-shell",
+ "z-120 max-h-[min(24rem,var(--radix-dropdown-menu-content-available-height))] max-w-[calc(100vw-1rem)] origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border border-transparent bg-surface-raised text-text-primary shadow-tactile-shell outline-none scrollbar-soft data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
  {
   variants: {
    width: {
@@ -56,6 +56,21 @@ const dropdownMenuItemVariants = cva(
   },
  },
 );
+
+/** `start` is the quiet dot, `end` a trailing check, `segment` a pressed cell in a one-row choice. */
+const dropdownMenuRadioItemVariants = cva("", {
+ variants: {
+  indicator: {
+   start: "",
+   end: "pr-8",
+   segment:
+    "justify-center px-1.5 text-foreground-muted data-[state=checked]:bg-surface data-[state=checked]:text-primary data-[state=checked]:shadow-tactile-pill",
+  },
+ },
+ defaultVariants: {
+  indicator: "start",
+ },
+});
 
 const DropdownMenu = DropdownMenuPrimitive.Root;
 const DropdownMenuPortal = DropdownMenuPrimitive.Portal;
@@ -143,22 +158,39 @@ function DropdownMenuRadioItem({
  children,
  tone,
  density,
+ indicator = "start",
  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem> & {
- tone?: VariantProps<typeof dropdownMenuItemVariants>["tone"];
- density?: VariantProps<typeof dropdownMenuItemVariants>["density"];
-}) {
+}: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem> &
+ VariantProps<typeof dropdownMenuRadioItemVariants> & {
+  tone?: VariantProps<typeof dropdownMenuItemVariants>["tone"];
+  density?: VariantProps<typeof dropdownMenuItemVariants>["density"];
+ }) {
  return (
   <DropdownMenuPrimitive.RadioItem
    data-slot="dropdown-menu-radio-item"
-   className={cn(dropdownMenuItemVariants({ tone, density, inset: true }), className)}
+   className={cn(
+    dropdownMenuItemVariants({ tone, density, inset: indicator === "start" }),
+    dropdownMenuRadioItemVariants({ indicator }),
+    className,
+   )}
    {...props}
   >
-   <span className="pointer-events-none absolute left-2.5 flex size-4 items-center justify-center">
-    <DropdownMenuPrimitive.ItemIndicator>
-     <Circle className="size-2 fill-current" />
-    </DropdownMenuPrimitive.ItemIndicator>
-   </span>
+   {indicator === "segment" ? null : (
+    <span
+     className={cn(
+      "pointer-events-none absolute flex size-4 items-center justify-center",
+      indicator === "end" ? "right-2.5 text-primary" : "left-2.5",
+     )}
+    >
+     <DropdownMenuPrimitive.ItemIndicator>
+      {indicator === "end" ? (
+       <Check className="size-4" />
+      ) : (
+       <Circle className="size-2 fill-current" />
+      )}
+     </DropdownMenuPrimitive.ItemIndicator>
+    </span>
+   )}
    {children}
   </DropdownMenuPrimitive.RadioItem>
  );

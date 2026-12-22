@@ -10,7 +10,6 @@ import { EmptyState } from "@/components/patterns/empty-state";
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
-import { IconTile } from "@/components/ui/display/icon-tile";
 import { PageHeader } from "@/components/ui/layout/page-header";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
@@ -240,31 +239,25 @@ export function DailyReadingWorkspace({
  return (
   <div className="grid min-w-0 gap-6">
    {requestedDocumentId.length === 0 ? (
-    <div className="flex min-w-0 items-start gap-3">
-     <IconTile tone="info" size="md">
-      <FileText />
-     </IconTile>
-     <PageHeader
-      className="flex-1"
-      eyebrow={t("header.eyebrow")}
-      title={t("header.title")}
-      description={t("header.description")}
-      actions={
-       <>
-        <Button type="button" variant="outline" size="toolbar" asChild>
-         <Link href="/settings?section=ai&panel=daily-reading" prefetch={false}>
-          <Settings data-icon="inline-start" />
-          {t("header.settings")}
-         </Link>
-        </Button>
-        <Button type="button" size="toolbar" disabled={latest === undefined} onClick={openSample}>
-         <FileText data-icon="inline-start" />
-         {t("header.openSample")}
-        </Button>
-       </>
-      }
-     />
-    </div>
+    <PageHeader
+     hideTitle
+     title={t("header.title")}
+     description={t("header.description")}
+     actions={
+      <>
+       <Button type="button" variant="outline" size="toolbar" asChild>
+        <Link href="/settings?section=ai&panel=daily-reading" prefetch={false}>
+         <Settings data-icon="inline-start" />
+         {t("header.settings")}
+        </Link>
+       </Button>
+       <Button type="button" size="toolbar" disabled={latest === undefined} onClick={openSample}>
+        <FileText data-icon="inline-start" />
+        {t("header.openSample")}
+       </Button>
+      </>
+     }
+    />
    ) : null}
 
    {requestedDocumentId.length === 0 ? (

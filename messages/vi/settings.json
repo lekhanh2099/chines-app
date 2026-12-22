@@ -1,7 +1,15 @@
 {
  "title": "Cài đặt",
  "description": "Tùy chỉnh giao diện, trải nghiệm đọc và tra cứu AI mà không làm lẫn các cài đặt học với hồ sơ tài khoản.",
- "tabs": { "app": "Ứng dụng", "reading": "Đọc", "ai": "AI & API", "management": "Quản trị" },
+ "tabs": {
+  "aria": "Các mục cài đặt",
+  "app": "Chung",
+  "account": "Tài khoản",
+  "reading": "Đọc",
+  "ai": "AI",
+  "management": "Quản trị",
+  "back": "Tất cả cài đặt"
+ },
  "management": {
   "title": "Dữ liệu và tích hợp",
   "description": "Các công cụ quản trị nội dung được gom tại đây và chỉ hiển thị cho biên tập viên hoặc quản trị viên.",
@@ -14,7 +22,6 @@
  },
  "learningBehavior": {
   "title": "Hành vi học tập",
-  "description": "Các lựa chọn có tác động toàn ứng dụng được gom ở đây; cài đặt đọc chuyên biệt nằm trong mục Đọc.",
   "globalLookup": "Tra từ mặc định",
   "globalLookupDescription": "Áp dụng trên các trang học, từ vựng và dashboard; Ghi chú có scope riêng bên dưới.",
   "notesLookup": "Tra từ trong Ghi chú",
@@ -24,6 +31,7 @@
   "focusModeEnabled": "Focus mode đã bật. Bạn sẽ ở lại bài hiện tại; chỉ đổi đề mục hoặc tab ghi chú đang mở."
  },
  "device": {
+  "group": "Thiết bị này",
   "title": "Hoạt động trên thiết bị này",
   "show": "Xem chi tiết",
   "hide": "Thu gọn",
@@ -36,7 +44,6 @@
  },
  "appearance": {
   "title": "Giao diện",
-  "description": "Chọn chế độ sáng tối và bảng màu bạn thấy dễ đọc.",
   "modeTitle": "Chế độ sáng tối",
   "modeDescription": "“Theo thiết bị” tự đổi khi hệ điều hành đổi giao diện.",
   "modeAria": "Chọn chế độ sáng tối",
@@ -49,8 +56,6 @@
   "paletteTitle": "Bảng màu giao diện",
   "paletteDescription": "Đổi sắc nền trang, Card và màu primary/selected/navigation active theo cùng một palette.",
   "paletteAria": "Chọn bảng màu giao diện",
-  "tactileUi": "Trải nghiệm UI mới",
-  "tactileUiDescription": "Dùng thử giao diện Tactile với thanh điều hướng mới. Bạn có thể tắt để quay lại giao diện Classic bất cứ lúc nào.",
   "palettes": {
    "editorial": {
     "label": "Chàm Hanzi Studio",

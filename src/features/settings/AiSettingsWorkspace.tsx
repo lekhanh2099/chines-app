@@ -1,15 +1,6 @@
 "use client";
 
-import {
- Activity,
- ChevronDown,
- ChevronUp,
- KeyRound,
- MessageCircle,
- Newspaper,
- Save,
- Settings2,
-} from "lucide-react";
+import { Activity, ChevronDown, ChevronUp, Save, Settings2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -27,10 +18,8 @@ import {
  DialogHeader,
  DialogTitle,
 } from "@/components/ui/overlays/dialog";
-import type { SegmentedControlItem } from "@/components/ui/forms/segmented-control";
 import { Separator } from "@/components/ui/layout/separator";
 import { Spinner } from "@/components/ui/feedback/spinner";
-import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Textarea } from "@/components/ui/forms/textarea";
 import { Typography } from "@/components/ui/display/typography";
 import { useRouter } from "@/i18n/navigation";
@@ -51,11 +40,7 @@ import { DEFAULT_GEMINI_MODEL } from "@/lib/ai/gemini-models";
 import { AiConversationSettingsSection } from "./components/AiConversationSettingsSection";
 import { AiActivitySettings } from "./components/AiActivitySettings";
 import { AiTaskSettingsSection } from "./components/AiTaskSettingsSection";
-import {
- AiSettingsPanelSchema,
- type AiSettingsPanel,
- resolveAiSettingsPanel,
-} from "./model/ai-settings-navigation";
+import { AiSettingsPanelSchema, resolveAiSettingsPanel } from "./model/ai-settings-navigation";
 
 type AiSettingsWorkspaceProps = {
  panelValue?: string;
@@ -192,82 +177,64 @@ export function AiSettingsWorkspace({
  const hasUnsavedSentencePrompt =
   savedSettings !== null && sentenceLookupPrompt !== savedSettings.sentenceLookupPrompt;
  const hasUnsavedPromptChanges = hasUnsavedWordPrompt || hasUnsavedSentencePrompt;
- const tabItems: SegmentedControlItem<AiSettingsPanel>[] = [
-  {
-   key: AiSettingsPanelSchema.enum.providers,
-   label: navigationT("tabs.providers"),
-   icon: KeyRound,
-  },
-  {
-   key: AiSettingsPanelSchema.enum.conversation,
-   label: navigationT("tabs.conversation"),
-   icon: MessageCircle,
-  },
-  {
-   key: AiSettingsPanelSchema.enum["daily-reading"],
-   label: navigationT("tabs.dailyReading"),
-   icon: Newspaper,
-  },
- ];
-
  return (
-  <Tabs<AiSettingsPanel>
-   value={panel}
-   items={tabItems}
-   layout="wrap"
-   underline={false}
-   aria-label={navigationT("tabs.aria")}
-   onValueChange={(nextPanel) => {
-    router.push(`/settings?section=ai&panel=${nextPanel}`, { scroll: false });
-   }}
-  >
-   <TabsContent value={AiSettingsPanelSchema.enum.providers} className="grid gap-6 pt-5">
-    <ApiKeyManagerSection />
-    <Separator />
-    <AiTaskSettingsSection onCustomizeLookup={() => setLookupPromptOpen(true)} />
-    <Separator />
-    <section className="grid gap-3" aria-labelledby="ai-activity-disclosure-heading">
-     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="grid min-w-0 gap-1">
-       <Typography as="h2" id="ai-activity-disclosure-heading" variant="sectionTitle" weight="bold">
-        {navigationT("activity.title")}
-       </Typography>
-       <Typography as="p" variant="bodySmall" tone="muted">
-        {navigationT("activity.description")}
-       </Typography>
+  <>
+   {panel === AiSettingsPanelSchema.enum.providers ? (
+    <div className="grid min-w-0 gap-6">
+     <ApiKeyManagerSection />
+     <Separator />
+     <AiTaskSettingsSection onCustomizeLookup={() => setLookupPromptOpen(true)} />
+     <Separator />
+     <section className="grid gap-3" aria-labelledby="ai-activity-disclosure-heading">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+       <div className="grid min-w-0 gap-1">
+        <Typography
+         as="h2"
+         id="ai-activity-disclosure-heading"
+         variant="sectionTitle"
+         weight="bold"
+        >
+         {navigationT("activity.title")}
+        </Typography>
+        <Typography as="p" variant="bodySmall" tone="muted">
+         {navigationT("activity.description")}
+        </Typography>
+       </div>
+       <Button
+        type="button"
+        variant="outline"
+        size="toolbar"
+        aria-expanded={activityOpen}
+        aria-controls="ai-activity-panel"
+        onClick={() => setActivityOpen((value) => !value)}
+       >
+        <Activity data-icon="inline-start" />
+        {activityOpen ? navigationT("activity.hide") : navigationT("activity.show")}
+        {activityOpen ? (
+         <ChevronUp data-icon="inline-end" />
+        ) : (
+         <ChevronDown data-icon="inline-end" />
+        )}
+       </Button>
       </div>
-      <Button
-       type="button"
-       variant="outline"
-       size="toolbar"
-       aria-expanded={activityOpen}
-       aria-controls="ai-activity-panel"
-       onClick={() => setActivityOpen((value) => !value)}
-      >
-       <Activity data-icon="inline-start" />
-       {activityOpen ? navigationT("activity.hide") : navigationT("activity.show")}
-       {activityOpen ? (
-        <ChevronUp data-icon="inline-end" />
-       ) : (
-        <ChevronDown data-icon="inline-end" />
-       )}
-      </Button>
-     </div>
-     {activityOpen ? (
-      <div id="ai-activity-panel" className="pt-1">
-       <AiActivitySettings />
-      </div>
-     ) : null}
-    </section>
-   </TabsContent>
+      {activityOpen ? (
+       <div id="ai-activity-panel" className="pt-1">
+        <AiActivitySettings />
+       </div>
+      ) : null}
+     </section>
+    </div>
+   ) : null}
 
-   <TabsContent value={AiSettingsPanelSchema.enum.conversation} className="grid gap-6 pt-5">
-    <AiConversationSettingsSection />
-   </TabsContent>
+   {panel === AiSettingsPanelSchema.enum.conversation ? (
+    <div className="grid min-w-0 gap-6">
+     <AiConversationSettingsSection />
+    </div>
+   ) : null}
 
-   <TabsContent value={AiSettingsPanelSchema.enum["daily-reading"]} className="grid gap-6 pt-5">
-    {dailyReadingSettings}
-   </TabsContent>
+   {panel === AiSettingsPanelSchema.enum["daily-reading"] ? (
+    <div className="grid min-w-0 gap-6">{dailyReadingSettings}</div>
+   ) : null}
 
    <Dialog open={lookupPromptOpen} onOpenChange={setLookupPromptOpen}>
     <DialogContent size="editor">
@@ -324,7 +291,7 @@ export function AiSettingsWorkspace({
      </DialogFooter>
     </DialogContent>
    </Dialog>
-  </Tabs>
+  </>
  );
 }
 

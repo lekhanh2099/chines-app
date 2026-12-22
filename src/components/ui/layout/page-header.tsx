@@ -12,6 +12,7 @@ export function PageHeader({
  eyebrow,
  meta,
  density = "default",
+ hideTitle = false,
  className,
 }: {
  title: string;
@@ -20,9 +21,39 @@ export function PageHeader({
  eyebrow?: ReactNode;
  meta?: ReactNode;
  density?: PageHeaderDensity;
+ /** For pages whose title is already in the app header: keeps the heading for screen readers. */
+ hideTitle?: boolean;
  className?: string;
 }) {
  const compact = density === "compact";
+
+ if (hideTitle) {
+  return (
+   <header
+    className={cn(
+     "flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2",
+     // Phones drop the description, so a header without actions takes no space.
+     !actions && "max-sm:sr-only",
+     className,
+    )}
+   >
+    <Typography as="h1" variant="pageTitle" className="sr-only">
+     {title}
+    </Typography>
+    {description ? (
+     <Typography
+      as="p"
+      variant="bodySmall"
+      tone="muted"
+      className="hidden min-w-0 max-w-4xl flex-1 sm:block"
+     >
+      {description}
+     </Typography>
+    ) : null}
+    {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+   </header>
+  );
+ }
 
  return (
   <header

@@ -62,7 +62,7 @@ async function openProfile(page: Page, email: string) {
 }
 
 async function logout(page: Page) {
- await page.getByRole("button", { name: "Đăng xuất", exact: true }).click();
+ await page.getByRole("menuitem", { name: "Đăng xuất", exact: true }).click();
  await expect(page).toHaveURL(/\/vi\/login/, { timeout: 15_000 });
 }
 
@@ -97,39 +97,30 @@ test("keeps account A state isolated after logout and account B login", async ({
  await openProfile(page, accountB.email);
 });
 
-test("persists the opt-in Tactile shell through Profile Appearance and Settings", async ({
+test("opens the current shell for a stored Classic preference and applies palettes", async ({
  page,
 }) => {
+ await page.addInitScript(() => localStorage.setItem("chines-app-ui-style", "classic"));
  await login(page, accountA);
  await expect(page).toHaveTitle("Trang học");
  const root = page.locator("html");
- const styleSwitch = page.getByRole("switch", { name: "Trải nghiệm UI mới", exact: true });
- await expect(root).toHaveAttribute("data-ui-style", "classic");
  await openProfile(page, accountA.email);
- await page.getByRole("button", { name: "Giao diện", exact: true }).click();
+ await page.getByRole("menuitem", { name: "Giao diện", exact: true }).click();
+ await expect(page.getByRole("switch", { name: "Trải nghiệm UI mới", exact: true })).toHaveCount(0);
  const favicon = page.locator("#app-theme-favicon");
  await expect(favicon).toHaveAttribute("href", /^data:image\/svg\+xml,/);
  const initialIcon = await favicon.getAttribute("href");
- await page.getByRole("button", { name: "Ngọc bích", exact: true }).click();
+ await page.getByRole("menuitemradio", { name: "Ngọc bích", exact: true }).click();
  await expect(root).toHaveAttribute("data-palette", "jade");
  await expect.poll(() => favicon.getAttribute("href")).not.toBe(initialIcon);
- await expect(styleSwitch).not.toBeChecked();
- await styleSwitch.click();
- await expect(root).toHaveAttribute("data-ui-style", "tactile");
  const navigation = page.getByRole("navigation", { name: "Điều hướng chính", exact: true });
  await expect(navigation.getByRole("link", { name: "Trang chủ", exact: true })).toBeVisible();
- await expect(page.getByRole("navigation", { name: "Điều hướng nhanh trên máy tính" })).toHaveCount(
-  0,
- );
+ await expect(page.locator("[data-sidebar-toggle]")).toBeVisible();
 
  await page.goto("/vi/settings?section=app");
  await page.reload();
- await expect(styleSwitch).toBeChecked();
- await styleSwitch.click();
- await expect(root).toHaveAttribute("data-ui-style", "classic");
- await page.reload();
- await expect(styleSwitch).not.toBeChecked();
- await expect(root).toHaveAttribute("data-ui-style", "classic");
+ await expect(root).toHaveAttribute("data-palette", "jade");
+ await expect(page.getByRole("switch", { name: "Trải nghiệm UI mới", exact: true })).toHaveCount(0);
 });
 
 test("searches static textbooks through the authenticated global search", async ({ page }) => {

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
+import { PageHeader } from "@/components/ui/layout/page-header";
 import { Typography } from "@/components/ui/display/typography";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
 
@@ -38,14 +39,7 @@ export function ReaderDataQualityWorkspace() {
 
  return (
   <div className="grid min-w-0 gap-5">
-   <div className="grid gap-1">
-    <Typography as="h1" variant="pageTitle" weight="black">
-     {t("title")}
-    </Typography>
-    <Typography as="p" variant="body" tone="muted">
-     {t("description")}
-    </Typography>
-   </div>
+   <PageHeader hideTitle title={t("title")} description={t("description")} />
    {query.isPending ? (
     <Card variant="subtle" padding="lg">
      <Typography variant="bodySmall" tone="muted">
