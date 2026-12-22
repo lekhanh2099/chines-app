@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { echoRatingSchema, type EchoRating } from "./echo-practice";
+import { nextSaveTime } from "./save-time";
 import { youtubeVideoIdSchema } from "./youtube-transcript.schemas";
 
 const MAX_PRACTICE_SESSIONS = 60;
@@ -57,7 +58,7 @@ export function applyPracticeRating(
   videoId: input.videoId,
   sentenceCount: input.sentenceCount,
   ratings: { ...kept, [String(input.sentenceIndex)]: input.rating },
-  updatedAt: input.ratedAt,
+  updatedAt: existing ? nextSaveTime(existing.updatedAt, input.ratedAt) : input.ratedAt,
  };
  const sessions = [
   session,
@@ -69,4 +70,58 @@ export function applyPracticeRating(
      .toSorted((left, right) => right.localeCompare(left))
      .slice(0, MAX_PRACTICE_DATES);
  return { sessions, practiceDates };
+}
+
+function newestSessionFirst(left: PracticeSession, right: PracticeSession) {
+ const order = Date.parse(right.updatedAt) - Date.parse(left.updatedAt);
+ if (order !== 0) return order;
+ return left.videoId < right.videoId ? -1 : 1;
+}
+
+function isNewerSession(left: PracticeSession, right: PracticeSession) {
+ const order = Date.parse(left.updatedAt) - Date.parse(right.updatedAt);
+ if (order !== 0) return order > 0;
+ return JSON.stringify(left.ratings) > JSON.stringify(right.ratings);
+}
+
+/** Joins two copies of one video's ratings; `agreed` is the last common version. */
+function mergeSessions(left: PracticeSession, right: PracticeSession, agreed?: PracticeSession) {
+ const [newer, older] = isNewerSession(left, right) ? [left, right] : [right, left];
+ if (newer.sentenceCount !== older.sentenceCount) {
+  // The script changed on one device, so the ratings that belong to the new script stay.
+  return agreed?.sentenceCount === newer.sentenceCount ? older : newer;
+ }
+ const agreedRatings: PracticeSession["ratings"] =
+  agreed?.sentenceCount === newer.sentenceCount ? agreed.ratings : {};
+ const ratings = { ...older.ratings, ...newer.ratings };
+ for (const [sentence, rating] of Object.entries(older.ratings)) {
+  // The newer copy still has the common rating, so only the older one rated this sentence again.
+  if (newer.ratings[sentence] === agreedRatings[sentence]) ratings[sentence] = rating;
+ }
+ return { ...newer, ratings };
+}
+
+/**
+ * Joins two devices' ledgers: every video, sentence and practice day of either copy is kept.
+ * `agreed` is the last version both held; it tells which device rated a sentence again. The order
+ * of the two copies does not matter.
+ */
+export function mergePracticeLedgers(
+ left: PracticeLedger,
+ right: PracticeLedger,
+ agreed: PracticeLedger,
+): PracticeLedger {
+ const joined = left.sessions.map((session) => {
+  const other = findPracticeSession(right, session.videoId);
+  return other
+   ? mergeSessions(session, other, findPracticeSession(agreed, session.videoId))
+   : session;
+ });
+ const added = right.sessions.filter((session) => !findPracticeSession(left, session.videoId));
+ return {
+  sessions: [...joined, ...added].toSorted(newestSessionFirst).slice(0, MAX_PRACTICE_SESSIONS),
+  practiceDates: [...new Set([...left.practiceDates, ...right.practiceDates])]
+   .toSorted((earlier, later) => later.localeCompare(earlier))
+   .slice(0, MAX_PRACTICE_DATES),
+ };
 }

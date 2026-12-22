@@ -2,6 +2,10 @@ import type { User } from "@supabase/supabase-js";
 import type { QueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+import {
+ finishAccountTransition,
+ openAccountTransition,
+} from "@/components/layout/runtime/account-transition";
 import { defaultAppLocale, isAppLocale, localizePathname } from "@/i18n/config";
 import type { createClient } from "@/lib/supabase/client";
 import type { JsonFieldValue } from "@/types/json";
@@ -74,10 +78,7 @@ export async function signOutLocalSession({
  failedMessage: string;
  successMessage: string;
 }) {
- const transition = document.querySelector<HTMLDialogElement>("#zhuo-account-transition");
- if (transition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  transition.showModal();
- }
+ const transition = openAccountTransition();
 
  try {
   const { error } = await supabase.auth.signOut({ scope: "local" });
@@ -93,11 +94,7 @@ export async function signOutLocalSession({
   onSuccess();
   toast.success(successMessage);
   const loginPath = localizePathname("/login", isAppLocale(locale) ? locale : defaultAppLocale);
-  if (transition?.open) {
-   await Promise.allSettled(
-    transition.getAnimations({ subtree: true }).map((animation) => animation.finished),
-   );
-  }
+  if (transition) await finishAccountTransition(transition);
   window.location.replace(loginPath);
  } catch (error) {
   transition?.close();

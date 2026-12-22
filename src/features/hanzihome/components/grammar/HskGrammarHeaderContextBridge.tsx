@@ -20,28 +20,22 @@ import {
 } from "@/components/ui/forms/select";
 import { Typography } from "@/components/ui/display/typography";
 import type { GrammarViewModel } from "@/features/hanzihome/types";
-import { useRouter } from "@/i18n/navigation";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 
 const HEADER_OWNER_ID = "hsk-grammar";
 
-function buildHskGrammarHref(level: string, pointId?: string) {
- const params = new URLSearchParams({ level });
- if (pointId) params.set("point", pointId);
- return `/hsk/grammar?${params.toString()}`;
-}
-
 export function HskGrammarHeaderContextBridge({
  selectedLevel,
  selectedPointId,
  points,
+ onSelectPoint,
 }: {
  selectedLevel: string;
  selectedPointId: string;
  points: ReadonlyArray<GrammarViewModel>;
+ onSelectPoint: (pointId: string) => void;
 }) {
- const router = useRouter();
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const selectedPointIndex = points.findIndex((point) => point.id === selectedPointId);
  const pointIndex = Math.max(1, selectedPointIndex + 1);
@@ -59,7 +53,7 @@ export function HskGrammarHeaderContextBridge({
     <AppHeaderBreadcrumbSeparator className="hidden md:flex" />
     <AppHeaderBreadcrumbItem className="hidden lg:flex">
      <AppHeaderBreadcrumbLink
-      href={buildHskGrammarHref(selectedLevel)}
+      href={`/hsk/grammar?${new URLSearchParams({ level: selectedLevel })}`}
       disabled={focusModeEnabled}
       title="Ngữ pháp HSK"
      >
@@ -78,7 +72,7 @@ export function HskGrammarHeaderContextBridge({
        disabled={focusModeEnabled}
        onValueChange={(pointId) => {
         if (focusModeEnabled) return;
-        router.push(buildHskGrammarHref(selectedLevel, pointId), { scroll: false });
+        onSelectPoint(pointId);
        }}
       >
        <SelectTrigger
@@ -106,7 +100,7 @@ export function HskGrammarHeaderContextBridge({
     </AppHeaderBreadcrumbItem>
    </AppHeaderBreadcrumb>
   ),
-  [focusModeEnabled, pointIndex, points, router, selectedLevel, selectedPointId],
+  [focusModeEnabled, onSelectPoint, pointIndex, points, selectedLevel, selectedPointId],
  );
 
  useEffect(() => {

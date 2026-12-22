@@ -185,14 +185,14 @@ Layout components may compose patterns and primitives. They do not own feature
 business data except route-context composition explicitly assigned to the app
 shell.
 
-| Folder        | Responsibility                                                 |
-| ------------- | -------------------------------------------------------------- |
-| `header/`     | Header, breadcrumb and profile menu.                           |
-| `navigation/` | Sidebar/mobile navigation, route map, logo and focus guard.    |
-| `scroll/`     | AppScrollViewport, scroll positioning and chrome scroll state. |
-| `theme/`      | ThemeProvider and the persisted theme contract.                |
-| `runtime/`    | AppToaster and PWA service-worker lifecycle integration.       |
-| `workspace/`  | Page/section composition, command header and panel controls.   |
+| Folder        | Responsibility                                                                          |
+| ------------- | --------------------------------------------------------------------------------------- |
+| `header/`     | Header, breadcrumb and profile menu.                                                    |
+| `navigation/` | Sidebar/mobile navigation, route map, logo and focus guard.                             |
+| `scroll/`     | AppScrollViewport, scroll positioning, chrome scroll state and near-viewport detection. |
+| `theme/`      | ThemeProvider and the persisted theme contract.                                         |
+| `runtime/`    | AppToaster and PWA service-worker lifecycle integration.                                |
+| `workspace/`  | Page/section composition, command header and panel controls.                            |
 
 Tests stay next to the corresponding owner. Moving Header or navigation must
 not move feature search data, route toolbar registrations or scroll ownership
@@ -259,6 +259,62 @@ Owns CI/release checks, audits and import tooling.
 - Browser APIs and client stores stay below a Client boundary.
 - Route handlers validate input and derive trusted identity server-side.
 - External data and IDs are validated/normalized once at their owning boundary.
+
+### Prerendered shell and hydration
+
+- The `[locale]` and `(app)` layouts read no cookies, headers or session, so pages
+  without request data are prerendered. A page that needs the session reads it
+  itself; the shell gets the user from the browser session (`QueryProvider`).
+- A provider above the pages must not change its context urgently while a page
+  hydrates: the pages sit behind a Suspense boundary, and React then hydrates
+  everything behind it in one blocking task. Apply the first browser-only value in
+  a transition (`src/hooks/useClientValue.ts`).
+- A page that shows a long learner text provides a glyph budget
+  (`src/features/reader/components/glyph-budget.ts`). The first screen arrives
+  complete; later texts stay plain, at the same anchors and size, until the learner
+  comes near them.
+
+### Content the browser keeps
+
+- Learner content that only changes with a deployment is requested through
+  `versionedContentUrl` (`src/lib/content-version.ts`) and answered with
+  `shippedContentJson` (`src/lib/api/shipped-content.ts`). The browser keeps such an
+  answer for good; the next deployment asks under a new address. Answers with
+  account data use `privateNoStoreJson`.
+- A dynamic page that is the same for every learner exports
+  `unstable_dynamicStaleTime`, so reopening it within that time needs no request.
+  Never add it to a page that reads the session, and do not set
+  `experimental.staleTimes`: both would show an old account state.
+- An address change for data the page already holds (a tab, a grammar point) uses
+  `window.history.pushState`; `useSearchParams` follows it without a request.
+
+### Opening without a network
+
+- The service worker (`public/sw.js`) keeps opened study pages, the home page, the
+  files they load and played lesson audio. Online the server always answers; a saved
+  page only stands in when it cannot be reached or stays silent for three seconds.
+- Name a page to `savePageForOffline` only if the server renders it without learner
+  data; `studyResumeHref` lists those pages. The sign-in page removes saved pages.
+- Without a network every link loads a whole page. What happens once per start of the
+  installed app is remembered in `sessionStorage`, not in a ref or a module.
+- An expired session that cannot be renewed yet is still the learner's, although
+  Supabase reports none. Only `getClientSessionUser` tells this apart from a sign-out.
+  Until it is renewed, `fetchAsLearner` makes direct Supabase requests fail: sent as a
+  visitor they would return empty lists, which look like lost data.
+- `QueryProvider` loads failed queries again once the connection or the session is back.
+
+### Practice records on several devices
+
+- Vocabulary grading and shadowing ratings, positions and scripts stay in browser storage,
+  the copy the UI reads and writes; `src/features/personal-learning/sync` keeps the server
+  rows equal to it. It never polls: it fetches on opening, reconnecting and returning, and
+  sends after a pause or when the page is hidden.
+- A write names the revision it builds on. After a lost race the sync reads, merges and
+  writes again, so a merge must not depend on order and must keep what one side lacks.
+- What the app saves by itself must not beat what a learner did on another device: an
+  opened video does not move its resume position, captions never replace a pasted script.
+- A new record kind needs a node id in `learning-sync.schemas.ts` and a source in
+  `learning-sync-sources.ts`.
 
 ## Installed dependency authority
 

@@ -8,6 +8,7 @@ import {
  privateNoStoreJson,
  requireAuthenticatedRoute,
 } from "@/lib/api/authenticated-route";
+import { shippedContentJson } from "@/lib/api/shipped-content";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -24,14 +25,18 @@ export async function GET(request: Request) {
   if (courseId) {
    const lessons = getPublishedStudioCourseLessons(courseId);
    if (!lessons) return apiError("Course not found", 404, "COURSE_NOT_FOUND");
-   return privateNoStoreJson({ lessons });
+   return shippedContentJson(request, { lessons });
   }
 
   const includeLessons = parseBooleanParam(url.searchParams.get("includeLessons"));
   const includeRadicals = parseBooleanParam(url.searchParams.get("includeRadicals"));
   const auth = await requireAuthenticatedRoute();
   if (!auth.authenticated) return auth.response;
-  const radicals = includeRadicals ? await hanzihomeContentRepository.getRadicals() : [];
+  if (!includeRadicals) {
+   const catalog = getPublishedStudioCatalog({ includeLessons, radicals: [] });
+   return shippedContentJson(request, { catalog });
+  }
+  const radicals = await hanzihomeContentRepository.getRadicals();
   return privateNoStoreJson({ catalog: getPublishedStudioCatalog({ includeLessons, radicals }) });
  } catch {
   return apiError("Could not load HanziHome catalog", 503, "CATALOG_UNAVAILABLE");

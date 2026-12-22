@@ -10,7 +10,10 @@ describe("manifest", () => {
   expect(result.name).toBe("Chinese Learning Workspace");
   expect(result.short_name).toBe("Study workspace");
   expect(result.display).toBe("standalone");
-  expect(result.start_url).toBe("/");
+  expect(result.lang).toBe("vi");
+  expect(result.id).toBe("/");
+  expect(result.scope).toBe("/");
+  expect(result.start_url).toBe("/vi");
   expect(result.theme_color).toBe("#111C3A");
   expect(result.background_color).toBe("#111C3A");
   expect(result.icons).toEqual([

@@ -11,13 +11,13 @@ import {
  type ReactNode,
 } from "react";
 import type { ReaderServices } from "../runtime/reader-services";
-import type { useTranslations } from "next-intl";
 
 import { Typography } from "@/components/ui/display/typography";
 import { glyphActionClassName } from "@/components/ui/focus-ring";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/overlays/tooltip";
 import { cn } from "@/lib/utils";
 import { isPinyinSelectionActive, selectablePinyinAttribute } from "../runtime/pinyin-selection";
+import { characterLabel, type CharacterLabelTemplates } from "./character-label";
 import {
  formatContextualPinyinRange,
  formatContextualReadingUnitPinyin,
@@ -64,7 +64,7 @@ export type LearnerGlyphModel = {
  separableVerbByStart?: ReadonlyMap<number, SeparableVerbMatch>;
  pinyinInspectable: boolean;
  onInspectPinyin: (glyph: ContextualPronunciationGlyph, element: HTMLElement) => void;
- labels: ReturnType<typeof useTranslations<"Reader.document.text">>;
+ labels: CharacterLabelTemplates;
 };
 
 type LearnerWordPeek = { key: string; start: number; word: string; pinyin: string };
@@ -231,9 +231,9 @@ function renderPinyin(
     glyphActionClassName,
     separableColor ?? (needsPronunciationReview && "text-warning"),
    )}
-   aria-label={model.labels(
-    needsPronunciationReview ? "inspectUnconfirmedPinyin" : "inspectPinyin",
-    { character },
+   aria-label={characterLabel(
+    needsPronunciationReview ? model.labels.inspectUnconfirmedPinyin : model.labels.inspectPinyin,
+    character,
    )}
    title={glyph.alternatives.length > 1 ? glyph.alternatives.join(", ") : undefined}
    onClick={(event) => {
@@ -388,9 +388,13 @@ export function renderLearnerGrapheme(
  const peekAction =
   peek && canPeek && !state.onActivate ? () => peek.trigger(wordPeek.key) : undefined;
  const actionLabel = peekAction
-  ? model.labels(
-     term ? (model.pinyinVisible ? "peekMeaning" : "peekPinyinAndMeaning") : "peekPinyin",
-     { character: grapheme.segment },
+  ? characterLabel(
+     term
+      ? model.pinyinVisible
+       ? model.labels.peekMeaning
+       : model.labels.peekPinyinAndMeaning
+      : model.labels.peekPinyin,
+     grapheme.segment,
     )
   : state.actionLabel;
  const interactive = actionLabel !== "";
@@ -424,7 +428,7 @@ export function renderLearnerGrapheme(
    tabIndex={interactive ? 0 : undefined}
    aria-label={interactive ? actionLabel : undefined}
    aria-description={
-    play ? model.labels("playFromCharacterDoubleClick", { character: grapheme.segment }) : undefined
+    play ? characterLabel(model.labels.playFromCharacterDoubleClick, grapheme.segment) : undefined
    }
    aria-current={state.active ? "true" : undefined}
    onClick={

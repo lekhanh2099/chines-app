@@ -11,6 +11,9 @@ export const metadata: Metadata = {
  title: "Nhịp cầu Hán ngữ",
 };
 
+/** Every learner gets the same content, so reopening the page within 30 minutes reuses it. */
+export const unstable_dynamicStaleTime = 1800;
+
 export default async function ChineseBridgePage({
  searchParams,
 }: Pick<PageProps<"/[locale]/hsk/nhip-cau-han-ngu">, "searchParams">) {

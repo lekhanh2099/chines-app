@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import readerDocumentMessages from "../../../../../messages/vi/reader-document.json";
 import readerStudyMessages from "../../../../../messages/vi/reader-study.json";
 import type { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { DropdownMenu, DropdownMenuContent } from "@/components/ui/overlays/dropdown-menu";
@@ -93,7 +94,7 @@ function renderReadingSettings(element: ReactNode) {
  return renderToStaticMarkup(
   <NextIntlClientProvider
    locale="vi"
-   messages={{ Reader: { study: readerStudyMessages } }}
+   messages={{ Reader: { document: readerDocumentMessages, study: readerStudyMessages } }}
    timeZone="Asia/Ho_Chi_Minh"
   >
    {element}

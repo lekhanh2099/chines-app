@@ -84,9 +84,10 @@ override for both startup and SQL tests, preserving the original image names and
 versions. This avoids the ECR mirror's observed rate-limit backoffs. The explicit
 override uses one registry instead of the CLI's default fallback chain; a pull
 failure must remain visible. See the [version-matched CLI resolver](https://github.com/supabase/cli/blob/v2.119.0/apps/cli/src/command-internal/docker-registry.ts).
-The worker retirement cases allow service workers to verify a fresh profile and
-an upgrade from the legacy worker on the same origin. Other product cases block
-worker registration and keep isolated contexts in the same fixture lane.
+The service worker cases allow workers: one opens a visited lesson with the
+network off and signs out, another upgrades from the legacy worker on the same
+origin. Other product cases block worker registration and keep isolated contexts
+in the same fixture lane.
 
 Product assertions exercise the actual owner: the guest Daily Reading case
 opens the published static document, waits for resolved guest UI and marks it
@@ -163,21 +164,30 @@ Mounted browser fixtures chỉ chạy local, theo yêu cầu, bằng cách bật
 
 ## Product/DB proof và boundary
 
-[Product suite](../../e2e/hanzihome.spec.ts) đi qua production app, local auth/API/DB và browser, gồm Search, learning/review conflicts, Notes two-tab/linked owner, Reader explicit completion, guest Daily Reading, PDF regressions, đường học online và thu hồi service worker. [Seed](../../scripts/e2e/seed-fixtures.mjs) chỉ dùng isolated test accounts/database đã xác định.
+[Product suite](../../e2e/hanzihome.spec.ts) đi qua production app, local auth/API/DB và browser, gồm Search, learning/review conflicts, Notes two-tab/linked owner, Reader explicit completion, guest Daily Reading, PDF regressions, đường học online, mở lại bài đã học khi không có mạng và thay service worker cũ. [Seed](../../scripts/e2e/seed-fixtures.mjs) chỉ dùng isolated test accounts/database đã xác định.
 
 [SQL fixtures](../../supabase/tests) kiểm chứng Notes/linked annotation/PDF CAS, expand compatibility, AI routing RLS và auth session constraints. Local enforce pass không cho phép tự apply production enforce; PDF-specific remaining work deferred, existing regressions vẫn giữ.
 
-Học ngoại tuyến đã được gỡ khỏi source. Test product kiểm tra các URL cũ, bài
-Studio và giáo trình khi có mạng, hồ sơ mới và hồ sơ có worker cũ đang giữ tab
-trên cùng origin. Ca nâng cấp kiểm tra cache PDF còn đọc được sau khi worker
-ngừng phục vụ trang cũ. Production và trình duyệt trên thiết bị thật cần bằng
-chứng rollout riêng.
+Bản Học ngoại tuyến cũ (tải trước giáo trình, trang `/offline`) đã được gỡ khỏi
+source. [Service worker](../../public/sw.js) hiện tại chỉ giữ những gì người học
+đã mở: trang học và trang chủ, file các trang đó cần, audio bài học đã phát. Có
+mạng thì máy chủ luôn trả lời; bản lưu chỉ thay thế khi không kết nối được hoặc
+máy chủ im lặng quá 3 giây. Chỉ lưu trang mà máy chủ render không kèm dữ liệu
+người học, và trang đăng nhập hiện ra là lúc xóa các trang đã lưu. Mọi cache đều
+mang tiền tố mà worker tự gỡ trước đó xóa, nên revert thay đổi này là đủ để dọn máy
+người học.
+
+[Test của worker](../../src/components/layout/runtime/service-worker.test.ts) chạy
+đúng file phát hành và kiểm tra lưu/bỏ qua, chọn nguồn trang, byte range của audio
+và giới hạn dung lượng. Product suite mở lại bài khi tắt mạng rồi đăng xuất, và
+nâng cấp từ worker cũ đang giữ tab trên cùng origin, gồm cache PDF còn đọc được.
+Production và trình duyệt trên thiết bị thật cần bằng chứng rollout riêng.
 
 ## Flow matrix — proof cần ở đúng owner
 
 | Flow                            | Existing proof                                                                                                                                                                 | Remaining boundary                                                                    |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Auth                            | Callback/confirm/URL tests, local Supabase product owner transitions/SQL.                                                                                                      | OAuth/live/device/production eviction.                                                |
+| Auth                            | Callback/confirm/URL tests, local Supabase product owner transitions/SQL, expired session that cannot be renewed.                                                              | OAuth/live/device/production eviction.                                                |
 | Home/Library                    | Actual Query/API/UI pending/error/retry/empty/cache, summaries/selected-resource/27 Home cases.                                                                                | Remaining admin/forms/healthy copy/live roles.                                        |
 | Lesson/content                  | Static JSON schema/adapter, renderer, Studio-only lesson routes (unknown id → 404), converted-course search.                                                                   | Sparse renderer families; radical/cover edit form, role and concurrency flow.         |
 | Notes                           | Real SDK/provider/services/IDB/Lexical, CAS two tabs, per-owner title/draft/direct URL, 25-row UI, create/import/metadata/folder navigation; native V2 downloads/mobile focus. | Production enforcement, remaining devices/partial import/cursor/concurrent snapshots. |
@@ -185,7 +195,7 @@ chứng rollout riêng.
 | Reader/annotations              | Runtime selectors, actual ruby/selection/review/tooltip/annotation wiring; linked Notes CAS and expected-owner product requests.                                               | All corpus/reload/storage failure/physical audio.                                     |
 | Translation/Dictation/Listening | Actual source transitions/errors/retry, pure grading/payloads, recording start capture/cleanup và controlled countdown/media.                                                  | Whole source matrix/live microphone/provider/hotkeys.                                 |
 | AI/BYOK                         | API/NDJSON completed-body isolation/stop/retry/abort và secret/task-routing boundaries.                                                                                        | History/settings/session/live provider và remaining HTML artifact lifecycle.          |
-| Offline                         | Public shell/local DB/privacy/relaunch/account/quota/three textbooks.                                                                                                          | Queue/cache generation/pinning/retained capacity across surfaces, Safari/device.      |
+| Offline                         | Worker storage/eviction/range/silent-server rules, save trigger, network-off lesson and app start, reload once back, sign-out, legacy worker upgrade.                          | Writes made offline on each surface, storage pressure, Safari/physical phone.         |
 | PDF                             | Prior revision/outbox/SVG/DB proof retained.                                                                                                                                   | Deferred, không tiếp tục focused acceptance.                                          |
 
 Chọn test đúng owner theo [responsibility/test boundaries](../architecture/frontend-structure.md#8-responsibility-and-test-boundaries); rendered integration chứng minh actual wiring. Test count không thay missing state/owner evidence.

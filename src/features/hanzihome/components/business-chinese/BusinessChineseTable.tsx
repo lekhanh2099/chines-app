@@ -10,6 +10,11 @@ import {
 import { VocabPreviewRow } from "@/features/hanzihome/components/lesson-overview/overview/VocabPreviewRow";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import {
+ GlyphBudgetProvider,
+ splitGlyphBudget,
+ useGlyphBudget,
+} from "@/features/reader/components/glyph-budget";
 import { cn } from "@/lib/utils";
 import { BusinessChineseText, SpeakableBusinessChineseText } from "./BusinessChineseText";
 import { businessChineseTableColumns } from "./business-chinese-study-utils";
@@ -42,6 +47,10 @@ export function BusinessChineseTable({
  const posColumnIndex = headers.findIndex((header) => /^từ loại$/iu.test(header));
  const meaningColumnIndex = headers.findIndex((header) =>
   /^(dịch )?nghĩa( tiếng việt)?$/iu.test(header),
+ );
+ const rowBudgets = splitGlyphBudget(
+  useGlyphBudget(),
+  block.rows.map((row) => row.join("")),
  );
  const metadataColumnIndexes = visibleColumnIndexes.filter(
   (index) =>
@@ -81,49 +90,53 @@ export function BusinessChineseTable({
     vocabularyCards && isVocabularyTable ? (
      <div className="grid min-w-0 gap-2 sm:grid-cols-2">
       {block.rows.slice(1).map((row, rowIndex) => (
-       <VocabPreviewRow
+       <GlyphBudgetProvider
         key={`${block.id}-row-${rowIndex}`}
-        hanzi={row[hanziColumnIndex] ?? ""}
-        pinyin={row[pinyinColumnIndex] ?? ""}
-        hanviet={
-         visibleColumnIndexes.includes(hanvietColumnIndex) ? (row[hanvietColumnIndex] ?? "") : ""
-        }
-        category={visibleColumnIndexes.includes(posColumnIndex) ? (row[posColumnIndex] ?? "") : ""}
-        meaning={
-         visibleColumnIndexes.includes(meaningColumnIndex) ? (row[meaningColumnIndex] ?? "") : ""
-        }
-        header={
-         <SpeakableBusinessChineseText
-          pronunciationId={`${block.id}:row:${rowIndex}:cell:${hanziColumnIndex}`}
-          text={row[hanziColumnIndex] ?? ""}
-          sourcePinyin={row[pinyinColumnIndex]}
-          displayMode={displayMode}
-          variant="body"
-         />
-        }
+        value={rowBudgets[rowIndex + 1] ?? 0}
        >
-        {metadataColumnIndexes.length > 0 ? (
-         <div className="grid min-w-0 gap-1">
-          {metadataColumnIndexes.map((cellIndex) => (
-           <div
-            key={`${block.id}-row-${rowIndex}-cell-${cellIndex}`}
-            className="grid min-w-0 gap-1"
-           >
-            <StudyInstructionText variant="caption" tone="muted" weight="bold">
-             {headers[cellIndex]}
-            </StudyInstructionText>
-            <SpeakableBusinessChineseText
-             pronunciationId={`${block.id}:row:${rowIndex}:cell:${cellIndex}`}
-             text={row[cellIndex] ?? ""}
-             displayMode={displayMode}
-             variant="bodySmall"
-             compactHanzi
-            />
-           </div>
-          ))}
-         </div>
-        ) : null}
-       </VocabPreviewRow>
+        <VocabPreviewRow
+         hanzi={row[hanziColumnIndex] ?? ""}
+         pinyin={row[pinyinColumnIndex] ?? ""}
+         hanviet={
+          visibleColumnIndexes.includes(hanvietColumnIndex) ? (row[hanvietColumnIndex] ?? "") : ""
+         }
+         category={visibleColumnIndexes.includes(posColumnIndex) ? (row[posColumnIndex] ?? "") : ""}
+         meaning={
+          visibleColumnIndexes.includes(meaningColumnIndex) ? (row[meaningColumnIndex] ?? "") : ""
+         }
+         header={
+          <SpeakableBusinessChineseText
+           pronunciationId={`${block.id}:row:${rowIndex}:cell:${hanziColumnIndex}`}
+           text={row[hanziColumnIndex] ?? ""}
+           sourcePinyin={row[pinyinColumnIndex]}
+           displayMode={displayMode}
+           variant="body"
+          />
+         }
+        >
+         {metadataColumnIndexes.length > 0 ? (
+          <div className="grid min-w-0 gap-1">
+           {metadataColumnIndexes.map((cellIndex) => (
+            <div
+             key={`${block.id}-row-${rowIndex}-cell-${cellIndex}`}
+             className="grid min-w-0 gap-1"
+            >
+             <StudyInstructionText variant="caption" tone="muted" weight="bold">
+              {headers[cellIndex]}
+             </StudyInstructionText>
+             <SpeakableBusinessChineseText
+              pronunciationId={`${block.id}:row:${rowIndex}:cell:${cellIndex}`}
+              text={row[cellIndex] ?? ""}
+              displayMode={displayMode}
+              variant="bodySmall"
+              compactHanzi
+             />
+            </div>
+           ))}
+          </div>
+         ) : null}
+        </VocabPreviewRow>
+       </GlyphBudgetProvider>
       ))}
      </div>
     ) : (
@@ -169,79 +182,83 @@ export function BusinessChineseTable({
         className={isBilingualTable ? "max-sm:block" : undefined}
        >
         {block.rows.slice(1).map((row, rowIndex) => (
-         <tr
+         <GlyphBudgetProvider
           key={`${block.id}-row-${rowIndex}`}
-          role={isBilingualTable ? "row" : undefined}
-          className={cn(
-           "border-b border-border-subtle last:border-b-0",
-           isBilingualTable && "max-sm:block max-sm:py-2",
-          )}
+          value={rowBudgets[rowIndex + 1] ?? 0}
          >
-          {visibleColumnIndexes.map((cellIndex) => (
-           <td
-            key={`${block.id}-row-${rowIndex}-cell-${cellIndex}`}
-            role={isBilingualTable ? "cell" : undefined}
-            className={cn(
-             "align-top wrap-anywhere",
-             isVocabularyTable ? "px-3 py-2" : "px-2 py-1.5",
-             isBilingualTable && "max-sm:block max-sm:px-0 max-sm:py-1",
-            )}
-           >
-            {cellIndex === pinyinColumnIndex ? (
-             <PinyinText
-              as="span"
-              variant={isVocabularyTable || learnerContent ? "body" : "bodySmall"}
-              tone="secondary"
-              weight="semibold"
-              wrapping="preWrap"
-             >
-              {row[cellIndex] ?? ""}
-             </PinyinText>
-            ) : (
-             <SpeakableBusinessChineseText
-              pronunciationId={`${block.id}:row:${rowIndex}:cell:${cellIndex}`}
-              text={row[cellIndex] ?? ""}
-              displayMode={displayMode}
-              sourcePinyin={
-               cellIndex === hanziColumnIndex && pinyinColumnIndex >= 0
-                ? row[pinyinColumnIndex]
-                : undefined
-              }
-              variant={isVocabularyTable || learnerContent ? "body" : "bodySmall"}
-              compactHanzi={!isVocabularyTable && headers.length !== 2}
-              learnerContent={learnerContent}
-             />
-            )}
-            {trueFalseColumnIndex >= 0 && cellIndex === 1 ? (
-             <div className="flex flex-wrap gap-2">
-              {[
-               { value: "Đ", label: t("practice.trueChoice") },
-               { value: "S", label: t("practice.falseChoice") },
-              ].map((choice) => (
-               <Button
-                key={choice.value}
-                type="button"
-                size="compact"
-                variant={
-                 rowChoices.get(rowIndex) === choice.value
-                  ? choice.value === row[trueFalseColumnIndex].match(/^[ĐS](?=\s|$)/u)?.[0]
-                   ? "success"
-                   : "warning"
-                  : "outline"
-                }
-                aria-pressed={rowChoices.get(rowIndex) === choice.value}
-                onClick={() =>
-                 setRowChoices((current) => new Map(current).set(rowIndex, choice.value))
-                }
-               >
-                {choice.label}
-               </Button>
-              ))}
-             </div>
-            ) : null}
-           </td>
-          ))}
-         </tr>
+          <tr
+           role={isBilingualTable ? "row" : undefined}
+           className={cn(
+            "border-b border-border-subtle last:border-b-0",
+            isBilingualTable && "max-sm:block max-sm:py-2",
+           )}
+          >
+           {visibleColumnIndexes.map((cellIndex) => (
+            <td
+             key={`${block.id}-row-${rowIndex}-cell-${cellIndex}`}
+             role={isBilingualTable ? "cell" : undefined}
+             className={cn(
+              "align-top wrap-anywhere",
+              isVocabularyTable ? "px-3 py-2" : "px-2 py-1.5",
+              isBilingualTable && "max-sm:block max-sm:px-0 max-sm:py-1",
+             )}
+            >
+             {cellIndex === pinyinColumnIndex ? (
+              <PinyinText
+               as="span"
+               variant={isVocabularyTable || learnerContent ? "body" : "bodySmall"}
+               tone="secondary"
+               weight="semibold"
+               wrapping="preWrap"
+              >
+               {row[cellIndex] ?? ""}
+              </PinyinText>
+             ) : (
+              <SpeakableBusinessChineseText
+               pronunciationId={`${block.id}:row:${rowIndex}:cell:${cellIndex}`}
+               text={row[cellIndex] ?? ""}
+               displayMode={displayMode}
+               sourcePinyin={
+                cellIndex === hanziColumnIndex && pinyinColumnIndex >= 0
+                 ? row[pinyinColumnIndex]
+                 : undefined
+               }
+               variant={isVocabularyTable || learnerContent ? "body" : "bodySmall"}
+               compactHanzi={!isVocabularyTable && headers.length !== 2}
+               learnerContent={learnerContent}
+              />
+             )}
+             {trueFalseColumnIndex >= 0 && cellIndex === 1 ? (
+              <div className="flex flex-wrap gap-2">
+               {[
+                { value: "Đ", label: t("practice.trueChoice") },
+                { value: "S", label: t("practice.falseChoice") },
+               ].map((choice) => (
+                <Button
+                 key={choice.value}
+                 type="button"
+                 size="compact"
+                 variant={
+                  rowChoices.get(rowIndex) === choice.value
+                   ? choice.value === row[trueFalseColumnIndex].match(/^[ĐS](?=\s|$)/u)?.[0]
+                    ? "success"
+                    : "warning"
+                   : "outline"
+                 }
+                 aria-pressed={rowChoices.get(rowIndex) === choice.value}
+                 onClick={() =>
+                  setRowChoices((current) => new Map(current).set(rowIndex, choice.value))
+                 }
+                >
+                 {choice.label}
+                </Button>
+               ))}
+              </div>
+             ) : null}
+            </td>
+           ))}
+          </tr>
+         </GlyphBudgetProvider>
         ))}
        </tbody>
       </table>

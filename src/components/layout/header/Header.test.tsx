@@ -11,7 +11,10 @@ import { Header } from "./Header";
 
 const route = vi.hoisted(() => ({ pathname: "/" }));
 
-vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
+vi.mock("next/navigation", () => ({
+ usePathname: () => route.pathname,
+ useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("@/i18n/navigation", () => ({
  Link: ({ children, ...props }: ComponentProps<"a">) => <a {...props}>{children}</a>,
  usePathname: () => route.pathname,

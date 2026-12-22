@@ -12,6 +12,9 @@ import {
 // Book 2 (tm2) is hidden from display upon request; only Book 3 (tm3) is visible in the active workspace.
 const visibleBusinessChineseBookKeys: readonly TextbookLesson["bookKey"][] = ["tm3"];
 
+/** Every learner gets the same content, so reopening the page within 30 minutes reuses it. */
+export const unstable_dynamicStaleTime = 1800;
+
 export async function generateMetadata(): Promise<Metadata> {
  const t = await getTranslations("Shell.navigation.items");
  return { title: t("businessChinese") };

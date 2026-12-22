@@ -14,6 +14,11 @@ it.runIf(process.env.NOTES_BROWSER_TEST === "1").each([true, false])(
   const server = await createServer({
    configFile: false,
    cacheDir: "node_modules/.vite/notes-owner-browser",
+   define: {
+    "process.env.NEXT_PUBLIC_SUPABASE_URL": '"http://notes.test"',
+    "process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": '"publishable"',
+    "process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY": "undefined",
+   },
    optimizeDeps: { entries: [fixture] },
    resolve: {
     alias: [

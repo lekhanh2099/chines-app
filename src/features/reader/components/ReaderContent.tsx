@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { LearnerHanziText } from "@/components/patterns/learner-text";
 import { Typography } from "@/components/ui/display/typography";
 import { useReaderDisplay, useReaderSelector, useReaderServices } from "../runtime/reader-context";
+import { GlyphBudgetProvider, splitGlyphBudget, useGlyphBudget } from "./glyph-budget";
 import { ReaderSegment } from "./ReaderSegment";
 import { getReaderTitleTypographyStyle } from "./reader-typography";
 import { useReaderContentPositionSync } from "../runtime/use-reader-position-sync";
@@ -16,6 +17,18 @@ export const ReaderContent = memo(function ReaderContent() {
  const { value: display } = useReaderDisplay();
  const { renderSection } = useReaderServices();
  useReaderContentPositionSync();
+ const budgets = splitGlyphBudget(
+  useGlyphBudget(),
+  content.segmentIds.map((id) => content.segmentsById[id]?.zh ?? ""),
+ );
+ const budgetBySegmentId = new Map(
+  content.segmentIds.map((id, index) => [id, budgets[index] ?? 0]),
+ );
+ const renderSegment = (segmentId: string) => (
+  <GlyphBudgetProvider key={segmentId} value={budgetBySegmentId.get(segmentId) ?? 0}>
+   <ReaderSegment segmentId={segmentId} />
+  </GlyphBudgetProvider>
+ );
  const grouped = new Set(
   content.sectionIds.flatMap((id) => content.sectionsById[id]?.segmentIds ?? []),
  );
@@ -62,9 +75,7 @@ export const ReaderContent = memo(function ReaderContent() {
       </Typography>
       {section.segmentIds.length > 0 ? (
        <div className="grid min-w-0 divide-y divide-border-subtle/70">
-        {section.segmentIds.map((segmentId) => (
-         <ReaderSegment key={segmentId} segmentId={segmentId} />
-        ))}
+        {section.segmentIds.map(renderSegment)}
        </div>
       ) : null}
      </section>
@@ -77,9 +88,7 @@ export const ReaderContent = memo(function ReaderContent() {
    })}
    {ungrouped.length > 0 ? (
     <div className="grid min-w-0 divide-y divide-border-subtle/70">
-     {ungrouped.map((segmentId) => (
-      <ReaderSegment key={segmentId} segmentId={segmentId} />
-     ))}
+     {ungrouped.map(renderSegment)}
     </div>
    ) : null}
   </div>

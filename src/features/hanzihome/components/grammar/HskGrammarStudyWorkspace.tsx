@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ListTree, Search } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 
 import {
  SidePanel,
@@ -35,22 +36,18 @@ import { useRouter as useLocalizedRouter } from "@/i18n/navigation";
 const PANEL_ID = "hsk-grammar";
 const PANEL_LABEL = "Điểm ngữ pháp";
 
-function buildHskGrammarHref(level: string, pointId?: string) {
- const params = new URLSearchParams({ level });
- if (pointId) params.set("point", pointId);
- return `/hsk/grammar?${params.toString()}`;
-}
-
 export function HskGrammarStudyWorkspace({
  levels,
  lesson,
- point,
+ openedPoint,
 }: {
  levels: ReadonlyArray<HanziHomeLesson>;
  lesson: HanziHomeLesson;
- point: GrammarViewModel;
+ openedPoint: GrammarViewModel;
 }) {
  const router = useLocalizedRouter();
+ const requestedPointId = useSearchParams().get("point");
+ const point = lesson.grammar.find((item) => item.id === requestedPointId) ?? openedPoint;
  const [isSheetOpen, setIsSheetOpen] = useState(false);
  const { setIsMini } = useSidePanelSize(PANEL_ID);
  const contentRef = useRef<HTMLDivElement>(null);
@@ -82,12 +79,18 @@ export function HskGrammarStudyWorkspace({
  }, [point.id]);
 
  const navigateToLevel = (level: string) => {
-  router.push(buildHskGrammarHref(level));
+  router.push(`/hsk/grammar?${new URLSearchParams({ level })}`);
  };
- const navigateToPoint = (pointId: string) => {
-  setIsSheetOpen(false);
-  router.push(buildHskGrammarHref(selectedLevel, pointId), { scroll: false });
- };
+ // The open level already holds every point, so only the address changes. A router navigation would
+ // download the whole level again.
+ const navigateToPoint = useCallback(
+  (pointId: string) => {
+   setIsSheetOpen(false);
+   const params = new URLSearchParams({ level: selectedLevel, point: pointId });
+   window.history.pushState(null, "", `?${params}`);
+  },
+  [selectedLevel],
+ );
 
  const toolbar = (
   <>
@@ -153,6 +156,7 @@ export function HskGrammarStudyWorkspace({
     selectedLevel={selectedLevel}
     selectedPointId={point.id}
     points={lesson.grammar}
+    onSelectPoint={navigateToPoint}
    />
    <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] xl:grid-cols-[auto_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)]">
     <SidePanel

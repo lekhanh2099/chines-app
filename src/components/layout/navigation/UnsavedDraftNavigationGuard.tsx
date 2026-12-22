@@ -12,9 +12,9 @@ import {
  type ReactNode,
 } from "react";
 import { useTranslations } from "next-intl";
-import { usePathname, useSearchParams } from "next/navigation";
 import { useSelector } from "@tanstack/react-store";
 
+import { RouteChangeListener } from "@/components/layout/navigation/RouteChangeListener";
 import { Button } from "@/components/ui/actions/button";
 import {
  Dialog,
@@ -52,9 +52,6 @@ export function useUnsavedDraftGuard(dirty: boolean) {
 
 export function UnsavedDraftNavigationGuard({ children }: { children: ReactNode }) {
  const t = useTranslations("Shell.unsavedDraft");
- const pathname = usePathname();
- const searchParams = useSearchParams();
- const searchParamsString = searchParams.toString();
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const dirtyOwners = useRef(new Set<symbol>());
  const [dirtyCount, setDirtyCount] = useState(0);
@@ -92,7 +89,7 @@ export function UnsavedDraftNavigationGuard({ children }: { children: ReactNode 
   [registerDirty, requestNavigation],
  );
 
- useEffect(() => {
+ const syncGuardedHistoryEntry = useCallback(() => {
   if (dirtyCount === 0 || focusModeEnabled) {
    if (
     guardedHistoryEntry.current &&
@@ -109,7 +106,11 @@ export function UnsavedDraftNavigationGuard({ children }: { children: ReactNode 
   guardedHref.current = href;
   window.history.pushState(window.history.state, "", href);
   guardedHistoryEntry.current = true;
- }, [dirtyCount, focusModeEnabled, pathname, searchParamsString]);
+ }, [dirtyCount, focusModeEnabled]);
+
+ useEffect(() => {
+  syncGuardedHistoryEntry();
+ }, [syncGuardedHistoryEntry]);
 
  useLayoutEffect(() => {
   const handleClick = (event: MouseEvent) => {
@@ -273,6 +274,7 @@ export function UnsavedDraftNavigationGuard({ children }: { children: ReactNode 
 
  return (
   <UnsavedDraftGuardContext.Provider value={guard}>
+   <RouteChangeListener onRouteChange={syncGuardedHistoryEntry} />
    {children}
    <Dialog
     open={open}

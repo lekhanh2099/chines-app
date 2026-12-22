@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
+import { type ReactNode, Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import { LockKeyhole, Search, SlidersHorizontal, WifiOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
@@ -16,7 +16,6 @@ import {
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Switch } from "@/components/ui/forms/switch";
 import { Typography } from "@/components/ui/display/typography";
-import { useSearchParams } from "next/navigation";
 import { usePathname } from "@/i18n/navigation";
 import { appShellStore } from "@/stores/shell/app-shell-store";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
@@ -32,6 +31,7 @@ import {
  AppHeaderBreadcrumbSeparator,
 } from "./app-header-breadcrumb";
 import { FocusModeRouteGuard } from "../navigation/FocusModeRouteGuard";
+import { RouteChangeListener } from "../navigation/RouteChangeListener";
 import { navigationItems } from "../navigation/navigation-config";
 import { NotificationBell } from "./NotificationBell";
 
@@ -53,16 +53,11 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
  const isReadingFocused = useSelector(readingFocusStore, selectReadingFocusActive);
  const pathname = usePathname();
- const searchParams = useSearchParams();
  const isNavPending = useSelector(navigationPendingStore, (state) => state.isPending);
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
  const { setEnabled: setFocusModeEnabled } = focusModeStore.actions;
  const headerToolbarContent = useSelector(headerToolbarStore, (state) => state.content);
  const simpleBreadcrumb = useSimpleHeaderBreadcrumb(pathname);
-
- useEffect(() => {
-  navigationPendingStore.actions.finishNavigation();
- }, [pathname, searchParams]);
 
  useEffect(() => {
   const handleKeyDown = (event: KeyboardEvent) => {
@@ -76,11 +71,19 @@ export function Header({ actions, quickSettingsExtras, quickListeningExtras }: H
   return () => document.removeEventListener("keydown", handleKeyDown);
  }, []);
 
- if (isContentFullscreen) return <FocusModeRouteGuard />;
+ const routeAgents = (
+  <>
+   <RouteChangeListener onRouteChange={navigationPendingStore.actions.finishNavigation} />
+   <Suspense fallback={null}>
+    <FocusModeRouteGuard />
+   </Suspense>
+  </>
+ );
+ if (isContentFullscreen) return routeAgents;
 
  return (
   <>
-   <FocusModeRouteGuard />
+   {routeAgents}
    <header className="nova-shell-header sticky top-0 z-50 flex h-12 w-full max-w-full min-w-0 shrink-0 items-center overflow-hidden border-b border-border-subtle px-1.5 sm:h-14 sm:px-2 lg:px-3">
     {isNavPending ? (
      <div

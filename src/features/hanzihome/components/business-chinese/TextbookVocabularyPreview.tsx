@@ -9,7 +9,13 @@ import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-o
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 import { VocabExamplePopover } from "@/features/hanzihome/components/vocab/VocabExamplePopover";
+import {
+ GlyphBudgetProvider,
+ splitGlyphBudget,
+ useGlyphBudget,
+} from "@/features/reader/components/glyph-budget";
 import { SpeakableBusinessChineseText } from "./BusinessChineseText";
+import { VOCABULARY_PREVIEW_GLYPH_BUDGET } from "./business-chinese-glyph-budget";
 
 /** Textbook vocabulary as shared vocabulary cards with the textbook's pronunciation-aware header. */
 function TextbookVocabularyCards({
@@ -22,8 +28,12 @@ function TextbookVocabularyCards({
  examples?: ReadonlyMap<string, HanziHomeVocabItem["examples"][number]>;
 }) {
  const t = useTranslations("BusinessChinese");
+ const glyphBudgets = splitGlyphBudget(
+  useGlyphBudget(),
+  vocabulary.map((word) => word.hanzi),
+ );
 
- return vocabulary.map((word) => {
+ return vocabulary.map((word, index) => {
   const example = examples?.get(word.id);
   return (
    <VocabPreviewRow
@@ -36,13 +46,15 @@ function TextbookVocabularyCards({
     rawMeaning={word.meaning}
     rawHanviet={word.hanviet}
     header={
-     <SpeakableBusinessChineseText
-      pronunciationId={word.id}
-      text={word.hanzi}
-      sourcePinyin={word.pinyin}
-      displayMode={displayMode}
-      variant="body"
-     />
+     <GlyphBudgetProvider value={glyphBudgets[index] ?? 0}>
+      <SpeakableBusinessChineseText
+       pronunciationId={word.id}
+       text={word.hanzi}
+       sourcePinyin={word.pinyin}
+       displayMode={displayMode}
+       variant="body"
+      />
+     </GlyphBudgetProvider>
     }
     footerAction={
      example ? (
@@ -71,6 +83,7 @@ export function TextbookVocabularyPreview({
  examples?: ReadonlyMap<string, HanziHomeVocabItem["examples"][number]>;
 }) {
  const t = useTranslations("BusinessChinese");
+ const previewBudget = Math.min(useGlyphBudget(), VOCABULARY_PREVIEW_GLYPH_BUDGET);
 
  if (!onOpenVocabulary) {
   return (
@@ -93,7 +106,9 @@ export function TextbookVocabularyPreview({
    onAction={onOpenVocabulary}
   >
    <div className="grid max-h-80 gap-2 overflow-y-auto pr-1 scrollbar-soft sm:grid-cols-2">
-    <TextbookVocabularyCards vocabulary={vocabulary} displayMode={displayMode} />
+    <GlyphBudgetProvider value={previewBudget}>
+     <TextbookVocabularyCards vocabulary={vocabulary} displayMode={displayMode} />
+    </GlyphBudgetProvider>
    </div>
   </LessonPreviewCard>
  );

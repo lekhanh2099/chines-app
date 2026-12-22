@@ -8,7 +8,13 @@ import { VocabularyWordWorkspace } from "./VocabularyWordWorkspace";
 vi.mock("@/i18n/navigation", () => ({
  Link: ({ children, href }: ComponentProps<"a">) => createElement("a", { href }, children),
 }));
-vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+vi.mock("next-intl", async () => {
+ const { default: document } = await import("../../../../messages/vi/reader-document.json");
+ return {
+  useTranslations: () => (key: string) => key,
+  useMessages: () => ({ Reader: { document } }),
+ };
+});
 vi.mock("@/features/hanzihome/listening/MandarinSpeakButton", () => ({
  MandarinSpeakButton: () => null,
 }));

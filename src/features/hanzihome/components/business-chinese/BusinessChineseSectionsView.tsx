@@ -1,13 +1,6 @@
 "use client";
 
-import {
- Fragment,
- useEffect,
- useRef,
- type Dispatch,
- type ReactNode,
- type SetStateAction,
-} from "react";
+import { useEffect, useRef, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { PictureInPicture2, Sparkles } from "lucide-react";
@@ -21,6 +14,11 @@ import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-o
 import type { TranslationSegment } from "@/features/hanzihome/practice/translation-practice";
 import { LessonAudioPlayer } from "@/features/hanzihome/listening/LessonAudioPlayer";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import {
+ GlyphBudgetProvider,
+ splitGlyphBudget,
+ useGlyphBudget,
+} from "@/features/reader/components/glyph-budget";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import { cn } from "@/lib/utils";
@@ -28,6 +26,7 @@ import { BusinessChineseReader } from "./BusinessChineseReader";
 import { BusinessChineseSection } from "./BusinessChineseSection";
 import { CompactSectionNavigation } from "./BusinessChineseSectionNavigation";
 import { TextbookVocabularyPreview } from "./TextbookVocabularyPreview";
+import { businessChineseSectionText } from "./business-chinese-glyph-budget";
 import { businessChineseVisibleBlocks } from "./business-chinese-study-utils";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
 
@@ -249,6 +248,12 @@ export function BusinessChineseSectionsView({
    : [];
 
  const deferBelowFoldSections = activeView === "all" && visibleSections.length >= 4;
+ const sectionBudgets = splitGlyphBudget(
+  useGlyphBudget(),
+  visibleSections.map((section) =>
+   businessChineseSectionText(section, canonicalVocabularyTableIds),
+  ),
+ );
 
  return (
   <div data-textbook-document className="grid min-w-0 gap-3">
@@ -314,7 +319,7 @@ export function BusinessChineseSectionsView({
      />
     );
     return (
-     <Fragment key={section.id}>
+     <GlyphBudgetProvider key={section.id} value={sectionBudgets[index] ?? 0}>
       {section.category === "text" ? (
        <div className={cn("grid min-w-0 gap-2", !section.audio && "content-auto")}>
         {section.audio ? <LessonAudioPlayer audio={section.audio} /> : null}
@@ -338,7 +343,7 @@ export function BusinessChineseSectionsView({
        renderSectionBody()
       )}
       {index < visibleSections.length - 1 ? <Separator /> : null}
-     </Fragment>
+     </GlyphBudgetProvider>
     );
    })}
   </div>

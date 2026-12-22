@@ -2,7 +2,15 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { User } from "@supabase/supabase-js";
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+ createContext,
+ startTransition,
+ useContext,
+ useEffect,
+ useMemo,
+ useRef,
+ useState,
+} from "react";
 
 import { transitionAuthenticatedQueryOwner } from "@/lib/query/auth-owner-transition";
 import { createClient } from "@/lib/supabase/client";
@@ -64,24 +72,44 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
     setOwnerEpoch((current) => current + 1);
    }
 
+   const isFirstResolution = ownerRef.current === undefined;
    ownerRef.current = transition.owner;
-   setSessionState({ user, isResolved: true });
+   const resolveSession = () => setSessionState({ user, isResolved: true });
+   // The first session usually resolves while the page hydrates. As a transition it lets React keep
+   // hydrating in small steps; an urgent context change would force the rest into one blocking task.
+   if (isFirstResolution) startTransition(resolveSession);
+   else resolveSession();
+  };
+
+  const loadWhatFailed = () => {
+   void clientRef.current.refetchQueries(
+    { type: "active", predicate: (query) => query.state.status === "error" },
+    { cancelRefetch: false },
+   );
   };
 
   const {
    data: { subscription },
-  } = supabase.auth.onAuthStateChange((_event, session) => {
+  } = supabase.auth.onAuthStateChange((event, session) => {
+   // None to begin with is not always a sign-out; getClientSessionUser below looks closer.
+   if (event === "INITIAL_SESSION" && !session) return;
    authEventObserved = true;
    applyUser(session?.user ?? null);
+   if (event === "TOKEN_REFRESHED") loadWhatFailed();
   });
 
   void getClientSessionUser(supabase).then((user) => {
    if (!authEventObserved) applyUser(user);
   });
 
+  // TanStack Query assumes that a page starts online, so one opened without a network never learns
+  // from it that the connection is back.
+  window.addEventListener("online", loadWhatFailed);
+
   return () => {
    active = false;
    subscription.unsubscribe();
+   window.removeEventListener("online", loadWhatFailed);
   };
  }, [supabase]);
 

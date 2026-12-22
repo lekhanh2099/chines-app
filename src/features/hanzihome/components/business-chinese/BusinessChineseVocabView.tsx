@@ -13,8 +13,14 @@ import {
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import type { HanziHomeLesson } from "@/features/hanzihome/types";
+import {
+ GlyphBudgetProvider,
+ splitGlyphBudget,
+ useGlyphBudget,
+} from "@/features/reader/components/glyph-budget";
 import { BusinessChineseSection } from "./BusinessChineseSection";
 import { TextbookVocabularyPreview } from "./TextbookVocabularyPreview";
+import { businessChineseSectionText } from "./business-chinese-glyph-budget";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
 
 /** Owns the vocab tab search query; it persists across tab switches within the lesson. */
@@ -64,12 +70,21 @@ export function BusinessChineseVocabView({
     : [];
   }),
  );
+ const glyphBudget = useGlyphBudget();
+ const [, ...sectionBudgets] = splitGlyphBudget(glyphBudget, [
+  filteredVocab.map((word) => word.hanzi).join(""),
+  ...visibleSections.map((section) =>
+   businessChineseSectionText(section, canonicalVocabularyTableIds),
+  ),
+ ]);
  const vocabularyPreview = (
-  <TextbookVocabularyPreview
-   vocabulary={filteredVocab}
-   displayMode={displayMode}
-   examples={examples}
-  />
+  <GlyphBudgetProvider value={glyphBudget}>
+   <TextbookVocabularyPreview
+    vocabulary={filteredVocab}
+    displayMode={displayMode}
+    examples={examples}
+   />
+  </GlyphBudgetProvider>
  );
 
  return (
@@ -108,19 +123,20 @@ export function BusinessChineseVocabView({
 
    {filteredVocab.length > 0 && canonicalVocabularyTableIds.length === 0 ? vocabularyPreview : null}
 
-   {visibleSections.map((section) => (
-    <BusinessChineseSection
-     key={section.id}
-     section={section}
-     displayMode={displayMode}
-     translations={translations}
-     canonicalVocabularyTableIds={canonicalVocabularyTableIds}
-     vocabularyPreview={
-      section.blocks.some((block) => block.id === canonicalVocabularyTableIds[0])
-       ? vocabularyPreview
-       : undefined
-     }
-    />
+   {visibleSections.map((section, index) => (
+    <GlyphBudgetProvider key={section.id} value={sectionBudgets[index] ?? 0}>
+     <BusinessChineseSection
+      section={section}
+      displayMode={displayMode}
+      translations={translations}
+      canonicalVocabularyTableIds={canonicalVocabularyTableIds}
+      vocabularyPreview={
+       section.blocks.some((block) => block.id === canonicalVocabularyTableIds[0])
+        ? vocabularyPreview
+        : undefined
+      }
+     />
+    </GlyphBudgetProvider>
    ))}
   </div>
  );

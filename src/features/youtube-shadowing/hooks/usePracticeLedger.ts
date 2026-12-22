@@ -3,27 +3,19 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
-import { decodeJson, encodeJson } from "@/lib/schema/storage";
 
+import {
+ practiceLedgerQueryKey,
+ practiceLedgerStorageKey,
+ readPracticeLedger,
+ writePracticeLedger,
+} from "../local/practice-ledger-storage";
 import type { EchoRating } from "../model/echo-practice";
 import {
  applyPracticeRating,
  emptyPracticeLedger,
  findPracticeSession,
- practiceLedgerSchema,
- type PracticeLedger,
 } from "../model/practice-ledger";
-
-function readLedger(storageKey: string): PracticeLedger {
- try {
-  return (
-   decodeJson(window.localStorage.getItem(storageKey) ?? "", practiceLedgerSchema) ??
-   emptyPracticeLedger
-  );
- } catch {
-  return emptyPracticeLedger;
- }
-}
 
 /** Calendar day in the learner's own time zone, as `YYYY-MM-DD`. */
 export function localDateKey(date: Date) {
@@ -36,13 +28,13 @@ export function localDateKey(date: Date) {
 export function usePracticeLedger() {
  const { userId, isResolved } = useClientSession();
  const queryClient = useQueryClient();
- const storageKey = `hanzihome:shadowing-practice:v1:${userId ?? "guest"}`;
- const queryKey = ["youtube-shadowing", "practice-ledger", storageKey];
+ const storageKey = practiceLedgerStorageKey(userId ?? "guest");
+ const queryKey = practiceLedgerQueryKey(storageKey);
  const { data } = useQuery({
   queryKey,
   enabled: isResolved,
   staleTime: Number.POSITIVE_INFINITY,
-  queryFn: () => readLedger(storageKey),
+  queryFn: () => readPracticeLedger(storageKey),
  });
 
  const rateSentence = (input: {
@@ -54,14 +46,12 @@ export function usePracticeLedger() {
   if (!isResolved) return false;
   try {
    const now = new Date();
-   const next = applyPracticeRating(readLedger(storageKey), {
+   const next = applyPracticeRating(readPracticeLedger(storageKey), {
     ...input,
     dateKey: localDateKey(now),
     ratedAt: now.toISOString(),
    });
-   const encoded = encodeJson(next, practiceLedgerSchema);
-   if (!encoded) return false;
-   window.localStorage.setItem(storageKey, encoded);
+   if (!writePracticeLedger(storageKey, next)) return false;
    queryClient.setQueryData(queryKey, next);
    return true;
   } catch {

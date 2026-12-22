@@ -1,6 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+ startTransition,
+ useCallback,
+ useEffect,
+ useMemo,
+ useOptimistic,
+ useRef,
+ useState,
+} from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type SegmentedControlItem } from "@/components/ui/forms/segmented-control";
@@ -112,8 +120,7 @@ export function useBusinessChineseLessonView({
   [contentSections, dictationSourceCount, lesson.bookKey, lesson.vocab.length, t],
  );
 
- const [optimisticTab, setOptimisticTab] = useState<string | null>(null);
- const rawActiveTabParam = optimisticTab ?? searchParams.get("tab");
+ const [rawActiveTabParam, showTab] = useOptimistic(searchParams.get("tab"));
  const initialReviewMode: LessonReviewMode =
   rawActiveTabParam === "translation" && !isListeningSkillBookKey(lesson.bookKey)
    ? "translation"
@@ -136,15 +143,17 @@ export function useBusinessChineseLessonView({
  const activeView = tabs.find((item) => item.key === requestedView)?.key ?? "all";
  const setActiveView = useCallback(
   (value: string) => {
-   setOptimisticTab(value);
    const params = new URLSearchParams(searchParams.toString());
    params.set("lesson", String(lesson.number));
    params.set("tab", value);
-   router.push(`${buildTextbookHref(lesson.bookKey, lesson.number).split("?")[0]}?${params}`, {
-    scroll: false,
+   startTransition(() => {
+    showTab(value);
+    // The open lesson already holds every tab, so only the address changes. A router push would
+    // load the whole lesson from the server again.
+    window.history.pushState(null, "", `?${params}`);
    });
   },
-  [lesson.bookKey, lesson.number, router, searchParams],
+  [lesson.number, searchParams, showTab],
  );
 
  return {

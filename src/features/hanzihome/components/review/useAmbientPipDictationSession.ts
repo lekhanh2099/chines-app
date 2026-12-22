@@ -41,6 +41,7 @@ import {
  orderVocabByWeakness,
  readVocabWeaknessSnapshot,
  recordVocabAttempt,
+ useVocabWeaknessKey,
  useVocabWeaknessMap,
  vocabWeaknessEntry,
  type VocabWeaknessMap,
@@ -347,8 +348,9 @@ function usePipDictationDeck({
  const [isWeakOnly, setIsWeakOnly] = useState(false);
  const [queue, setQueue] = useState<PipDictationQueue>(unusedPipDictationQueue);
  // The grading as of session start: the order and the "hay sai" tags stay put while new answers are recorded.
+ const weaknessKey = useVocabWeaknessKey();
  const [sessionWeakness, setSessionWeakness] = useState<VocabWeaknessMap>(() =>
-  readVocabWeaknessSnapshot(),
+  readVocabWeaknessSnapshot(weaknessKey),
  );
  const weaknessMap = useVocabWeaknessMap();
 

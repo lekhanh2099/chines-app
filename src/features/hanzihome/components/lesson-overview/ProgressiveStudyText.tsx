@@ -21,6 +21,10 @@ import {
  type ContextualPronunciationGlyph,
 } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
 import {
+ characterLabel,
+ useCharacterLabelTemplates,
+} from "@/features/reader/components/character-label";
+import {
  renderLearnerGrapheme,
  renderLearnerReadingUnit,
  useLearnerPinyinPeek,
@@ -91,6 +95,7 @@ export function ProgressiveStudyText({
  const annotationContext = useLessonAnnotationContext();
  const tts = useOptionalSharedMandarinTts();
  const t = useTranslations("Reader.document.text");
+ const characterLabels = useCharacterLabelTemplates();
  const graphemes = useMemo(() => [...graphemeSegmenter.segment(zh)], [zh]);
  const contextualPronunciation = useMemo(
   () => analyzeContextualPronunciation({ text: zh, sourcePinyin: pinyin ?? null }),
@@ -176,7 +181,7 @@ export function ProgressiveStudyText({
   pinyinPeek,
   pinyinInspectable: false,
   onInspectPinyin: () => undefined,
-  labels: t,
+  labels: characterLabels,
   stateFor: (grapheme, index) => {
    const end = grapheme.index + grapheme.segment.length;
    const annotation = annotations.find(
@@ -206,7 +211,7 @@ export function ProgressiveStudyText({
      : readerAnnotation
        ? t("openAnnotation", { text: readerAnnotation.selected_text })
        : speakable
-         ? t("playFromCharacter", { character: grapheme.segment })
+         ? characterLabel(characterLabels.playFromCharacter, grapheme.segment)
          : "",
     onActivate: annotation
      ? () => annotationContext?.openAnnotation(annotation)

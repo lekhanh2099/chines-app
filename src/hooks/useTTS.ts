@@ -41,6 +41,7 @@ export function useTTS() {
   voices,
   selectedVoice,
   selectedVoiceName,
+  speechVoiceName,
   setSelectedVoiceName,
   loadVoices,
   abortVoiceLoad,
@@ -48,19 +49,19 @@ export function useTTS() {
  } = useTTSVoices(setState);
  const { preparedAudioRef, cancelPreparation, prepareAudio } = useTTSPreparation({
   loadVoices,
-  selectedVoiceName,
+  selectedVoiceName: speechVoiceName,
   voiceLoadErrorRef,
  });
  const { audioRef, cleanupAudio, playBlob } = useTTSAudioElement(core);
  const { generateAudio, generationAbortControllerRef } = useTTSAudioGeneration({
   loadVoices,
-  selectedVoiceName,
+  selectedVoiceName: speechVoiceName,
   rate,
   setState,
  });
  const { loadAndPlay, playNextSequenceSegment } = useTTSSegmentRunner({
   core,
-  selectedVoiceName,
+  selectedVoiceName: speechVoiceName,
   preparedAudioRef,
   playBlob,
  });
@@ -129,7 +130,7 @@ export function useTTS() {
 
  const { speak, speakWithLifecycle, speakSequence } = useTTSSpeechCommands({
   core,
-  selectedVoiceName,
+  selectedVoiceName: speechVoiceName,
   loadVoices,
   voiceLoadErrorRef,
   preparedAudioRef,

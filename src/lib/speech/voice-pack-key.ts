@@ -23,7 +23,7 @@ export function normalizeVoicePackText(text: string): string {
 }
 
 /** cyrb53: a fast 53-bit string hash, written as 14 hex digits. */
-function hash53(value: string): string {
+export function hash53(value: string): string {
  let h1 = 0xdeadbeef;
  let h2 = 0x41c6ce57;
  for (let index = 0; index < value.length; index += 1) {

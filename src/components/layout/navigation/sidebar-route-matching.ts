@@ -39,6 +39,8 @@ export function studyResumeHref(href: string) {
     "module",
     "tab",
     "section",
+    "level",
+    "point",
     "mode",
     "document",
     "documentId",
@@ -61,33 +63,14 @@ export function studyResumeHref(href: string) {
  return selection.size ? `${path}?${selection}` : path;
 }
 
-export function matchesHref(
- pathname: string,
- searchParams: URLSearchParams,
- href: string,
- match: NavigationItemConfig["match"],
-) {
- const [base, rawQuery] = href.split("?");
- if (base === undefined) return false;
+function matchesHref(pathname: string, href: string, match: NavigationItemConfig["match"]) {
+ if (href === "/") return pathname === "/";
 
- if (base === "/") return pathname === "/";
-
- if (rawQuery) {
-  const targetParams = new URLSearchParams(rawQuery);
-  if (pathname !== base) return false;
-  return Array.from(targetParams.entries()).every(
-   ([key, value]) => searchParams.get(key) === value,
-  );
+ if (href === "/hanzihome") {
+  return pathname === "/hanzihome" || pathname.startsWith("/textbooks/");
  }
 
- if (base === "/hanzihome") {
-  return (
-   (pathname === "/hanzihome" && searchParams.get("module") !== "radicals") ||
-   pathname.startsWith("/textbooks/")
-  );
- }
-
- if (base === "/hsk") {
+ if (href === "/hsk") {
   return (
    pathname === "/hsk" ||
    (pathname.startsWith("/hsk/") &&
@@ -100,18 +83,15 @@ export function matchesHref(
  }
 
  return match === "prefix"
-  ? pathname === base || pathname.startsWith(`${base}/`)
-  : pathname === base;
+  ? pathname === href || pathname.startsWith(`${href}/`)
+  : pathname === href;
 }
 
-export function isActive(
- pathname: string,
- searchParams: URLSearchParams,
- itemId: NavigationItemId,
-) {
+/** Destinations are identified by their path alone, so the shell never has to read the query. */
+export function isActive(pathname: string, itemId: NavigationItemId) {
  const item: NavigationItemConfig = navigationItems[itemId];
  return [item.href, ...(item.aliases ?? [])].some((href) =>
-  matchesHref(pathname, searchParams, href, item.match ?? "exact"),
+  matchesHref(pathname, href, item.match ?? "exact"),
  );
 }
 
@@ -124,30 +104,27 @@ export function shouldBlockActiveNavigation({
  itemId,
  active,
  pathname,
- searchParams,
+ search,
  isPending,
 }: {
  itemId: NavigationItemId;
  active: boolean;
  pathname: string;
- searchParams: URLSearchParams;
+ /** The query of the current address, read when the learner follows the link. */
+ search: string;
  isPending: boolean;
 }) {
  const item: NavigationItemConfig = navigationItems[itemId];
  return (
   (active &&
    !isAliasRoute(itemId, pathname) &&
-   (itemId !== "lessons" || (pathname === item.href && searchParams.size === 0))) ||
+   (itemId !== "lessons" || (pathname === item.href && search === ""))) ||
   isPending
  );
 }
 
-export function groupHasActiveRoute(
- group: NavigationGroupConfig,
- pathname: string,
- searchParams: URLSearchParams,
-) {
+export function groupHasActiveRoute(group: NavigationGroupConfig, pathname: string) {
  return group.sections.some((section) =>
-  section.itemIds.some((itemId) => isActive(pathname, searchParams, itemId)),
+  section.itemIds.some((itemId) => isActive(pathname, itemId)),
  );
 }

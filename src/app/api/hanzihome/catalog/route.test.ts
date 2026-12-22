@@ -22,6 +22,8 @@ vi.mock("@/lib/api/authenticated-route", () => ({
   Response.json(body, { headers: { "Cache-Control": "private, no-store" } }),
 }));
 
+vi.mock("@/lib/content-version", () => ({ contentVersion: "build-1" }));
+
 import { GET } from "./route";
 
 const grammarCourse = {
@@ -138,6 +140,19 @@ describe("GET /api/hanzihome/catalog", () => {
   expect(payload.catalog.radicals).toEqual([expect.objectContaining({ id: "radical-1" })]);
   expect(payload.catalog.meta.counts.radicals).toBe(1);
   expect(getRadicals).toHaveBeenCalledOnce();
+ });
+
+ it("lets the browser keep what ships with the deployment, but never the radicals", async () => {
+  requireAuthenticatedRoute.mockResolvedValue({ authenticated: true, context: {} });
+  getRadicals.mockResolvedValue([]);
+
+  const shipped = await GET(new Request("https://app.example/api/hanzihome/catalog?v=build-1"));
+  const editable = await GET(
+   new Request("https://app.example/api/hanzihome/catalog?includeRadicals=1&v=build-1"),
+  );
+
+  expect(shipped.headers.get("Cache-Control")).toBe("public, max-age=31536000, immutable");
+  expect(editable.headers.get("Cache-Control")).toBe("private, no-store");
  });
 
  it("hides database error details from clients", async () => {

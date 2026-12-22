@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment, useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
 import { ChevronRight, LayoutGrid } from "lucide-react";
@@ -61,7 +60,6 @@ function NavRow({
  const t = useTranslations("Shell");
  const item = navigationItems[itemId];
  const pathname = usePathname();
- const searchParams = useSearchParams();
  const Icon = item.icon;
  const label = t(item.messageKey);
  const pendingHref = useSelector(navigationPendingStore, (state) => state.pendingHref);
@@ -90,9 +88,9 @@ function NavRow({
      if (
       shouldBlockActiveNavigation({
        itemId,
-       active: collapsed ? isActive(pathname, searchParams, itemId) : active,
+       active: collapsed ? isActive(pathname, itemId) : active,
        pathname,
-       searchParams,
+       search: window.location.search,
        isPending: isPendingThisItem,
       })
      ) {
@@ -194,14 +192,12 @@ function CollapsedSectionMenu({
  sections,
  active,
  pathname,
- searchParams,
 }: {
  label: string;
  icon: NavigationItemConfig["icon"];
  sections: NavigationGroup["sections"];
  active: boolean;
  pathname: string;
- searchParams: URLSearchParams;
 }) {
  const t = useTranslations("Shell");
  const pendingHref = useSelector(navigationPendingStore, (state) => state.pendingHref);
@@ -237,7 +233,7 @@ function CollapsedSectionMenu({
       {section.itemIds.map((itemId) => {
        const item = navigationItems[itemId];
        const ItemIcon = item.icon;
-       const itemActive = isActive(pathname, searchParams, itemId);
+       const itemActive = isActive(pathname, itemId);
        const isPendingThisItem = pendingHref === item.href;
        return (
         <DropdownMenuItem key={itemId} tone={itemActive ? "accent" : "default"} asChild>
@@ -252,7 +248,7 @@ function CollapsedSectionMenu({
              itemId,
              active: itemActive,
              pathname,
-             searchParams,
+             search: window.location.search,
              isPending: isPendingThisItem,
             })
            ) {
@@ -280,11 +276,9 @@ function CollapsedSectionMenu({
 function CollapsedNavigation({
  groups,
  pathname,
- searchParams,
 }: {
  groups: readonly NavigationGroup[];
  pathname: string;
- searchParams: URLSearchParams;
 }) {
  const t = useTranslations("Shell");
  const divider = <SidePanelMiniDivider />;
@@ -300,9 +294,8 @@ function CollapsedNavigation({
         label={t(group.messageKey)}
         icon={group.icon}
         sections={group.sections}
-        active={groupHasActiveRoute(group, pathname, searchParams)}
+        active={groupHasActiveRoute(group, pathname)}
         pathname={pathname}
-        searchParams={searchParams}
        />
       </Fragment>
      );
@@ -320,18 +313,12 @@ function CollapsedNavigation({
           label={t(section.messageKey)}
           icon={section.icon}
           sections={[section]}
-          active={section.itemIds.some((id) => isActive(pathname, searchParams, id))}
+          active={section.itemIds.some((id) => isActive(pathname, id))}
           pathname={pathname}
-          searchParams={searchParams}
          />
         ) : (
          section.itemIds.map((itemId) => (
-          <NavRow
-           key={itemId}
-           itemId={itemId}
-           active={isActive(pathname, searchParams, itemId)}
-           collapsed
-          />
+          <NavRow key={itemId} itemId={itemId} active={isActive(pathname, itemId)} collapsed />
          ))
         )}
        </Fragment>
@@ -350,7 +337,6 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
  const isReadingFocused = useSelector(readingFocusStore, selectReadingFocusActive);
  const pathname = usePathname();
- const searchParams = useSearchParams();
  const isCollapsed = useSelector(sidebarStore, (state) => state.isCollapsed);
  const { toggle: toggleSidebar, hydrate: hydrateSidebar } = sidebarStore.actions;
  // Disclosure ids that contain the current route: folded groups and the folded
@@ -360,20 +346,18 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
    ? group.sections
       .filter(
        (section) =>
-        section.collapsible &&
-        section.itemIds.some((itemId) => isActive(pathname, searchParams, itemId)),
+        section.collapsible && section.itemIds.some((itemId) => isActive(pathname, itemId)),
       )
       .map((section) => section.id)
-   : groupHasActiveRoute(group, pathname, searchParams)
+   : groupHasActiveRoute(group, pathname)
      ? [group.id]
      : [],
  );
- const routeKey = `${pathname}?${searchParams.toString()}`;
  const [openOverrides, setOpenOverrides] = useState<Record<string, boolean>>({});
- const [lastRouteKey, setLastRouteKey] = useState(routeKey);
+ const [lastPathname, setLastPathname] = useState(pathname);
 
- if (lastRouteKey !== routeKey) {
-  setLastRouteKey(routeKey);
+ if (lastPathname !== pathname) {
+  setLastPathname(pathname);
   // Arriving inside a disclosure the learner closed earlier opens it again.
   const reopened = activeDisclosureIds.filter((id) => openOverrides[id] === false);
   if (reopened.length > 0) {
@@ -405,7 +389,7 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
       <NavRow
        key={itemId}
        itemId={itemId}
-       active={isActive(pathname, searchParams, itemId)}
+       active={isActive(pathname, itemId)}
        collapsed={false}
        nested={nested}
       />
@@ -501,13 +485,7 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
    settingsTrigger={
     <SidebarSettingsMenu collapsed={isCollapsed} active={pathname === "/settings"} />
    }
-   dockNavigation={
-    <CollapsedNavigation
-     groups={visibleNavigationGroups}
-     pathname={pathname}
-     searchParams={searchParams}
-    />
-   }
+   dockNavigation={<CollapsedNavigation groups={visibleNavigationGroups} pathname={pathname} />}
   >
    {expandedNavigation}
   </TactileSidebar>
@@ -520,11 +498,10 @@ export function MobileBottomNavigation() {
  const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
  const isReadingFocused = useSelector(readingFocusStore, selectReadingFocusActive);
  const pathname = usePathname();
- const searchParams = useSearchParams();
  const lessonsActive =
-  isActive(pathname, searchParams, "lessons") || navigationItems.lessons.aliases.includes(pathname);
+  isActive(pathname, "lessons") || navigationItems.lessons.aliases.includes(pathname);
  const primaryRouteActive = mobileNavigationItemIds.some((itemId) =>
-  itemId === "lessons" ? lessonsActive : isActive(pathname, searchParams, itemId),
+  itemId === "lessons" ? lessonsActive : isActive(pathname, itemId),
  );
  const isMorePage = pathname === "/more";
  const moreSectionActive = !primaryRouteActive;
@@ -541,7 +518,7 @@ export function MobileBottomNavigation() {
     {mobileNavigationItemIds.map((itemId) => {
      const item = navigationItems[itemId];
      const Icon = item.icon;
-     const active = itemId === "lessons" ? lessonsActive : isActive(pathname, searchParams, itemId);
+     const active = itemId === "lessons" ? lessonsActive : isActive(pathname, itemId);
      const label = t(`navigation.mobileItems.${itemId}`);
      const isPendingThisItem = pendingHref === item.href;
 
@@ -565,7 +542,7 @@ export function MobileBottomNavigation() {
            itemId,
            active,
            pathname,
-           searchParams,
+           search: window.location.search,
            isPending: isPendingThisItem,
           })
          ) {

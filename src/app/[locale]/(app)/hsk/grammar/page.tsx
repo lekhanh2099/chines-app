@@ -10,6 +10,9 @@ import {
 
 const studioGrammarCourseId = "hanzihome-studio-grammar";
 
+/** Every learner gets the same content, so reopening the page within 30 minutes reuses it. */
+export const unstable_dynamicStaleTime = 1800;
+
 export async function generateMetadata(): Promise<Metadata> {
  const t = await getTranslations("Shell.navigation.items");
  return { title: t("hskGrammar") };
@@ -36,5 +39,5 @@ export default async function HskGrammarPage({
  const point = lesson.grammar.find((item) => item.id === requestedPointId) ?? lesson.grammar[0];
  if (!point) notFound();
 
- return <HskGrammarStudyWorkspace levels={catalog.lessons} lesson={lesson} point={point} />;
+ return <HskGrammarStudyWorkspace levels={catalog.lessons} lesson={lesson} openedPoint={point} />;
 }

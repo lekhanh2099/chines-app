@@ -1,14 +1,8 @@
 "use client";
 
-import {
- createContext,
- useContext,
- useEffect,
- useLayoutEffect,
- useState,
- useSyncExternalStore,
-} from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
 
+import { useClientValue } from "@/hooks/useClientValue";
 import {
  DEFAULT_THEME_MODE,
  DEFAULT_THEME_PALETTE,
@@ -50,30 +44,20 @@ function getInitialPalette(): ThemePalette {
 }
 
 function subscribeSystemTheme(onStoreChange: () => void) {
- if (typeof window === "undefined") return () => undefined;
-
  const media = window.matchMedia("(prefers-color-scheme: dark)");
  media.addEventListener("change", onStoreChange);
  return () => media.removeEventListener("change", onStoreChange);
 }
 
-function getSystemThemeSnapshot(): Theme {
- if (typeof window === "undefined") return "light";
+function getSystemTheme(): Theme {
  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-function getServerThemeSnapshot() {
- return undefined;
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
  const [mode, setMode] = useState<ThemeMode>(getInitialMode);
  const [palette, setPalette] = useState<ThemePalette>(getInitialPalette);
- const systemTheme = useSyncExternalStore(
-  subscribeSystemTheme,
-  getSystemThemeSnapshot,
-  getServerThemeSnapshot,
- );
+ // The bootstrap script has already applied the theme; only the controls that show it wait for this.
+ const systemTheme = useClientValue(subscribeSystemTheme, getSystemTheme);
  const isHydrated = systemTheme !== undefined;
  const theme: Theme = mode === ThemeModeSchema.enum.system ? (systemTheme ?? "light") : mode;
 

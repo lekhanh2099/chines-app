@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { RadicalCharacterWorkspace } from "@/features/hanzihome/radical-characters/RadicalCharacterWorkspace";
 import { getRadicalCharacterSets } from "@/features/hanzihome/radical-characters/radical-characters.server";
 
+/** Every learner gets the same content, so reopening the page within 30 minutes reuses it. */
+export const unstable_dynamicStaleTime = 1800;
+
 export async function generateMetadata(): Promise<Metadata> {
  const t = await getTranslations("Shell.navigation.items");
  return { title: t("inspector") };

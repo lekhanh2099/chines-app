@@ -1,14 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
  countVocabWeakness,
  isHardVocabEntry,
  isSlowVocabAnswer,
  isWeakVocabEntry,
+ mergeVocabWeakness,
  nextVocabWeaknessEntry,
  orderVocabByWeakness,
  readVocabWeaknessSnapshot,
  recordVocabAttempt,
  vocabWeaknessEntry,
+ vocabWeaknessStamp,
+ vocabWeaknessStorageKey,
  type VocabAttemptRecord,
  type VocabWeaknessMap,
 } from "./vocab-weakness-store";
@@ -136,5 +139,184 @@ describe("vocab weakness grading", () => {
    updatedAt: 6,
   });
   expect(snapshot[""]).toBeUndefined();
+ });
+});
+
+const wrong = { score: 0, missedChars: "款" };
+
+/** The grading after the given answers of 存款, on top of `map`. */
+function answer(map: VocabWeaknessMap, at: number, ...answers: Partial<VocabAttemptRecord>[]) {
+ return answers.reduce<VocabWeaknessMap>(
+  (current, overrides, index) => ({
+   ...current,
+   存款: nextVocabWeaknessEntry(
+    vocabWeaknessEntry(current, "存款"),
+    attempt(overrides),
+    at + index,
+   ),
+  }),
+  map,
+ );
+}
+
+/** Joins two devices' gradings and checks what every merge has to guarantee. */
+function mergeBothWays(left: VocabWeaknessMap, right: VocabWeaknessMap) {
+ const merged = mergeVocabWeakness(left, right);
+ expect(mergeVocabWeakness(right, left)).toEqual(merged);
+ for (const copy of [left, right, merged]) {
+  expect(mergeVocabWeakness(merged, copy)).toEqual(merged);
+  expect(vocabWeaknessStamp(merged) === vocabWeaknessStamp(copy)).toBe(
+   JSON.stringify(Object.entries(merged).toSorted()) ===
+    JSON.stringify(Object.entries(copy).toSorted()),
+  );
+ }
+ return merged;
+}
+
+describe("vocab weakness of several devices", () => {
+ it("keeps the words of both", () => {
+  const phone = answer({}, 10, wrong);
+  const laptop = { 汇款: { ...empty, score: 2, wrong: 1, seen: 1, updatedAt: 5 } };
+  expect(mergeBothWays(phone, laptop)).toEqual({ ...laptop, ...phone });
+ });
+
+ it("takes the later grading of a word when it builds on the other", () => {
+  const phone = answer({}, 10, wrong);
+  const laptop = answer(phone, 20, {});
+  expect(mergeBothWays(phone, laptop)).toEqual(laptop);
+ });
+
+ it("keeps a word weak when only the other device saw the wrong answers", () => {
+  const phone = answer({}, 10, wrong, wrong, wrong, wrong);
+  const laptop = answer({}, 1000, { usedHint: true }, {});
+  const merged = mergeBothWays(phone, laptop)["存款"] ?? empty;
+  expect(merged).toEqual({
+   score: 8,
+   wrong: 4,
+   slow: 0,
+   hints: 1,
+   confused: 0,
+   seen: 4,
+   missedChars: "款",
+   updatedAt: 1001,
+  });
+  expect(isHardVocabEntry(merged)).toBe(true);
+ });
+
+ it("grades after a copy from a device whose clock is ahead", () => {
+  const ahead = answer({}, 5000, wrong);
+  const later = answer(ahead, 10, {});
+  expect(later["存款"]).toMatchObject({ seen: 2, updatedAt: 5001 });
+  expect(mergeBothWays(ahead, later)).toEqual(later);
+ });
+});
+
+describe("vocab weakness storage", () => {
+ const guestKey = vocabWeaknessStorageKey("");
+ const ownKey = vocabWeaknessStorageKey("user-1");
+ const otherKey = vocabWeaknessStorageKey("user-2");
+
+ /** A browser whose storage outlives the pages opened in it. */
+ function openBrowser() {
+  const stored = new Map<string, string>();
+  const setItem = vi.fn((key: string, value: string) => void stored.set(key, value));
+  vi.stubGlobal("window", {
+   localStorage: {
+    getItem: (key: string) => stored.get(key) ?? null,
+    setItem,
+    removeItem: (key: string) => void stored.delete(key),
+   },
+  });
+  return {
+   setItem,
+   wordsIn: (key: string) => Object.keys(JSON.parse(stored.get(key) ?? "{}")).toSorted(),
+   /** A new tab or page load: the module starts over, the storage stays. */
+   openPage() {
+    vi.resetModules();
+    return import("./vocab-weakness-store");
+   },
+  };
+ }
+
+ afterEach(() => {
+  vi.unstubAllGlobals();
+ });
+
+ it("keeps every account's grading to itself", async () => {
+  const browser = openBrowser();
+  const page = await browser.openPage();
+  page.openVocabWeakness(ownKey);
+  page.recordVocabAttempt(attempt(wrong));
+
+  page.openVocabWeakness(guestKey);
+  expect(page.readVocabWeaknessSnapshot()).toEqual({});
+  page.openVocabWeakness(otherKey);
+  expect(page.readVocabWeaknessSnapshot()).toEqual({});
+  // A merge that comes in late still goes to the account it was fetched for.
+  page.addVocabWeakness(ownKey, { 汇款: { ...empty, seen: 1, updatedAt: 1 } });
+  expect(page.vocabWeaknessStore.state).toEqual({});
+  expect(browser.wordsIn(otherKey)).toEqual([]);
+  expect(browser.wordsIn(ownKey)).toEqual(["存款", "汇款"]);
+ });
+
+ it("hands the grading that guests and accounts used to share to the first account", async () => {
+  const browser = openBrowser();
+  const guestPage = await browser.openPage();
+  guestPage.openVocabWeakness(guestKey);
+  guestPage.recordVocabAttempt(attempt(wrong));
+  expect(browser.wordsIn(guestKey)).toEqual(["存款"]);
+
+  const page = await browser.openPage();
+  page.openVocabWeakness(ownKey);
+  expect(Object.keys(page.readVocabWeaknessSnapshot())).toEqual(["存款"]);
+  expect(browser.wordsIn(ownKey)).toEqual(["存款"]);
+  expect(browser.wordsIn(guestKey)).toEqual([]);
+
+  page.openVocabWeakness(otherKey);
+  expect(page.readVocabWeaknessSnapshot()).toEqual({});
+ });
+
+ it("leaves the shared grading alone while the browser refuses to store its copy", async () => {
+  const browser = openBrowser();
+  const guestPage = await browser.openPage();
+  guestPage.openVocabWeakness(guestKey);
+  guestPage.recordVocabAttempt(attempt(wrong));
+
+  const page = await browser.openPage();
+  browser.setItem.mockImplementation(() => {
+   throw new Error("QuotaExceededError");
+  });
+  page.openVocabWeakness(ownKey);
+  expect(Object.keys(page.readVocabWeaknessSnapshot())).toEqual(["存款"]);
+  expect(browser.wordsIn(guestKey)).toEqual(["存款"]);
+  // Practising goes on in memory, but a merged copy that is not stored must not count as merged.
+  page.recordVocabAttempt(attempt({ hanzi: "汇款" }));
+  expect(Object.keys(page.readVocabWeaknessSnapshot())).toEqual(["存款", "汇款"]);
+  expect(() =>
+   page.addVocabWeakness(ownKey, { 取款: { ...empty, seen: 1, updatedAt: 1 } }),
+  ).toThrow();
+ });
+
+ it("keeps the answers of two tabs", async () => {
+  const browser = openBrowser();
+  const first = await browser.openPage();
+  first.openVocabWeakness(ownKey);
+  const second = await browser.openPage();
+  second.openVocabWeakness(ownKey);
+
+  first.recordVocabAttempt(attempt(wrong));
+  second.recordVocabAttempt(attempt({ hanzi: "汇款" }));
+
+  expect(browser.wordsIn(ownKey)).toEqual(["存款", "汇款"]);
+  expect(Object.keys(first.readVocabWeaknessSnapshot()).toSorted()).toEqual(["存款", "汇款"]);
+ });
+
+ it("keeps answers given before the account is known", async () => {
+  const browser = openBrowser();
+  const page = await browser.openPage();
+  page.openVocabWeakness("");
+  page.recordVocabAttempt(attempt(wrong));
+  page.openVocabWeakness(ownKey);
+  expect(browser.wordsIn(ownKey)).toEqual(["存款"]);
  });
 });

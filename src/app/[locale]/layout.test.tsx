@@ -10,11 +10,10 @@ import { generateMetadata, generateStaticParams } from "./layout";
 vi.mock("next-intl/server", () => ({
  getTranslations: async ({ locale }: { locale: AppLocale }) =>
   createTranslator({ locale, messages: await loadAppMessages(locale), namespace: "Home.page" }),
+ setRequestLocale: vi.fn(),
 }));
 vi.mock("@/components/layout/runtime/AppToaster", () => ({ AppToaster: vi.fn() }));
-vi.mock("@/components/layout/runtime/PwaServiceWorkerRetirement", () => ({
- PwaServiceWorkerRetirement: vi.fn(),
-}));
+vi.mock("@/components/layout/runtime/PwaServiceWorker", () => ({ PwaServiceWorker: vi.fn() }));
 vi.mock("@/components/layout/theme/ThemeProvider", () => ({ ThemeProvider: vi.fn() }));
 vi.mock("@/components/providers/QueryProvider", () => ({ QueryProvider: vi.fn() }));
 vi.mock("@/components/ui/overlays/tooltip", () => ({ TooltipProvider: vi.fn() }));

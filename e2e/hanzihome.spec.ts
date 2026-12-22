@@ -97,6 +97,15 @@ test("keeps account A state isolated after logout and account B login", async ({
  await openProfile(page, accountB.email);
 });
 
+test("keeps the learner while an expired session cannot be renewed", async ({ page }) => {
+ await login(page, accountA);
+ await page.clock.setFixedTime(Date.now() + 2 * 60 * 60 * 1_000);
+ await page.route("**/auth/v1/token?*", (route) => route.abort());
+ await page.goto("/vi/hsk/han-thuong-mai?lesson=1");
+ await page.getByRole("button", { name: "Mở hồ sơ" }).click();
+ await expect(page.getByText(accountA.email, { exact: true })).toBeVisible({ timeout: 15_000 });
+});
+
 test("opens the current shell for a stored Classic preference and applies palettes", async ({
  page,
 }) => {
@@ -135,10 +144,10 @@ test("searches static textbooks through the authenticated global search", async 
  expect(search.counts.all).toBeGreaterThanOrEqual(search.results.length);
 });
 
-test.describe("retired offline study", () => {
+test.describe("study pages with the service worker", () => {
  test.use({ serviceWorkers: "allow" });
 
- test("opens Studio and textbooks online after retiring offline study", async ({ page }) => {
+ test("opens Studio and textbooks online without the former offline route", async ({ page }) => {
   for (const locale of ["vi"]) {
    const guest = await page.request.get(`/${locale}/offline`, { maxRedirects: 0 });
    expect(guest.status()).toBe(307);
@@ -171,25 +180,54 @@ test.describe("retired offline study", () => {
    const lessonResponse = await page.request.get(`/api/hanzihome/textbooks/${book.key}/lessons/1`);
    expect(lessonResponse.status()).toBe(200);
   }
+ });
 
-  expect(
-   await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
-  ).toBe(0);
-  expect(await page.evaluate(() => caches.keys())).not.toContain("hanzihome-textbook-lessons");
+ test("opens a visited lesson without a network until the learner signs out", async ({
+  context,
+  page,
+ }) => {
+  test.setTimeout(90_000);
+  const lesson = "/vi/hsk/han-thuong-mai?lesson=1";
+  const savedPages = () =>
+   page.evaluate(async () => {
+    const pages = await (await caches.open("hanzihome-static-pages")).keys();
+    return pages.map(({ url }) => url.slice(window.location.origin.length));
+   });
+  await login(page, accountA);
+  await page.goto(lesson);
+  await expect
+   .poll(savedPages, { timeout: 45_000 })
+   .toEqual(expect.arrayContaining([lesson, "/vi"]));
+
+  await context.setOffline(true);
+  await page.goto(`${lesson}&tab=text`);
+  const tabs = page.getByRole("tab");
+  await expect(tabs.filter({ hasText: "Bài khóa" })).toHaveAttribute("aria-selected", "true");
+  await tabs.filter({ hasText: "Từ vựng" }).click();
+  await expect(tabs.filter({ hasText: "Từ vựng" })).toHaveAttribute("aria-selected", "true");
+  await page.goto("/vi");
+  await expect(page).toHaveTitle("Trang học");
+  await expect(page.goto("/vi/hsk/han-thuong-mai?lesson=2")).rejects.toThrow("net::ERR_");
+
+  await context.setOffline(false);
+  await page.goto("/vi/settings?section=app");
+  await openProfile(page, accountA.email);
+  await logout(page);
+  await expect.poll(savedPages).toEqual([]);
  });
 
  test("retires the legacy worker on the same origin without deleting Notes PDFs", async ({
   page,
  }) => {
-  const retirementScript = await readFile("public/sw.js");
-  let retiring = false;
+  const currentScript = await readFile("public/sw.js");
+  let updated = false;
   const server = createServer((request, response) => {
    if (request.url === "/sw.js") {
     response.setHeader("Content-Type", "application/javascript");
     response.setHeader("Cache-Control", "no-store");
     response.end(
-     retiring
-      ? retirementScript
+     updated
+      ? currentScript
       : `self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
          self.addEventListener("fetch", (event) => {
           if (new URL(event.request.url).pathname === "/vi/offline") {
@@ -237,27 +275,23 @@ test.describe("retired offline study", () => {
    try {
     await oldTab.goto(origin + "/vi/offline");
     await expect(oldTab.getByText("Old offline shell")).toBeVisible();
-    retiring = true;
+    updated = true;
     await page.evaluate(async () => {
      const registration = await navigator.serviceWorker.getRegistration("/");
      if (!registration) throw new Error("Missing legacy worker");
      await registration.update();
     });
     await expect
-     .poll(() =>
-      page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
-     )
-     .toBe(0);
+     .poll(async () => (await page.evaluate(() => caches.keys())).sort())
+     .toEqual(["hanzihome-note-pdfs-v1", "unrelated-cache"]);
 
     expect((await oldTab.reload())?.status()).toBe(404);
     await expect(oldTab.getByText("Route removed")).toBeVisible();
     await page.reload();
     await expect(page.getByText("Online app")).toBeVisible();
-    expect(await page.evaluate(() => navigator.serviceWorker.controller)).toBeNull();
-    expect((await page.evaluate(() => caches.keys())).sort()).toEqual([
-     "hanzihome-note-pdfs-v1",
-     "unrelated-cache",
-    ]);
+    expect(
+     await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
+    ).toBe(1);
     expect(
      await page.evaluate(async () => {
       const cache = await caches.open("hanzihome-note-pdfs-v1");

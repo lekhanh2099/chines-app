@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type ComponentProps } from "react";
+import { useMemo, type ComponentProps, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -12,6 +12,10 @@ import { cn } from "@/lib/utils";
 import { useLessonAnnotationContext } from "@/features/hanzihome/annotations/LessonAnnotationProvider";
 import type { ProgressiveStudyText } from "@/features/hanzihome/components/lesson-overview/ProgressiveStudyText";
 import type { ReaderAnnotationRow } from "@/features/reading/model/reading-annotation.schemas";
+import {
+ characterLabel,
+ useCharacterLabelTemplates,
+} from "@/features/reader/components/character-label";
 import {
  indexSeparableVerbs,
  renderLearnerGrapheme,
@@ -54,6 +58,30 @@ type ContextualReaderTextProps = {
  onGlyphInspect?: (glyph: ContextualPronunciationGlyph, rect: DOMRect) => void;
 };
 
+/** One line of reader Hanzi: the same typography whether or not its characters are interactive. */
+export function ReaderHanziLine({
+ displayMode,
+ annotationTarget,
+ children,
+}: Pick<ContextualReaderTextProps, "displayMode" | "annotationTarget"> & { children: ReactNode }) {
+ return (
+  <ReaderHanziText
+   displayMode={displayMode}
+   tone="default"
+   leading="learner"
+   wrapping="preWrap"
+   className="min-w-0"
+   data-reader-hanzi-content="true"
+   data-study-annotation-node={annotationTarget ? "true" : undefined}
+   data-lesson-id={annotationTarget?.lessonId}
+   data-node-type={annotationTarget?.nodeType}
+   data-node-id={annotationTarget?.nodeId}
+  >
+   {children}
+  </ReaderHanziText>
+ );
+}
+
 export function ContextualReaderText({
  analysis,
  activeCharacterIndex = -1,
@@ -73,6 +101,7 @@ export function ContextualReaderText({
  onGlyphInspect,
 }: ContextualReaderTextProps) {
  const t = useTranslations("Reader.document.text");
+ const characterLabels = useCharacterLabelTemplates();
  const tts = useOptionalMandarinTtsControls();
  const pinyinPeek = useLearnerPinyinPeek(!showPinyin);
  const annotationContext = useLessonAnnotationContext();
@@ -130,7 +159,7 @@ export function ContextualReaderText({
   separableVerbByStart,
   pinyinInspectable: Boolean(onGlyphInspect),
   onInspectPinyin: (glyph, element) => onGlyphInspect?.(glyph, element.getBoundingClientRect()),
-  labels: t,
+  labels: characterLabels,
   stateFor: (grapheme, index) => {
    const glyph = glyphByStart.get(grapheme.index);
    const annotation = annotations.find(
@@ -161,7 +190,7 @@ export function ContextualReaderText({
      : readerAnnotation
        ? t("openAnnotation", { text: readerAnnotation.selected_text })
        : canSpeak
-         ? t("playFromCharacter", { character: grapheme.segment })
+         ? characterLabel(characterLabels.playFromCharacter, grapheme.segment)
          : "",
     onActivate: annotation
      ? () => annotationContext?.openAnnotation(annotation)
@@ -196,20 +225,9 @@ export function ContextualReaderText({
 
  return (
   <div className={cn("grid min-w-0 gap-1", className)}>
-   <ReaderHanziText
-    displayMode={displayMode}
-    tone="default"
-    leading="learner"
-    wrapping="preWrap"
-    className="min-w-0"
-    data-reader-hanzi-content="true"
-    data-study-annotation-node={annotationTarget ? "true" : undefined}
-    data-lesson-id={annotationTarget?.lessonId}
-    data-node-type={annotationTarget?.nodeType}
-    data-node-id={annotationTarget?.nodeId}
-   >
+   <ReaderHanziLine displayMode={displayMode} annotationTarget={annotationTarget}>
     {hanzi}
-   </ReaderHanziText>
+   </ReaderHanziLine>
    {resolvedPinyinPresentation === "paragraph" && showPinyin ? (
     <PinyinText variant="bodySmall" tone="muted" wrapping="preWrap">
      {!displayMode.autoDetectPinyin && sourcePinyin && !hasManualOverride
