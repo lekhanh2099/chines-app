@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Request } from "@playwright/test";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -144,6 +144,43 @@ test("searches static textbooks through the authenticated global search", async 
  expect(search.counts.all).toBeGreaterThanOrEqual(search.results.length);
 });
 
+/** Keeps back every request that `isHeld` picks until the returned function is called. */
+async function holdRequests(page: Page, isHeld: (request: Request) => boolean) {
+ const { promise: released, resolve: release } = Promise.withResolvers<void>();
+ await page.route("**/*", async (route) => {
+  if (isHeld(route.request())) await released;
+  await route.fallback();
+ });
+ return release;
+}
+
+test("shows the loading text at once until the next page has arrived", async ({ page }) => {
+ await login(page, accountA);
+ // What the visible link fetches ahead: only where the page belongs, because it needs a request.
+ // A fetch that breaks off is not repeated, so the page is then loaded again.
+ await expect(() =>
+  Promise.all([
+   page.waitForEvent("requestfinished", {
+    predicate: (request) => request.url().includes("/vi/settings?_rsc="),
+    timeout: 5_000,
+   }),
+   page.goto("/vi/more"),
+  ]),
+ ).toPass();
+ const sendPages = await holdRequests(
+  page,
+  (request) => request.url().includes("_rsc=") && !request.headers()["next-router-prefetch"],
+ );
+ const main = page.getByRole("main");
+ await main.getByRole("link", { name: "Cài đặt" }).first().click();
+ await expect(main.getByText("Đang tải bài học", { exact: true })).toBeVisible();
+ await expect(page.getByRole("navigation").filter({ visible: true }).first()).toBeVisible();
+
+ sendPages();
+ await expect(page).toHaveURL(/\/vi\/settings/);
+ await expect(main.getByText("Đang tải bài học", { exact: true })).toHaveCount(0);
+});
+
 test("opens the lesson text again at the passage the learner was reading", async ({ page }) => {
  await login(page, accountA);
  await page.goto("/vi/hsk/doc-hieu/1?tab=text");
@@ -168,6 +205,24 @@ test("opens the lesson text again at the passage the learner was reading", async
    return box ? Math.abs(middle(element) - middle(box)) : Number.POSITIVE_INFINITY;
   });
  await expect.poll(distanceFromMiddle).toBeLessThan(2);
+
+ // Loaded with the page, the text stands there before the app runs, and the app leaves it there.
+ const last = passages.last();
+ await page.getByRole("tabpanel").locator("[data-reader]").focus();
+ await expect(async () => {
+  await page.keyboard.press("ArrowRight");
+  await expect(last).toHaveAttribute("data-active", "true", { timeout: 100 });
+ }).toPass({ intervals: [0] });
+ const runApp = await holdRequests(page, (request) =>
+  request.url().includes("/_next/static/chunks/"),
+ );
+ await page.reload({ waitUntil: "commit" });
+ await expect(last).toBeInViewport();
+ await expect(last).toBeVisible();
+ await expect(last).toHaveAttribute("data-active", "false");
+ runApp();
+ await expect(last).toHaveAttribute("data-active", "true");
+ await expect(last).toBeInViewport();
 });
 
 test.describe("study pages with the service worker", () => {

@@ -7,6 +7,7 @@ import {
  useReaderRegistry,
  useReaderSelector,
 } from "@/features/reader/runtime/reader-context";
+import { rememberReadingPlace } from "@/features/reader/runtime/reading-place";
 import { useAddressQuery } from "@/hooks/useAddressQuery";
 import { parseReaderSourceTarget } from "../model/reading-source-target";
 
@@ -54,10 +55,11 @@ export function useReadingSourceTarget(readerVisible: boolean) {
   if (!readerVisible || !positionKey || !activeId || positionSource === "initial") return;
   try {
    window.localStorage.setItem(positionKey, activeId);
+   rememberReadingPlace({ documentId, segmentId: activeId });
   } catch {
    // Reading and playback remain available without persistence.
   }
- }, [activeId, positionKey, positionSource, readerVisible]);
+ }, [activeId, documentId, positionKey, positionSource, readerVisible]);
  const applied = useRef("");
  useEffect(() => {
   if (!readerVisible || !target || target.documentId !== documentId || !target.paragraphId) return;

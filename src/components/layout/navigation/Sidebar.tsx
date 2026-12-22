@@ -512,7 +512,7 @@ export function MobileBottomNavigation() {
  return (
   <nav
    aria-label={t("navigation.aria.quick")}
-   className="nova-shell-header z-40 h-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] shrink-0 border-t border-border-subtle px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
+   className="nova-shell-header z-40 order-last h-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] shrink-0 border-t border-border-subtle px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
   >
    <div className="mx-auto grid h-full w-full max-w-md grid-cols-5 items-center gap-0.5">
     {mobileNavigationItemIds.map((itemId) => {

@@ -218,8 +218,9 @@ and iPad portrait, and verify the wide-desktop menu separately.
 
 ### Route changes
 
-- navigating to any route under the signed-in app shows the shared `AppRouteLoading` (`AppLoading`) indicator immediately while the sidebar and header stay interactive;
-- routes do not define per-route skeleton `loading.tsx` files unless a non-skeleton shell contract is explicitly required.
+- navigating to any route under the signed-in app shows the `AppLoading` indicator of `RouteLoadingBoundary` immediately while the sidebar and header stay interactive;
+- a page that the browser loads by itself shows its content without that indicator, also before the scripts run;
+- routes do not define `loading.tsx` files, which would put the indicator in front of content that has already arrived.
 
 ### Notes
 

@@ -6,16 +6,20 @@ import {
  getScrollContainerForTarget,
  scrollAppContentToElement,
 } from "@/components/layout/scroll/app-scroll";
+import { useOpensInBrowser } from "@/hooks/useOpensInBrowser";
 
 import { useReaderRegistry, useReaderSelector, useReaderStore } from "./reader-context";
+import { readingLineOffset, readReadingPlace } from "./reading-place";
 
 export function useReaderContentPositionSync() {
  const registry = useReaderRegistry();
  const { actions } = useReaderStore();
+ const documentId = useReaderSelector((state) => state.content.id);
  const ids = useReaderSelector((state) => state.content.segmentIds);
  const activeId = useReaderSelector((state) => state.navigation.activeSegmentId);
  const positionSource = useReaderSelector((state) => state.navigation.positionSource);
  const followingCommand = useRef(false);
+ const cameWithPage = useRef(!useOpensInBrowser());
  useEffect(() => {
   if (!activeId || (positionSource !== "command" && positionSource !== "playback")) return;
   const element = registry.get(activeId);
@@ -37,23 +41,35 @@ export function useReaderContentPositionSync() {
   const releaseOnScrollbar = (event: Event) => {
    if (event.target === (container ?? document.documentElement)) release();
   };
+  const selectAtReadingLine = (segmentIds: readonly string[]) => {
+   const rect = container?.getBoundingClientRect();
+   const top = rect?.top ?? 0;
+   const height = rect?.height ?? window.innerHeight;
+   const closest = findReaderSegmentAtReadingLine({
+    segmentIds,
+    containerTop: top,
+    containerHeight: height,
+    getSegmentRect: (id) => registry.get(id)?.getBoundingClientRect() ?? null,
+   });
+   if (closest) actions.selectSegment(closest, "scroll");
+   return closest !== null;
+  };
   const update = () => {
    cancelAnimationFrame(frame);
    frame = requestAnimationFrame(() => {
-    if (followingCommand.current) return;
-    const rect = container?.getBoundingClientRect();
-    const top = rect?.top ?? 0;
-    const height = rect?.height ?? window.innerHeight;
-    const closest = findReaderSegmentAtReadingLine({
-     segmentIds: ids,
-     containerTop: top,
-     containerHeight: height,
-     getSegmentRect: (id) => registry.get(id)?.getBoundingClientRect() ?? null,
-    });
-    if (closest) actions.selectSegment(closest, "scroll");
+    if (!followingCommand.current) selectAtReadingLine(ids);
    });
   };
-  // A command or playback selection holds until the learner scrolls on purpose. Scrolls the
+  // Before the app ran, the page moved the text to the passage it was left at, or the learner
+  // scrolled. The passage can also be further down the screen, at the end of the text.
+  if (cameWithPage.current && (container?.scrollTop ?? window.scrollY) > 0) {
+   const place = readReadingPlace();
+   const left = place.documentId === documentId ? [place.segmentId] : [];
+   if (!selectAtReadingLine(left)) selectAtReadingLine(ids);
+   followingCommand.current = true;
+  }
+  cameWithPage.current = false;
+  // Such a selection, a command or playback holds until the learner scrolls on purpose. Scrolls the
   // learner did not start (scroll anchoring when content resizes, focus restoration, the
   // command's own smooth scroll ending) must not move the selection to the reading line.
   target.addEventListener("scroll", update, { passive: true });
@@ -69,7 +85,7 @@ export function useReaderContentPositionSync() {
    target.removeEventListener("pointerdown", releaseOnScrollbar);
    target.removeEventListener("keydown", release);
   };
- }, [ids, registry, actions]);
+ }, [documentId, ids, registry, actions]);
 }
 
 export function findReaderSegmentAtReadingLine(input: {
@@ -78,7 +94,7 @@ export function findReaderSegmentAtReadingLine(input: {
  containerHeight: number;
  getSegmentRect: (segmentId: string) => { top: number; bottom: number } | null;
 }): string | null {
- const readingLine = input.containerTop + Math.min(160, input.containerHeight * 0.25);
+ const readingLine = input.containerTop + readingLineOffset(input.containerHeight);
  let closestId: string | null = null;
  let closestDistance = Number.POSITIVE_INFINITY;
 

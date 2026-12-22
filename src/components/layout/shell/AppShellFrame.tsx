@@ -26,7 +26,7 @@ export function AppShellFrame({ sidebar, children }: { sidebar: ReactNode; child
    {sidebar}
    <div
     className={cn(
-     "flex h-dvh min-h-0 min-w-0 flex-1 flex-col overflow-hidden",
+     "flex h-dvh min-h-0 min-w-0 flex-1 flex-col overflow-hidden [reading-flow:flex-visual]",
      inset &&
       "lg:h-full lg:rounded-xl lg:border lg:border-transparent lg:bg-surface lg:shadow-tactile-shell",
     )}

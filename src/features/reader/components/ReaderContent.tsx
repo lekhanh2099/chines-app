@@ -5,17 +5,25 @@ import { useTranslations } from "next-intl";
 
 import { LearnerHanziText } from "@/components/patterns/learner-text";
 import { Typography } from "@/components/ui/display/typography";
+import { useOpensInBrowser } from "@/hooks/useOpensInBrowser";
 import { useReaderDisplay, useReaderSelector, useReaderServices } from "../runtime/reader-context";
 import { GlyphBudgetProvider, splitGlyphBudget, useGlyphBudget } from "./glyph-budget";
 import { ReaderSegment } from "./ReaderSegment";
 import { getReaderTitleTypographyStyle } from "./reader-typography";
+import { READING_PLACE_SCRIPTS } from "../runtime/reading-place";
 import { useReaderContentPositionSync } from "../runtime/use-reader-position-sync";
+
+/** Only for the HTML of a page: a script that React adds in the browser does not run. */
+function PageScript({ source }: { source: string }) {
+ return useOpensInBrowser() ? null : <script dangerouslySetInnerHTML={{ __html: source }} />;
+}
 
 export const ReaderContent = memo(function ReaderContent() {
  const t = useTranslations("Reader.study.chrome.surface");
  const content = useReaderSelector((state) => state.content);
  const { value: display } = useReaderDisplay();
  const { renderSection } = useReaderServices();
+ const hasText = content.segmentIds.length > 0;
  useReaderContentPositionSync();
  const budgets = splitGlyphBudget(
   useGlyphBudget(),
@@ -34,7 +42,8 @@ export const ReaderContent = memo(function ReaderContent() {
  );
  const ungrouped = content.segmentIds.filter((id) => !grouped.has(id));
  return (
-  <div className="grid min-w-0 gap-6" data-reader-content>
+  <div className="grid min-w-0 gap-6" data-reader-content={content.id}>
+   {hasText ? <PageScript source={READING_PLACE_SCRIPTS.before} /> : null}
    {content.title ? (
     <header className="grid min-w-0 gap-2 border-b border-border-subtle pb-5">
      {content.title.zh ? (
@@ -64,7 +73,7 @@ export const ReaderContent = memo(function ReaderContent() {
      ) : null}
     </header>
    ) : null}
-   {content.segmentIds.length === 0 ? <Typography tone="muted">{t("empty")}</Typography> : null}
+   {hasText ? null : <Typography tone="muted">{t("empty")}</Typography>}
    {content.sectionIds.map((id) => {
     const section = content.sectionsById[id];
     if (!section) return null;
@@ -91,6 +100,7 @@ export const ReaderContent = memo(function ReaderContent() {
      {ungrouped.map(renderSegment)}
     </div>
    ) : null}
+   {hasText ? <PageScript source={READING_PLACE_SCRIPTS.behind} /> : null}
   </div>
  );
 });

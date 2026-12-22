@@ -1,19 +1,13 @@
 "use client";
 
-import {
- createContext,
- useContext,
- useLayoutEffect,
- useState,
- useSyncExternalStore,
- type ReactNode,
-} from "react";
+import { createContext, useContext, useLayoutEffect, type ReactNode } from "react";
 
 import {
  CHARACTERS_PER_FRAME,
  showContentOnScreen,
  useNearViewport,
 } from "@/components/layout/scroll/useNearViewport";
+import { useOpensInBrowser } from "@/hooks/useOpensInBrowser";
 
 /**
  * How many more Hanzi may render with their per-character actions right away. A page that shows a
@@ -67,22 +61,13 @@ export function WaitingBlocks({ children }: { children: ReactNode }) {
  );
 }
 
-const neverChanges = () => () => {};
-
 /**
  * A view that is longer than the screen. The server does not know the screen, so its HTML holds
  * every block and `budget` Hanzi with their actions; a view that opens in the browser starts with
  * what is on screen.
  */
 export function LongView({ budget, children }: { budget: number; children: ReactNode }) {
- const inBrowser = useSyncExternalStore(
-  neverChanges,
-  () => true,
-  () => false,
- );
- // Hydration ends with a render in the browser, but the view opened with the server's HTML.
- const [opensInBrowser] = useState(inBrowser);
- return opensInBrowser ? (
+ return useOpensInBrowser() ? (
   <WaitingBlocks>{children}</WaitingBlocks>
  ) : (
   <GlyphBudgetProvider value={budget}>{children}</GlyphBudgetProvider>
