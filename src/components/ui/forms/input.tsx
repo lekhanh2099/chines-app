@@ -19,9 +19,9 @@ const inputVariants = cva(
     search: "h-10 px-3 py-2 xl:h-11",
    },
    surface: {
-    default: "border-input bg-bg-input",
-    field: "border-input bg-bg-input",
-    card: "border-border-default bg-bg-card",
+    default: "border-transparent bg-bg-input",
+    field: "border-transparent bg-bg-input",
+    card: "border-transparent bg-bg-input",
     transparent:
      "rounded-none border-transparent bg-transparent focus-visible:border-transparent focus-visible:border-b-ring/60 focus-visible:ring-0",
    },
@@ -37,13 +37,6 @@ const inputVariants = cva(
     danger: "border-destructive",
    },
   },
-  compoundVariants: [
-   {
-    surface: ["default", "field", "card"],
-    validation: "none",
-    class: "tactile:not-aria-invalid:border-transparent tactile:bg-bg-input",
-   },
-  ],
   defaultVariants: {
    density: "default",
    surface: "default",

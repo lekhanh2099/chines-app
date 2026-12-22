@@ -32,7 +32,7 @@ export function HomeDashboard({ textbooks }: { textbooks: TextbookBookSummary[] 
  return (
   <PageContainer>
    <div className="grid w-full min-w-0 gap-4">
-    <PageHeader title={t("page.title")} description={t("page.description")} />
+    <PageHeader hideTitle title={t("page.title")} description={t("page.description")} />
 
     {/*
       xl: two independent columns so the right column holds both the PiP study hub and recent

@@ -39,7 +39,7 @@ describe("MobileMorePageView", () => {
    "/humanities",
    "/personal-learning",
    "/notebook",
-   "/settings?section=app",
+   "/settings",
   ]) {
    expect(markup).toContain(`href="${href}"`);
   }
@@ -77,7 +77,7 @@ describe("MobileMorePageView", () => {
 });
 
 describe("MobileAccountPageView", () => {
- it("renders account details, back link to /more, settings shortcut and session controls", async () => {
+ it("renders account details, settings shortcut and session controls", async () => {
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
@@ -86,8 +86,7 @@ describe("MobileAccountPageView", () => {
   );
 
   expect(markup).toContain(`>${messages.Shell.morePage.account.title}</h1>`);
-  expect(markup).toContain('href="/more"');
-  expect(markup).toContain('href="/settings?section=app"');
+  expect(markup).toContain('href="/settings"');
   expect(markup).toContain(messages.Shell.morePage.account.sessionsTitle);
   expect(markup).toContain(messages.Shell.morePage.account.thisDeviceBadge);
   expect(markup).toContain(messages.Common.actions.signOutOthers);

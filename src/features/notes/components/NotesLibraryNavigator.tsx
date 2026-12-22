@@ -20,8 +20,14 @@ import {
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
+import {
+ SidePanelCount,
+ SidePanelGroup,
+ SidePanelMiniDivider,
+ SidePanelMiniItem,
+ SidePanelRow,
+} from "@/components/layout/workspace/side-panel";
 import { Button } from "@/components/ui/actions/button";
-import { Badge } from "@/components/ui/display/badge";
 import {
  Dialog,
  DialogBody,
@@ -79,6 +85,14 @@ const smartViewDefinitions: Array<{
  { value: "quick", icon: Zap },
  { value: "unfiled", icon: Inbox },
 ];
+
+/** The name of the current view: a built-in view, or the chosen folder. */
+export function useNoteLibraryViewLabel(activeView: NoteLibraryView, folders: NoteFolder[]) {
+ const t = useTranslations("Notes");
+ const smartView = smartViewDefinitions.find(({ value }) => value === activeView);
+ if (smartView) return t(`views.${smartView.value}`);
+ return folders.find((folder) => activeView === `folder:${folder.id}`)?.name ?? t("library");
+}
 
 export function NotesLibraryNavigator({
  notes,
@@ -163,58 +177,38 @@ export function NotesLibraryNavigator({
 
  return (
   <>
-   <nav aria-label={t("library")} className="grid content-start gap-3">
-    <section className="grid gap-1">
-     <Typography as="h2" variant="overline" tone="muted" className="px-2">
-      {t("views.library")}
-     </Typography>
-     {smartViewDefinitions.map((view) => {
-      const Icon = view.icon;
-      const count = countNoteLibraryView(notes, view.value);
-      return (
-       <Button
-        key={view.value}
-        variant="tactileNav"
-        size="toolbar"
-        align="start"
-        aria-pressed={activeView === view.value}
-        onClick={() => chooseView(view.value)}
-       >
-        <Icon />
-        {t(`views.${view.value}`)}
-        <Badge
-         variant="count"
-         size="sm"
-         casing="natural"
-         className="ml-auto hidden tactile:inline-flex"
-        >
-         {count}
-        </Badge>
-        <Typography variant="caption" tone="muted" className="ml-auto tactile:hidden">
-         {count}
-        </Typography>
-       </Button>
-      );
-     })}
-    </section>
+   <nav aria-label={t("library")} className="grid min-w-0 content-start">
+    <SidePanelGroup>
+     {smartViewDefinitions.map(({ value, icon: Icon }) => (
+      <SidePanelRow
+       key={value}
+       leading={<Icon />}
+       trailing={<SidePanelCount>{countNoteLibraryView(notes, value)}</SidePanelCount>}
+       active={activeView === value}
+       aria-pressed={activeView === value}
+       onClick={() => chooseView(value)}
+      >
+       {t(`views.${value}`)}
+      </SidePanelRow>
+     ))}
+    </SidePanelGroup>
 
-    <section className="grid gap-1">
-     <div className="flex items-center justify-between gap-2 px-2">
-      <Typography as="h2" variant="overline" tone="muted">
-       {t("folders.title")}
-      </Typography>
+    <SidePanelGroup
+     label={t("folders.title")}
+     action={
       <Button
        variant="ghost"
        size="icon-toolbar"
+       className="shrink-0 in-data-[slot=side-panel-sheet]:size-11"
        aria-label={t("folders.create")}
        onClick={() => openDialog({ mode: "create", parentId: null })}
       >
        <FolderPlus />
       </Button>
-     </div>
-
+     }
+    >
      {folderTree.length === 0 ? (
-      <Typography as="p" variant="bodySmall" tone="muted" weight="medium" className="px-2 py-2">
+      <Typography as="p" variant="bodySmall" tone="muted" className="px-2.5 py-2">
        {t("folders.empty")}
       </Typography>
      ) : (
@@ -232,7 +226,7 @@ export function NotesLibraryNavigator({
        />
       ))
      )}
-    </section>
+    </SidePanelGroup>
    </nav>
 
    <Dialog open={dialogState !== null} onOpenChange={(open) => !open && setDialogState(null)}>
@@ -308,6 +302,54 @@ export function NotesLibraryNavigator({
  );
 }
 
+/** The library at mini size: the views, then every folder in tree order. */
+export function NotesLibraryMiniNavigation({
+ folders,
+ activeView,
+ onViewChange,
+}: {
+ folders: NoteFolder[];
+ activeView: NoteLibraryView;
+ onViewChange: (view: NoteLibraryView) => void;
+}) {
+ const t = useTranslations("Notes");
+ const folderItems = useMemo(
+  () => buildNoteFolderTree(folders).flatMap((folder) => [folder, ...folder.children]),
+  [folders],
+ );
+
+ return (
+  <nav aria-label={t("library")} className="flex flex-col items-center gap-1">
+   {smartViewDefinitions.map(({ value, icon: Icon }) => (
+    <SidePanelMiniItem
+     key={value}
+     label={t(`views.${value}`)}
+     active={activeView === value}
+     aria-pressed={activeView === value}
+     onClick={() => onViewChange(value)}
+    >
+     <Icon />
+    </SidePanelMiniItem>
+   ))}
+   {folderItems.length > 0 ? <SidePanelMiniDivider /> : null}
+   {folderItems.map((folder) => {
+    const view: NoteLibraryView = `folder:${folder.id}`;
+    return (
+     <SidePanelMiniItem
+      key={folder.id}
+      label={folder.name}
+      active={activeView === view}
+      aria-pressed={activeView === view}
+      onClick={() => onViewChange(view)}
+     >
+      <Folder />
+     </SidePanelMiniItem>
+    );
+   })}
+  </nav>
+ );
+}
+
 function FolderNavigationRow({
  folder,
  activeView,
@@ -332,35 +374,27 @@ function FolderNavigationRow({
  const count = countNotesInFolder(notes, folder.id);
 
  return (
-  <div className="grid gap-1">
-   <div className="flex min-w-0 items-center gap-1">
-    <Button
-     variant="tactileNav"
-     size="toolbar"
-     align="start"
+  <div className="grid min-w-0 gap-0.5">
+   <div className="flex min-w-0 items-center gap-0.5">
+    <SidePanelRow
+     leading={<Folder />}
+     trailing={<SidePanelCount>{count}</SidePanelCount>}
+     active={activeView === view}
      aria-pressed={activeView === view}
-     className="min-w-0 flex-1"
+     title={folder.name}
+     className="flex-1"
      onClick={() => onChoose(view)}
     >
-     <Folder />
-     <Typography as="span" tone="inherit" clamp="one">
-      {folder.name}
-     </Typography>
-     <Badge
-      variant="count"
-      size="sm"
-      casing="natural"
-      className="ml-auto hidden tactile:inline-flex"
-     >
-      {count}
-     </Badge>
-     <Typography variant="caption" tone="muted" className="ml-auto tactile:hidden">
-      {count}
-     </Typography>
-    </Button>
+     {folder.name}
+    </SidePanelRow>
     <DropdownMenu>
      <DropdownMenuTrigger asChild>
-      <Button variant="ghost" size="icon-toolbar" aria-label={t("options", { name: folder.name })}>
+      <Button
+       variant="ghost"
+       size="icon-toolbar"
+       className="shrink-0 in-data-[slot=side-panel-sheet]:size-11"
+       aria-label={t("options", { name: folder.name })}
+      >
        <Ellipsis />
       </Button>
      </DropdownMenuTrigger>
@@ -387,7 +421,7 @@ function FolderNavigationRow({
     </DropdownMenu>
    </div>
    {folder.children.length > 0 ? (
-    <div className="relative grid gap-1 pl-6 before:absolute before:inset-y-0 before:left-3 before:w-px before:bg-border-subtle">
+    <div className="relative grid min-w-0 gap-0.5 pl-6 before:absolute before:inset-y-0 before:left-3 before:w-px before:bg-border-subtle">
      {folder.children.map((child) => (
       <FolderNavigationRow
        key={child.id}

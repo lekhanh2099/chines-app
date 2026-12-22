@@ -79,27 +79,26 @@ export function VocabularyStoreWorkspace({
    </Button>
   );
 
- return (
-  <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-2">
-   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-2">
-    <Typography as="h1" variant="sectionTitle" tone="default" weight="bold">
-     {t("storeTab")}
-    </Typography>
-    <Button
-     type="button"
-     size="toolbar"
-     variant={isStudyOpen ? "active" : "outline"}
-     aria-expanded={isStudyOpen}
-     onClick={() => setIsStudyOpen((open) => !open)}
-    >
-     <BookOpen />
-     {t(isStudyOpen ? "studyClose" : "studyOpen")}
-    </Button>
-   </div>
+ const viewToggle = (
+  <Button
+   type="button"
+   size="toolbar"
+   variant="outline"
+   onClick={() => setIsStudyOpen(!isStudyOpen)}
+  >
+   <BookOpen />
+   {t(isStudyOpen ? "studyClose" : "studyOpen")}
+  </Button>
+ );
 
+ return (
+  <div className="h-full min-h-0">
+   <Typography as="h1" variant="pageTitle" className="sr-only">
+    {t("title")}
+   </Typography>
    {isStudyOpen ? (
-    <div className="min-h-0 min-w-0 overflow-y-auto scrollbar-soft">
-     <UnifiedVocabStudyHub defaultOpenInline />
+    <div className="h-full min-w-0 overflow-y-auto scrollbar-soft [--side-panel-inset:6rem]">
+     <UnifiedVocabStudyHub defaultOpenInline headerAction={viewToggle} />
     </div>
    ) : (
     <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-2">
@@ -133,6 +132,7 @@ export function VocabularyStoreWorkspace({
         </Typography>
         {pagerButton(page + 1, t("next"), <ChevronRight />)}
        </nav>
+       {viewToggle}
       </div>
       <Typography as="p" variant="bodySmall" tone="muted" aria-live="polite">
        {query ? t("results", { count: total, query }) : t("description", { count: storeTotal })}

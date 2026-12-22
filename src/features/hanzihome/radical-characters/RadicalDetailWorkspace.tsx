@@ -44,7 +44,7 @@ export function RadicalDetailWorkspace({ radicalId }: { radicalId: string }) {
    >
     <AppHeaderBreadcrumbItem className="shrink-0">
      <AppHeaderBreadcrumbLink href="/radicals">
-      {tShell("breadcrumbs.radicals")}
+      {tShell("navigation.items.radicals")}
      </AppHeaderBreadcrumbLink>
     </AppHeaderBreadcrumbItem>
     {title ? (

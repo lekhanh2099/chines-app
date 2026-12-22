@@ -6,7 +6,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AppLocale } from "@/i18n/config";
 import { loadAppMessages } from "@/i18n/messages";
 import { ThemeProvider } from "@/components/layout/theme/ThemeProvider";
-import * as themeProvider from "@/components/layout/theme/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/overlays/tooltip";
 import { readingFocusStore } from "@/stores/shell/reading-focus-store";
 import { sidebarStore } from "@/stores/shell/sidebar-store";
@@ -60,7 +59,9 @@ describe("Sidebar translations", () => {
    const markup = renderToStaticMarkup(
     <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
      <ThemeProvider>
-      <Sidebar canManageContent />
+      <TooltipProvider>
+       <Sidebar canManageContent />
+      </TooltipProvider>
      </ThemeProvider>
     </NextIntlClientProvider>,
    );
@@ -83,7 +84,9 @@ describe("Sidebar translations", () => {
     const groupMarkup = renderToStaticMarkup(
      <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
       <ThemeProvider>
-       <Sidebar canManageContent />
+       <TooltipProvider>
+        <Sidebar canManageContent />
+       </TooltipProvider>
       </ThemeProvider>
      </NextIntlClientProvider>,
     );
@@ -110,7 +113,9 @@ describe("Sidebar translations", () => {
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <ThemeProvider>
-     <Sidebar canManageContent={false} />
+     <TooltipProvider>
+      <Sidebar canManageContent={false} />
+     </TooltipProvider>
     </ThemeProvider>
    </NextIntlClientProvider>,
   );
@@ -128,7 +133,9 @@ describe("Sidebar translations", () => {
    const groupMarkup = renderToStaticMarkup(
     <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
      <ThemeProvider>
-      <Sidebar canManageContent={false} />
+      <TooltipProvider>
+       <Sidebar canManageContent={false} />
+      </TooltipProvider>
      </ThemeProvider>
     </NextIntlClientProvider>,
    );
@@ -140,35 +147,6 @@ describe("Sidebar translations", () => {
     }
    }
   }
- });
-
- it("keeps a named home link and the expand toggle in the collapsed rail", async () => {
-  sidebarStore.actions.setCollapsed(true);
-  const messages = await loadAppMessages("vi");
-  const markup = renderToStaticMarkup(
-   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <ThemeProvider>
-     <Sidebar canManageContent={false} />
-    </ThemeProvider>
-   </NextIntlClientProvider>,
-  );
-
-  expect(markup).toContain(`href="/" aria-label="${messages.Shell.navigation.items.home}"`);
-  expect(markup).toContain('src="/zhuo-app.svg"');
-  expect(markup).not.toContain('src="/favicon.svg"');
-  expect(markup).not.toContain(">LK</div>");
-  expect(markup).toContain(
-   `aria-label="Mở ${messages.Shell.navigation.sidebarLabel.toLowerCase()}"`,
-  );
-  expect(markup).toMatch(/<button(?=[^>]*data-variant="ghost")(?=[^>]*aria-label="Mở )/);
-  expect(markup).toMatch(/<a(?=[^>]*data-variant="navigationRail")(?=[^>]*aria-current="page")/);
-  expect(markup).toContain(`aria-label="${messages.Shell.navigation.sections.hskReading}"`);
-  expect(markup).toContain(`aria-label="${messages.Shell.navigation.sections.learningMore}"`);
-  expect(markup).toContain(`aria-label="${messages.Shell.navigation.groups.personal}"`);
-  // Prevent layout-thrashing width transitions and header height jumps on collapse.
-  const asideTag = markup.match(/<aside[^>]*>/)?.[0] ?? "";
-  expect(asideTag).not.toContain("transition-all");
-  expect(markup).toContain("flex h-14 shrink-0 items-center border-b border-border-subtle");
  });
 
  it.each([
@@ -183,7 +161,9 @@ describe("Sidebar translations", () => {
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <ThemeProvider>
-     <Sidebar canManageContent={false} />
+     <TooltipProvider>
+      <Sidebar canManageContent={false} />
+     </TooltipProvider>
     </ThemeProvider>
    </NextIntlClientProvider>,
   );
@@ -279,7 +259,9 @@ describe("Sidebar translations", () => {
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <ThemeProvider>
-     <Sidebar canManageContent={false} />
+     <TooltipProvider>
+      <Sidebar canManageContent={false} />
+     </TooltipProvider>
     </ThemeProvider>
    </NextIntlClientProvider>,
   );
@@ -305,7 +287,9 @@ describe("Sidebar translations", () => {
   const sidebarMarkup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <ThemeProvider>
-     <Sidebar canManageContent={false} />
+     <TooltipProvider>
+      <Sidebar canManageContent={false} />
+     </TooltipProvider>
     </ThemeProvider>
    </NextIntlClientProvider>,
   );
@@ -366,7 +350,9 @@ describe("Sidebar translations", () => {
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <ThemeProvider>
-     <Sidebar canManageContent={false} />
+     <TooltipProvider>
+      <Sidebar canManageContent={false} />
+     </TooltipProvider>
     </ThemeProvider>
    </NextIntlClientProvider>,
   );
@@ -386,7 +372,9 @@ describe("Sidebar translations", () => {
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <ThemeProvider>
-     <Sidebar canManageContent={false} />
+     <TooltipProvider>
+      <Sidebar canManageContent={false} />
+     </TooltipProvider>
     </ThemeProvider>
    </NextIntlClientProvider>,
   );
@@ -403,7 +391,9 @@ describe("Sidebar translations", () => {
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <ThemeProvider>
-     <Sidebar canManageContent={false} />
+     <TooltipProvider>
+      <Sidebar canManageContent={false} />
+     </TooltipProvider>
     </ThemeProvider>
    </NextIntlClientProvider>,
   );
@@ -417,8 +407,8 @@ describe("Sidebar translations", () => {
   expect(activeLink).toContain("h-9");
   expect(activeLink).toContain("min-h-9");
   expect(activeLink).not.toContain("min-h-12");
-  expect(activeLink).toContain('data-variant="navigationRail"');
-  expect(activeLink).toContain("aria-[current=page]:bg-surface-muted");
+  expect(activeLink).toContain('data-variant="tactileNav"');
+  expect(activeLink).toContain("aria-[current=page]:bg-surface-raised");
   expect(activeLink).toContain("aria-[current=page]:not-data-[size=icon]:before:w-0.5");
   expect(activeLink).toContain("border-transparent");
   expect(activeLink).not.toContain("shadow-xs");
@@ -429,9 +419,8 @@ describe("Sidebar translations", () => {
  });
 });
 
-describe("Tactile sidebar", () => {
+describe("Sidebar rail", () => {
  afterEach(() => {
-  vi.restoreAllMocks();
   sidebarStore.actions.setCollapsed(false);
   currentPathname = "/skills";
  });
@@ -439,10 +428,6 @@ describe("Tactile sidebar", () => {
  it.each([false, true])("renders one navigation rail with collapsed = %s", async (collapsed) => {
   currentPathname = "/notes";
   sidebarStore.actions.setCollapsed(collapsed);
-  const readTheme = themeProvider.useTheme;
-  vi
-   .spyOn(themeProvider, "useTheme")
-   .mockImplementation(() => ({ ...readTheme(), uiStyle: "tactile" }));
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
@@ -469,14 +454,13 @@ describe("Tactile sidebar", () => {
    ? messages.Shell.navigation.expandContext
    : messages.Shell.navigation.collapseContext;
   expect(markup.split(`aria-label="${toggleLabel}"`)).toHaveLength(2);
-  expect(markup).not.toContain(`aria-label="Thu gọn ${messages.Shell.navigation.sidebarLabel}"`);
   expect(markup.split(`aria-label="${messages.Shell.header.openSearch}"`)).toHaveLength(2);
   expect(markup.indexOf("data-sidebar-toggle")).toBeLessThan(markup.indexOf("<nav"));
   expect(markup.indexOf(`aria-label="${messages.Shell.header.openSearch}"`)).toBeLessThan(
    markup.indexOf("<nav"),
   );
   expect(markup).toContain(`aria-label="${messages.Shell.navigation.items.settings}"`);
-  expect(markup).toContain('aria-haspopup="dialog"');
+  expect(markup).toContain('aria-haspopup="menu"');
   expect(markup.match(/href="\/notes"/g)).toHaveLength(1);
   expect(markup.includes('id="sidebar-section-learning-more"')).toBe(!collapsed);
   expect(markup.match(/data-sidebar-toggle=/g)).toHaveLength(1);
@@ -487,7 +471,7 @@ describe("Tactile sidebar", () => {
   const current = markup.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
   expect(current).toHaveLength(1);
   expect(current[0]).toContain('href="/notes"');
-  expect(current[0]).toContain(`data-variant="${collapsed ? "railDock" : "tactileNav"}"`);
+  expect(current[0]).toContain('data-variant="tactileNav"');
   if (collapsed) {
    expect(markup).toContain(messages.Shell.navigation.expandContext);
    expect(markup).toContain(`aria-label="${messages.Shell.navigation.sections.hskReading}"`);
@@ -543,7 +527,9 @@ describe("reading focus", () => {
    renderToStaticMarkup(
     <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
      <ThemeProvider>
-      <Sidebar canManageContent />
+      <TooltipProvider>
+       <Sidebar canManageContent />
+      </TooltipProvider>
       <MobileBottomNavigation />
      </ThemeProvider>
     </NextIntlClientProvider>,

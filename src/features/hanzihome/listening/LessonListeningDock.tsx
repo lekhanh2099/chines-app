@@ -247,7 +247,7 @@ export function LessonListeningDock({
      role="group"
      data-listening-mini=""
      aria-label={t("move")}
-     className="pointer-events-auto absolute flex touch-none select-none items-center gap-1 rounded-full border border-border-default bg-surface-raised p-1.5 shadow-theme-sm tactile:shadow-tactile-dock cursor-grab active:cursor-grabbing"
+     className="pointer-events-auto absolute flex touch-none select-none items-center gap-1 rounded-full border border-border-default bg-surface-raised p-1.5 shadow-tactile-dock cursor-grab active:cursor-grabbing"
      style={{
       left: `${position.x * 100}%`,
       top: `${position.y * 100}%`,
@@ -332,7 +332,7 @@ export function LessonListeningDock({
      {resize}
     </div>
    ) : (
-    <div className="pointer-events-auto @container grid w-full max-w-6xl min-w-0 items-center rounded-xl border border-border-default bg-surface-raised px-1 pb-1 shadow-theme-sm tactile:shadow-tactile-dock sm:px-3 sm:pb-2 xl:py-2">
+    <div className="pointer-events-auto @container grid w-full max-w-6xl min-w-0 items-center rounded-xl border border-border-default bg-surface-raised px-1 pb-1 shadow-tactile-dock sm:px-3 sm:pb-2 xl:py-2">
      <div
       className={cn(
        "flex min-w-0 flex-wrap items-center justify-between gap-x-1 sm:gap-x-3 xl:flex-nowrap",

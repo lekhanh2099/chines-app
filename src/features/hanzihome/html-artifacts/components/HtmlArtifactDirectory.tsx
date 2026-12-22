@@ -1,13 +1,18 @@
 "use client";
 
-import type { DragEvent, KeyboardEvent, MouseEvent } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type DragEvent, type ReactNode } from "react";
 import {
  ArrowLeft,
  ArrowRight,
+ ChevronDown,
+ ChevronUp,
  Copy,
+ Ellipsis,
  FileCode2,
+ Folder,
  FolderPlus,
+ Inbox,
+ Layers,
  Pencil,
  Plus,
  Search,
@@ -16,9 +21,25 @@ import {
 } from "lucide-react";
 import { z } from "zod";
 
+import {
+ SidePanelCount,
+ SidePanelFrame,
+ SidePanelGroup,
+ SidePanelMiniDivider,
+ SidePanelMiniItem,
+ SidePanelRow,
+ SidePanelSheet,
+} from "@/components/layout/workspace/side-panel";
 import { Button } from "@/components/ui/actions/button";
 import { Chip } from "@/components/ui/actions/chip";
 import { Input } from "@/components/ui/forms/input";
+import {
+ DropdownMenu,
+ DropdownMenuContent,
+ DropdownMenuItem,
+ DropdownMenuSeparator,
+ DropdownMenuTrigger,
+} from "@/components/ui/overlays/dropdown-menu";
 import { Typography } from "@/components/ui/display/typography";
 import { useCoarsePointer } from "@/hooks/useCoarsePointer";
 import { cn } from "@/lib/utils";
@@ -68,21 +89,26 @@ export function useHtmlArtifactsDesktopShell() {
  return isDesktopShell;
 }
 
-type FolderChipEntry = {
+type FolderEntry = {
  folder: HtmlArtifactFolder;
+ /** The folder's name after its parents' names. */
  label: string;
+ depth: number;
  siblingIds: string[];
 };
 
-/** Folders in tree order, each labelled with its parents, for a flat row of chips. */
-function flattenFolderTree(nodes: FolderTreeNode[], parentLabel = ""): FolderChipEntry[] {
+/** Folders in tree order: indented rows in the panel, chips with their full path in the sheet. */
+function flattenFolderTree(nodes: FolderTreeNode[], parentLabel = "", depth = 0): FolderEntry[] {
  const siblingIds = nodes
   .slice()
   .sort((a, b) => a.position - b.position || a.name.localeCompare(b.name))
   .map((node) => node.id);
  return nodes.flatMap((node) => {
   const label = parentLabel ? `${parentLabel} / ${node.name}` : node.name;
-  return [{ folder: node, label, siblingIds }, ...flattenFolderTree(node.children, label)];
+  return [
+   { folder: node, label, depth, siblingIds },
+   ...flattenFolderTree(node.children, label, depth + 1),
+  ];
  });
 }
 
@@ -90,32 +116,7 @@ function hasDraggedFiles(event: DragEvent<HTMLElement>) {
  return Array.from(event.dataTransfer.types).includes("Files");
 }
 
-export function DirectoryPane({
- activeFolderId,
- artifacts,
- folders,
- filteredArtifacts,
- dragItem,
- isLoading,
- error,
- searchQuery,
- selectedId,
- isFolderMutating,
- onCreateArtifact,
- onCreateFolder,
- onCopyArtifactLink,
- onDeleteArtifact,
- onDeleteActiveFolder,
- onDragEnd,
- onDragStart,
- onDropOnFolder,
- onEditArtifact,
- onImportFiles,
- onSearchChange,
- onSelectArtifact,
- onSelectFolder,
- onReorderFolder,
-}: {
+type DirectoryProps = {
  activeFolderId: FolderFilter;
  artifacts: HtmlArtifactSummary[];
  folders: HtmlArtifactFolder[];
@@ -130,7 +131,7 @@ export function DirectoryPane({
  onCreateFolder: () => void;
  onCopyArtifactLink: (artifactId: string) => void;
  onDeleteArtifact: (artifact: HtmlArtifactSummary) => void;
- onDeleteActiveFolder: () => void;
+ onDeleteFolder: (folderId: string) => void;
  onDragEnd: () => void;
  onDragStart: (item: DragItem) => void;
  onDropOnFolder: (folderId: Nullable<string>) => void;
@@ -141,21 +142,91 @@ export function DirectoryPane({
  onSelectArtifact: (id: string) => void;
  onSelectFolder: (folderId: FolderFilter) => void;
  onReorderFolder: (folderId: string, direction: MoveDirection) => void;
-}) {
- const folderChips = useMemo(() => flattenFolderTree(buildFolderTree(folders)), [folders]);
- const activeFolderChip = folderChips.find((chip) => chip.folder.id === activeFolderId) ?? null;
- const activeSiblingIndex = activeFolderChip
-  ? activeFolderChip.siblingIds.indexOf(activeFolderChip.folder.id)
-  : -1;
+};
+
+const PANEL_LABEL = "Tệp HTML";
+
+/** Desktop: folders and files as rows beside the preview, or icons at mini size. */
+export function DirectorySidePanel({
+ isMini,
+ onMiniChange,
+ ...props
+}: DirectoryProps & { isMini: boolean; onMiniChange: (mini: boolean) => void }) {
+ return (
+  <FileDropZone onImportFiles={props.onImportFiles}>
+   <SidePanelFrame
+    label={PANEL_LABEL}
+    count={props.artifacts.length}
+    isMini={isMini}
+    onMiniChange={onMiniChange}
+    atEnd
+    activeKey={props.selectedId ?? undefined}
+    // The resizable layout owns the width.
+    className="flex h-full w-full"
+    toolbar={<DirectorySearch {...props} />}
+    footer={<DirectoryActions {...props} />}
+    miniFooter={
+     <SidePanelMiniItem label="Tệp mới" tooltipSide="left" onClick={props.onCreateArtifact}>
+      <Plus />
+     </SidePanelMiniItem>
+    }
+    mini={<DirectoryMiniItems {...props} onExpand={() => onMiniChange(false)} />}
+   >
+    <FolderRows {...props} />
+    <SidePanelGroup label="Tệp">
+     <ArtifactRows {...props} />
+    </SidePanelGroup>
+    <div className="hidden pt-3 [@media(hover:hover)_and_(pointer:fine)]:block">
+     <Typography
+      as="p"
+      variant="caption"
+      tone="muted"
+      align="center"
+      className="rounded-lg border border-dashed border-border-default px-3 py-2.5"
+     >
+      Kéo thả file .html vào đây để nhập (được nhiều file một lúc)
+     </Typography>
+    </div>
+   </SidePanelFrame>
+  </FileDropZone>
+ );
+}
+
+/** Narrow screens: the files first, with the folders as one row of chips above them. */
+export function DirectorySheet({
+ open,
+ onOpenChange,
+ ...props
+}: DirectoryProps & { open: boolean; onOpenChange: (open: boolean) => void }) {
+ return (
+  <SidePanelSheet
+   open={open}
+   onOpenChange={onOpenChange}
+   label={PANEL_LABEL}
+   count={props.artifacts.length}
+   activeKey={props.selectedId ?? undefined}
+   toolbar={
+    <>
+     <DirectorySearch {...props} />
+     <FolderChips {...props} />
+    </>
+   }
+   footer={<DirectoryActions {...props} />}
+  >
+   <ArtifactRows {...props} />
+  </SidePanelSheet>
+ );
+}
+
+function FileDropZone({
+ onImportFiles,
+ children,
+}: Pick<DirectoryProps, "onImportFiles"> & { children: ReactNode }) {
  const [isFileDragOver, setIsFileDragOver] = useState(false);
 
  return (
-  <aside
-   aria-label="Tệp HTML"
-   className={cn(
-    "relative flex h-full min-h-0 flex-col overflow-hidden bg-bg-card",
-    isFileDragOver && "bg-accent-subtle",
-   )}
+  <div
+   className={cn("h-full min-h-0", isFileDragOver ? "bg-accent-subtle" : "bg-bg-primary")}
    onDragOver={(event) => {
     if (!hasDraggedFiles(event)) return;
     event.preventDefault();
@@ -175,66 +246,162 @@ export function DirectoryPane({
     onImportFiles(Array.from(event.dataTransfer.files));
    }}
   >
-   <div className="flex shrink-0 items-center gap-2 px-3 pb-2 pt-3">
-    <div className="flex min-w-0 flex-1 items-baseline gap-1.5">
-     <Typography as="h2" variant="cardTitle" weight="black">
-      Tệp
-     </Typography>
-     <Typography as="span" variant="caption" tone="muted">
-      {artifacts.length}
-     </Typography>
-    </div>
-    <Button type="button" variant="outline" size="toolbar" onClick={() => onImportFiles([])}>
-     <Upload data-icon="inline-start" />
-     Nhập file
-    </Button>
-    <Button type="button" size="toolbar" onClick={onCreateArtifact}>
-     <Plus data-icon="inline-start" />
-     Mới
-    </Button>
-   </div>
-   <div className="shrink-0 px-3 pb-2">
-    <div className="relative">
-     <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-muted" />
-     <Input
-      value={searchQuery}
-      onChange={(event) => onSearchChange(event.target.value)}
-      aria-label="Tìm tệp HTML"
-      placeholder="Tìm tệp"
-      adornment="start"
-     />
-    </div>
-   </div>
-   <div className="grid shrink-0 gap-2 border-b border-border-default px-3 pb-3">
-    <div
-     role="group"
-     aria-label="Thư mục"
-     className="flex gap-1.5 max-xl:overflow-x-auto max-xl:pb-1 xl:flex-wrap scrollbar-soft"
+   {children}
+  </div>
+ );
+}
+
+function DirectorySearch({
+ searchQuery,
+ onSearchChange,
+}: Pick<DirectoryProps, "searchQuery" | "onSearchChange">) {
+ return (
+  <div className="relative">
+   <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-muted" />
+   <Input
+    type="search"
+    value={searchQuery}
+    onChange={(event) => onSearchChange(event.target.value)}
+    aria-label="Tìm tệp HTML"
+    placeholder="Tìm tệp"
+    density="compact"
+    adornment="start"
+    autoComplete="off"
+   />
+  </div>
+ );
+}
+
+function DirectoryActions({
+ onCreateArtifact,
+ onImportFiles,
+}: Pick<DirectoryProps, "onCreateArtifact" | "onImportFiles">) {
+ return (
+  <>
+   <Button type="button" size="touch" className="flex-1" onClick={onCreateArtifact}>
+    <Plus data-icon="inline-start" />
+    Mới
+   </Button>
+   <Button
+    type="button"
+    variant="outline"
+    size="touch"
+    className="flex-1"
+    onClick={() => onImportFiles([])}
+   >
+    <Upload data-icon="inline-start" />
+    Nhập
+   </Button>
+  </>
+ );
+}
+
+function useFolderEntries(folders: HtmlArtifactFolder[]) {
+ return useMemo(() => flattenFolderTree(buildFolderTree(folders)), [folders]);
+}
+
+/** Dragging a file or folder onto a folder row or chip. */
+function useFolderDrop({
+ acceptsFolderDrop,
+ dragItem,
+ folderId,
+ onDrop,
+}: {
+ acceptsFolderDrop: boolean;
+ dragItem: Nullable<DragItem>;
+ folderId?: string;
+ onDrop: () => void;
+}) {
+ const [isDragOver, setIsDragOver] = useState(false);
+ const canDrop =
+  dragItem?.type === "artifact" ||
+  (dragItem?.type === "folder" && acceptsFolderDrop && dragItem.id !== folderId);
+
+ return {
+  isDragOver,
+  dropProps: {
+   onDragOver: (event: DragEvent<HTMLElement>) => {
+    if (!canDrop) return;
+    event.preventDefault();
+    setIsDragOver(true);
+   },
+   onDragLeave: () => setIsDragOver(false),
+   onDrop: (event: DragEvent<HTMLElement>) => {
+    setIsDragOver(false);
+    if (!canDrop) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onDrop();
+   },
+  },
+ };
+}
+
+function FolderRows({
+ activeFolderId,
+ artifacts,
+ folders,
+ dragItem,
+ isFolderMutating,
+ onCreateFolder,
+ onDeleteFolder,
+ onDragEnd,
+ onDragStart,
+ onDropOnFolder,
+ onSelectFolder,
+ onReorderFolder,
+}: DirectoryProps) {
+ const entries = useFolderEntries(folders);
+
+ return (
+  <SidePanelGroup
+   label="Thư mục"
+   action={
+    <Button
+     type="button"
+     variant="ghost"
+     size="icon-toolbar"
+     aria-label="Tạo thư mục"
+     title="Tạo thư mục"
+     disabled={isFolderMutating}
+     onClick={onCreateFolder}
     >
-     <FolderChip
-      active={activeFolderId === "all"}
-      count={getFolderCount(artifacts, "all")}
-      label="Tất cả"
-      dragItem={dragItem}
-      onClick={() => onSelectFolder("all")}
-      onDrop={() => onDropOnFolder(null)}
-     />
-     <FolderChip
-      active={activeFolderId === "unfiled"}
-      acceptsFolderDrop={false}
-      count={getFolderCount(artifacts, "unfiled")}
-      label="Chưa phân loại"
-      dragItem={dragItem}
-      onClick={() => onSelectFolder("unfiled")}
-      onDrop={() => onDropOnFolder(null)}
-     />
-     {folderChips.map(({ folder, label }) => (
-      <FolderChip
-       key={folder.id}
+     <FolderPlus />
+    </Button>
+   }
+  >
+   <FolderRow
+    icon={<Layers />}
+    active={activeFolderId === "all"}
+    count={getFolderCount(artifacts, "all")}
+    label="Tất cả"
+    dragItem={dragItem}
+    onClick={() => onSelectFolder("all")}
+    onDrop={() => onDropOnFolder(null)}
+   />
+   <FolderRow
+    icon={<Inbox />}
+    active={activeFolderId === "unfiled"}
+    acceptsFolderDrop={false}
+    count={getFolderCount(artifacts, "unfiled")}
+    label="Chưa phân loại"
+    dragItem={dragItem}
+    onClick={() => onSelectFolder("unfiled")}
+    onDrop={() => onDropOnFolder(null)}
+   />
+   {entries.map(({ folder, depth, siblingIds }) => {
+    const siblingIndex = siblingIds.indexOf(folder.id);
+    return (
+     <div
+      key={folder.id}
+      className="flex min-w-0 items-center gap-0.5"
+      style={{ paddingInlineStart: `${depth * 0.875}rem` }}
+     >
+      <FolderRow
+       icon={<span className={cn("size-2 rounded-full", folderDotClasses[folder.color])} />}
        active={activeFolderId === folder.id}
-       color={folder.color}
        count={getFolderCount(artifacts, folder.id)}
-       label={label}
+       label={folder.name}
        dragItem={dragItem}
        folderId={folder.id}
        onDragEnd={onDragEnd}
@@ -242,99 +409,275 @@ export function DirectoryPane({
        onClick={() => onSelectFolder(folder.id)}
        onDrop={() => onDropOnFolder(folder.id)}
       />
-     ))}
-     <Chip
-      variant="outline"
-      size="sm"
-      className="shrink-0"
-      disabled={isFolderMutating}
-      onClick={onCreateFolder}
-     >
-      <FolderPlus aria-hidden="true" />
-      Thư mục
-     </Chip>
-    </div>
-    {activeFolderChip ? (
-     <div className="flex min-w-0 items-center gap-1">
-      <Typography variant="caption" tone="muted" clamp="one" className="min-w-0 flex-1">
-       {`Thư mục: ${activeFolderChip.label}`}
-      </Typography>
-      <Button
-       type="button"
-       variant="ghost"
-       size="icon-toolbar"
-       aria-label={`Đưa ${activeFolderChip.label} lên trước`}
-       disabled={isFolderMutating || activeSiblingIndex <= 0}
-       onClick={() => onReorderFolder(activeFolderChip.folder.id, "up")}
-      >
-       <ArrowLeft />
-      </Button>
-      <Button
-       type="button"
-       variant="ghost"
-       size="icon-toolbar"
-       aria-label={`Đưa ${activeFolderChip.label} ra sau`}
-       disabled={isFolderMutating || activeSiblingIndex >= activeFolderChip.siblingIds.length - 1}
-       onClick={() => onReorderFolder(activeFolderChip.folder.id, "down")}
-      >
-       <ArrowRight />
-      </Button>
-      <Button
-       type="button"
-       variant="ghost"
-       size="icon-toolbar"
-       aria-label={`Xoá thư mục ${activeFolderChip.label}`}
-       disabled={isFolderMutating}
-       onClick={onDeleteActiveFolder}
-      >
-       <Trash2 />
-      </Button>
+      <RowMenu label={`Tùy chọn thư mục ${folder.name}`}>
+       <DropdownMenuItem
+        disabled={isFolderMutating || siblingIndex <= 0}
+        onSelect={() => onReorderFolder(folder.id, "up")}
+       >
+        <ChevronUp /> Đưa lên
+       </DropdownMenuItem>
+       <DropdownMenuItem
+        disabled={isFolderMutating || siblingIndex >= siblingIds.length - 1}
+        onSelect={() => onReorderFolder(folder.id, "down")}
+       >
+        <ChevronDown /> Đưa xuống
+       </DropdownMenuItem>
+       <DropdownMenuSeparator />
+       <DropdownMenuItem
+        tone="destructive"
+        disabled={isFolderMutating}
+        onSelect={() => onDeleteFolder(folder.id)}
+       >
+        <Trash2 /> Xóa thư mục
+       </DropdownMenuItem>
+      </RowMenu>
      </div>
-    ) : null}
-   </div>
-   <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2 scrollbar-soft">
-    {isLoading && <AppLoading variant="section" label="Đang tải danh sách tệp HTML" />}
-    {Boolean(error) && (
-     <Typography role="alert" variant="label" tone="danger" className="px-2">
-      Không tải được tệp HTML.
-     </Typography>
-    )}
-    {!isLoading && !error && filteredArtifacts.length === 0 && (
-     <Typography variant="label" tone="muted" className="px-2 py-3">
-      {searchQuery.trim() ? "Không có tệp nào khớp." : "Thư mục này chưa có tệp."}
-     </Typography>
-    )}
-    {filteredArtifacts.length > 0 && (
-     <ul className="grid gap-1">
-      {filteredArtifacts.map((artifact) => (
-       <li key={artifact.id}>
-        <ArtifactListButton
-         artifact={artifact}
-         active={artifact.id === selectedId}
-         onCopyLink={() => onCopyArtifactLink(artifact.id)}
-         onDelete={() => onDeleteArtifact(artifact)}
-         onDragEnd={onDragEnd}
-         onDragStart={onDragStart}
-         onEdit={() => onEditArtifact(artifact.id)}
-         onClick={() => onSelectArtifact(artifact.id)}
-        />
-       </li>
-      ))}
-     </ul>
-    )}
-   </div>
-   <div className="hidden shrink-0 p-2 [@media(hover:hover)_and_(pointer:fine)]:block">
-    <Typography
-     as="p"
-     variant="caption"
-     tone="muted"
-     align="center"
-     className="rounded-lg border border-dashed border-border-strong px-3 py-2.5"
+    );
+   })}
+  </SidePanelGroup>
+ );
+}
+
+function FolderRow({
+ acceptsFolderDrop = true,
+ active,
+ count,
+ dragItem,
+ folderId,
+ icon,
+ label,
+ onClick,
+ onDragEnd,
+ onDragStart,
+ onDrop,
+}: {
+ acceptsFolderDrop?: boolean;
+ active: boolean;
+ count: number;
+ dragItem: Nullable<DragItem>;
+ folderId?: string;
+ icon: ReactNode;
+ label: string;
+ onClick: () => void;
+ onDragEnd?: () => void;
+ onDragStart?: (item: DragItem) => void;
+ onDrop: () => void;
+}) {
+ const isCoarsePointer = useCoarsePointer();
+ const { isDragOver, dropProps } = useFolderDrop({ acceptsFolderDrop, dragItem, folderId, onDrop });
+
+ return (
+  <SidePanelRow
+   leading={icon}
+   trailing={<SidePanelCount>{count}</SidePanelCount>}
+   active={active}
+   aria-pressed={active}
+   title={label}
+   className={cn("flex-1", isDragOver && "bg-accent-subtle")}
+   draggable={Boolean(folderId) && !isCoarsePointer}
+   onDragStart={() => {
+    if (folderId) onDragStart?.({ type: "folder", id: folderId });
+   }}
+   onDragEnd={onDragEnd}
+   {...dropProps}
+   onClick={onClick}
+  >
+   {label}
+  </SidePanelRow>
+ );
+}
+
+function RowMenu({ label, children }: { label: string; children: ReactNode }) {
+ return (
+  <DropdownMenu>
+   <DropdownMenuTrigger asChild>
+    <Button
+     type="button"
+     variant="ghost"
+     size="icon-toolbar"
+     className="shrink-0 in-data-[slot=side-panel-sheet]:size-11"
+     aria-label={label}
     >
-     Kéo thả file .html vào đây để nhập (được nhiều file một lúc)
-    </Typography>
+     <Ellipsis />
+    </Button>
+   </DropdownMenuTrigger>
+   <DropdownMenuContent align="end">{children}</DropdownMenuContent>
+  </DropdownMenu>
+ );
+}
+
+function DirectoryMiniItems({
+ activeFolderId,
+ filteredArtifacts,
+ folders,
+ selectedId,
+ onExpand,
+ onSelectArtifact,
+ onSelectFolder,
+}: DirectoryProps & { onExpand: () => void }) {
+ const entries = useFolderEntries(folders);
+
+ return (
+  <>
+   <SidePanelMiniItem label="Tìm tệp" tooltipSide="left" onClick={onExpand}>
+    <Search />
+   </SidePanelMiniItem>
+   <SidePanelMiniDivider />
+   <SidePanelMiniItem
+    label="Tất cả"
+    tooltipSide="left"
+    active={activeFolderId === "all"}
+    aria-pressed={activeFolderId === "all"}
+    onClick={() => onSelectFolder("all")}
+   >
+    <Layers />
+   </SidePanelMiniItem>
+   <SidePanelMiniItem
+    label="Chưa phân loại"
+    tooltipSide="left"
+    active={activeFolderId === "unfiled"}
+    aria-pressed={activeFolderId === "unfiled"}
+    onClick={() => onSelectFolder("unfiled")}
+   >
+    <Inbox />
+   </SidePanelMiniItem>
+   {entries.map(({ folder, label }) => (
+    <SidePanelMiniItem
+     key={folder.id}
+     label={label}
+     tooltipSide="left"
+     active={activeFolderId === folder.id}
+     aria-pressed={activeFolderId === folder.id}
+     onClick={() => onSelectFolder(folder.id)}
+    >
+     <Folder />
+    </SidePanelMiniItem>
+   ))}
+   {filteredArtifacts.length > 0 ? <SidePanelMiniDivider /> : null}
+   {filteredArtifacts.map((artifact) => (
+    <SidePanelMiniItem
+     key={artifact.id}
+     label={artifact.title}
+     tooltipSide="left"
+     active={artifact.id === selectedId}
+     aria-current={artifact.id === selectedId ? "true" : undefined}
+     onClick={() => onSelectArtifact(artifact.id)}
+    >
+     <FileCode2 />
+    </SidePanelMiniItem>
+   ))}
+  </>
+ );
+}
+
+function FolderChips({
+ activeFolderId,
+ artifacts,
+ folders,
+ dragItem,
+ isFolderMutating,
+ onCreateFolder,
+ onDeleteFolder,
+ onDragEnd,
+ onDragStart,
+ onDropOnFolder,
+ onSelectFolder,
+ onReorderFolder,
+}: DirectoryProps) {
+ const folderChips = useFolderEntries(folders);
+ const activeFolderChip = folderChips.find((chip) => chip.folder.id === activeFolderId) ?? null;
+ const activeSiblingIndex = activeFolderChip
+  ? activeFolderChip.siblingIds.indexOf(activeFolderChip.folder.id)
+  : -1;
+
+ return (
+  <div className="grid min-w-0 gap-1">
+   <div
+    role="group"
+    aria-label="Thư mục"
+    className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar"
+   >
+    <FolderChip
+     active={activeFolderId === "all"}
+     count={getFolderCount(artifacts, "all")}
+     label="Tất cả"
+     dragItem={dragItem}
+     onClick={() => onSelectFolder("all")}
+     onDrop={() => onDropOnFolder(null)}
+    />
+    <FolderChip
+     active={activeFolderId === "unfiled"}
+     acceptsFolderDrop={false}
+     count={getFolderCount(artifacts, "unfiled")}
+     label="Chưa phân loại"
+     dragItem={dragItem}
+     onClick={() => onSelectFolder("unfiled")}
+     onDrop={() => onDropOnFolder(null)}
+    />
+    {folderChips.map(({ folder, label }) => (
+     <FolderChip
+      key={folder.id}
+      active={activeFolderId === folder.id}
+      color={folder.color}
+      count={getFolderCount(artifacts, folder.id)}
+      label={label}
+      dragItem={dragItem}
+      folderId={folder.id}
+      onDragEnd={onDragEnd}
+      onDragStart={onDragStart}
+      onClick={() => onSelectFolder(folder.id)}
+      onDrop={() => onDropOnFolder(folder.id)}
+     />
+    ))}
+    <Chip
+     variant="outline"
+     size="sm"
+     className="shrink-0"
+     disabled={isFolderMutating}
+     onClick={onCreateFolder}
+    >
+     <FolderPlus aria-hidden="true" />
+     Thư mục
+    </Chip>
    </div>
-  </aside>
+   {activeFolderChip ? (
+    <div className="flex min-w-0 items-center gap-1">
+     <Typography variant="caption" tone="muted" clamp="one" className="min-w-0 flex-1">
+      {`Thư mục: ${activeFolderChip.label}`}
+     </Typography>
+     <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      aria-label={`Đưa ${activeFolderChip.label} lên trước`}
+      disabled={isFolderMutating || activeSiblingIndex <= 0}
+      onClick={() => onReorderFolder(activeFolderChip.folder.id, "up")}
+     >
+      <ArrowLeft />
+     </Button>
+     <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      aria-label={`Đưa ${activeFolderChip.label} ra sau`}
+      disabled={isFolderMutating || activeSiblingIndex >= activeFolderChip.siblingIds.length - 1}
+      onClick={() => onReorderFolder(activeFolderChip.folder.id, "down")}
+     >
+      <ArrowRight />
+     </Button>
+     <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      aria-label={`Xoá thư mục ${activeFolderChip.label}`}
+      disabled={isFolderMutating}
+      onClick={() => onDeleteFolder(activeFolderChip.folder.id)}
+     >
+      <Trash2 />
+     </Button>
+    </div>
+   ) : null}
+  </div>
  );
 }
 
@@ -364,10 +707,7 @@ function FolderChip({
  onDrop: () => void;
 }) {
  const isCoarsePointer = useCoarsePointer();
- const [isDragOver, setIsDragOver] = useState(false);
- const canDrop =
-  dragItem?.type === "artifact" ||
-  (dragItem?.type === "folder" && acceptsFolderDrop && dragItem.id !== folderId);
+ const { isDragOver, dropProps } = useFolderDrop({ acceptsFolderDrop, dragItem, folderId, onDrop });
  return (
   <Chip
    variant={isDragOver ? "info" : active ? "accent" : "outline"}
@@ -379,19 +719,7 @@ function FolderChip({
     if (folderId) onDragStart?.({ type: "folder", id: folderId });
    }}
    onDragEnd={onDragEnd}
-   onDragOver={(event) => {
-    if (!canDrop) return;
-    event.preventDefault();
-    setIsDragOver(true);
-   }}
-   onDragLeave={() => setIsDragOver(false)}
-   onDrop={(event) => {
-    setIsDragOver(false);
-    if (!canDrop) return;
-    event.preventDefault();
-    event.stopPropagation();
-    onDrop();
-   }}
+   {...dropProps}
    onClick={onClick}
   >
    {color ? (
@@ -403,92 +731,77 @@ function FolderChip({
  );
 }
 
-function ArtifactListButton({
- artifact,
- active,
- onCopyLink,
- onDelete,
+function ArtifactRows({
+ error,
+ filteredArtifacts,
+ isLoading,
+ searchQuery,
+ selectedId,
+ onCopyArtifactLink,
+ onDeleteArtifact,
  onDragEnd,
  onDragStart,
- onEdit,
- onClick,
-}: {
- artifact: HtmlArtifactSummary;
- active: boolean;
- onCopyLink: () => void;
- onDelete: () => void;
- onDragEnd: () => void;
- onDragStart: (item: DragItem) => void;
- onEdit: () => void;
- onClick: () => void;
-}) {
+ onEditArtifact,
+ onSelectArtifact,
+}: DirectoryProps) {
  const isCoarsePointer = useCoarsePointer();
- const stopAction = (action: () => void) => (event: MouseEvent<HTMLButtonElement>) => {
-  event.stopPropagation();
-  action();
- };
- return (
-  <div
-   role="button"
-   tabIndex={0}
-   aria-current={active ? "true" : undefined}
-   draggable={!isCoarsePointer}
-   onDragStart={() => onDragStart({ type: "artifact", id: artifact.id })}
-   onDragEnd={onDragEnd}
-   onClick={onClick}
-   onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.target !== event.currentTarget) return;
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    onClick();
-   }}
-   className={cn(
-    "group relative flex min-h-12 min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border py-2 pl-2.5 pr-1 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-    active
-     ? "app-active-item"
-     : "border-transparent text-text-primary hover:border-border-default hover:bg-bg-subtle",
-   )}
-  >
-   <FileCode2
-    aria-hidden="true"
-    className={cn("size-4 shrink-0", active ? "text-accent-text" : "text-text-muted")}
-   />
-   <span className="grid min-w-0 flex-1 gap-0.5">
-    <Typography as="span" variant="label" weight="bold" clamp="one">
-     {artifact.title}
-    </Typography>
-    <Typography as="span" variant="caption" tone="muted" clamp="one">
-     {`${artifactTypeLabels[artifact.artifactType]} · ${formatDate(artifact.updatedAt)}`}
-    </Typography>
-   </span>
-   <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:hidden">
-    <ArtifactCardAction icon={Pencil} label="Chỉnh thông tin" onClick={stopAction(onEdit)} />
-    <ArtifactCardAction icon={Copy} label="Copy link" onClick={stopAction(onCopyLink)} />
-    <ArtifactCardAction icon={Trash2} label="Xóa tệp" onClick={stopAction(onDelete)} />
-   </div>
-  </div>
- );
-}
 
-function ArtifactCardAction({
- icon: Icon,
- label,
- onClick,
-}: {
- icon: typeof Pencil;
- label: string;
- onClick: (event: MouseEvent<HTMLButtonElement>) => void;
-}) {
+ if (isLoading) return <AppLoading variant="section" label="Đang tải danh sách tệp HTML" />;
+ if (error) {
+  return (
+   <Typography role="alert" variant="bodySmall" tone="danger" className="px-2.5 py-2">
+    Không tải được tệp HTML.
+   </Typography>
+  );
+ }
+ if (filteredArtifacts.length === 0) {
+  return (
+   <Typography variant="bodySmall" tone="muted" className="px-2.5 py-2">
+    {searchQuery.trim() ? "Không có tệp nào khớp." : "Thư mục này chưa có tệp."}
+   </Typography>
+  );
+ }
+
  return (
-  <Button
-   type="button"
-   aria-label={label}
-   title={label}
-   variant="ghost"
-   size="icon-toolbar"
-   onClick={onClick}
-  >
-   <Icon />
-  </Button>
+  <ul className="grid min-w-0 gap-0.5">
+   {filteredArtifacts.map((artifact) => {
+    const active = artifact.id === selectedId;
+    const details = `${artifactTypeLabels[artifact.artifactType]} · ${formatDate(artifact.updatedAt)}`;
+    return (
+     <li key={artifact.id} className="flex min-w-0 items-center gap-0.5">
+      <SidePanelRow
+       leading={<FileCode2 />}
+       active={active}
+       aria-current={active ? "true" : undefined}
+       title={`${artifact.title}\n${details}`}
+       className="flex-1"
+       draggable={!isCoarsePointer}
+       onDragStart={() => onDragStart({ type: "artifact", id: artifact.id })}
+       onDragEnd={onDragEnd}
+       onClick={() => onSelectArtifact(artifact.id)}
+      >
+       <span className="block truncate">{artifact.title}</span>
+       <span className="hidden in-data-[slot=side-panel-sheet]:block">
+        <Typography as="span" variant="caption" tone="muted" clamp="one">
+         {details}
+        </Typography>
+       </span>
+      </SidePanelRow>
+      <RowMenu label={`Tùy chọn tệp ${artifact.title}`}>
+       <DropdownMenuItem onSelect={() => onEditArtifact(artifact.id)}>
+        <Pencil /> Chỉnh thông tin
+       </DropdownMenuItem>
+       <DropdownMenuItem onSelect={() => onCopyArtifactLink(artifact.id)}>
+        <Copy /> Copy link
+       </DropdownMenuItem>
+       <DropdownMenuSeparator />
+       <DropdownMenuItem tone="destructive" onSelect={() => onDeleteArtifact(artifact)}>
+        <Trash2 /> Xóa tệp
+       </DropdownMenuItem>
+      </RowMenu>
+     </li>
+    );
+   })}
+  </ul>
  );
 }

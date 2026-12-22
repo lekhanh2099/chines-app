@@ -74,7 +74,7 @@ export function SegmentedControl<T extends string>({
     "no-scrollbar flex w-full max-w-full min-w-0 items-center gap-1",
     wraps ? "flex-wrap overflow-visible" : "overflow-x-auto overflow-y-hidden overscroll-x-contain",
     !unframed &&
-     "rounded-lg border border-border-subtle bg-surface-muted/80 p-0.5 tactile:border-transparent tactile:shadow-tactile-inset",
+     "rounded-lg border border-transparent bg-surface-muted/80 p-0.5 shadow-tactile-inset",
     className,
    )}
   >

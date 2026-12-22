@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { FolderPlus, PictureInPicture2 } from "lucide-react";
@@ -40,11 +40,14 @@ export type { HubSourceMode } from "./vocab-hub-model";
 type UnifiedVocabStudyHubProps = {
  readonly defaultSource?: HubSourceMode;
  readonly defaultOpenInline?: boolean;
+ /** Page-level action shown beside "Làm tiếp" in the inline layout. */
+ readonly headerAction?: ReactNode;
 };
 
 export function UnifiedVocabStudyHub({
  defaultSource = "bookmarked-lessons",
  defaultOpenInline = false,
+ headerAction,
 }: UnifiedVocabStudyHubProps) {
  const tHub = useTranslations("BusinessChinese.vocabHub.workspace");
  const weaknessMap = useVocabWeaknessMap();
@@ -174,6 +177,7 @@ export function UnifiedVocabStudyHub({
   isBookmarkedBundlePending &&
   selectedBookmarkedLessons.length > 0;
  const inlineStatus = sourceMode === "lessons" ? anyLesson.status : "";
+ const isDeckShown = !inlineStatus && (hasActiveVocab || !isLoadingInlineDeck);
 
  const vaultManager =
   sourceMode === "custom-vault" && (isVaultDrawerOpen || customVocabItems.length === 0) ? (
@@ -192,7 +196,7 @@ export function UnifiedVocabStudyHub({
   >
    {defaultOpenInline ? (
     <>
-     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]">
+     <div className="grid min-w-0 gap-3 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-5">
       <UnifiedVocabStudyHubLessonPicker
        deck={deck}
        selectionTitle={
@@ -206,11 +210,14 @@ export function UnifiedVocabStudyHub({
        onLaunchPip={handleLaunchPip}
       />
 
-      <div className="grid min-w-0 gap-3">
+      <div className="grid min-w-0 content-start gap-3">
        {vaultManager ? (
         <Card variant="section" padding="md">
          {vaultManager}
         </Card>
+       ) : null}
+       {headerAction && !isDeckShown ? (
+        <div className="flex justify-end">{headerAction}</div>
        ) : null}
        {inlineStatus ? (
         <Card variant="subtle" padding="md">
@@ -226,17 +233,20 @@ export function UnifiedVocabStudyHub({
          headingId="unified-vocab-hub-heading"
          summary={selectionSummary}
          action={
-          <Button
-           type="button"
-           size="toolbar"
-           variant={isPipActive ? "active" : "outline"}
-           disabled={!canLaunchPip}
-           title={tHub("continueTitle")}
-           onClick={handleLaunchPip}
-          >
-           <PictureInPicture2 />
-           <span>{isPipActive ? tHub("learningInPip") : tHub("continue")}</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+           <Button
+            type="button"
+            size="toolbar"
+            variant={isPipActive ? "active" : "outline"}
+            disabled={!canLaunchPip}
+            title={tHub("continueTitle")}
+            onClick={handleLaunchPip}
+           >
+            <PictureInPicture2 />
+            <span>{isPipActive ? tHub("learningInPip") : tHub("continue")}</span>
+           </Button>
+           {headerAction}
+          </div>
          }
          isExternalOpen={isPipActive}
          activeBundle={activeBundle}

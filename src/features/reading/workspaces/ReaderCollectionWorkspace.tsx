@@ -2,13 +2,12 @@
 import { resolveReadingDocumentHref } from "../navigation/reading-route-registry";
 
 import { useMemo } from "react";
-import { BookOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
 import { Badge } from "@/components/ui/display/badge";
 import { Card } from "@/components/ui/layout/card";
-import { IconTile } from "@/components/ui/display/icon-tile";
+import { PageHeader } from "@/components/ui/layout/page-header";
 import { Typography } from "@/components/ui/display/typography";
 import { ReaderCatalogCard } from "@/features/reading/components/ReaderCatalogCard";
 import { usePathname } from "@/i18n/navigation";
@@ -96,21 +95,7 @@ export function ReaderCollectionWorkspace({
  return (
   <div className="grid min-w-0 gap-4">
    {showDocumentCatalog ? (
-    <div className="flex min-w-0 items-start gap-3">
-     <IconTile tone="info" size="md">
-      <BookOpen aria-hidden="true" />
-     </IconTile>
-     <div className="grid min-w-0 gap-1">
-      <Typography as="h1" variant="pageTitle" weight="black">
-       {resolvedTitle}
-      </Typography>
-      {resolvedDescription ? (
-       <Typography as="p" variant="body" tone="muted">
-        {resolvedDescription}
-       </Typography>
-      ) : null}
-     </div>
-    </div>
+    <PageHeader hideTitle title={resolvedTitle} description={resolvedDescription} />
    ) : null}
 
    {showDocumentCatalog ? (

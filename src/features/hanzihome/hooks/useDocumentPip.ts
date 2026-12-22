@@ -130,7 +130,7 @@ export function useDocumentPip(): UseDocumentPipReturn {
 
   const source = document.documentElement;
   const target = pipWindow.document.documentElement;
-  const attributes = ["class", "data-theme", "data-palette", "data-ui-style"];
+  const attributes = ["class", "data-theme", "data-palette"];
   const syncTheme = () => {
    for (const attribute of attributes) {
     const value = source.getAttribute(attribute);

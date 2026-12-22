@@ -57,7 +57,6 @@ export function BusinessChineseWorkspaceViews({
  onSelectSection,
  revealedSectionIds,
  onRevealSection,
- showDesktopSectionNavigation,
  showGrammarNavigation,
  focusMode,
  isInteractivePracticeOpen,
@@ -85,7 +84,6 @@ export function BusinessChineseWorkspaceViews({
  onSelectSection: (sectionId: string) => void;
  revealedSectionIds: ReadonlySet<string>;
  onRevealSection: (sectionId: string) => void;
- showDesktopSectionNavigation: boolean;
  showGrammarNavigation: boolean;
  focusMode: boolean;
  isInteractivePracticeOpen: boolean;
@@ -173,7 +171,6 @@ export function BusinessChineseWorkspaceViews({
      onSelectSection={onSelectSection}
      revealedSectionIds={revealedSectionIds}
      onRevealSection={onRevealSection}
-     showDesktopSectionNavigation={showDesktopSectionNavigation}
      showGrammarNavigation={showGrammarNavigation}
      translations={pairedTranslations}
      canonicalVocabularyTableIds={canonicalVocabularyTableIds}

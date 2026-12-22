@@ -243,6 +243,7 @@ export function UnifiedVocabStudyHubInlineFlow({
            ]}
            onChange={setView}
            density="toolbar"
+           iconOnlyOnMobile
            aria-label={tHub("viewAria")}
            className="w-auto"
           />

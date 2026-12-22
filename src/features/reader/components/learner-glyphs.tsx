@@ -264,7 +264,7 @@ function renderWordPeek(model: LearnerGlyphModel, peek: LearnerWordPeek, childre
      data-reader-word-peek=""
      data-no-inspector=""
      className={cn(
-      "absolute bottom-full left-1/2 z-20 grid w-max gap-1 rounded-lg bg-surface-raised py-2.5 pr-3 pl-5 text-start font-sans tracking-normal text-foreground select-text shadow-theme-sm before:pointer-events-none before:absolute before:inset-y-2.5 before:left-2 before:w-0.5 before:rounded-full before:bg-border-strong tactile:shadow-tactile-pill",
+      "absolute bottom-full left-1/2 z-20 grid w-max gap-1 rounded-lg bg-surface-raised py-2.5 pr-3 pl-5 text-start font-sans tracking-normal text-foreground select-text shadow-tactile-pill before:pointer-events-none before:absolute before:inset-y-2.5 before:left-2 before:w-0.5 before:rounded-full before:bg-border-strong",
       term ? "max-w-[min(18rem,calc(100vw_-_1rem))]" : "max-w-44",
      )}
      onPointerEnter={() => model.pinyinPeek?.hold(peek.key)}

@@ -32,9 +32,8 @@ export function useHtmlArtifactsDeleteDialog({
  const deleteMutation = useDeleteHtmlArtifactMutation();
  const deleteFolderMutation = useDeleteHtmlArtifactFolderMutation();
 
- const requestDeleteActiveFolder = () => {
-  if (activeFolderId === "all" || activeFolderId === "unfiled") return;
-  const folder = folders.find((item) => item.id === activeFolderId);
+ const requestDeleteFolder = (folderId: string) => {
+  const folder = folders.find((item) => item.id === folderId);
   if (folder) setDeleteDialog({ kind: "folder", folder });
  };
  const requestDeleteSelectedArtifact = () => {
@@ -48,7 +47,7 @@ export function useHtmlArtifactsDeleteDialog({
   try {
    if (deleteDialog.kind === "folder") {
     await deleteFolderMutation.mutateAsync(deleteDialog.folder.id);
-    onActiveFolderChange("all");
+    if (activeFolderId === deleteDialog.folder.id) onActiveFolderChange("all");
     setDeleteDialog(null);
     toast.success("Đã xóa thư mục");
     return;
@@ -74,7 +73,7 @@ export function useHtmlArtifactsDeleteDialog({
   deleteDialog,
   deleteFolderMutation,
   deleteMutation,
-  requestDeleteActiveFolder,
+  requestDeleteFolder,
   requestDeleteArtifactSummary,
   requestDeleteSelectedArtifact,
   setDeleteDialog,

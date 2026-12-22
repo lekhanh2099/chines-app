@@ -1,11 +1,10 @@
 "use client";
 import { resolveReadingDocumentHref } from "@/features/reading/navigation/reading-route-registry";
 import { useMemo } from "react";
-import { BookOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Card } from "@/components/ui/layout/card";
-import { IconTile } from "@/components/ui/display/icon-tile";
+import { PageHeader } from "@/components/ui/layout/page-header";
 import { Typography } from "@/components/ui/display/typography";
 import { usePathname } from "@/i18n/navigation";
 import { JsonObjectSchema } from "@/types/json";
@@ -116,19 +115,7 @@ export function HskWorkspace({
   <div className="grid min-w-0 gap-4">
    {showDocumentCatalog ? (
     <>
-     <div className="flex min-w-0 items-start gap-3">
-      <IconTile tone="info" size="md">
-       <BookOpen aria-hidden="true" />
-      </IconTile>
-      <div className="grid min-w-0 gap-1">
-       <Typography as="h1" variant="pageTitle" weight="black">
-        {t("kinds.hsk.title")}
-       </Typography>
-       <Typography as="p" variant="body" tone="muted">
-        {t("kinds.hsk.description")}
-       </Typography>
-      </div>
-     </div>
+     <PageHeader hideTitle title={t("kinds.hsk.title")} description={t("kinds.hsk.description")} />
      <div className="grid min-w-0 gap-3">
       <Typography variant="caption" tone="muted">
        {t("readingCount", { count: documents.length })}

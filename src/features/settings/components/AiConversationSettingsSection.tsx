@@ -6,9 +6,9 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { SettingsRow, SettingsRowGroup } from "@/components/patterns/settings-row";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
-import { Label } from "@/components/ui/forms/label";
 import {
  Select,
  SelectContent,
@@ -141,7 +141,7 @@ export function AiConversationSettingsSection() {
       </Typography>
      </div>
 
-     <div className="grid gap-4 md:grid-cols-2">
+     <SettingsRowGroup>
       <PreferenceSelect
        id="ai-default-mode"
        label={t("conversation.defaultMode")}
@@ -223,7 +223,7 @@ export function AiConversationSettingsSection() {
         savePreferences({ defaultReplyMode: aiConversationReplyModeSchema.parse(value) })
        }
       />
-     </div>
+     </SettingsRowGroup>
     </section>
 
     <Separator />
@@ -238,47 +238,31 @@ export function AiConversationSettingsSection() {
       </Typography>
      </div>
 
-     <div className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-2.5">
-      <div className="grid min-w-0 gap-1">
-       <Label htmlFor="ai-account-memory" variant="label" tone="default" weight="bold">
-        {t("memory.enabledLabel")}
-       </Label>
-       <Typography
-        as="p"
-        id="ai-account-memory-description"
-        variant="bodySmall"
-        tone="muted"
-        leading="standard"
-       >
-        {t("memory.enabledDescription")}
-       </Typography>
-      </div>
-      <Switch
-       id="ai-account-memory"
-       checked={preferences.memoryEnabled}
-       onCheckedChange={(checked) => savePreferences({ memoryEnabled: checked })}
-       disabled={isSavingPreferences}
-       aria-describedby="ai-account-memory-description"
-       tone="accent"
-      />
-     </div>
-
-     <Separator />
-
-     <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="grid min-w-0 gap-1">
-       <Typography weight="semibold">
-        {t("memory.relationshipWith", { name: characterName })}
-       </Typography>
-       <Typography as="p" variant="bodySmall" tone="muted">
-        {t("memory.relationshipDescription", { relationship: relationshipLabel })}
-       </Typography>
-      </div>
-      <Button variant="outline" onClick={() => setMemoryManagerOpen(true)}>
-       <Brain data-icon="inline-start" />
-       {t("memory.manage")}
-      </Button>
-     </div>
+     <SettingsRowGroup>
+      <SettingsRow
+       label={t("memory.enabledLabel")}
+       description={t("memory.enabledDescription")}
+       controlId="ai-account-memory"
+      >
+       <Switch
+        id="ai-account-memory"
+        checked={preferences.memoryEnabled}
+        onCheckedChange={(checked) => savePreferences({ memoryEnabled: checked })}
+        disabled={isSavingPreferences}
+        aria-describedby="ai-account-memory-description"
+        tone="accent"
+       />
+      </SettingsRow>
+      <SettingsRow
+       label={t("memory.relationshipWith", { name: characterName })}
+       description={t("memory.relationshipDescription", { relationship: relationshipLabel })}
+      >
+       <Button variant="outline" size="toolbar" onClick={() => setMemoryManagerOpen(true)}>
+        <Brain data-icon="inline-start" />
+        {t("memory.manage")}
+       </Button>
+      </SettingsRow>
+     </SettingsRowGroup>
     </section>
    </section>
 
@@ -322,22 +306,13 @@ function PreferenceSelect({
  disabled: boolean;
  onValueChange: (value: string) => void;
 }) {
- const descriptionId = `${id}-description`;
  return (
-  <div className="grid min-w-0 gap-2">
-   <div className="grid gap-1">
-    <Label htmlFor={id} variant="label" tone="default" weight="semibold">
-     {label}
-    </Label>
-    <Typography as="p" id={descriptionId} variant="caption" tone="muted">
-     {description}
-    </Typography>
-   </div>
+  <SettingsRow label={label} description={description} controlId={id}>
    <Select value={value} onValueChange={onValueChange} disabled={disabled}>
-    <SelectTrigger id={id} width="full" aria-describedby={descriptionId}>
+    <SelectTrigger id={id} className="w-52 max-w-full" aria-describedby={`${id}-description`}>
      <SelectValue />
     </SelectTrigger>
-    <SelectContent align="start">
+    <SelectContent align="end">
      {options.map((option) => (
       <SelectItem key={option.value} value={option.value}>
        {option.label}
@@ -345,6 +320,6 @@ function PreferenceSelect({
      ))}
     </SelectContent>
    </Select>
-  </div>
+  </SettingsRow>
  );
 }

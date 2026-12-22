@@ -29,8 +29,8 @@ const textareaVariants = cva(
     comfortable: "min-h-32 px-4 py-3 leading-7",
    },
    surface: {
-    default: "border-input bg-bg-input tactile:not-aria-invalid:border-transparent",
-    field: "border-input bg-bg-input tactile:not-aria-invalid:border-transparent",
+    default: "border-transparent bg-bg-input",
+    field: "border-transparent bg-bg-input",
     transparent: "border-transparent bg-transparent",
    },
    resize: {

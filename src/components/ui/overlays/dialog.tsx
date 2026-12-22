@@ -14,7 +14,7 @@ const DialogClose = DialogPrimitive.Close;
 const DialogPortal = DialogPrimitive.Portal;
 
 const dialogContentVariants = cva(
- "fixed left-1/2 z-101 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100%-2rem)] -translate-x-1/2 flex-col gap-0 rounded-xl p-0 shadow-theme-lg outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 tactile:border-transparent tactile:bg-surface-raised tactile:shadow-tactile-shell",
+ "fixed left-1/2 z-101 flex max-h-[calc(100dvh-1.5rem)] w-[calc(100%-2rem)] -translate-x-1/2 flex-col gap-0 rounded-xl p-0 shadow-tactile-shell outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
  {
   variants: {
    size: {
@@ -31,6 +31,9 @@ const dialogContentVariants = cva(
     /** Rises from the bottom edge across the full width, for picking from a list on phones. */
     bottomSheet:
      "bottom-0 h-[min(85dvh,40rem)] w-full max-w-none rounded-b-none pb-[env(safe-area-inset-bottom)] data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100",
+    /** The same sheet, only as tall as its content, for short lists. */
+    bottomSheetFit:
+     "bottom-0 max-h-[85dvh] w-full max-w-none rounded-b-none pb-[env(safe-area-inset-bottom)] data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100",
    },
    scrollMode: {
     body: "overflow-hidden",
@@ -38,8 +41,8 @@ const dialogContentVariants = cva(
     none: "overflow-visible",
    },
    surface: {
-    default: "border border-border-default bg-bg-card",
-    glass: "border border-border-default bg-bg-card",
+    default: "border border-transparent bg-surface-raised",
+    glass: "border border-transparent bg-surface-raised",
    },
   },
   defaultVariants: {
@@ -120,7 +123,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   <div
    data-slot="dialog-header"
    className={cn(
-    "grid shrink-0 gap-1 border-b border-border-default bg-bg-subtle px-4 py-3 pr-12 tactile:border-border-subtle tactile:bg-surface-muted/50",
+    "grid shrink-0 gap-1 border-b border-border-subtle bg-surface-muted/50 px-4 py-3 pr-12",
     className,
    )}
    {...props}
@@ -143,7 +146,7 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   <div
    data-slot="dialog-footer"
    className={cn(
-    "flex shrink-0 flex-col-reverse gap-2 border-t border-border-default px-4 py-3 sm:flex-row sm:justify-end tactile:border-border-subtle",
+    "flex shrink-0 flex-col-reverse gap-2 border-t border-border-subtle px-4 py-3 sm:flex-row sm:justify-end",
     className,
    )}
    {...props}

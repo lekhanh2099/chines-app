@@ -80,7 +80,7 @@ vi.mock("@/features/hanzihome/hooks/useLearningState", () => {
 });
 
 import { HanziHomeReadingQuickSettingsMenu } from "../../HanziHomeReadingSettingsSection";
-import { LessonReadingSettings } from "./LessonReadingSettings";
+import { fontOptions, LessonReadingSettings, visibilityOptions } from "./LessonReadingSettings";
 import { getHanziFontFamily, getHanziTypographyStyle } from "./hanzi-typography";
 import { DEFAULT_LESSON_DISPLAY_MODE } from "./types";
 
@@ -107,19 +107,15 @@ describe("LessonReadingSettings", () => {
    <LessonReadingSettings displayMode={DEFAULT_LESSON_DISPLAY_MODE} onChange={vi.fn()} />,
   );
 
-  expect(html).not.toContain("Hệ thống");
-  expect(html).toContain("Noto Serif SC");
-  expect(html).not.toContain("Noto Sans SC");
-  expect(html).toContain("Pinyin");
-  expect(html).toContain("Khải thư · 楷体");
-  expect(html).toContain("Phỏng Tống · 仿宋");
-  expect(html).toContain("Ma Shan Zheng");
-  expect(html).toContain("ZCOOL XiaoWei");
-  expect(html).not.toContain(">Kai</span>");
-  expect(html).not.toContain(">Mộng Thần</span>");
-  expect(html).toMatch(
-   /<button[^>]*aria-pressed="true"[^>]*>[\s\S]*?<span[^>]*>Khải thư · 楷体<\/span>/,
-  );
+  expect(fontOptions.map((option) => option.label)).toEqual([
+   "Noto Serif SC",
+   "Pinyin",
+   "Khải thư · 楷体",
+   "Phỏng Tống · 仿宋",
+   "Ma Shan Zheng",
+   "ZCOOL XiaoWei",
+  ]);
+  expect(html).toMatch(/<button[^>]*id="reading-font"[^>]*>[\s\S]*?Khải thư · 楷体/);
  });
 
  it("keeps Khải thư as the default with a deterministic shipped fallback before generic serif", () => {
@@ -149,10 +145,12 @@ describe("LessonReadingSettings", () => {
    <LessonReadingSettings displayMode={DEFAULT_LESSON_DISPLAY_MODE} onChange={vi.fn()} />,
   );
 
-  expect(markup).toContain("ZCOOL XiaoWei");
-  expect(markup).toContain("Cực lớn");
-  expect(markup).toContain("Bấm để mở");
-  expect(markup).toContain("Đáp án");
+  for (const id of ["reading-font", "reading-size", "reading-reveal"]) {
+   expect(markup).toContain(`for="${id}"`);
+   expect(markup).toMatch(new RegExp(`<button[^>]*id="${id}"`));
+  }
+  for (const option of visibilityOptions) expect(markup).toContain(option.label);
+  expect(markup).toContain("Tự nhận diện pinyin");
   expect(markup).toContain("Xem trước");
   expect(markup).toContain("开始自己安排时间以后");
  });

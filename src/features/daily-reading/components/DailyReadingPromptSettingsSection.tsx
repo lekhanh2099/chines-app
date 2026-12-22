@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { SettingsRow, SettingsRowGroup } from "@/components/patterns/settings-row";
 import { Button } from "@/components/ui/actions/button";
 import { Chip } from "@/components/ui/actions/chip";
 import { Input } from "@/components/ui/forms/input";
@@ -75,52 +76,54 @@ export function DailyReadingPromptSettingsSection({
     </Typography>
    </header>
 
-   <div className="grid gap-4 sm:grid-cols-2">
-    <div className="grid gap-2">
-     <Label htmlFor="daily-reading-level" variant="label" weight="semibold">
-      {t("settings.capture.levelLabel")}
-     </Label>
+   <SettingsRowGroup>
+    <SettingsRow
+     label={t("settings.capture.levelLabel")}
+     description={t("settings.capture.levelDescription")}
+     controlId="daily-reading-level"
+    >
      <Select
       value={settings.targetLevel}
       onValueChange={(value) =>
        saveSettings({ targetLevel: dailyReadingSettingsSchema.shape.targetLevel.parse(value) })
       }
      >
-      <SelectTrigger id="daily-reading-level" width="full">
+      <SelectTrigger
+       id="daily-reading-level"
+       className="w-52 max-w-full"
+       aria-describedby="daily-reading-level-description"
+      >
        <SelectValue />
       </SelectTrigger>
-      <SelectContent align="start">
+      <SelectContent align="end">
        <SelectItem value="HSK4">HSK 4</SelectItem>
        <SelectItem value="HSK5">HSK 5</SelectItem>
        <SelectItem value="HSK6">HSK 6</SelectItem>
       </SelectContent>
      </Select>
-     <Typography as="p" variant="caption" tone="muted">
-      {t("settings.capture.levelDescription")}
-     </Typography>
-    </div>
-
-    <div className="grid gap-2">
-     <Label htmlFor="daily-reading-vocabularyCount" variant="label" weight="semibold">
-      {t("settings.ai.vocabularyCount")}
-     </Label>
-     <Input
-      id="daily-reading-vocabularyCount"
-      type="number"
-      min={1}
-      max={24}
-      value={settings.vocabularyCount}
-      onChange={(event) => {
-       const value = event.currentTarget.valueAsNumber;
-       if (!Number.isInteger(value) || value < 1 || value > 24) return;
-       saveSettings({ vocabularyCount: value });
-      }}
-     />
-     <Typography as="p" variant="caption" tone="muted">
-      {t("settings.prompt.vocabularyCountHint")}
-     </Typography>
-    </div>
-   </div>
+    </SettingsRow>
+    <SettingsRow
+     label={t("settings.ai.vocabularyCount")}
+     description={t("settings.prompt.vocabularyCountHint")}
+     controlId="daily-reading-vocabularyCount"
+    >
+     <div className="w-52 max-w-full">
+      <Input
+       id="daily-reading-vocabularyCount"
+       type="number"
+       min={1}
+       max={24}
+       value={settings.vocabularyCount}
+       aria-describedby="daily-reading-vocabularyCount-description"
+       onChange={(event) => {
+        const value = event.currentTarget.valueAsNumber;
+        if (!Number.isInteger(value) || value < 1 || value > 24) return;
+        saveSettings({ vocabularyCount: value });
+       }}
+      />
+     </div>
+    </SettingsRow>
+   </SettingsRowGroup>
 
    <div className="grid gap-2">
     <Label htmlFor="daily-reading-agent-prompt" variant="label" weight="semibold">

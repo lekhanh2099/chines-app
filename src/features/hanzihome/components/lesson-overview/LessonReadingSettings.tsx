@@ -1,12 +1,17 @@
 "use client";
 
-import { type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
 
-import { Button } from "@/components/ui/actions/button";
+import { SettingsRow, SettingsRowGroup } from "@/components/patterns/settings-row";
 import { Card } from "@/components/ui/layout/card";
-import { SegmentedControl } from "@/components/ui/forms/segmented-control";
+import {
+ Select,
+ SelectContent,
+ SelectItem,
+ SelectTrigger,
+ SelectValue,
+} from "@/components/ui/forms/select";
 import { Separator } from "@/components/ui/layout/separator";
 import { Switch } from "@/components/ui/forms/switch";
 import { Typography } from "@/components/ui/display/typography";
@@ -93,81 +98,93 @@ export function LessonReadingSettings({
  const t = useTranslations("Reader.study.chrome.tools");
 
  return (
-  <div
-   className={cn(
-    "grid min-w-0 gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] md:items-start",
-    className,
-   )}
-  >
-   <div className="grid min-w-0 gap-4">
-    <SettingsGroup label="Kiểu chữ">
-     <div className="grid grid-cols-2 gap-1.5">
-      {fontOptions.map((option) => {
-       const active = displayMode.hanziFont === option.value;
-       return (
-        <Button
-         key={option.value}
-         variant={active ? "segmentedActive" : "ghost"}
-         align="start"
-         wrap="normal"
-         size="touch"
-         aria-pressed={active}
-         onClick={() => onChange({ hanziFont: option.value })}
-        >
-         <HanziFontPreview as="span" font={option.value} leading="none">
-          文
-         </HanziFontPreview>
-         <StudyInstructionText as="span" variant="bodySmall">
-          {option.label}
-         </StudyInstructionText>
-        </Button>
-       );
-      })}
-     </div>
-    </SettingsGroup>
+  <div className={cn("@container min-w-0", className)}>
+   <div className="grid min-w-0 gap-6 @3xl:grid-cols-[minmax(0,1.2fr)_minmax(16rem,0.8fr)] @3xl:items-start">
+    <div className="grid min-w-0 gap-6">
+     <SettingsRowGroup title="Kiểu chữ">
+      <SettingsRow label={t("font")} controlId="reading-font">
+       <Select
+        value={displayMode.hanziFont}
+        onValueChange={(value) => {
+         const option = fontOptions.find((item) => item.value === value);
+         if (option) onChange({ hanziFont: option.value });
+        }}
+       >
+        <SelectTrigger id="reading-font" className="w-52 max-w-full">
+         <SelectValue>
+          <HanziFontPreview as="span" font={displayMode.hanziFont} leading="none">
+           文
+          </HanziFontPreview>
+          {fontOptions.find((option) => option.value === displayMode.hanziFont)?.label}
+         </SelectValue>
+        </SelectTrigger>
+        <SelectContent align="end">
+         {fontOptions.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+           <HanziFontPreview as="span" font={option.value} leading="none">
+            文
+           </HanziFontPreview>
+           {option.label}
+          </SelectItem>
+         ))}
+        </SelectContent>
+       </Select>
+      </SettingsRow>
+      <SettingsRow label={t("size")} controlId="reading-size">
+       <Select
+        value={displayMode.hanziSize}
+        onValueChange={(value) => {
+         const option = sizeOptions.find((item) => item.value === value);
+         if (option) onChange({ hanziSize: option.value });
+        }}
+       >
+        <SelectTrigger id="reading-size" className="w-52 max-w-full">
+         <SelectValue>
+          {sizeOptions.find((option) => option.value === displayMode.hanziSize)?.label}
+         </SelectValue>
+        </SelectTrigger>
+        <SelectContent align="end">
+         {sizeOptions.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+           {option.label}
+          </SelectItem>
+         ))}
+        </SelectContent>
+       </Select>
+      </SettingsRow>
+     </SettingsRowGroup>
 
-    <Separator />
-
-    <SettingsGroup label="Cỡ chữ">
-     <SegmentedControl<HanziReaderSize>
-      value={displayMode.hanziSize}
-      items={sizeOptions.map((option) => ({
-       key: option.value,
-       label: option.label,
-      }))}
-      onChange={(hanziSize) => onChange({ hanziSize })}
-      density="touch"
-      layout="wrap"
-      aria-label="Cỡ chữ Hán"
-     />
-    </SettingsGroup>
-
-    <Separator />
-
-    <SettingsGroup label={t("revealMode")}>
-     <SegmentedControl<LessonDisplayMode["revealMode"]>
-      value={displayMode.revealMode}
-      items={revealOptions.map((option) => ({
-       key: option.value,
-       label: option.label,
-      }))}
-      onChange={(revealMode) => onChange({ revealMode })}
-      density="touch"
-      layout="wrap"
-      aria-label={t("revealMode")}
-     />
-     {displayMode.revealMode === "tap" ? (
-      <StudyInstructionText variant="caption" tone="muted" weight="medium" leading="relaxed">
-       Bấm trực tiếp vào câu để chuyển lần lượt Hán tự → Pinyin → nghĩa. Xem trước bên cạnh cũng
-       hoạt động như nội dung thật.
-      </StudyInstructionText>
-     ) : null}
-    </SettingsGroup>
-
-    <Separator />
-
-    <SettingsGroup label="Hiển thị">
-     <div className="divide-y divide-border-subtle">
+     <SettingsRowGroup title={t("display")}>
+      <SettingsRow
+       label={t("revealMode")}
+       description={
+        displayMode.revealMode === "tap"
+         ? "Bấm trực tiếp vào câu để chuyển lần lượt Hán tự → Pinyin → nghĩa. Khung xem trước cũng hoạt động như nội dung thật."
+         : undefined
+       }
+       controlId="reading-reveal"
+      >
+       <Select
+        value={displayMode.revealMode}
+        onValueChange={(value) => {
+         const option = revealOptions.find((item) => item.value === value);
+         if (option) onChange({ revealMode: option.value });
+        }}
+       >
+        <SelectTrigger id="reading-reveal" className="w-52 max-w-full">
+         <SelectValue>
+          {revealOptions.find((option) => option.value === displayMode.revealMode)?.label}
+         </SelectValue>
+        </SelectTrigger>
+        <SelectContent align="end">
+         {revealOptions.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+           {option.label}
+          </SelectItem>
+         ))}
+        </SelectContent>
+       </Select>
+      </SettingsRow>
       {visibilityOptions.map((option) => {
        const active = displayMode[option.key];
        const disabled =
@@ -175,54 +192,39 @@ export function LessonReadingSettings({
         (option.key === "showPinyin" || option.key === "showMeaning");
 
        return (
-        <div
+        <SettingsRow
          key={option.key}
-         className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-2.5"
+         label={option.label}
+         description={disabled ? "Được điều khiển bằng chế độ Bấm để mở." : option.description}
         >
-         <div className="grid min-w-0 gap-0.5">
-          <Typography as="p" variant="label" tone="default" weight="bold">
-           {option.label}
-          </Typography>
-          <Typography as="p" variant="bodySmall" tone="muted">
-           {disabled ? "Được điều khiển bằng chế độ Bấm để mở." : option.description}
-          </Typography>
-         </div>
          <Switch
           checked={active}
           disabled={disabled}
           onCheckedChange={(checked) => onChange({ [option.key]: checked })}
           aria-label={`${active ? "Ẩn" : "Hiện"} ${option.label}`}
          />
-        </div>
+        </SettingsRow>
        );
       })}
-      <div className="flex min-h-11 min-w-0 items-center justify-between gap-4 py-2.5">
-       <div className="grid min-w-0 gap-0.5">
-        <Typography as="p" variant="label" tone="default" weight="bold">
-         {t("autoPinyin")}
-        </Typography>
-        <Typography as="p" variant="bodySmall" tone="muted">
-         {t("autoPinyinDescription")}
-        </Typography>
-       </div>
+      <SettingsRow label={t("autoPinyin")} description={t("autoPinyinDescription")}>
        <Switch
         checked={displayMode.autoDetectPinyin}
         onCheckedChange={(checked) => onChange({ autoDetectPinyin: checked })}
         aria-label={t("autoPinyin")}
        />
-      </div>
-     </div>
-    </SettingsGroup>
-   </div>
+      </SettingsRow>
+     </SettingsRowGroup>
+    </div>
 
-   <ReadingSettingsPreview displayMode={displayMode} />
+    <ReadingSettingsPreview displayMode={displayMode} />
+   </div>
   </div>
  );
 }
 
 function ReadingSettingsPreview({ displayMode }: { displayMode: LessonDisplayMode }) {
  return (
-  <Card variant="default" padding="md" className="grid min-w-0 gap-4 md:sticky md:top-4">
+  <Card variant="default" padding="md" className="grid min-w-0 gap-4 @3xl:sticky @3xl:top-4">
    <div className="flex items-start justify-between gap-3">
     <div className="grid gap-1">
      <Typography as="h3" variant="sectionTitle" tone="default" weight="bold">
@@ -287,16 +289,5 @@ function ReadingSettingsPreview({ displayMode }: { displayMode: LessonDisplayMod
     )}
    </div>
   </Card>
- );
-}
-
-function SettingsGroup({ label, children }: { label: string; children: ReactNode }) {
- return (
-  <section className="grid gap-3">
-   <Typography as="h3" variant="label" weight="semibold">
-    {label}
-   </Typography>
-   {children}
-  </section>
  );
 }

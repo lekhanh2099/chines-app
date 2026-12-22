@@ -103,7 +103,7 @@ export const navigationItems = {
  settings: {
   messageKey: "navigation.items.settings",
   icon: Settings,
-  href: "/settings?section=app",
+  href: "/settings",
   aliases: ["/tts", "/data-quality", "/api-docs"],
  },
 } satisfies {

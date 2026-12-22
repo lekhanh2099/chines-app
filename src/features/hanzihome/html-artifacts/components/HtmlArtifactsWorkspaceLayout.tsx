@@ -1,25 +1,23 @@
 "use client";
 
-import type { ComponentProps, ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import {
  ResizableHandle,
  ResizablePanel,
  ResizablePanelGroup,
+ type usePanelRef,
 } from "@/components/ui/layout/resizable";
 import { ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/actions/button";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/overlays/dialog";
 import type { MobilePane } from "./HtmlArtifactInspectorPane";
 
 const desktopLayout = {
  "html-artifacts-preview": 72,
  "html-artifacts-inspector": 28,
 };
-const htmlArtifactsInspectorCollapsedSize = "3.25rem";
-
-type InspectorPanelProps = ComponentProps<typeof ResizablePanel>;
+const htmlArtifactsInspectorCollapsedSize = "3.5rem";
 
 /**
  * Narrow screens: the open file fills the screen, the file list rises as a sheet from
@@ -28,18 +26,14 @@ type InspectorPanelProps = ComponentProps<typeof ResizablePanel>;
 export function HtmlArtifactsMobileShell({
  activePane,
  editPane,
- filesPane,
- isFilesOpen,
+ filesSheet,
  previewPane,
- onFilesOpenChange,
  onPaneChange,
 }: {
  activePane: MobilePane;
  editPane: ReactNode;
- filesPane: ReactNode;
- isFilesOpen: boolean;
+ filesSheet: ReactNode;
  previewPane: ReactNode;
- onFilesOpenChange: (open: boolean) => void;
  onPaneChange: (pane: MobilePane) => void;
 }) {
  return (
@@ -57,15 +51,7 @@ export function HtmlArtifactsMobileShell({
    ) : (
     <div className="min-h-0 flex-1 overflow-hidden">{previewPane}</div>
    )}
-   <Dialog open={isFilesOpen} onOpenChange={onFilesOpenChange}>
-    <DialogContent placement="bottomSheet" showCloseButton={false} aria-describedby={undefined}>
-     <DialogTitle className="sr-only">Danh sách tệp HTML</DialogTitle>
-     <div className="flex shrink-0 justify-center pt-2" aria-hidden="true">
-      <div className="h-1 w-10 rounded-full bg-border-strong" />
-     </div>
-     <div className="min-h-0 flex-1 overflow-hidden rounded-t-xl">{filesPane}</div>
-    </DialogContent>
-   </Dialog>
+   {filesSheet}
   </div>
  );
 }
@@ -73,14 +59,24 @@ export function HtmlArtifactsMobileShell({
 export function HtmlArtifactsDesktopShell({
  inspectorPane,
  inspectorPanelRef,
+ isInspectorMinimized,
  previewPane,
  onInspectorResize,
 }: {
  inspectorPane: ReactNode;
- inspectorPanelRef: InspectorPanelProps["panelRef"];
+ inspectorPanelRef: ReturnType<typeof usePanelRef>;
+ isInspectorMinimized: boolean;
  previewPane: ReactNode;
- onInspectorResize: InspectorPanelProps["onResize"];
+ onInspectorResize: () => void;
 }) {
+ // The remembered size is the owner; dragging the handle reports back through `onResize`.
+ useEffect(() => {
+  const panel = inspectorPanelRef.current;
+  if (!panel || panel.isCollapsed() === isInspectorMinimized) return;
+  if (isInspectorMinimized) panel.collapse();
+  else panel.expand();
+ }, [inspectorPanelRef, isInspectorMinimized]);
+
  return (
   <ResizablePanelGroup
    id="html-artifacts-panels"
@@ -106,7 +102,10 @@ export function HtmlArtifactsDesktopShell({
     collapsible
     collapsedSize={htmlArtifactsInspectorCollapsedSize}
     panelRef={inspectorPanelRef}
-    onResize={onInspectorResize}
+    onResize={(_size, _id, previousSize) => {
+     // The first report is the default size, not a choice.
+     if (previousSize) onInspectorResize();
+    }}
     className="min-h-0 min-w-0 overflow-hidden"
    >
     {inspectorPane}
