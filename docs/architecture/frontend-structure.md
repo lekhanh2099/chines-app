@@ -265,9 +265,14 @@ Owns CI/release checks, audits and import tooling.
 - The `[locale]` and `(app)` layouts read no cookies, headers or session, so pages
   without request data are prerendered. A page that needs the session reads it
   itself; the shell gets the user from the browser session (`QueryProvider`).
+- No `loading.tsx` and no Suspense boundary stands above the content of a page. React
+  sends long content behind such a boundary as a hidden part of the HTML, and a slow phone
+  shows the loading text for seconds although it already has the page.
+  `RouteLoadingBoundary` keeps the page that the browser loads in the visible HTML and
+  shows the loading text only when the learner opens another page.
 - A provider above the pages must not change its context urgently while a page
-  hydrates: the pages sit behind a Suspense boundary, and React then hydrates
-  everything behind it in one blocking task. Apply the first browser-only value in
+  hydrates: React hydrates the shell first and the page in small steps after it, but then
+  hydrates the page in one blocking task. Apply the first browser-only value in
   a transition (`src/hooks/useClientValue.ts`).
 - An agent that runs on every page does not read stored lists, such as saved articles or
   scripts, while the page starts: that takes a slow phone a noticeable moment. If its work
@@ -297,9 +302,15 @@ Owns CI/release checks, audits and import tooling.
   and with `next start` it gives the address of the lesson. React keeps the attributes that the
   server drew, so markup that depends on the path compares `textbookPath(pathname)`.
 - What a prerendered page shows for the query is read with `src/hooks/useAddressQuery.ts`.
-  `useSearchParams` would leave everything up to the nearest Suspense boundary out of the page.
+  `useSearchParams` would leave everything up to the nearest Suspense boundary out of the
+  page, and without such a boundary the build fails.
 - `<Link>` fetches a prerendered page completely as soon as it is visible. Turn that off with
   `prefetch={false}` for lists of lessons.
+- A text opens at the passage that the learner left. The app learns the position of the
+  signed-in learner seconds after a slow phone shows the text, so the device also keeps the
+  passage of the text that was read last (`src/features/reader/runtime/reading-place.ts`).
+  Scripts in the HTML of a text go there first; the app takes over at the same place. The
+  sign-in page forgets it.
 
 ### Content the browser keeps
 

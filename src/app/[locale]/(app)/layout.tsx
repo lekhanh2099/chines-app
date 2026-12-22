@@ -1,3 +1,4 @@
+import { RouteLoadingBoundary } from "@/components/layout/loading/RouteLoadingBoundary";
 import { AppScrollViewport } from "@/components/layout/scroll/AppScrollViewport";
 import { Header } from "@/components/layout/header/Header";
 import { MobileBottomNavigation } from "@/components/layout/navigation/Sidebar";
@@ -45,10 +46,12 @@ export default function AppLayout({
     <Suspense fallback={null}>
      <HanziHomeGlobalSearchBridge />
     </Suspense>
-    <AppScrollViewport className="page-shell nova-page scrollbar-soft">
-     {children}
-    </AppScrollViewport>
+    {/* Ahead of the page in the HTML, because the browser draws a long page while still reading it.
+        On screen, for the keyboard and for screen readers it stands behind the page. */}
     <MobileBottomNavigation />
+    <AppScrollViewport className="page-shell nova-page scrollbar-soft">
+     <RouteLoadingBoundary>{children}</RouteLoadingBoundary>
+    </AppScrollViewport>
    </AppShellFrame>
   </UnsavedDraftNavigationGuard>
  );

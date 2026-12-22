@@ -31,7 +31,7 @@ vi.mock("@/lib/content-version", () => ({ contentVersion: "deployment-1" }));
 
 import { readStudyMetrics } from "@/lib/storage/storage-persistence";
 import { StudyResumeAgent } from "./StudyResumeAgent";
-import { STUDY_START_SCRIPT } from "./study-start";
+import { readingPlaceKey, STUDY_START_SCRIPT } from "./study-start";
 
 const origin = "https://hanzihome.example";
 
@@ -168,6 +168,15 @@ describe("returning to the study page when the installed app starts", () => {
   await app.open("/login", "");
   app.close();
   expect(await app.open("/", "another learner")).toBe("");
+ });
+
+ it("keeps the passage being read until the learner signs out", async () => {
+  const app = openApp();
+  app.localStorage.setItem(readingPlaceKey, "passage");
+  await app.open(lesson);
+  expect(app.localStorage.getItem(readingPlaceKey)).toBe("passage");
+  await app.open("/login", "");
+  expect(app.localStorage.getItem(readingPlaceKey)).toBeNull();
  });
 
  it("leaves the home page alone in a browser tab", async () => {

@@ -131,8 +131,8 @@ The following remain candidates, not approved primitives:
 
 DropdownMenu is already the action-menu primitive. Do not create an alias-only
 wrapper. Custom skeletons are explicitly prohibited: use `AppLoading` (`page`,
-`section`, or `inline`) everywhere and rely on `src/app/[locale]/(app)/loading.tsx`
-(`AppRouteLoading`) for route transitions.
+`section`, or `inline`) everywhere and rely on `RouteLoadingBoundary`
+(`src/components/layout/loading/RouteLoadingBoundary.tsx`) for route transitions.
 
 ## Migration priorities after this refactor
 

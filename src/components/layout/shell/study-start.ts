@@ -8,8 +8,11 @@ export const startedKey = "hanzihome:study-started";
 /** The value of `startedKey` while the script below is on its way to a study page. */
 export const startedByScript = "script";
 
-/** The address that the next start opens. The script runs before it is known who is signed in. */
+// Read before it is known who is signed in, so the sign-in page forgets both.
+/** The address that the next start opens. */
 const nextStartKey = "hanzihome:next-start:v1";
+/** The passage at which the next page that shows it begins. */
+export const readingPlaceKey = "hanzihome:reading-place";
 
 export function rememberNextStart(storage: Storage, href: string) {
  storage.setItem(nextStartKey, localizePathname(href, defaultAppLocale));
@@ -21,6 +24,7 @@ export function forgetNextStart(storage: Storage) {
 
 const script = {
  nextStartKey: JSON.stringify(nextStartKey),
+ readingPlaceKey: JSON.stringify(readingPlaceKey),
  startedKey: JSON.stringify(startedKey),
  startedByScript: JSON.stringify(startedByScript),
  home: JSON.stringify(localizePathname("/", defaultAppLocale)),
@@ -35,9 +39,9 @@ const script = {
  * shown the sign-in page.
  */
 export const STUDY_START_SCRIPT = `(function(){try{
+if(location.pathname===${script.login}){localStorage.removeItem(${script.nextStartKey});localStorage.removeItem(${script.readingPlaceKey});return}
 var next=localStorage.getItem(${script.nextStartKey}),page=document.documentElement;
 if(!next)return;
-if(location.pathname===${script.login}){localStorage.removeItem(${script.nextStartKey});return}
 if(location.pathname+location.search+location.hash!==${script.home}||page.hasAttribute("data-saved-page"))return;
 if(sessionStorage.getItem(${script.startedKey})!==null)return;
 if(!matchMedia("(display-mode: standalone)").matches&&navigator.standalone!==true)return;
