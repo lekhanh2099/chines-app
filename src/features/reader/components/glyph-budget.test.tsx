@@ -1,13 +1,19 @@
 import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { loadAppMessages } from "@/i18n/messages";
 import {
  analyzeContextualPronunciation,
  getContextualReadingUnits,
 } from "@/lib/pronunciation/contextual-pronunciation";
-import { GlyphBudgetProvider, splitGlyphBudget } from "./glyph-budget";
+import {
+ DeferredBlock,
+ GlyphBudgetProvider,
+ LongView,
+ splitGlyphBudget,
+ WaitingBlocks,
+} from "./glyph-budget";
 import { Reader } from "./Reader";
 
 describe("glyph budget", () => {
@@ -27,6 +33,7 @@ describe("glyph budget", () => {
    { id: "second", zh: "再见。" },
   ];
   const analyses = data.map((segment) => analyzeContextualPronunciation({ text: segment.zh }));
+  const analysisOf = vi.fn((id: string) => analyses[data.findIndex((item) => item.id === id)]);
   const html = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
     <GlyphBudgetProvider value={2}>
@@ -34,7 +41,7 @@ describe("glyph budget", () => {
       data={data}
       services={{
        pronunciationReview: {
-        analyses: new Map(analyses.map((analysis, index) => [data[index].id, analysis])),
+        analyses: { get: analysisOf },
         readingUnitsBySegmentId: new Map(
          analyses.map((analysis, index) => [data[index].id, getContextualReadingUnits(analysis)]),
         ),
@@ -52,5 +59,16 @@ describe("glyph budget", () => {
   expect(second).toMatch(/^"second"/u);
   expect(second).toContain("<span>再见。</span>");
   expect(second).not.toContain("<ruby");
+  // Pinyin is worked out only for text that shows it.
+  expect(new Set(analysisOf.mock.calls.flat())).toEqual(new Set(["first"]));
+ });
+
+ it("holds back blocks only in a view that opens in the browser", () => {
+  const block = (
+   <DeferredBlock standIn={(observe) => <p ref={observe}>stand-in</p>}>complete</DeferredBlock>
+  );
+
+  expect(renderToStaticMarkup(<LongView budget={0}>{block}</LongView>)).toBe("complete");
+  expect(renderToStaticMarkup(<WaitingBlocks>{block}</WaitingBlocks>)).toBe("<p>stand-in</p>");
  });
 });

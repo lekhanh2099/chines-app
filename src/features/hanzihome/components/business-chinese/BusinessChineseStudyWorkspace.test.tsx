@@ -21,7 +21,6 @@ import { DEFAULT_LESSON_DISPLAY_MODE } from "@/features/hanzihome/components/les
 import type { UserLearningState, LessonTextDisplaySettings } from "@/features/hanzihome/types";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import {
- getBusinessChineseLesson,
  getTextbookCatalog,
  getTextbookCatalogForBookKeys,
  getTextbookLesson,
@@ -89,8 +88,8 @@ vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
  }),
 }));
 
-vi.mock("next/navigation", () => ({
- useSearchParams: () => mockParams,
+vi.mock("@/hooks/useAddressQuery", () => ({
+ useAddressQuery: () => mockParams.toString(),
 }));
 
 vi.mock("@/i18n/navigation", () => ({
@@ -139,7 +138,7 @@ const fullLessonRenderTimeout = { timeout: 20_000 };
 describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
  it("prepares interactive exercises for Practice without doing that work on lesson open", () => {
   const books = getTextbookCatalogForBookKeys(["tm2", "tm3"]);
-  const lesson = getBusinessChineseLesson("tm3", 1);
+  const lesson = getTextbookLesson("tm3", 1);
   if (!lesson) throw new Error("Expected Business Chinese lesson 1.");
   const adaptExercises = vi.spyOn(exerciseAdapter, "adaptAllLessonExercises");
 
@@ -1467,7 +1466,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
  it("renders the ordered source document with tabs, ruby pinyin, and no connected content load", () => {
   const books = getTextbookCatalogForBookKeys(["tm2", "tm3"]);
-  const lesson = getBusinessChineseLesson("tm2", 2);
+  const lesson = getTextbookLesson("tm2", 2);
   if (!lesson) throw new Error("Expected Business Chinese lesson 2.");
   const fetchSpy = vi.spyOn(globalThis, "fetch");
 
@@ -1499,7 +1498,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
  it("keeps inline exercise answers hidden while preserving pinyin and TTS for the prompt", () => {
   const books = getTextbookCatalogForBookKeys(["tm2", "tm3"]);
-  const lesson = getBusinessChineseLesson("tm2", 2);
+  const lesson = getTextbookLesson("tm2", 2);
   if (!lesson) throw new Error("Expected Business Chinese lesson 2.");
   const sourceSection = lesson.sections.find((section) =>
    section.blocks.some((block) => block.text.startsWith("这个设计图 ______")),
@@ -1525,7 +1524,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
  it("pairs the separate lesson translation with each Chinese turn and excludes the speaker from TTS", () => {
   const books = getTextbookCatalogForBookKeys(["tm2", "tm3"]);
-  const lesson = getBusinessChineseLesson("tm2", 1);
+  const lesson = getTextbookLesson("tm2", 1);
   if (!lesson) throw new Error("Expected Business Chinese lesson 1.");
   const mainSection = lesson.sections.find((section) => section.title.includes("BÀI KHÓA CHÍNH"));
   const translationSection = lesson.sections.find((section) =>
@@ -1571,7 +1570,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
  it("renders inline lesson translations with the same speaker and TTS structure", () => {
   const books = getTextbookCatalogForBookKeys(["tm2", "tm3"]);
-  const lesson = getBusinessChineseLesson("tm2", 3);
+  const lesson = getTextbookLesson("tm2", 3);
   if (!lesson) throw new Error("Expected Business Chinese lesson 3.");
   const mainSection = lesson.sections.find((section) => section.title.includes("BÀI KHÓA CHÍNH"));
   if (!mainSection) throw new Error("Expected the representative inline-translation section.");
@@ -1665,7 +1664,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
  it("renders the notes tab content when tab=notes is active", () => {
   const books = getTextbookCatalogForBookKeys(["tm2", "tm3"]);
-  const lesson = getBusinessChineseLesson("tm2", 1);
+  const lesson = getTextbookLesson("tm2", 1);
   if (!lesson) throw new Error("Expected Business Chinese lesson 1.");
 
   vi.mocked(routerPushMock).mockClear();
@@ -1679,7 +1678,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
  it("renders the review tab workspace when tab=review is active", () => {
   const books = getTextbookCatalogForBookKeys(["tm2", "tm3"]);
-  const lesson = getBusinessChineseLesson("tm2", 1);
+  const lesson = getTextbookLesson("tm2", 1);
   if (!lesson) throw new Error("Expected Business Chinese lesson 1.");
 
   vi.mocked(routerPushMock).mockClear();
@@ -1693,7 +1692,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
  it("renders the floating PiP active notice instead of the inline card when PiP is open", () => {
   const books = getTextbookCatalogForBookKeys(["tm2", "tm3"]);
-  const lesson = getBusinessChineseLesson("tm2", 1);
+  const lesson = getTextbookLesson("tm2", 1);
   if (!lesson) throw new Error("Expected Business Chinese lesson 1.");
 
   const pipSpy = vi.spyOn(pipHook, "useDocumentPip").mockReturnValue({
@@ -1718,7 +1717,7 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
 
  it("renders the vocab review CTA card when tab=vocab is active", () => {
   const books = getTextbookCatalogForBookKeys(["tm2", "tm3"]);
-  const lesson = getBusinessChineseLesson("tm2", 1);
+  const lesson = getTextbookLesson("tm2", 1);
   if (!lesson) throw new Error("Expected Business Chinese lesson 1.");
 
   vi.mocked(routerPushMock).mockClear();

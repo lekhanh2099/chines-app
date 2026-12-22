@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { createReaderStore } from "./reader-store";
 import { cookReaderData } from "../model/cook-reader-data";
-import { selectSegmentIsActive, selectPlaybackProgress } from "./reader-selectors";
+import { selectPlaybackProgress, selectSegmentPosition } from "./reader-selectors";
 import { createStore } from "@tanstack/react-store";
 
 describe("normalized Reader store", () => {
@@ -49,7 +49,7 @@ describe("normalized Reader store", () => {
   const activeUpdates = [0, 0, 0, 0];
   const progressUpdates = [0, 0, 0, 0];
   const subscriptions = content.segmentIds.flatMap((id, index) => {
-   const active = createStore(() => selectSegmentIsActive(id)(store.get()));
+   const active = createStore(() => selectSegmentPosition(id)(store.get()));
    const progress = createStore(() => selectPlaybackProgress(id)(store.get()));
    return [
     active.subscribe(() => {

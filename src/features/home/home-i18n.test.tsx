@@ -59,7 +59,7 @@ describe("Home messages", () => {
   const messages = await loadAppMessages("vi");
   const review = {
    ...lesson,
-   href: "/hsk/khau-ngu-tc1?lesson=24&tab=practice",
+   href: "/hsk/khau-ngu-tc1/24?tab=practice",
    title: "ÔN TẬP 4: 国际婚姻",
    titleZh: "",
    courseTitle: "Khẩu ngữ Trung cấp 1",

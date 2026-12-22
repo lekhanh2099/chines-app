@@ -64,9 +64,11 @@ export function ContinueLearningPanel({
        const lesson = book.lesson;
        if (!lesson) return null;
        return (
+        // Fetching a lesson ahead loads all of it, which only the focus card above is worth.
         <Link
          key={book.id}
          href={lesson.href}
+         prefetch={false}
          data-home-resume-row={book.id}
          className="group flex min-h-11 min-w-0 items-center gap-3 py-2"
         >

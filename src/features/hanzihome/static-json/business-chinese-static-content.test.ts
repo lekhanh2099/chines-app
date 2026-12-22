@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import {
  getBusinessChineseCorpus,
- getBusinessChineseLesson,
+ getTextbookLesson,
  getTextbookCatalogForBookKeys,
 } from "./business-chinese-static-content";
 
@@ -118,8 +118,8 @@ describe("Business Chinese static content", () => {
  });
 
  it("preserves representative source blocks, tables, and inline exercise answers", () => {
-  const tm2Lesson1 = getBusinessChineseLesson("tm2", 1);
-  const tm3Lesson1 = getBusinessChineseLesson("tm3", 1);
+  const tm2Lesson1 = getTextbookLesson("tm2", 1);
+  const tm3Lesson1 = getTextbookLesson("tm3", 1);
   if (!tm2Lesson1 || !tm3Lesson1) throw new Error("Expected both representative lessons.");
   const serializedTm2 = JSON.stringify(tm2Lesson1);
 

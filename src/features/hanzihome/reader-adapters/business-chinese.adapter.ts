@@ -11,18 +11,24 @@ import type {
 const chineseSpeechSegmentPattern =
  /[\p{Script=Han}\p{Number}%％，。！？；：、“”‘’（）《》〈〉…—\s]+/gu;
 
-/** Route prefix of the converted course books: `/textbooks/<bookKey>?lesson=N`. */
-export const courseTextbookRoutePrefix = "/textbooks/";
+/** The address of a book. It opens the lesson that the learner studied last. */
+export function buildTextbookPath(book: TextbookLesson["bookKey"]) {
+ if (courseBookKeySchema.safeParse(book).success) return `/textbooks/${book}`;
+ if (book === "nhip-cau") return "/hsk/nhip-cau-han-ngu";
+ if (book === "doc-hieu") return "/hsk/doc-hieu";
+ if (book === "khau-ngu") return "/hsk/khau-ngu-tc1";
+ if (book === "nghe-han-ngu-3") return "/skills/nghe-han-ngu-3";
+ return "/hsk/han-thuong-mai";
+}
 
-export function buildTextbookHref(book: TextbookLesson["bookKey"], lessonNumber: number) {
- if (courseBookKeySchema.safeParse(book).success) {
-  return `${courseTextbookRoutePrefix}${book}?lesson=${lessonNumber}`;
- }
- if (book === "nhip-cau") return `/hsk/nhip-cau-han-ngu?lesson=${lessonNumber}`;
- if (book === "doc-hieu") return `/hsk/doc-hieu?lesson=${lessonNumber}`;
- if (book === "khau-ngu") return `/hsk/khau-ngu-tc1?lesson=${lessonNumber}`;
- if (book === "nghe-han-ngu-3") return `/skills/nghe-han-ngu-3?lesson=${lessonNumber}`;
- return `/hsk/han-thuong-mai?book=${book}&lesson=${lessonNumber}`;
+/** The address of a lesson, which shows all of its content unless it names a tab. */
+export function buildTextbookHref(
+ book: TextbookLesson["bookKey"],
+ lessonNumber: number,
+ tab = "all",
+) {
+ const path = `${buildTextbookPath(book)}/${lessonNumber}`;
+ return tab === "all" ? path : `${path}?tab=${encodeURIComponent(tab)}`;
 }
 
 export function stripLeadingEmoji(value: string) {

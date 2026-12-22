@@ -16,6 +16,7 @@ import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
 import { resolveRouteLocale } from "@/i18n/route-locale";
 import { routing } from "@/i18n/routing";
 import { THEME_BOOTSTRAP_SCRIPT } from "@/components/layout/theme/theme-contract";
+import { STUDY_START_SCRIPT } from "@/components/layout/shell/study-start";
 
 import { PwaServiceWorker } from "@/components/layout/runtime/PwaServiceWorker";
 import { AutoSyncReconnectBridge } from "@/features/hanzihome/components/layout/AutoSyncReconnectBridge";
@@ -61,6 +62,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
    className="font-sans"
   >
    <head>
+    <script dangerouslySetInnerHTML={{ __html: STUDY_START_SCRIPT }} />
     <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
    </head>
    <body className="antialiased">

@@ -5,6 +5,8 @@ import { contentVersion } from "@/lib/content-version";
 const listedFiles = 2_000;
 /** A server that is silent for longer counts as out of reach, as it does for the worker. */
 const answerWaitMs = 3_000;
+/** Where the installed app starts, and the main menu's way to the last lesson. */
+const entryPages = ["/", "/hanzihome"];
 
 function fullAddress(href: string) {
  const { origin, pathname } = window.location;
@@ -14,8 +16,8 @@ function fullAddress(href: string) {
 
 /**
  * Asks the service worker (public/sw.js) to keep a study page for opening without a network,
- * together with the home page, where the installed app starts. Only name pages that the server
- * renders without learner data.
+ * together with the pages that lead to it. Only name pages that the server renders without learner
+ * data.
  */
 export async function savePageForOffline(href: string) {
  if (!("serviceWorker" in navigator)) return;
@@ -25,7 +27,7 @@ export async function savePageForOffline(href: string) {
  active?.postMessage({
   type: "save-pages",
   build: contentVersion,
-  pages: [...new Set([href, "/"])].map((page) => fullAddress(page).href),
+  pages: [...new Set([href, ...entryPages])].map((page) => fullAddress(page).href),
   files: performance.getEntriesByType("resource").map((entry) => entry.name),
  });
 }

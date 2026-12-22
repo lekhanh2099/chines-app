@@ -13,13 +13,16 @@ import {
 
 import ChineseBridgePage, { metadata } from "./page";
 
+const openPage = (...lesson: string[]) =>
+ ChineseBridgePage({ params: Promise.resolve({ locale: "vi", lesson }) });
+
 describe("ChineseBridgePage", () => {
  it("uses the textbook name for the browser tab title", () => {
   expect(metadata.title).toBe(getTextbookCatalogForBookKeys(["nhip-cau"])[0]?.label);
  });
 
- it("defaults to Nhịp cầu Hán ngữ, Bài 1 with the selected lesson detail", async () => {
-  const result = await ChineseBridgePage({ searchParams: Promise.resolve({}) });
+ it("opens Nhịp cầu Hán ngữ, Bài 1 at the address of the book", async () => {
+  const result = await openPage();
   const lesson = getTextbookLesson("nhip-cau", 1);
 
   expect(lesson?.sections.length).toBeGreaterThan(0);
@@ -30,39 +33,16 @@ describe("ChineseBridgePage", () => {
   });
  });
 
- it("selects the final lesson without switching to another curriculum", async () => {
-  const result = await ChineseBridgePage({
-   searchParams: Promise.resolve({ book: "tm3", lesson: "15" }),
-  });
+ it("opens the lesson that the address names, up to the final one", async () => {
   const lesson = getTextbookLesson("nhip-cau", 15);
 
   expect(lesson?.sections.length).toBeGreaterThan(0);
-  expect(result).toHaveProperty("props.lesson", lesson);
-  expect(result).toMatchObject({
-   key: lesson?.id,
-   props: { lesson: { bookKey: "nhip-cau", number: 15 } },
-  });
- });
-
- it.each(["bad", "1x", "0", "-1", "16", "1.5", "", "Infinity"])(
-  "falls back to Bài 1 for invalid lesson query %s",
-  async (lesson) => {
-   const result = await ChineseBridgePage({ searchParams: Promise.resolve({ lesson }) });
-
-   expect(result).toHaveProperty("props.lesson", getTextbookLesson("nhip-cau", 1));
-  },
- );
-
- it("falls back to Bài 1 for repeated lesson query values", async () => {
-  const result = await ChineseBridgePage({
-   searchParams: Promise.resolve({ lesson: ["2", "15"] }),
-  });
-
-  expect(result).toHaveProperty("props.lesson", getTextbookLesson("nhip-cau", 1));
+  expect(await openPage("15")).toHaveProperty("props.lesson", lesson);
+  await expect(openPage("16")).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
  });
 
  it("passes the scoped textbook book as summary without unrelated lesson detail", async () => {
-  const result = await ChineseBridgePage({ searchParams: Promise.resolve({ lesson: "2" }) });
+  const result = await openPage("2");
   const catalog = getTextbookCatalogForBookKeys(["nhip-cau"]);
 
   expect(result).toHaveProperty("props.books", catalog);

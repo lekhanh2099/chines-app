@@ -36,7 +36,7 @@ export function ReaderToolbar({ inline = false }: { inline?: boolean }) {
  const t = useTranslations("Reader.study.chrome.commands");
  const toolsLabels = useTranslations("Reader.study.chrome.tools");
  const commands = useReaderCommands();
- const { speech, toolbar, renderTools } = useReaderServices();
+ const { speech, toolbar, renderTools, pronunciationReview } = useReaderServices();
  const { value: display, onChange: onDisplayChange } = useReaderDisplay();
 
  const index = useReaderSelector((state) => state.navigation.activeIndex);
@@ -46,7 +46,8 @@ export function ReaderToolbar({ inline = false }: { inline?: boolean }) {
  const error = useReaderSelector((state) => state.playback.error);
  const capabilities = useReaderSelector((state) => state.content.capabilities);
 
- const hasPinyin = capabilities.includes("pinyin");
+ const hasPinyin =
+  capabilities.includes("pinyin") || pronunciationReview?.pinyinBySegmentId !== undefined;
  const hasTranslation = capabilities.includes("translation");
  const showPinyinButton = hasPinyin && !toolbar?.hidePinyinToggle;
  const showTranslationButton = hasTranslation && !toolbar?.hideTranslationToggle;

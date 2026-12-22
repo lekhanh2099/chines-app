@@ -109,6 +109,8 @@ Input, Select and Button consumers sharing a row use the same density family.
 - arbitrary feature z-index;
 - arbitrary raw color/gradient escape hatches;
 - legacy glass/hero/large-elevation feature escape hatches;
+- `:has()` and `has-*` variants, also in UI owners and in `src/app/*.css`: with one such rule every
+  text insertion restyles the whole page;
 - custom `*Skeleton*` loading components and `animate-pulse` container skeletons (use `AppLoading`).
 
 The guard has no baseline. Fix debt at the semantic owner instead of allowlisting

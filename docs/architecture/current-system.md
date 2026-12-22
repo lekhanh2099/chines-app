@@ -12,7 +12,7 @@ Browser UI
 ```
 
 Lesson content is checked-in static JSON: textbooks and the converted courses
-(Giáo trình Hán ngữ, Boya) render in the textbook reader (`/textbooks/[book]`),
+(Giáo trình Hán ngữ, Boya) render in the textbook reader (`/textbooks/[book]/N`),
 and the built-in Hanzi Studio courses are served by a server-only adapter
 through the catalog, lesson, vocabulary, aggregate and listening routes (unknown
 ids answer not found). Supabase holds radicals, the vocabulary store rows,

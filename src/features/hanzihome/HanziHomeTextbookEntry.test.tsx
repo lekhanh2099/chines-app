@@ -68,7 +68,7 @@ describe("resolveLastStudiedTextbookHref", () => {
    },
   });
 
-  expect(href).toBe("/hsk/nhip-cau-han-ngu?lesson=5&tab=text");
+  expect(href).toBe("/hsk/nhip-cau-han-ngu/5?tab=text");
  });
 });
 

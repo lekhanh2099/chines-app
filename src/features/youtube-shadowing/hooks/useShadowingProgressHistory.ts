@@ -19,24 +19,17 @@ import {
 } from "../model/youtube-transcript.schemas";
 
 /**
- * Owns the per-account list of videos the learner has saved progress for, newest first.
- * The hub and the shadowing workspace both read it, so a save shows up in either place.
+ * Saves to the list below without showing it. The list carries every saved script, so code that
+ * runs on all pages must not read it when a page starts.
  */
-export function useShadowingProgressHistory() {
+export function useShadowingProgressWrites() {
  const { userId, isResolved } = useClientSession();
  const queryClient = useQueryClient();
  const storageKey = shadowingHistoryStorageKey(userId ?? "guest");
- const queryKey = shadowingHistoryQueryKey(storageKey);
- const { data, isPending } = useQuery({
-  queryKey,
-  enabled: isResolved,
-  staleTime: Number.POSITIVE_INFINITY,
-  queryFn: () => readShadowingHistory(storageKey),
- });
 
  const writeHistory = (history: ShadowingProgress[]) => {
   writeShadowingHistory(storageKey, history);
-  queryClient.setQueryData(queryKey, history);
+  queryClient.setQueryData(shadowingHistoryQueryKey(storageKey), history);
   return true;
  };
 
@@ -93,5 +86,22 @@ export function useShadowingProgressHistory() {
   }
  };
 
- return { history: data, isPending, storageKey, saveProgress, savePreparedScript };
+ return { storageKey, saveProgress, savePreparedScript };
+}
+
+/**
+ * Owns the per-account list of videos the learner has saved progress for, newest first.
+ * The hub and the shadowing workspace both read it, so a save shows up in either place.
+ */
+export function useShadowingProgressHistory() {
+ const { isResolved } = useClientSession();
+ const { storageKey, ...writes } = useShadowingProgressWrites();
+ const { data, isPending } = useQuery({
+  queryKey: shadowingHistoryQueryKey(storageKey),
+  enabled: isResolved,
+  staleTime: Number.POSITIVE_INFINITY,
+  queryFn: () => readShadowingHistory(storageKey),
+ });
+
+ return { history: data, isPending, storageKey, ...writes };
 }

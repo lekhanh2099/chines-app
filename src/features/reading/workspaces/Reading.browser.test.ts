@@ -651,7 +651,7 @@ it.runIf(process.env.READER_BROWSER_TEST === "1").each(["study"])(
       .poll(async () =>
        (await page.evaluate(() => window.readingHarness.snapshot())).navigationRequests.at(-1),
       )
-      .toBe("/hsk/doc-hieu?lesson=1&tab=text");
+      .toBe("/hsk/doc-hieu/1?tab=text");
      await browserExpect
       .poll(
        async () =>

@@ -52,8 +52,10 @@ export type ReaderServices = {
   onSelection: (selection: ReaderSelection) => void;
  };
  pronunciationReview?: {
-  analyses: ReadonlyMap<string, ContextualPronunciationAnalysis>;
-  readingUnitsBySegmentId: ReadonlyMap<string, readonly ContextualReadingUnit[]>;
+  analyses: Pick<ReadonlyMap<string, ContextualPronunciationAnalysis>, "get">;
+  readingUnitsBySegmentId: Pick<ReadonlyMap<string, readonly ContextualReadingUnit[]>, "get">;
+  /** Pinyin for segments that carry none of their own. */
+  pinyinBySegmentId?: Pick<ReadonlyMap<string, string>, "get">;
   onInspect: (target: {
    segmentId: string;
    analysis: ContextualPronunciationAnalysis;

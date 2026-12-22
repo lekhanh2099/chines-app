@@ -134,7 +134,7 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1")(
       status,
       json:
        status === 200
-        ? notes
+        ? notes.map((note) => ({ ...note, lesson_note_links: [] }))
         : {
            code: "42703",
            message: "column notes.revision does not exist",
@@ -143,7 +143,6 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1")(
           },
      });
     });
-    await page.route("**/rest/v1/lesson_note_links?**", (route) => route.fulfill({ json: [] }));
     const searchResults: HanziHomeSearchResult[] = [
      { item: { id: "hope-vocab", kind: "vocab", title: "希望" }, score: 2 },
      { item: { id: "hope-lesson", kind: "lesson_text", title: "希望工程" }, score: 1 },
@@ -635,7 +634,7 @@ it.runIf(process.env.HOME_BROWSER_TEST === "1").each(continuationViewportCases)(
     await browserExpect(focus).toHaveAttribute("data-home-resume-book", `static:${spoken.id}`);
     await browserExpect(focus.getByRole("link")).toHaveAttribute(
      "href",
-     "/hsk/khau-ngu-tc1?lesson=3&tab=practice",
+     "/hsk/khau-ngu-tc1/3?tab=practice",
     );
     await browserExpect(focus).toContainText(spoken.label);
     await browserExpect(focus).toContainText("Bài 3:");

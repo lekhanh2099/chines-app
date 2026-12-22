@@ -122,7 +122,7 @@ describe("rankSearchHits on the static corpus", async () => {
    (result) => result.item.id === "textbook-block:doc-hieu-unit-02-article-01-text-block-012",
   );
   expect(text?.item.href).toBe(
-   "/hsk/doc-hieu?lesson=2&tab=text#doc-hieu-unit-02-article-01-text-block-012",
+   "/hsk/doc-hieu/2?tab=text#doc-hieu-unit-02-article-01-text-block-012",
   );
   expect(text?.matchedSnippet).toContain("团聚");
   expect(text?.matchedText).toBe("团聚");

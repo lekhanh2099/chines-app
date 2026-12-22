@@ -11,6 +11,13 @@ function modeRoot() {
  return document.documentElement;
 }
 
+/**
+ * A finger selects text only after it has rested for 300 ms or more, depending on the phone. Every
+ * change of the mode restyles the whole page, so a scroll or a tap that starts on Pinyin, which is
+ * over sooner, must not cause one.
+ */
+const TOUCH_HOLD_MS = 200;
+
 /** True while the current selection belongs to the Pinyin layer, not the source text. */
 export function isPinyinSelectionActive() {
  return typeof document !== "undefined" && modeRoot().dataset.pinyinSelection === "true";
@@ -49,11 +56,19 @@ function selectedPinyin(selection: Selection) {
 
 /** Installs the page-level Pinyin selection behaviour; returns its cleanup. */
 export function installPinyinSelection() {
+ let touchHold = 0;
+ const startMode = () => {
+  modeRoot().dataset.pinyinSelection = "true";
+ };
+ const endTouch = () => window.clearTimeout(touchHold);
  const handlePointerDown = (event: PointerEvent) => {
+  endTouch();
   const onPinyin =
    event.target instanceof Element && event.target.closest(selectablePinyinSelector);
-  if (onPinyin) modeRoot().dataset.pinyinSelection = "true";
-  else delete modeRoot().dataset.pinyinSelection;
+  if (!onPinyin) delete modeRoot().dataset.pinyinSelection;
+  else if (event.pointerType === "touch") {
+   touchHold = window.setTimeout(startMode, TOUCH_HOLD_MS);
+  } else startMode();
  };
  const handleCopy = (event: ClipboardEvent) => {
   if (!isPinyinSelectionActive() || !event.clipboardData) return;
@@ -65,9 +80,15 @@ export function installPinyinSelection() {
   event.clipboardData.setData("text/plain", text);
  };
  document.addEventListener("pointerdown", handlePointerDown, true);
+ document.addEventListener("pointerup", endTouch, true);
+ // The browser cancels the touch when it becomes a scroll.
+ document.addEventListener("pointercancel", endTouch, true);
  document.addEventListener("copy", handleCopy, true);
  return () => {
+  endTouch();
   document.removeEventListener("pointerdown", handlePointerDown, true);
+  document.removeEventListener("pointerup", endTouch, true);
+  document.removeEventListener("pointercancel", endTouch, true);
   document.removeEventListener("copy", handleCopy, true);
   delete modeRoot().dataset.pinyinSelection;
  };

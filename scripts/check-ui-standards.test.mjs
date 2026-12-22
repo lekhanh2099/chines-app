@@ -264,6 +264,29 @@ describe("UI standards guard", () => {
   ).toEqual([]);
  });
 
+ it("rejects styling by content in every class string, also inside UI owners", () => {
+  // "x" is no utility: Tailwind reads this file too and would compile a real class.
+  const inspectClasses = (classes) =>
+   inspectUiSource({
+    file: "src/components/ui/example.tsx",
+    source: `const sizes = { small: ${classes} };`,
+    isUiOwner: true,
+   });
+
+  for (const classes of [
+   '"has-checked:x"',
+   '"flex has-[>svg]:x"',
+   '"dark:has-data-checked:x"',
+   '"group-has-disabled/field:x"',
+   '"[&:has(svg)]:x"',
+   "`${base} has-checked:x`",
+  ]) {
+   expect(inspectClasses(classes), classes).toEqual([expect.stringContaining("hasSelector")]);
+  }
+
+  expect(inspectClasses('"data-has-image:x aria-haspopup:x"')).toEqual([]);
+ });
+
  it("rejects custom skeleton components and pulse-box loading containers outside UI owners", () => {
   const failures = inspect(
    'export function LessonSkeleton() { return <div className="grid animate-pulse gap-2" />; }',

@@ -141,9 +141,24 @@ function orthographicUnitTexts(value: string): string[] {
  return units;
 }
 
+// Analyses are shared by text and never change, so what is worked out from one is kept with it.
+const readingUnitsByAnalysis = new WeakMap<
+ ContextualPronunciationAnalysis,
+ readonly ContextualReadingUnit[]
+>();
+const readingPinyinByAnalysis = new WeakMap<ContextualPronunciationAnalysis, string>();
+
 export function getContextualReadingUnits(
  analysis: ContextualPronunciationAnalysis,
-): ContextualReadingUnit[] {
+): readonly ContextualReadingUnit[] {
+ const known = readingUnitsByAnalysis.get(analysis);
+ if (known !== undefined) return known;
+ const units = splitReadingUnits(analysis);
+ readingUnitsByAnalysis.set(analysis, units);
+ return units;
+}
+
+function splitReadingUnits(analysis: ContextualPronunciationAnalysis): ContextualReadingUnit[] {
  const graphemes = [...graphemeSegmenter.segment(analysis.normalizedText)];
  const units: ContextualReadingUnit[] = [];
  const rhoticErStarts = new Set(
@@ -286,6 +301,14 @@ export function formatContextualSpokenPinyin(analysis: ContextualPronunciationAn
 }
 
 export function formatContextualReadingPinyin(analysis: ContextualPronunciationAnalysis): string {
+ const known = readingPinyinByAnalysis.get(analysis);
+ if (known !== undefined) return known;
+ const pinyin = joinReadingPinyin(analysis);
+ readingPinyinByAnalysis.set(analysis, pinyin);
+ return pinyin;
+}
+
+function joinReadingPinyin(analysis: ContextualPronunciationAnalysis): string {
  const glyphByStart = new Map(analysis.glyphs.map((glyph) => [glyph.start, glyph]));
  let output = "";
  let previousWasHanzi = false;

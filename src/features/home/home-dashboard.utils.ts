@@ -97,7 +97,7 @@ export function buildHomeCourseGroups(
      title: book.label,
      lesson: lesson
       ? {
-         href: `${buildTextbookHref(book.key, lesson.number)}&tab=${encodeURIComponent(activeModule)}`,
+         href: buildTextbookHref(book.key, lesson.number, activeModule),
          title: lessonDisplayTitle(lesson.title),
          titleZh: "",
          courseTitle: book.label,

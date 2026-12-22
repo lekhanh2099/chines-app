@@ -10,13 +10,14 @@ import {
  appNotificationsStore,
 } from "@/stores/shell/app-notifications-store";
 
-import { useShadowingProgressHistory } from "../hooks/useShadowingProgressHistory";
+import { useShadowingProgressWrites } from "../hooks/useShadowingProgressHistory";
 import {
  SHADOWING_AI_TRANSCRIPT_QUERY_KIND,
  SHADOWING_TRANSLATION_QUERY_KIND,
  useShadowingAiErrorMessage,
  youtubeTranscriptQueryKey,
 } from "../hooks/useYoutubeTranscript";
+import { readShadowingHistory } from "../local/shadowing-history-storage";
 import {
  shadowingAiResponseSchema,
  shadowingPreparedScriptSchema,
@@ -50,7 +51,7 @@ export function ShadowingScriptAgent() {
  const t = useTranslations("YoutubeShadowing.notifications");
  const describeError = useShadowingAiErrorMessage();
  const queryClient = useQueryClient();
- const { history, savePreparedScript } = useShadowingProgressHistory();
+ const { storageKey, savePreparedScript } = useShadowingProgressWrites();
 
  const handleScriptJob = useEffectEvent(
   (event: QueryCacheNotifyEvent, [, kind, videoId]: z.infer<typeof scriptJobQueryKeySchema>) => {
@@ -63,7 +64,7 @@ export function ShadowingScriptAgent() {
    );
    const title =
     (transcript.success ? transcript.data.title : "") ||
-    (history?.find((item) => item.videoId === videoId)?.title ?? "");
+    (readShadowingHistory(storageKey).find((item) => item.videoId === videoId)?.title ?? "");
    const detail = (text: string) => [title, text].filter(Boolean).join(" · ");
    const notification = {
     id: `shadowing-script:${videoId}`,

@@ -18,6 +18,7 @@ import {
  GlyphBudgetProvider,
  splitGlyphBudget,
  useGlyphBudget,
+ WaitingBlocks,
 } from "@/features/reader/components/glyph-budget";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
@@ -337,7 +338,7 @@ export function BusinessChineseSectionsView({
         revealed={isSectionRevealed}
         onReveal={onRevealSection}
        >
-        {isSectionRevealed ? renderSectionBody() : null}
+        {isSectionRevealed ? <WaitingBlocks>{renderSectionBody()}</WaitingBlocks> : null}
        </DeferredLessonSection>
       ) : (
        renderSectionBody()

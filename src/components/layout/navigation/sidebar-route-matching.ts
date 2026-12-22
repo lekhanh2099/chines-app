@@ -4,14 +4,15 @@ import {
  type NavigationItemConfig,
  type NavigationItemId,
 } from "@/components/layout/navigation/navigation-config";
+import { currentTextbookHref, textbookPath } from "@/lib/textbook-address";
 
 /** Only restore local study destinations and their selection, never arbitrary pasted text or redirects. */
 export function studyResumeHref(href: string) {
- const [path, query] = href.split("?");
+ const [path = "", query] = currentTextbookHref(href).split("?");
+ const page = textbookPath(path);
  if (
-  !path ||
   !(
-   navigationItems.skillsHub.aliases.some((route) => route === path) ||
+   navigationItems.skillsHub.aliases.some((route) => route === page) ||
    [
     "/hanzihome",
     "/skills",
@@ -21,9 +22,9 @@ export function studyResumeHref(href: string) {
     "/humanities",
     "/humanities/history",
     "/humanities/poetry",
-   ].includes(path) ||
-   /^\/(?:hsk|personal-learning)(?:\/[a-z0-9_-]+)?$/u.test(path) ||
-   /^\/textbooks\/[a-z0-9_-]+$/u.test(path)
+   ].includes(page) ||
+   /^\/(?:hsk|personal-learning)(?:\/[a-z0-9_-]+)?$/u.test(page) ||
+   /^\/textbooks\/[a-z0-9_-]+$/u.test(page)
   )
  )
   return "";
@@ -90,14 +91,15 @@ function matchesHref(pathname: string, href: string, match: NavigationItemConfig
 /** Destinations are identified by their path alone, so the shell never has to read the query. */
 export function isActive(pathname: string, itemId: NavigationItemId) {
  const item: NavigationItemConfig = navigationItems[itemId];
+ const page = textbookPath(pathname);
  return [item.href, ...(item.aliases ?? [])].some((href) =>
-  matchesHref(pathname, href, item.match ?? "exact"),
+  matchesHref(page, href, item.match ?? "exact"),
  );
 }
 
 export function isAliasRoute(itemId: NavigationItemId, pathname: string) {
  const item: NavigationItemConfig = navigationItems[itemId];
- return (item.aliases ?? []).includes(pathname);
+ return (item.aliases ?? []).includes(textbookPath(pathname));
 }
 
 export function shouldBlockActiveNavigation({

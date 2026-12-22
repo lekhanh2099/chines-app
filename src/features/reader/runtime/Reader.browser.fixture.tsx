@@ -21,7 +21,7 @@ import {
  useReaderPlaybackProgress,
  useReaderRegistry,
  useReaderSegment,
- useReaderSegmentIsActive,
+ useReaderSegmentPosition,
  useReaderStore,
  useReaderSelector,
 } from "./reader-context";
@@ -76,7 +76,7 @@ function createHarness() {
  };
  const Probe = memo(function Probe({ id }: { id: string }) {
   const segment = useReaderSegment(id);
-  const active = useReaderSegmentIsActive(id);
+  const active = useReaderSegmentPosition(id) !== "";
   const progress = useReaderPlaybackProgress(id);
   const registry = useReaderRegistry();
   const store = useReaderStore();

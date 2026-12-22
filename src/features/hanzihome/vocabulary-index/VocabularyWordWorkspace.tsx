@@ -108,6 +108,7 @@ export function VocabularyWordWorkspace({ entries }: { entries: VocabularyEntry[
           <Card variant="default" padding="md" className="grid h-full content-start gap-1.5">
            <Link
             href={occurrence.source.href}
+            prefetch={false}
             className="flex min-w-0 items-center gap-1 text-sm font-medium text-success-text hover:underline"
            >
             <span className="truncate">{occurrence.source.label}</span>

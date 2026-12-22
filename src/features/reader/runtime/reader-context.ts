@@ -15,7 +15,7 @@ import type { createReaderRegistry } from "./reader-registry";
 import type { ReaderState } from "../model/reader.schemas";
 import {
  selectSegment,
- selectSegmentIsActive,
+ selectSegmentPosition,
  selectPlaybackStatus,
  selectPlaybackProgress,
  selectPlaybackStartOffset,
@@ -59,8 +59,8 @@ export function useReaderSelector<T>(selector: (state: ReaderState) => T): T {
 export function useReaderSegment(id: string) {
  return useReaderSelector(selectSegment(id));
 }
-export function useReaderSegmentIsActive(id: string) {
- return useReaderSelector(selectSegmentIsActive(id));
+export function useReaderSegmentPosition(id: string) {
+ return useReaderSelector(selectSegmentPosition(id));
 }
 export function useReaderPlaybackStatus(id: string) {
  return useReaderSelector(selectPlaybackStatus(id));

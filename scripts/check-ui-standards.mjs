@@ -76,6 +76,8 @@ const PAGE_ROOT_MAX_WIDTH_PATTERN = /\bmax-w-(?:\[[^\]]+\]|[^\s"'`}]*)/;
 const ANIMATE_PULSE_PATTERN = /\banimate-pulse\b/;
 const SKELETON_IDENTIFIER_PATTERN = /Skeleton$/;
 const SKELETON_CONTAINER_TAGS = new Set(["div", "section", "article", "main", "ul", "li", "Card"]);
+/* `:has()` in CSS or a has-* variant: one such rule makes every text insertion restyle the page. */
+const HAS_SELECTOR_PATTERN = /:has\(|(?:^|[\s:])(?:(?:group|peer|in|not)-)*has-\S*:/;
 
 function listSourceFiles(directory) {
  if (!fs.existsSync(directory)) return [];
@@ -231,6 +233,14 @@ export function inspectUiSource({ file, source, isUiOwner = file.includes(UI_BOU
 
  const visit = (node) => {
   if (
+   (ts.isStringLiteral(node) || ts.isTemplateLiteralToken(node)) &&
+   HAS_SELECTOR_PATTERN.test(node.text)
+  ) {
+   failures.push(
+    `hasSelector: ${location(sourceFile, node)} styles an element by its content; set a class or data attribute on the element instead`,
+   );
+  }
+  if (
    !isUiOwner &&
    ts.isFunctionDeclaration(node) &&
    node.name &&
@@ -346,15 +356,16 @@ export function inspectUiSource({ file, source, isUiOwner = file.includes(UI_BOU
 export function runUiCheck() {
  const failures = [];
 
- const themeCssFiles = [
+ const appCssFiles = [
   "src/app/globals.css",
   "src/app/theme-palettes.css",
   "src/app/surface-system.css",
+  "src/app/responsive-system.css",
  ];
  const themePercentageColorPattern = /(?:color-mix\([^\n]*%|hsla?\([^\n]*%)/;
  const pixelFontDeclarationPattern = /font-size:\s*[0-9.]+px/;
  const decorativeCssGradientPattern = /(?:linear-gradient|radial-gradient|conic-gradient)\(/;
- for (const relativePath of themeCssFiles) {
+ for (const relativePath of appCssFiles) {
   const absolutePath = path.join(ROOT, relativePath);
   const lines = fs.readFileSync(absolutePath, "utf8").split("\n");
   lines.forEach((line, index) => {
@@ -366,6 +377,9 @@ export function runUiCheck() {
    }
    if (decorativeCssGradientPattern.test(line)) {
     failures.push(`sourceDecorativeCssGradient: ${relativePath}:${index + 1}`);
+   }
+   if (HAS_SELECTOR_PATTERN.test(line)) {
+    failures.push(`hasSelector: ${relativePath}:${index + 1}`);
    }
   });
  }

@@ -9,13 +9,15 @@ import {
  useRef,
  useState,
 } from "react";
-import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type SegmentedControlItem } from "@/components/ui/forms/segmented-control";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
-import { buildTextbookHref } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
+import {
+ buildTextbookHref,
+ buildTextbookPath,
+} from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import {
  isListeningSkillBookKey,
  type TextbookBookSummary,
@@ -28,26 +30,29 @@ import {
 } from "@/features/hanzihome/utils/learning-state";
 import type { LessonReviewMode } from "@/features/hanzihome/components/review/LessonReviewHub";
 import { parseReaderSourceTarget } from "@/features/reading/model/reading-source-target";
-import { useRouter as useLocalizedRouter } from "@/i18n/navigation";
+import { useAddressQuery } from "@/hooks/useAddressQuery";
+import { getPathname, usePathname, useRouter as useLocalizedRouter } from "@/i18n/navigation";
 import {
  businessChineseContentSections,
  businessChineseTabAvailable,
 } from "./business-chinese-study-utils";
 
-/**
- * Resolves the lesson/book from the route and query string synchronously (no
- * loading state when switching in place), and owns the active tab URL state.
- */
+/** Resolves the study state of the open lesson, and owns the tab in the address. */
 export function useBusinessChineseLessonView({
  books: initialBooks,
  lesson: initialLesson,
+ tab: builtTab,
 }: {
  books: TextbookBookSummary[];
  lesson: TextbookLesson;
+ tab: string;
 }) {
  const t = useTranslations("BusinessChinese");
- const searchParams = useSearchParams();
- const sourceTarget = parseReaderSourceTarget(new URLSearchParams(searchParams.toString()));
+ const locale = useLocale();
+ const query = useAddressQuery(builtTab ? `tab=${builtTab}` : "");
+ const searchParams = new URLSearchParams(query);
+ const urlTab = searchParams.get("tab") ?? "";
+ const sourceTarget = parseReaderSourceTarget(searchParams);
  const router = useLocalizedRouter();
  const learning = useLearningState();
  const learningState = learning.state;
@@ -57,14 +62,15 @@ export function useBusinessChineseLessonView({
  const lesson = initialLesson;
  const books = initialBooks;
 
+ // The address of the book itself opens the lesson that was studied last.
+ const isBookAddress = usePathname() === buildTextbookPath(lesson.bookKey);
+
  const book = books.find((item) => item.key === lesson.bookKey);
  const bookKey = `static:${book?.id ?? lesson.bookKey}`;
  const resume = learningState.settings.bookResume?.[bookKey];
  const resumeLesson = book?.lessons.find((item) => item.id === resume?.lessonId);
  const shouldRestoreLesson =
-  !searchParams.has("lesson") &&
-  !learning.isLoading &&
-  Boolean(resumeLesson && resumeLesson.id !== lesson.id);
+  isBookAddress && !learning.isLoading && Boolean(resumeLesson && resumeLesson.id !== lesson.id);
  const globalPinyin = learningState.settings.lessonTextDisplayMode?.showPinyin;
  const bookDisplay = learningState.settings.bookDisplayModes?.[bookKey];
  const displayMode: LessonDisplayMode = useMemo(
@@ -120,7 +126,7 @@ export function useBusinessChineseLessonView({
   [contentSections, dictationSourceCount, lesson.bookKey, lesson.vocab.length, t],
  );
 
- const [rawActiveTabParam, showTab] = useOptimistic(searchParams.get("tab"));
+ const [rawActiveTabParam, showTab] = useOptimistic(urlTab);
  const initialReviewMode: LessonReviewMode =
   rawActiveTabParam === "translation" && !isListeningSkillBookKey(lesson.bookKey)
    ? "translation"
@@ -132,10 +138,10 @@ export function useBusinessChineseLessonView({
    ? "review"
    : rawActiveTabParam;
  const requestedView =
-  activeTabParam ??
+  activeTabParam ||
   (sourceTarget?.documentId === `${lesson.id}:text`
    ? "text"
-   : !searchParams.has("lesson") && resume?.lessonId === lesson.id
+   : isBookAddress && resume?.lessonId === lesson.id
      ? resume.module === "translation" || resume.module === "dictation"
       ? "review"
       : resume.module
@@ -143,21 +149,21 @@ export function useBusinessChineseLessonView({
  const activeView = tabs.find((item) => item.key === requestedView)?.key ?? "all";
  const setActiveView = useCallback(
   (value: string) => {
-   const params = new URLSearchParams(searchParams.toString());
-   params.set("lesson", String(lesson.number));
+   const params = new URLSearchParams(query);
    params.set("tab", value);
+   const pathname = getPathname({ href: buildTextbookHref(lesson.bookKey, lesson.number), locale });
    startTransition(() => {
     showTab(value);
     // The open lesson already holds every tab, so only the address changes. A router push would
     // load the whole lesson from the server again.
-    window.history.pushState(null, "", `?${params}`);
+    window.history.pushState(null, "", `${pathname}?${params}`);
    });
   },
-  [lesson.number, searchParams, showTab],
+  [lesson.bookKey, lesson.number, locale, query, showTab],
  );
 
  return {
-  searchParams,
+  urlTab,
   router,
   learning,
   lesson,
@@ -201,14 +207,12 @@ export function useBusinessChineseLessonResume({
  lesson,
  activeView,
  bookKey,
- searchParams,
+ urlTab,
 }: BusinessChineseLessonView) {
  useEffect(() => {
   if (learning.isLoading) return;
   if (shouldRestoreLesson && resumeLesson) {
-   router.replace(
-    `${buildTextbookHref(lesson.bookKey, resumeLesson.number)}&tab=${encodeURIComponent(searchParams.get("tab") ?? resume?.module ?? "all")}`,
-   );
+   router.replace(buildTextbookHref(lesson.bookKey, resumeLesson.number, urlTab || resume?.module));
    return;
   }
   // After hydration/restore, persist this book's lesson/tab and record it as the
@@ -233,6 +237,6 @@ export function useBusinessChineseLessonResume({
   lesson,
   activeView,
   bookKey,
-  searchParams,
+  urlTab,
  ]);
 }

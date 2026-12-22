@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Tags } from "lucide-react";
+import { Card } from "@/components/ui/layout/card";
 import { LessonPreviewCard } from "@/features/hanzihome/components/lesson-overview/overview/LessonPreviewCard";
 import { VocabPreviewRow } from "@/features/hanzihome/components/lesson-overview/overview/VocabPreviewRow";
 import { VocabularyCardGrid } from "@/features/hanzihome/components/lesson-overview/overview/VocabularyCardList";
@@ -10,6 +11,7 @@ import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-c
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
 import { VocabExamplePopover } from "@/features/hanzihome/components/vocab/VocabExamplePopover";
 import {
+ DeferredBlock,
  GlyphBudgetProvider,
  splitGlyphBudget,
  useGlyphBudget,
@@ -36,37 +38,46 @@ function TextbookVocabularyCards({
  return vocabulary.map((word, index) => {
   const example = examples?.get(word.id);
   return (
-   <VocabPreviewRow
-    key={word.id}
-    hanzi={word.hanzi}
-    pinyin={word.pinyin}
-    hanviet={displayMode.showMeaning ? word.hanviet : ""}
-    category={word.pos}
-    meaning={displayMode.showMeaning ? word.meaning : ""}
-    rawMeaning={word.meaning}
-    rawHanviet={word.hanviet}
-    header={
-     <GlyphBudgetProvider value={glyphBudgets[index] ?? 0}>
-      <SpeakableBusinessChineseText
-       pronunciationId={word.id}
-       text={word.hanzi}
-       sourcePinyin={word.pinyin}
-       displayMode={displayMode}
-       variant="body"
-      />
-     </GlyphBudgetProvider>
-    }
-    footerAction={
-     example ? (
-      <VocabExamplePopover
-       hanzi={word.hanzi}
-       example={example}
-       showTranslation={displayMode.showMeaning}
-       label={t("content.examples")}
-      />
-     ) : null
-    }
-   />
+   <GlyphBudgetProvider key={word.id} value={glyphBudgets[index] ?? 0}>
+    <DeferredBlock
+     standIn={(observe) => (
+      <Card ref={observe} variant="vocabulary" padding="sm" className="min-h-40 min-w-0">
+       <span lang="zh-CN">{word.hanzi}</span>
+       {displayMode.showPinyin ? ` ${word.pinyin}` : null}
+       {displayMode.showMeaning ? ` ${word.hanviet} ${word.meaning}` : null}
+      </Card>
+     )}
+    >
+     <VocabPreviewRow
+      hanzi={word.hanzi}
+      pinyin={word.pinyin}
+      hanviet={displayMode.showMeaning ? word.hanviet : ""}
+      category={word.pos}
+      meaning={displayMode.showMeaning ? word.meaning : ""}
+      rawMeaning={word.meaning}
+      rawHanviet={word.hanviet}
+      header={
+       <SpeakableBusinessChineseText
+        pronunciationId={word.id}
+        text={word.hanzi}
+        sourcePinyin={word.pinyin}
+        displayMode={displayMode}
+        variant="body"
+       />
+      }
+      footerAction={
+       example ? (
+        <VocabExamplePopover
+         hanzi={word.hanzi}
+         example={example}
+         showTranslation={displayMode.showMeaning}
+         label={t("content.examples")}
+        />
+       ) : null
+      }
+     />
+    </DeferredBlock>
+   </GlyphBudgetProvider>
   );
  });
 }

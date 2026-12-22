@@ -45,6 +45,7 @@ type ReaderSegmentGlyphContext = {
  annotations: readonly ReaderAnnotation[];
  analysis?: ContextualPronunciationAnalysis;
  inlinePinyin: boolean;
+ hasPinyin: boolean;
  showPinyin: boolean;
  vocabularyByStart: LearnerGlyphModel["vocabularyByStart"];
  separableVerbByStart: LearnerGlyphModel["separableVerbByStart"];
@@ -67,6 +68,7 @@ function createReaderGlyphModel(context: ReaderSegmentGlyphContext): LearnerGlyp
   annotations,
   analysis,
   inlinePinyin,
+  hasPinyin,
   showPinyin,
   vocabularyByStart,
   separableVerbByStart,
@@ -90,7 +92,7 @@ function createReaderGlyphModel(context: ReaderSegmentGlyphContext): LearnerGlyp
   rubyPinyin: inlinePinyin && showPinyin && analysis !== undefined,
   vocabularyByStart,
   separableVerbByStart,
-  pinyinVisible: showPinyin && (inlinePinyin || Boolean(segment.pinyin)),
+  pinyinVisible: showPinyin && (inlinePinyin || hasPinyin),
   pinyinPeek,
   pinyinInspectable: true,
   onInspectPinyin: (glyph, element) => {
@@ -143,11 +145,14 @@ export function ReaderSegmentGlyphs({
  segment,
  analysis,
  inlinePinyin,
+ hasPinyin,
  annotations,
 }: {
  segment: ReaderGlyphSegment;
  analysis?: ContextualPronunciationAnalysis;
  inlinePinyin: boolean;
+ /** The segment has Pinyin on a line of its own. */
+ hasPinyin: boolean;
  annotations: readonly ReaderAnnotation[];
 }) {
  const { value: display } = useReaderDisplay();
@@ -238,6 +243,7 @@ export function ReaderSegmentGlyphs({
   annotations,
   analysis,
   inlinePinyin,
+  hasPinyin,
   showPinyin: display.showPinyin,
   vocabularyByStart,
   separableVerbByStart,

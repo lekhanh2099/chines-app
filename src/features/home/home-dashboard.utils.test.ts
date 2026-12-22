@@ -82,7 +82,7 @@ describe("Home textbook continuation", () => {
   expect(groups).toHaveLength(4);
   expect(groups.every((group) => group.books[0]?.lesson?.isRecent === false)).toBe(true);
   expect(groups.find((group) => group.id === "static:khau-ngu")?.books[0]?.lesson).toMatchObject({
-   href: "/hsk/khau-ngu-tc1?lesson=1&tab=all",
+   href: "/hsk/khau-ngu-tc1/1",
    lessonNumber: 1,
   });
  });
@@ -91,7 +91,7 @@ describe("Home textbook continuation", () => {
    bookResume: { "static:khau-ngu": { lessonId: "khau-ngu-lesson-09", module: "practice" } },
   });
   expect(groups.find((group) => group.id === "static:khau-ngu")?.books[0]?.lesson).toMatchObject({
-   href: "/hsk/khau-ngu-tc1?lesson=9&tab=practice",
+   href: "/hsk/khau-ngu-tc1/9?tab=practice",
    lessonNumber: 9,
    isRecent: true,
   });
@@ -120,7 +120,7 @@ describe("Home textbook continuation", () => {
    });
    expect(order[0]).toEqual({
     id: "static:khau-ngu",
-    href: "/hsk/khau-ngu-tc1?lesson=3&tab=practice",
+    href: "/hsk/khau-ngu-tc1/3?tab=practice",
    });
    expect(order[1]?.id).toBe("catalog:a");
    // Books without a recorded time follow in library order.
@@ -141,7 +141,7 @@ describe("Home textbook continuation", () => {
    });
    expect(order[1]).toEqual({
     id: "static:nhip-cau",
-    href: "/hsk/nhip-cau-han-ngu?lesson=3&tab=text",
+    href: "/hsk/nhip-cau-han-ngu/3?tab=text",
    });
   });
 
@@ -166,11 +166,11 @@ describe("Home textbook continuation", () => {
    });
    expect(order[0]).toEqual({
     id: "static:nhip-cau",
-    href: "/hsk/nhip-cau-han-ngu?lesson=3&tab=text",
+    href: "/hsk/nhip-cau-han-ngu/3?tab=text",
    });
    expect(order[1]).toEqual({
     id: "static:khau-ngu",
-    href: "/hsk/khau-ngu-tc1?lesson=3&tab=practice",
+    href: "/hsk/khau-ngu-tc1/3?tab=practice",
    });
   });
 

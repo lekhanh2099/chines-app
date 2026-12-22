@@ -124,7 +124,9 @@ const NoteFolderRowSchema = z.object({
 type NoteFolderRow = z.infer<typeof NoteFolderRowSchema>;
 
 const noteListSelect =
- "id, revision, title, tags, status, category, short_id, updated_at, linked_lesson_id, folder_id, reading_status, source_url, source_host, source_label, source_author, source_published_at, source_captured_at";
+ "id, revision, title, tags, status, category, short_id, updated_at, linked_lesson_id, folder_id, reading_status, source_url, source_host, source_label, source_author, source_published_at, source_captured_at, lesson_note_links(note_id, target_type, target_key, relation_type, updated_at)";
+const noteDetailSelect =
+ "*, lesson_note_links(note_id, target_type, target_key, relation_type, updated_at)";
 
 const NoteListRowSchema = DbNoteSchema.pick({
  revision: true,
@@ -179,55 +181,18 @@ function toNoteLinkSummary(row: LessonNoteLinkRow): NoteLinkSummary {
  };
 }
 
-async function getLessonNoteLinksForNotes(
- supabase: AppSupabaseClient,
- userId: string,
- noteIds: string[],
-): Promise<Map<string, NoteLinkSummary[]>> {
- const linksByNoteId = new Map<string, NoteLinkSummary[]>();
- if (noteIds.length === 0) return linksByNoteId;
+const LinkedNoteListRowSchema = NoteListRowSchema.extend({
+ lesson_note_links: LessonNoteLinkRowSchema.array(),
+});
+const LinkedNoteRowSchema = DbNoteSchema.extend({
+ lesson_note_links: LessonNoteLinkRowSchema.array(),
+});
 
- const pageSize = 1000;
- const noteBatchSize = 200;
- for (let batchStart = 0; batchStart < noteIds.length; batchStart += noteBatchSize) {
-  const batch = noteIds.slice(batchStart, batchStart + noteBatchSize);
-  for (let from = 0; ; from += pageSize) {
-   const { data, error } = await supabase
-    .from("lesson_note_links")
-    .select("note_id, target_type, target_key, relation_type, updated_at")
-    .eq("user_id", userId)
-    .in("note_id", batch)
-    .order("id", { ascending: true })
-    .range(from, from + pageSize - 1);
-   if (error) throw error;
-   const rows = LessonNoteLinkRowSchema.array().parse(data ?? []);
-   for (const row of rows) {
-    const link = toNoteLinkSummary(row);
-    const existingLinks = linksByNoteId.get(link.noteId) ?? [];
-    existingLinks.push(link);
-    linksByNoteId.set(link.noteId, existingLinks);
-   }
-   if (rows.length < pageSize) break;
-  }
- }
-
- return linksByNoteId;
-}
-
-async function attachLessonLinks(
- supabase: AppSupabaseClient,
- userId: string,
- notes: NoteListRow[],
-): Promise<NoteListItem[]> {
- const linksByNoteId = await getLessonNoteLinksForNotes(
-  supabase,
-  userId,
-  notes.map((note) => note.id),
- );
-
- return notes.map((note) => ({
+/** Rows of a `noteListSelect` read: every note comes with its lesson links in one request. */
+function toNoteListItems(rows: z.infer<typeof LinkedNoteListRowSchema>[]): NoteListItem[] {
+ return rows.map(({ lesson_note_links: links, ...note }) => ({
   ...note,
-  links: linksByNoteId.get(note.id) ?? [],
+  links: links.map(toNoteLinkSummary),
  }));
 }
 
@@ -240,22 +205,24 @@ export async function getUserNotes(
  supabase: AppSupabaseClient,
  userId: string,
 ): Promise<NoteListItem[]> {
- const notes: NoteListRow[] = [];
+ const notes: NoteListItem[] = [];
  const pageSize = 1000;
  for (let from = 0; ; from += pageSize) {
   const { data, error } = await supabase
    .from("notes")
    .select(noteListSelect)
    .eq("user_id", userId)
+   .eq("lesson_note_links.user_id", userId)
    .order("updated_at", { ascending: false })
    .order("id", { ascending: true })
+   .order("id", { ascending: true, referencedTable: "lesson_note_links" })
    .range(from, from + pageSize - 1);
   if (error) throw error;
-  const rows = NoteListRowSchema.array().parse(data ?? []);
-  notes.push(...rows);
+  const rows = LinkedNoteListRowSchema.array().parse(data ?? []);
+  notes.push(...toNoteListItems(rows));
   if (rows.length < pageSize) break;
  }
- return attachLessonLinks(supabase, userId, notes);
+ return notes;
 }
 
 /** Fetch a bounded list for lightweight dashboard surfaces. */
@@ -268,7 +235,9 @@ export async function getRecentUserNotes(
   .from("notes")
   .select(noteListSelect)
   .eq("user_id", userId)
+  .eq("lesson_note_links.user_id", userId)
   .order("updated_at", { ascending: false })
+  .order("id", { ascending: true, referencedTable: "lesson_note_links" })
   .limit(limit);
 
  if (error) {
@@ -276,7 +245,7 @@ export async function getRecentUserNotes(
   throw error;
  }
 
- return attachLessonLinks(supabase, userId, NoteListRowSchema.array().parse(data || []));
+ return toNoteListItems(LinkedNoteListRowSchema.array().parse(data ?? []));
 }
 
 /** Fetch notes by category */
@@ -285,7 +254,7 @@ export async function getNotesByCategory(
  userId: string,
  category: NoteCategory,
 ): Promise<NoteListItem[]> {
- const notes: NoteListRow[] = [];
+ const notes: NoteListItem[] = [];
  const pageSize = 1000;
  for (let from = 0; ; from += pageSize) {
   const { data, error } = await supabase
@@ -293,15 +262,17 @@ export async function getNotesByCategory(
    .select(noteListSelect)
    .eq("user_id", userId)
    .eq("category", category)
+   .eq("lesson_note_links.user_id", userId)
    .order("updated_at", { ascending: false })
    .order("id", { ascending: true })
+   .order("id", { ascending: true, referencedTable: "lesson_note_links" })
    .range(from, from + pageSize - 1);
   if (error) throw error;
-  const rows = NoteListRowSchema.array().parse(data ?? []);
-  notes.push(...rows);
+  const rows = LinkedNoteListRowSchema.array().parse(data ?? []);
+  notes.push(...toNoteListItems(rows));
   if (rows.length < pageSize) break;
  }
- return attachLessonLinks(supabase, userId, notes);
+ return notes;
 }
 
 /** Fetch a single note by ID */
@@ -312,9 +283,11 @@ export async function getNoteById(
 ): Promise<NullableNoteDetail> {
  const { data, error } = await supabase
   .from("notes")
-  .select("*")
+  .select(noteDetailSelect)
   .eq("id", noteId)
   .eq("user_id", userId)
+  .eq("lesson_note_links.user_id", userId)
+  .order("id", { ascending: true, referencedTable: "lesson_note_links" })
   .maybeSingle();
 
  if (error) {
@@ -326,11 +299,8 @@ export async function getNoteById(
   return null;
  }
 
- const linksByNoteId = await getLessonNoteLinksForNotes(supabase, userId, [noteId]);
- return {
-  ...DbNoteSchema.parse(data),
-  links: linksByNoteId.get(noteId) ?? [],
- };
+ const { lesson_note_links: links, ...note } = LinkedNoteRowSchema.parse(data);
+ return { ...note, links: links.map(toNoteLinkSummary) };
 }
 
 /* ══════════════════════════════════════════
@@ -513,15 +483,17 @@ export async function searchNotesByTitle(
   .from("notes")
   .select(noteListSelect)
   .eq("user_id", userId)
+  .eq("lesson_note_links.user_id", userId)
   .ilike("title", `%${query}%`)
   .order("updated_at", { ascending: false })
+  .order("id", { ascending: true, referencedTable: "lesson_note_links" })
   .limit(limit);
 
  if (error) {
   logger.error("[NotesService] search error:", error);
   return [];
  }
- return attachLessonLinks(supabase, userId, NoteListRowSchema.array().parse(data || []));
+ return toNoteListItems(LinkedNoteListRowSchema.array().parse(data ?? []));
 }
 
 const NoteSearchRowSchema = DbNoteSchema.pick({

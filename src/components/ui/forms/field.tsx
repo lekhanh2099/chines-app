@@ -14,14 +14,7 @@ type FieldErrorItem = z.infer<z.ZodOptional<z.ZodObject<{ message: z.ZodOptional
 
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
  return (
-  <fieldset
-   data-slot="field-set"
-   className={cn(
-    "flex flex-col gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3",
-    className,
-   )}
-   {...props}
-  />
+  <fieldset data-slot="field-set" className={cn("flex flex-col gap-4", className)} {...props} />
  );
 }
 
@@ -59,10 +52,9 @@ const fieldVariants = cva("group/field flex w-full gap-2 data-[invalid=true]:tex
  variants: {
   orientation: {
    vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
-   horizontal:
-    "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:translate-y-px",
+   horizontal: "flex-row items-center *:data-[slot=field-label]:flex-auto",
    responsive:
-    "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:translate-y-px",
+    "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto",
   },
  },
  defaultVariants: {
@@ -101,8 +93,7 @@ function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>)
   <Label
    data-slot="field-label"
    className={cn(
-    "group/field-label peer/field-label inline-flex gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border *:data-[slot=field]:p-2.5 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10",
-    "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
+    "group/field-label peer/field-label inline-flex gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
     className,
    )}
    {...props}
@@ -133,11 +124,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
    align="left"
    leading="normal"
    data-slot="field-description"
-   className={cn(
-    "group-has-data-horizontal/field:text-balance",
-    "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
-    className,
-   )}
+   className={cn("[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary", className)}
    {...props}
   />
  );

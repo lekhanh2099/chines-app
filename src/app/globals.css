@@ -100,7 +100,7 @@
 }
 
 @utility ui-btn-compact {
- @apply min-h-8 gap-1 rounded-lg px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5;
+ @apply min-h-8 gap-1 rounded-lg px-2 text-xs *:data-[icon=inline-end]:-mr-0.5 *:data-[icon=inline-start]:-ml-0.5;
  & svg:not([class*="size-"]) {
   width: 0.875rem;
   height: 0.875rem;
@@ -534,6 +534,12 @@ video {
  block-size: auto;
 }
 
+/* A button icon reaches into the padding, so in an icon-only button the content box is narrower
+   than the icon and the limit above would shrink it. */
+.ui-btn > [data-icon] {
+ max-inline-size: none;
+}
+
 [data-shell],
 [data-page],
 [data-panel],
@@ -693,12 +699,6 @@ body {
  overflow-x: clip;
 }
 
-.page-shell:has(.hanzihome-workspace-page) {
- min-block-size: 0;
- overflow: hidden;
- padding-block-end: 0;
-}
-
 .no-scrollbar {
  scrollbar-width: none;
  -ms-overflow-style: none;
@@ -723,6 +723,8 @@ body {
 }
 
 .hanzihome-workspace-page {
+ /* Clips absolutely placed labels here, so main never gets anything to scroll. */
+ position: relative;
  block-size: 100%;
  min-block-size: 0;
  overflow: hidden;

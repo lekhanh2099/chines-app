@@ -149,7 +149,7 @@ describe("GET /api/hanzihome/search", () => {
   const lesson = payload.results.find(
    (result) => result.item.id === "textbook-lesson:boya-9e-advanced-1-lesson-01",
   );
-  expect(lesson?.item.href).toBe("/textbooks/boya-9e-advanced-1?lesson=1");
+  expect(lesson?.item.href).toBe("/textbooks/boya-9e-advanced-1/1");
  });
 
  it("reads each owner's notes live and never serves them to another owner", async () => {
