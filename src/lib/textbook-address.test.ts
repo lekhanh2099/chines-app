@@ -7,6 +7,7 @@ describe("textbookPath", () => {
   ["/hsk/han-thuong-mai", "/hsk/han-thuong-mai"],
   ["/hsk/han-thuong-mai/12", "/hsk/han-thuong-mai"],
   ["/hsk/han-thuong-mai/12/vocab", "/hsk/han-thuong-mai"],
+  ["/hsk/han-thuong-mai/12%2Fvocab", "/hsk/han-thuong-mai"],
   ["/hsk/han-thuong-mai/12/settings", "/hsk/han-thuong-mai/12/settings"],
   ["/skills/nghe-han-ngu-3/2", "/skills/nghe-han-ngu-3"],
   ["/textbooks/hanyu-q2-shang/3", "/textbooks/hanyu-q2-shang"],

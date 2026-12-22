@@ -19,9 +19,10 @@ export const textbookLessonTabs: readonly string[] = [
  * Every lesson of these books has a page of its own that is built before anyone opens it:
  * `/hsk/doc-hieu/4` is the fourth lesson of the book `/hsk/doc-hieu`. The server renders the page of
  * an open tab with the address that ends in the tab, while the browser shows the one of the lesson.
+ * On Vercel the slash before that tab is encoded: `/hsk/doc-hieu/4%2Fvocab`.
  */
 const bookOrLessonPath = new RegExp(
- `^(/hsk/(?:han-thuong-mai|nhip-cau-han-ngu|doc-hieu|khau-ngu-tc1)|/skills/nghe-han-ngu-3|/textbooks/[a-z0-9_-]+)(?:/\\d+(?:/(?:${textbookLessonTabs.join("|")}))?)?$`,
+ `^(/hsk/(?:han-thuong-mai|nhip-cau-han-ngu|doc-hieu|khau-ngu-tc1)|/skills/nghe-han-ngu-3|/textbooks/[a-z0-9_-]+)(?:/\\d+(?:(?:/|%2F)(?:${textbookLessonTabs.join("|")}))?)?$`,
  "u",
 );
 

@@ -293,6 +293,9 @@ Owns CI/release checks, audits and import tooling.
 - The open tab is part of the query, because the browser switches tabs by itself. A page that
   is loaded with a tab is rewritten to `/hsk/doc-hieu/4/vocab` (`next.config.ts`). That page is
   rendered when it is first asked for after a deployment, and kept.
+- While Vercel renders that page, `usePathname` gives `/hsk/doc-hieu/4%2Fvocab`. In the browser
+  and with `next start` it gives the address of the lesson. React keeps the attributes that the
+  server drew, so markup that depends on the path compares `textbookPath(pathname)`.
 - What a prerendered page shows for the query is read with `src/hooks/useAddressQuery.ts`.
   `useSearchParams` would leave everything up to the nearest Suspense boundary out of the page.
 - `<Link>` fetches a prerendered page completely as soon as it is visible. Turn that off with
