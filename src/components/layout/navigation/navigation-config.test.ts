@@ -15,6 +15,9 @@ describe("navigation configuration", () => {
   expect(studyResumeHref("/dictation?resume=1&clipId=c+1&mode=passage")).toBe(
    "/dictation?resume=1&clipId=c+1&mode=passage",
   );
+  expect(studyResumeHref("/hsk/grammar?level=HSK3&point=hsk3-1")).toBe(
+   "/hsk/grammar?level=HSK3&point=hsk3-1",
+  );
   expect(studyResumeHref("/tts?text=private")).toBe("/tts");
   expect(studyResumeHref("/speaking-drills?topic=gt-b3-c1&text=private")).toBe(
    "/speaking-drills?topic=gt-b3-c1",

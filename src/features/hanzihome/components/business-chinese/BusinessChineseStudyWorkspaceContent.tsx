@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useSelector } from "@tanstack/react-store";
@@ -14,10 +15,12 @@ import {
  type TextbookBookSummary,
  type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
+import { GlyphBudgetProvider } from "@/features/reader/components/glyph-budget";
 import { ReaderServicesContext, useReaderDisplay } from "@/features/reader/runtime/reader-context";
 import { cn } from "@/lib/utils";
 import { readingFocusStore } from "@/stores/shell/reading-focus-store";
 import { BusinessChineseAnnotationsContext } from "./business-chinese-annotations-context";
+import { LESSON_GLYPH_BUDGET } from "./business-chinese-glyph-budget";
 import { BusinessChineseGrammarNavigationMenu } from "./BusinessChineseGrammarNavigation";
 import { BusinessChineseHeaderContextBridge } from "./BusinessChineseHeaderContextBridge";
 import { BusinessChineseLessonHeading } from "./BusinessChineseOverviewCard";
@@ -144,7 +147,8 @@ export function BusinessChineseStudyWorkspaceContent({
  }, []);
  const selectSection = useCallback(
   (sectionId: string) => {
-   revealSection(sectionId);
+   // The scroll needs the section itself, not the short placeholder it replaces.
+   flushSync(() => revealSection(sectionId));
    scrollAppContentToElement(findSectionElement(sectionId), {
     behavior: "smooth",
     block: "start",
@@ -287,33 +291,35 @@ export function BusinessChineseStudyWorkspaceContent({
            hasListeningDock ? "pb-24 scroll-pb-24" : "relative",
           )}
          >
-          <BusinessChineseWorkspaceViews
-           lesson={lesson}
-           activeView={activeView}
-           onActiveViewChange={onActiveViewChange}
-           displayMode={displayMode}
-           effectiveDisplayMode={effectiveDisplayMode}
-           readerContent={readerContent}
-           readerToolbar={readerToolbar}
-           bookKey={bookKey}
-           annotationError={annotationError}
-           annotationsError={annotationsError}
-           lessonSections={lessonSections}
-           practice={practice}
-           vocabSearch={vocabSearch}
-           sectionReaders={sectionReaders}
-           textReaderDocument={textReaderDocument}
-           pip={pip}
-           reviewMode={reviewMode}
-           onReviewModeChange={setSelectedReviewMode}
-           onSelectSection={selectSection}
-           revealedSectionIds={revealedSectionIds}
-           onRevealSection={revealSection}
-           showGrammarNavigation={showGrammarNavigation}
-           focusMode={focusMode}
-           isInteractivePracticeOpen={isInteractivePracticeOpen}
-           onInteractivePracticeOpenChange={setIsInteractivePracticeOpen}
-          />
+          <GlyphBudgetProvider value={LESSON_GLYPH_BUDGET}>
+           <BusinessChineseWorkspaceViews
+            lesson={lesson}
+            activeView={activeView}
+            onActiveViewChange={onActiveViewChange}
+            displayMode={displayMode}
+            effectiveDisplayMode={effectiveDisplayMode}
+            readerContent={readerContent}
+            readerToolbar={readerToolbar}
+            bookKey={bookKey}
+            annotationError={annotationError}
+            annotationsError={annotationsError}
+            lessonSections={lessonSections}
+            practice={practice}
+            vocabSearch={vocabSearch}
+            sectionReaders={sectionReaders}
+            textReaderDocument={textReaderDocument}
+            pip={pip}
+            reviewMode={reviewMode}
+            onReviewModeChange={setSelectedReviewMode}
+            onSelectSection={selectSection}
+            revealedSectionIds={revealedSectionIds}
+            onRevealSection={revealSection}
+            showGrammarNavigation={showGrammarNavigation}
+            focusMode={focusMode}
+            isInteractivePracticeOpen={isInteractivePracticeOpen}
+            onInteractivePracticeOpenChange={setIsInteractivePracticeOpen}
+           />
+          </GlyphBudgetProvider>
          </div>
         </TabsContent>
        </Tabs>

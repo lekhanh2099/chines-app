@@ -1,21 +1,45 @@
 "use client";
 
-import type { useTranslations } from "next-intl";
+import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 
-import type { ContextualPronunciationAnalysis } from "@/lib/pronunciation/contextual-pronunciation";
-import type { ReaderAnnotation } from "../runtime/reader-services";
-import type {
+import { wordPinyinKey } from "@/features/hanzihome/vocabulary-index/word-key";
+import {
+ analyzeContextualPronunciation,
+ formatContextualReadingUnitPinyin,
+ getContextualReadingUnits,
+ type ContextualPronunciationAnalysis,
+} from "@/lib/pronunciation/contextual-pronunciation";
+import type { ReaderAnnotation, ReaderServices } from "../runtime/reader-services";
+import {
  useReaderCommands,
+ useReaderDisplay,
+ useReaderPlaybackProgress,
+ useReaderPlaybackStartOffset,
  useReaderPlaybackStatus,
- useReaderSegment,
  useReaderServices,
+ type useReaderSegment,
 } from "../runtime/reader-context";
-import type { LearnerGlyphModel } from "./learner-glyphs";
+import {
+ characterLabel,
+ useCharacterLabelTemplates,
+ type CharacterLabelTemplates,
+} from "./character-label";
+import {
+ indexSeparableVerbs,
+ renderLearnerGrapheme,
+ renderLearnerReadingUnit,
+ useLearnerPinyinPeek,
+ type LearnerGlyphModel,
+} from "./learner-glyphs";
+
+const readerGraphemeSegmenter = new Intl.Segmenter("zh-CN", { granularity: "grapheme" });
+
+type ReaderGlyphSegment = NonNullable<ReturnType<typeof useReaderSegment>>;
 
 /** Everything one Reader segment's glyph model reads during render. */
-export type ReaderSegmentGlyphContext = {
- segment: NonNullable<ReturnType<typeof useReaderSegment>>;
- segmentId: string;
+type ReaderSegmentGlyphContext = {
+ segment: ReaderGlyphSegment;
  graphemes: Intl.SegmentData[];
  glyphs: ReadonlyMap<number, ContextualPronunciationAnalysis["glyphs"][number]>;
  annotations: readonly ReaderAnnotation[];
@@ -31,13 +55,13 @@ export type ReaderSegmentGlyphContext = {
  services: ReturnType<typeof useReaderServices>;
  commands: ReturnType<typeof useReaderCommands>;
  textLabels: ReturnType<typeof useTranslations<"Reader.document.text">>;
+ characterLabels: CharacterLabelTemplates;
 };
 
 /** Reader segment glyph state: Reader annotations, playback progress and play-from-character. */
-export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): LearnerGlyphModel {
+function createReaderGlyphModel(context: ReaderSegmentGlyphContext): LearnerGlyphModel {
  const {
   segment,
-  segmentId,
   graphemes,
   glyphs,
   annotations,
@@ -53,6 +77,7 @@ export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): Lear
   services,
   commands,
   textLabels,
+  characterLabels,
  } = context;
  const currentOffset = Math.min(
   segment.zh.length - 1,
@@ -71,13 +96,13 @@ export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): Lear
   onInspectPinyin: (glyph, element) => {
    if (analysis === undefined) return;
    services.pronunciationReview?.onInspect({
-    segmentId,
+    segmentId: segment.id,
     analysis,
     glyph,
     rect: element.getBoundingClientRect(),
    });
   },
-  labels: textLabels,
+  labels: characterLabels,
   stateFor: (grapheme) => {
    const annotation = annotations.find(
     (item) =>
@@ -99,16 +124,133 @@ export function createReaderGlyphModel(context: ReaderSegmentGlyphContext): Lear
     actionLabel: annotation
      ? textLabels("openAnnotation", { text: annotation.text })
      : playable
-       ? textLabels("playFromCharacter", { character: grapheme.segment })
+       ? characterLabel(characterLabels.playFromCharacter, grapheme.segment)
        : "",
     onActivate: annotation
      ? (element) => services.annotations?.onOpen(annotation, element.getBoundingClientRect())
      : undefined,
     onDoubleActivate: playable
-     ? () => commands.playFromCharacter(segmentId, grapheme.index)
+     ? () => commands.playFromCharacter(segment.id, grapheme.index)
      : undefined,
     noteText: annotation?.noteText ?? "",
    };
   },
  };
+}
+
+/** One segment's Hanzi with ruby Pinyin, vocabulary peeks and play-from-character. */
+export function ReaderSegmentGlyphs({
+ segment,
+ analysis,
+ inlinePinyin,
+ annotations,
+}: {
+ segment: ReaderGlyphSegment;
+ analysis?: ContextualPronunciationAnalysis;
+ inlinePinyin: boolean;
+ annotations: readonly ReaderAnnotation[];
+}) {
+ const { value: display } = useReaderDisplay();
+ const services = useReaderServices();
+ const commands = useReaderCommands();
+ const progress = useReaderPlaybackProgress(segment.id);
+ const status = useReaderPlaybackStatus(segment.id);
+ const startOffset = useReaderPlaybackStartOffset(segment.id);
+ const textLabels = useTranslations("Reader.document.text");
+ const characterLabels = useCharacterLabelTemplates();
+ const graphemes = useMemo(() => [...readerGraphemeSegmenter.segment(segment.zh)], [segment.zh]);
+ const separableVerbByStart = useMemo(
+  () => (display.showSeparableVerbs ? indexSeparableVerbs(segment.zh) : undefined),
+  [display.showSeparableVerbs, segment.zh],
+ );
+ const vocabulary =
+  display.revealMode !== "tap" && segment.kind !== "heading" ? services.vocabulary : undefined;
+ const hasVocabulary = Boolean(vocabulary?.length);
+ const fallbackAnalysis = useMemo(
+  () =>
+   (hasVocabulary || !display.showPinyin) && !analysis && /\p{Script=Han}/u.test(segment.zh)
+    ? analyzeContextualPronunciation({ text: segment.zh, sourcePinyin: segment.pinyin ?? null })
+    : undefined,
+  [analysis, display.showPinyin, hasVocabulary, segment],
+ );
+ const glyphAnalysis =
+  analysis ?? (fallbackAnalysis?.normalizedText === segment.zh ? fallbackAnalysis : undefined);
+ const glyphs = useMemo(
+  () => new Map(glyphAnalysis?.glyphs.map((glyph) => [glyph.start, glyph]) ?? []),
+  [glyphAnalysis],
+ );
+ const readingUnits = useMemo(
+  () =>
+   services.pronunciationReview?.readingUnitsBySegmentId.get(segment.id) ??
+   (glyphAnalysis && (hasVocabulary || !display.showPinyin)
+    ? getContextualReadingUnits(glyphAnalysis)
+    : []),
+  [display.showPinyin, glyphAnalysis, hasVocabulary, segment.id, services.pronunciationReview],
+ );
+ const vocabularyByStart = useMemo<NonNullable<LearnerGlyphModel["vocabularyByStart"]>>(() => {
+  const matches = new Map<number, NonNullable<ReaderServices["vocabulary"]>[number]>();
+  if (!vocabulary?.length || !glyphAnalysis) return matches;
+  const boundaries = new Set([0, ...readingUnits.map((unit) => unit.end)]);
+  for (const item of vocabulary) {
+   if (!item.word || !item.meaning.trim()) continue;
+   for (
+    let start = glyphAnalysis.normalizedText.indexOf(item.word);
+    start >= 0;
+    start = glyphAnalysis.normalizedText.indexOf(item.word, start + 1)
+   ) {
+    const end = start + item.word.length;
+    if (!boundaries.has(start) || !boundaries.has(end)) continue;
+    for (const unit of readingUnits) {
+     if (unit.type !== "hanzi" || unit.start < start || unit.end > end) continue;
+     const current = matches.get(unit.start);
+     const lexicalPinyin = glyphs.get(unit.start)?.lexicalPinyin;
+     if (
+      !current ||
+      item.word.length > current.word.length ||
+      (current.word === item.word &&
+       item.word === unit.text &&
+       wordPinyinKey(item.word, item.pinyin) ===
+        wordPinyinKey(
+         unit.text,
+         (unit.text.length === 1 ? lexicalPinyin : undefined) ??
+          formatContextualReadingUnitPinyin(glyphAnalysis, unit) ??
+          "",
+        ))
+     ) {
+      matches.set(unit.start, item);
+     }
+    }
+   }
+  }
+  return matches;
+ }, [glyphAnalysis, glyphs, readingUnits, vocabulary]);
+ const pinyinPeek = useLearnerPinyinPeek(
+  glyphAnalysis !== undefined && (vocabularyByStart.size > 0 || !display.showPinyin),
+ );
+ if (!services.speech && annotations.length === 0 && !inlinePinyin && !pinyinPeek) {
+  return segment.zh;
+ }
+
+ const glyphModel = createReaderGlyphModel({
+  segment,
+  graphemes,
+  glyphs,
+  annotations,
+  analysis,
+  inlinePinyin,
+  showPinyin: display.showPinyin,
+  vocabularyByStart,
+  separableVerbByStart,
+  pinyinPeek,
+  status,
+  progress,
+  startOffset,
+  services,
+  commands,
+  textLabels,
+  characterLabels,
+ });
+ return glyphAnalysis !== undefined && readingUnits.length > 0
+  ? readingUnits.map((unit) => renderLearnerReadingUnit(glyphModel, glyphAnalysis, unit))
+  : graphemes.map((grapheme, index) => renderLearnerGrapheme(glyphModel, grapheme, index));
 }

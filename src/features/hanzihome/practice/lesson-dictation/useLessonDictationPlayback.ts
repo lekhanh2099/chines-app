@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { claimAudioFocus, releaseAudioFocus } from "@/lib/audio/audio-focus";
+import { playbackTickDelay } from "@/lib/audio/playback-tick";
 
 import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
@@ -39,7 +40,7 @@ export function useLessonDictationPlayback({
 }) {
  const tts = useSharedMandarinTts();
  const audioRef = useRef<HTMLAudioElement>(null);
- const frameRef = useRef(0);
+ const tickTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
  const loopTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
  const clipIndexRef = useRef(-1);
  const passageIndexRef = useRef(0);
@@ -75,13 +76,13 @@ export function useLessonDictationPlayback({
   return element;
  };
 
- const stopFrameLoop = () => {
-  if (frameRef.current !== 0) cancelAnimationFrame(frameRef.current);
-  frameRef.current = 0;
+ const stopTicking = () => {
+  clearTimeout(tickTimerRef.current);
+  tickTimerRef.current = undefined;
  };
 
  const pauseAudio = () => {
-  stopFrameLoop();
+  stopTicking();
   audioRef.current?.pause();
   setIsAudioPlaying(false);
  };
@@ -93,19 +94,22 @@ export function useLessonDictationPlayback({
   tts.stop();
  };
 
- // Runs once per animation frame while the recording plays; refreshed after every render.
- const frameHandlerRef = useRef<() => void>(() => {});
- const scheduleFrame = () => {
-  frameRef.current = requestAnimationFrame(() => frameHandlerRef.current());
+ // Runs for each reported position and at the end of each span; refreshed after every render.
+ const tickHandlerRef = useRef<() => void>(() => {});
+ const scheduleTick = (delayMs: number) => {
+  stopTicking();
+  tickTimerRef.current = setTimeout(() => tickHandlerRef.current(), delayMs);
  };
- const handleFrame = () => {
+ const handleTick = () => {
   const element = audioRef.current;
   if (!element) return;
   const time = element.currentTime;
+  let boundarySec = Infinity;
   setCurrentSec(time);
 
   if (mode === LessonDictationMode.Sentence) {
    const clip = entries[clipIndexRef.current]?.audio;
+   if (clip) boundarySec = clip.endSec;
    if (clip && time >= clip.endSec) {
     pauseAudio();
     element.currentTime = clip.endSec;
@@ -135,11 +139,13 @@ export function useLessonDictationPlayback({
     }
     if (pauseAfterSentence) return;
    }
+   const sentenceEndSec = entries[passageIndexRef.current]?.audio?.endSec ?? time;
+   boundarySec = sentenceEndSec > time ? sentenceEndSec : passageSpan.endSec;
   }
-  scheduleFrame();
+  scheduleTick(playbackTickDelay(time, boundarySec, element.playbackRate));
  };
  useEffect(() => {
-  frameHandlerRef.current = handleFrame;
+  tickHandlerRef.current = handleTick;
  });
 
  // Another player took the speakers: pause the recording only (TTS yields on its own).
@@ -158,7 +164,7 @@ export function useLessonDictationPlayback({
   clearLoopTimer();
   ttsRunRef.current += 1;
   tts.stop();
-  stopFrameLoop();
+  stopTicking();
   element.playbackRate = rate;
   element.currentTime = fromSec;
   setCurrentSec(fromSec);
@@ -168,7 +174,7 @@ export function useLessonDictationPlayback({
    .then(() => {
     setIsAudioLoading(false);
     setIsAudioPlaying(true);
-    scheduleFrame();
+    scheduleTick(0);
    })
    .catch(() => {
     setIsAudioLoading(false);
@@ -299,7 +305,7 @@ export function useLessonDictationPlayback({
 
  const releaseAudio = useEffectEvent(() => {
   clearLoopTimer();
-  stopFrameLoop();
+  stopTicking();
   audioRef.current?.pause();
   tts.stop();
  });

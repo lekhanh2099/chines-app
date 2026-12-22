@@ -1,6 +1,6 @@
 import { AppScrollViewport } from "@/components/layout/scroll/AppScrollViewport";
 import { Header } from "@/components/layout/header/Header";
-import { MobileBottomNavigation, Sidebar } from "@/components/layout/navigation/Sidebar";
+import { MobileBottomNavigation } from "@/components/layout/navigation/Sidebar";
 import { UnsavedDraftNavigationGuard } from "@/components/layout/navigation/UnsavedDraftNavigationGuard";
 import { AppShellFrame } from "@/components/layout/shell/AppShellFrame";
 import { AppNotificationToasts } from "@/components/layout/runtime/AppNotificationToasts";
@@ -9,26 +9,24 @@ import {
  GlobalHeaderStudyDialogs,
  GlobalHeaderStudySettingsItems,
 } from "@/features/hanzihome/components/layout/GlobalHeaderControls";
+import { HanziHomeSidebar } from "@/features/hanzihome/components/layout/ContentCapabilityViews";
 import { HanziHomeGlobalSearchBridge } from "@/features/hanzihome/search/HanziHomeGlobalSearchBridge";
 import { HanziTypographyPreferenceBridge } from "@/features/hanzihome/typography/HanziTypographyPreferenceBridge";
 import { DialogueVoicePreferenceBridge } from "@/features/hanzihome/speech/DialogueVoicePreferenceBridge";
 import { LearningStateSyncAgent } from "@/features/hanzihome/hooks/useLearningState";
-import { hasHanziHomeContentCapability } from "@/features/hanzihome/server/content-capability";
+import { LearningProgressSyncAgent } from "@/features/personal-learning/sync/LearningProgressSyncAgent";
 import { ShadowingScriptAgent } from "@/features/youtube-shadowing/runtime/ShadowingScriptAgent";
-import { requireAuthenticatedRoute } from "@/lib/api/authenticated-route";
-import { connection } from "next/server";
+import { Suspense } from "react";
 
-export default async function AppLayout({
+/**
+ * The proxy admits the learner before any page is served. This layout stays free of request data so
+ * that pages which do not need any are prerendered; account state loads in the browser.
+ */
+export default function AppLayout({
  children,
 }: Readonly<{
  children: React.ReactNode;
 }>) {
- await connection();
- const auth = await requireAuthenticatedRoute();
- const canManageContent =
-  auth.authenticated &&
-  (await hasHanziHomeContentCapability(auth.context.supabase, auth.context.user.id));
-
  return (
   <UnsavedDraftNavigationGuard>
    <LearningStateSyncAgent />
@@ -36,14 +34,17 @@ export default async function AppLayout({
    <DialogueVoicePreferenceBridge />
    <DailyReadingNotificationAgent />
    <ShadowingScriptAgent />
+   <LearningProgressSyncAgent />
    <AppNotificationToasts />
-   <AppShellFrame sidebar={<Sidebar canManageContent={canManageContent} />}>
+   <AppShellFrame sidebar={<HanziHomeSidebar />}>
     <Header
      actions={<GlobalHeaderStudyDialogs />}
      quickSettingsExtras={<GlobalHeaderStudySettingsItems />}
      quickListeningExtras={<GlobalHeaderStudySettingsItems listening />}
     />
-    <HanziHomeGlobalSearchBridge />
+    <Suspense fallback={null}>
+     <HanziHomeGlobalSearchBridge />
+    </Suspense>
     <AppScrollViewport className="page-shell nova-page scrollbar-soft">
      {children}
     </AppScrollViewport>

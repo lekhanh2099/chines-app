@@ -3,22 +3,20 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
-import { decodeJson, encodeJson } from "@/lib/schema/storage";
 
-import { DEFAULT_PRACTICE_MODE } from "../model/practice-mode";
 import {
- shadowingHistorySchema,
+ readShadowingHistory,
+ shadowingHistoryQueryKey,
+ shadowingHistoryStorageKey,
+ writeShadowingHistory,
+} from "../local/shadowing-history-storage";
+import { DEFAULT_PRACTICE_MODE } from "../model/practice-mode";
+import { nextSaveTime } from "../model/save-time";
+import {
+ shadowingProgressSchema,
  type ShadowingPreparedScript,
  type ShadowingProgress,
 } from "../model/youtube-transcript.schemas";
-
-function readHistory(storageKey: string): ShadowingProgress[] {
- try {
-  return decodeJson(window.localStorage.getItem(storageKey) ?? "", shadowingHistorySchema) ?? [];
- } catch {
-  return [];
- }
-}
 
 /**
  * Owns the per-account list of videos the learner has saved progress for, newest first.
@@ -27,29 +25,33 @@ function readHistory(storageKey: string): ShadowingProgress[] {
 export function useShadowingProgressHistory() {
  const { userId, isResolved } = useClientSession();
  const queryClient = useQueryClient();
- const storageKey = `hanzihome:shadowing-progress:v1:${userId ?? "guest"}`;
- const queryKey = ["youtube-shadowing", "progress", storageKey];
+ const storageKey = shadowingHistoryStorageKey(userId ?? "guest");
+ const queryKey = shadowingHistoryQueryKey(storageKey);
  const { data, isPending } = useQuery({
   queryKey,
   enabled: isResolved,
   staleTime: Number.POSITIVE_INFINITY,
-  queryFn: () => readHistory(storageKey),
+  queryFn: () => readShadowingHistory(storageKey),
  });
 
  const writeHistory = (history: ShadowingProgress[]) => {
-  const encoded = encodeJson(history, shadowingHistorySchema);
-  if (!encoded) return false;
-  window.localStorage.setItem(storageKey, encoded);
+  writeShadowingHistory(storageKey, history);
   queryClient.setQueryData(queryKey, history);
   return true;
  };
 
  const saveProgress = (progress: ShadowingProgress) => {
   if (!isResolved) return false;
+  const entry = shadowingProgressSchema.safeParse(progress);
+  if (!entry.success) return false;
   try {
+   const history = readShadowingHistory(storageKey);
+   const replaced = history.find((item) => item.videoId === progress.videoId);
    return writeHistory([
-    progress,
-    ...readHistory(storageKey).filter((item) => item.videoId !== progress.videoId),
+    replaced
+     ? { ...entry.data, savedAt: nextSaveTime(replaced.savedAt, progress.savedAt) }
+     : entry.data,
+    ...history.filter((item) => item !== replaced),
    ]);
   } catch {
    return false;
@@ -58,13 +60,15 @@ export function useShadowingProgressHistory() {
 
  /**
   * Keeps a script that was fetched, transcribed or translated in the background, so the
-  * work is not repeated. A video already in the list keeps its place and resume position.
+  * work is not repeated. A video already in the list keeps its place and resume position, and a
+  * script the learner pasted, maybe on another device meanwhile, only yields to another one.
   */
  const savePreparedScript = (videoId: string, title: string, script: ShadowingPreparedScript) => {
   if (!isResolved) return false;
   try {
-   const history = readHistory(storageKey);
+   const history = readShadowingHistory(storageKey);
    const existing = history.find((item) => item.videoId === videoId);
+   if (existing?.source === "manual" && script.source !== "manual") return false;
    if (existing) {
     return writeHistory(
      history.map((item) =>

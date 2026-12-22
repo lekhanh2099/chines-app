@@ -15,12 +15,7 @@ import { BrandWordmark } from "./BrandWordmark";
 import { filterNavigationGroupsForContentCapability, navigationItems } from "./navigation-config";
 import { MobileBottomNavigation, shouldBlockActiveNavigation, Sidebar } from "./Sidebar";
 
-vi.mock("next/navigation", () => ({
- useSearchParams: () => currentSearchParams,
-}));
-
 let currentPathname = "/skills";
-let currentSearchParams = new URLSearchParams();
 
 vi.mock("@/i18n/navigation", () => ({
  Link: ({ children, ...props }: ComponentProps<"a">) => <a {...props}>{children}</a>,
@@ -49,7 +44,6 @@ describe("Sidebar translations", () => {
  afterEach(() => {
   sidebarStore.actions.setCollapsed(false);
   currentPathname = "/skills";
-  currentSearchParams = new URLSearchParams();
  });
 
  it.each(localeCases)(
@@ -254,7 +248,6 @@ describe("Sidebar translations", () => {
 
  it("keeps the lesson library active inside a catalog lesson workspace", async () => {
   currentPathname = "/hanzihome";
-  currentSearchParams = new URLSearchParams("courseId=hanyu&bookId=book-1&lesson=2&module=grammar");
   const messages = await loadAppMessages("vi");
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
@@ -270,19 +263,17 @@ describe("Sidebar translations", () => {
   expect(activeLinks).toHaveLength(1);
   expect(activeLinks[0]).toContain('href="/hanzihome"');
   currentPathname = "/skills";
-  currentSearchParams = new URLSearchParams();
  });
 
  it.each([
-  ["/skills", ""],
-  ["/shadowing", "v=oLHfnK9IVZs"],
-  ["/speaking-drills", "topic=topic-1"],
-  ["/daily-reading", "document=doc-1"],
-  ["/conversation", ""],
-  ["/dictation", ""],
- ])("keeps the skills hub active on desktop and mobile for %s?%s", async (pathname, query) => {
+  "/skills",
+  "/shadowing",
+  "/speaking-drills",
+  "/daily-reading",
+  "/conversation",
+  "/dictation",
+ ])("keeps the skills hub active on desktop and mobile for %s", async (pathname) => {
   currentPathname = pathname;
-  currentSearchParams = new URLSearchParams(query);
   const messages = await loadAppMessages("vi");
   const sidebarMarkup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
@@ -309,7 +300,6 @@ describe("Sidebar translations", () => {
   expect(activeMobileLinks).toHaveLength(1);
   expect(activeMobileLinks[0]).toContain('href="/skills"');
   currentPathname = "/skills";
-  currentSearchParams = new URLSearchParams();
  });
 
  it("allows clicking active skillsHub only from an alias route, preserving other prefix routes", () => {
@@ -318,7 +308,7 @@ describe("Sidebar translations", () => {
     itemId: "skillsHub",
     active: true,
     pathname: "/shadowing",
-    searchParams: new URLSearchParams(),
+    search: "",
     isPending: false,
    }),
   ).toBe(false);
@@ -328,7 +318,7 @@ describe("Sidebar translations", () => {
     itemId: "notes",
     active: true,
     pathname: "/notes/abc",
-    searchParams: new URLSearchParams(),
+    search: "",
     isPending: false,
    }),
   ).toBe(true);
@@ -338,10 +328,25 @@ describe("Sidebar translations", () => {
     itemId: "skillsHub",
     active: true,
     pathname: "/skills",
-    searchParams: new URLSearchParams(),
+    search: "",
     isPending: false,
    }),
   ).toBe(true);
+ });
+
+ it.each([
+  { search: "?lesson=2", blocked: false },
+  { search: "", blocked: true },
+ ])("blocks the active lesson library link only without a query: $search", (testCase) => {
+  expect(
+   shouldBlockActiveNavigation({
+    itemId: "lessons",
+    active: true,
+    pathname: "/hanzihome",
+    search: testCase.search,
+    isPending: false,
+   }),
+  ).toBe(testCase.blocked);
  });
 
  it.each(["/hsk", "/hsk/grammar"])("preserves the HSK selection on %s", async (pathname) => {

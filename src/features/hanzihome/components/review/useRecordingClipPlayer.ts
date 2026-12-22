@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { claimAudioFocus, releaseAudioFocus } from "@/lib/audio/audio-focus";
+import { playbackTickDelay } from "@/lib/audio/playback-tick";
 import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
 
 export function recordingClipKey(clip: DictationAudioClip): string {
@@ -17,27 +18,25 @@ export function useRecordingClipPlayer() {
  const audioRef = useRef<HTMLAudioElement | null>(null);
  const activeClipRef = useRef<DictationAudioClip | null>(null);
  const onEndedRef = useRef<(() => void) | null>(null);
- const frameRef = useRef(0);
+ const tickTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
  const playTokenRef = useRef(0);
 
  const [isPlaying, setIsPlaying] = useState(false);
  const [currentSec, setCurrentSec] = useState(0);
  const [loadedClipKey, setLoadedClipKey] = useState<string | null>(null);
 
- const stopFrameLoop = useCallback(() => {
-  if (frameRef.current !== 0) {
-   cancelAnimationFrame(frameRef.current);
-   frameRef.current = 0;
-  }
+ const stopTicking = useCallback(() => {
+  clearTimeout(tickTimerRef.current);
+  tickTimerRef.current = undefined;
  }, []);
 
  const pauseClip = useCallback(() => {
   playTokenRef.current += 1;
-  stopFrameLoop();
+  stopTicking();
   onEndedRef.current = null;
   audioRef.current?.pause();
   setIsPlaying(false);
- }, [stopFrameLoop]);
+ }, [stopTicking]);
 
  const stopClip = useCallback(() => {
   pauseClip();
@@ -49,7 +48,7 @@ export function useRecordingClipPlayer() {
 
  const finishClip = useCallback(
   (endSec: number) => {
-   stopFrameLoop();
+   stopTicking();
    const element = audioRef.current;
    if (element) {
     element.pause();
@@ -61,17 +60,20 @@ export function useRecordingClipPlayer() {
    onEndedRef.current = null;
    onEnded?.();
   },
-  [stopFrameLoop],
+  [stopTicking],
  );
 
- const frameHandlerRef = useRef<() => void>(() => {});
- const scheduleFrame = useCallback(() => {
-  stopFrameLoop();
-  frameRef.current = requestAnimationFrame(() => frameHandlerRef.current());
- }, [stopFrameLoop]);
+ const tickHandlerRef = useRef<() => void>(() => {});
+ const scheduleTick = useCallback(
+  (delayMs: number) => {
+   stopTicking();
+   tickTimerRef.current = setTimeout(() => tickHandlerRef.current(), delayMs);
+  },
+  [stopTicking],
+ );
 
  useEffect(() => {
-  frameHandlerRef.current = () => {
+  tickHandlerRef.current = () => {
    const element = audioRef.current;
    const clip = activeClipRef.current;
    if (!element || !clip) return;
@@ -81,9 +83,9 @@ export function useRecordingClipPlayer() {
     finishClip(clip.endSec);
     return;
    }
-   scheduleFrame();
+   scheduleTick(playbackTickDelay(time, clip.endSec, element.playbackRate));
   };
- }, [finishClip, scheduleFrame]);
+ }, [finishClip, scheduleTick]);
 
  const getElement = useCallback(() => {
   if (audioRef.current) return audioRef.current;
@@ -120,7 +122,7 @@ export function useRecordingClipPlayer() {
        return;
       }
       setIsPlaying(true);
-      scheduleFrame();
+      scheduleTick(0);
      })
      .catch(() => {
       if (playTokenRef.current !== token) return;
@@ -137,7 +139,7 @@ export function useRecordingClipPlayer() {
    element.addEventListener("loadedmetadata", begin, { once: true });
    element.load();
   },
-  [getElement, pauseClip, scheduleFrame],
+  [getElement, pauseClip, scheduleTick],
  );
 
  const playClip = useCallback(
@@ -211,12 +213,12 @@ export function useRecordingClipPlayer() {
  useEffect(
   () => () => {
    releaseAudioFocus(pauseClip);
-   stopFrameLoop();
+   stopTicking();
    onEndedRef.current = null;
    audioRef.current?.pause();
    audioRef.current = null;
   },
-  [pauseClip, stopFrameLoop],
+  [pauseClip, stopTicking],
  );
 
  return {

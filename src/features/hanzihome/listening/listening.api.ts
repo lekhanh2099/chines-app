@@ -1,10 +1,11 @@
+import { versionedContentUrl } from "@/lib/content-version";
 import { JsonValueSchema } from "@/types/json";
 import { listeningLessonBundleSchema } from "./listening.schemas";
 
 export async function fetchHanziHomeListeningLesson(lessonId: string) {
- const response = await fetch(`/api/hanzihome/listening/lessons/${encodeURIComponent(lessonId)}`, {
-  cache: "no-store",
- });
+ const response = await fetch(
+  versionedContentUrl(`/api/hanzihome/listening/lessons/${encodeURIComponent(lessonId)}`),
+ );
  const payload = JsonValueSchema.parse(await response.json().catch(() => null));
 
  if (!response.ok) {

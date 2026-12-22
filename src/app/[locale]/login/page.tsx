@@ -10,6 +10,12 @@ import { TextField } from "@/components/tanstack-form/field/TextField";
 import { PasswordField } from "@/components/tanstack-form/field/PasswordField";
 import { Button } from "@/components/ui/actions/button";
 import { AppLogoMark } from "@/components/layout/navigation/AppLogoMark";
+import {
+ finishAccountTransition,
+ isAccountTransitionOpen,
+ openAccountTransition,
+ preloadAccountTransition,
+} from "@/components/layout/runtime/account-transition";
 import { FieldGroup } from "@/components/ui/forms/field";
 import { Spinner } from "@/components/ui/feedback/spinner";
 import { Card } from "@/components/ui/layout/card";
@@ -119,10 +125,18 @@ export default function LoginPage() {
  }, [t]);
 
  useEffect(() => {
-  if (isResolved && user && !document.querySelector("#zhuo-account-transition[open]")) {
-   window.location.replace(getLocalizedNextPathFromUrl());
-  }
- }, [getLocalizedNextPathFromUrl, isResolved, user]);
+  if (!isResolved || !user) return;
+  // While a session cannot be renewed, the server would send its learner right back to this page.
+  void supabase.auth.getSession().then(({ data }) => {
+   if (data.session && !isAccountTransitionOpen()) {
+    window.location.replace(getLocalizedNextPathFromUrl());
+   }
+  });
+ }, [getLocalizedNextPathFromUrl, isResolved, supabase, user]);
+
+ useEffect(() => {
+  void preloadAccountTransition();
+ }, []);
 
  async function signInWithGoogle() {
   setOauthLoading(true);
@@ -152,14 +166,8 @@ export default function LoginPage() {
   validators: { onChange: activeSchema, onSubmit: activeSchema },
   onSubmit: async ({ value }) => {
    if (isLogin) {
-    const transition =
-     typeof document === "undefined"
-      ? null
-      : document.querySelector<HTMLDialogElement>("#zhuo-account-transition");
-    if (transition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-     transition.showModal();
-    }
-    const nextPath = transition?.open ? getLocalizedNextPathFromUrl() : undefined;
+    const transition = openAccountTransition();
+    const nextPath = transition ? getLocalizedNextPathFromUrl() : undefined;
 
     try {
      const { error } = await supabase.auth.signInWithPassword({
@@ -180,12 +188,8 @@ export default function LoginPage() {
      }
 
      toast.success(t("toast.loginSuccess"));
-     if (nextPath) {
-      if (transition?.open) {
-       await Promise.allSettled(
-        transition.getAnimations({ subtree: true }).map((animation) => animation.finished),
-       );
-      }
+     if (transition && nextPath) {
+      await finishAccountTransition(transition);
       window.location.replace(nextPath);
      }
     } catch (error) {

@@ -1,0 +1,488 @@
+"use client";
+
+import {
+ isPinyinSelectionActive,
+ selectablePinyinAttribute,
+} from "@/features/reader/runtime/pinyin-selection";
+import {
+ useCallback,
+ useContext,
+ useMemo,
+ useState,
+ type ComponentProps,
+ type KeyboardEvent,
+ type MouseEvent,
+ type ReactNode,
+} from "react";
+import { glyphActionClassName } from "@/components/ui/focus-ring";
+import { Typography, type TypographyProps } from "@/components/ui/display/typography";
+import { getHanziTypographyStyle } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
+import { getActiveCharacterIndex } from "@/features/hanzihome/components/lesson-overview/progressive-study-text-utils";
+import { ContextualReaderText } from "@/features/hanzihome/components/reading/ContextualReaderText";
+import { useOptionalMandarinTtsControls } from "@/features/speech/MandarinTtsProvider";
+import {
+ characterLabel,
+ useCharacterLabelTemplates,
+} from "@/features/reader/components/character-label";
+import {
+ renderLearnerGrapheme,
+ useLearnerPinyinPeek,
+ type LearnerGlyphModel,
+} from "@/features/reader/components/learner-glyphs";
+import {
+ analyzeContextualPronunciation,
+ type ContextualPronunciationAnalysis,
+ type ContextualPronunciationGlyph,
+} from "@/features/hanzihome/pronunciation/contextual-pronunciation";
+import { getChineseSpeechSegments } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
+import {
+ useReaderPronunciationSessionActions,
+ useReaderPronunciationSessionOverrides,
+} from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
+import { defaultTextbookDisplaySettings } from "@/features/hanzihome/utils/learning-state";
+import type { ReaderSegment } from "@/features/reader/model/reader-document.types";
+import { useReaderCommands, useReaderSelector } from "@/features/reader/runtime/reader-context";
+import {
+ ReaderPronunciationReviewPopover,
+ type ReaderPronunciationSaveInput,
+} from "@/features/reading/components/ReaderPronunciationReviewPopover";
+import type { ReaderSurfacePronunciationTarget } from "@/features/reading/model/reading-interactions";
+import { cn } from "@/lib/utils";
+import { BusinessChineseAnnotationsContext } from "./business-chinese-annotations-context";
+import { isChineseOnlyText } from "./business-chinese-study-utils";
+
+const chineseGraphemeSegmenter = new Intl.Segmenter("zh-CN", {
+ granularity: "grapheme",
+});
+
+export type BusinessChineseTextProps = {
+ pronunciationId: string;
+ text: string;
+ displayMode?: LessonDisplayMode;
+ sourcePinyin?: string;
+ variant?: TypographyProps<"div">["variant"];
+ weight?: TypographyProps<"div">["weight"];
+ compactHanzi?: boolean;
+ learnerContent?: boolean;
+ speakable?: boolean;
+};
+
+export const practiceBlankPattern = /[_＿]{3,}/u;
+
+export function PracticeBlank() {
+ return (
+  <span
+   data-practice-blank="true"
+   className="inline-block min-w-14 rounded-md border border-dashed border-border-default bg-surface-muted px-2 py-0.5 text-center text-text-muted align-baseline"
+  >
+   ___
+  </span>
+ );
+}
+
+/** The Hanzi size a lesson text uses for its role, and whether its Pinyin can be shown. */
+export function businessChineseTextDisplay({
+ displayMode,
+ sourcePinyin,
+ variant,
+ compactHanzi,
+ learnerContent,
+}: Pick<
+ BusinessChineseTextProps,
+ "displayMode" | "sourcePinyin" | "variant" | "compactHanzi" | "learnerContent"
+>): { displayMode: LessonDisplayMode; showPinyin: boolean } {
+ const settings: LessonDisplayMode = { ...defaultTextbookDisplaySettings, ...displayMode };
+ const isTitle = variant === "pageTitle" || variant === "sectionTitle" || variant === "cardTitle";
+ return {
+  displayMode: isTitle
+   ? { ...settings, hanziSize: "lg" }
+   : compactHanzi && !learnerContent
+     ? { ...settings, hanziSize: "md" }
+     : settings,
+  showPinyin: settings.showPinyin && (settings.autoDetectPinyin || Boolean(sourcePinyin?.trim())),
+ };
+}
+
+/** Gives a Chinese-only learner title one accessible name instead of one per character. */
+export function BusinessChineseTextHeading({
+ text,
+ variant,
+ learnerContent = false,
+ children,
+}: Pick<BusinessChineseTextProps, "text" | "variant" | "learnerContent"> & {
+ children: ReactNode;
+}) {
+ const isHeading = learnerContent && (variant === "sectionTitle" || variant === "cardTitle");
+ return isHeading && isChineseOnlyText(text) ? (
+  <div role="heading" aria-level={variant === "cardTitle" ? 3 : 2} aria-label={text}>
+   {children}
+  </div>
+ ) : (
+  children
+ );
+}
+
+/** Lesson text with per-character playback, Pinyin inspection and peeks. */
+export function BusinessChineseGlyphText({
+ pronunciationId,
+ text,
+ displayMode: propDisplayMode,
+ sourcePinyin,
+ variant = "bodySmall",
+ weight,
+ compactHanzi = false,
+ learnerContent = false,
+ speakable: speakableProp,
+}: BusinessChineseTextProps) {
+ const { displayMode, showPinyin } = useMemo(
+  () =>
+   businessChineseTextDisplay({
+    displayMode: propDisplayMode,
+    sourcePinyin,
+    variant,
+    compactHanzi,
+    learnerContent,
+   }),
+  [compactHanzi, learnerContent, propDisplayMode, sourcePinyin, variant],
+ );
+ const annotationsContext = useContext(BusinessChineseAnnotationsContext);
+ const tts = useOptionalMandarinTtsControls();
+ const pronunciationSessionActions = useReaderPronunciationSessionActions();
+ const pronunciationOverrides = useReaderPronunciationSessionOverrides(pronunciationId);
+ const readerCommands = useReaderCommands();
+ const canPlayFromCharacter = useReaderSelector(
+  (state) =>
+   state.content.segmentIds.includes(pronunciationId) &&
+   (!learnerContent || state.content.segmentsById[pronunciationId]?.zh === text),
+ );
+ const speakable = speakableProp ?? canPlayFromCharacter;
+ const playbackProgress = useReaderSelector((state) =>
+  state.playback.segmentId === pronunciationId && state.playback.status !== "idle"
+   ? state.playback.progress
+   : -1,
+ );
+ const playbackStartOffset = useReaderSelector((state) =>
+  state.playback.segmentId === pronunciationId && state.playback.status !== "idle"
+   ? state.playback.startOffset
+   : 0,
+ );
+ const [pronunciationPreview, setPronunciationPreview] =
+  useState<ReaderSurfacePronunciationTarget | null>(null);
+ const segment = useMemo<ReaderSegment>(
+  () => ({
+   id: pronunciationId,
+   kind: "sentence",
+   zh: text,
+   pinyin: sourcePinyin,
+  }),
+  [pronunciationId, sourcePinyin, text],
+ );
+ const analysis = useMemo(
+  () =>
+   analyzeContextualPronunciation({
+    text,
+    sourcePinyin: sourcePinyin ?? null,
+    overrides: pronunciationOverrides,
+   }),
+  [pronunciationOverrides, sourcePinyin, text],
+ );
+ const playbackStartCharacterIndex = Array.from(text.slice(0, playbackStartOffset)).length;
+ const activeCharacterIndex =
+  playbackProgress >= 0
+   ? getActiveCharacterIndex(
+      Array.from(text).length,
+      playbackStartCharacterIndex,
+      Math.max(0, Array.from(text).length - playbackStartCharacterIndex),
+      playbackProgress,
+     )
+   : -1;
+ const inspectPronunciation = useCallback(
+  (glyph: ContextualPronunciationGlyph, rect: DOMRect) => {
+   setPronunciationPreview({
+    segment,
+    index: 0,
+    analysis,
+    glyph,
+    rect,
+   });
+  },
+  [analysis, segment],
+ );
+ const savePronunciation = useCallback(
+  (input: ReaderPronunciationSaveInput) => {
+   pronunciationSessionActions.upsert(pronunciationId, text, input);
+   setPronunciationPreview(null);
+  },
+  [pronunciationId, pronunciationSessionActions, text],
+ );
+ const resetPronunciation = useCallback(() => {
+  if (pronunciationPreview === null) return;
+  const token = pronunciationPreview.analysis.tokens.find(
+   (item) =>
+    item.type === "hanzi" &&
+    item.start <= pronunciationPreview.glyph.start &&
+    item.end >= pronunciationPreview.glyph.end,
+  );
+  pronunciationSessionActions.remove(
+   pronunciationId,
+   token?.start ?? pronunciationPreview.glyph.start,
+   token?.end ?? pronunciationPreview.glyph.end,
+  );
+  setPronunciationPreview(null);
+ }, [pronunciationId, pronunciationPreview, pronunciationSessionActions]);
+ const pronunciationConfirmed =
+  pronunciationPreview?.glyph.evidence.includes("manual-override") ?? false;
+ const playFromGlyph =
+  speakable && (canPlayFromCharacter || tts)
+   ? (start: number) => {
+      if (canPlayFromCharacter) readerCommands.playFromCharacter(pronunciationId, start);
+      else {
+       const speechSegments = getChineseSpeechSegments(text.normalize("NFC").slice(start));
+       if (speechSegments.length > 0) tts?.speakSequence(speechSegments);
+      }
+     }
+   : undefined;
+
+ const chineseOnly = isChineseOnlyText(text);
+ const content =
+  chineseOnly && !(learnerContent && practiceBlankPattern.test(text)) ? (
+   <ContextualReaderText
+    analysis={analysis}
+    displayMode={displayMode}
+    showPinyin={showPinyin}
+    pinyinPresentation="ruby"
+    sourcePinyin={sourcePinyin}
+    activeCharacterIndex={activeCharacterIndex}
+    paragraphId={pronunciationId}
+    readerAnnotations={annotationsContext?.readerAnnotations}
+    onOpenReaderAnnotation={annotationsContext?.onOpenReaderAnnotation}
+    speakable={speakable}
+    onGlyphClick={playFromGlyph}
+    onGlyphInspect={inspectPronunciation}
+   />
+  ) : (
+   <BusinessChineseMixedText
+    analysis={analysis}
+    displayMode={displayMode}
+    showPinyin={showPinyin}
+    variant={variant}
+    weight={weight}
+    learnerContent={learnerContent}
+    onGlyphInspect={inspectPronunciation}
+    activeCharacterIndex={chineseOnly ? activeCharacterIndex : -1}
+    onGlyphClick={playFromGlyph}
+   />
+  );
+
+ return (
+  <>
+   <BusinessChineseTextHeading text={text} variant={variant} learnerContent={learnerContent}>
+    {content}
+   </BusinessChineseTextHeading>
+   {pronunciationPreview ? (
+    <ReaderPronunciationReviewPopover
+     target={pronunciationPreview}
+     confirmed={pronunciationConfirmed}
+     saveScope="session"
+     onClose={() => setPronunciationPreview(null)}
+     onSave={savePronunciation}
+     onReset={pronunciationConfirmed ? resetPronunciation : undefined}
+    />
+   ) : null}
+  </>
+ );
+}
+
+function BusinessChineseMixedText({
+ analysis,
+ displayMode,
+ showPinyin,
+ variant,
+ weight,
+ onGlyphInspect,
+ learnerContent,
+ activeCharacterIndex = -1,
+ onGlyphClick,
+}: {
+ analysis: ContextualPronunciationAnalysis;
+ displayMode: LessonDisplayMode;
+ showPinyin: boolean;
+ variant: TypographyProps<"div">["variant"];
+ weight?: TypographyProps<"div">["weight"];
+ onGlyphInspect: (glyph: ContextualPronunciationGlyph, rect: DOMRect) => void;
+ learnerContent: boolean;
+ activeCharacterIndex?: number;
+ onGlyphClick?: ComponentProps<typeof ContextualReaderText>["onGlyphClick"];
+}) {
+ const labels = useCharacterLabelTemplates();
+ const pinyinPeek = useLearnerPinyinPeek(!showPinyin);
+ const glyphByStart = useMemo(
+  () => new Map(analysis.glyphs.map((glyph) => [glyph.start, glyph])),
+  [analysis.glyphs],
+ );
+ const graphemes = useMemo(
+  () => [...chineseGraphemeSegmenter.segment(analysis.normalizedText)],
+  [analysis.normalizedText],
+ );
+ const blanks = useMemo(
+  () => (learnerContent ? [...analysis.normalizedText.matchAll(/[_＿]{3,}/gu)] : []),
+  [analysis.normalizedText, learnerContent],
+ );
+ const hanziStyle = useMemo(
+  () => getHanziTypographyStyle(displayMode, { size: learnerContent ? undefined : "inherit" }),
+  [displayMode, learnerContent],
+ );
+ const rtClassName = learnerContent ? "mixed-ruby-rt" : "mixed-ruby-rt-cloze";
+ const glyphModel: LearnerGlyphModel = {
+  graphemes,
+  glyphByStart,
+  rubyPinyin: false,
+  pinyinVisible: showPinyin,
+  pinyinPeek,
+  pinyinInspectable: false,
+  onInspectPinyin: () => undefined,
+  labels,
+  stateFor: (grapheme, index) => ({
+   highlighted: false,
+   highlightColor: "",
+   active: index === activeCharacterIndex,
+   actionLabel: onGlyphClick ? characterLabel(labels.playFromCharacter, grapheme.segment) : "",
+   onDoubleActivate: onGlyphClick
+    ? () => onGlyphClick(grapheme.index, grapheme.index + grapheme.segment.length)
+    : undefined,
+   noteText: "",
+  }),
+ };
+
+ const nodes: ReactNode[] = [];
+ let plainBuffer = "";
+ let hanziBuffer: ReactNode[] = [];
+ let hanziRunStart = -1;
+ let blankCursor = 0;
+
+ const flushPlain = () => {
+  if (plainBuffer.length === 0) return;
+  nodes.push(plainBuffer);
+  plainBuffer = "";
+ };
+
+ const flushHanzi = () => {
+  if (hanziBuffer.length === 0) return;
+  nodes.push(
+   <span key={`hanzi:${hanziRunStart}`} lang="zh-CN" style={hanziStyle}>
+    {hanziBuffer}
+   </span>,
+  );
+  hanziBuffer = [];
+  hanziRunStart = -1;
+ };
+
+ for (let index = 0; index < graphemes.length; index += 1) {
+  const grapheme = graphemes[index];
+  if (grapheme === undefined) continue;
+  while (
+   blankCursor < blanks.length &&
+   blanks[blankCursor] !== undefined &&
+   grapheme.index >= blanks[blankCursor].index + blanks[blankCursor][0].length
+  ) {
+   blankCursor += 1;
+  }
+  const currentBlank = blanks[blankCursor];
+  if (
+   currentBlank !== undefined &&
+   grapheme.index >= currentBlank.index &&
+   grapheme.index < currentBlank.index + currentBlank[0].length
+  ) {
+   if (grapheme.index === currentBlank.index) {
+    flushHanzi();
+    flushPlain();
+    nodes.push(<PracticeBlank key={`${grapheme.index}:blank`} />);
+   }
+   continue;
+  }
+
+  const glyph = glyphByStart.get(grapheme.index);
+  const active = index === activeCharacterIndex;
+  if (glyph === undefined) {
+   flushHanzi();
+   if (active) {
+    flushPlain();
+    nodes.push(
+     <span
+      key={`${grapheme.index}:${grapheme.segment}`}
+      className="reading-progress-highlight"
+      aria-current="true"
+     >
+      {grapheme.segment}
+     </span>,
+    );
+   } else {
+    plainBuffer += grapheme.segment;
+   }
+   continue;
+  }
+
+  flushPlain();
+  if (hanziRunStart === -1) hanziRunStart = grapheme.index;
+  const needsPronunciationReview =
+   glyph.isPolyphonic && !glyph.evidence.includes("manual-override");
+  const hanziNode = renderLearnerGrapheme(glyphModel, grapheme, index);
+
+  if (!showPinyin || glyph.spokenPinyin === null) {
+   hanziBuffer.push(hanziNode);
+   continue;
+  }
+
+  hanziBuffer.push(
+   <ruby key={`${grapheme.index}:${grapheme.segment}`}>
+    {hanziNode}
+    <rt className={rtClassName} {...selectablePinyinAttribute}>
+     <span
+      className={cn(glyphActionClassName, needsPronunciationReview && "text-warning")}
+      role="button"
+      tabIndex={0}
+      aria-label={characterLabel(
+       needsPronunciationReview ? labels.inspectUnconfirmedPinyin : labels.inspectPinyin,
+       grapheme.segment,
+      )}
+      title={glyph.alternatives.length > 1 ? glyph.alternatives.join(", ") : undefined}
+      onClick={(event: MouseEvent<HTMLElement>) => {
+       event.stopPropagation();
+       if (isPinyinSelectionActive() && window.getSelection()?.isCollapsed === false) return;
+       onGlyphInspect(glyph, event.currentTarget.getBoundingClientRect());
+      }}
+      onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
+       if (event.key !== "Enter" && event.key !== " ") return;
+       event.preventDefault();
+       onGlyphInspect(glyph, event.currentTarget.getBoundingClientRect());
+      }}
+     >
+      {glyph.spokenPinyin}
+     </span>
+    </rt>
+   </ruby>,
+  );
+ }
+
+ flushHanzi();
+ flushPlain();
+
+ return (
+  <Typography
+   as={learnerContent ? undefined : "div"}
+   variant={variant}
+   weight={weight}
+   // Ruby Pinyin needs a line height relative to the enlarged Hanzi, as in ContextualReaderText.
+   leading={showPinyin ? "learner" : "inherit"}
+   wrapping="preWrap"
+   aria-label={
+    learnerContent && (variant === "sectionTitle" || variant === "cardTitle")
+     ? analysis.normalizedText
+     : undefined
+   }
+  >
+   {nodes}
+  </Typography>
+ );
+}

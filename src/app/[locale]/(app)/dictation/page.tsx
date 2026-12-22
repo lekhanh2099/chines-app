@@ -8,6 +8,9 @@ import {
 import { listStaticStudioCourseLessons } from "@/features/hanzihome/static-json/studio-static-content";
 import { SkillsHubHeaderContext } from "@/features/skills-hub/SkillsHubHeaderContext";
 
+/** Every learner gets the same content, so reopening the page within 30 minutes reuses it. */
+export const unstable_dynamicStaleTime = 1800;
+
 export async function generateMetadata(): Promise<Metadata> {
  const t = await getTranslations("Shell.navigation.items");
  return { title: t("dictation") };

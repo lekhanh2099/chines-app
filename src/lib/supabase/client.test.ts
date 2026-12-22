@@ -11,6 +11,7 @@ vi.mock("@/lib/env/public", () => ({
 }));
 
 import { createClient } from "./client";
+import { fetchAsLearner } from "./client-session";
 
 describe("browser Supabase client", () => {
  it("reuses one client so auth listeners and login/logout flows share one session source", () => {
@@ -22,6 +23,7 @@ describe("browser Supabase client", () => {
   expect(createBrowserClient).toHaveBeenCalledWith(
    "https://example.supabase.co",
    "publishable-test-key",
+   { global: { fetch: fetchAsLearner } },
   );
  });
 });

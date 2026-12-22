@@ -9,7 +9,7 @@ import {
  BasePopoverPositioner,
  BasePopoverTrigger,
 } from "@/components/ui/overlays/base-popover";
-import { useCoarsePointer } from "@/hooks/useCoarsePointer";
+import { hasCoarsePointer } from "@/hooks/useCoarsePointer";
 import { useRouter } from "@/i18n/navigation";
 
 /**
@@ -33,13 +33,12 @@ export function DetailHint({
  children: ReactNode;
 }) {
  const router = useRouter();
- const coarsePointer = useCoarsePointer();
 
  return (
   <Popover.Root
    open={open}
    onOpenChange={(nextOpen, details) => {
-    if (details.reason === "trigger-press" && !coarsePointer) {
+    if (details.reason === "trigger-press" && !hasCoarsePointer()) {
      router.push(href);
      return;
     }

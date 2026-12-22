@@ -1117,6 +1117,15 @@ export const currentApiInventory = [
   internalReason: "Personal Learning state is owned by the authenticated HanziHome reader.",
  }),
  inventoryEntry({
+  currentPath: "/api/personal-learning/sync",
+  methods: ["GET", "PUT"],
+  source: "route",
+  group: "HanziHome đọc",
+  exposure: "internal-only",
+  v1Path: null,
+  internalReason: "Practice records are merged by the learner's own signed-in browsers.",
+ }),
+ inventoryEntry({
   currentPath: "/api/hanzihome/reader/pdf-annotations",
   methods: ["GET", "PUT"],
   source: "route",

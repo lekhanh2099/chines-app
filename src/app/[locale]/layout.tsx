@@ -1,9 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { Metadata } from "next";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { getTimeZone, getTranslations } from "next-intl/server";
 
 import "../globals.css";
 import "../theme-palettes.css";
@@ -12,24 +8,21 @@ import "../responsive-system.css";
 import { Typography } from "@/components/ui/display/typography";
 import { ThemeProvider } from "@/components/layout/theme/ThemeProvider";
 import { AppToaster } from "@/components/layout/runtime/AppToaster";
+import { accountTransitionId } from "@/components/layout/runtime/account-transition";
+import { AppIntlProvider } from "@/components/providers/AppIntlProvider";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 import { TooltipProvider } from "@/components/ui/overlays/tooltip";
 import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
+import { resolveRouteLocale } from "@/i18n/route-locale";
 import { routing } from "@/i18n/routing";
 import { THEME_BOOTSTRAP_SCRIPT } from "@/components/layout/theme/theme-contract";
 
-import { PwaServiceWorkerRetirement } from "@/components/layout/runtime/PwaServiceWorkerRetirement";
+import { PwaServiceWorker } from "@/components/layout/runtime/PwaServiceWorker";
 import { AutoSyncReconnectBridge } from "@/features/hanzihome/components/layout/AutoSyncReconnectBridge";
 import { PinyinSelectionBridge } from "@/features/reader/components/PinyinSelectionBridge";
 
-const accountArtworkPath = join(process.cwd(), "public", "zhuo-account.svg");
-const accountArtwork = existsSync(accountArtworkPath)
- ? readFileSync(accountArtworkPath, "utf8")
- : null;
-
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
- const { locale } = await params;
- if (!hasLocale(routing.locales, locale)) notFound();
+ const locale = await resolveRouteLocale(params);
  const t = await getTranslations({ locale, namespace: "Home.page" });
 
  return {
@@ -54,12 +47,8 @@ export function generateStaticParams() {
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
- const { locale } = await params;
-
- if (!hasLocale(routing.locales, locale)) notFound();
-
- setRequestLocale(locale);
- const messages = await getMessages();
+ const locale = await resolveRouteLocale(params);
+ const timeZone = await getTimeZone();
  const tAuth = await getTranslations("Auth");
 
  return (
@@ -92,24 +81,22 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       </symbol>
      </defs>
     </svg>
-    {accountArtwork ? (
-     <dialog
-      id="zhuo-account-transition"
-      className="account-transition"
-      closedby="none"
-      aria-label={tAuth("transitionPending")}
-     >
-      <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: accountArtwork }} />
-      <Typography as="p" role="status" className="sr-only">
-       {tAuth("transitionPending")}
-      </Typography>
-     </dialog>
-    ) : null}
-    <NextIntlClientProvider locale={locale} messages={messages}>
+    <dialog
+     id={accountTransitionId}
+     className="account-transition"
+     closedby="none"
+     aria-label={tAuth("transitionPending")}
+    >
+     <div aria-hidden="true" data-account-artwork="" />
+     <Typography as="p" role="status" className="sr-only">
+      {tAuth("transitionPending")}
+     </Typography>
+    </dialog>
+    <AppIntlProvider locale={locale} timeZone={timeZone}>
      <ThemeProvider>
       <TooltipProvider>
        <QueryProvider>
-        <PwaServiceWorkerRetirement />
+        <PwaServiceWorker />
         <AutoSyncReconnectBridge />
         <PinyinSelectionBridge />
         <MandarinTtsProvider>{children}</MandarinTtsProvider>
@@ -117,7 +104,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
        <AppToaster />
       </TooltipProvider>
      </ThemeProvider>
-    </NextIntlClientProvider>
+    </AppIntlProvider>
    </body>
   </html>
  );

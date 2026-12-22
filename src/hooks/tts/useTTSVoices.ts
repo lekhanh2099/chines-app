@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
 import type { JsonFieldValue } from "@/types/json";
+import { useClientValue } from "@/hooks/useClientValue";
 import { decodeJson, encodeJson } from "@/lib/schema/storage";
 import {
  DEFAULT_MANDARIN_VOICE,
@@ -37,14 +38,10 @@ function subscribeStoredVoice(onChange: () => void) {
  return () => window.removeEventListener("storage", onChange);
 }
 
-/** Saved zh-CN voice preference; empty during server render and hydration. */
+/** Saved zh-CN voice preference. */
 function getStoredMandarinVoiceSnapshot() {
  const saved = readStoredVoiceName();
  return saved.startsWith("zh-CN-") ? saved : "";
-}
-
-function getServerStoredVoiceSnapshot() {
- return "";
 }
 
 /** Mandarin voice list (fetched once, de-duplicated) and the persisted voice preference. */
@@ -52,16 +49,8 @@ export function useTTSVoices(setState: Dispatch<SetStateAction<TTSState>>) {
  const [voices, setVoices] = useState<TTSVoice[]>([]);
  // An explicit or resolved choice wins over the saved preference.
  const [chosenVoiceName, setChosenVoiceName] = useState("");
- const storedVoiceName = useSyncExternalStore(
-  subscribeStoredVoice,
-  getStoredMandarinVoiceSnapshot,
-  getServerStoredVoiceSnapshot,
- );
- const savedList = useSyncExternalStore(
-  subscribeStoredVoice,
-  getStoredVoicesSnapshot,
-  getServerStoredVoiceSnapshot,
- );
+ const storedVoiceName = useClientValue(subscribeStoredVoice, getStoredMandarinVoiceSnapshot);
+ const savedList = useClientValue(subscribeStoredVoice, getStoredVoicesSnapshot);
  const savedVoices = useMemo(
   () => (savedList ? decodeJson(savedList, TTSVoiceListSchema) : null) ?? [],
   [savedList],
@@ -70,6 +59,8 @@ export function useTTSVoices(setState: Dispatch<SetStateAction<TTSState>>) {
  const availableVoices = voices.length ? voices : savedVoices;
  const selectedVoiceName =
   chosenVoiceName || storedVoiceName || availableVoices[0]?.shortName || "";
+ // Speech can start before the saved preference has rendered; it still uses that voice.
+ const speechVoiceName = selectedVoiceName || getStoredMandarinVoiceSnapshot();
  const voiceLoadControllerRef = useRef<AbortController>(null);
  const voiceLoadPromiseRef = useRef<Promise<TTSVoice[]> | null>(null);
  const voiceLoadErrorRef = useRef<Error>(null);
@@ -158,6 +149,7 @@ export function useTTSVoices(setState: Dispatch<SetStateAction<TTSState>>) {
   voices: availableVoices,
   selectedVoice,
   selectedVoiceName,
+  speechVoiceName,
   setSelectedVoiceName: handleSetSelectedVoiceName,
   loadVoices,
   abortVoiceLoad,

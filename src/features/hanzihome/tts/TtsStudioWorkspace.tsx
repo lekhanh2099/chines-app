@@ -3,7 +3,6 @@
 import { LoaderCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
 
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
@@ -35,17 +34,15 @@ const ttsSampleText =
 export function TtsStudioWorkspace({ sourceText = "" }: { sourceText?: string }) {
  const t = useTranslations("TtsStudio");
  const tts = useSharedMandarinTts();
- const searchParams = useSearchParams();
- const requestedText = searchParams.get("text") ?? "";
  const { speakSequence, setRate, rate, selectedVoiceName, selectedVoice, loadVoices } = tts;
  useEffect(() => {
   // A voice preference saved before the voice list was cached has no display metadata yet.
   if (selectedVoiceName && !selectedVoice) void loadVoices();
  }, [loadVoices, selectedVoice, selectedVoiceName]);
  const { userId } = useClientSession();
- const draftKey = userId && !requestedText && !sourceText ? `tts:studio:v1:${userId}` : "";
+ const draftKey = userId && !sourceText ? `tts:studio:v1:${userId}` : "";
  const [loadedDraft, setLoadedDraft] = useState("");
- const [text, setText] = useState(() => requestedText || sourceText || ttsSampleText);
+ const [text, setText] = useState(sourceText || ttsSampleText);
  const [workspaceTab, setWorkspaceTab] = useState<"compose" | "library">("compose");
  const [title, setTitle] = useState("");
  const [mode, setMode] = useState<TtsSegmentMode>("sentence");

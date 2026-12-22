@@ -86,7 +86,7 @@ jobs:
       const productPatterns = {
        search: "loads the authenticated Search index",
        study: "opens Studio and textbooks online",
-       worker: "retires the legacy worker on the same origin",
+       worker: "retires the legacy worker on the same origin|opens a visited lesson without a network",
        learning: "schedules a review|surfaces a revision conflict",
        reading: "keeps Reader completion explicit|keeps guest Daily Reading",
        pdf: "retains failed PDF strokes|serializes two PDF first creators",
@@ -109,7 +109,7 @@ jobs:
        { match: /^src[/]features[/]hanzihome[/]ai-conversation[/]|^src[/]app[/]api[/]ai[/]conversation[/]/, product: [] },
        { match: /^src[/]components[/]layout[/]navigation[/]UnsavedDraftNavigationGuard[.]/, product: [] },
        { match: /^src[/]features[/]hanzihome[/]search[/]|^src[/]app[/]api[/]hanzihome[/]search-index[/]/, product: ["search"] },
-       { match: /^src[/]features[/]hanzihome[/]local[/]|^public[/]sw[.]js$|^src[/]components[/]layout[/]runtime[/]PwaServiceWorkerRetirement[.]tsx$/, product: ["worker"], fullOnReady: true },
+       { match: /^src[/]features[/]hanzihome[/]local[/]|^public[/]sw[.]js$|^src[/]components[/]layout[/]runtime[/](?:PwaServiceWorker[.]tsx|saved-pages[.]ts)$/, product: ["worker"], fullOnReady: true },
        { match: /^src[/]features[/]daily-reading[/]|^src[/]app[/]api[/]daily-reading[/]/, product: ["reading"] },
        { match: /^src[/]features[/](?:hanzihome|hsk)[/]|^src[/]app[/].*[/](?:hanzihome|hsk|textbooks)[/]|^src[/]app[/]api[/]hanzihome[/]/, product: ["study", "search"], fullOnReady: true },
       ];

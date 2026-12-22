@@ -8,6 +8,9 @@ import {
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { getTextbookLessonOnServer } from "@/features/hanzihome/static-json/course-textbooks.server";
 
+/** Every learner gets the same content, so reopening the page within 30 minutes reuses it. */
+export const unstable_dynamicStaleTime = 1800;
+
 export async function generateMetadata({
  params,
 }: Pick<PageProps<"/[locale]/textbooks/[book]">, "params">): Promise<Metadata> {

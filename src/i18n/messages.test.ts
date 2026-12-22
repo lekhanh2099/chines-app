@@ -48,6 +48,18 @@ describe("i18n message contracts", () => {
   expect(library.openLessonAria).toContain("{title}");
  });
 
+ // Filled by `characterLabel`, which only replaces this placeholder.
+ it.each(appLocales)("%s names one character per Reader character label", async (locale) => {
+  const messages = await loadAppMessages(locale);
+  const { openAnnotation, ...characterLabels } = messages.Reader.document.text;
+
+  expect(openAnnotation).toContain("{text}");
+  for (const label of Object.values(characterLabels)) {
+   expect(label.split("{character}")).toHaveLength(2);
+   expect(label.replace("{character}", "")).not.toMatch(/[{}<>']/u);
+  }
+ });
+
  it.each(appLocales)("%s names every AI task in the registry", async (locale) => {
   const messages = await loadAppMessages(locale);
   const tasks = messages.AiSettings.taskRouting.tasks;

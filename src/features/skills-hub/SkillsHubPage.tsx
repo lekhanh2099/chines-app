@@ -6,6 +6,7 @@ import { PageContainer } from "@/components/layout/workspace/page-container";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
+import { useHanziHomeCanEdit } from "@/features/hanzihome/hooks/useHanziHomeCanEdit";
 import { Link } from "@/i18n/navigation";
 
 import { SkillsHubReadingSection } from "./components/SkillsHubReadingSection";
@@ -13,9 +14,10 @@ import { SkillsHubVideoSection } from "./components/SkillsHubVideoSection";
 import { SkillsHubWeekStrip } from "./components/SkillsHubWeekStrip";
 import { getVisibleSkillsHubSections, skillsHubSectionIdSchema } from "./skills-hub-sections";
 
-export function SkillsHubPage({ canManageContent }: { canManageContent: boolean }) {
+export function SkillsHubPage() {
  const t = useTranslations("SkillsHub");
  const tShell = useTranslations("Shell");
+ const canManageContent = useHanziHomeCanEdit();
 
  // Shadowing and daily reading have their own panels above.
  const otherSections = getVisibleSkillsHubSections(canManageContent).filter(

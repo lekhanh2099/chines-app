@@ -68,6 +68,38 @@ export function getScrollContainerForTarget(target: HTMLElement | null): HTMLEle
  return null;
 }
 
+/** Sections with this class (globals.css) have an estimated height until they come near the screen. */
+const skippedSectionSelector = ".content-auto";
+/** How far ahead the browser lays such sections out, in container heights. */
+const RENDERED_AHEAD = 1.5;
+
+/**
+ * Lays out the section that holds the target, so that the target has its real position and the
+ * browser holds on to it while the sections around it are laid out.
+ */
+function renderSkippedSection(target: HTMLElement): void {
+ const section = target.closest<HTMLElement>(skippedSectionSelector);
+ if (section === null) return;
+ section.style.contentVisibility = "visible";
+ // By the second frame it is on screen, where its class keeps it rendered.
+ window.requestAnimationFrame(() =>
+  window.requestAnimationFrame(() => section.style.removeProperty("content-visibility")),
+ );
+}
+
+/**
+ * A smooth scroll across skipped sections lays out each of them on the way and ends thousands of
+ * pixels beside its target, so on such a page long distances are jumped.
+ */
+function resolveScrollBehavior(
+ container: HTMLElement,
+ top: number,
+ requested: ScrollBehavior,
+): ScrollBehavior {
+ const isFar = Math.abs(top - container.scrollTop) > container.clientHeight * RENDERED_AHEAD;
+ return isFar && container.querySelector(skippedSectionSelector) !== null ? "instant" : requested;
+}
+
 export function scrollAppContentToElement(
  target: HTMLElement | null,
  options: { behavior?: ScrollBehavior; block?: AppScrollBlock; allowViewport?: boolean } = {},
@@ -76,6 +108,7 @@ export function scrollAppContentToElement(
  const container = getScrollContainerForTarget(target);
  if (container === null && (!options.allowViewport || typeof window === "undefined")) return;
 
+ renderSkippedSection(target);
  const containerRect = container?.getBoundingClientRect() ?? {
   top: 0,
   bottom: window.innerHeight,
@@ -98,6 +131,12 @@ export function scrollAppContentToElement(
   },
  });
 
- if (container) container.scrollTo({ behavior: options.behavior ?? "smooth", left: 0, top });
- else document.scrollingElement?.scrollTo({ behavior: options.behavior ?? "smooth", left: 0, top });
+ const behavior = options.behavior ?? "smooth";
+ if (container) {
+  container.scrollTo({
+   behavior: resolveScrollBehavior(container, top, behavior),
+   left: 0,
+   top,
+  });
+ } else document.scrollingElement?.scrollTo({ behavior, left: 0, top });
 }

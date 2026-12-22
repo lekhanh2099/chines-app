@@ -87,6 +87,7 @@ vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
 // The "any lesson" source reads lesson resources through the session-scoped cache.
 vi.mock("@/components/providers/QueryProvider", () => ({
  useClientSession: () => ({ userId: null, user: null, isResolved: true }),
+ useOptionalClientSession: () => ({ userId: null, user: null, isResolved: true }),
 }));
 
 vi.mock("@/i18n/navigation", () => ({
@@ -220,10 +221,9 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
    const bundle = await buildStudyBundleFromBookmarkedLessons(
     groups.flatMap((group) => group.lessons),
    );
-   expect(fetchMock).toHaveBeenCalledWith(
-    "/api/hanzihome/textbooks/tm3/lessons/1",
-    expect.objectContaining({ cache: "no-cache" }),
-   );
+   expect(fetchMock).toHaveBeenCalledWith("/api/hanzihome/textbooks/tm3/lessons/1", {
+    signal: undefined,
+   });
    expect(bundle.vocabItems.filter((word) => word.hanzi === "坚持下去")).toMatchObject([
     {
      pinyin: "jiānchíxiàqù",
@@ -558,7 +558,6 @@ describe("PiP any-lesson source", () => {
   try {
    const bundle = await buildStudyBundleFromBookmarkedLessons([entry]);
    expect(fetchMock).toHaveBeenCalledWith("/api/hanzihome/textbooks/khau-ngu/lessons/3", {
-    cache: "no-cache",
     signal: undefined,
    });
    expect(bundle.title).toBe(`${entry.bookLabel} · ${entry.title}`);
@@ -601,7 +600,7 @@ describe("PiP any-lesson source", () => {
    const bundle = await buildStudyBundleFromBookmarkedLessons([entry]);
    expect(fetchMock).toHaveBeenCalledWith(
     `/api/hanzihome/textbooks/${entry.bookKey}/lessons/${entry.number}`,
-    { cache: "no-cache", signal: undefined },
+    { signal: undefined },
    );
    expect(bundle.vocabItems.map((item) => item.hanzi)).toEqual(["套"]);
   } finally {

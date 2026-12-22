@@ -11,6 +11,7 @@ import {
  lessonApiResponseSchema,
  lessonVocabularyApiResponseSchema,
 } from "@/features/hanzihome/hanzihome-api.schemas";
+import { versionedContentUrl } from "@/lib/content-version";
 import type {
  HanziHomeCatalogData,
  HanziHomeLesson,
@@ -63,17 +64,22 @@ async function parseJsonResponse<T>(response: Response, schema: z.ZodType<T>): P
 async function fetchJson<T>(
  url: string,
  schema: z.ZodType<T>,
- options?: { signal?: AbortSignal },
+ { cache = "no-store", signal }: Pick<RequestInit, "cache" | "signal"> = {},
 ): Promise<T> {
  const response = await fetch(url, {
-  cache: "no-store",
+  cache,
   headers: {
    Accept: "application/json",
   },
-  signal: options?.signal,
+  signal,
  });
 
  return parseJsonResponse(response, schema);
+}
+
+/** Content that ships with the deployment: the server says whether the browser may keep it. */
+function fetchShippedJson<T>(url: string, schema: z.ZodType<T>, signal?: AbortSignal): Promise<T> {
+ return fetchJson(versionedContentUrl(url), schema, { cache: "default", signal });
 }
 
 export async function fetchHanziHomeCatalog(options: {
@@ -90,7 +96,11 @@ export async function fetchHanziHomeCatalog(options: {
  }
 
  const url = params.size ? `/api/hanzihome/catalog?${params.toString()}` : "/api/hanzihome/catalog";
- const payload = await fetchJson(url, catalogApiResponseSchema);
+ // Radicals can be edited in the app; everything else in the catalog ships with the deployment.
+ const payload = await (options.includeRadicals ? fetchJson : fetchShippedJson)(
+  url,
+  catalogApiResponseSchema,
+ );
 
  return payload.catalog;
 }
@@ -98,7 +108,7 @@ export async function fetchHanziHomeCatalog(options: {
 export async function fetchHanziHomeCourseLessons(courseId: string): Promise<HanziHomeLesson[]> {
  if (!courseId) return [];
 
- const payload = await fetchJson(
+ const payload = await fetchShippedJson(
   `/api/hanzihome/catalog?courseId=${encodeURIComponent(courseId)}`,
   courseLessonsApiResponseSchema,
  );
@@ -112,10 +122,10 @@ export async function fetchHanziHomeLessonDetail(
 ): Promise<Nullable<z.output<typeof lessonApiResponseSchema>["lesson"]>> {
  if (!lessonId) return null;
 
- const payload = await fetchJson(
+ const payload = await fetchShippedJson(
   `/api/hanzihome/lessons/${encodeURIComponent(lessonId)}`,
   lessonApiResponseSchema,
-  options,
+  options?.signal,
  );
 
  return payload.lesson;
@@ -126,10 +136,10 @@ export async function fetchHanziHomeLessonVocabulary(
  options?: { signal?: AbortSignal },
 ): Promise<Nullable<z.output<typeof lessonVocabularyApiResponseSchema>["resource"]>> {
  if (!lessonId) return null;
- const payload = await fetchJson(
+ const payload = await fetchShippedJson(
   `/api/hanzihome/lessons/${encodeURIComponent(lessonId)}/vocabulary`,
   lessonVocabularyApiResponseSchema,
-  options,
+  options?.signal,
  );
  return payload.resource;
 }

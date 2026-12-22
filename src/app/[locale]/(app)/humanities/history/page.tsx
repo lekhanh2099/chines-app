@@ -6,6 +6,9 @@ import {
  listReaderDocuments,
 } from "@/features/reading/repositories/reading-content.repository";
 
+/** Every learner gets the same content, so reopening the page within 30 minutes reuses it. */
+export const unstable_dynamicStaleTime = 1800;
+
 export async function generateMetadata(): Promise<Metadata> {
  const t = await getTranslations("Humanities.track.titles");
  return { title: t("history") };

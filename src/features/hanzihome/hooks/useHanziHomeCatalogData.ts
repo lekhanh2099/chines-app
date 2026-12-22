@@ -45,6 +45,9 @@ export function useHanziHomeCatalogQuery({
   staleTime: catalogStaleTime,
   gcTime: 30 * 60 * 1000,
   retry: false,
+  // Asks even without a network, where the service worker may have the answer; otherwise the page
+  // that waits for it would never leave its loading state.
+  networkMode: "always",
   refetchOnWindowFocus: false,
   enabled,
  });

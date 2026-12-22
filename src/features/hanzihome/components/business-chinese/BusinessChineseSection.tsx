@@ -19,11 +19,17 @@ import {
  stripLeadingEmoji,
 } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import {
+ GlyphBudgetProvider,
+ splitGlyphBudget,
+ useGlyphBudget,
+} from "@/features/reader/components/glyph-budget";
 import { cn } from "@/lib/utils";
 import { BusinessChineseExercise } from "./BusinessChineseExercise";
 import { BusinessChineseTable } from "./BusinessChineseTable";
 import { BusinessChineseText, SpeakableBusinessChineseText } from "./BusinessChineseText";
 import { BusinessChineseTextBlock } from "./BusinessChineseTextBlock";
+import { businessChineseBlocksText } from "./business-chinese-glyph-budget";
 import {
  businessChineseVisibleBlocks,
  pairPracticeBlankAnswers,
@@ -76,6 +82,11 @@ export function BusinessChineseSection({
    blockGroups.push([block]);
   }
  }
+
+ const glyphBudgets = splitGlyphBudget(
+  useGlyphBudget(),
+  blockGroups.map(businessChineseBlocksText),
+ );
 
  const cueEntries = visibleBlocks.flatMap((block) =>
   block.audioCue ? [{ id: block.id, cue: block.audioCue }] : [],
@@ -261,7 +272,7 @@ export function BusinessChineseSection({
           {t("content.examples")}
          </Typography>
         ) : null}
-        {content}
+        <GlyphBudgetProvider value={glyphBudgets[groupIndex] ?? 0}>{content}</GlyphBudgetProvider>
         {grammarExample && groupIndex < blockGroups.length - 1 ? <Separator /> : null}
        </div>
       );
