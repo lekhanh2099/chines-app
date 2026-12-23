@@ -4,6 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useTTS } from "./useTTS";
 import { fetchMandarinAudioBlob } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
 import { loadTTSAudio, prefetchTTSAudio, sequenceSynthesisRate } from "./tts/tts-audio-request";
+import { useTTSAudioElement } from "./tts/useTTSAudioElement";
+import { useTTSPlaybackCore } from "./tts/useTTSPlaybackCore";
+import { markSpeechOutputActive, withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
 import { getCachedAudio } from "@/lib/audio/tts-cache";
 import { createMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
 import { cookReaderData } from "@/features/reader/model/cook-reader-data";
@@ -25,6 +28,12 @@ vi.mock("@/lib/audio/tts-cache", () => ({
  buildCacheKey: (text: string, voice: string, rate: number) => `${voice}:${rate}:${text}`,
  getCachedAudio: vi.fn(async () => null),
  setCachedAudio: async () => {},
+}));
+
+// Clips have no silence in front, as on a desktop, unless a test prepares one.
+vi.mock("@/lib/audio/speech-lead-in", () => ({
+ markSpeechOutputActive: vi.fn(),
+ withSpeechLeadIn: vi.fn(async (blob: Blob) => ({ blob, leadInSeconds: 0 })),
 }));
 
 const audioInstances: TestAudio[] = [];
@@ -175,6 +184,64 @@ describe("useTTS terminal lifecycle", () => {
   second.onended();
   await expect(pending).resolves.toEqual({ completed: true, cancelled: false });
  });
+ it("reports time, duration and progress of the speech without the silence in front", async () => {
+  const setCurrentTimeSeconds = vi.fn();
+  const setDurationSeconds = vi.fn();
+  const setProgress = vi.fn();
+  const onProgress = vi.fn();
+  const captures: ReturnType<typeof useTTSAudioElement>[] = [];
+  function Probe() {
+   const core = useTTSPlaybackCore();
+   core.lifecycleRef.current = { rate: 1, onProgress, resolve: () => {}, reject: () => {} };
+   captures.push(
+    useTTSAudioElement({ ...core, setCurrentTimeSeconds, setDurationSeconds, setProgress }),
+   );
+   return null;
+  }
+  renderToStaticMarkup(<Probe />);
+  captures[0]?.playBlob({ blob: new Blob(["audio"]), leadInSeconds: 2 }, 0, "你好");
+  const audio = await activeAudio();
+  expect(onProgress).toHaveBeenLastCalledWith(0);
+
+  audio.currentTime = 1.5;
+  audio.ontimeupdate();
+  expect(setCurrentTimeSeconds).toHaveBeenLastCalledWith(0);
+  expect(setDurationSeconds).toHaveBeenLastCalledWith(8);
+  expect(setProgress).toHaveBeenLastCalledWith(0);
+  expect(onProgress).toHaveBeenLastCalledWith(0);
+
+  audio.currentTime = 4;
+  audio.ontimeupdate();
+  expect(setCurrentTimeSeconds).toHaveBeenLastCalledWith(2);
+  expect(setProgress).toHaveBeenLastCalledWith(0.25);
+  audio.onplay();
+  expect(onProgress).toHaveBeenLastCalledWith(0.25);
+
+  vi.mocked(markSpeechOutputActive).mockClear();
+  audio.paused = true;
+  audio.onended();
+  expect(markSpeechOutputActive).toHaveBeenCalledOnce();
+ });
+
+ it("does not play a run stopped while the silence in front of it is being prepared", async () => {
+  const leadIn = { resolve: () => {} };
+  vi.mocked(withSpeechLeadIn).mockClear();
+  vi.mocked(withSpeechLeadIn).mockImplementationOnce(
+   (blob) =>
+    new Promise((resolve) => {
+     leadIn.resolve = () => resolve({ blob, leadInSeconds: 0.6 });
+    }),
+  );
+  const tts = controller();
+  const pending = tts.speakWithLifecycle("你好", { rate: 1 });
+  await vi.waitFor(() => expect(withSpeechLeadIn).toHaveBeenCalledOnce());
+  tts.stop();
+  await expect(pending).resolves.toEqual({ completed: false, cancelled: true });
+  leadIn.resolve();
+  await new Promise((resolve) => setTimeout(resolve));
+  expect(audioInstances).toHaveLength(0);
+ });
+
  it("rejects blocked startup and blocked resume", async () => {
   vi.stubGlobal(
    "Audio",

@@ -2,6 +2,7 @@
 
 import { useCallback, useRef } from "react";
 
+import { markSpeechOutputActive, type SpeechClip } from "@/lib/audio/speech-lead-in";
 import type { useTTSPlaybackCore } from "./useTTSPlaybackCore";
 
 /** Owns the playing `HTMLAudioElement` and its object URL: creation, event wiring and teardown. */
@@ -32,6 +33,7 @@ export function useTTSAudioElement(core: ReturnType<typeof useTTSPlaybackCore>) 
    audio.onplay = null;
    audio.onloadedmetadata = null;
    audio.ontimeupdate = null;
+   if (!audio.paused) markSpeechOutputActive(audio.currentTime);
    audio.pause();
    audio.removeAttribute("src");
    audio.load();
@@ -44,7 +46,13 @@ export function useTTSAudioElement(core: ReturnType<typeof useTTSPlaybackCore>) 
  }, []);
 
  const playBlob = useCallback(
-  (blob: Blob, runId: number, text: string, onComplete?: () => void, synthesisRate = rate) => {
+  (
+   { blob, leadInSeconds }: SpeechClip,
+   runId: number,
+   text: string,
+   onComplete?: () => void,
+   synthesisRate = rate,
+  ) => {
    if (playbackRunRef.current !== runId) return;
 
    const url = URL.createObjectURL(blob);
@@ -55,6 +63,7 @@ export function useTTSAudioElement(core: ReturnType<typeof useTTSPlaybackCore>) 
    audio.playbackRate = (lifecycleRef.current?.rate ?? rate) / synthesisRate;
    const finish = () => {
     if (playbackRunRef.current !== runId) return;
+    markSpeechOutputActive();
     cleanupAudio();
     if (onComplete) {
      setProgress(1);
@@ -74,14 +83,24 @@ export function useTTSAudioElement(core: ReturnType<typeof useTTSPlaybackCore>) 
     resetPlayback("Không thể phát audio từ Microsoft Edge Read Aloud.");
     settlePlayback(false, new Error("Không thể phát audio từ Microsoft Edge Read Aloud."));
    };
+   /** Timing of the speech itself, without the silence in front of it. */
+   const speechTiming = () => {
+    const seconds = (value: number) =>
+     Number.isFinite(value) ? Math.max(0, value - leadInSeconds) : 0;
+    const duration = seconds(audio.duration);
+    const currentTime = seconds(audio.currentTime);
+    return {
+     duration,
+     currentTime,
+     progress: duration > 0 ? Math.min(1, currentTime / duration) : 0,
+    };
+   };
    const syncTiming = () => {
     if (playbackRunRef.current !== runId) return;
-    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
-    const currentTime = Number.isFinite(audio.currentTime) ? Math.max(0, audio.currentTime) : 0;
+    const { duration, currentTime, progress: nextProgress } = speechTiming();
     setCurrentTimeSeconds(currentTime);
     setDurationSeconds(duration);
     if (duration > 0) {
-     const nextProgress = Math.min(1, Math.max(0, currentTime / duration));
      setProgress(nextProgress);
      lifecycleRef.current?.onProgress?.(nextProgress);
     }
@@ -93,9 +112,7 @@ export function useTTSAudioElement(core: ReturnType<typeof useTTSPlaybackCore>) 
    audio.onplay = () => {
     if (playbackRunRef.current !== runId) return;
     setState((current) => ({ ...current, isSpeaking: true, isPaused: false, error: null }));
-    lifecycleRef.current?.onProgress?.(
-     audio.duration > 0 ? Math.min(1, Math.max(0, audio.currentTime / audio.duration)) : 0,
-    );
+    lifecycleRef.current?.onProgress?.(speechTiming().progress);
    };
    audio.onpause = () => {
     if (playbackRunRef.current !== runId || audio.ended) return;

@@ -2,6 +2,7 @@
 
 import { useCallback } from "react";
 
+import { withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
 import { buildCacheKey } from "@/lib/audio/tts-cache";
 import { loadTTSAudio, sequenceSynthesisRate } from "./tts-audio-request";
 import type { useTTSAudioElement } from "./useTTSAudioElement";
@@ -62,8 +63,9 @@ export function useTTSSegmentRunner({
          return loadTTSAudio(text, voiceName, synthesisRate, controller);
         })
       : await loadTTSAudio(text, voiceName, synthesisRate, controller);
+    const clip = await withSpeechLeadIn(blob);
     if (playbackRunRef.current !== runId) return;
-    playBlob(blob, runId, text, onComplete, synthesisRate);
+    playBlob(clip, runId, text, onComplete, synthesisRate);
    } catch (error) {
     if (controller.signal.aborted || playbackRunRef.current !== runId) return;
 
