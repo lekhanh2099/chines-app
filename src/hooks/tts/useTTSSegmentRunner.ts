@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 
-import { withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
+import { wakeSpeechOutput, withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
 import { buildCacheKey } from "@/lib/audio/tts-cache";
 import { loadTTSAudio, sequenceSynthesisRate } from "./tts-audio-request";
 import type { useTTSAudioElement } from "./useTTSAudioElement";
@@ -47,6 +47,7 @@ export function useTTSSegmentRunner({
    voiceName = selectedVoiceName,
    synthesisRate = sequenceSynthesisRate(rate),
   ) => {
+   wakeSpeechOutput();
    const cacheKey = buildCacheKey(text, voiceName, synthesisRate);
    const preparation = preparedAudioRef.current;
    preparedAudioRef.current = null;

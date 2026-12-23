@@ -2,7 +2,7 @@
 
 import { useCallback, useRef } from "react";
 
-import { markSpeechOutputActive, type SpeechClip } from "@/lib/audio/speech-lead-in";
+import type { SpeechClip } from "@/lib/audio/speech-lead-in";
 import type { useTTSPlaybackCore } from "./useTTSPlaybackCore";
 
 /** Owns the playing `HTMLAudioElement` and its object URL: creation, event wiring and teardown. */
@@ -33,7 +33,6 @@ export function useTTSAudioElement(core: ReturnType<typeof useTTSPlaybackCore>) 
    audio.onplay = null;
    audio.onloadedmetadata = null;
    audio.ontimeupdate = null;
-   if (!audio.paused) markSpeechOutputActive(audio.currentTime);
    audio.pause();
    audio.removeAttribute("src");
    audio.load();
@@ -63,7 +62,6 @@ export function useTTSAudioElement(core: ReturnType<typeof useTTSPlaybackCore>) 
    audio.playbackRate = (lifecycleRef.current?.rate ?? rate) / synthesisRate;
    const finish = () => {
     if (playbackRunRef.current !== runId) return;
-    markSpeechOutputActive();
     cleanupAudio();
     if (onComplete) {
      setProgress(1);

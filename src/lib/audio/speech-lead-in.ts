@@ -1,19 +1,21 @@
+import { hasCoarsePointer } from "@/hooks/useCoarsePointer";
+
 /**
- * Silence in front of a spoken clip on phones. A phone powers its audio output down shortly after the
- * last sound, and headphones (Bluetooth most of all) need a few hundred milliseconds to wake up, which
- * swallows the first syllable of a one-second vocabulary clip. The silence is part of the clip itself,
- * so the output wakes up during it.
+ * Keeps the first syllable of spoken clips on phones. Headphones on a phone (USB-C and Bluetooth) go to
+ * sleep a few seconds after the last sound and swallow the start of the next one, so a word that follows a
+ * pause for typing loses its first syllable. While the learner is studying, an inaudible noise keeps the
+ * output awake; a clip that starts before the output is awake gets silence in front for the time missing.
  */
 
 const SAMPLE_RATE = 48_000;
 const WAV_HEADER_BYTES = 44;
 const BYTES_PER_SAMPLE = 2;
-/** The output has been quiet long enough to be powered down. */
-const COLD_LEAD_IN_SECONDS = 0.6;
-/** Another clip just played, so the output is still awake. */
-const WARM_LEAD_IN_SECONDS = 0.25;
-/** Android powers an idle output down after about 3 seconds. */
-const OUTPUT_AWAKE_MS = 2_000;
+/** Longest an output takes to wake up. */
+const WAKE_UP_SECONDS = 1;
+/** How long after the last clip the output is kept awake, long enough to type an answer. */
+const KEEP_AWAKE_MS = 60_000;
+/** About -80 dBFS: inaudible, but not the digital silence that lets an output go to sleep. */
+const KEEP_AWAKE_LEVEL = 0.0001;
 
 export type SpeechClip = {
  readonly blob: Blob;
@@ -21,29 +23,64 @@ export type SpeechClip = {
  readonly leadInSeconds: number;
 };
 
-let outputActiveAt = Number.NEGATIVE_INFINITY;
+let keeper: AudioContext | null = null;
+let awakeSince: number | null = null;
+let sleepTimer: ReturnType<typeof setTimeout> | undefined;
 
-/**
- * Call when a clip stops sounding, so that a clip right after it gets the shorter silence. A clip cut
- * off after `playedSeconds`, still within the wake-up time, does not count.
- */
-export function markSpeechOutputActive(playedSeconds = COLD_LEAD_IN_SECONDS) {
- if (playedSeconds >= COLD_LEAD_IN_SECONDS) outputActiveAt = performance.now();
-}
-
-function leadInSeconds() {
- return performance.now() - outputActiveAt < OUTPUT_AWAKE_MS
-  ? WARM_LEAD_IN_SECONDS
-  : COLD_LEAD_IN_SECONDS;
-}
-
-function needsLeadIn() {
+function sleepingOutputCutsSpeech() {
  return (
   typeof window !== "undefined" &&
   typeof window.matchMedia === "function" &&
-  typeof OfflineAudioContext !== "undefined" &&
-  window.matchMedia("(pointer: coarse)").matches
+  typeof AudioContext !== "undefined" &&
+  hasCoarsePointer()
  );
+}
+
+function letSpeechOutputSleep() {
+ const context = keeper;
+ keeper = null;
+ awakeSince = null;
+ void context?.close().catch(() => undefined);
+}
+
+function startKeeper() {
+ const context = new AudioContext({ latencyHint: "playback" });
+ context.onstatechange = () => {
+  if (keeper !== context) return;
+  awakeSince = context.state === "running" ? performance.now() : null;
+ };
+ const noise = context.createBuffer(1, context.sampleRate, context.sampleRate);
+ const samples = noise.getChannelData(0);
+ for (let index = 0; index < samples.length; index += 1) {
+  samples[index] = (Math.random() * 2 - 1) * KEEP_AWAKE_LEVEL;
+ }
+ const source = context.createBufferSource();
+ source.buffer = noise;
+ source.loop = true;
+ source.connect(context.destination);
+ source.start();
+ return context;
+}
+
+/**
+ * Wakes the phone's audio output and keeps it awake for a while. Call as soon as speech is asked for, so
+ * the output wakes up while the clip loads. Does nothing on a computer.
+ */
+export function wakeSpeechOutput() {
+ if (!sleepingOutputCutsSpeech()) return;
+ clearTimeout(sleepTimer);
+ sleepTimer = setTimeout(letSpeechOutputSleep, KEEP_AWAKE_MS);
+ try {
+  keeper ??= startKeeper();
+  if (keeper.state !== "running") void keeper.resume().catch(() => undefined);
+ } catch {
+  // Without the keeper every clip gets the full silence.
+ }
+}
+
+function missingWakeUpSeconds() {
+ if (awakeSince === null) return WAKE_UP_SECONDS;
+ return Math.max(0, WAKE_UP_SECONDS - (performance.now() - awakeSince) / 1000);
 }
 
 /** A 16-bit mono WAV holding `samples` after `leadInSamples` of silence. */
@@ -82,21 +119,20 @@ export function encodeWavWithLeadIn(
 }
 
 /**
- * `blob` with silence in front on a touch device, unchanged elsewhere and when it cannot be decoded.
- * Speech clips are mono, so only the first channel is kept.
+ * `blob` with silence in front while a phone's output is still waking up, otherwise unchanged; also
+ * unchanged when it cannot be decoded. Speech clips are mono, so only the first channel is kept.
  */
 export async function withSpeechLeadIn(blob: Blob): Promise<SpeechClip> {
- if (!needsLeadIn()) return { blob, leadInSeconds: 0 };
+ if (!sleepingOutputCutsSpeech() || missingWakeUpSeconds() === 0) return { blob, leadInSeconds: 0 };
  try {
   const context = new OfflineAudioContext(1, 1, SAMPLE_RATE);
   const decoded = await context.decodeAudioData(await blob.arrayBuffer());
-  const seconds = leadInSeconds();
-  const wav = encodeWavWithLeadIn(
-   decoded.getChannelData(0),
-   decoded.sampleRate,
-   Math.round(seconds * decoded.sampleRate),
-  );
-  return { blob: new Blob([wav], { type: "audio/wav" }), leadInSeconds: seconds };
+  const leadInSamples = Math.round(missingWakeUpSeconds() * decoded.sampleRate);
+  const wav = encodeWavWithLeadIn(decoded.getChannelData(0), decoded.sampleRate, leadInSamples);
+  return {
+   blob: new Blob([wav], { type: "audio/wav" }),
+   leadInSeconds: leadInSamples / decoded.sampleRate,
+  };
  } catch {
   return { blob, leadInSeconds: 0 };
  }

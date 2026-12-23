@@ -4,7 +4,7 @@ import { claimAudioFocus } from "@/lib/audio/audio-focus";
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { DEFAULT_MANDARIN_VOICE, MANDARIN_VOICE_STORAGE_KEY } from "@/hooks/useTTS";
 import { prefetchTTSAudio } from "@/hooks/tts/tts-audio-request";
-import { markSpeechOutputActive, withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
+import { wakeSpeechOutput, withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
 import { voicePackClipUrl } from "@/lib/audio/voice-pack";
 import { cleanMandarinSpeechText, cleanVietnameseSpeechText } from "@/lib/speech/speech-text-clean";
 
@@ -259,7 +259,6 @@ export function useFastMandarinSpeech() {
    const audio = currentAudioRef.current;
    audio.onended = null;
    audio.onerror = null;
-   if (!audio.paused) markSpeechOutputActive(audio.currentTime);
    audio.pause();
    audio.removeAttribute("src");
    currentAudioRef.current = null;
@@ -403,6 +402,7 @@ export function useFastMandarinSpeech() {
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
+    wakeSpeechOutput();
 
     void Promise.all([
      fetchMandarinAudioBlob(
@@ -428,7 +428,6 @@ export function useFastMandarinSpeech() {
 
        const proceedNext = () => {
         if (runId !== runIdRef.current) return;
-        markSpeechOutputActive();
         if (currentObjectUrlRef.current) {
          URL.revokeObjectURL(currentObjectUrlRef.current);
          currentObjectUrlRef.current = null;

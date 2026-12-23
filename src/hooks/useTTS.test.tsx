@@ -6,7 +6,7 @@ import { fetchMandarinAudioBlob } from "@/features/hanzihome/hooks/useFastMandar
 import { loadTTSAudio, prefetchTTSAudio, sequenceSynthesisRate } from "./tts/tts-audio-request";
 import { useTTSAudioElement } from "./tts/useTTSAudioElement";
 import { useTTSPlaybackCore } from "./tts/useTTSPlaybackCore";
-import { markSpeechOutputActive, withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
+import { withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
 import { getCachedAudio } from "@/lib/audio/tts-cache";
 import { createMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
 import { cookReaderData } from "@/features/reader/model/cook-reader-data";
@@ -32,7 +32,7 @@ vi.mock("@/lib/audio/tts-cache", () => ({
 
 // Clips have no silence in front, as on a desktop, unless a test prepares one.
 vi.mock("@/lib/audio/speech-lead-in", () => ({
- markSpeechOutputActive: vi.fn(),
+ wakeSpeechOutput: vi.fn(),
  withSpeechLeadIn: vi.fn(async (blob: Blob) => ({ blob, leadInSeconds: 0 })),
 }));
 
@@ -216,11 +216,6 @@ describe("useTTS terminal lifecycle", () => {
   expect(setProgress).toHaveBeenLastCalledWith(0.25);
   audio.onplay();
   expect(onProgress).toHaveBeenLastCalledWith(0.25);
-
-  vi.mocked(markSpeechOutputActive).mockClear();
-  audio.paused = true;
-  audio.onended();
-  expect(markSpeechOutputActive).toHaveBeenCalledOnce();
  });
 
  it("does not play a run stopped while the silence in front of it is being prepared", async () => {
