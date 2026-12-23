@@ -4,6 +4,7 @@ import { claimAudioFocus } from "@/lib/audio/audio-focus";
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { DEFAULT_MANDARIN_VOICE, MANDARIN_VOICE_STORAGE_KEY } from "@/hooks/useTTS";
 import { prefetchTTSAudio } from "@/hooks/tts/tts-audio-request";
+import { wakeSpeechOutput, withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
 import { voicePackClipUrl } from "@/lib/audio/voice-pack";
 import { cleanMandarinSpeechText, cleanVietnameseSpeechText } from "@/lib/speech/speech-text-clean";
 
@@ -401,18 +402,24 @@ export function useFastMandarinSpeech() {
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
+    wakeSpeechOutput();
 
     void Promise.all([
-     fetchMandarinAudioBlob(currentSegment.text, currentSegment.voice, rate, controller.signal),
+     fetchMandarinAudioBlob(
+      currentSegment.text,
+      currentSegment.voice,
+      rate,
+      controller.signal,
+     ).then((blob) => (blob ? withSpeechLeadIn(blob) : null)),
      voicePackClipUrl(
       sanitizeSpeechTextForVoice(currentSegment.text, currentSegment.voice),
       currentSegment.voice,
      ),
     ])
-     .then(([blob, packUrl]) => {
+     .then(([clip, packUrl]) => {
       if (runId !== runIdRef.current) return;
-      if (blob && typeof Audio !== "undefined") {
-       const url = URL.createObjectURL(blob);
+      if (clip && typeof Audio !== "undefined") {
+       const url = URL.createObjectURL(clip.blob);
        currentObjectUrlRef.current = url;
        const audio = new Audio(url);
        // Synthesized speech is generated at `rate`; a voice-pack clip is recorded at natural speed.
