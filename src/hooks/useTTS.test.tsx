@@ -32,6 +32,7 @@ vi.mock("@/lib/audio/tts-cache", () => ({
 
 // Clips have no silence in front, as on a desktop, unless a test prepares one.
 vi.mock("@/lib/audio/speech-lead-in", () => ({
+ playThroughAwakeOutput: vi.fn(),
  wakeSpeechOutput: vi.fn(),
  withSpeechLeadIn: vi.fn(async (blob: Blob) => ({ blob, leadInSeconds: 0 })),
 }));
