@@ -1,17 +1,31 @@
+import { useSelector } from "@tanstack/react-store";
 import { useTranslations } from "next-intl";
 
 import { Typography } from "@/components/ui/display/typography";
-import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import {
+ HanziText,
+ PinyinText,
+} from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 
 import type { ListeningTrack } from "../../model/listening-track.schemas";
+import { listeningPlayerStore } from "../../runtime/listening-player-store";
 
-/** The title of the playing track over its textbook and lesson, beside the cover. */
+/**
+ * What plays, beside the cover: the title of the track over its textbook and lesson, or the word that
+ * is being read over its meaning.
+ */
 export function TrackCaption({ track }: { track: ListeningTrack }) {
  const t = useTranslations("PassiveListening.track");
+ const word = useSelector(listeningPlayerStore, (state) => state.word);
  return (
   <span className="grid min-w-0 flex-1 text-left">
    <HanziText size="large" weight="normal" leading="tight" clamp="one">
-    {track.title}
+    {word ? `${word.hanzi}\u2002` : track.title}
+    {word ? (
+     <PinyinText leading="tight" weight="normal">
+      {word.pinyin}
+     </PinyinText>
+    ) : null}
    </HanziText>
    <Typography
     as="span"
@@ -21,7 +35,7 @@ export function TrackCaption({ track }: { track: ListeningTrack }) {
     leading="snug"
     clamp="one"
    >
-    {t("source", { book: track.bookTitle, number: track.lessonNumber })}
+    {word ? word.meaning : t("source", { book: track.bookTitle, number: track.lessonNumber })}
    </Typography>
   </span>
  );

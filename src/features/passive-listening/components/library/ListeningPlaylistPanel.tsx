@@ -60,7 +60,12 @@ function RowLabel({
 
 function PlaylistRows({ lists, openListId, playingListId, onOpen, onCreate }: PlaylistChoiceProps) {
  const t = useTranslations("PassiveListening.panel");
- const groupLabels = { all: undefined, book: t("books"), playlist: t("mine") };
+ const groupLabels = {
+  all: undefined,
+  book: t("books"),
+  playlist: t("mine"),
+  vocab: t("vocab"),
+ };
 
  return listKinds.map((kind) => {
   const isMine = kind === listKind.playlist;
@@ -104,7 +109,7 @@ function PlaylistRows({ lists, openListId, playingListId, onOpen, onCreate }: Pl
       }
       onClick={() => onOpen(list.id)}
      >
-      <RowLabel isOpen={list.id === openListId} text={list.title}>
+      <RowLabel isOpen={list.id === openListId} text={list.shortTitle ?? list.title}>
        <ListeningCoverTile covers={list.covers} className="w-6.5 rounded-sm" />
       </RowLabel>
      </SidePanelRow>

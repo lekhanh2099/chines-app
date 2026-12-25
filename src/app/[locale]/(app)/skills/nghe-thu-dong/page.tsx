@@ -13,11 +13,15 @@ export async function generateMetadata({
  return { title: t("passiveListening") };
 }
 
-export default function PassiveListeningPage() {
+export default async function PassiveListeningPage({
+ params,
+}: PageProps<"/[locale]/skills/nghe-thu-dong">) {
+ const locale = await resolveRouteLocale(params);
+ const t = await getTranslations({ locale, namespace: "PassiveListening.list" });
  return (
   <>
    <SkillsHubHeaderContext sectionId="passiveListening" />
-   <PassiveListeningWorkspace books={getListeningBooks()} />
+   <PassiveListeningWorkspace books={getListeningBooks((book) => t("vocabTitle", { book }))} />
   </>
  );
 }

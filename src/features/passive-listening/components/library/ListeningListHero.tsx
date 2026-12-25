@@ -15,7 +15,11 @@ import {
 import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 import { cn } from "@/lib/utils";
 
-import type { ListeningList } from "../../model/listening-lists";
+import {
+ listeningListKindSchema,
+ totalWordCount,
+ type ListeningList,
+} from "../../model/listening-lists";
 import type { ListeningTrack } from "../../model/listening-track.schemas";
 import { ListeningCoverTile } from "../ListeningCoverTile";
 import { useListDuration } from "./listening-time";
@@ -43,9 +47,9 @@ export function ListeningListHero({
  own,
 }: {
  list: ListeningList;
- /** The recordings on the page: those of the list, or only one kind of them. */
+ /** The tracks on the page: those of the list, or only one kind of them. */
  tracks: readonly ListeningTrack[];
- /** These very recordings are in the queue, so the main button goes on instead of starting over. */
+ /** These very tracks are in the queue, so the main button goes on instead of starting over. */
  isInQueue: boolean;
  isPlaying: boolean;
  onPlay: () => void;
@@ -58,6 +62,7 @@ export function ListeningListHero({
  const formatDuration = useListDuration();
  const isEmpty = tracks.length === 0;
  const goesOn = isInQueue && isPlaying;
+ const summary = { count: tracks.length, duration: formatDuration(tracks) };
 
  return (
   <div className="flex min-w-0 items-center gap-4 sm:items-end sm:gap-6">
@@ -95,7 +100,9 @@ export function ListeningListHero({
      <Typography as="p" variant="bodySmall" tone="secondary" weight="normal" leading="compact">
       {isEmpty
        ? t("count", { count: 0 })
-       : t("summary", { count: tracks.length, duration: formatDuration(tracks) })}
+       : list.kind === listeningListKindSchema.enum.vocab
+         ? t("vocabSummary", { ...summary, words: totalWordCount(tracks) })
+         : t("summary", summary)}
      </Typography>
     </div>
 

@@ -1,18 +1,18 @@
 # Nghe thụ động: hành vi và điểm mở rộng
 
-Trang `/skills/nghe-thu-dong` gom bài khóa, bài đọc thêm và phần nghe mở rộng của các giáo trình thành playlist để nghe trong lúc làm việc khác. Người nghe thường không nhìn màn hình: tiếng phải tự chạy tiếp, chuyển trang không được ngắt, và mọi thứ cần thiết phải bấm được từ tai nghe hoặc màn hình khóa.
+Trang `/skills/nghe-thu-dong` gom bài khóa, bài đọc thêm, phần nghe mở rộng và từ vựng của các giáo trình thành playlist để nghe trong lúc làm việc khác. Người nghe thường không nhìn màn hình: tiếng phải tự chạy tiếp, chuyển trang không được ngắt, và mọi thứ cần thiết phải bấm được từ tai nghe hoặc màn hình khóa.
 
 Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đây trong cùng thay đổi.
 
 ## Khái niệm
 
-| Tên     | Nghĩa                                                                                                       |
-| ------- | ----------------------------------------------------------------------------------------------------------- |
-| Track   | Một bản thu nguyên bài. `id` không bao giờ đổi vì playlist trên mọi máy trỏ vào nó.                         |
-| Book    | Một nguồn track, hiện là một giáo trình, theo thứ tự bài.                                                   |
-| List    | Thứ đang xem và có thể phát: tất cả bài, một book, hoặc một playlist của người học.                         |
-| Queue   | Bản chụp của list tại lúc bấm phát. Xem list khác không đụng tới queue; list gốc bị xóa thì queue vẫn chạy. |
-| Session | Queue cộng track đang nghe và vị trí, lưu theo tài khoản trên từng máy.                                     |
+| Tên     | Nghĩa                                                                                                                           |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Track   | Một bản thu nguyên bài, hoặc từ vựng của một bài đọc liền một mạch. `id` không bao giờ đổi vì playlist trên mọi máy trỏ vào nó. |
+| Book    | Một nguồn track theo thứ tự bài: các bản thu (`book`) hoặc từ vựng (`vocab`) của một giáo trình.                                |
+| List    | Thứ đang xem và có thể phát: tất cả bản thu, một book, hoặc một playlist của người học.                                         |
+| Queue   | Bản chụp của list tại lúc bấm phát. Xem list khác không đụng tới queue; list gốc bị xóa thì queue vẫn chạy.                     |
+| Session | Queue cộng track đang nghe và vị trí, lưu theo tài khoản trên từng máy.                                                         |
 
 ## Ở đâu có gì
 
@@ -38,10 +38,21 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 - Đang dừng mà bấm `Bài sau` hoặc `Bài trước` thì phát luôn.
 - Bật trộn giữa chừng: bài đang nghe chạy tiếp, phần còn lại xáo. Tắt trộn: chạy tiếp từ bài đang nghe theo thứ tự của list. Hết một vòng trộn thì xáo lại, bài vừa nghe không đứng đầu vòng mới.
 
+### Từ vựng
+
+- Mỗi bài học có từ là một track. Từng từ đọc Trung, Việt, rồi Trung lại, xong mới sang từ kế; thứ tự và quãng nghỉ nằm ở `model/vocab-reading.ts`.
+- Từ vựng có nhóm riêng dưới cùng của panel, mỗi giáo trình một list, và không nằm trong `Tất cả bài`. Trong playlist của người học thì trộn được với bản thu.
+- Đang đọc từ nào thì thanh phát, thẻ, dải và màn hình khóa hiện chữ Hán, pinyin và nghĩa của từ đó; trình phát lớn trên điện thoại hiện thành thẻ từ thay cho bìa.
+- Bấm phát thì từ và giọng đọc phải tải về trước. Trong lúc chờ, nút phát ở trạng thái đang tải và thẻ audio phát im lặng, để điện thoại không ngủ và phím tai nghe đã thuộc về trình phát. Dừng, đổi bài hoặc bật tiếng khác lúc này thì tải xong cũng không tự phát.
+- Bài sau được tải từ lúc bài đang nghe còn 45 giây, nên chuyển bài không phải chờ. Mỗi lần chỉ tải 48 clip: khoảng một trăm clip cùng lúc thì kho giọng đọc bắt đầu trả lỗi 429.
+- Từ không có giọng Việt thì chỉ đọc tiếng Trung; không có giọng Trung thì bỏ qua.
+- Thời lượng trên trang là ước tính từ số chữ; mở bài nào thì bài đó hiện số thật.
+
 ### Tua, tốc độ, hẹn giờ
 
 - Thanh tua kéo được bằng tay, chuột và phím. Đang dừng mà tua thì vẫn dừng.
-- Phím tắt chỉ có ở trang nghe, khi không gõ chữ: Space phát/dừng, ← → tua 5 giây, Shift+← → đổi bài, `[` `]` đổi tốc độ. Bấm chuột vào một nút rồi thì Space vẫn là phát/dừng; đi bằng Tab thì Space bấm nút đang được chọn. Trang khác không nhận phím để khỏi tranh với trình phát của bài học. Phím media và tai nghe dùng được ở mọi trang.
+- Phím tắt chỉ có ở trang nghe, khi không gõ chữ: Space phát/dừng, ← → tua 5 giây hoặc nhảy từng từ khi đang nghe từ vựng, Shift+← → đổi bài, `[` `]` đổi tốc độ. Bấm chuột vào một nút rồi thì Space vẫn là phát/dừng; đi bằng Tab thì Space bấm nút đang được chọn. Trang khác không nhận phím để khỏi tranh với trình phát của bài học. Phím media và tai nghe dùng được ở mọi trang.
+- ← trong từ vựng: đã nghe quá 1,5 giây thì đọc lại từ đó, chưa quá thì về từ trước.
 - Tốc độ 0,75 / 1 / 1,25 / 1,5, mỗi lần bấm sang nấc kế, áp dụng cho mọi bài và được nhớ.
 - Hẹn giờ 15, 30, 45, 60 phút hoặc hết bài này. Đồng hồ đếm thời gian đang nghe, dừng thì đồng hồ cũng dừng. Hết giờ: dừng và tự xóa hẹn. `Hết bài này` dừng ở đầu bài kế tiếp. Tải lại trang thì bỏ hẹn.
 
@@ -54,7 +65,7 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 
 ### Lỗi và mất mạng
 
-- Track lỗi giữa chừng được tải lại một lần tại đúng vị trí, vẫn lỗi thì sang track sau. Service worker giữ bản thu đã nghe nên khi mất mạng các track đó vẫn phát.
+- Track lỗi giữa chừng được tải lại một lần tại đúng vị trí, vẫn lỗi thì sang track sau. Service worker giữ bản thu đã nghe nên khi mất mạng các track đó vẫn phát. Từ vựng đã nghe cũng vậy: trình duyệt giữ JSON bài học theo từng bản deploy, Cache Storage giữ giọng đọc và danh sách của nó.
 - Cả queue đều lỗi, hoặc không lặp mà bài cuối lỗi, thì dừng ở chỗ tiếng bị ngắt, báo `Chưa tải được audio`, nút phát thử lại.
 
 ### Rời đi và quay lại
@@ -79,6 +90,8 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 | Danh mục track                      | `server/listening-catalog.server.ts`, dựng lúc build từ JSON giáo trình, vào trang qua props (chỉ metadata)         |
 | List đang xem                       | Query `?list=` của trang                                                                                            |
 | Queue, trạng thái phát, tốc độ, lặp | `runtime/listening-player-store.ts`; chỉ `listening-player.ts` ghi, theo sự kiện của thẻ audio                      |
+| Từ của một bài, giọng đọc           | JSON bài học qua `/api/hanzihome/textbooks`, clip của voice pack (`src/lib/audio/voice-pack.ts`)                    |
+| File ghép của từ vựng, mốc từng từ  | `runtime/vocab-recording.ts`, chỉ trong bộ nhớ: bài đang nghe và bài kế                                             |
 | Playlist, tùy chọn kèm bài tập      | `runtime/listening-library-store.ts`                                                                                |
 | Lưu trên máy                        | `local/`, versioned storage, khóa theo tài khoản. Queue mang đủ metadata nên trang khác không cần danh mục          |
 | Đồng bộ playlist giữa các máy       | Nguồn `sync:listening-playlists` của `personal-learning/sync`: từng playlist, bản sửa sau thắng, xóa để lại dấu xóa |
@@ -89,7 +102,8 @@ Session không đồng bộ giữa các máy: mỗi máy nghe một nơi. Layout
 
 - **Thêm giáo trình hoặc nguồn mới**: thêm một book trong `listening-catalog.server.ts` với `id` track ổn định. Trang, trình phát, playlist và đồng bộ không phải sửa.
 - **Thêm loại bài**: thêm giá trị vào `listeningTrackKindSchema` và tên trong `PassiveListening.kinds`; chip lọc tự có.
-- **Track nhiều đoạn, như từ vựng Trung, Việt, Trung**: một track vẫn là một dòng, `src` mở rộng thành chuỗi đoạn. Chỉ `listening-player.ts` biết cách phát một track, phần còn lại chỉ dùng `id`, tên và thời lượng.
+- **Đổi cách đọc từ vựng** (Việt trước, chậm hơn, thêm câu ví dụ): sửa `model/vocab-reading.ts` rồi đo lại ba hệ số ước tính ở đó.
+- **Track ghép từ nhiều clip khác**: làm như `runtime/vocab-recording.ts`, trả về một file và các mốc. Ghép thành một file thay vì phát từng clip vì điện thoại tắt màn hình không cho trang chạy code giữa hai clip. Các clip phải cùng một định dạng MP3; file nào khác thì báo lỗi chứ không ghép.
 - **Lời chạy theo tiếng**: `positionSec` và track đang nghe có sẵn trong store; mốc câu nằm ở `sentenceAudioCues` của bài học, lấy theo `href`.
 - **Phát tiếp theo, xem hàng chờ**: queue đã tách `tracks` khỏi `order`, chỉ cần thêm phép chèn thuần trong `model/listening-queue.ts`.
 - **Bề mặt phát mới** (PiP, widget Trang chủ): đọc store và gọi lệnh của `listeningPlayer`, không tạo thẻ audio thứ hai.

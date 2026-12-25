@@ -25,6 +25,7 @@ import {
  type ListeningRepeat,
  type PlayableList,
 } from "../model/listening-queue";
+import { listeningTrackKindSchema, type ListeningTrack } from "../model/listening-track.schemas";
 import { closeListeningMediaSession, showListeningMediaSession } from "./listening-media-session";
 import {
  initialListeningPlayerState,
@@ -33,6 +34,12 @@ import {
  listeningStatusSchema,
  type ListeningPlayerState,
 } from "./listening-player-store";
+import {
+ dropVocabRecordings,
+ silentClipSrc,
+ vocabRecording,
+ type SpokenWord,
+} from "./vocab-recording";
 
 /** The commands of the one player of the app. Every surface and the media keys use the same ones. */
 export type ListeningPlayer = {
@@ -50,6 +57,8 @@ export type ListeningPlayer = {
  next: () => void;
  previous: () => void;
  seekTo: (seconds: number) => void;
+ /** 1 goes on and -1 goes back: by a word in a track of words, by five seconds in any other. */
+ skip: (step: number) => void;
  setRate: (rate: number) => void;
  setRepeat: (repeat: ListeningRepeat) => void;
  setShuffle: (shuffle: boolean) => void;
@@ -69,6 +78,11 @@ const repeats = listeningRepeatSchema.enum;
 /** After this much of a track, `previous` goes to its start and not to the track before it. */
 const RESTART_AFTER_SEC = 3;
 const CHECKPOINT_SEC = 5;
+/** The words of the next track are fetched this long before the current one ends. */
+const PREPARE_BEFORE_END_SEC = 45;
+const SKIP_SEC = 5;
+/** After this much of a word, a step back reads it again; before that, it goes to the word before. */
+const REREAD_AFTER_SEC = 1.5;
 
 /** Made for the first sound and then kept: a phone may only let an element that a tap started go on. */
 const speaker: { audio?: HTMLAudioElement; otherTabs?: BroadcastChannel } = {};
@@ -76,6 +90,12 @@ const speaker: { audio?: HTMLAudioElement; otherTabs?: BroadcastChannel } = {};
 let userId = "";
 /** The track whose recording is in the element. After a reload, an error or `letGo`, none. */
 let loadedId = "";
+/** The words of the loaded recording, for a track of words. */
+let loadedWords: readonly SpokenWord[] = [];
+/** The track whose words are still being fetched. Meanwhile the element repeats a silent clip. */
+let awaitedId = "";
+/** The next track, once its words were asked for ahead of time. */
+let preparedId = "";
 let savedSec = 0;
 let sleepLeftSec = 0;
 /** Up to when the time with sound was counted. */
@@ -91,6 +111,17 @@ function show(change: Partial<ListeningPlayerState>) {
 
 function isLoaded() {
  return loadedId === listeningPlayerStore.state.queue?.currentId;
+}
+
+/** The sound of the element, or its silence, belongs to the current track. */
+function isInElement() {
+ return isLoaded() || awaitedId === listeningPlayerStore.state.queue?.currentId;
+}
+
+/** The word that is read at this place of the loaded recording. */
+function wordAt(positionSec: number) {
+ // A jump to the start of a word can end a little before it.
+ return loadedWords.findLast(({ startSec }) => startSec <= positionSec + 0.05);
 }
 
 /** The store stands still while the page is hidden, so the element is asked whenever it knows. */
@@ -131,12 +162,13 @@ function saveSession() {
 }
 
 function showMediaSession() {
- const { queue, status, durationSec, rate } = listeningPlayerStore.state;
+ const { queue, status, durationSec, rate, word } = listeningPlayerStore.state;
  const track = queue && currentTrack(queue);
  if (!track) return;
  showListeningMediaSession(
   {
    track,
+   word,
    listTitle: queue.listTitle,
    isPlaying: status !== statuses.paused,
    positionSec: position(),
@@ -172,6 +204,7 @@ function pausePlayback() {
 }
 
 function showPaused() {
+ awaitedId = "";
  show({ status: statuses.paused, positionSec: position(), sleepLeftSec });
  savePosition();
  releaseAudioFocus(pausePlayback);
@@ -180,28 +213,86 @@ function showPaused() {
 
 /** Stops and gives the media keys away, because another recording or another tab wants them. */
 function letGo() {
- if (loadedId) {
+ const { audio } = speaker;
+ if (audio?.src) {
   pausePlayback();
   loadedId = "";
   // Emptied, the element is not what the browser resumes when a headset key is pressed.
-  speaker.audio?.removeAttribute("src");
-  speaker.audio?.load();
+  audio.removeAttribute("src");
+  audio.load();
  }
  closeListeningMediaSession();
 }
 
 /** Makes the current track sound from its position, and loads it first where that is needed. */
 function start() {
- const { queue, positionSec, rate } = listeningPlayerStore.state;
+ const { queue, rate } = listeningPlayerStore.state;
  const track = queue && currentTrack(queue);
  if (!track) return;
  const audio = openAudio();
  setElementRate(audio, rate);
- if (!isLoaded()) {
-  loadedId = track.id;
-  audio.src = track.src;
-  audio.currentTime = positionSec;
+ if (isLoaded()) {
+  play(audio);
+  return;
  }
+ if (track.kind === listeningTrackKindSchema.enum.vocab) awaitWords(audio, track);
+ else load(audio, track);
+ // What the element had before is no longer in it.
+ dropVocabRecordings(track.id);
+}
+
+/** Puts a recording into the element, at the position of the player, and plays it. */
+function load(
+ audio: HTMLAudioElement,
+ { id, src }: Pick<ListeningTrack, "id" | "src">,
+ words: readonly SpokenWord[] = [],
+) {
+ loadedId = id;
+ loadedWords = words;
+ awaitedId = "";
+ preparedId = "";
+ audio.loop = false;
+ audio.src = src;
+ audio.currentTime = listeningPlayerStore.state.positionSec;
+ showWord();
+ play(audio);
+}
+
+/**
+ * Plays silence until the words of the track are read out. A phone then leaves the media keys to the
+ * player and does not put the page to sleep, and Safari, where a tap has to start an element, lets
+ * it go on with the words.
+ */
+function awaitWords(audio: HTMLAudioElement, track: ListeningTrack) {
+ loadedId = "";
+ awaitedId = track.id;
+ show({ status: statuses.loading });
+ audio.loop = true;
+ audio.src = silentClipSrc();
+ play(audio);
+ vocabRecording(track).then(
+  ({ src, words }) => {
+   if (awaitedId === track.id) load(audio, { id: track.id, src }, words);
+  },
+  () => {
+   if (awaitedId === track.id) handleError();
+  },
+ );
+}
+
+/** Asks for the words of the track that follows, so that it can start without a pause. */
+function prepareNext(queue: ListeningQueue) {
+ const { shuffle } = listeningPlayerStore.state;
+ // What a new shuffled round starts with is only known when it starts.
+ const next =
+  shuffle && isLastInQueue(queue) ? undefined : nextInQueue(queue, shuffle, Math.random);
+ const track = next && currentTrack(next);
+ if (track?.kind !== listeningTrackKindSchema.enum.vocab || track.id === preparedId) return;
+ preparedId = track.id;
+ vocabRecording(track).catch(() => {});
+}
+
+function play(audio: HTMLAudioElement) {
  audio.play().catch((error) => {
   // A refused start has no event. A broken recording has one, and a replaced one does not matter.
   const isRefused = error instanceof DOMException && error.name === "NotAllowedError";
@@ -220,7 +311,11 @@ function select(queue: ListeningQueue, positionSec = 0) {
  const last = listeningPlayerStore.state;
  const track = currentTrack(queue);
  const isNewTrack = track && track.id !== last.queue?.currentId;
- show({ queue, positionSec, ...(isNewTrack && { durationSec: track.durationSec }) });
+ show({
+  queue,
+  positionSec,
+  ...(isNewTrack && { durationSec: track.durationSec, word: undefined }),
+ });
  if (speaker.audio && isLoaded()) speaker.audio.currentTime = positionSec;
  if (queue !== last.queue) saveQueue();
  savePosition();
@@ -229,6 +324,15 @@ function select(queue: ListeningQueue, positionSec = 0) {
 function seekTo(seconds: number) {
  const { queue, durationSec } = listeningPlayerStore.state;
  if (queue) select(queue, Math.min(Math.max(seconds, 0), durationSec));
+}
+
+function skip(step: number) {
+ const nowSec = position();
+ const word = isLoaded() ? wordAt(nowSec) : undefined;
+ if (!word) seekTo(nowSec + step * SKIP_SEC);
+ else if (step < 0 && nowSec - word.startSec > REREAD_AFTER_SEC) seekTo(word.startSec);
+ // The first word has none before it, and after the last one comes the end of the track.
+ else seekTo(loadedWords[word.number - 1 + step]?.startSec ?? step * Infinity);
 }
 
 function selectNext() {
@@ -258,6 +362,7 @@ function sleepAfter(minutes: number) {
 /** Ends the sound and forgets everything but `preferences`. */
 function empty(preferences: Partial<ListeningPlayerState>) {
  letGo();
+ dropVocabRecordings();
  sleepLeftSec = 0;
  listeningPlayerStore.setState(() => ({ ...initialListeningPlayerState, ...preferences }));
 }
@@ -292,7 +397,7 @@ function handlePlaying() {
 function handleTimeUpdate(audio: HTMLAudioElement) {
  // While a recording is still being opened, its position says nothing.
  if (audio.readyState === 0) return;
- const { status, sleep } = listeningPlayerStore.state;
+ const { queue, status, sleep } = listeningPlayerStore.state;
  const now = performance.now();
  if (status === statuses.playing && sleep === sleeps.minutes) {
   sleepLeftSec -= (now - countedAt) / 1000;
@@ -304,6 +409,16 @@ function handleTimeUpdate(audio: HTMLAudioElement) {
  countedAt = now;
  if (Math.abs(audio.currentTime - savedSec) >= CHECKPOINT_SEC) savePosition();
  if (!document.hidden) showPosition();
+ showWord();
+ if (queue && audio.duration - audio.currentTime < PREPARE_BEFORE_END_SEC) prepareNext(queue);
+}
+
+/** Names the word that is being read, also on the lock screen. */
+function showWord() {
+ const word = wordAt(position());
+ if (word === listeningPlayerStore.state.word) return;
+ show({ word });
+ showMediaSession();
 }
 
 function handleMetadata(audio: HTMLAudioElement) {
@@ -335,6 +450,7 @@ function handleError() {
  showPosition();
  savePosition();
  loadedId = "";
+ awaitedId = "";
  // The next start loads it again.
  if (status === statuses.paused) return;
  if (retriedId !== queue.currentId) {
@@ -367,18 +483,27 @@ function openAudio() {
  if (speaker.audio) return speaker.audio;
  const audio = new Audio();
  speaker.audio = audio;
- const on = (type: keyof HTMLMediaElementEventMap, handle: (audio: HTMLAudioElement) => void) =>
+ const on = (
+  type: keyof HTMLMediaElementEventMap,
+  handle: (audio: HTMLAudioElement) => void,
+  // What a replaced recording still reports is about a track that is over.
+  concernsPlayer = isLoaded,
+ ) =>
   audio.addEventListener(type, () => {
-   // What a replaced recording still reports is about a track that is over.
-   if (isLoaded()) handle(audio);
+   if (concernsPlayer()) handle(audio);
   });
- on("play", handlePlay);
+ // The silence before a track of words is already that track: it can be paused, by a headset too.
+ on("play", handlePlay, isInElement);
  on("playing", handlePlaying);
  on("waiting", () => show({ status: statuses.loading }));
- on("pause", () => {
-  // The browser pauses a track that ends a moment before it says so.
-  if (!audio.ended) showPaused();
- });
+ on(
+  "pause",
+  () => {
+   // The browser pauses a track that ends a moment before it says so.
+   if (!audio.ended) showPaused();
+  },
+  isInElement,
+ );
  on("ended", handleEnded);
  on("error", handleError);
  on("timeupdate", handleTimeUpdate);
@@ -432,6 +557,7 @@ export const listeningPlayer: ListeningPlayer = {
  next,
  previous,
  seekTo,
+ skip,
  setRate: (rate) => {
   show({ rate });
   savePreferences();

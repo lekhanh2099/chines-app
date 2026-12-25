@@ -4,16 +4,20 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
+import { getTextbookLesson } from "@/features/hanzihome/static-json/business-chinese-static-content";
 import {
+ getStudyTextbookCatalog,
  getTextbookCatalogForBookKeys,
- getTextbookLesson,
-} from "@/features/hanzihome/static-json/business-chinese-static-content";
+} from "@/features/hanzihome/static-json/textbook-catalog";
 
 import { listeningTrackSchema } from "../model/listening-track.schemas";
 import { getListeningBooks } from "./listening-catalog.server";
 
-const books = getListeningBooks();
+const allBooks = getListeningBooks((book) => `Từ vựng ${book}`);
+const books = allBooks.filter((book) => book.kind === "book");
 const tracks = books.flatMap((book) => book.tracks);
+const vocabBooks = allBooks.filter((book) => book.kind === "vocab");
+const vocabTracks = vocabBooks.flatMap((book) => book.tracks);
 
 /** Playlists on every device hold these ids: one may be added, but none may change or go. */
 const listed = {
@@ -86,7 +90,7 @@ const listed = {
 
 describe("getListeningBooks", () => {
  it("lists the three textbooks with their names and covers", () => {
-  expect(books.map(({ tracks: _tracks, ...book }) => book)).toEqual([
+  expect(books.map(({ id, title, cover }) => ({ id, title, cover }))).toEqual([
    { id: "nhip-cau", title: "Nhịp cầu Hán ngữ", cover: { glyph: "桥", tone: "accent" } },
    { id: "tm3", title: "Hán thương mại 3", cover: { glyph: "商", tone: "warning" } },
    { id: "nghe-han-ngu-3", title: "Nghe Hán ngữ 3", cover: { glyph: "听", tone: "info" } },
@@ -106,7 +110,7 @@ describe("getListeningBooks", () => {
  });
 
  it("gives every track the name and colour of its book, and what a stored queue needs", () => {
-  for (const book of books) {
+  for (const book of allBooks) {
    for (const track of book.tracks) {
     expect(track).toMatchObject({
      bookId: book.id,
@@ -136,5 +140,78 @@ describe("getListeningBooks", () => {
   ["nghe-han-ngu-3/l02-short-abcd", "/skills/nghe-han-ngu-3/2"],
  ])("opens %s at the text of the recording", (id, href) => {
   expect(tracks.find((track) => track.id === id)?.href).toBe(href);
+ });
+});
+
+describe("the words of the lessons", () => {
+ const numbers = (first: number, last: number) =>
+  Array.from({ length: last - first + 1 }, (_, index) => first + index);
+
+ it("has a book for every textbook that the learner studies, with its series in the name", () => {
+  expect(vocabBooks.map(({ id, title, shortTitle }) => [id, title, shortTitle])).toEqual([
+   ["tu-vung-nhip-cau", "Từ vựng Nhịp cầu Hán ngữ", "Nhịp cầu Hán ngữ"],
+   ["tu-vung-tm3", "Từ vựng Hán thương mại 3", "Hán thương mại 3"],
+   ["tu-vung-doc-hieu", "Từ vựng Đọc hiểu", "Đọc hiểu"],
+   ["tu-vung-khau-ngu", "Từ vựng Khẩu ngữ Trung cấp 1", "Khẩu ngữ Trung cấp 1"],
+   ["tu-vung-hanyu-q2-shang", "Từ vựng Hán ngữ 2 Thượng", "Hán ngữ 2 Thượng"],
+   ["tu-vung-hanyu-q2-xia", "Từ vựng Hán ngữ 2 Hạ", "Hán ngữ 2 Hạ"],
+   ["tu-vung-hanyu-q3-shang", "Từ vựng Hán ngữ 3 Thượng", "Hán ngữ 3 Thượng"],
+   ["tu-vung-hanyu-q3-xia", "Từ vựng Hán ngữ 3 Hạ", "Hán ngữ 3 Hạ"],
+   ["tu-vung-boya-9e-advanced-1", "Từ vựng Boya Cao cấp I", "Boya Cao cấp I"],
+   ["tu-vung-boya-9e-advanced-2", "Từ vựng Boya Cao cấp II", "Boya Cao cấp II"],
+  ]);
+  const studied = getStudyTextbookCatalog().map((book) => `tu-vung-${book.key}`);
+  expect(vocabBooks.map((book) => book.id).toSorted()).toEqual(studied.toSorted());
+ });
+
+ it("keeps the address of every lesson, which playlists on every device hold", () => {
+  const lessons = {
+   "nhip-cau": numbers(1, 15),
+   tm3: numbers(1, 10),
+   "doc-hieu": numbers(1, 18),
+   // Its four reviews stand between the lessons and are numbered after them.
+   "khau-ngu": [
+    ...[...numbers(1, 5), 21],
+    ...[...numbers(6, 10), 22],
+    ...[...numbers(11, 15), 23],
+    ...[...numbers(16, 20), 24],
+   ],
+   "hanyu-q2-shang": numbers(1, 12),
+   "hanyu-q2-xia": numbers(13, 25),
+   "hanyu-q3-shang": numbers(1, 12),
+   "hanyu-q3-xia": numbers(13, 26),
+   "boya-9e-advanced-1": numbers(1, 10),
+   "boya-9e-advanced-2": numbers(1, 10),
+  };
+  const ids = Object.entries(lessons).flatMap(([key, lessonNumbers]) =>
+   lessonNumbers.map((number) => `${key}/l${String(number).padStart(2, "0")}-vocab`),
+  );
+  expect(vocabTracks.map((track) => track.id)).toEqual(ids);
+  expect(ids).toHaveLength(138);
+ });
+
+ it("counts the words, estimates the time they take and names where they are", () => {
+  expect(vocabTracks.reduce((total, { wordCount = 0 }) => total + wordCount, 0)).toBe(8217);
+  expect(vocabTracks.find((track) => track.id === "tm3/l01-vocab")).toEqual({
+   id: "tm3/l01-vocab",
+   src: "/api/hanzihome/textbooks/tm3/lessons/1",
+   title: "开户汇款",
+   kind: "vocab",
+   bookId: "tu-vung-tm3",
+   bookTitle: "Từ vựng Hán thương mại 3",
+   lessonNumber: 1,
+   // An estimate: the clips and the pauses between them take 169 seconds.
+   durationSec: expect.closeTo(166, 0),
+   wordCount: 29,
+   cover: { glyph: "开", tone: "success" },
+   href: "/hsk/han-thuong-mai/1?tab=vocab",
+  });
+ });
+
+ it("shows the character of the book for a lesson without a Chinese title", () => {
+  expect(vocabTracks.find((track) => track.id === "doc-hieu/l02-vocab")).toMatchObject({
+   title: "UNIT 2 – GIA ĐÌNH VÀ LỄ TẾT",
+   cover: { glyph: "读", tone: "success" },
+  });
  });
 });

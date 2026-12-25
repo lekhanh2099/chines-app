@@ -9,7 +9,7 @@ import { Typography } from "@/components/ui/display/typography";
 import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 
 import { listeningPlaylistList, visibleTracks } from "../../model/listening-lists";
-import type { ListeningBook } from "../../model/listening-track.schemas";
+import { listeningBookKindSchema, type ListeningBook } from "../../model/listening-track.schemas";
 import { useListDuration } from "./listening-time";
 import { ListeningTrackChecklist } from "./ListeningTrackChecklist";
 import { PlaylistNameField } from "./PlaylistNameField";
@@ -40,7 +40,7 @@ export function ListeningTrackPicker({
 
  const { tracks } = listeningPlaylistList(playlist, books);
  const offeredCount = visibleTracks(
-  books.flatMap((book) => book.tracks),
+  books.flatMap((book) => (book.kind === listeningBookKindSchema.enum.book ? book.tracks : [])),
   includeExercises,
  ).length;
  const removeWithUndo = (trackIds: readonly string[]) =>

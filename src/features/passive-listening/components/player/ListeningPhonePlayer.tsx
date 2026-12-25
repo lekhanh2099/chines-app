@@ -25,6 +25,7 @@ import { RepeatButton, ShuffleButton, usePlaybackRate } from "./playback-setting
 import { PlaybackPosition } from "./PlaybackPosition";
 import { SleepMenu, useSleepLabel } from "./SleepMenu";
 import { NextButton, PlayButton, PreviousButton } from "./transport-buttons";
+import { WordCard } from "./WordCard";
 
 function OptionTile(props: ComponentProps<typeof Button>) {
  return <Button variant="surface" size="tile" className="h-15 min-w-0 justify-center" {...props} />;
@@ -123,10 +124,14 @@ export function ListeningPhonePlayer({
     <div className="mx-auto flex w-full max-w-md min-h-0 flex-1 flex-col px-3 pb-5 landscape:max-w-4xl landscape:flex-row landscape:gap-4 landscape:pb-3">
      <div className="flex min-h-24 flex-1 px-2 py-4 landscape:flex-2 landscape:py-1">
       <div className="grid flex-1 place-items-center [container-type:size]">
-       <ListeningCoverTile
-        covers={[track.cover]}
-        className="w-[min(100cqw,100cqh,18rem)] rounded-xl"
-       />
+       {track.wordCount === undefined ? (
+        <ListeningCoverTile
+         covers={[track.cover]}
+         className="w-[min(100cqw,100cqh,18rem)] rounded-xl"
+        />
+       ) : (
+        <WordCard track={track} />
+       )}
       </div>
      </div>
      <div className="grid shrink-0 content-center gap-6 landscape:flex-3 landscape:gap-3">
@@ -144,7 +149,11 @@ export function ListeningPhonePlayer({
          {track.title}
         </HanziText>
         <Typography as="span" variant="bodySmall" tone="secondary" weight="normal">
-         {t("track.lesson", { number: track.lessonNumber })} · {t(`kinds.${track.kind}`)}
+         {t("track.lesson", { number: track.lessonNumber })}
+         {" · "}
+         {track.wordCount === undefined
+          ? t(`kinds.${track.kind}`)
+          : t("track.words", { count: track.wordCount })}
         </Typography>
         <PlaybackPosition />
        </div>

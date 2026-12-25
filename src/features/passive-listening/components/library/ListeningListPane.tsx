@@ -134,7 +134,7 @@ export function ListeningListPane({
         key={track.id}
         track={track}
         number={index + 1}
-        showBook={list.kind !== listKind.book}
+        showBook={list.kind !== listKind.book && list.kind !== listKind.vocab}
         isCurrent={track.id === currentId}
         isPlaying={track.id === currentId && isPlaying}
         onPlay={playTrack}
