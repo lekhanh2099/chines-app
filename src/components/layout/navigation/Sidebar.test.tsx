@@ -272,6 +272,7 @@ describe("Sidebar translations", () => {
 
  it.each([
   "/skills",
+  "/skills/nghe-thu-dong",
   "/skills/nghe-han-ngu-3/2",
   "/shadowing",
   "/speaking-drills",
@@ -396,6 +397,28 @@ describe("Sidebar translations", () => {
   expect(disclosure).toContain(`aria-expanded="${testCase.expanded}"`);
   expect(disclosure?.match(/<svg[^>]*>/)?.[0]).toContain(testCase.iconTone);
  });
+
+ it.each([false, true])(
+  "shows what is playing between the navigation and the settings, collapsed: %s",
+  async (isCollapsed) => {
+   sidebarStore.actions.setCollapsed(isCollapsed);
+   const messages = await loadAppMessages("vi");
+   const markup = renderToStaticMarkup(
+    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <ThemeProvider>
+      <TooltipProvider>
+       <Sidebar canManageContent={false} nowPlaying="[now playing]" />
+      </TooltipProvider>
+     </ThemeProvider>
+    </NextIntlClientProvider>,
+   );
+   const parts = markup.split("[now playing]");
+
+   expect(parts).toHaveLength(2);
+   expect(parts[0]).toContain("</nav>");
+   expect(parts[1]).toContain(`aria-label="${messages.Shell.navigation.items.settings}"`);
+  },
+ );
 
  it("shows a flat active leaf and unfilled group triggers without a profile dock", async () => {
   const messages = await loadAppMessages("vi");

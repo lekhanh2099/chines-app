@@ -6,6 +6,7 @@
 
 - **Course → lesson → học/chỉnh content:** [current architecture](architecture/current-system.md), [Reader/Pinyin](refactors/unified-reader-architecture-2026-08-18.md), [content ownership](adr/0002-content-ownership.md), [lesson resources](adr/0004-lesson-resource-boundaries.md). Contract Memory Tips nằm trong current architecture.
 - **Reader → notes → offline/sync:** [annotation/cache/offline contract](architecture/reader-annotations-offline-and-sync.md).
+- **Nghe thụ động → playlist → trình phát theo mọi trang:** [hành vi và điểm mở rộng](architecture/passive-listening.md).
 - **AI/BYOK và Daily Reading:** [runtime/task routing](architecture/ai-runtime-byok.md), [operations](architecture/ai-runtime-daily-reading-operations.md), [source acquisition](architecture/daily-reading-generation-handoff.md).
 - **UI và locale:** [component contracts](ui/component-contracts.md), [component inventory](ui/component-inventory.md), [theme](ui/theme-contract.md), [rendered verification](ui/ui-verification.md), [locale/interface copy](architecture/i18n.md), [primitive policy](adr/0003-ui-primitive-policy.md).
 - **API integration:** [Developer API v1](developer-api.md), tài liệu app đang dẫn người dùng tới.

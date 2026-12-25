@@ -1,0 +1,636 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import type { ListeningTrack } from "../model/listening-track.schemas";
+
+/**
+ * Behaves like the element of a browser where the player depends on it: events come later than the
+ * call that causes them, a new source drops the ones still waiting, and the end of a track first
+ * pauses it. `flush` lets the browser get to its events.
+ */
+class TestAudio extends EventTarget {
+ readonly HAVE_FUTURE_DATA = 3;
+ readyState = 0;
+ duration = Number.NaN;
+ paused = true;
+ ended = false;
+ playbackRate = 1;
+ defaultPlaybackRate = 1;
+ refusal = "";
+ loads: string[] = [];
+ private time = 0;
+ private source = "";
+ private waiting: string[] = [];
+
+ get src() {
+  return this.source;
+ }
+ set src(source: string) {
+  this.source = source;
+  this.loads.push(source);
+  this.load();
+ }
+ get currentTime() {
+  return this.time;
+ }
+ set currentTime(time: number) {
+  this.time = time;
+  this.ended = false;
+  if (this.readyState > 0) this.queue("timeupdate", "seeked");
+ }
+ removeAttribute() {
+  this.source = "";
+ }
+ load() {
+  this.waiting = [];
+  this.readyState = 0;
+  this.duration = Number.NaN;
+  this.time = 0;
+  this.paused = true;
+  this.ended = false;
+  this.playbackRate = this.defaultPlaybackRate;
+  this.queue("emptied", "timeupdate");
+ }
+ async play() {
+  if (this.refusal) throw new DOMException("refused", this.refusal);
+  if (!this.paused) return;
+  if (this.ended) this.currentTime = 0;
+  this.paused = false;
+  this.queue("play", this.readyState >= this.HAVE_FUTURE_DATA ? "playing" : "waiting");
+ }
+ pause() {
+  if (this.paused) return;
+  this.paused = true;
+  this.queue("timeupdate", "pause");
+ }
+ queue(...types: string[]) {
+  this.waiting.push(...types);
+ }
+ async flush() {
+  await Promise.resolve();
+  for (let type = this.waiting.shift(); type; type = this.waiting.shift()) {
+   this.dispatchEvent(new Event(type));
+   await Promise.resolve();
+  }
+ }
+
+ /** The recording arrives. */
+ async arrive(duration = 60) {
+  await this.flush();
+  this.readyState = 4;
+  this.duration = duration;
+  this.queue("durationchange", "loadedmetadata");
+  if (!this.paused) this.queue("playing");
+  await this.flush();
+ }
+ /** Sound for this many seconds of the recording. */
+ async sound(seconds: number) {
+  for (let left = seconds; left > 0 && !this.paused; left -= 0.25) {
+   this.time += 0.25;
+   vi.advanceTimersByTime(250 / this.playbackRate);
+   this.queue("timeupdate");
+   await this.flush();
+  }
+ }
+ async end() {
+  this.time = this.duration;
+  this.ended = true;
+  if (!this.paused) this.queue("timeupdate", "pause");
+  this.paused = true;
+  this.queue("ended");
+  await this.flush();
+ }
+ /** The recording cannot be read. */
+ async fail() {
+  await this.flush();
+  this.queue("error");
+  await this.flush();
+ }
+}
+
+class TestStorage {
+ private values = new Map<string, string>();
+ writes: string[] = [];
+ getItem(key: string) {
+  return this.values.get(key) ?? null;
+ }
+ setItem(key: string, value: string) {
+  this.values.set(key, value);
+  this.writes.push(key);
+ }
+}
+
+class TestChannel extends EventTarget {
+ postMessage = vi.fn();
+ constructor() {
+  super();
+  channels.push(this);
+ }
+}
+
+const track = (id: string): ListeningTrack => ({
+ id,
+ src: `/audio/${id}.mp3`,
+ title: `Track ${id}`,
+ kind: "text",
+ bookId: "book",
+ bookTitle: "Book",
+ lessonNumber: 1,
+ durationSec: 60,
+ cover: { glyph: "听", tone: "accent" },
+ href: "/skills",
+});
+const list = (...ids: string[]) => ({
+ listId: "list",
+ listTitle: "List",
+ tracks: ids.map(track),
+});
+
+let audios: TestAudio[] = [];
+let channels: TestChannel[] = [];
+let storage = new TestStorage();
+/** What the page has in elements of its own, such as the learner's recorded voice. */
+let recordings: TestAudio[] = [];
+const newPage = () =>
+ Object.assign(new EventTarget(), { hidden: false, querySelectorAll: () => recordings });
+let page = newPage();
+let mediaKeys = new Map<string, MediaSessionActionHandler | null>();
+let mediaSession = {
+ metadata: null,
+ playbackState: "none",
+ setActionHandler: (key: string, handler: MediaSessionActionHandler | null) =>
+  mediaKeys.set(key, handler),
+ setPositionState: vi.fn(),
+};
+
+/** A freshly opened page. */
+async function openPage(userId = "learner") {
+ vi.resetModules();
+ audios = [];
+ channels = [];
+ recordings = [];
+ page = newPage();
+ mediaKeys = new Map();
+ mediaSession = { ...mediaSession, metadata: null, playbackState: "none" };
+ vi.stubGlobal("window", Object.assign(new EventTarget(), { localStorage: storage }));
+ vi.stubGlobal("document", page);
+ vi.stubGlobal("navigator", { mediaSession });
+ const { listeningPlayer: player } = await import("./listening-player");
+ const { listeningPlayerStore: store } = await import("./listening-player-store");
+ player.open(userId);
+ return { player, store, currentId: () => store.state.queue?.currentId };
+}
+
+/** A page where a list plays from its first track. */
+async function playPage(...ids: string[]) {
+ const opened = await openPage();
+ opened.player.playList(list(...ids));
+ const [audio] = audios;
+ await audio.arrive();
+ return { ...opened, audio };
+}
+
+beforeEach(() => {
+ vi.useFakeTimers({ toFake: ["performance"] });
+ storage = new TestStorage();
+ vi.stubGlobal(
+  "Audio",
+  class extends TestAudio {
+   constructor() {
+    super();
+    audios.push(this);
+   }
+  },
+ );
+ vi.stubGlobal("BroadcastChannel", TestChannel);
+ vi.stubGlobal(
+  "MediaMetadata",
+  class {
+   constructor(init: MediaMetadataInit) {
+    Object.assign(this, init);
+   }
+  },
+ );
+});
+afterEach(() => {
+ vi.useRealTimers();
+ vi.unstubAllGlobals();
+});
+
+describe("status", () => {
+ it("follows the element from the first tap to a pulled out headset", async () => {
+  const { player, store } = await openPage();
+  player.playList(list("a", "b"));
+  const [audio] = audios;
+  await audio.flush();
+  expect(store.state.status).toBe("loading");
+
+  await audio.arrive(61.5);
+  expect(store.state).toMatchObject({ status: "playing", durationSec: 61.5 });
+
+  audio.queue("waiting");
+  await audio.flush();
+  expect(store.state.status).toBe("loading");
+  audio.queue("playing");
+  await audio.flush();
+
+  audio.pause();
+  await audio.flush();
+  expect(store.state.status).toBe("paused");
+  player.toggle();
+  await audio.flush();
+  expect(store.state.status).toBe("playing");
+  expect(audio.loads).toEqual(["/audio/a.mp3"]);
+ });
+
+ it("is paused when the browser refuses to start, and does not mind a replaced start", async () => {
+  const { player, store, audio } = await playPage("a", "b");
+  audio.refusal = "AbortError";
+  player.next();
+  await audio.flush();
+  expect(store.state.status).toBe("playing");
+  audio.refusal = "NotAllowedError";
+  player.next();
+  await audio.flush();
+  expect(store.state).toMatchObject({ status: "paused", hasError: false });
+ });
+});
+
+describe("the end of a track", () => {
+ it("goes on with the next one and never looks paused in between", async () => {
+  const { store, currentId, audio } = await playPage("a", "b");
+  const seen = new Set<string>();
+  store.subscribe(({ status }) => seen.add(status));
+  await audio.end();
+  expect(currentId()).toBe("b");
+  await audio.arrive();
+  await audio.end();
+  expect(currentId()).toBe("a");
+  expect(audio.loads).toEqual(["/audio/a.mp3", "/audio/b.mp3", "/audio/a.mp3"]);
+  expect([...seen].toSorted()).toEqual(["loading", "playing"]);
+  expect(audios).toHaveLength(1);
+ });
+
+ it("plays one track over and over without loading it again, until `next`", async () => {
+  const { player, store, currentId, audio } = await playPage("a", "b");
+  player.setRepeat("one");
+  await audio.end();
+  expect(currentId()).toBe("a");
+  expect(store.state).toMatchObject({ status: "playing", positionSec: 0 });
+  expect(audio.loads).toHaveLength(1);
+  player.next();
+  expect(currentId()).toBe("b");
+ });
+
+ it("stops at the first track after a list that is not repeated", async () => {
+  const { player, store, currentId, audio } = await playPage("a", "b");
+  player.setRepeat("off");
+  await audio.end();
+  await audio.arrive();
+  expect(store.state.status).toBe("playing");
+  await audio.end();
+  expect(currentId()).toBe("a");
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 0, hasError: false });
+  player.toggle();
+  await audio.arrive();
+  expect(store.state.status).toBe("playing");
+ });
+});
+
+describe("previous and seeking", () => {
+ it("goes to the start of a track first, and to the one before right after it", async () => {
+  const { player, store, currentId, audio } = await playPage("a", "b");
+  player.next();
+  await audio.arrive();
+  await audio.sound(4);
+  player.previous();
+  expect(currentId()).toBe("b");
+  expect(store.state.positionSec).toBe(0);
+  await audio.sound(2);
+  player.previous();
+  expect(currentId()).toBe("a");
+  await audio.arrive();
+  await audio.sound(1);
+  player.previous();
+  expect(currentId()).toBe("a");
+  expect(audio.currentTime).toBe(0);
+ });
+
+ it("stays paused, also at the end of the track, and stays inside the track", async () => {
+  const { player, store, currentId, audio } = await playPage("a", "b");
+  player.toggle();
+  player.seekTo(30);
+  await audio.flush();
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 30 });
+  player.seekTo(500);
+  expect(audio.currentTime).toBe(60);
+  await audio.end();
+  expect(currentId()).toBe("a");
+  expect(store.state.status).toBe("paused");
+  player.seekTo(-5);
+  expect(audio.currentTime).toBe(0);
+ });
+});
+
+describe("speed", () => {
+ it("applies to every track and is remembered", async () => {
+  const { player, audio } = await playPage("a", "b");
+  player.setRate(1.25);
+  expect(audio.playbackRate).toBe(1.25);
+  await audio.end();
+  expect(audio.playbackRate).toBe(1.25);
+  expect((await openPage()).store.state.rate).toBe(1.25);
+ });
+});
+
+describe("the sleep timer", () => {
+ it("counts the time with sound at any speed, also in a hidden page, and turns itself off", async () => {
+  const { player, store, audio } = await playPage("a", "b");
+  player.setRate(1.5);
+  player.sleepAfter(1);
+  await audio.sound(30);
+  expect(store.state.sleepLeftSec).toBeCloseTo(40);
+  player.toggle();
+  await audio.flush();
+  vi.advanceTimersByTime(600_000);
+  player.toggle();
+  await audio.flush();
+  page.hidden = true;
+  await audio.sound(59);
+  expect(store.state.status).toBe("playing");
+  await audio.sound(2);
+  expect(store.state).toMatchObject({ status: "paused", sleep: "off", sleepLeftSec: 0 });
+ });
+
+ it("waits at the start of the next track after the end of this one", async () => {
+  const { player, store, currentId, audio } = await playPage("a", "b");
+  player.sleepAtTrackEnd();
+  await audio.end();
+  expect(currentId()).toBe("b");
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 0, sleep: "off" });
+  player.toggle();
+  await audio.arrive();
+  expect(audio.src).toBe("/audio/b.mp3");
+  expect(store.state.status).toBe("playing");
+ });
+});
+
+describe("one sound at a time", () => {
+ it("is silenced by a word that is read aloud and keeps the headset keys for both", async () => {
+  const { store, audio } = await playPage("a");
+  const { claimAudioFocus } = await import("@/lib/audio/audio-focus");
+  const stopSpeech = vi.fn();
+  claimAudioFocus(stopSpeech);
+  expect(audio.paused).toBe(true);
+  expect(store.state.status).toBe("paused");
+  mediaKeys.get("pause")?.({ action: "pause" });
+  expect(stopSpeech).toHaveBeenCalledTimes(1);
+
+  claimAudioFocus(stopSpeech);
+  mediaKeys.get("play")?.({ action: "play" });
+  await audio.flush();
+  expect(stopSpeech).toHaveBeenCalledTimes(2);
+  expect(store.state.status).toBe("playing");
+  expect(audio.loads).toHaveLength(1);
+ });
+
+ it("leaves the media keys to a lesson recording and goes on from the same place", async () => {
+  const { player, store, audio } = await playPage("a");
+  const lessons = await import("@/features/hanzihome/listening/shared-lesson-audio");
+  const stopLesson = vi.fn();
+  lessons.registerLessonAudioStop(stopLesson);
+  await audio.sound(12);
+  lessons.pauseOtherLessonAudio(stopLesson);
+  await audio.flush();
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 12 });
+  expect(audio.src).toBe("");
+  expect(mediaKeys.get("play")).toBeNull();
+  expect(stopLesson).not.toHaveBeenCalled();
+
+  player.toggle();
+  await audio.arrive();
+  expect(stopLesson).toHaveBeenCalledTimes(1);
+  expect(audio.src).toBe("/audio/a.mp3");
+  expect(audio.currentTime).toBe(12);
+  expect(mediaKeys.get("play")).not.toBeNull();
+ });
+
+ it("takes turns with a recording on the page that knows nothing of it", async () => {
+  const { player, store, audio } = await playPage("a");
+  const recording = new TestAudio();
+  recordings.push(recording);
+  await recording.play();
+  page.dispatchEvent(new Event("play"));
+  expect(store.state.status).toBe("paused");
+
+  player.toggle();
+  await audio.arrive();
+  expect(recording.paused).toBe(true);
+  expect(store.state.status).toBe("playing");
+ });
+
+ it("is silenced by another tab", async () => {
+  const { store } = await playPage("a");
+  const [channel] = channels;
+  expect(channel.postMessage).toHaveBeenCalledTimes(1);
+  channel.dispatchEvent(new Event("message"));
+  expect(store.state.status).toBe("paused");
+ });
+});
+
+describe("a recording that does not load", () => {
+ it("is tried again at the same place and then left out", async () => {
+  const { store, currentId, audio } = await playPage("a", "b");
+  await audio.sound(20);
+  await audio.fail();
+  expect(audio.loads).toEqual(["/audio/a.mp3", "/audio/a.mp3"]);
+  expect(audio.currentTime).toBe(20);
+  await audio.fail();
+  expect(currentId()).toBe("b");
+  await audio.arrive();
+  expect(store.state).toMatchObject({ status: "playing", hasError: false });
+ });
+
+ it("has a second try again after there was sound", async () => {
+  const { currentId, audio } = await playPage("a", "b");
+  await audio.fail();
+  await audio.arrive();
+  await audio.fail();
+  expect(currentId()).toBe("a");
+ });
+
+ it("stops where the sound broke off when nothing loads, and `play` tries again", async () => {
+  const { player, store, currentId, audio } = await playPage("a", "b", "c");
+  await audio.end();
+  await audio.arrive();
+  await audio.sound(20);
+  for (let attempt = 0; attempt < 6; attempt += 1) await audio.fail();
+  expect(currentId()).toBe("b");
+  expect(store.state).toMatchObject({ status: "paused", hasError: true, positionSec: 20 });
+  expect(audio.loads).toHaveLength(7);
+
+  player.toggle();
+  await audio.arrive();
+  expect(audio.currentTime).toBe(20);
+  expect(store.state).toMatchObject({ status: "playing", hasError: false });
+ });
+
+ it("reports the error at the end of a list that is not repeated", async () => {
+  const { player, store, currentId, audio } = await playPage("a", "b");
+  player.setRepeat("off");
+  player.next();
+  await audio.fail();
+  await audio.fail();
+  expect(currentId()).toBe("b");
+  expect(store.state).toMatchObject({ status: "paused", hasError: true });
+ });
+
+ it("leaves a paused player alone", async () => {
+  const { player, store, currentId, audio } = await playPage("a", "b");
+  await audio.sound(10);
+  player.toggle();
+  await audio.fail();
+  expect(currentId()).toBe("a");
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 10, hasError: false });
+  player.toggle();
+  await audio.arrive();
+  expect(audio.currentTime).toBe(10);
+ });
+});
+
+describe("coming back", () => {
+ it("shows the last track at its place and makes no sound by itself", async () => {
+  const { player, audio } = await playPage("a", "b");
+  player.next();
+  await audio.arrive();
+  await audio.sound(17);
+  window.dispatchEvent(new Event("pagehide"));
+
+  const { player: later, store, currentId } = await openPage();
+  expect(currentId()).toBe("b");
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 17, durationSec: 60 });
+  expect(audios).toHaveLength(0);
+  later.open("learner");
+  expect(store.state.positionSec).toBe(17);
+
+  later.toggle();
+  expect(audios[0].currentTime).toBe(17);
+  await audios[0].arrive();
+  expect(store.state.status).toBe("playing");
+ });
+
+ it("saves the place every few seconds, also in a hidden page that shows nothing", async () => {
+  const { store, audio } = await playPage("a");
+  await audio.sound(1);
+  page.hidden = true;
+  const { positionSec } = store.state;
+  storage.writes = [];
+  await audio.sound(20);
+  expect(store.state.positionSec).toBe(positionSec);
+  expect(storage.writes).toHaveLength(4);
+  page.hidden = false;
+  page.dispatchEvent(new Event("visibilitychange"));
+  expect(store.state.positionSec).toBe(21);
+ });
+
+ it("does not write over what another tab listened to in the meantime", async () => {
+  const { audio } = await playPage("a");
+  await audio.sound(10);
+  await openPage();
+  storage.writes = [];
+  window.dispatchEvent(new Event("pagehide"));
+  expect(storage.writes).toEqual([]);
+ });
+
+ it("brings back what the tab that played last was on", async () => {
+  const { player, audio } = await playPage("a");
+  await audio.sound(10);
+  player.toggle();
+  await audio.flush();
+
+  // The second tab plays a list of its own, and then the first one goes on where it was.
+  await playPage("b");
+  player.toggle();
+  await audio.flush();
+
+  const { store, currentId } = await openPage();
+  expect(currentId()).toBe("a");
+  expect(store.state.positionSec).toBe(10);
+ });
+
+ it("keeps what a learner listened to from the next one", async () => {
+  const { player, store, audio } = await playPage("a");
+  await audio.sound(10);
+  player.shutDown();
+  expect(audio.src).toBe("");
+  expect(store.state.queue).toBeUndefined();
+  player.open("another");
+  expect(store.state.queue).toBeUndefined();
+  player.open("learner");
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 10 });
+ });
+
+ it("forgets the queue but not the preferences when the player is closed", async () => {
+  const { player, store, audio } = await playPage("a");
+  player.setRepeat("one");
+  player.setShuffle(true);
+  player.close();
+  expect(audio.src).toBe("");
+  expect(store.state).toMatchObject({ status: "paused", repeat: "one", shuffle: true });
+  expect(store.state.queue).toBeUndefined();
+  const { store: later } = await openPage();
+  expect(later.state).toMatchObject({ repeat: "one", shuffle: true });
+  expect(later.state.queue).toBeUndefined();
+ });
+});
+
+describe("an edited list", () => {
+ it("lets the current track end and then leaves it out", async () => {
+  const { player, store, currentId, audio } = await playPage("a", "b");
+  player.updateList({ ...list("x"), listId: "other" });
+  expect(store.state.queue?.tracks).toHaveLength(2);
+  player.setRepeat("one");
+  player.updateList(list("b", "c"));
+  expect(store.state.status).toBe("playing");
+  await audio.end();
+  expect(currentId()).toBe("b");
+  expect(store.state.queue?.order).toEqual(["b", "c"]);
+ });
+
+ it("closes the player after the last track of an emptied list", async () => {
+  const { player, store, audio } = await playPage("a", "b");
+  player.updateList(list());
+  expect(store.state.status).toBe("playing");
+  await audio.end();
+  expect(store.state.queue).toBeUndefined();
+  expect(store.state.status).toBe("paused");
+  expect(audio.src).toBe("");
+ });
+});
+
+describe("the lock screen", () => {
+ it("shows the track and gives its keys to the player", async () => {
+  const { store, currentId, audio } = await playPage("a", "b");
+  expect(mediaSession.metadata).toMatchObject({ title: "Track a", artist: "Book", album: "List" });
+  expect(mediaSession.playbackState).toBe("playing");
+  mediaKeys.get("nexttrack")?.({ action: "nexttrack" });
+  await audio.arrive();
+  expect(currentId()).toBe("b");
+  expect(mediaSession.metadata).toMatchObject({ title: "Track b" });
+  mediaKeys.get("seekto")?.({ action: "seekto", seekTime: 42 });
+  await audio.flush();
+  expect(audio.currentTime).toBe(42);
+  expect(mediaSession.setPositionState).toHaveBeenLastCalledWith({
+   duration: 60,
+   playbackRate: 1,
+   position: 42,
+  });
+  mediaKeys.get("pause")?.({ action: "pause" });
+  expect(store.state.status).toBe("paused");
+  expect(mediaSession.playbackState).toBe("paused");
+  mediaKeys.get("previoustrack")?.({ action: "previoustrack" });
+  expect(store.state.positionSec).toBe(0);
+  mediaKeys.get("stop")?.({ action: "stop" });
+  expect(mediaSession.playbackState).toBe("none");
+  expect(store.state.queue).toBeDefined();
+ });
+});

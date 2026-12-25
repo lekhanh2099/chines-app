@@ -8,7 +8,9 @@ const AUDIO = "hanzihome-static-audio";
 
 const MAX_PAGES = 40;
 const MAX_FILES = 800;
-const MAX_AUDIO = 40;
+// More than there are recordings (65 files, 110 MB), so that a playlist that starts over downloads
+// nothing again.
+const MAX_AUDIO = 80;
 // Longer than a cold start of the server, so a slow first answer still shows the current deployment.
 const PAGE_WAIT_MS = 3_000;
 // Where the server sends the bare address "/".

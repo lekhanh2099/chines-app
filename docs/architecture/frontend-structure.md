@@ -347,9 +347,9 @@ Owns CI/release checks, audits and import tooling.
 
 ### Practice records on several devices
 
-- Vocabulary grading and shadowing ratings, positions and scripts stay in browser storage,
-  the copy the UI reads and writes; `src/features/personal-learning/sync` keeps the server
-  rows equal to it. It never polls: it fetches on opening, reconnecting and returning, and
+- Vocabulary grading, shadowing ratings, positions and scripts, and listening playlists stay
+  in browser storage, the copy the UI reads and writes; `src/features/personal-learning/sync`
+  keeps the server rows equal to it. It never polls: it fetches on opening, reconnecting and returning, and
   sends after a pause or when the page is hidden.
 - A write names the revision it builds on. After a lost race the sync reads, merges and
   writes again, so a merge must not depend on order and must keep what one side lacks.

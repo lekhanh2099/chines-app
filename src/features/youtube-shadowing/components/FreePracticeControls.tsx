@@ -5,8 +5,8 @@ import { useFormatter, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
+import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 
-import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import { useEchoPractice } from "../hooks/useEchoPractice";
 import { useEchoShortcuts } from "../hooks/useEchoShortcuts";
 import type { PracticeRange } from "../model/practice-review";

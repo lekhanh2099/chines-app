@@ -20,8 +20,8 @@ import {
  SegmentedControl,
  type SegmentedControlItem,
 } from "@/components/ui/forms/segmented-control";
+import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 
-import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import type { ShadowingRecordingItem } from "../hooks/useShadowingSession";
 import { formatDurationSeconds } from "../model/time-format";
 

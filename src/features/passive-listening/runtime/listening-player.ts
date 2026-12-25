@@ -1,0 +1,462 @@
+import {
+ pauseOtherLessonAudio,
+ registerLessonAudioStop,
+} from "@/features/hanzihome/listening/shared-lesson-audio";
+import { claimAudioFocus, releaseAudioFocus } from "@/lib/audio/audio-focus";
+
+import {
+ readListeningPreferences,
+ readListeningSession,
+ writeListeningPosition,
+ writeListeningPreferences,
+ writeListeningQueue,
+} from "../local/listening-session-storage";
+import {
+ currentTrack,
+ followList,
+ isLastInQueue,
+ listeningRepeatSchema,
+ moveInQueue,
+ nextInQueue,
+ previousInQueue,
+ reorderQueue,
+ startQueue,
+ type ListeningQueue,
+ type ListeningRepeat,
+ type PlayableList,
+} from "../model/listening-queue";
+import { closeListeningMediaSession, showListeningMediaSession } from "./listening-media-session";
+import {
+ initialListeningPlayerState,
+ listeningPlayerStore,
+ listeningSleepSchema,
+ listeningStatusSchema,
+ type ListeningPlayerState,
+} from "./listening-player-store";
+
+/** The commands of the one player of the app. Every surface and the media keys use the same ones. */
+export type ListeningPlayer = {
+ /** Brings back what this learner listened to last, silent. A second call changes nothing. */
+ open: (userId: string) => void;
+ /** Ends the sound and empties the memory, for a sign-out. What is stored stays. */
+ shutDown: () => void;
+ /**
+  * Starts a list from `startId`, or from its first track; shuffled without `startId`, from any.
+  * Without `shuffle` the current setting stays.
+  */
+ playList: (list: PlayableList & { startId?: string; shuffle?: boolean }) => void;
+ toggle: () => void;
+ /** Also starts the sound, like `previous`, when the player was paused. */
+ next: () => void;
+ previous: () => void;
+ seekTo: (seconds: number) => void;
+ setRate: (rate: number) => void;
+ setRepeat: (repeat: ListeningRepeat) => void;
+ setShuffle: (shuffle: boolean) => void;
+ /** Pauses after this many minutes of listening; 0 turns the timer off. */
+ sleepAfter: (minutes: number) => void;
+ sleepAtTrackEnd: () => void;
+ /** Follows an edit of the list that is playing; any other list is ignored. */
+ updateList: (list: PlayableList) => void;
+ /** Ends the sound, hides every player and forgets the queue. */
+ close: () => void;
+};
+
+const statuses = listeningStatusSchema.enum;
+const sleeps = listeningSleepSchema.enum;
+const repeats = listeningRepeatSchema.enum;
+
+/** After this much of a track, `previous` goes to its start and not to the track before it. */
+const RESTART_AFTER_SEC = 3;
+const CHECKPOINT_SEC = 5;
+
+/** Made for the first sound and then kept: a phone may only let an element that a tap started go on. */
+const speaker: { audio?: HTMLAudioElement; otherTabs?: BroadcastChannel } = {};
+/** Empty while nobody is signed in; then nothing is stored. */
+let userId = "";
+/** The track whose recording is in the element. After a reload, an error or `letGo`, none. */
+let loadedId = "";
+let savedSec = 0;
+let sleepLeftSec = 0;
+/** Up to when the time with sound was counted. */
+let countedAt = 0;
+/** The track that is being loaded for the second time after an error. */
+let retriedId = "";
+/** The tracks that failed twice since the last sound, and how far each had got. */
+const brokenTracks = new Map<string, number>();
+
+function show(change: Partial<ListeningPlayerState>) {
+ listeningPlayerStore.setState((state) => ({ ...state, ...change }));
+}
+
+function isLoaded() {
+ return loadedId === listeningPlayerStore.state.queue?.currentId;
+}
+
+/** The store stands still while the page is hidden, so the element is asked whenever it knows. */
+function position() {
+ const { audio } = speaker;
+ return audio && audio.readyState > 0 && isLoaded()
+  ? audio.currentTime
+  : listeningPlayerStore.state.positionSec;
+}
+
+function showPosition() {
+ show({ positionSec: position(), sleepLeftSec });
+}
+
+function savePosition() {
+ const { queue } = listeningPlayerStore.state;
+ const positionSec = position();
+ // Another tab may have listened on since; one that did nothing must not write over it.
+ if (!userId || !queue || positionSec === savedSec) return;
+ savedSec = positionSec;
+ writeListeningPosition(userId, { trackId: queue.currentId, positionSec });
+}
+
+function savePreferences() {
+ const { rate, repeat, shuffle } = listeningPlayerStore.state;
+ if (userId) writeListeningPreferences(userId, { rate, repeat, shuffle });
+}
+
+function saveQueue() {
+ if (userId) writeListeningQueue(userId, listeningPlayerStore.state.queue);
+}
+
+/** Another tab may have stored a list of its own since: what plays now is what comes back. */
+function saveSession() {
+ saveQueue();
+ savedSec = Number.NaN;
+ savePosition();
+}
+
+function showMediaSession() {
+ const { queue, status, durationSec, rate } = listeningPlayerStore.state;
+ const track = queue && currentTrack(queue);
+ if (!track) return;
+ showListeningMediaSession(
+  {
+   track,
+   listTitle: queue.listTitle,
+   isPlaying: status !== statuses.paused,
+   positionSec: position(),
+   durationSec,
+   rate,
+  },
+  {
+   play: start,
+   pause: () => {
+    // The keys stay here while a word is read aloud, so they also have to end that.
+    silenceOthers();
+    pausePlayback();
+   },
+   previoustrack: previous,
+   nexttrack: next,
+   seekto: ({ seekTime = 0 }) => seekTo(seekTime),
+   stop: letGo,
+  },
+ );
+}
+
+function silenceOthers() {
+ claimAudioFocus(pausePlayback);
+ pauseOtherLessonAudio(letGo);
+ // Recordings of the learner's own voice play in plain elements. This player's is in no document.
+ for (const media of document.querySelectorAll<HTMLMediaElement>("audio, video")) media.pause();
+}
+
+/** Stops at once and is ready to go on: a word that is read aloud takes over like this. */
+function pausePlayback() {
+ speaker.audio?.pause();
+ showPaused();
+}
+
+function showPaused() {
+ show({ status: statuses.paused, positionSec: position(), sleepLeftSec });
+ savePosition();
+ releaseAudioFocus(pausePlayback);
+ showMediaSession();
+}
+
+/** Stops and gives the media keys away, because another recording or another tab wants them. */
+function letGo() {
+ if (loadedId) {
+  pausePlayback();
+  loadedId = "";
+  // Emptied, the element is not what the browser resumes when a headset key is pressed.
+  speaker.audio?.removeAttribute("src");
+  speaker.audio?.load();
+ }
+ closeListeningMediaSession();
+}
+
+/** Makes the current track sound from its position, and loads it first where that is needed. */
+function start() {
+ const { queue, positionSec, rate } = listeningPlayerStore.state;
+ const track = queue && currentTrack(queue);
+ if (!track) return;
+ const audio = openAudio();
+ setElementRate(audio, rate);
+ if (!isLoaded()) {
+  loadedId = track.id;
+  audio.src = track.src;
+  audio.currentTime = positionSec;
+ }
+ audio.play().catch((error) => {
+  // A refused start has no event. A broken recording has one, and a replaced one does not matter.
+  const isRefused = error instanceof DOMException && error.name === "NotAllowedError";
+  if (isRefused && audio.paused) showPaused();
+ });
+}
+
+/** Loading a recording sets its speed back to the default one, so both are set. */
+function setElementRate(audio: HTMLAudioElement, rate: number) {
+ audio.defaultPlaybackRate = rate;
+ audio.playbackRate = rate;
+}
+
+/** Goes to a place in the current track of `queue`, without a sound of its own. */
+function select(queue: ListeningQueue, positionSec = 0) {
+ const last = listeningPlayerStore.state;
+ const track = currentTrack(queue);
+ const isNewTrack = track && track.id !== last.queue?.currentId;
+ show({ queue, positionSec, ...(isNewTrack && { durationSec: track.durationSec }) });
+ if (speaker.audio && isLoaded()) speaker.audio.currentTime = positionSec;
+ if (queue !== last.queue) saveQueue();
+ savePosition();
+}
+
+function seekTo(seconds: number) {
+ const { queue, durationSec } = listeningPlayerStore.state;
+ if (queue) select(queue, Math.min(Math.max(seconds, 0), durationSec));
+}
+
+function selectNext() {
+ const { queue, shuffle } = listeningPlayerStore.state;
+ const following = queue && nextInQueue(queue, shuffle, Math.random);
+ if (following) select(following);
+ else close();
+}
+
+function next() {
+ selectNext();
+ start();
+}
+
+function previous() {
+ const { queue } = listeningPlayerStore.state;
+ if (!queue) return;
+ select(position() > RESTART_AFTER_SEC ? queue : previousInQueue(queue));
+ start();
+}
+
+function sleepAfter(minutes: number) {
+ sleepLeftSec = minutes * 60;
+ show({ sleep: minutes > 0 ? sleeps.minutes : sleeps.off, sleepLeftSec });
+}
+
+/** Ends the sound and forgets everything but `preferences`. */
+function empty(preferences: Partial<ListeningPlayerState>) {
+ letGo();
+ sleepLeftSec = 0;
+ listeningPlayerStore.setState(() => ({ ...initialListeningPlayerState, ...preferences }));
+}
+
+function close() {
+ const { rate, repeat, shuffle } = listeningPlayerStore.state;
+ empty({ rate, repeat, shuffle });
+ saveQueue();
+}
+
+function shutDown() {
+ empty({});
+ userId = "";
+}
+
+function handlePlay(audio: HTMLAudioElement) {
+ silenceOthers();
+ speaker.otherTabs?.postMessage("playing");
+ saveSession();
+ const hasSound = audio.readyState >= audio.HAVE_FUTURE_DATA;
+ show({ hasError: false, ...(!hasSound && { status: statuses.loading }) });
+ showMediaSession();
+}
+
+function handlePlaying() {
+ countedAt = performance.now();
+ forgetErrors();
+ show({ status: statuses.playing });
+ showMediaSession();
+}
+
+function handleTimeUpdate(audio: HTMLAudioElement) {
+ // While a recording is still being opened, its position says nothing.
+ if (audio.readyState === 0) return;
+ const { status, sleep } = listeningPlayerStore.state;
+ const now = performance.now();
+ if (status === statuses.playing && sleep === sleeps.minutes) {
+  sleepLeftSec -= (now - countedAt) / 1000;
+  if (sleepLeftSec <= 0) {
+   sleepAfter(0);
+   pausePlayback();
+  }
+ }
+ countedAt = now;
+ if (Math.abs(audio.currentTime - savedSec) >= CHECKPOINT_SEC) savePosition();
+ if (!document.hidden) showPosition();
+}
+
+function handleMetadata(audio: HTMLAudioElement) {
+ const { positionSec } = listeningPlayerStore.state;
+ // A browser may have dropped the position that was set before it knew the recording.
+ if (audio.currentTime < positionSec - 1) audio.currentTime = positionSec;
+}
+
+function handleEnded() {
+ const { queue, status, repeat, sleep } = listeningPlayerStore.state;
+ // Paused at the very end, by a tap or by a seek, the player does not go on by itself.
+ if (!queue || status === statuses.paused) return;
+ const isOver = sleep === sleeps.trackEnd || (repeat === repeats.off && isLastInQueue(queue));
+ if (repeat === repeats.one && !queue.currentIsRemoved) select(queue);
+ else selectNext();
+ if (sleep === sleeps.trackEnd) sleepAfter(0);
+ if (isOver) showPaused();
+ else start();
+}
+
+function forgetErrors() {
+ retriedId = "";
+ brokenTracks.clear();
+}
+
+function handleError() {
+ const { queue, status, repeat } = listeningPlayerStore.state;
+ if (!queue) return;
+ showPosition();
+ savePosition();
+ loadedId = "";
+ // The next start loads it again.
+ if (status === statuses.paused) return;
+ if (retriedId !== queue.currentId) {
+  retriedId = queue.currentId;
+  start();
+  return;
+ }
+ if (!brokenTracks.has(queue.currentId)) brokenTracks.set(queue.currentId, position());
+ const isOver = repeat === repeats.off && isLastInQueue(queue);
+ if (isOver || queue.order.every((id) => brokenTracks.has(id))) {
+  giveUp(queue);
+ } else {
+  next();
+ }
+}
+
+/** Nothing could be loaded: the player waits where the sound broke off. */
+function giveUp(queue: ListeningQueue) {
+ const firstBroken = [...brokenTracks].find(([trackId]) => queue.order.includes(trackId));
+ forgetErrors();
+ if (firstBroken) {
+  const [trackId, positionSec] = firstBroken;
+  select(moveInQueue(queue, trackId), positionSec);
+ }
+ show({ hasError: true });
+ pausePlayback();
+}
+
+function openAudio() {
+ if (speaker.audio) return speaker.audio;
+ const audio = new Audio();
+ speaker.audio = audio;
+ const on = (type: keyof HTMLMediaElementEventMap, handle: (audio: HTMLAudioElement) => void) =>
+  audio.addEventListener(type, () => {
+   // What a replaced recording still reports is about a track that is over.
+   if (isLoaded()) handle(audio);
+  });
+ on("play", handlePlay);
+ on("playing", handlePlaying);
+ on("waiting", () => show({ status: statuses.loading }));
+ on("pause", () => {
+  // The browser pauses a track that ends a moment before it says so.
+  if (!audio.ended) showPaused();
+ });
+ on("ended", handleEnded);
+ on("error", handleError);
+ on("timeupdate", handleTimeUpdate);
+ on("loadedmetadata", handleMetadata);
+ on("durationchange", () => {
+  if (Number.isFinite(audio.duration)) show({ durationSec: audio.duration });
+  showMediaSession();
+ });
+ on("seeked", showMediaSession);
+ on("ratechange", showMediaSession);
+
+ registerLessonAudioStop(letGo);
+ // The event of an element on the page does not bubble, so it is caught on its way down.
+ document.addEventListener("play", letGo, true);
+ speaker.otherTabs = new BroadcastChannel("hanzihome:listening");
+ speaker.otherTabs.addEventListener("message", letGo);
+ document.addEventListener("visibilitychange", () => {
+  if (document.hidden) savePosition();
+  else showPosition();
+ });
+ window.addEventListener("pagehide", savePosition);
+ return audio;
+}
+
+export const listeningPlayer: ListeningPlayer = {
+ open: (nextUserId) => {
+  if (nextUserId === userId) return;
+  shutDown();
+  userId = nextUserId;
+  const { queue, positionSec } = readListeningSession(userId);
+  const track = queue && currentTrack(queue);
+  savedSec = positionSec;
+  show({
+   ...readListeningPreferences(userId),
+   ...(track && { queue, positionSec, durationSec: track.durationSec }),
+  });
+ },
+ shutDown,
+ playList: ({ shuffle = listeningPlayerStore.state.shuffle, ...list }) => {
+  if (list.tracks.length === 0) return;
+  show({ shuffle });
+  savePreferences();
+  forgetErrors();
+  select(startQueue(list, shuffle, Math.random));
+  start();
+ },
+ toggle: () => {
+  if (listeningPlayerStore.state.status === statuses.paused) start();
+  else pausePlayback();
+ },
+ next,
+ previous,
+ seekTo,
+ setRate: (rate) => {
+  show({ rate });
+  savePreferences();
+  if (speaker.audio) setElementRate(speaker.audio, rate);
+ },
+ setRepeat: (repeat) => {
+  show({ repeat });
+  savePreferences();
+ },
+ setShuffle: (shuffle) => {
+  const { queue } = listeningPlayerStore.state;
+  show({ shuffle, ...(queue && { queue: reorderQueue(queue, shuffle, Math.random) }) });
+  savePreferences();
+  saveQueue();
+ },
+ sleepAfter,
+ sleepAtTrackEnd: () => {
+  sleepLeftSec = 0;
+  show({ sleep: sleeps.trackEnd, sleepLeftSec });
+ },
+ updateList: (list) => {
+  const { queue, shuffle } = listeningPlayerStore.state;
+  if (queue?.listId !== list.listId) return;
+  show({ queue: followList(queue, list, shuffle) });
+  saveQueue();
+ },
+ close,
+};

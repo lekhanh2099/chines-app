@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
+/** The `lg` breakpoint of Tailwind. */
+const DESKTOP_MEDIA_QUERY = "(min-width: 64rem)";
 
 function subscribeDesktopMedia(callback: () => void) {
  const query = window.matchMedia(DESKTOP_MEDIA_QUERY);
@@ -18,7 +19,11 @@ function getServerDesktopSnapshot() {
  return false;
 }
 
-/** True from the `lg` breakpoint up, where the workspace shows the script beside the video. */
+/**
+ * True from the `lg` breakpoint up, where the app shows its sidebar and pages stand side by side.
+ * For parts that CSS cannot choose between: a control of another size, or a part that should not
+ * run at all while it is out of sight.
+ */
 export function useDesktopLayout() {
  return useSyncExternalStore(subscribeDesktopMedia, getDesktopSnapshot, getServerDesktopSnapshot);
 }

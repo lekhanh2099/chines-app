@@ -1,6 +1,7 @@
 import { hashKey, type QueryClient } from "@tanstack/react-query";
 
 import { vocabWeaknessStore } from "@/features/hanzihome/components/review/vocab-weakness-store";
+import { listeningLibraryStore } from "@/features/passive-listening/runtime/listening-library-store";
 import {
  practiceLedgerQueryKey,
  practiceLedgerStorageKey,
@@ -14,6 +15,7 @@ import { openLearningSyncAgreements } from "./learning-sync-agreements";
 import { createLearningSyncTransport } from "./learning-sync-api";
 import { createLearningSyncEngine } from "./learning-sync-engine";
 import {
+ listeningPlaylistsSyncSource,
  practiceLedgerSyncSource,
  shadowingVideoSyncSource,
  vocabWeaknessSyncSource,
@@ -25,10 +27,10 @@ const QUIET_MS = 20_000;
 const MAX_WAIT_MS = 120_000;
 
 /**
- * Keeps vocabulary grading and shadowing progress the same on every device of one learner, until
- * `signal` is aborted. It never polls: other devices' changes are fetched at the start, on
- * reconnecting and on coming back to the page, and this device's own are sent after a pause or when
- * the page is hidden.
+ * Keeps vocabulary grading, shadowing progress and listening playlists the same on every device of
+ * one learner, until `signal` is aborted. It never polls: other devices' changes are fetched at the
+ * start, on reconnecting and on coming back to the page, and this device's own are sent after a
+ * pause or when the page is hidden.
  */
 export function startLearningProgressSync({
  userId,
@@ -44,6 +46,7 @@ export function startLearningProgressSync({
    vocabWeaknessSyncSource(userId),
    practiceLedgerSyncSource(userId, queryClient),
    shadowingVideoSyncSource(userId, queryClient),
+   listeningPlaylistsSyncSource(userId),
   ],
   transport: createLearningSyncTransport(userId, signal),
   agreements: openLearningSyncAgreements(userId),
@@ -78,7 +81,10 @@ export function startLearningProgressSync({
  window.addEventListener("focus", catchUp, { signal });
  window.addEventListener("online", catchUp, { signal });
 
- const vocabSubscription = vocabWeaknessStore.subscribe(handleChange);
+ const storeSubscriptions = [
+  vocabWeaknessStore.subscribe(handleChange),
+  listeningLibraryStore.subscribe(handleChange),
+ ];
  const watchedQueries = [
   practiceLedgerQueryKey(practiceLedgerStorageKey(userId)),
   shadowingHistoryQueryKey(shadowingHistoryStorageKey(userId)),
@@ -94,7 +100,7 @@ export function startLearningProgressSync({
  });
  signal.addEventListener("abort", () => {
   window.clearTimeout(sendTimer);
-  vocabSubscription.unsubscribe();
+  for (const subscription of storeSubscriptions) subscription.unsubscribe();
   unsubscribeQueries();
  });
 

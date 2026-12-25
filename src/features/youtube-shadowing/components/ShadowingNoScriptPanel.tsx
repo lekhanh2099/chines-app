@@ -7,9 +7,8 @@ import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Card } from "@/components/ui/layout/card";
+import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 import { Link } from "@/i18n/navigation";
-
-import { useDesktopLayout } from "../hooks/useDesktopLayout";
 
 /**
  * Beside the video while it has no sentences yet: the app is fetching or transcribing them,

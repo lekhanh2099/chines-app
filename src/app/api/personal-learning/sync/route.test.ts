@@ -10,6 +10,12 @@ vi.mock("@/lib/supabase/service-role.server", () => ({
  createServiceRoleSupabaseClient: () => ({ from: mocks.from }),
 }));
 
+import {
+ LISTENING_PLAYLISTS_NODE_ID,
+ SHADOWING_PRACTICE_NODE_ID,
+ VOCAB_WEAKNESS_NODE_ID,
+} from "@/features/personal-learning/sync/learning-sync.schemas";
+
 import { GET, PUT } from "./route";
 
 const ownerId = "00000000-0000-4000-8000-000000000001";
@@ -84,6 +90,19 @@ describe("/api/personal-learning/sync", () => {
 
   query({ data: null, error: null });
   expect((await GET(syncRequest(`?nodeId=${encodeURIComponent(videoNodeId)}`))).status).toBe(404);
+ });
+
+ it.each([
+  VOCAB_WEAKNESS_NODE_ID,
+  LISTENING_PLAYLISTS_NODE_ID,
+  SHADOWING_PRACTICE_NODE_ID,
+  videoNodeId,
+ ])("reads and writes the row %s", async (nodeId) => {
+  query({ data: { revision: 1, state: {} }, error: null });
+  const search = `?nodeId=${encodeURIComponent(nodeId)}`;
+  expect((await GET(syncRequest(search))).status).toBe(200);
+  const write = { nodeId, expectedRevision: 0, state: {} };
+  expect((await PUT(syncRequest("", write))).status).toBe(200);
  });
 
  it.each(["", "ba-bei", "sync:%", "sync:shadowing-video:short", "sync:vocab-weakness:other"])(

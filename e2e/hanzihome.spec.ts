@@ -225,6 +225,41 @@ test("opens the lesson text again at the passage the learner was reading", async
  await expect(last).toBeInViewport();
 });
 
+test("keeps a listening playlist playing across pages and brings it back silent", async ({
+ page,
+}) => {
+ await login(page, accountA);
+ await page.goto("/vi/skills/nghe-thu-dong?list=nhip-cau");
+ const playAll = page.getByRole("button", { name: "Phát tất cả", exact: true });
+ const player = page.getByRole("region", { name: "Trình phát" }).filter({ visible: true });
+ const pause = player.getByRole("button", { name: "Tạm dừng", exact: true });
+ await expect(playAll).toBeVisible();
+ await expect(player).toHaveCount(0);
+
+ // The button is there with the HTML, a moment before it can play.
+ await expect(async () => {
+  if (await playAll.isVisible()) await playAll.click();
+  await expect(player).toBeVisible({ timeout: 1_000 });
+ }).toPass();
+ await expect(player.getByText("我的“希望工程”")).toBeVisible();
+ await expect(pause).toBeVisible();
+ // The end of a recording goes on with the next one by itself.
+ await player.getByRole("slider", { name: "Tua bài" }).press("End");
+ await expect(player.getByText("差不多先生传")).toBeVisible();
+ await expect(pause).toBeVisible();
+
+ await page.getByRole("navigation").getByRole("link", { name: "Trang chủ" }).first().click();
+ await expect(page).not.toHaveURL(/nghe-thu-dong/);
+ await expect(player.getByText("差不多先生传")).toBeVisible();
+ await expect(pause).toBeVisible();
+
+ await page.reload();
+ await expect(player.getByText("差不多先生传")).toBeVisible();
+ await expect(player.getByRole("button", { name: "Phát", exact: true })).toBeVisible();
+ await player.getByRole("button", { name: "Tắt trình phát" }).click();
+ await expect(player).toHaveCount(0);
+});
+
 test.describe("study pages with the service worker", () => {
  test.use({ serviceWorkers: "allow" });
 

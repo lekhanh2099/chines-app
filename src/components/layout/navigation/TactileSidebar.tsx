@@ -14,6 +14,7 @@ export function TactileSidebar({
  toggleSidebar,
  onOpenSearch,
  brand,
+ nowPlaying,
  settingsTrigger,
  dockNavigation,
  children,
@@ -22,6 +23,8 @@ export function TactileSidebar({
  toggleSidebar: () => void;
  onOpenSearch: () => void;
  brand: ReactNode;
+ /** What plays in the background. It brings its own space, because it is mostly empty. */
+ nowPlaying?: ReactNode;
  settingsTrigger: ReactNode;
  dockNavigation: ReactNode;
  children: ReactNode;
@@ -127,6 +130,7 @@ export function TactileSidebar({
     </>
    )}
    <div className={isCollapsed ? "w-14 shrink-0 px-2" : "w-60 shrink-0 px-2.5"}>
+    {nowPlaying}
     <div
      className={cn(
       "border-t border-border-subtle py-2",

@@ -10,6 +10,10 @@
    "description": "Dán link YouTube (≤ 30 phút), tự lấy phụ đề tiếng Trung, nói đuổi theo và ghi âm ngay trong phiên.",
    "action": "Bắt đầu"
   },
+  "passiveListening": {
+   "description": "Gom bài khóa, bài đọc thêm và phần nghe mở rộng của giáo trình thành playlist để nghe trong lúc làm việc khác.",
+   "action": "Mở"
+  },
   "listeningQ3": {
    "description": "Giáo trình Nghe Hán ngữ Quyển 3 (Bài 1–12 song ngữ): bài khóa, nghe mở rộng, chép chính tả và bài tập trắc nghiệm ABCD · Đúng/Sai.",
    "action": "Mở"

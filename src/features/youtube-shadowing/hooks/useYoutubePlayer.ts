@@ -2,6 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import {
+ pauseOtherLessonAudio,
+ registerLessonAudioStop,
+} from "@/features/hanzihome/listening/shared-lesson-audio";
+
 const YOUTUBE_IFRAME_API_SRC = "https://www.youtube.com/iframe_api";
 const POLL_INTERVAL_MS = 100;
 const MIN_TIME_DELTA_MS = 50;
@@ -195,6 +200,13 @@ export function useYoutubePlayer(videoId: string) {
  const pause = useCallback(() => {
   playerRef.current?.pauseVideo();
  }, []);
+
+ // One recording at a time: the video pauses the others when it starts, and they pause the video.
+ useEffect(() => {
+  if (!isPlaying) return;
+  pauseOtherLessonAudio(pause);
+  return registerLessonAudioStop(pause);
+ }, [isPlaying, pause]);
 
  const seekTo = useCallback(
   (ms: number) => {

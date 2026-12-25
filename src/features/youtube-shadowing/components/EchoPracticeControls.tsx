@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
+import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 
-import { useDesktopLayout } from "../hooks/useDesktopLayout";
 import { echoPlaybackSchema, type useEchoPractice } from "../hooks/useEchoPractice";
 import { useEchoShortcuts } from "../hooks/useEchoShortcuts";
 import {
