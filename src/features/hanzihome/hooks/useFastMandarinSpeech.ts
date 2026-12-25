@@ -4,7 +4,11 @@ import { claimAudioFocus } from "@/lib/audio/audio-focus";
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { DEFAULT_MANDARIN_VOICE, MANDARIN_VOICE_STORAGE_KEY } from "@/hooks/useTTS";
 import { prefetchTTSAudio } from "@/hooks/tts/tts-audio-request";
-import { wakeSpeechOutput, withSpeechLeadIn } from "@/lib/audio/speech-lead-in";
+import {
+ playThroughAwakeOutput,
+ wakeSpeechOutput,
+ withSpeechLeadIn,
+} from "@/lib/audio/speech-lead-in";
 import { voicePackClipUrl } from "@/lib/audio/voice-pack";
 import { cleanMandarinSpeechText, cleanVietnameseSpeechText } from "@/lib/speech/speech-text-clean";
 
@@ -458,6 +462,7 @@ export function useFastMandarinSpeech() {
 
        audio.onended = proceedNext;
        audio.onerror = fallBackToNative;
+       playThroughAwakeOutput(audio);
        audio.play().catch(fallBackToNative);
       } else {
        playNative(currentSegment.text, currentSegment.isVietnamese, () => {

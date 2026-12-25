@@ -2,7 +2,7 @@
 
 import { useCallback, useRef } from "react";
 
-import type { SpeechClip } from "@/lib/audio/speech-lead-in";
+import { playThroughAwakeOutput, type SpeechClip } from "@/lib/audio/speech-lead-in";
 import type { useTTSPlaybackCore } from "./useTTSPlaybackCore";
 
 /** Owns the playing `HTMLAudioElement` and its object URL: creation, event wiring and teardown. */
@@ -117,6 +117,7 @@ export function useTTSAudioElement(core: ReturnType<typeof useTTSPlaybackCore>) 
     setState((current) => ({ ...current, isSpeaking: false, isPaused: true }));
    };
    setState({ isSpeaking: true, isPaused: false, isLoading: false, error: null });
+   playThroughAwakeOutput(audio);
    void audio.play().catch(() => {
     if (playbackRunRef.current !== runId) return;
     cleanupAudio();

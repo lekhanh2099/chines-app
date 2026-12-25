@@ -3,8 +3,9 @@ import { hasCoarsePointer } from "@/hooks/useCoarsePointer";
 /**
  * Keeps the first syllable of spoken clips on phones. Headphones on a phone (USB-C and Bluetooth) go to
  * sleep a few seconds after the last sound and swallow the start of the next one, so a word that follows a
- * pause for typing loses its first syllable. While the learner is studying, an inaudible noise keeps the
- * output awake; a clip that starts before the output is awake gets silence in front for the time missing.
+ * pause for typing loses its first syllable. While the learner is studying, a tone too low to hear keeps
+ * the output awake, and clips play through that same running output instead of opening their own. A clip
+ * that starts before the output is awake gets silence in front for the time missing.
  */
 
 const SAMPLE_RATE = 48_000;
@@ -14,8 +15,17 @@ const BYTES_PER_SAMPLE = 2;
 const WAKE_UP_SECONDS = 1;
 /** How long after the last clip the output is kept awake, long enough to type an answer. */
 const KEEP_AWAKE_MS = 60_000;
-/** About -80 dBFS: inaudible, but not the digital silence that lets an output go to sleep. */
-const KEEP_AWAKE_LEVEL = 0.0001;
+/**
+ * A tone at the bottom of hearing, about -34 dBFS: far too quiet to hear at 20 Hz, but well above the level
+ * that headphones may take for silence. Noise at -80 dBFS did not save the first syllable on USB-C ones.
+ */
+const KEEP_AWAKE_HZ = 20;
+const KEEP_AWAKE_LEVEL = 0.02;
+/** The tone starts and stops gradually, because a sudden step is a click. */
+const TONE_FADE_SECONDS = 0.05;
+const TONE_FADED_MS = 500;
+/** A running output reports its position many times a second; an older report means it stopped. */
+const STALLED_OUTPUT_MS = 1_000;
 
 export type SpeechClip = {
  readonly blob: Blob;
@@ -23,9 +33,12 @@ export type SpeechClip = {
  readonly leadInSeconds: number;
 };
 
-let keeper: AudioContext | null = null;
+type Keeper = { readonly context: AudioContext; readonly toneLevel: AudioParam };
+
+let keeper: Keeper | null = null;
 let awakeSince: number | null = null;
 let sleepTimer: ReturnType<typeof setTimeout> | undefined;
+let routedClip: HTMLAudioElement | null = null;
 
 function sleepingOutputCutsSpeech() {
  return (
@@ -36,30 +49,52 @@ function sleepingOutputCutsSpeech() {
  );
 }
 
-function letSpeechOutputSleep() {
- const context = keeper;
- keeper = null;
- awakeSince = null;
- void context?.close().catch(() => undefined);
+function fadeTone({ context, toneLevel }: Keeper, level: number) {
+ toneLevel.setTargetAtTime(level, context.currentTime, TONE_FADE_SECONDS);
 }
 
-function startKeeper() {
+/** Suspended rather than closed, so that a clip paused for longer can still go on. */
+function letSpeechOutputSleep() {
+ if (routedClip && !routedClip.paused) {
+  sleepTimer = setTimeout(letSpeechOutputSleep, KEEP_AWAKE_MS);
+  return;
+ }
+ const sleeper = keeper;
+ if (!sleeper) return;
+ fadeTone(sleeper, 0);
+ sleepTimer = setTimeout(() => {
+  awakeSince = null;
+  void sleeper.context.suspend().catch(() => undefined);
+ }, TONE_FADED_MS);
+}
+
+function startKeeper(): Keeper {
  const context = new AudioContext({ latencyHint: "playback" });
  context.onstatechange = () => {
-  if (keeper !== context) return;
+  if (keeper?.context !== context) return;
   awakeSince = context.state === "running" ? performance.now() : null;
  };
- const noise = context.createBuffer(1, context.sampleRate, context.sampleRate);
- const samples = noise.getChannelData(0);
- for (let index = 0; index < samples.length; index += 1) {
-  samples[index] = (Math.random() * 2 - 1) * KEEP_AWAKE_LEVEL;
- }
- const source = context.createBufferSource();
- source.buffer = noise;
- source.loop = true;
- source.connect(context.destination);
- source.start();
- return context;
+ const tone = context.createOscillator();
+ tone.frequency.value = KEEP_AWAKE_HZ;
+ const gain = context.createGain();
+ gain.gain.value = 0;
+ tone.connect(gain).connect(context.destination);
+ tone.start();
+ return { context, toneLevel: gain.gain };
+}
+
+function outputStalled(context: AudioContext) {
+ const { performanceTime = 0 } = context.getOutputTimestamp();
+ return performance.now() - performanceTime > STALLED_OUTPUT_MS;
+}
+
+/** Drops an output that says it runs but no longer plays, as a clip sent through it would never end. */
+function dropStalledKeeper() {
+ if (!keeper || awakeSince === null) return;
+ if (performance.now() - awakeSince < STALLED_OUTPUT_MS || !outputStalled(keeper.context)) return;
+ void keeper.context.close().catch(() => undefined);
+ keeper = null;
+ awakeSince = null;
 }
 
 /**
@@ -71,8 +106,10 @@ export function wakeSpeechOutput() {
  clearTimeout(sleepTimer);
  sleepTimer = setTimeout(letSpeechOutputSleep, KEEP_AWAKE_MS);
  try {
+  dropStalledKeeper();
   keeper ??= startKeeper();
-  if (keeper.state !== "running") void keeper.resume().catch(() => undefined);
+  if (awakeSince === null) void keeper.context.resume().catch(() => undefined);
+  fadeTone(keeper, KEEP_AWAKE_LEVEL);
  } catch {
   // Without the keeper every clip gets the full silence.
  }
@@ -81,6 +118,20 @@ export function wakeSpeechOutput() {
 function missingWakeUpSeconds() {
  if (awakeSince === null) return WAKE_UP_SECONDS;
  return Math.max(0, WAKE_UP_SECONDS - (performance.now() - awakeSince) / 1000);
+}
+
+/**
+ * Sends `audio` through the output that is already awake, so that playing it does not open a new one. Call
+ * right before `play()`. Android only: iPhones silence sound sent this way when the ring switch is off.
+ */
+export function playThroughAwakeOutput(audio: HTMLAudioElement) {
+ if (!keeper || awakeSince === null || !/android/iu.test(navigator.userAgent)) return;
+ const { context } = keeper;
+ if (outputStalled(context)) return;
+ context.createMediaElementSource(audio).connect(context.destination);
+ routedClip = audio;
+ // A clip resumed after a long pause finds the output asleep.
+ audio.addEventListener("play", wakeSpeechOutput);
 }
 
 /** A 16-bit mono WAV holding `samples` after `leadInSamples` of silence. */
