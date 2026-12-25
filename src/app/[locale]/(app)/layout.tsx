@@ -15,6 +15,11 @@ import { HanziHomeGlobalSearchBridge } from "@/features/hanzihome/search/HanziHo
 import { HanziTypographyPreferenceBridge } from "@/features/hanzihome/typography/HanziTypographyPreferenceBridge";
 import { DialogueVoicePreferenceBridge } from "@/features/hanzihome/speech/DialogueVoicePreferenceBridge";
 import { LearningStateSyncAgent } from "@/features/hanzihome/hooks/useLearningState";
+import {
+ ListeningPhoneSlot,
+ ListeningSidebarSlot,
+} from "@/features/passive-listening/components/ListeningNowPlaying";
+import { ListeningPlayerAgent } from "@/features/passive-listening/runtime/ListeningPlayerAgent";
 import { LearningProgressSyncAgent } from "@/features/personal-learning/sync/LearningProgressSyncAgent";
 import { ShadowingScriptAgent } from "@/features/youtube-shadowing/runtime/ShadowingScriptAgent";
 import { Suspense } from "react";
@@ -36,8 +41,9 @@ export default function AppLayout({
    <DailyReadingNotificationAgent />
    <ShadowingScriptAgent />
    <LearningProgressSyncAgent />
+   <ListeningPlayerAgent />
    <AppNotificationToasts />
-   <AppShellFrame sidebar={<HanziHomeSidebar />}>
+   <AppShellFrame sidebar={<HanziHomeSidebar nowPlaying={<ListeningSidebarSlot />} />}>
     <Header
      actions={<GlobalHeaderStudyDialogs />}
      quickSettingsExtras={<GlobalHeaderStudySettingsItems />}
@@ -48,6 +54,7 @@ export default function AppLayout({
     </Suspense>
     {/* Ahead of the page in the HTML, because the browser draws a long page while still reading it.
         On screen, for the keyboard and for screen readers it stands behind the page. */}
+    <ListeningPhoneSlot />
     <MobileBottomNavigation />
     <AppScrollViewport className="page-shell nova-page scrollbar-soft">
      <RouteLoadingBoundary>{children}</RouteLoadingBoundary>

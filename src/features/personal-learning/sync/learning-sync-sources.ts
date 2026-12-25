@@ -9,6 +9,13 @@ import {
  vocabWeaknessStamp,
  vocabWeaknessStorageKey,
 } from "@/features/hanzihome/components/review/vocab-weakness-store";
+import { listeningPlaylistSchema } from "@/features/passive-listening/model/listening-playlist.schemas";
+import { listeningPlaylistsStamp } from "@/features/passive-listening/model/listening-playlists";
+import {
+ addListeningPlaylists,
+ listeningLibraryStore,
+ readListeningPlaylists,
+} from "@/features/passive-listening/runtime/listening-library-store";
 import {
  practiceLedgerQueryKey,
  practiceLedgerStorageKey,
@@ -37,6 +44,7 @@ import { decodeJson } from "@/lib/schema/storage";
 
 import type { LearningSyncSource } from "./learning-sync-engine";
 import {
+ LISTENING_PLAYLISTS_NODE_ID,
  SHADOWING_PRACTICE_NODE_ID,
  SHADOWING_VIDEO_NODE_PREFIX,
  VOCAB_WEAKNESS_NODE_ID,
@@ -146,6 +154,29 @@ export function shadowingVideoSyncSource(
    }
    queryClient.setQueryData(shadowingHistoryQueryKey(storageKey), readShadowingHistory(storageKey));
    return shadowingProgressStamp(stored.data);
+  },
+ };
+}
+
+const listeningPlaylistsDocumentSchema = z.strictObject({
+ playlists: z.array(listeningPlaylistSchema),
+});
+
+/** `{ playlists }`: the learner's listening playlists, the deleted ones as empty entries. */
+export function listeningPlaylistsSyncSource(userId: string): LearningSyncSource {
+ listeningLibraryStore.actions.open(userId);
+ return {
+  nodeIds: () => [LISTENING_PLAYLISTS_NODE_ID],
+  stamp() {
+   const playlists = readListeningPlaylists(userId);
+   return playlists.length === 0 ? "" : listeningPlaylistsStamp(playlists);
+  },
+  read: () => ({ playlists: readListeningPlaylists(userId) }),
+  merge(_nodeId, copy) {
+   const stored = listeningPlaylistsDocumentSchema.safeParse(copy);
+   if (!stored.success) return "";
+   addListeningPlaylists(userId, stored.data.playlists);
+   return listeningPlaylistsStamp(stored.data.playlists);
   },
  };
 }

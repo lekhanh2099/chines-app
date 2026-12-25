@@ -1,0 +1,126 @@
+{
+ "description": "Bật một playlist bài khóa rồi nghe trong lúc làm việc khác.",
+ "kinds": {
+  "text": "Bài khóa",
+  "reading": "Bài đọc thêm",
+  "extra": "Nghe mở rộng",
+  "exercise": "Bài tập nghe"
+ },
+ "track": {
+  "lesson": "Bài {number}",
+  "source": "{book} · Bài {number}"
+ },
+ "duration": {
+  "minutes": "{minutes} phút",
+  "hours": "{hours} giờ{minutes, plural, =0 {} other { # phút}}"
+ },
+ "panel": {
+  "title": "Playlist",
+  "pick": "Chọn playlist",
+  "all": "Tất cả bài nghe",
+  "books": "Giáo trình",
+  "mine": "Playlist của bạn",
+  "create": "Tạo playlist",
+  "playing": "Đang phát",
+  "trackCount": "{count} bài"
+ },
+ "list": {
+  "kinds": {
+   "all": "Toàn bộ",
+   "book": "Giáo trình",
+   "playlist": "Playlist của bạn"
+  },
+  "count": "{count} bài nghe",
+  "summary": "{count} bài nghe · {duration}",
+  "playAll": "Phát tất cả",
+  "play": "Phát",
+  "pause": "Tạm dừng",
+  "resume": "Nghe tiếp",
+  "shuffle": "Trộn bài",
+  "saveAsPlaylist": "Lưu thành playlist",
+  "edit": "Sửa playlist",
+  "more": "Tùy chọn của playlist",
+  "delete": "Xóa playlist",
+  "deleted": "Đã xóa playlist “{name}”",
+  "undo": "Hoàn tác",
+  "filterAria": "Lọc theo loại bài",
+  "allKinds": "Tất cả",
+  "withExercises": "Kèm bài tập nghe",
+  "tracksAria": "Các bài trong {list}",
+  "emptyTitle": "Playlist này chưa có bài nào",
+  "emptyDescription": "Chọn bài khóa hoặc bài đọc muốn nghe, playlist tự lưu.",
+  "pickTracks": "Chọn bài"
+ },
+ "row": {
+  "play": "Phát {title}",
+  "pause": "Tạm dừng {title}",
+  "resume": "Nghe tiếp {title}",
+  "addToPlaylist": "Thêm vào playlist",
+  "newPlaylist": "Playlist mới",
+  "more": "Tùy chọn của {title}",
+  "openLesson": "Mở bài",
+  "moveUp": "Chuyển lên",
+  "moveDown": "Chuyển xuống",
+  "remove": "Bỏ khỏi playlist",
+  "removed": "Đã bỏ “{title}” khỏi playlist",
+  "shortKinds": {
+   "reading": "Đọc thêm",
+   "extra": "Mở rộng",
+   "exercise": "Bài tập"
+  }
+ },
+ "picker": {
+  "title": "Chọn bài",
+  "close": "Đóng chọn bài",
+  "nameLabel": "Tên playlist",
+  "defaultName": "Playlist mới",
+  "defaultNameNumbered": "Playlist mới {number}",
+  "bookSelect": "Lọc theo giáo trình",
+  "allBooks": "Tất cả giáo trình",
+  "search": "Tìm bài…",
+  "selectAll": "Chọn tất cả",
+  "listAria": "Danh sách bài để chọn",
+  "noMatch": "Không tìm thấy bài nào.",
+  "selected": "Đã chọn {count} bài",
+  "selectedSummary": "Đã chọn {count} bài · {duration}",
+  "clear": "Bỏ chọn",
+  "cleared": "Đã bỏ {count} bài khỏi playlist",
+  "done": "Xong"
+ },
+ "player": {
+  "label": "Trình phát",
+  "play": "Phát",
+  "pause": "Tạm dừng",
+  "next": "Bài sau",
+  "previous": "Bài trước",
+  "seek": "Tua bài",
+  "seekValue": "{current} trên {total}",
+  "shuffle": "Trộn bài",
+  "repeat": {
+   "all": "Lặp cả danh sách",
+   "one": "Lặp một bài",
+   "off": "Không lặp"
+  },
+  "speed": "Tốc độ {rate}x",
+  "speedShort": "Tốc độ",
+  "rate": "{rate}x",
+  "sleep": {
+   "title": "Hẹn giờ tắt",
+   "off": "Không hẹn giờ",
+   "minutes": "{minutes} phút",
+   "trackEnd": "Hết bài này",
+   "minutesLeft": "Tắt sau {minutes} phút",
+   "atTrackEnd": "Tắt khi hết bài",
+   "short": "Hẹn giờ"
+  },
+  "playingFrom": "Đang nghe từ",
+  "open": "Mở trình phát: {title}",
+  "collapse": "Thu nhỏ trình phát",
+  "showList": "Danh sách",
+  "showPlayingList": "Xem danh sách đang phát",
+  "openLesson": "Mở bài",
+  "more": "Tùy chọn khác",
+  "close": "Tắt trình phát",
+  "error": "Chưa tải được audio. Kiểm tra mạng rồi bấm phát lại."
+ }
+}

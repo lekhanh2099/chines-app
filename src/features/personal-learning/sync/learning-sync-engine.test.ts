@@ -10,6 +10,7 @@ import type { LearningSyncDocument } from "./learning-sync.schemas";
 const vocabNodeId = "sync:vocab-weakness";
 const practiceNodeId = "sync:shadowing-practice";
 const videoNodeId = "sync:shadowing-video:aaaaaaaaaaa";
+const playlistsNodeId = "sync:listening-playlists";
 
 const video: ShadowingProgress = {
  videoId: "aaaaaaaaaaa",
@@ -28,6 +29,9 @@ const video: ShadowingProgress = {
  })),
  translations: [],
 };
+
+const commute = { id: "p1", name: "Đi làm", trackIds: ["nhip-cau/l01-text"] };
+const evening = { id: "p2", name: "Buổi tối", trackIds: ["nhip-cau/l02-text"] };
 
 /** The rows of one learner, latest change first, with the revision rule of the route. */
 function createServer() {
@@ -99,6 +103,8 @@ async function openDevice(
  const { openLearningSyncAgreements } = await import("./learning-sync-agreements");
  const sources = await import("./learning-sync-sources");
  const vocab = await import("@/features/hanzihome/components/review/vocab-weakness-store");
+ const { listeningLibraryStore } =
+  await import("@/features/passive-listening/runtime/listening-library-store");
  const ledgers = await import("@/features/youtube-shadowing/local/practice-ledger-storage");
  const histories = await import("@/features/youtube-shadowing/local/shadowing-history-storage");
  const { applyPracticeRating } = await import("@/features/youtube-shadowing/model/practice-ledger");
@@ -111,6 +117,7 @@ async function openDevice(
    sources.vocabWeaknessSyncSource(userId),
    sources.practiceLedgerSyncSource(userId, queryClient),
    sources.shadowingVideoSyncSource(userId, queryClient),
+   sources.listeningPlaylistsSyncSource(userId),
   ],
   transport: server.transport,
   agreements: openLearningSyncAgreements(userId),
@@ -156,6 +163,14 @@ async function openDevice(
     .filter((item) => item.videoId !== entry.videoId);
    histories.writeShadowingHistory(historyKey, [entry, ...others].toSorted(newestProgressFirst));
   },
+  savePlaylist(playlist: typeof commute) {
+   activate();
+   listeningLibraryStore.actions.savePlaylist(playlist);
+  },
+  deletePlaylist(playlistId: string) {
+   activate();
+   listeningLibraryStore.actions.deletePlaylist(playlistId);
+  },
   /** Coming back to the page after more than the shortest time between two pulls. */
   sync() {
    activate();
@@ -183,6 +198,8 @@ async function openDevice(
    return histories.readShadowingHistory(historyKey);
   },
   /** What the open screens show. */
+  shownPlaylists: () =>
+   listeningLibraryStore.state.playlists.map(({ id, name, trackIds }) => ({ id, name, trackIds })),
   shownLedger: () =>
    queryClient.getQueryData<PracticeLedger>(ledgers.practiceLedgerQueryKey(ledgerKey)),
   shownHistory: () =>
@@ -206,12 +223,14 @@ describe("learning sync between devices", () => {
   phone.answer("存款", 0);
   phone.rate(3, "good");
   phone.save({ sentenceIndex: 4 });
+  phone.savePlaylist(commute);
   await phone.sync();
   expect(server.takeRequests()).toEqual([
    "list",
    `write ${vocabNodeId}`,
    `write ${practiceNodeId}`,
    `write ${videoNodeId}`,
+   `write ${playlistsNodeId}`,
   ]);
   expect(JSON.stringify(server.rows.get(videoNodeId)?.state)).not.toContain("wordTimings");
 
@@ -220,11 +239,13 @@ describe("learning sync between devices", () => {
   expect(laptop.words()).toEqual(phone.words());
   expect(laptop.shownLedger()).toEqual(phone.ledger());
   expect(laptop.shownHistory()).toMatchObject([{ videoId: video.videoId, sentenceIndex: 4 }]);
+  expect(laptop.shownPlaylists()).toEqual([commute]);
   expect(server.takeRequests()).toEqual([
    "list",
    `read ${vocabNodeId}`,
    `read ${practiceNodeId}`,
    `read ${videoNodeId}`,
+   `read ${playlistsNodeId}`,
   ]);
 
   // Nothing changed: one small request per return, and none for a flush.
@@ -281,6 +302,49 @@ describe("learning sync between devices", () => {
    // The scripts this device had with word timings still have them.
    expect(device.history()[0]?.segments).toEqual(video.segments);
   }
+ });
+
+ it("keeps the playlists of two devices, and the later change of one that both changed", async () => {
+  const server = createServer();
+  const phone = await openDevice(server);
+  const laptop = await openDevice(server);
+  phone.savePlaylist(commute);
+  await phone.sync();
+  await laptop.sync();
+
+  phone.savePlaylist({ ...commute, name: "Tập gym" });
+  vi.setSystemTime(Date.now() + 5_000);
+  const longer = { ...commute, trackIds: [...commute.trackIds, "nhip-cau/l03-text"] };
+  laptop.savePlaylist(longer);
+  laptop.savePlaylist(evening);
+  // The laptop writes first, so it is the older change that meets the later one on the server.
+  await laptop.push();
+  await phone.push();
+  await laptop.sync();
+
+  for (const device of [phone, laptop]) expect(device.shownPlaylists()).toEqual([longer, evening]);
+ });
+
+ it("deletes a playlist on every device, and brings it back on every device", async () => {
+  const server = createServer();
+  const phone = await openDevice(server);
+  const laptop = await openDevice(server);
+  phone.savePlaylist(commute);
+  await phone.sync();
+  await laptop.sync();
+
+  laptop.deletePlaylist(commute.id);
+  await laptop.push();
+  // The phone still has the playlist and something new to send.
+  phone.savePlaylist(evening);
+  await phone.sync();
+  await laptop.sync();
+  for (const device of [phone, laptop]) expect(device.shownPlaylists()).toEqual([evening]);
+
+  laptop.savePlaylist(commute);
+  await laptop.push();
+  await phone.sync();
+  for (const device of [phone, laptop]) expect(device.shownPlaylists()).toEqual([commute, evening]);
  });
 
  it("merges again when another device writes between reading and writing", async () => {
@@ -387,6 +451,7 @@ describe("learning sync between devices", () => {
   first.answer("存款", 0);
   first.rate(1, "ok");
   first.save();
+  first.savePlaylist(commute);
   await first.sync();
   first.signOut();
 
@@ -396,6 +461,7 @@ describe("learning sync between devices", () => {
   expect(second.words()).toEqual({});
   expect(second.history()).toEqual([]);
   expect(second.ledger().sessions).toEqual([]);
+  expect(second.shownPlaylists()).toEqual([]);
   expect(secondServer.rows.size).toBe(0);
  });
 
@@ -429,6 +495,19 @@ describe("learning sync between devices", () => {
   expect(server.rows.has(practiceNodeId)).toBe(true);
  });
 
+ it("leaves playlists of a newer version of the app alone, and still keeps its own", async () => {
+  const server = createServer();
+  const newerPlaylist = { ...commute, createdAt: 1, updatedAt: 1, deleted: false, color: "red" };
+  const newerFormat = { revision: 3, state: { playlists: [newerPlaylist] } };
+  server.put(playlistsNodeId, newerFormat);
+  const phone = await openDevice(server);
+  phone.savePlaylist(evening);
+  await phone.sync();
+  await phone.push();
+  expect(server.rows.get(playlistsNodeId)).toEqual(newerFormat);
+  expect(phone.shownPlaylists()).toEqual([evening]);
+ });
+
  it("does not count a copy as merged when the browser cannot store it", async () => {
   const server = createServer();
   const laptop = await openDevice(server);
@@ -442,6 +521,21 @@ describe("learning sync between devices", () => {
   phone.storage.isFull = false;
   await phone.sync();
   expect(phone.history()).toMatchObject([{ sentenceIndex: 4 }]);
+ });
+
+ it("fetches playlists again that the browser could not store", async () => {
+  const server = createServer();
+  const laptop = await openDevice(server);
+  laptop.savePlaylist(commute);
+  await laptop.sync();
+
+  const phone = await openDevice(server);
+  phone.storage.isFull = true;
+  await phone.sync();
+  expect(phone.shownPlaylists()).toEqual([]);
+  phone.storage.isFull = false;
+  await phone.sync();
+  expect(phone.shownPlaylists()).toEqual([commute]);
  });
 
  it("creates a row again that the server has lost, and refills an emptied browser", async () => {

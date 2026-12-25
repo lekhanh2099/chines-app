@@ -45,6 +45,7 @@ export const navigationItems = {
   href: "/skills",
   aliases: [
    "/shadowing",
+   "/skills/nghe-thu-dong",
    "/skills/nghe-han-ngu-3",
    "/speaking-drills",
    "/daily-reading",

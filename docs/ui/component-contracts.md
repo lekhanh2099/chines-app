@@ -482,7 +482,9 @@ button or row style.
 
 - `SidePanel` is 240px with labelled rows or 56px with icons or numbers. Each panel
   remembers its own size through `sidePanelStore` under its `panelId`. Use
-  `SidePanelFrame` only when a resizable layout owns the width, as for HTML files.
+  `SidePanelFrame` only when a resizable layout owns the width, as for HTML files, or
+  for a panel that is open for one task: `closeLabel` turns its size toggle into a
+  close button, as for picking the recordings of a playlist.
 - The panel header has the title, a count and the size toggle. Selects and search go in
   `toolbar`, actions in `footer`. The mini size keeps every item named by `aria-label`
   and a tooltip that opens towards the content.
@@ -490,8 +492,9 @@ button or row style.
   one icon colour for the selected row. Counts are plain muted numbers.
 - Phones have no mini size. `SidePanelTrigger` shows the current choice and opens
   `SidePanelSheet` from the bottom edge: rows of at least 44px, a close button, and a
-  grab handle that closes on a downward drag. The sheet closes after a single choice;
-  it stays open while several items are being ticked.
+  grab handle that closes on a downward drag. The back button of an Android phone closes
+  it too, through `useCloseRequest`. The sheet closes after a single choice; it stays
+  open while several items are being ticked.
 - The consumer passes the breakpoint (`hidden xl:flex` and `xl:hidden`), chosen so the
   content stays readable with the global Sidebar open.
 

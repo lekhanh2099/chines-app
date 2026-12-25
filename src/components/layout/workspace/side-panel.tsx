@@ -27,6 +27,7 @@ import {
  TooltipProvider,
  TooltipTrigger,
 } from "@/components/ui/overlays/tooltip";
+import { useCloseRequest } from "@/hooks/useCloseRequest";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { sidePanelStore } from "@/stores/shell/side-panel-store";
@@ -91,6 +92,8 @@ function SidePanelBody({
 type SidePanelFrameProps = {
  label: string;
  count?: ReactNode;
+ /** Names the button of a panel that is closed instead of made small. */
+ closeLabel?: string;
  isMini: boolean;
  onMiniChange: (mini: boolean) => void;
  /** The mini size: `SidePanelMiniItem`s, grouped with `SidePanelMiniDivider`. */
@@ -124,6 +127,7 @@ type SidePanelFrameProps = {
 export function SidePanelFrame({
  label,
  count,
+ closeLabel,
  isMini,
  onMiniChange,
  mini,
@@ -139,9 +143,9 @@ export function SidePanelFrame({
  children,
 }: SidePanelFrameProps) {
  const t = useTranslations("Shell.sidePanel");
- const toggleLabel = t(isMini ? "expand" : "collapse", { label });
+ const toggleLabel = closeLabel ?? t(isMini ? "expand" : "collapse", { label });
  const OpenIcon = atEnd ? PanelRightOpen : PanelLeftOpen;
- const CloseIcon = atEnd ? PanelRightClose : PanelLeftClose;
+ const CloseIcon = closeLabel ? X : atEnd ? PanelRightClose : PanelLeftClose;
  const activeFooter = isMini ? miniFooter : footer;
 
  return (
@@ -184,7 +188,7 @@ export function SidePanelFrame({
          type="button"
          variant="navigationRail"
          size="icon-toolbar"
-         aria-expanded={!isMini}
+         aria-expanded={closeLabel ? undefined : !isMini}
          aria-label={toggleLabel}
          onClick={() => onMiniChange(!isMini)}
         >
@@ -507,6 +511,7 @@ export function SidePanelSheet({
  const common = useTranslations("Common.actions");
  const contentRef = useRef<HTMLDivElement>(null);
  const dragStart = useRef<{ y: number; active: boolean }>({ y: 0, active: false });
+ useCloseRequest(open, () => onOpenChange(false));
 
  const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
   if (event.target instanceof Element && event.target.closest("button")) return;

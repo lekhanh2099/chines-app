@@ -1,0 +1,213 @@
+"use client";
+
+import { useSelector } from "@tanstack/react-store";
+import { useTranslations } from "next-intl";
+import {
+ useCallback,
+ useEffect,
+ useLayoutEffect,
+ useMemo,
+ useState,
+ useSyncExternalStore,
+} from "react";
+
+import { useClientSession } from "@/components/providers/QueryProvider";
+import { useAddressQuery } from "@/hooks/useAddressQuery";
+
+import { ListeningDock } from "./components/player/ListeningDock";
+import { ListeningListPane } from "./components/library/ListeningListPane";
+import { ListeningPlaylistPanel } from "./components/library/ListeningPlaylistPanel";
+import { ListeningTrackPicker } from "./components/library/ListeningTrackPicker";
+import { useListeningShortcuts } from "./components/library/useListeningShortcuts";
+import {
+ usePlaylistCommands,
+ type EditablePlaylist,
+} from "./components/library/usePlaylistCommands";
+import {
+ ALL_TRACKS_LIST_ID,
+ LISTENING_LIST_PARAM,
+ buildListeningLists,
+ listeningListKindSchema,
+ listeningPlaylistList,
+} from "./model/listening-lists";
+import type { ListeningPlaylist } from "./model/listening-playlist.schemas";
+import {
+ listeningTrackKindSchema,
+ type ListeningBook,
+ type ListeningTrackKind,
+} from "./model/listening-track.schemas";
+import { listeningLibraryStore } from "./runtime/listening-library-store";
+import { listeningPlayer } from "./runtime/listening-player";
+import { listeningPlayerStore, listeningStatusSchema } from "./runtime/listening-player-store";
+
+const neverChanges = () => () => {};
+const noPlaylists: readonly ListeningPlaylist[] = [];
+
+/** Names the open list in the address without asking the server for the page again. */
+function openList(listId: string) {
+ const url = new URL(window.location.href);
+ url.searchParams.set(LISTENING_LIST_PARAM, listId);
+ window.history.replaceState(null, "", url);
+}
+
+/** What plays and what is stored, or nothing of it while the page repeats the server's HTML. */
+function useListeningState() {
+ const isInBrowser = useSyncExternalStore(
+  neverChanges,
+  () => true,
+  () => false,
+ );
+ const queue = useSelector(listeningPlayerStore, (state) => state.queue);
+ const status = useSelector(listeningPlayerStore, (state) => state.status);
+ const { playlists, includeExercises } = useSelector(listeningLibraryStore);
+ return {
+  queue: isInBrowser ? queue : undefined,
+  isPlaying: isInBrowser && status !== listeningStatusSchema.enum.paused,
+  playlists: isInBrowser ? playlists : noPlaylists,
+  includeExercises: isInBrowser && includeExercises,
+ };
+}
+
+/**
+ * The page "Nghe thụ động": every recording of the textbooks as lists to play while doing something
+ * else. The behaviour is written down in `docs/architecture/passive-listening.md`.
+ */
+export function PassiveListeningWorkspace({ books }: { books: readonly ListeningBook[] }) {
+ const t = useTranslations("PassiveListening");
+ const { userId } = useClientSession();
+ const query = useAddressQuery();
+ const { queue, isPlaying, playlists, includeExercises } = useListeningState();
+ const commands = usePlaylistCommands(books);
+ // Without a list in the address the page shows the one that plays, also after the player was closed.
+ const [lastQueueListId, setLastQueueListId] = useState(ALL_TRACKS_LIST_ID);
+ // A new playlist is only here until its first track or its first own name.
+ const [draft, setDraft] = useState<EditablePlaylist>();
+ const [editedId, setEditedId] = useState<string>();
+ const [filter, setFilter] = useState<{ listId: string; kind?: ListeningTrackKind }>();
+ const [revealedListId, setRevealedListId] = useState<string>();
+ const forgetReveal = useCallback(() => setRevealedListId(undefined), []);
+
+ useLayoutEffect(() => {
+  if (userId === null) return;
+  listeningPlayer.open(userId);
+  listeningLibraryStore.actions.open(userId);
+ }, [userId]);
+ const shortcutArea = useListeningShortcuts(queue !== undefined);
+
+ const lists = useMemo(
+  () => buildListeningLists({ books, playlists, includeExercises, allTitle: t("panel.all") }),
+  [books, includeExercises, playlists, t],
+ );
+ const addressId = new URLSearchParams(query).get(LISTENING_LIST_PARAM) ?? lastQueueListId;
+ if (queue && queue.listId !== lastQueueListId) setLastQueueListId(queue.listId);
+ if (draft?.id === addressId) setDraft(undefined);
+
+ const openId = draft?.id ?? addressId;
+ const playlist = playlists.find(({ id }) => id === openId) ?? draft;
+ const list =
+  lists.find(({ id }) => id === openId) ??
+  (playlist ? listeningPlaylistList(playlist, books) : lists[0]);
+ const isEditing = playlist !== undefined && playlist.id === editedId;
+
+ const storedDraftId = playlist === draft ? undefined : draft?.id;
+ useEffect(() => {
+  if (storedDraftId !== undefined) openList(storedDraftId);
+ }, [storedDraftId]);
+
+ const showList = (listId: string) => {
+  setDraft(undefined);
+  setEditedId(undefined);
+  openList(listId);
+ };
+ const createPlaylist = () => {
+  const newPlaylist = commands.createDraft();
+  setDraft(newPlaylist);
+  setEditedId(newPlaylist.id);
+ };
+ const finishEditing = () => {
+  setEditedId(undefined);
+  // Nothing was picked and nothing was named: the page is back where it was before "+".
+  if (playlist === draft) setDraft(undefined);
+ };
+ const showPlaying = () => {
+  if (!queue) return;
+  const listId = lists.some(({ id }) => id === queue.listId) ? queue.listId : ALL_TRACKS_LIST_ID;
+  if (listId !== list.id) showList(listId);
+  setFilter(undefined);
+  setRevealedListId(listId);
+ };
+
+ const offersExercises = books.some(
+  (book) =>
+   (book.id === list.id || list.kind === listeningListKindSchema.enum.all) &&
+   book.tracks.some((track) => track.kind === listeningTrackKindSchema.enum.exercise),
+ );
+
+ return (
+  <div
+   {...shortcutArea}
+   className="flex min-h-full min-w-0 flex-col lg:h-full lg:min-h-0 lg:overflow-hidden"
+  >
+   <div className="flex min-w-0 flex-1 flex-col lg:min-h-0 lg:flex-row">
+    <ListeningPlaylistPanel
+     lists={lists}
+     openList={list}
+     playingListId={queue?.listId}
+     isReplaced={isEditing}
+     onOpen={showList}
+     onCreate={createPlaylist}
+    />
+    {playlist ? (
+     <ListeningTrackPicker
+      books={books}
+      playlist={playlist}
+      commands={commands}
+      includeExercises={includeExercises}
+      isOpen={isEditing}
+      onDone={finishEditing}
+     />
+    ) : null}
+    <ListeningListPane
+     key={list.id}
+     list={list}
+     kind={filter?.listId === list.id ? filter.kind : undefined}
+     onKindChange={(kind) => setFilter({ listId: list.id, kind })}
+     exercises={
+      offersExercises
+       ? {
+          isIncluded: includeExercises,
+          setIncluded: listeningLibraryStore.actions.setIncludeExercises,
+         }
+       : undefined
+     }
+     queue={queue}
+     isPlaying={isPlaying}
+     commands={commands}
+     own={
+      playlist && {
+       isEditing,
+       isNew: playlist === draft,
+       rename: (name) => commands.rename(playlist, name),
+       edit: () => setEditedId(playlist.id),
+       remove: () => {
+        commands.deletePlaylist(playlist, () => showList(playlist.id));
+        showList(ALL_TRACKS_LIST_ID);
+       },
+      }
+     }
+     onSavedCopy={(playlistId) => {
+      showList(playlistId);
+      setEditedId(playlistId);
+     }}
+     revealsPlaying={revealedListId === list.id}
+     onRevealed={forgetReveal}
+    />
+   </div>
+   {queue ? (
+    <div className="hidden shrink-0 px-4 pt-2 pb-3.5 lg:block">
+     <ListeningDock onShowPlaying={showPlaying} />
+    </div>
+   ) : null}
+  </div>
+ );
+}

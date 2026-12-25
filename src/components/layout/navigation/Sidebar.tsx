@@ -330,7 +330,13 @@ function CollapsedNavigation({
  );
 }
 
-export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
+export function Sidebar({
+ canManageContent,
+ nowPlaying,
+}: {
+ canManageContent: boolean;
+ nowPlaying?: ReactNode;
+}) {
  const t = useTranslations("Shell");
  const pendingHref = useSelector(navigationPendingStore, (state) => state.pendingHref);
  const visibleNavigationGroups = filterNavigationGroupsForContentCapability(canManageContent);
@@ -482,6 +488,7 @@ export function Sidebar({ canManageContent }: { canManageContent: boolean }) {
    toggleSidebar={toggleSidebar}
    onOpenSearch={globalSearchStore.actions.openSearch}
    brand={brand}
+   nowPlaying={nowPlaying}
    settingsTrigger={
     <SidebarSettingsMenu collapsed={isCollapsed} active={pathname === "/settings"} />
    }

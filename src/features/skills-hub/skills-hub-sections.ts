@@ -5,6 +5,7 @@ import {
  FileCode2,
  Headphones,
  Keyboard,
+ ListMusic,
  MessageCircle,
  Mic,
  Newspaper,
@@ -13,9 +14,11 @@ import {
 import { z } from "zod";
 
 import type { IconTile } from "@/components/ui/display/icon-tile";
+import { PASSIVE_LISTENING_PATH } from "@/features/passive-listening/model/listening-lists";
 
 export const skillsHubSectionIdSchema = z.enum([
  "shadowing",
+ "passiveListening",
  "listeningQ3",
  "speakingDrills",
  "conversation",
@@ -41,6 +44,13 @@ export const skillsHubSections = [
   id: "shadowing",
   href: "/shadowing",
   icon: AudioLines,
+  tone: "accent",
+  requiresContentCapability: false,
+ },
+ {
+  id: "passiveListening",
+  href: PASSIVE_LISTENING_PATH,
+  icon: ListMusic,
   tone: "accent",
   requiresContentCapability: false,
  },

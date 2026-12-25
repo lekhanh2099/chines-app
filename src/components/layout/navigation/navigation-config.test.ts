@@ -84,6 +84,7 @@ describe("navigation configuration", () => {
   expect(navigationItems.skillsHub.href).toBe("/skills");
   expect(navigationItems.skillsHub.aliases).toEqual([
    "/shadowing",
+   "/skills/nghe-thu-dong",
    "/skills/nghe-han-ngu-3",
    "/speaking-drills",
    "/daily-reading",

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -402,6 +402,20 @@ describe("playing lesson audio", () => {
   await worker.load(clip, { range: "bytes=0-" });
   site.online = false;
   expect(await (await worker.load(clip))?.text()).toBe("9876543210");
+ });
+
+ it("has room for every recording, so that a playlist that starts over downloads nothing again", async () => {
+  const folder = new URL("../../../../public/audio/", import.meta.url);
+  const clips = readdirSync(folder, { recursive: true, encoding: "utf8" })
+   .filter((file) => file.endsWith(".mp3"))
+   .map((file) => `/audio/${file}`);
+  const site = new Server(
+   Object.fromEntries(clips.map((path) => [path, recording("0123456789", "a")])),
+  );
+  const worker = startWorker(site);
+  for (const path of clips) await worker.load(path);
+  expect(clips).not.toEqual([]);
+  expect(worker.saved(audioCache)).toEqual(clips);
  });
 
  it.each([{ saveData: true }, { type: "cellular" }])(

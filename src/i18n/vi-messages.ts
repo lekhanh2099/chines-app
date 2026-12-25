@@ -31,6 +31,7 @@ import speakingDrills from "../../messages/vi/speaking-drills.json";
 import youtubeShadowing from "../../messages/vi/youtube-shadowing.json";
 import skillsHub from "../../messages/vi/skills-hub.json";
 import examHub from "../../messages/vi/exam-hub.json";
+import passiveListening from "../../messages/vi/passive-listening.json";
 
 /** Every interface message in Vietnamese, composed into the namespaces the app reads. */
 export const viMessages = {
@@ -63,4 +64,5 @@ export const viMessages = {
  YoutubeShadowing: youtubeShadowing,
  SkillsHub: skillsHub,
  ExamHub: examHub,
+ PassiveListening: passiveListening,
 };
