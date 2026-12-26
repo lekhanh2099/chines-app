@@ -14,7 +14,7 @@ import {
 } from "@/features/dictation/dictation-session";
 import { buildDictationDiff } from "@/features/hanzihome/practice/dictation-comparison";
 import {
- dictationSentenceKey,
+ isSameDictationText,
  type DictationAudioClip,
 } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { prefetchTTSAudio, sequenceSynthesisRate } from "@/hooks/tts/tts-audio-request";
@@ -110,12 +110,11 @@ function useDictationSession(
    if (match !== undefined) playback.changeRate(match);
    const raw = window.localStorage.getItem(`${positionKey}:draft`);
    const draft = raw && decodeJson(raw, draftSchema);
-   // Only the hanzi are compared, so a corrected mark or translation keeps the learner's draft.
    if (
     draft &&
-    draft.sentences.length === entries.length &&
-    entries.every(
-     ({ zh }, i) => dictationSentenceKey(zh) === dictationSentenceKey(draft.sentences[i] ?? ""),
+    isSameDictationText(
+     draft.sentences,
+     entries.map(({ zh }) => zh),
     )
    ) {
     setMode(draft.mode);

@@ -12,6 +12,7 @@ import {
 import {
  dictationSentenceKey,
  extractTextbookDictationSections,
+ isSameDictationText,
  splitChineseSentences,
 } from "./textbook-dictation-texts";
 
@@ -35,6 +36,20 @@ describe("splitChineseSentences", () => {
    "他说：“我来了。”",
    "她笑了。",
   ]);
+ });
+});
+
+describe("isSameDictationText", () => {
+ const before = ["他买了白糖回来。", "他妈妈他，他摇摇头。", "老师问他。"];
+
+ it("knows a text again after marks and a sentence of it were corrected", () => {
+  const now = ["他买了白糖回来！", "他妈骂他，他摇摇头。", "老师问他。"];
+  expect(isSameDictationText(before, now)).toBe(true);
+ });
+
+ it("takes one with mostly other sentences, or more or fewer of them, for another text", () => {
+  expect(isSameDictationText(before, ["他买了白糖回来。", "他说在山西。", "错了。"])).toBe(false);
+  expect(isSameDictationText(before, before.slice(0, 2))).toBe(false);
  });
 });
 
