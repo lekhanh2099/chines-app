@@ -19,8 +19,11 @@ import { Link } from "@/i18n/navigation";
 import { listeningListHref } from "../../model/listening-lists";
 import type { ListeningQueue } from "../../model/listening-queue";
 import type { ListeningTrack } from "../../model/listening-track.schemas";
+import { isTextTrack } from "../../model/track-lines";
 import { listeningPlayer } from "../../runtime/listening-player";
 import { ListeningCoverTile } from "../ListeningCoverTile";
+import { TextSettings } from "../text/TextSettings";
+import { TrackText } from "../text/TrackText";
 import { RepeatButton, ShuffleButton, usePlaybackRate } from "./playback-settings";
 import { PlaybackPosition } from "./PlaybackPosition";
 import { SleepMenu, useSleepLabel } from "./SleepMenu";
@@ -100,9 +103,37 @@ function PlayerHeader({ listTitle }: { listTitle: string }) {
  );
 }
 
+/** The name of the track, and which lesson it comes from. */
+function TrackTitle({ track }: { track: ListeningTrack }) {
+ const t = useTranslations("PassiveListening");
+ const isText = isTextTrack(track);
+ return (
+  <div className="grid min-w-0">
+   <HanziText
+    as="h2"
+    variant={isText ? "sectionTitle" : "display"}
+    size="inherit"
+    weight="normal"
+    tracking="normal"
+    leading="tight"
+    clamp={isText ? "one" : "two"}
+   >
+    {track.title}
+   </HanziText>
+   <Typography as="span" variant="bodySmall" tone="secondary" weight="normal">
+    {t("track.lesson", { number: track.lessonNumber })}
+    {" · "}
+    {track.wordCount === undefined
+     ? t(`kinds.${track.kind}`)
+     : t("track.words", { count: track.wordCount })}
+   </Typography>
+  </div>
+ );
+}
+
 /**
- * The big player of a phone, over the whole screen. The cover takes the height that the controls
- * leave, and on its side the phone shows it beside them.
+ * The big player of a phone, over the whole screen. The text of the track, its word or its cover
+ * takes the height that the controls leave, and on its side the phone shows it beside them.
  */
 export function ListeningPhonePlayer({
  queue,
@@ -112,6 +143,7 @@ export function ListeningPhonePlayer({
  track: ListeningTrack;
 }) {
  const t = useTranslations("PassiveListening");
+ const isText = isTextTrack(track);
  return (
   <DialogContent
    placement="bottomSheet"
@@ -122,39 +154,32 @@ export function ListeningPhonePlayer({
    <div className="flex h-full min-h-0 flex-col overflow-y-auto bg-surface pt-1.5 scrollbar-soft">
     <PlayerHeader listTitle={queue.listTitle} />
     <div className="mx-auto flex w-full max-w-md min-h-0 flex-1 flex-col px-3 pb-5 landscape:max-w-4xl landscape:flex-row landscape:gap-4 landscape:pb-3">
-     <div className="flex min-h-24 flex-1 px-2 py-4 landscape:flex-2 landscape:py-1">
-      <div className="grid flex-1 place-items-center [container-type:size]">
-       {track.wordCount === undefined ? (
-        <ListeningCoverTile
-         covers={[track.cover]}
-         className="w-[min(100cqw,100cqh,18rem)] rounded-xl"
-        />
-       ) : (
-        <WordCard track={track} />
-       )}
+     {isText ? (
+      <div className="flex min-h-48 flex-1 flex-col landscape:flex-3">
+       <div className="flex shrink-0 items-center justify-between gap-3 px-3 pt-2 pb-1">
+        <TrackTitle track={track} />
+        <TextSettings />
+       </div>
+       <TrackText track={track} />
       </div>
-     </div>
+     ) : (
+      <div className="flex min-h-24 flex-1 px-2 py-4 landscape:flex-2 landscape:py-1">
+       <div className="grid flex-1 place-items-center [container-type:size]">
+        {track.wordCount === undefined ? (
+         <ListeningCoverTile
+          covers={[track.cover]}
+          className="w-[min(100cqw,100cqh,18rem)] rounded-xl"
+         />
+        ) : (
+         <WordCard track={track} />
+        )}
+       </div>
+      </div>
+     )}
      <div className="grid shrink-0 content-center gap-6 landscape:flex-3 landscape:gap-3">
       <div className="grid gap-3 landscape:gap-1">
        <div className="grid px-2">
-        <HanziText
-         as="h2"
-         variant="display"
-         size="inherit"
-         weight="normal"
-         tracking="normal"
-         leading="tight"
-         clamp="two"
-        >
-         {track.title}
-        </HanziText>
-        <Typography as="span" variant="bodySmall" tone="secondary" weight="normal">
-         {t("track.lesson", { number: track.lessonNumber })}
-         {" · "}
-         {track.wordCount === undefined
-          ? t(`kinds.${track.kind}`)
-          : t("track.words", { count: track.wordCount })}
-        </Typography>
+        {isText ? null : <TrackTitle track={track} />}
         <PlaybackPosition />
        </div>
        <div className="flex items-center justify-between">

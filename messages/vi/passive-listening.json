@@ -130,5 +130,19 @@
   "more": "Tùy chọn khác",
   "close": "Tắt trình phát",
   "error": "Chưa tải được audio. Kiểm tra mạng rồi bấm phát lại."
+ },
+ "text": {
+  "title": "Lời bài",
+  "close": "Đóng lời bài",
+  "settings": "Hiện trong lời bài",
+  "pinyin": "Pinyin",
+  "meaning": "Nghĩa",
+  "linesAria": "Lời của {title}",
+  "backToCurrent": "Về chỗ đang đọc",
+  "noneTitle": "Bài tập nghe không có lời chạy theo",
+  "noneDescription": "Mở bài để xem câu hỏi và đáp án.",
+  "errorTitle": "Chưa tải được lời bài",
+  "errorDescription": "Kiểm tra mạng rồi thử lại.",
+  "retry": "Thử lại"
  }
 }

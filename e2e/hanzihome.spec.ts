@@ -248,6 +248,13 @@ test("keeps a listening playlist playing across pages and brings it back silent"
  await expect(player.getByText("差不多先生传")).toBeVisible();
  await expect(pause).toBeVisible();
 
+ // The text of the recording marks the line that is read, and a click on another one goes there.
+ await player.getByRole("button", { name: "Lời bài", exact: true }).click();
+ const line = page.getByRole("button", { name: /^而他只是笑嘻嘻地赔不是道/ });
+ await line.click();
+ await expect(line).toHaveAttribute("aria-current", "true");
+ await expect(pause).toBeVisible();
+
  await page.getByRole("navigation").getByRole("link", { name: "Trang chủ" }).first().click();
  await expect(page).not.toHaveURL(/nghe-thu-dong/);
  await expect(player.getByText("差不多先生传")).toBeVisible();

@@ -39,14 +39,12 @@ export function lessonDisplayTitle(value: string) {
  return value.replace(/^BÀI\s+\d+\s*:\s*/iu, "").trim();
 }
 
+/** Splits off the translation in the parenthesis that ends a text; it can have parentheses inside. */
 export function splitTrailingTranslation(value: string) {
- const separatorIndex = value.lastIndexOf(" (");
- if (separatorIndex < 0 || !value.endsWith(")")) {
-  return { source: value.trim(), translation: "" };
- }
-
- const source = value.slice(0, separatorIndex).trim();
- const translation = value.slice(separatorIndex + 2, -1).trim();
+ const [, sourceText = "", translationText = ""] =
+  /^([\s\S]+?) \(((?:[^()]|\([^()]*\))*)\)$/u.exec(value) ?? [];
+ const source = sourceText.trim();
+ const translation = translationText.trim();
  if (
   !containsHanziText(source) ||
   containsHanziText(translation) ||

@@ -3,6 +3,7 @@
 import { useSelector } from "@tanstack/react-store";
 import { useTranslations } from "next-intl";
 import {
+ Activity,
  useCallback,
  useEffect,
  useLayoutEffect,
@@ -13,8 +14,10 @@ import {
 
 import { useClientSession } from "@/components/providers/QueryProvider";
 import { useAddressQuery } from "@/hooks/useAddressQuery";
+import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 
 import { ListeningDock } from "./components/player/ListeningDock";
+import { ListeningTextPane } from "./components/text/ListeningTextPane";
 import { ListeningListPane } from "./components/library/ListeningListPane";
 import { ListeningPlaylistPanel } from "./components/library/ListeningPlaylistPanel";
 import { ListeningTrackPicker } from "./components/library/ListeningTrackPicker";
@@ -26,11 +29,13 @@ import {
 import {
  ALL_TRACKS_LIST_ID,
  LISTENING_LIST_PARAM,
+ LISTENING_TEXT_PARAM,
  buildListeningLists,
  listeningListKindSchema,
  listeningPlaylistList,
 } from "./model/listening-lists";
 import type { ListeningPlaylist } from "./model/listening-playlist.schemas";
+import { currentTrack } from "./model/listening-queue";
 import {
  listeningTrackKindSchema,
  type ListeningBook,
@@ -43,11 +48,23 @@ import { listeningPlayerStore, listeningStatusSchema } from "./runtime/listening
 const neverChanges = () => () => {};
 const noPlaylists: readonly ListeningPlaylist[] = [];
 
-/** Names the open list in the address without asking the server for the page again. */
-function openList(listId: string) {
+/** Says in the address what the page shows, without asking the server for the page again. */
+function changeAddress(change: (params: URLSearchParams) => void) {
  const url = new URL(window.location.href);
- url.searchParams.set(LISTENING_LIST_PARAM, listId);
+ change(url.searchParams);
  window.history.replaceState(null, "", url);
+}
+
+function openText() {
+ changeAddress((params) => params.set(LISTENING_TEXT_PARAM, "1"));
+}
+
+function closeText() {
+ changeAddress((params) => params.delete(LISTENING_TEXT_PARAM));
+}
+
+function openList(listId: string) {
+ changeAddress((params) => params.set(LISTENING_LIST_PARAM, listId));
 }
 
 /** What plays and what is stored, or nothing of it while the page repeats the server's HTML. */
@@ -76,6 +93,7 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
  const t = useTranslations("PassiveListening");
  const { userId } = useClientSession();
  const query = useAddressQuery();
+ const isDesktop = useDesktopLayout();
  const { queue, isPlaying, playlists, includeExercises } = useListeningState();
  const commands = usePlaylistCommands(books);
  // Without a list in the address the page shows the one that plays, also after the player was closed.
@@ -98,7 +116,8 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
   () => buildListeningLists({ books, playlists, includeExercises, allTitle: t("panel.all") }),
   [books, includeExercises, playlists, t],
  );
- const addressId = new URLSearchParams(query).get(LISTENING_LIST_PARAM) ?? lastQueueListId;
+ const address = new URLSearchParams(query);
+ const addressId = address.get(LISTENING_LIST_PARAM) ?? lastQueueListId;
  if (queue && queue.listId !== lastQueueListId) setLastQueueListId(queue.listId);
  if (draft?.id === addressId) setDraft(undefined);
 
@@ -108,6 +127,9 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
   lists.find(({ id }) => id === openId) ??
   (playlist ? listeningPlaylistList(playlist, books) : lists[0]);
  const isEditing = playlist !== undefined && playlist.id === editedId;
+ // A phone has the text in its big player.
+ const textTrack =
+  isDesktop && queue && address.has(LISTENING_TEXT_PARAM) ? currentTrack(queue) : undefined;
 
  const storedDraftId = playlist === draft ? undefined : draft?.id;
  useEffect(() => {
@@ -117,9 +139,11 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
  const showList = (listId: string) => {
   setDraft(undefined);
   setEditedId(undefined);
+  closeText();
   openList(listId);
  };
  const createPlaylist = () => {
+  closeText();
   const newPlaylist = commands.createDraft();
   setDraft(newPlaylist);
   setEditedId(newPlaylist.id);
@@ -131,6 +155,7 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
  };
  const showPlaying = () => {
   if (!queue) return;
+  closeText();
   const listId = lists.some(({ id }) => id === queue.listId) ? queue.listId : ALL_TRACKS_LIST_ID;
   if (listId !== list.id) showList(listId);
   setFilter(undefined);
@@ -167,45 +192,53 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
       onDone={finishEditing}
      />
     ) : null}
-    <ListeningListPane
-     key={list.id}
-     list={list}
-     kind={filter?.listId === list.id ? filter.kind : undefined}
-     onKindChange={(kind) => setFilter({ listId: list.id, kind })}
-     exercises={
-      offersExercises
-       ? {
-          isIncluded: includeExercises,
-          setIncluded: listeningLibraryStore.actions.setIncludeExercises,
-         }
-       : undefined
-     }
-     queue={queue}
-     isPlaying={isPlaying}
-     commands={commands}
-     own={
-      playlist && {
-       isEditing,
-       isNew: playlist === draft,
-       rename: (name) => commands.rename(playlist, name),
-       edit: () => setEditedId(playlist.id),
-       remove: () => {
-        commands.deletePlaylist(playlist, () => showList(playlist.id));
-        showList(ALL_TRACKS_LIST_ID);
-       },
+    {textTrack ? <ListeningTextPane track={textTrack} onClose={closeText} /> : null}
+    {/* Kept meanwhile, so that it comes back where the learner had scrolled to. */}
+    <Activity mode={textTrack ? "hidden" : "visible"}>
+     <ListeningListPane
+      key={list.id}
+      list={list}
+      kind={filter?.listId === list.id ? filter.kind : undefined}
+      onKindChange={(kind) => setFilter({ listId: list.id, kind })}
+      exercises={
+       offersExercises
+        ? {
+           isIncluded: includeExercises,
+           setIncluded: listeningLibraryStore.actions.setIncludeExercises,
+          }
+        : undefined
       }
-     }
-     onSavedCopy={(playlistId) => {
-      showList(playlistId);
-      setEditedId(playlistId);
-     }}
-     revealsPlaying={revealedListId === list.id}
-     onRevealed={forgetReveal}
-    />
+      queue={queue}
+      isPlaying={isPlaying}
+      commands={commands}
+      own={
+       playlist && {
+        isEditing,
+        isNew: playlist === draft,
+        rename: (name) => commands.rename(playlist, name),
+        edit: () => setEditedId(playlist.id),
+        remove: () => {
+         commands.deletePlaylist(playlist, () => showList(playlist.id));
+         showList(ALL_TRACKS_LIST_ID);
+        },
+       }
+      }
+      onSavedCopy={(playlistId) => {
+       showList(playlistId);
+       setEditedId(playlistId);
+      }}
+      revealsPlaying={revealedListId === list.id}
+      onRevealed={forgetReveal}
+     />
+    </Activity>
    </div>
    {queue ? (
     <div className="hidden shrink-0 px-4 pt-2 pb-3.5 lg:block">
-     <ListeningDock onShowPlaying={showPlaying} />
+     <ListeningDock
+      onShowPlaying={showPlaying}
+      showsText={textTrack !== undefined}
+      onToggleText={textTrack ? closeText : openText}
+     />
     </div>
    ) : null}
   </div>

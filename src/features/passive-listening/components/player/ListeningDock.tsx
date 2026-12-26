@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon } from "lucide-react";
+import { Captions, Moon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -9,6 +9,7 @@ import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 import { cn } from "@/lib/utils";
 
 import { ListeningCoverTile } from "../ListeningCoverTile";
+import { usePrefetchTrackLines } from "../text/useTrackText";
 import { RepeatButton, ShuffleButton, usePlaybackRate } from "./playback-settings";
 import { PlaybackPosition } from "./PlaybackPosition";
 import { SleepMenu, useSleepLabel } from "./SleepMenu";
@@ -60,14 +61,50 @@ function SleepButton() {
  );
 }
 
+/** Shows the text of the track that plays, and hides it again. */
+function TextButton({ isShown, onToggle }: { isShown: boolean; onToggle: () => void }) {
+ const t = useTranslations("PassiveListening.text");
+ return (
+  <Button
+   variant={isShown ? "active" : "ghost"}
+   size="toolbar"
+   className="h-10 min-w-10 pointer-coarse:h-11 pointer-coarse:min-w-11"
+   aria-label={t("title")}
+   aria-pressed={isShown}
+   title={t("title")}
+   onClick={onToggle}
+  >
+   <Captions aria-hidden="true" className="size-4.5" />
+   <Typography
+    as="span"
+    variant="label"
+    tone="inherit"
+    weight="semibold"
+    className="hidden @4xl:inline"
+   >
+    {t("title")}
+   </Typography>
+  </Button>
+ );
+}
+
 /**
  * The full player at the bottom of the listening page on a computer; empty while nothing plays.
  * It fills the width it is given, down to about 45rem beside the app's sidebar.
  */
-export function ListeningDock({ onShowPlaying }: { onShowPlaying: () => void }) {
+export function ListeningDock({
+ onShowPlaying,
+ showsText,
+ onToggleText,
+}: {
+ onShowPlaying: () => void;
+ showsText: boolean;
+ onToggleText: () => void;
+}) {
  const t = useTranslations("PassiveListening.player");
  const isDesktop = useDesktopLayout();
  const playing = usePlayingTrack();
+ usePrefetchTrackLines(isDesktop ? playing?.track : undefined);
  if (!isDesktop || !playing) return null;
  return (
   <section
@@ -98,6 +135,7 @@ export function ListeningDock({ onShowPlaying }: { onShowPlaying: () => void }) 
     </div>
     <PlaybackPosition />
     <div className="flex shrink-0 items-center gap-0.5 text-text-secondary">
+     <TextButton isShown={showsText} onToggle={onToggleText} />
      <ShuffleButton />
      <RepeatButton />
      <RateButton />

@@ -56,7 +56,10 @@ export type ListeningPlayer = {
  /** Also starts the sound, like `previous`, when the player was paused. */
  next: () => void;
  previous: () => void;
+ /** Stays paused when it was, unlike `playFrom`. */
  seekTo: (seconds: number) => void;
+ /** Reads on from a place of the text that the learner picked. */
+ playFrom: (seconds: number) => void;
  /** 1 goes on and -1 goes back: by a word in a track of words, by five seconds in any other. */
  skip: (step: number) => void;
  setRate: (rate: number) => void;
@@ -326,6 +329,14 @@ function seekTo(seconds: number) {
  if (queue) select(queue, Math.min(Math.max(seconds, 0), durationSec));
 }
 
+function playFrom(seconds: number) {
+ const { queue, status } = listeningPlayerStore.state;
+ if (!queue) return;
+ // The length is a guess until the words of a track are there, so it is no limit for a place in it.
+ select(queue, seconds);
+ if (status === statuses.paused) start();
+}
+
 function skip(step: number) {
  const nowSec = position();
  const word = isLoaded() ? wordAt(nowSec) : undefined;
@@ -557,6 +568,7 @@ export const listeningPlayer: ListeningPlayer = {
  next,
  previous,
  seekTo,
+ playFrom,
  skip,
  setRate: (rate) => {
   show({ rate });
