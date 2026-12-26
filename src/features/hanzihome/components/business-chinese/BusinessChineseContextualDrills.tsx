@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
-import { Input } from "@/components/ui/forms/input";
+import { AnswerInput } from "@/components/ui/forms/answer-input";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import {
  type ContextualVocabDrillItem,
@@ -151,7 +151,7 @@ export function BusinessChineseContextualDrills({
 
          <div className="grid min-w-0 gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-           <Input
+           <AnswerInput
             density="compact"
             surface="card"
             className="min-w-0 flex-1"

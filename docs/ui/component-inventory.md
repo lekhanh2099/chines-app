@@ -27,6 +27,7 @@ override generic shadcn or vendor guidance.
 | Popover          | `src/components/ui/overlays/base-popover.tsx`   | canonical                | contextual non-menu content                   |
 | Card             | `src/components/ui/layout/card.tsx`             | canonical                | section/subtle/interactive surfaces           |
 | Input            | `src/components/ui/forms/input.tsx`             | canonical                | text input + density                          |
+| AnswerInput      | `src/components/ui/forms/answer-input.tsx`      | canonical                | typed exercise answer, no autofill bar        |
 | Textarea         | `src/components/ui/forms/textarea.tsx`          | canonical                | multiline input                               |
 | Checkbox         | `src/components/ui/forms/checkbox.tsx`          | canonical                | independent boolean selection                 |
 | Separator        | `src/components/ui/layout/separator.tsx`        | canonical                | semantic separation                           |

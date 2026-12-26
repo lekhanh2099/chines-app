@@ -14,7 +14,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
-import { Input } from "@/components/ui/forms/input";
+import { AnswerInput } from "@/components/ui/forms/answer-input";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
 import type { IOption } from "@/types/option";
@@ -154,7 +154,7 @@ function ErrorCorrectionCard({
 
    {!isQuickReview ? (
     <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:flex-nowrap">
-     <Input
+     <AnswerInput
       ref={inputRef}
       density="compact"
       surface="card"

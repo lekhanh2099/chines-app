@@ -5,7 +5,7 @@ import { Eye, EyeOff, Pause, Play, Repeat, RotateCcw, Volume2 } from "lucide-rea
 import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
-import { Input } from "@/components/ui/forms/input";
+import { AnswerInput } from "@/components/ui/forms/answer-input";
 import {
  HanziText,
  StudyInstructionText,
@@ -344,9 +344,8 @@ export function AmbientPipDictationPractice({
 
    {/* Persistent Input Form */}
    <form onSubmit={handleSubmit} className="grid gap-1.5">
-    <Input
+    <AnswerInput
      ref={inputRef}
-     type="text"
      value={answer}
      density="compact"
      surface="field"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Input } from "@/components/ui/forms/input";
+import { AnswerInput } from "@/components/ui/forms/answer-input";
 import { Badge } from "@/components/ui/display/badge";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import type { InteractionComponentProps } from "../universal-exercise.types";
@@ -34,7 +34,7 @@ export function ClozeInteractionView({
     {preText ? <span className="font-medium text-foreground">{preText}</span> : null}
 
     <div className="min-w-28 max-w-xs flex-1">
-     <Input
+     <AnswerInput
       ref={inputRef}
       density="compact"
       surface="card"
