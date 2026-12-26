@@ -78,7 +78,7 @@
        "sentenceAudioCues": [
         {
          "src": "/audio/nhip-cau/l01-text.mp3",
-         "startSec": 31.72,
+         "startSec": 30.3,
          "endSec": 37.93,
          "label": "一位北京的大学生收到了井冈山少年的一封信，由此引出下面一个感人的故事——"
         }
@@ -3896,7 +3896,7 @@
       {
        "id": "nhip-cau-lesson-02-source-9",
        "type": "paragraph",
-       "text": "差不多先生的相貌和你我都差不多。他有一双眼睛，但看得很不清楚；他有两只耳朵，但听得不很分明；有鼻子和嘴，但他对于气味和口味都不很讲究；他的脑袋也不小，但他的记性却不很好。",
+       "text": "差不多先生的相貌和你我都差不多。他有一双眼睛，但看得不很清楚；他有两只耳朵，但听得不很分明；有鼻子和嘴，但他对于气味和口味都不很讲究；他的脑袋也不小，但他的记性却不很好。",
        "rows": [],
        "translation": "Diện mạo của ông Suýt Soát cũng chẳng khác bạn tôi là bao. Ông có đôi mắt, nhưng nhìn chẳng rõ ràng; ông có hai tai, nhưng nghe không được phân minh; có mũi và miệng, nhưng ông đối với mùi vị và khẩu vị đều không chú trọng; đầu ông cũng không nhỏ, nhưng trí nhớ của ông thì không được tốt.",
        "sentenceAudioCues": [
@@ -3910,7 +3910,7 @@
          "src": "/audio/nhip-cau/l02-text.mp3",
          "startSec": 36.04,
          "endSec": 59.25,
-         "label": "他有一双眼睛，但看得很不清楚；他有两只耳朵，但听得不很分明；有鼻子和嘴，但他对于气味和口味都不很讲究；他的脑袋也不小，但他的记性却不很好。"
+         "label": "他有一双眼睛，但看得不很清楚；他有两只耳朵，但听得不很分明；有鼻子和嘴，但他对于气味和口味都不很讲究；他的脑袋也不小，但他的记性却不很好。"
         }
        ]
       },
@@ -3932,7 +3932,7 @@
       {
        "id": "nhip-cau-lesson-02-source-17",
        "type": "paragraph",
-       "text": "他小的时候，他妈妈叫他去买红糖，他买了白糖回来。他妈妈他，他摇摇头说道：\"红糖白糖，不是差不多吗？\"",
+       "text": "他小的时候，他妈妈叫他去买红糖，他买了白糖回来。他妈骂他，他摇摇头说道：\"红糖白糖，不是差不多吗？\"",
        "rows": [],
        "translation": "Hồi ông còn nhỏ, mẹ ông bảo ông đi mua đường đỏ, ông lại mua đường trắng về. Mẹ ông trách ông, ông lắc đầu nói: \"Đường đỏ đường trắng, chẳng phải là suýt soát nhau sao?\"",
        "sentenceAudioCues": [
@@ -3946,7 +3946,7 @@
          "src": "/audio/nhip-cau/l02-text.mp3",
          "startSec": 73.24,
          "endSec": 79.99,
-         "label": "他妈妈他，他摇摇头说道：\"红糖白糖，不是差不多吗？"
+         "label": "他妈骂他，他摇摇头说道：\"红糖白糖，不是差不多吗？"
         }
        ]
       },
@@ -4089,7 +4089,7 @@
         {
          "src": "/audio/nhip-cau/l02-text.mp3",
          "startSec": 219.52,
-         "endSec": 221.72,
+         "endSec": 224.45,
          "label": "不到一个小时，差不多先生就死了。"
         }
        ]
@@ -4103,7 +4103,7 @@
        "sentenceAudioCues": [
         {
          "src": "/audio/nhip-cau/l02-text.mp3",
-         "startSec": 221.72,
+         "startSec": 226.05,
          "endSec": 252.92,
          "label": "差不多先生差不多要死的时候，一口气断断续续地说道：\"活人同死人也差……差……不多，凡事只要差……差……不多……就……好了，……何……何……必……太……太……认真，呢？"
         },
@@ -11062,7 +11062,7 @@
         },
         {
          "src": "/audio/nhip-cau/l04-text.mp3",
-         "startSec": 74.86,
+         "startSec": 73.4,
          "endSec": 77.59,
          "label": "\"她低着头，心里升起一线希望的光。"
         },
@@ -11080,7 +11080,7 @@
         },
         {
          "src": "/audio/nhip-cau/l04-text.mp3",
-         "startSec": 87.28,
+         "startSec": 86.25,
          "endSec": 89.17,
          "label": "\"陈静心里又是一片黑暗。"
         },
@@ -11167,7 +11167,7 @@
         },
         {
          "src": "/audio/nhip-cau/l04-text.mp3",
-         "startSec": 143.18,
+         "startSec": 142.5,
          "endSec": 144.61,
          "label": "她踌躇地站住了。"
         },
@@ -15246,7 +15246,7 @@
       {
        "id": "nhip-cau-lesson-05-source-79",
        "type": "paragraph",
-       "text": "有的司机跑过了头，不要我多给钱；有的司机到了地方，停下车，拽我过马路……",
+       "text": "有的司机跑过了头，不要我多给钱；有的司机到了地方，停下车，搀我过马路……",
        "rows": [],
        "translation": "Có tài xế chạy quá đường, không đòi tôi trả thêm tiền; có tài xế đến nơi, dừng xe, dắt tôi qua đường...",
        "sentenceAudioCues": [
@@ -15254,7 +15254,7 @@
          "src": "/audio/nhip-cau/l05-text.mp3",
          "startSec": 301.04,
          "endSec": 309.53,
-         "label": "有的司机跑过了头，不要我多给钱；有的司机到了地方，停下车，拽我过马路……"
+         "label": "有的司机跑过了头，不要我多给钱；有的司机到了地方，停下车，搀我过马路……"
         }
        ]
       },
@@ -19891,7 +19891,7 @@
         },
         {
          "src": "/audio/nhip-cau/l06-text.mp3",
-         "startSec": 391.72,
+         "startSec": 390.4,
          "endSec": 394.01,
          "label": "\"她，她为什么要这样做？"
         }
@@ -28463,7 +28463,7 @@
       {
        "id": "nhip-cau-lesson-08-source-17",
        "type": "paragraph",
-       "text": "在展销会上，人们看到了举办单位进行的所谓\"破坏性试验\"。他们把—个咖啡色的柜子从展览室内抬到院子里，当众把柜子劈开，进行质量检查。按展销会规定，举办单位可以任意取出展出的家具，当场进行破坏性试验。如果质量合格，举办单位负责赔偿生产厂家的损失；如果是伪劣产品，不但不赔偿，还要罚生产厂家的款，并取消展出资格。在场的顾客看到举办单位如此讲信誉，便纷纷购买自己喜欢的家具。这就是真实产生的效益。",
+       "text": "在展销会上，人们看到了举办单位进行的所谓\"破坏性试验\"。他们把一个咖啡色的柜子从展览室内抬到院子里，当众把柜子劈开，进行质量检查。按展销会规定，举办单位可以任意取出展出的家具，当场进行破坏性试验。如果质量合格，举办单位负责赔偿生产厂家的损失；如果是伪劣产品，不但不赔偿，还要罚生产厂家的款，并取消展出资格。在场的顾客看到举办单位如此讲信誉，便纷纷购买自己喜欢的家具。这就是真实产生的效益。",
        "rows": [],
        "translation": "Tại triển lãm, mọi người đã thấy cái gọi là \"thử nghiệm phá hủy\" do đơn vị tổ chức tiến hành. Họ khiêng một cái tủ màu cà phê từ trong phòng triển lãm ra sân, trước mọi người bổ tủ ra, tiến hành kiểm tra chất lượng. Theo quy định của triển lãm, đơn vị tổ chức có thể tùy ý lấy đồ gỗ trưng bày ra, tiến hành thử nghiệm phá hủy tại chỗ. Nếu chất lượng đạt tiêu chuẩn, đơn vị tổ chức chịu trách nhiệm bồi thường thiệt hại cho nhà sản xuất; nếu là sản phẩm kém chất lượng, không những không bồi thường, còn phải phạt tiền nhà sản xuất, và hủy tư cách trưng bày. Khách hàng có mặt tại triển lãm thấy đơn vị tổ chức coi trọng uy tín như vậy, liền lần lượt mua đồ gỗ mình thích. Đây chính là hiệu quả do sự chân thực mang lại.",
        "sentenceAudioCues": [
@@ -28477,7 +28477,7 @@
          "src": "/audio/nhip-cau/l08-text.mp3",
          "startSec": 89.5,
          "endSec": 99.51,
-         "label": "他们把—个咖啡色的柜子从展览室内抬到院子里，当众把柜子劈开，进行质量检查。"
+         "label": "他们把一个咖啡色的柜子从展览室内抬到院子里，当众把柜子劈开，进行质量检查。"
         },
         {
          "src": "/audio/nhip-cau/l08-text.mp3",
@@ -37994,7 +37994,7 @@
       {
        "id": "nhip-cau-lesson-10-source-84",
        "type": "paragraph",
-       "text": "\"抓紧抓紧，一连十十多个小时，你照照镜子，都瘦成什么样子了，不要命了？\"",
+       "text": "\"抓紧抓紧，一连干十多个小时，你照照镜子，都瘦成什么样子了，不要命了？\"",
        "rows": [],
        "translation": "\"Làm gấp làm gấp, liên tục hơn mười tiếng đồng hồ, anh soi gương xem, đã gầy thành thế nào rồi, không cần mạng nữa à?\"",
        "sentenceAudioCues": [
@@ -38002,7 +38002,7 @@
          "src": "/audio/nhip-cau/l10-text.mp3",
          "startSec": 385.32,
          "endSec": 394.59,
-         "label": "\"抓紧抓紧，一连十十多个小时，你照照镜子，都瘦成什么样子了，不要命了？"
+         "label": "\"抓紧抓紧，一连干十多个小时，你照照镜子，都瘦成什么样子了，不要命了？"
         }
        ]
       },

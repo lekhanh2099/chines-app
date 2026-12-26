@@ -21527,8 +21527,8 @@
          "sentenceAudioCues": [
           {
            "src": "/audio/han-thuong-mai-3/l03-text.mp3",
-           "startSec": 158.52,
-           "endSec": 158.94,
+           "startSec": 157.85,
+           "endSec": 159.1,
            "label": "1800元。"
           }
          ]
@@ -21541,7 +21541,7 @@
          "sentenceAudioCues": [
           {
            "src": "/audio/han-thuong-mai-3/l03-text.mp3",
-           "startSec": 158.94,
+           "startSec": 159.5,
            "endSec": 160.84,
            "label": "那太少了。"
           },
@@ -27862,7 +27862,7 @@
           {
            "src": "/audio/han-thuong-mai-3/l06-text.mp3",
            "startSec": 40.43,
-           "endSec": 41.5,
+           "endSec": 44.8,
            "label": "请王经理做好展位布置和展品准备工作。"
           }
          ]
@@ -27875,7 +27875,7 @@
          "sentenceAudioCues": [
           {
            "src": "/audio/han-thuong-mai-3/l06-text.mp3",
-           "startSec": 41.5,
+           "startSec": 46.35,
            "endSec": 50.53,
            "label": "王经理，我们的展位在A区16号。"
           }
@@ -27889,7 +27889,7 @@
          "sentenceAudioCues": [
           {
            "src": "/audio/han-thuong-mai-3/l06-text.mp3",
-           "startSec": 52.06,
+           "startSec": 51.05,
            "endSec": 52.46,
            "label": "这个位置不错。"
           },

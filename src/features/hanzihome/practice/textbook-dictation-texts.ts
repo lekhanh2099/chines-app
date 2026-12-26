@@ -42,6 +42,17 @@ export function dictationSentenceKey(value: string): string {
 }
 
 /**
+ * Whether the text that a learner began to write down is still this one. Some of its sentences can
+ * have been corrected since: what the learner typed is what the recording says.
+ */
+export function isSameDictationText(before: readonly string[], now: readonly string[]) {
+ const unchanged = now.filter(
+  (sentence, index) => dictationSentenceKey(sentence) === dictationSentenceKey(before[index] ?? ""),
+ );
+ return before.length === now.length && unchanged.length * 2 >= now.length;
+}
+
+/**
  * Finds the recording of the sentences of a block, asked for in their order: one that is said twice
  * has two places in the recording.
  */
