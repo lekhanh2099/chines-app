@@ -13,7 +13,10 @@ import {
  type DictationAttempt,
 } from "@/features/dictation/dictation-session";
 import { buildDictationDiff } from "@/features/hanzihome/practice/dictation-comparison";
-import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
+import {
+ dictationSentenceKey,
+ type DictationAudioClip,
+} from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { prefetchTTSAudio, sequenceSynthesisRate } from "@/hooks/tts/tts-audio-request";
 import { splitSpeechSegments } from "@/hooks/tts/tts-text";
 import { DEFAULT_MANDARIN_VOICE } from "@/hooks/useTTS";
@@ -107,10 +110,13 @@ function useDictationSession(
    if (match !== undefined) playback.changeRate(match);
    const raw = window.localStorage.getItem(`${positionKey}:draft`);
    const draft = raw && decodeJson(raw, draftSchema);
+   // Only the hanzi are compared, so a corrected mark or translation keeps the learner's draft.
    if (
     draft &&
     draft.sentences.length === entries.length &&
-    entries.every((entry, i) => entry.zh === draft.sentences[i])
+    entries.every(
+     ({ zh }, i) => dictationSentenceKey(zh) === dictationSentenceKey(draft.sentences[i] ?? ""),
+    )
    ) {
     setMode(draft.mode);
     setAnswers(new Map(draft.answers));

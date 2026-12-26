@@ -13,12 +13,13 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 | List    | Thứ đang xem và có thể phát: tất cả bản thu, một book, hoặc một playlist của người học.                                         |
 | Queue   | Bản chụp của list tại lúc bấm phát. Xem list khác không đụng tới queue; list gốc bị xóa thì queue vẫn chạy.                     |
 | Session | Queue cộng track đang nghe và vị trí, lưu theo tài khoản trên từng máy.                                                         |
+| Line    | Một câu của bài khóa hoặc một từ của track từ vựng, kèm lúc bắt đầu đọc, bản dịch và người nói. Lời bài là các line của track.  |
 
 ## Ở đâu có gì
 
-- Máy tính (`lg` trở lên), trong trang: panel playlist bên trái, danh sách bài ở giữa, thanh phát đầy đủ dưới cùng.
+- Máy tính (`lg` trở lên), trong trang: panel playlist bên trái, danh sách bài ở giữa, thanh phát đầy đủ dưới cùng. Nút `Lời bài` ở thanh phát đổi danh sách ở giữa thành lời của bài đang nghe.
 - Máy tính, trang khác: thẻ đang phát ở cuối thanh bên. Trang nghe không hiện thẻ này vì đã có thanh phát. Thanh bên thu gọn thì thẻ còn bìa và nút phát.
-- Dưới `lg`, mọi trang: một dải ngay trên thanh điều hướng dưới. Chạm vào tên bài mở trình phát lớn. Nút hoặc cử chỉ Back của Android gập trình phát lớn và đóng khung trượt chứ không rời trang (`useCloseRequest`). Safari chưa có `CloseWatcher`: ở đó Back vẫn rời trang và trình phát lớn gập theo.
+- Dưới `lg`, mọi trang: một dải ngay trên thanh điều hướng dưới. Chạm vào tên bài mở trình phát lớn: lời bài chiếm chỗ của bìa, từ vựng hiện thẻ từ, bài tập nghe hiện bìa. Nút hoặc cử chỉ Back của Android gập trình phát lớn và đóng khung trượt chứ không rời trang (`useCloseRequest`). Safari chưa có `CloseWatcher`: ở đó Back vẫn rời trang và trình phát lớn gập theo.
 - Chưa phát gì thì không có thanh, thẻ hay dải nào. Toàn màn hình và chế độ đọc tập trung giấu cả ba, tiếng vẫn chạy.
 
 ## Hành vi
@@ -47,6 +48,17 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 - Bài sau được tải từ lúc bài đang nghe còn 45 giây, nên chuyển bài không phải chờ. Mỗi lần chỉ tải 48 clip: khoảng một trăm clip cùng lúc thì kho giọng đọc bắt đầu trả lỗi 429.
 - Từ không có giọng Việt thì chỉ đọc tiếng Trung; không có giọng Trung thì bỏ qua.
 - Thời lượng trên trang là ước tính từ số chữ; mở bài nào thì bài đó hiện số thật.
+
+### Lời bài
+
+- Câu đang đọc sáng lên và tự cuộn tới chỗ khoảng một phần tư phía trên khung, để thấy trước mấy câu sắp tới.
+- Bấm một câu thì nghe từ câu đó. Đang dừng mà bấm câu thì phát luôn, khác với thanh tua.
+- Cuộn tay tới khi câu đang đọc ra khỏi khung thì chữ đứng yên và hiện nút `Về chỗ đang đọc`. Bấm nút, bấm một câu hoặc cuộn về lại thì chữ chạy theo tiếp. Cuộn nhẹ mà câu vẫn trong khung thì không tính là đi chỗ khác. Ngón tay còn giữ trên chữ thì chữ không tự cuộn.
+- `Pinyin` và `Nghĩa` bật tắt riêng, nhớ theo máy, mặc định chỉ hiện nghĩa. Bật tắt hay xoay máy thì câu đang đọc vẫn ở chỗ cũ. Từ điển pinyin nặng nên chỉ tải khi bật.
+- Lời được tải ngầm ngay khi bài có tiếng: mở ra là thấy, và bài đã nghe thì mất mạng vẫn có lời. Trình phát đang dừng thì không tải gì.
+- Tên bài và tiêu đề đoạn được đọc trong bản thu cũng là một câu. Giáo trình không dịch tên bài nên chỗ đó chỉ có chữ Hán.
+- Trên máy tính, chuyển bài thì hiện lời bài mới. Mở một list, tạo playlist hoặc bấm tên bài ở thanh phát thì lời đóng lại; đóng rồi thì danh sách còn đúng chỗ đang cuộn. Tải lại trang thì lời vẫn mở.
+- Trên máy tính, track từ vựng hiện mỗi từ một dòng, luôn đủ pinyin và nghĩa. Bản thu bài tập nghe không có mốc từng câu nên không có lời, chỉ có nút `Mở bài`.
 
 ### Tua, tốc độ, hẹn giờ
 
@@ -90,6 +102,9 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 | Danh mục track                      | `server/listening-catalog.server.ts`, dựng lúc build từ JSON giáo trình, vào trang qua props (chỉ metadata)         |
 | List đang xem                       | Query `?list=` của trang                                                                                            |
 | Queue, trạng thái phát, tốc độ, lặp | `runtime/listening-player-store.ts`; chỉ `listening-player.ts` ghi, theo sự kiện của thẻ audio                      |
+| Lời bài đang mở trên máy tính       | Query `?text=1` của trang                                                                                           |
+| Câu và mốc giờ                      | `sentenceAudioCues` trong JSON bài học, ghép thành line ở `model/track-lines.ts`; pinyin tính trên máy              |
+| Bật tắt pinyin và nghĩa             | `runtime/listening-text-store.ts`, lưu theo máy chứ không theo tài khoản                                            |
 | Từ của một bài, giọng đọc           | JSON bài học qua `/api/hanzihome/textbooks`, clip của voice pack (`src/lib/audio/voice-pack.ts`)                    |
 | File ghép của từ vựng, mốc từng từ  | `runtime/vocab-recording.ts`, chỉ trong bộ nhớ: bài đang nghe và bài kế                                             |
 | Playlist, tùy chọn kèm bài tập      | `runtime/listening-library-store.ts`                                                                                |
@@ -104,7 +119,9 @@ Session không đồng bộ giữa các máy: mỗi máy nghe một nơi. Layout
 - **Thêm loại bài**: thêm giá trị vào `listeningTrackKindSchema` và tên trong `PassiveListening.kinds`; chip lọc tự có.
 - **Đổi cách đọc từ vựng** (Việt trước, chậm hơn, thêm câu ví dụ): sửa `model/vocab-reading.ts` rồi đo lại ba hệ số ước tính ở đó.
 - **Track ghép từ nhiều clip khác**: làm như `runtime/vocab-recording.ts`, trả về một file và các mốc. Ghép thành một file thay vì phát từng clip vì điện thoại tắt màn hình không cho trang chạy code giữa hai clip. Các clip phải cùng một định dạng MP3; file nào khác thì báo lỗi chứ không ghép.
-- **Lời chạy theo tiếng**: `positionSec` và track đang nghe có sẵn trong store; mốc câu nằm ở `sentenceAudioCues` của bài học, lấy theo `href`.
+- **Lời cho nguồn mới**: trả về `TrackLine[]` trong `components/text/useTrackText.ts`. Khung chữ, phần chạy theo và cài đặt không phải sửa.
+- **Thêm việc trên câu** (lặp một câu, ← → nhảy từng câu, tra từ, lưu câu): `lineIndexAt` cho biết câu đang đọc, `playFrom` nghe từ một câu.
+- **Lời ở bề mặt khác**: `TrackText` chỉ cần track và một chỗ có chiều cao.
 - **Phát tiếp theo, xem hàng chờ**: queue đã tách `tracks` khỏi `order`, chỉ cần thêm phép chèn thuần trong `model/listening-queue.ts`.
 - **Bề mặt phát mới** (PiP, widget Trang chủ): đọc store và gọi lệnh của `listeningPlayer`, không tạo thẻ audio thứ hai.
 - **Tiếng mới trong app**: gọi `claimAudioFocus` hoặc `pauseOtherLessonAudio` trước khi phát thì playlist tự nhường.

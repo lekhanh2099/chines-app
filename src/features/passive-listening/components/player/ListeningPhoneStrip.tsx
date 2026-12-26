@@ -11,6 +11,7 @@ import { usePathname } from "@/i18n/navigation";
 
 import { listeningPlayerStore } from "../../runtime/listening-player-store";
 import { ListeningCoverTile } from "../ListeningCoverTile";
+import { usePrefetchTrackLines } from "../text/useTrackText";
 import { ListeningPhonePlayer } from "./ListeningPhonePlayer";
 import { ProgressLine } from "./PlaybackPosition";
 import { PlaybackError, TrackCaption } from "./TrackCaption";
@@ -22,6 +23,7 @@ export function ListeningPhoneStrip() {
  const t = useTranslations("PassiveListening.player");
  const hasError = useSelector(listeningPlayerStore, (state) => state.hasError);
  const playing = usePlayingTrack();
+ usePrefetchTrackLines(playing?.track);
  const pathname = usePathname();
  // Where the big player was opened: it folds when the page below it is left some other way.
  const [openedOn, setOpenedOn] = useState<string>();

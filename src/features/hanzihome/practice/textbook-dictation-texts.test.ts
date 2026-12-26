@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { splitDialogueTurn } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
+import {
+ splitDialogueTurn,
+ splitTrailingTranslation,
+} from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import {
  getTextbookLesson,
  type TextbookLesson,
@@ -48,6 +51,14 @@ describe("splitDialogueTurn", () => {
  });
 });
 
+describe("splitTrailingTranslation", () => {
+ it("keeps the parentheses inside a translation", () => {
+  expect(
+   splitTrailingTranslation("您到ATM机(自动取款机)上操作。 (Đến máy ATM (rút tiền).)"),
+  ).toEqual({ source: "您到ATM机(自动取款机)上操作。", translation: "Đến máy ATM (rút tiền)." });
+ });
+});
+
 describe("extractTextbookDictationSections", () => {
  it("attaches each sentence's recording and its own Vietnamese sentence", () => {
   const [section] = extractTextbookDictationSections(
@@ -69,17 +80,55 @@ describe("extractTextbookDictationSections", () => {
   expect(section?.entries).toEqual([
    {
     id: "block-1:sentence-1",
+    blockId: "block-1",
     zh: "我们走吧。",
     vi: "Chúng ta đi thôi.",
     audio: { src: "/audio/a.mp3", startSec: 1, endSec: 2.5 },
    },
    {
     id: "block-1:sentence-2",
+    blockId: "block-1",
     zh: "“好！”",
     vi: "“Được!”",
     audio: { src: "/audio/a.mp3", startSec: 2.5, endSec: 3 },
    },
   ]);
+ });
+
+ it("gives a sentence that is said twice each its own place in the recording", () => {
+  const cue = { src: "/audio/a.mp3", label: "不行。" };
+  const [section] = extractTextbookDictationSections(
+   lessonWithBlocks([
+    {
+     id: "turn",
+     type: "paragraph",
+     speaker: "老师",
+     text: "不行。不行。",
+     rows: [],
+     translation: "Không được. Không được.",
+     sentenceAudioCues: [
+      { ...cue, startSec: 1, endSec: 2 },
+      { ...cue, startSec: 2, endSec: 3 },
+     ],
+    },
+   ]),
+  );
+  expect(section?.entries.map(({ speaker, audio }) => [speaker, audio?.startSec])).toEqual([
+   ["老师", 1],
+   ["老师", 2],
+  ]);
+ });
+
+ it.each([
+  ["他……来了。我走了。", "Anh ấy... đến rồi. Tôi đi đây.", ["Anh ấy... đến rồi.", "Tôi đi đây."]],
+  // The straight quote at the end stands by itself.
+  ['他说："好。走吧。"', 'Ông nói: "Được. Đi thôi."', ['Ông nói: "Được.', 'Đi thôi."']],
+  ["好。走吧。", "Được, đi thôi.", ["Được, đi thôi.", ""]],
+ ])("translates %s sentence by sentence", (text, translation, expected) => {
+  const [section] = extractTextbookDictationSections(
+   lessonWithBlocks([{ id: "a", type: "paragraph", text, rows: [], translation }]),
+  );
+  expect(section?.entries.map(({ vi }) => vi)).toEqual(expected);
  });
 
  it("leaves out a source note that the recording does not read", () => {
@@ -98,7 +147,7 @@ describe("extractTextbookDictationSections", () => {
   expect(section?.entries.map((entry) => entry.zh)).toEqual(["他走了。"]);
  });
 
- it("gives every sentence of each recorded section its recording span", () => {
+ it("gives every sentence of each recorded section its recording span and its translation", () => {
   const lessons: Array<[TextbookLesson["bookKey"], number]> = [
    ...Array.from({ length: 12 }, (_, index): [TextbookLesson["bookKey"], number] => [
     "nhip-cau",
@@ -119,6 +168,10 @@ describe("extractTextbookDictationSections", () => {
     if (!lesson?.sections.find((candidate) => candidate.id === section.id)?.audio) continue;
     const unrecorded = section.entries.filter((entry) => entry.audio === undefined);
     expect(unrecorded, `${book} ${number} ${section.label}`).toEqual([]);
+    const translated = new Set(
+     section.entries.filter(({ vi }) => vi).map(({ blockId }) => blockId),
+    );
+    expect(section.entries.filter(({ blockId, vi }) => translated.has(blockId) && !vi)).toEqual([]);
    }
   }
  });

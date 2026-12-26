@@ -355,6 +355,26 @@ describe("previous and seeking", () => {
   player.seekTo(-5);
   expect(audio.currentTime).toBe(0);
  });
+
+ it("reads on from a picked line, also after a pause and before anything is loaded", async () => {
+  const { player, store, audio } = await playPage("a");
+  player.playFrom(30);
+  await audio.flush();
+  expect(audio.loads).toHaveLength(1);
+  expect(store.state).toMatchObject({ status: "playing", positionSec: 30 });
+
+  player.toggle();
+  await audio.flush();
+  player.playFrom(12);
+  await audio.flush();
+  expect(store.state).toMatchObject({ status: "playing", positionSec: 12 });
+
+  const { player: reopened } = await openPage();
+  reopened.playFrom(20);
+  const [reloaded] = audios;
+  await reloaded.arrive();
+  expect(reloaded).toMatchObject({ paused: false, currentTime: 20 });
+ });
 });
 
 describe("speed", () => {

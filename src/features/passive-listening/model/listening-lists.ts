@@ -13,6 +13,8 @@ import {
 export const PASSIVE_LISTENING_PATH = "/skills/nghe-thu-dong";
 /** The query of the page that names the open list. */
 export const LISTENING_LIST_PARAM = "list";
+/** The query of the page while the text of the track that plays stands in for the list. */
+export const LISTENING_TEXT_PARAM = "text";
 /** The list of every recording, without the words; books and playlists go by their own ids. */
 export const ALL_TRACKS_LIST_ID = "all";
 

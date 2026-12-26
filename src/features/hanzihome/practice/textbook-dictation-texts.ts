@@ -14,6 +14,10 @@ export type DictationAudioClip = Pick<TextbookSentenceAudioCue, "src" | "startSe
 
 export type TextbookDictationEntry = {
  id: string;
+ /** The paragraph or the turn of a dialogue that the sentence belongs to. */
+ blockId: string;
+ /** Who says it, in a dialogue. */
+ speaker?: string;
  zh: string;
  vi: string;
  audio?: DictationAudioClip;
@@ -37,13 +41,19 @@ export function dictationSentenceKey(value: string): string {
  return (value.match(HAN_CHARACTER_PATTERN) ?? []).join("");
 }
 
-function sentenceAudioClip(block: TextbookBlock, sentence: string): DictationAudioClip | undefined {
- const key = dictationSentenceKey(sentence);
- if (!key) return undefined;
- const cue = block.sentenceAudioCues?.find(
-  (candidate) => candidate.label !== undefined && dictationSentenceKey(candidate.label) === key,
- );
- return cue ? { src: cue.src, startSec: cue.startSec, endSec: cue.endSec } : undefined;
+/**
+ * Finds the recording of the sentences of a block, asked for in their order: one that is said twice
+ * has two places in the recording.
+ */
+function sentenceAudioClips(block: TextbookBlock) {
+ const cues = [...(block.sentenceAudioCues ?? [])];
+ return (sentence: string) => {
+  const key = dictationSentenceKey(sentence);
+  if (!key) return undefined;
+  const index = cues.findIndex(({ label = "" }) => dictationSentenceKey(label) === key);
+  const [cue] = index < 0 ? [] : cues.splice(index, 1);
+  return cue ? { src: cue.src, startSec: cue.startSec, endSec: cue.endSec } : undefined;
+ };
 }
 
 export function splitChineseSentences(text: string): string[] {
@@ -67,10 +77,32 @@ export function splitChineseSentences(text: string): string[] {
  return sentences.length > 0 ? sentences : [text.trim()];
 }
 
-function splitVietnameseSentences(text: string): string[] {
- return (text.match(/[^.!?…]+(?:[.!?…]+["”’)]*|$)/gu) ?? [])
-  .map((sentence) => sentence.trim())
-  .filter((sentence) => sentence.length > 0);
+/**
+ * The sentences of a Vietnamese text by two readings of its marks: every one of them ends a sentence,
+ * or only one before a space does and dots are a pause.
+ */
+function vietnameseReadings(text: string) {
+ return [
+  text.match(/[^.!?…]+(?:[.!?…]+["”’)]*|$)/gu) ?? [],
+  text.split(/(?<=(?<![.…])[.!?]["”’)]*)\s+/u),
+ ].map((sentences) => sentences.map((sentence) => sentence.trim()).filter(Boolean));
+}
+
+/**
+ * The translation of each Chinese sentence. When neither reading gives as many Vietnamese sentences,
+ * the first one has the whole translation.
+ */
+function translateSentences(sentences: readonly string[], translation: string): string[] {
+ // A quote that closes the last sentence can stand by itself; no Vietnamese sentence belongs to it.
+ const hasWords = (sentence: string) => /[\p{L}\p{N}]/u.test(sentence);
+ const count = sentences.filter(hasWords).length;
+ const translations = vietnameseReadings(translation)
+  .find((reading) => reading.length === count)
+  ?.values();
+ return sentences.map((sentence, index) => {
+  if (!translations) return index === 0 ? translation : "";
+  return hasWords(sentence) ? (translations.next().value ?? "") : "";
+ });
 }
 
 /** Extracts sentence-level Mandarin dictation texts from a textbook lesson without pinyin-pro. */
@@ -125,36 +157,42 @@ export function extractTextbookDictationSections(
    const cleanZh = stripLeadingEmoji(zhTurn.content || rawZh).trim();
    if (!cleanZh || !containsHanziText(cleanZh) || SOURCE_NOTE_PATTERN.test(cleanZh)) continue;
 
-   const viTurn = splitDialogueTurn(rawVi);
-   const cleanVi = (viTurn.content || rawVi).trim();
+   // A translation of its own never names the speaker: "Ông nói: …" is part of the sentence there.
+   const cleanVi =
+    block.translation !== undefined ? rawVi : (splitDialogueTurn(rawVi).content || rawVi).trim();
 
+   const place = { blockId: block.id, ...(zhTurn.speaker && { speaker: zhTurn.speaker }) };
+   const nextAudioClip = sentenceAudioClips(block);
    const sentences = splitChineseSentences(cleanZh);
    if (sentences.length <= 1) {
-    const audio = sentenceAudioClip(block, cleanZh);
+    const audio = nextAudioClip(cleanZh);
     entries.push({
      id: block.id,
+     ...place,
      zh: cleanZh,
      vi: cleanVi,
      ...(audio ? { audio } : {}),
     });
    } else {
-    const viSentences = splitVietnameseSentences(cleanVi);
-    const viPerSentence = viSentences.length === sentences.length;
+    const translations = translateSentences(sentences, cleanVi);
     for (const [index, sentence] of sentences.entries()) {
      const trimmed = sentence.trim();
+     const vi = translations[index] ?? "";
      const previous = entries.at(-1);
      if (!dictationSentenceKey(trimmed)) {
       // A fragment without hanzi (a footnote mark such as "[3]") stays with its sentence.
-      if (trimmed && previous?.id.startsWith(`${block.id}:sentence-`)) {
+      if (trimmed && previous?.blockId === block.id) {
        previous.zh += trimmed;
+       previous.vi = `${previous.vi} ${vi}`.trim();
       }
       continue;
      }
-     const audio = sentenceAudioClip(block, trimmed);
+     const audio = nextAudioClip(trimmed);
      entries.push({
       id: `${block.id}:sentence-${index + 1}`,
+      ...place,
       zh: trimmed,
-      vi: viPerSentence ? (viSentences[index] ?? "") : index === 0 ? cleanVi : "",
+      vi,
       ...(audio ? { audio } : {}),
      });
     }
