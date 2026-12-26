@@ -2,6 +2,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ListeningTrack } from "../model/listening-track.schemas";
 
+/** Stands in for the voice pack: a test decides when the words of a track are read out. */
+const readings = vi.hoisted(() => ({
+ asked: new Map<string, PromiseWithResolvers<object>>(),
+ drop: vi.fn(),
+}));
+vi.mock("./vocab-recording", () => ({
+ silentClipSrc: () => "silence",
+ vocabRecording: ({ id }: { id: string }) => {
+  const reading = readings.asked.get(id) ?? Promise.withResolvers<object>();
+  readings.asked.set(id, reading);
+  return reading.promise;
+ },
+ dropVocabRecordings: readings.drop,
+}));
+
 /**
  * Behaves like the element of a browser where the player depends on it: events come later than the
  * call that causes them, a new source drops the ones still waiting, and the end of a track first
@@ -15,6 +30,7 @@ class TestAudio extends EventTarget {
  ended = false;
  playbackRate = 1;
  defaultPlaybackRate = 1;
+ loop = false;
  refusal = "";
  loads: string[] = [];
  private time = 0;
@@ -144,6 +160,14 @@ const list = (...ids: string[]) => ({
  listTitle: "List",
  tracks: ids.map(track),
 });
+/** Tracks whose id starts with "words" are read out word by word, the others are recordings. */
+const mixedList = (...ids: string[]) => ({
+ ...list(),
+ tracks: ids.map((id): ListeningTrack => {
+  const isWords = id.startsWith("words");
+  return { ...track(id), ...(isWords && { kind: "vocab", wordCount: 3 }) };
+ }),
+});
 
 let audios: TestAudio[] = [];
 let channels: TestChannel[] = [];
@@ -192,6 +216,8 @@ async function playPage(...ids: string[]) {
 beforeEach(() => {
  vi.useFakeTimers({ toFake: ["performance"] });
  storage = new TestStorage();
+ readings.asked.clear();
+ readings.drop.mockClear();
  vi.stubGlobal(
   "Audio",
   class extends TestAudio {
@@ -632,5 +658,208 @@ describe("the lock screen", () => {
   mediaKeys.get("stop")?.({ action: "stop" });
   expect(mediaSession.playbackState).toBe("none");
   expect(store.state.queue).toBeDefined();
+ });
+});
+
+describe("a track of words", () => {
+ const words = [
+  { hanzi: "开户", pinyin: "kāihù", meaning: "mở tài khoản", number: 1, startSec: 0 },
+  { hanzi: "汇款", pinyin: "huìkuǎn", meaning: "chuyển tiền", number: 2, startSec: 6 },
+  { hanzi: "柜台", pinyin: "guìtái", meaning: "quầy", number: 3, startSec: 12 },
+ ];
+
+ /** A list that starts with words that are still being fetched. */
+ async function awaitPage(...ids: string[]) {
+  const opened = await openPage();
+  opened.player.playList(mixedList(...ids));
+  const [audio] = audios;
+  await audio.arrive(5);
+  /** The words of a track are read out in a file of `durationSec`. */
+  const read = async (id: string, durationSec = 60) => {
+   readings.asked.get(id)?.resolve({ src: `blob:${id}`, words });
+   await readings.asked.get(id)?.promise;
+   if (audio.src === `blob:${id}`) await audio.arrive(durationSec);
+  };
+  return { ...opened, audio, read };
+ }
+
+ it("starts with silence and goes on with the words, from the place of the learner", async () => {
+  const { player, store, audio, read } = await awaitPage("words");
+  expect(audio).toMatchObject({ src: "silence", loop: true, paused: false });
+  expect(store.state).toMatchObject({ status: "loading", positionSec: 0, durationSec: 60 });
+  player.seekTo(13);
+  await read("words", 58);
+  expect(audio).toMatchObject({ src: "blob:words", loop: false, currentTime: 13 });
+  expect(store.state).toMatchObject({ status: "playing", durationSec: 58, word: words[2] });
+ });
+
+ it("does not start by itself after a pause in the silence, by a tap or by a headset", async () => {
+  const { player, store, audio, read } = await awaitPage("words");
+  player.toggle();
+  await audio.flush();
+  expect(store.state.status).toBe("paused");
+  player.toggle();
+  await audio.flush();
+  expect(store.state.status).toBe("loading");
+  audio.pause();
+  await audio.flush();
+  expect(store.state.status).toBe("paused");
+
+  await read("words");
+  expect(audio.src).toBe("silence");
+  player.toggle();
+  await read("words");
+  expect(store.state.status).toBe("playing");
+  expect(audio.src).toBe("blob:words");
+ });
+
+ it("gives way to another sound and to another track in the silence", async () => {
+  const { player, store, currentId, audio, read } = await awaitPage("words", "a");
+  const { claimAudioFocus } = await import("@/lib/audio/audio-focus");
+  claimAudioFocus(vi.fn());
+  expect(audio.paused).toBe(true);
+  expect(store.state.status).toBe("paused");
+
+  player.toggle();
+  player.next();
+  await audio.arrive();
+  await read("words");
+  expect(currentId()).toBe("a");
+  expect(audio).toMatchObject({ src: "/audio/a.mp3", loop: false });
+  expect(store.state).toMatchObject({ status: "playing", word: undefined });
+ });
+
+ it("leaves the media keys to a lesson recording in the silence", async () => {
+  const { player, store, audio } = await awaitPage("words");
+  const lessons = await import("@/features/hanzihome/listening/shared-lesson-audio");
+  lessons.pauseOtherLessonAudio(vi.fn());
+  await audio.flush();
+  expect(store.state.status).toBe("paused");
+  expect(audio.src).toBe("");
+  expect(mediaKeys.get("play")).toBeNull();
+
+  // Also after a pause: a headset must not bring back the silence.
+  player.toggle();
+  player.toggle();
+  expect(audio.src).toBe("silence");
+  lessons.pauseOtherLessonAudio(vi.fn());
+  expect(audio.src).toBe("");
+ });
+
+ it("names the word that is read, also on the lock screen of a hidden page", async () => {
+  const { store, audio, read } = await awaitPage("words", "a");
+  expect(mediaSession.metadata).toMatchObject({ title: "Track words", artist: "Book" });
+  const { metadata } = mediaSession;
+  await read("words", 18);
+  expect(metadata).toMatchObject({ title: "开户 kāihù", artist: "mở tài khoản", album: "List" });
+  page.hidden = true;
+  await audio.sound(7);
+  expect(store.state.word).toEqual(words[1]);
+  expect(metadata).toMatchObject({ title: "汇款 huìkuǎn", artist: "chuyển tiền" });
+  expect(mediaSession.metadata).toBe(metadata);
+
+  await audio.end();
+  expect(store.state.word).toBeUndefined();
+  await audio.arrive();
+  expect(mediaSession.metadata).toMatchObject({ title: "Track a", artist: "Book" });
+ });
+
+ it("is skipped through word by word, and a recording by five seconds", async () => {
+  const { player, store, audio, read } = await awaitPage("words", "a");
+  await read("words", 18);
+  player.skip(1);
+  await audio.flush();
+  expect(store.state).toMatchObject({ positionSec: 6, word: words[1] });
+  await audio.sound(2);
+  player.skip(-1);
+  await audio.flush();
+  expect(store.state).toMatchObject({ positionSec: 6, word: words[1] });
+  await audio.sound(1);
+  player.skip(-1);
+  await audio.flush();
+  expect(store.state).toMatchObject({ positionSec: 0, word: words[0] });
+  player.skip(-1);
+  expect(store.state.positionSec).toBe(0);
+  // Faster than the browser reports where it is.
+  player.skip(1);
+  player.skip(1);
+  expect(store.state.positionSec).toBe(12);
+  player.skip(1);
+  expect(store.state.positionSec).toBe(18);
+
+  player.next();
+  await audio.arrive();
+  player.seekTo(20);
+  player.skip(1);
+  expect(audio.currentTime).toBe(25);
+  player.skip(-1);
+  expect(audio.currentTime).toBe(20);
+ });
+
+ it("is asked for before the track in front of it ends, and only the current one is kept", async () => {
+  const { audio } = await playPage("a");
+  const { listeningPlayer: player } = await import("./listening-player");
+  player.playList(mixedList("a", "words-1", "words-2"));
+  await audio.arrive(60);
+  await audio.sound(10);
+  expect([...readings.asked.keys()]).toEqual([]);
+  await audio.sound(10);
+  expect([...readings.asked.keys()]).toEqual(["words-1"]);
+  readings.asked.get("words-1")?.resolve({ src: "blob:words-1", words });
+  await audio.end();
+  expect(readings.drop).toHaveBeenLastCalledWith("words-1");
+  expect(audio.src).toBe("blob:words-1");
+  expect(audio.loads.slice(-2)).toEqual(["silence", "blob:words-1"]);
+ });
+
+ it("is not asked for ahead of a new shuffled round, which nobody knows yet", async () => {
+  const { player, audio } = await playPage("a");
+  player.playList({ ...mixedList("a"), shuffle: true });
+  player.updateList(mixedList("a", "words"));
+  player.next();
+  await audio.arrive();
+  readings.asked.get("words")?.resolve({ src: "blob:words", words });
+  await audio.arrive();
+  readings.asked.clear();
+  await audio.sound(30);
+  expect(readings.asked.size).toBe(0);
+ });
+
+ it("is tried again and then left out when its words cannot be loaded", async () => {
+  const { store, currentId, audio } = await awaitPage("words", "a");
+  const fail = async () => {
+   const reading = readings.asked.get("words");
+   readings.asked.delete("words");
+   reading?.reject(new Error("Voice pack 503"));
+   await reading?.promise.catch(() => {});
+   await audio.flush();
+  };
+  await fail();
+  expect(currentId()).toBe("words");
+  expect(store.state.status).toBe("loading");
+  await fail();
+  expect(currentId()).toBe("a");
+  await audio.arrive();
+  expect(store.state).toMatchObject({ status: "playing", hasError: false });
+ });
+
+ it("comes back at its place after a reload, and frees its file when the player is closed", async () => {
+  const { audio, read } = await awaitPage("words", "a");
+  await read("words", 18);
+  await audio.sound(8);
+  window.dispatchEvent(new Event("pagehide"));
+
+  const { player, store } = await openPage();
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 8 });
+  expect(store.state.word).toBeUndefined();
+  player.toggle();
+  readings.asked.get("words")?.resolve({ src: "blob:words", words });
+  await audios[0].arrive(18);
+  await audios[0].arrive(18);
+  expect(audios[0].currentTime).toBe(8);
+  expect(store.state).toMatchObject({ status: "playing", word: words[1] });
+  player.close();
+  expect(readings.drop).toHaveBeenLastCalledWith();
+  expect(store.state.word).toBeUndefined();
  });
 });

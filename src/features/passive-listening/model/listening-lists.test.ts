@@ -7,19 +7,29 @@ import {
  listeningListHref,
  listeningPlaylistList,
  totalDurationSec,
+ totalWordCount,
  tracksOfKind,
 } from "./listening-lists";
 import type { ListeningBook, ListeningTrack } from "./listening-track.schemas";
 
-const bridge: Pick<ListeningBook, "id" | "title" | "cover"> = {
+const bridge: Omit<ListeningBook, "tracks"> = {
  id: "nhip-cau",
+ kind: "book",
  title: "Nhịp cầu Hán ngữ",
  cover: { glyph: "桥", tone: "accent" },
 };
 const listening: typeof bridge = {
  id: "nghe-han-ngu-3",
+ kind: "book",
  title: "Nghe Hán ngữ 3",
  cover: { glyph: "听", tone: "info" },
+};
+const words: typeof bridge = {
+ id: "tu-vung-nhip-cau",
+ kind: "vocab",
+ title: "Từ vựng Nhịp cầu Hán ngữ",
+ shortTitle: "Nhịp cầu Hán ngữ",
+ cover: { glyph: "桥", tone: "success" },
 };
 
 function track(
@@ -55,12 +65,13 @@ const books: readonly ListeningBook[] = [
    track(listening, "l01-short-abcd", "exercise", "迎"),
   ],
  },
+ { ...words, tracks: [{ ...track(words, "l01-vocab", "vocab", "希"), wordCount: 70 }] },
 ];
 
 const playlist: ListeningPlaylist = {
  id: "p1",
  name: "Đi làm",
- trackIds: ["nghe-han-ngu-3/l01-short-abcd", "nhip-cau/l01-text"],
+ trackIds: ["nghe-han-ngu-3/l01-short-abcd", "nhip-cau/l01-text", "tu-vung-nhip-cau/l01-vocab"],
  createdAt: 1,
  updatedAt: 1,
  deleted: false,
@@ -71,13 +82,21 @@ const lists = (includeExercises: boolean) =>
 const idsOf = (tracks: readonly ListeningTrack[]) => tracks.map((item) => item.id);
 
 describe("buildListeningLists", () => {
- it("lists all recordings, then the books, then the learner's playlists", () => {
+ it("lists all recordings, the books, the learner's playlists, and the words of the books", () => {
   expect(lists(false).map(({ id, kind, title }) => ({ id, kind, title }))).toEqual([
    { id: "all", kind: "all", title: "Tất cả" },
    { id: "nhip-cau", kind: "book", title: "Nhịp cầu Hán ngữ" },
    { id: "nghe-han-ngu-3", kind: "book", title: "Nghe Hán ngữ 3" },
    { id: "p1", kind: "playlist", title: "Đi làm" },
+   { id: "tu-vung-nhip-cau", kind: "vocab", title: "Từ vựng Nhịp cầu Hán ngữ" },
   ]);
+ });
+
+ it("keeps the words out of all recordings, but not out of a playlist", () => {
+  const listsWithWords = lists(true)
+   .filter((list) => list.tracks.some((item) => item.kind === "vocab"))
+   .map((list) => list.id);
+  expect(listsWithWords).toEqual(["p1", "tu-vung-nhip-cau"]);
  });
 
  it("adds exercises to the books only when asked, and always keeps those of a playlist", () => {
@@ -127,9 +146,10 @@ describe("tracks of a list", () => {
   expect(countTrackKinds(tracksOfKind(tracks, "extra"))).toEqual([{ kind: "extra", count: 1 }]);
  });
 
- it("adds up the lengths", () => {
+ it("adds up the lengths and the words", () => {
   expect(totalDurationSec(tracks)).toBe(300);
   expect(totalDurationSec([])).toBe(0);
+  expect(totalWordCount(books.flatMap((book) => book.tracks))).toBe(70);
  });
 });
 

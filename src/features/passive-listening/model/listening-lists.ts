@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import type { ListeningPlaylist } from "./listening-playlist.schemas";
 import {
+ listeningBookKindSchema,
  listeningTrackKindSchema,
  type ListeningBook,
  type ListeningCover,
@@ -12,15 +13,14 @@ import {
 export const PASSIVE_LISTENING_PATH = "/skills/nghe-thu-dong";
 /** The query of the page that names the open list. */
 export const LISTENING_LIST_PARAM = "list";
-/** The list of every recording; books and playlists go by their own ids. */
+/** The list of every recording, without the words; books and playlists go by their own ids. */
 export const ALL_TRACKS_LIST_ID = "all";
 
-export const listeningListKindSchema = z.enum(["all", "book", "playlist"]);
+/** In the order that the panel shows them. */
+export const listeningListKindSchema = z.enum(["all", "book", "playlist", "vocab"]);
 
-export type ListeningList = {
- id: string;
+export type ListeningList = Pick<ListeningBook, "id" | "title" | "shortTitle"> & {
  kind: z.infer<typeof listeningListKindSchema>;
- title: string;
  /** One cover, or those of the first four tracks of a playlist. */
  covers: readonly ListeningCover[];
  tracks: readonly ListeningTrack[];
@@ -58,9 +58,9 @@ export function listeningPlaylistList(
 }
 
 /**
- * Every list the learner can play: all recordings, each book, then the learner's own playlists.
- * Exercises only join the first two when the learner asked for them; in a playlist they were picked
- * by hand.
+ * Every list the learner can play: all recordings, each textbook, the learner's own playlists, and
+ * then the words of each textbook. Exercises only join the first two when the learner asked for them;
+ * in a playlist they were picked by hand.
  */
 export function buildListeningLists({
  books,
@@ -73,23 +73,26 @@ export function buildListeningLists({
  includeExercises: boolean;
  allTitle: string;
 }): ListeningList[] {
- const bookLists = books.map((book) => ({
-  id: book.id,
-  kind: listeningListKindSchema.enum.book,
-  title: book.title,
-  covers: [book.cover],
-  tracks: visibleTracks(book.tracks, includeExercises),
- }));
+ const listsOf = (kind: ListeningBook["kind"]) =>
+  books
+   .filter((book) => book.kind === kind)
+   .map(({ cover, tracks, ...book }) => ({
+    ...book,
+    covers: [cover],
+    tracks: visibleTracks(tracks, includeExercises),
+   }));
+ const recordingLists = listsOf(listeningBookKindSchema.enum.book);
  return [
   {
    id: ALL_TRACKS_LIST_ID,
    kind: listeningListKindSchema.enum.all,
    title: allTitle,
    covers: [allTracksCover],
-   tracks: bookLists.flatMap((list) => list.tracks),
+   tracks: recordingLists.flatMap((list) => list.tracks),
   },
-  ...bookLists,
+  ...recordingLists,
   ...playlists.map((playlist) => listeningPlaylistList(playlist, books)),
+  ...listsOf(listeningBookKindSchema.enum.vocab),
  ];
 }
 
@@ -112,4 +115,8 @@ export function tracksOfKind(tracks: readonly ListeningTrack[], kind: ListeningT
 
 export function totalDurationSec(tracks: readonly ListeningTrack[]) {
  return tracks.reduce((total, track) => total + track.durationSec, 0);
+}
+
+export function totalWordCount(tracks: readonly ListeningTrack[]) {
+ return tracks.reduce((total, { wordCount = 0 }) => total + wordCount, 0);
 }

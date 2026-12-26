@@ -1,14 +1,16 @@
 {
- "description": "Bật một playlist bài khóa rồi nghe trong lúc làm việc khác.",
+ "description": "Bật một playlist bài khóa hoặc từ vựng rồi nghe trong lúc làm việc khác.",
  "kinds": {
   "text": "Bài khóa",
   "reading": "Bài đọc thêm",
   "extra": "Nghe mở rộng",
-  "exercise": "Bài tập nghe"
+  "exercise": "Bài tập nghe",
+  "vocab": "Từ vựng"
  },
  "track": {
   "lesson": "Bài {number}",
-  "source": "{book} · Bài {number}"
+  "source": "{book} · Bài {number}",
+  "words": "{count} từ"
  },
  "duration": {
   "minutes": "{minutes} phút",
@@ -20,6 +22,7 @@
   "all": "Tất cả bài nghe",
   "books": "Giáo trình",
   "mine": "Playlist của bạn",
+  "vocab": "Từ vựng",
   "create": "Tạo playlist",
   "playing": "Đang phát",
   "trackCount": "{count} bài"
@@ -28,10 +31,13 @@
   "kinds": {
    "all": "Toàn bộ",
    "book": "Giáo trình",
-   "playlist": "Playlist của bạn"
+   "playlist": "Playlist của bạn",
+   "vocab": "Đọc Trung, Việt, Trung"
   },
+  "vocabTitle": "Từ vựng {book}",
   "count": "{count} bài nghe",
   "summary": "{count} bài nghe · {duration}",
+  "vocabSummary": "{count} bài · {words, number} từ · khoảng {duration}",
   "playAll": "Phát tất cả",
   "play": "Phát",
   "pause": "Tạm dừng",
@@ -66,7 +72,8 @@
   "shortKinds": {
    "reading": "Đọc thêm",
    "extra": "Mở rộng",
-   "exercise": "Bài tập"
+   "exercise": "Bài tập",
+   "vocab": "Từ vựng"
   }
  },
  "picker": {
@@ -113,6 +120,7 @@
    "atTrackEnd": "Tắt khi hết bài",
    "short": "Hẹn giờ"
   },
+  "wordPlace": "Từ {number}/{count}",
   "playingFrom": "Đang nghe từ",
   "open": "Mở trình phát: {title}",
   "collapse": "Thu nhỏ trình phát",

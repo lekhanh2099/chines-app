@@ -13,15 +13,21 @@ import {
  SelectContent,
  SelectGroup,
  SelectItem,
+ SelectLabel,
  SelectTrigger,
  SelectValue,
 } from "@/components/ui/forms/select";
 import { HanziInlineText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { cn } from "@/lib/utils";
 
-import { listeningTrackKindSchema, type ListeningBook } from "../../model/listening-track.schemas";
+import {
+ listeningBookKindSchema,
+ listeningTrackKindSchema,
+ type ListeningBook,
+} from "../../model/listening-track.schemas";
 import { formatTrackTime } from "./listening-time";
 
+/** Every recording. Words are chosen book by book, so that "Chọn tất cả" does not take 138 lessons. */
 const ALL_BOOKS = "all";
 
 /** 36px in the panel, 44px in the phone sheet, like the shared panel rows. */
@@ -53,9 +59,12 @@ export function ListeningTrackChecklist({
  // the checklist closes, so that the tick can come back.
  const [idsAtStart] = useState(selectedIds);
 
+ const recordingBooks = books.filter((book) => book.kind === listeningBookKindSchema.enum.book);
+ const vocabBooks = books.filter((book) => book.kind === listeningBookKindSchema.enum.vocab);
+ const chosenBooks =
+  bookId === ALL_BOOKS ? recordingBooks : books.filter((book) => book.id === bookId);
  const normalizedQuery = query.trim().toLocaleLowerCase("vi");
- const visibleBooks = books
-  .filter((book) => bookId === ALL_BOOKS || book.id === bookId)
+ const visibleBooks = chosenBooks
   .map((book) => ({
    ...book,
    tracks: book.tracks.filter(
@@ -90,7 +99,15 @@ export function ListeningTrackChecklist({
     <SelectContent align="start">
      <SelectGroup>
       <SelectItem value={ALL_BOOKS}>{t("picker.allBooks")}</SelectItem>
-      {books.map((book) => (
+      {recordingBooks.map((book) => (
+       <SelectItem key={book.id} value={book.id}>
+        {book.title}
+       </SelectItem>
+      ))}
+     </SelectGroup>
+     <SelectGroup>
+      <SelectLabel>{t("panel.vocab")}</SelectLabel>
+      {vocabBooks.map((book) => (
        <SelectItem key={book.id} value={book.id}>
         {book.title}
        </SelectItem>
@@ -163,7 +180,11 @@ export function ListeningTrackChecklist({
           {" · "}
           <HanziInlineText text={track.title} />
          </span>
-         <SidePanelCount>{formatTrackTime(track.durationSec)}</SidePanelCount>
+         <SidePanelCount>
+          {track.wordCount === undefined
+           ? formatTrackTime(track.durationSec)
+           : t("track.words", { count: track.wordCount })}
+         </SidePanelCount>
         </label>
        );
       })}

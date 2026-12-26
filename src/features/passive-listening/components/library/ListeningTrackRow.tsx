@@ -10,13 +10,13 @@ import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi
 
 import { listeningTrackKindSchema, type ListeningTrack } from "../../model/listening-track.schemas";
 import { ListeningCoverTile } from "../ListeningCoverTile";
-import { formatTrackTime } from "./listening-time";
+import { useTrackTime } from "./listening-time";
 import { AddToPlaylistMenu, TrackMoreMenu, type OwnPlaylistPlace } from "./ListeningTrackMenus";
 import type { PlaylistCommands } from "./usePlaylistCommands";
 
 /**
- * One recording. The whole row plays it, and only the two menus lie above that button. It renders
- * again only when something about this recording changes, because a list can have a hundred rows.
+ * One track. The whole row plays it, and only the two menus lie above that button. It renders again
+ * only when something about this track changes, because a list can have a hundred rows.
  */
 export const ListeningTrackRow = memo(function ListeningTrackRow({
  track,
@@ -32,7 +32,7 @@ export const ListeningTrackRow = memo(function ListeningTrackRow({
  number: number;
  /** For a list with more than one textbook. */
  showBook: boolean;
- /** It is the recording in the player, playing or paused. */
+ /** It is the track in the player, playing or paused. */
  isCurrent: boolean;
  isPlaying: boolean;
  onPlay: (track: ListeningTrack) => void;
@@ -42,7 +42,9 @@ export const ListeningTrackRow = memo(function ListeningTrackRow({
  const goesOn = isCurrent && isPlaying;
  const label = goesOn ? "row.pause" : isCurrent ? "row.resume" : "row.play";
  const ActionIcon = goesOn ? Pause : Play;
- const time = formatTrackTime(track.durationSec);
+ const time = useTrackTime()(track);
+ const words =
+  track.wordCount === undefined ? undefined : t("track.words", { count: track.wordCount });
 
  return (
   <li
@@ -104,7 +106,7 @@ export const ListeningTrackRow = memo(function ListeningTrackRow({
        {showBook ? " · " : ""}
        {t("track.lesson", { number: track.lessonNumber })}
        {track.kind === listeningTrackKindSchema.enum.text ? null : (
-        <span className="@2xl:hidden">{` · ${t(`row.shortKinds.${track.kind}`)}`}</span>
+        <span className="@2xl:hidden">{` · ${words ?? t(`row.shortKinds.${track.kind}`)}`}</span>
        )}
        <span className="sm:hidden">{` · ${time}`}</span>
       </span>
@@ -117,7 +119,7 @@ export const ListeningTrackRow = memo(function ListeningTrackRow({
      weight="normal"
      className="hidden w-32.5 shrink-0 @2xl:block"
     >
-     {t(`kinds.${track.kind}`)}
+     {words ?? t(`kinds.${track.kind}`)}
     </Typography>
     <Typography
      as="span"
@@ -125,7 +127,7 @@ export const ListeningTrackRow = memo(function ListeningTrackRow({
      tone="secondary"
      weight="normal"
      align="right"
-     className="hidden w-12 shrink-0 tabular-nums sm:block"
+     className="hidden min-w-12 shrink-0 tabular-nums sm:block"
     >
      {time}
     </Typography>

@@ -36,10 +36,33 @@ const manifestRequests = new Map<
  Promise<ReadonlyMap<string, ReadonlyMap<string, string>>>
 >();
 
+/** The list of clips; without a network, the one that was stored last. */
+async function fetchManifest() {
+ try {
+  const response = await fetch(manifestUrl);
+  // A server in trouble is asked again later; one that has no pack is not.
+  if (response.status >= 500) throw new Error(`Voice pack ${response.status}`);
+  if (response.ok) void storeManifest(response.clone());
+  return response;
+ } catch (error) {
+  const stored = await (await caches.open(CACHE_NAME)).match(manifestUrl);
+  if (stored) return stored;
+  throw error;
+ }
+}
+
+async function storeManifest(response: Response) {
+ try {
+  await (await caches.open(CACHE_NAME)).put(manifestUrl, response);
+ } catch {
+  // Without Cache Storage, the clips just need a network.
+ }
+}
+
 function loadManifest() {
  const pending = manifestRequests.get(manifestUrl);
  if (pending) return pending;
- const request = fetch(manifestUrl)
+ const request = fetchManifest()
   .then((response) => (response.ok ? response.json() : {}))
   .then((body) => {
    const parsed = manifestSchema.safeParse(body);

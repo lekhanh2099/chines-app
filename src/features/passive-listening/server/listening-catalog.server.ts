@@ -6,19 +6,24 @@ import {
  splitTrailingTranslation,
  stripLeadingEmoji,
 } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
+import { libraryTextbookCharacters } from "@/features/hanzihome/components/library/library-course-groups";
+import { getTextbookLessonOnServer } from "@/features/hanzihome/static-json/course-textbooks.server";
 import {
  getTextbookCatalogForBookKeys,
- getTextbookLesson,
  type TextbookLesson,
-} from "@/features/hanzihome/static-json/business-chinese-static-content";
+} from "@/features/hanzihome/static-json/textbook-catalog";
+import { textbookLessonPath } from "@/features/hanzihome/static-json/textbook-lesson-client";
 
 import {
+ listeningBookKindSchema,
+ listeningCoverSchema,
  listeningTrackKindSchema,
  type ListeningBook,
  type ListeningCover,
  type ListeningTrack,
  type ListeningTrackKind,
 } from "../model/listening-track.schemas";
+import { estimateReadingSec } from "../model/vocab-reading";
 
 type TextbookSection = TextbookLesson["sections"][number];
 
@@ -49,7 +54,24 @@ const textbooks: readonly ListeningTextbook[] = [
  },
 ];
 
-const { text, reading, extra, exercise } = listeningTrackKindSchema.enum;
+/** The textbooks with words to listen to. A name that only says "Quyển 2 Thượng" needs its series. */
+const vocabTextbooks: readonly { key: TextbookLesson["bookKey"]; series?: string }[] = [
+ { key: "nhip-cau" },
+ { key: "tm3" },
+ { key: "doc-hieu" },
+ { key: "khau-ngu" },
+ { key: "hanyu-q2-shang", series: "Hán ngữ" },
+ { key: "hanyu-q2-xia", series: "Hán ngữ" },
+ { key: "hanyu-q3-shang", series: "Hán ngữ" },
+ { key: "hanyu-q3-xia", series: "Hán ngữ" },
+ { key: "boya-9e-advanced-1", series: "Boya" },
+ { key: "boya-9e-advanced-2", series: "Boya" },
+];
+
+const { text, reading, extra, exercise, vocab } = listeningTrackKindSchema.enum;
+const bookKinds = listeningBookKindSchema.enum;
+/** Green for words, a colour that no textbook has for its recordings. */
+const vocabTone = listeningCoverSchema.shape.tone.enum.success;
 
 /** What a recording is, by the end of its file name: `l05-reading`. Other files are not listed. */
 const kindByFilePart: Record<string, ListeningTrackKind> = {
@@ -66,6 +88,17 @@ function coverGlyph(title: string) {
  return /(?![我的他她们一个跟])\p{Script=Han}/u.exec(title)?.[0];
 }
 
+/** The Chinese title of a lesson; some textbooks only have a Vietnamese one. */
+function lessonTitle(title: TextbookLesson["title"]) {
+ return splitTrailingTranslation(lessonDisplayTitle(title)).source;
+}
+
+/** What a track shows of its title, and the picture that goes with it. */
+function titleAndCover(title: string, bookCover: ListeningCover) {
+ const cover = { ...bookCover, glyph: coverGlyph(title) ?? bookCover.glyph };
+ return { title: title.replace(/"([^"]*)"/gu, "“$1”"), cover };
+}
+
 /** The page that shows the text of a recording, at its place where the text tab has one for it. */
 function sectionHref(lesson: TextbookLesson, section: TextbookSection, kind: ListeningTrackKind) {
  // The text tab leaves these questions out; the whole lesson starts with them.
@@ -74,12 +107,11 @@ function sectionHref(lesson: TextbookLesson, section: TextbookSection, kind: Lis
  return kind === extra ? `${href}#${section.id}` : href;
 }
 
-function lessonTracks(
+function recordingTracks(
  book: Pick<ListeningBook, "id" | "title" | "cover">,
  lesson: TextbookLesson,
  sectionTitle: ListeningTextbook["sectionTitle"],
 ): ListeningTrack[] {
- const lessonTitle = splitTrailingTranslation(lessonDisplayTitle(lesson.title)).source;
  const tracks = lesson.sections.flatMap((section) => {
   const { src = "", durationSec = 0 } = section.audio ?? {};
   const [, id = "", part = ""] = /^\/audio\/(.+\/l\d+-(.+))\.mp3$/u.exec(src) ?? [];
@@ -89,18 +121,16 @@ function lessonTracks(
   if (section.category === "practice" && kind !== exercise) return [];
 
   const ownTitle = kind === reading || kind === extra ? sectionTitle(section) : "";
-  const title = (ownTitle || lessonTitle).replace(/"([^"]*)"/gu, "“$1”");
   return [
    {
+    ...titleAndCover(ownTitle || lessonTitle(lesson.title), book.cover),
     id,
     src,
-    title,
     kind,
     bookId: book.id,
     bookTitle: book.title,
     lessonNumber: lesson.number,
     durationSec,
-    cover: { ...book.cover, glyph: coverGlyph(title) ?? book.cover.glyph },
     href: sectionHref(lesson, section, kind),
    },
   ];
@@ -110,16 +140,57 @@ function lessonTracks(
  );
 }
 
-/** Every recording of the bundled textbooks, in the order of their lessons. */
-export function getListeningBooks(): ListeningBook[] {
- return textbooks.flatMap(({ key, cover, sectionTitle }) =>
-  getTextbookCatalogForBookKeys([key]).map(({ label, lessons }) => {
-   const book = { id: key, title: label, cover };
-   const tracks = lessons.flatMap(({ number }) => {
-    const lesson = getTextbookLesson(key, number);
-    return lesson ? lessonTracks(book, lesson, sectionTitle) : [];
-   });
+/** The words of a lesson, read out one after the other. */
+function vocabTrack(
+ book: Pick<ListeningBook, "id" | "title" | "cover">,
+ { bookKey, number, title, vocab: words }: TextbookLesson,
+): ListeningTrack {
+ return {
+  ...titleAndCover(lessonTitle(title), book.cover),
+  id: `${bookKey}/l${String(number).padStart(2, "0")}-vocab`,
+  src: textbookLessonPath(bookKey, number),
+  kind: vocab,
+  bookId: book.id,
+  bookTitle: book.title,
+  lessonNumber: number,
+  durationSec: estimateReadingSec(words),
+  wordCount: words.length,
+  href: buildTextbookHref(bookKey, number, "vocab"),
+ };
+}
+
+/** The lessons of a textbook in their order, and the name of the book. */
+function getTextbook(key: TextbookLesson["bookKey"]) {
+ return getTextbookCatalogForBookKeys([key]).map(({ label, lessons }) => ({
+  label,
+  lessons: lessons.flatMap(({ number }) => getTextbookLessonOnServer(key, number) ?? []),
+ }));
+}
+
+/**
+ * Every recording of the textbooks and then the words of their lessons, book by book.
+ * `vocabTitle` names a book of words, because in most places nothing else says what it is.
+ */
+export function getListeningBooks(vocabTitle: (bookTitle: string) => string): ListeningBook[] {
+ const recordingBooks = textbooks.flatMap(({ key, cover, sectionTitle }) =>
+  getTextbook(key).map(({ label, lessons }) => {
+   const book = { id: key, kind: bookKinds.book, title: label, cover };
+   const tracks = lessons.flatMap((lesson) => recordingTracks(book, lesson, sectionTitle));
    return { ...book, tracks };
   }),
  );
+ const vocabBooks = vocabTextbooks.flatMap(({ key, series }) =>
+  getTextbook(key).map(({ label, lessons }): ListeningBook => {
+   const shortTitle = series ? `${series} ${label.replace("Quyển ", "")}` : label;
+   const book = {
+    id: `tu-vung-${key}`,
+    kind: bookKinds.vocab,
+    title: vocabTitle(shortTitle),
+    shortTitle,
+    cover: { glyph: libraryTextbookCharacters[key], tone: vocabTone },
+   };
+   return { ...book, tracks: lessons.map((lesson) => vocabTrack(book, lesson)) };
+  }),
+ );
+ return [...recordingBooks, ...vocabBooks];
 }

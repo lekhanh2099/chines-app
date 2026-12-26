@@ -6,8 +6,13 @@ import { textbookLessonSchema, type TextbookLesson } from "./textbook-catalog";
 
 const textbookLessonResponseSchema = z.object({ lesson: textbookLessonSchema });
 
+/** Where a lesson is served, the same for every deployment. */
+export function textbookLessonPath(bookKey: TextbookLesson["bookKey"], lessonNumber: number) {
+ return `/api/hanzihome/textbooks/${bookKey}/lessons/${lessonNumber}`;
+}
+
 export function textbookLessonUrl(bookKey: TextbookLesson["bookKey"], lessonNumber: number) {
- return versionedContentUrl(`/api/hanzihome/textbooks/${bookKey}/lessons/${lessonNumber}`);
+ return versionedContentUrl(textbookLessonPath(bookKey, lessonNumber));
 }
 
 /** One textbook lesson from the server. */

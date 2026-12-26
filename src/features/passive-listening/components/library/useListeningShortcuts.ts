@@ -8,12 +8,6 @@ import {
 import { listeningPlayer } from "../../runtime/listening-player";
 import { LISTENING_RATES, listeningPlayerStore } from "../../runtime/listening-player-store";
 
-const SEEK_STEP_SEC = 5;
-
-function seekBy(seconds: number) {
- listeningPlayer.seekTo(listeningPlayerStore.state.positionSec + seconds);
-}
-
 function stepRate(step: number) {
  const rate = LISTENING_RATES[LISTENING_RATES.indexOf(listeningPlayerStore.state.rate) + step];
  if (rate !== undefined) listeningPlayer.setRate(rate);
@@ -21,8 +15,8 @@ function stepRate(step: number) {
 
 const commands: Partial<Record<LessonAudioShortcutAction, () => void>> = {
  [LessonAudioShortcutAction.TogglePlay]: () => listeningPlayer.toggle(),
- [LessonAudioShortcutAction.SeekBack]: () => seekBy(-SEEK_STEP_SEC),
- [LessonAudioShortcutAction.SeekForward]: () => seekBy(SEEK_STEP_SEC),
+ [LessonAudioShortcutAction.SeekBack]: () => listeningPlayer.skip(-1),
+ [LessonAudioShortcutAction.SeekForward]: () => listeningPlayer.skip(1),
  [LessonAudioShortcutAction.PreviousTrack]: () => listeningPlayer.previous(),
  [LessonAudioShortcutAction.NextTrack]: () => listeningPlayer.next(),
  [LessonAudioShortcutAction.RateDown]: () => stepRate(-1),

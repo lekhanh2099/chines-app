@@ -39,7 +39,9 @@ def duration(path):
 def finish(raw_wav, dst, lead_trim=0.0):
     """Trim silence at both ends, even out loudness, then encode a small mono mp3.
     lead_trim drops that many seconds from the start first: Qwen3-TTS opens every clip with a ~30 ms
-    thump, which would otherwise count as sound, survive the silence trim and play as a pop."""
+    thump, which would otherwise count as sound, survive the silence trim and play as a pop.
+    src/features/passive-listening/runtime/vocab-recording.ts joins the clips byte by byte: another encoding
+    here needs new numbers there and all clips made again."""
     tmp = dst.with_suffix(".tmp.mp3")
     lead = f"atrim=start={lead_trim},asetpts=PTS-STARTPTS," if lead_trim else ""
     ffmpeg("-i", str(raw_wav), "-af", lead +

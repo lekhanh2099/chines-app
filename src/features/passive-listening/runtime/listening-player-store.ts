@@ -6,6 +6,7 @@ import {
  type ListeningQueue,
  type ListeningRepeat,
 } from "../model/listening-queue";
+import type { SpokenWord } from "./vocab-recording";
 
 export const LISTENING_RATES: readonly number[] = [0.75, 1, 1.25, 1.5];
 export const SLEEP_MINUTES: readonly number[] = [15, 30, 45, 60];
@@ -16,10 +17,12 @@ export const listeningSleepSchema = z.enum(["off", "minutes", "trackEnd"]);
 export type ListeningPlayerState = {
  /** Missing while nothing was chosen: then no player is on screen. */
  queue?: ListeningQueue;
- /** `loading` is a started recording that has no sound yet. */
+ /** `loading` is a started track that has no sound yet. */
  status: z.infer<typeof listeningStatusSchema>;
  positionSec: number;
  durationSec: number;
+ /** The word at this position, in a track of words that was started. */
+ word?: SpokenWord;
  /** Not one recording of the queue could be loaded. */
  hasError: boolean;
  rate: number;

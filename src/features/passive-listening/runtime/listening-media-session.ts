@@ -1,4 +1,5 @@
 import type { ListeningCover, ListeningTrack } from "../model/listening-track.schemas";
+import type { SpokenWord } from "./vocab-recording";
 
 const COVER_SIZE = 512;
 const APP_ICON = "/icon/512.png";
@@ -52,10 +53,18 @@ async function drawCover({ glyph, tone }: ListeningCover) {
  return canvas.toDataURL("image/png");
 }
 
+/** What the lock screen names: the word that is being read, or the track. */
+function namesOf(track: ListeningTrack, word?: SpokenWord) {
+ return word
+  ? { title: `${word.hanzi} ${word.pinyin}`, artist: word.meaning }
+  : { title: track.title, artist: track.bookTitle };
+}
+
 /** Shows the track on the lock screen and gives the media keys to the player. */
 export function showListeningMediaSession(
  {
   track,
+  word,
   listTitle,
   isPlaying,
   positionSec,
@@ -63,6 +72,7 @@ export function showListeningMediaSession(
   rate,
  }: {
   track: ListeningTrack;
+  word?: SpokenWord;
   listTitle: string;
   isPlaying: boolean;
   positionSec: number;
@@ -73,20 +83,21 @@ export function showListeningMediaSession(
 ) {
  if (!("mediaSession" in navigator)) return;
  const { mediaSession } = navigator;
+ const names = namesOf(track, word);
  if (!shownTrackId) setHandlers(handlers);
  if (shownTrackId !== track.id) {
   shownTrackId = track.id;
-  const metadata = new MediaMetadata({
-   title: track.title,
-   artist: track.bookTitle,
-   album: listTitle,
-  });
+  const metadata = new MediaMetadata({ ...names, album: listTitle });
   mediaSession.metadata = metadata;
   void drawCover(track.cover)
    .catch(() => APP_ICON)
    .then((src) => {
     metadata.artwork = [{ src, sizes: `${COVER_SIZE}x${COVER_SIZE}`, type: "image/png" }];
    });
+ } else if (mediaSession.metadata) {
+  // In the same object, so that the picture stays from word to word.
+  mediaSession.metadata.title = names.title;
+  mediaSession.metadata.artist = names.artist;
  }
  mediaSession.playbackState = isPlaying ? "playing" : "paused";
  mediaSession.setPositionState({
