@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
-import { Input } from "@/components/ui/forms/input";
+import { AnswerInput } from "@/components/ui/forms/answer-input";
 import {
  SegmentedControl,
  type SegmentedControlItem,
@@ -257,9 +257,8 @@ export function VideoDictationPanel({
       if (canSubmit) onCheck();
      }}
     >
-     <Input
+     <AnswerInput
       ref={inputRef}
-      type="text"
       lang="zh-CN"
       autoComplete="off"
       autoCapitalize="off"

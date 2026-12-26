@@ -7,7 +7,7 @@ import { useUnsavedDraftGuard } from "@/components/layout/navigation/UnsavedDraf
 import { Badge } from "@/components/ui/display/badge";
 import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
-import { Input } from "@/components/ui/forms/input";
+import { AnswerInput } from "@/components/ui/forms/answer-input";
 import { Separator } from "@/components/ui/layout/separator";
 import { Textarea } from "@/components/ui/forms/textarea";
 import { Typography } from "@/components/ui/display/typography";
@@ -188,7 +188,7 @@ export function ReaderExercisePanel({
                rows={3}
               />
              ) : (
-              <Input
+              <AnswerInput
                value={draft}
                onChange={(event) => setDraft(item.id, event.target.value)}
                placeholder={
