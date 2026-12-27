@@ -73,6 +73,19 @@
   "viewAria": "Kiểu hiển thị chữ",
   "viewing": "Đang xem",
   "radicalMissing": "Không tìm thấy bộ thủ này.",
-  "editRadical": "Sửa bộ thủ"
+  "editRadical": "Sửa bộ thủ",
+  "groupsAria": "Nhảy tới nhóm chữ",
+  "relatedWords": "Từ có chữ {hanzi} trong kho",
+  "listen": "Nghe"
+ },
+ "sheet": {
+  "position": "Bộ {position} / {total}",
+  "openPrevious": "Bộ trước: {name}",
+  "openNext": "Bộ sau: {name}",
+  "backTo": "Về {name}",
+  "characterPosition": "Chữ {position} / {total}",
+  "previousCharacter": "Chữ trước: {hanzi}",
+  "nextCharacter": "Chữ sau: {hanzi}",
+  "word": "Từ {hanzi}"
  }
 }

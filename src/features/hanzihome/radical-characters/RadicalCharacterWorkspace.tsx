@@ -10,19 +10,13 @@ import {
  AppHeaderBreadcrumbPage,
  AppHeaderBreadcrumbSeparator,
 } from "@/components/layout/header/app-header-breadcrumb";
-import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
 import { RadicalDetailPanel } from "@/features/hanzihome/components/RadicalDetailPanel";
-import {
- HanziAwareText,
- HanziText,
- PinyinText,
- StudyInstructionText,
-} from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { useHanziHomeCatalogQuery } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
-import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 
+import { RadicalCharacterDetail } from "./RadicalCharacterDetail";
 import { RadicalCharacterNotes } from "./RadicalCharacterNotes";
 import type { RadicalCharacterSet } from "./radical-characters.schemas";
 
@@ -66,64 +60,29 @@ export function RadicalCharacterWorkspace({
  useEffect(() => () => headerToolbarStore.actions.clearOwnedContent(headerOwnerId), []);
 
  return (
-  <div className="hanzihome-static-page grid w-full min-w-0 content-start gap-4">
-   {character ? (
-    <Card variant="section" padding="md" className="grid gap-3">
-     <div className="flex min-w-0 items-center gap-4">
-      <HanziText as="h1" size="hero" weight="black" leading="none">
-       <ContextualHanzi
-        text={character.hanzi}
-        pinyin={character.pinyin}
-        pinyinVisible={Boolean(character.pinyin)}
-       />
-      </HanziText>
-      <div className="grid min-w-0 flex-1 gap-1">
-       <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
-        <PinyinText variant="sectionTitle" tone="accent" weight="bold">
-         {character.pinyin}
-        </PinyinText>
-        <StudyInstructionText as="span" variant="label" tone="muted" transform="uppercase">
-         {character.hanViet}
-        </StudyInstructionText>
-        {character.otherForms.map((form) => (
-         <HanziText key={form} as="span" size="card" tone="muted" leading="none">
-          {form}
-         </HanziText>
-        ))}
-       </div>
-       <HanziAwareText
-        text={t("components", {
-         components: character.components,
-         radical: set.radical,
-         name: set.hanViet,
-        })}
-        variant="bodySmall"
-        tone="muted"
-       />
-      </div>
-     </div>
-     <HanziAwareText text={character.explanation} variant="body" tone="default" />
-    </Card>
-   ) : null}
-
-   <Card variant="section" padding="md" className="grid gap-3">
-    <Typography as="h2" variant="sectionTitle">
-     {t("radicalTitle", { radical: set.radical, name: set.hanViet })}
-    </Typography>
-    {radical ? (
-     <RadicalDetailPanel radical={radical} editMode={false} onEdit={() => undefined} />
-    ) : (
-     <StudyInstructionText tone="muted">
-      {set.radicalId === ""
-       ? t("notInCatalog")
-       : catalog.isPending
-         ? t("radicalLoading")
-         : t("radicalUnavailable")}
-     </StudyInstructionText>
-    )}
-   </Card>
-
-   <RadicalCharacterNotes set={set} focusCharacter={hanzi} />
+  <div className="hanzihome-static-page">
+   <div className="mx-auto grid w-full max-w-3xl min-w-0 content-start gap-6 pb-6">
+    {character ? (
+     <RadicalCharacterDetail set={set} character={character} headingLevel="h1" />
+    ) : null}
+    <section className="grid min-w-0 gap-3">
+     <Typography as="h2" variant="sectionTitle">
+      {t("radicalTitle", { radical: set.radical, name: set.hanViet })}
+     </Typography>
+     {radical ? (
+      <RadicalDetailPanel radical={radical} editMode={false} onEdit={() => undefined} />
+     ) : (
+      <StudyInstructionText tone="muted">
+       {set.radicalId === ""
+        ? t("notInCatalog")
+        : catalog.isPending
+          ? t("radicalLoading")
+          : t("radicalUnavailable")}
+      </StudyInstructionText>
+     )}
+    </section>
+    <RadicalCharacterNotes set={set} focusCharacter={hanzi} />
+   </div>
   </div>
  );
 }

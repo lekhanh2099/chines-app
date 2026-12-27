@@ -12,14 +12,24 @@ declare global {
 /**
  * Lets the back button or the back gesture of an Android phone close what lies over the page,
  * where it would otherwise leave the page below. Browsers without `CloseWatcher` still do that.
+ * A request may also only go one step back inside what is open: the next one is heard as well.
  */
 export function useCloseRequest(isOpen: boolean, onClose: () => void) {
  const close = useEffectEvent(onClose);
 
  useEffect(() => {
-  if (!isOpen || !window.CloseWatcher) return;
-  const watcher = new window.CloseWatcher();
-  watcher.addEventListener("close", () => close());
+  const Watcher = window.CloseWatcher;
+  if (!isOpen || !Watcher) return;
+  const watch = () => {
+   const next = new Watcher();
+   next.addEventListener("close", () => {
+    // A watcher is spent after one request.
+    watcher = watch();
+    close();
+   });
+   return next;
+  };
+  let watcher = watch();
   return () => watcher.destroy();
  }, [isOpen]);
 }

@@ -183,18 +183,7 @@ function WordCharacters({ characters }: { characters: readonly VocabularyWordCha
          <Typography as="p" variant="bodySmall" tone="muted">
           {t("relatedWords", { hanzi: character.hanzi })}
          </Typography>
-         <div className="flex min-w-0 flex-wrap gap-1.5">
-          {character.relatedWords.map((related) => (
-           <Chip key={related.hanzi} asChild size="md" className="max-w-full">
-            <VocabularyWordLink hanzi={related.hanzi}>
-             <HanziText as="span" size="small" weight="bold" className="shrink-0">
-              {related.hanzi}
-             </HanziText>
-             <span className="truncate">{related.meaning}</span>
-            </VocabularyWordLink>
-           </Chip>
-          ))}
-         </div>
+         <RelatedWords words={character.relatedWords} />
         </div>
        ) : null}
       </Card>
@@ -202,6 +191,24 @@ function WordCharacters({ characters }: { characters: readonly VocabularyWordCha
     ))}
    </ul>
   </section>
+ );
+}
+
+/** Other words of the store that use the same character. */
+export function RelatedWords({ words }: { words: VocabularyWordCharacter["relatedWords"] }) {
+ return (
+  <div className="flex min-w-0 flex-wrap gap-1.5">
+   {words.map((related) => (
+    <Chip key={related.hanzi} asChild size="md" className="max-w-full">
+     <VocabularyWordLink hanzi={related.hanzi}>
+      <HanziText as="span" size="small" weight="bold" className="shrink-0">
+       {related.hanzi}
+      </HanziText>
+      <span className="truncate">{related.meaning}</span>
+     </VocabularyWordLink>
+    </Chip>
+   ))}
+  </div>
  );
 }
 

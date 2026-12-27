@@ -7,11 +7,9 @@ import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { RadicalWorkspace } from "@/features/hanzihome/components/RadicalWorkspace";
 import { HanziHomeWorkspaceMessage } from "@/features/hanzihome/components/layout/HanziHomeWorkspaceMessage";
 import { useHanziHomeCatalogQuery } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
-import { useHanziHomeSearchNavigationIntent } from "@/features/hanzihome/search/searchNavigationStore";
 
 export function RadicalsPageView() {
  const tWorkspace = useTranslations("Shell.workspace");
- const searchNavigationIntent = useHanziHomeSearchNavigationIntent();
  const catalogQuery = useHanziHomeCatalogQuery({
   includeLessons: false,
   includeRadicals: true,
@@ -41,10 +39,7 @@ export function RadicalsPageView() {
     {tWorkspace("radicalsTitle")}
    </Typography>
    <div className="hanzihome-workspace-shell flex w-full max-w-full flex-col gap-2.5">
-    <RadicalWorkspace
-     key={searchNavigationIntent?.id ?? "radicals"}
-     radicals={catalogQuery.data.radicals ?? []}
-    />
+    <RadicalWorkspace radicals={catalogQuery.data.radicals ?? []} />
    </div>
   </div>
  );
