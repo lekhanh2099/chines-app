@@ -92,6 +92,11 @@ export function NoteEditorPanel({
  const handleTogglePdfView = () => setIsPdfView((current) => !current);
  const pdfViewLabel = isPdfView ? t("pdf.close") : t("pdf.open");
 
+ // Every open tab keeps its data in sync, but its editor or PDF is built the
+ // first time the tab is shown, so opening one note does not open them all.
+ const [wasShown, setWasShown] = useState(isVisible);
+ if (isVisible && !wasShown) setWasShown(true);
+
  const { closeTab } = noteTabsStore.actions;
  const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
 
@@ -156,6 +161,8 @@ export function NoteEditorPanel({
  const handleRetrySave = () => {
   void retrySave().catch(() => toast.error(t("save.error")));
  };
+
+ if (!wasShown) return null;
 
  return (
   <div

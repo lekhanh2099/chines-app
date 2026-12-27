@@ -1,7 +1,7 @@
 "use client";
 
 import { useSelector } from "@tanstack/react-store";
-import { Brush, Eraser, Highlighter, Pen, Redo2, Undo2 } from "lucide-react";
+import { Eraser, Highlighter, Pen, Redo2, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
@@ -184,7 +184,6 @@ export function PdfInkQuickActions({ ink }: { ink: PdfPageInk }) {
    content: <Undo2 />,
   },
   tool("pen", t("pen"), <Pen />),
-  tool("brush", t("brush"), <Brush />),
   {
    key: "color",
    label: t("color"),
@@ -219,11 +218,11 @@ export function PdfInkQuickActions({ ink }: { ink: PdfPageInk }) {
   onSelect: act(() => {
    ink.setColor(preset);
    // A colour is for writing: leave the eraser or highlighter for the pen.
-   if (ink.drawingTool !== "pen" && ink.drawingTool !== "brush") ink.setDrawingTool("pen");
+   if (ink.drawingTool !== "pen") ink.setDrawingTool("pen");
   }),
   content: swatch(preset),
  }));
- const colorCenter = arcAngles(actions.length, center)[3] ?? center;
+ const colorCenter = arcAngles(actions.length, center)[2] ?? center;
 
  return (
   <div

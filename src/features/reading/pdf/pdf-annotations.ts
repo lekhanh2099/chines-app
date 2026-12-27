@@ -1,7 +1,9 @@
 import { z } from "zod";
 
-const pdfDrawingToolSchema = z.enum(["pen", "highlighter", "brush"]);
+const pdfDrawingToolSchema = z.enum(["pen", "highlighter"]);
 export type PdfDrawingTool = z.output<typeof pdfDrawingToolSchema>;
+/** "brush" is a retired tool: ink saved with it still loads, and is drawn and erased as pen ink. */
+const pdfStrokeToolSchema = z.enum([...pdfDrawingToolSchema.options, "brush"]);
 
 const pdfPointSchema = z.strictObject({
  x: z.number().min(0).max(1),
@@ -12,11 +14,11 @@ const pdfColorSchema = z.string().regex(/^#[0-9a-f]{6}$/iu);
 const pdfStrokeSchema = z
  .strictObject({
   id: z.string().min(1),
-  tool: pdfDrawingToolSchema,
+  tool: pdfStrokeToolSchema,
   color: pdfColorSchema,
   width: z.number().min(1).max(64),
   points: z.array(pdfPointSchema).min(1),
-  /** Kaishu brush: width multiplier at each point, fixed when the stroke is finished. */
+  /** Only on retired brush ink; kept so saving a page returns that ink unchanged. */
   widths: z.array(z.number().min(0).max(8)).optional(),
  })
  .refine((stroke) => !stroke.widths || stroke.widths.length === stroke.points.length, {
@@ -106,17 +108,6 @@ export function appendPdfStrokePoints(
  return next.length === stroke.points.length ? stroke : { ...stroke, points: next };
 }
 
-export function updateStrokeAtId(
- strokes: readonly PdfStroke[],
- id: PdfStroke["id"],
- points: readonly PdfPoint[],
- minDistance = DEFAULT_MIN_POINT_DISTANCE,
-) {
- return strokes.map((stroke) =>
-  stroke.id === id ? appendPdfStrokePoints(stroke, points, minDistance) : stroke,
- );
-}
-
 const pathNumber = (value: number) => Math.round(value * 1000 * 100) / 100;
 
 /**
@@ -161,9 +152,7 @@ function strokeTouchesPoint(
  eraserRadius: number,
  aspect: number,
 ): boolean {
- // Half the drawn width, at its widest for a brush stroke.
- const widest = Math.max(1, ...(stroke.widths ?? [1]));
- const threshold = eraserRadius + Math.max(0.0025, (stroke.width * widest) / 1000 / 2);
+ const threshold = eraserRadius + Math.max(0.0025, stroke.width / 1000 / 2);
  const [first] = stroke.points;
  if (!first) return false;
  if (stroke.points.length === 1)

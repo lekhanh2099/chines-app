@@ -65,6 +65,19 @@ export function NotePdfPageCanvas({
   return () => observer.disconnect();
  }, []);
 
+ // A page scrolled away gives its bitmap and decoded images back at once:
+ // iPad Safari otherwise holds a removed canvas until its next collection and
+ // stops drawing new ones when the total gets too large.
+ useEffect(() => {
+  const canvas = canvasRef.current;
+  if (!page || !canvas) return;
+  return () => {
+   canvas.width = 0;
+   canvas.height = 0;
+   page.cleanup();
+  };
+ }, [page]);
+
  useEffect(() => {
   const canvas = canvasRef.current;
   if (!page || !canvas || cssWidth === 0) return;

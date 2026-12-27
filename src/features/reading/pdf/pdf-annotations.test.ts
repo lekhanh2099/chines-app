@@ -5,8 +5,8 @@ import {
  equalPdfAnnotationPayloads,
  createPdfStroke,
  erasePdfStrokesAtPoint,
+ pdfAnnotationPayloadSchema,
  pdfStrokePath,
- updateStrokeAtId,
 } from "@/features/reading/pdf/pdf-annotations";
 
 describe("HanziHome PDF annotation geometry", () => {
@@ -68,16 +68,6 @@ describe("HanziHome PDF annotation geometry", () => {
   expect(erasePdfStrokesAtPoint([near, far], point)).toEqual([far]);
  });
 
- it("extends only the identified stroke without replacing other strokes or source points", () => {
-  const first = createPdfStroke("pen", "#ff0000", 4, point);
-  const second = createPdfStroke("pen", "#000000", 4, { x: 0.8, y: 0.8 });
-  const updated = updateStrokeAtId([first, second], first.id, [{ x: 0.4, y: 0.5 }]);
-  expect(updated[0]?.points).toEqual([point, { x: 0.4, y: 0.5 }]);
-  expect(updated[1]).toBe(second);
-  expect(first.points).toEqual([point]);
-  expect(updateStrokeAtId([first, second], "missing", [point])).toEqual([first, second]);
- });
-
  it("erases within a circle that is round on screen, along whole segments", () => {
   // A page 1.4 times taller than wide: 0.01 of its height is 0.014 of its width.
   const aspect = 1.4;
@@ -104,17 +94,22 @@ describe("HanziHome PDF annotation geometry", () => {
   expect(erasePdfStrokesAtPoint([upright], { x: 0.509, y: 0.5 }, 0.01, aspect)).toEqual([]);
  });
 
- it("reaches the widest part of a brush stroke", () => {
-  const brush = {
-   ...createPdfStroke("brush", "#000000", 10, { x: 0.2, y: 0.5 }),
+ it("keeps ink saved with the retired brush, drawn and erased as pen ink", () => {
+  const saved = {
+   ...createPdfStroke("pen", "#000000", 10, { x: 0.2, y: 0.5 }),
+   tool: "brush",
    points: [
     { x: 0.2, y: 0.5 },
     { x: 0.8, y: 0.5 },
    ],
    widths: [1, 2],
   };
-  // Half the widest width (10 × 2 / 1000 / 2 = 0.01) plus a 0.001 eraser.
-  expect(erasePdfStrokesAtPoint([brush], { x: 0.5, y: 0.5105 }, 0.001)).toEqual([]);
-  expect(erasePdfStrokesAtPoint([brush], { x: 0.5, y: 0.512 }, 0.001)).toEqual([brush]);
+  const payload = pdfAnnotationPayloadSchema.parse({ strokes: [saved] });
+  expect(payload.strokes).toEqual([saved]);
+  expect(payload.strokes.map(pdfStrokePath)).toEqual(["M 200 500 L 800 500"]);
+  expect(erasePdfStrokesAtPoint(payload.strokes, { x: 0.5, y: 0.5055 }, 0.001)).toEqual([]);
+  expect(erasePdfStrokesAtPoint(payload.strokes, { x: 0.5, y: 0.507 }, 0.001)).toEqual(
+   payload.strokes,
+  );
  });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { Brush, Eraser, Hand, Highlighter, Pen, Redo2, Trash2, Undo2 } from "lucide-react";
+import { Eraser, Hand, Highlighter, Pen, Redo2, Trash2, Undo2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -62,16 +62,6 @@ export function PdfInkToolbar({
       onClick={() => setDrawingTool("highlighter")}
      >
       <Highlighter />
-     </Button>
-     <Button
-      type="button"
-      size="icon-toolbar"
-      variant={drawingTool === "brush" ? "active" : "ghost"}
-      aria-label={t("brush")}
-      disabled={!canEdit}
-      onClick={() => setDrawingTool("brush")}
-     >
-      <Brush />
      </Button>
      <Button
       type="button"
@@ -166,7 +156,7 @@ export function PdfInkToolbar({
        onChange={(event) => setWidth(Number(event.target.value))}
       />
      </label>
-     {drawingTool === "pen" || drawingTool === "brush" ? (
+     {drawingTool === "pen" ? (
       <label className="flex items-center gap-2 text-xs font-bold">
        <span>{t("scribbleErase")}</span>
        <Switch checked={ink.scribbleErase} onCheckedChange={ink.setScribbleErase} />

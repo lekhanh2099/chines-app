@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/actions/button";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { cn } from "@/lib/utils";
-import { pdfPageWidthRem } from "@/features/reading/pdf/pdf-viewer-utils";
+import { pdfPageInlineSize } from "@/features/reading/pdf/pdf-viewer-utils";
 import { usePdfInkTools } from "@/features/reading/pdf/usePdfPageInk";
 import { usePdfPageViewport } from "@/features/reading/pdf/usePdfPageViewport";
 import type { NotePdfAttachment } from "@/services/notes/note-pdf.service";
@@ -39,6 +39,22 @@ function readLastPage(attachmentId: string, pageCount: number) {
  } catch {
   return 1;
  }
+}
+
+/** The last page starting at or above `y` on screen; pages are in order, so few are measured. */
+function lastPageAbove(slots: NodeListOf<HTMLElement>, y: number) {
+ let page = 1;
+ let low = 0;
+ let high = slots.length - 1;
+ while (low <= high) {
+  const middle = (low + high) >> 1;
+  const slot = slots[middle];
+  if (slot && slot.getBoundingClientRect().top <= y) {
+   page = middle + 1;
+   low = middle + 1;
+  } else high = middle - 1;
+ }
+ return page;
 }
 
 /**
@@ -161,12 +177,8 @@ export function NotePdfViewer({
    frame = window.requestAnimationFrame(() => {
     frame = 0;
     const probe = scrollArea.getBoundingClientRect().top + scrollArea.clientHeight / 3;
-    let page = 1;
-    for (const slot of scrollArea.querySelectorAll<HTMLElement>("[data-pdf-page]")) {
-     if (slot.getBoundingClientRect().top <= probe) page = Number(slot.dataset.pdfPage);
-     else break;
-    }
-    setCurrentPage(page);
+    const slots = scrollArea.querySelectorAll<HTMLElement>("[data-pdf-page]");
+    setCurrentPage(lastPageAbove(slots, probe));
    });
   };
   scrollArea.addEventListener("scroll", track, { passive: true });
@@ -253,7 +265,7 @@ export function NotePdfViewer({
          toolbarSlot={toolbarSlot}
          tools={tools}
          viewport={viewport}
-         zoomWidth={`${pdfPageWidthRem(zoom)}rem`}
+         zoomWidth={pdfPageInlineSize(zoom)}
          sidebarOpen={sidebarOpen}
          onToggleSidebar={() => setSidebarOpen((open) => !open)}
          onGoToPage={goToPage}

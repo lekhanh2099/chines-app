@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/display/badge";
 import { NotePdfPageCanvas } from "./NotePdfPageCanvas";
 import type { PdfDocument } from "./pdfjs-loader";
 
-/** One thumbnail; its page is drawn only once it scrolls near the sidebar viewport. */
+/** One thumbnail; its page is drawn only while it is near the sidebar viewport. */
 function Thumbnail({
  document,
  pageNumber,
@@ -31,12 +31,10 @@ function Thumbnail({
  useEffect(() => {
   const box = boxRef.current;
   if (!box) return;
-  const observer = new IntersectionObserver(
-   ([entry]) => {
-    if (entry?.isIntersecting) setNear(true);
-   },
-   { root, rootMargin: "200% 0px" },
-  );
+  const observer = new IntersectionObserver(([entry]) => setNear(Boolean(entry?.isIntersecting)), {
+   root,
+   rootMargin: "200% 0px",
+  });
   observer.observe(box);
   return () => observer.disconnect();
  }, [root]);

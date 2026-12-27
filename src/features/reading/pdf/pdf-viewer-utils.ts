@@ -21,7 +21,8 @@ export function importedPdfAssetId(asset: ReaderPdfAsset) {
 }
 
 const PDF_BASE_PAGE_WIDTH_REM = 45;
-export const PDF_MIN_ZOOM = 60;
+/** Small enough to hold a page fitted to a phone's width. */
+export const PDF_MIN_ZOOM = 40;
 export const PDF_MAX_ZOOM = 300;
 const PDF_ZOOM_STEP = 25;
 
@@ -42,6 +43,14 @@ export function nextPdfZoom(zoom: number): number {
 
 export function pdfPageWidthRem(zoom: number): number {
  return PDF_BASE_PAGE_WIDTH_REM * (clampPdfZoom(zoom) / 100);
+}
+
+/** Set on the scroll area while a zoom gesture runs, to resize the pages without rendering. */
+export const PDF_LIVE_WIDTH = "--pdf-live-width";
+
+/** The page's width at `zoom`, following a zoom gesture in progress. */
+export function pdfPageInlineSize(zoom: number): string {
+ return `var(${PDF_LIVE_WIDTH}, ${pdfPageWidthRem(zoom)}rem)`;
 }
 
 export function normalizedPdfPoint(clientX: number, clientY: number, rect: DOMRect): PdfPoint {

@@ -13,7 +13,6 @@ import {
  FileX,
  Hand,
  Highlighter,
- Brush,
  Loader2,
  Minimize,
  PanelLeft,
@@ -49,12 +48,7 @@ import {
  DropdownMenuSeparator,
  DropdownMenuTrigger,
 } from "@/components/ui/overlays/dropdown-menu";
-import {
- nextPdfZoom,
- PDF_MAX_ZOOM,
- PDF_MIN_ZOOM,
- previousPdfZoom,
-} from "@/features/reading/pdf/pdf-viewer-utils";
+import { PDF_MAX_ZOOM, PDF_MIN_ZOOM } from "@/features/reading/pdf/pdf-viewer-utils";
 import type { usePdfAnnotations } from "@/features/reading/pdf/usePdfAnnotations";
 import { PEN_COLORS, type usePdfPageInk } from "@/features/reading/pdf/usePdfPageInk";
 import type { usePdfPageViewport } from "@/features/reading/pdf/usePdfPageViewport";
@@ -93,7 +87,13 @@ export function NotePdfToolbar({
  annotations: PdfAnnotations;
  viewport: Pick<
   PdfViewport,
-  "zoom" | "setZoom" | "fitToContainer" | "setFitToContainer" | "isFullscreen" | "toggleFullscreen"
+  | "zoom"
+  | "zoomIn"
+  | "zoomOut"
+  | "fitToContainer"
+  | "setFitToContainer"
+  | "isFullscreen"
+  | "toggleFullscreen"
  >;
  onReplace: () => void;
  onRemove: () => void;
@@ -108,16 +108,9 @@ export function NotePdfToolbar({
  const [optionsOpen, setOptionsOpen] = useState(false);
  const penRef = useRef<HTMLButtonElement>(null);
  const highlighterRef = useRef<HTMLButtonElement>(null);
- const brushRef = useRef<HTMLButtonElement>(null);
  const eraserRef = useRef<HTMLButtonElement>(null);
  const optionsAnchor: RefObject<HTMLButtonElement | null> =
-  drawingTool === "eraser"
-   ? eraserRef
-   : drawingTool === "highlighter"
-     ? highlighterRef
-     : drawingTool === "brush"
-       ? brushRef
-       : penRef;
+  drawingTool === "eraser" ? eraserRef : drawingTool === "highlighter" ? highlighterRef : penRef;
 
  const chooseTool = (tool: PdfPageInk["drawingTool"]) => {
   if (tool !== null && drawingTool === tool) {
@@ -245,18 +238,6 @@ export function NotePdfToolbar({
       <Highlighter />
      </Button>
      <Button
-      ref={brushRef}
-      type="button"
-      size="icon-toolbar"
-      variant="navigationRail"
-      aria-label={reader("brush")}
-      aria-pressed={drawingTool === "brush"}
-      disabled={!canEdit}
-      onClick={() => chooseTool("brush")}
-     >
-      <Brush />
-     </Button>
-     <Button
       ref={eraserRef}
       type="button"
       size="icon-toolbar"
@@ -269,7 +250,7 @@ export function NotePdfToolbar({
       <Eraser />
      </Button>
 
-     {drawingTool === "pen" || drawingTool === "brush" ? (
+     {drawingTool === "pen" ? (
       <>
        <NotePdfColorSwatches ink={ink} className="hidden @[52rem]:flex" />
        <Button
@@ -377,7 +358,13 @@ function NotePdfMoreMenu({
  compact: boolean;
  viewport: Pick<
   PdfViewport,
-  "zoom" | "setZoom" | "fitToContainer" | "setFitToContainer" | "isFullscreen" | "toggleFullscreen"
+  | "zoom"
+  | "zoomIn"
+  | "zoomOut"
+  | "fitToContainer"
+  | "setFitToContainer"
+  | "isFullscreen"
+  | "toggleFullscreen"
  >;
  onReplace: () => void;
  onRemove: () => void;
@@ -399,8 +386,7 @@ function NotePdfMoreMenu({
        disabled={!viewport.fitToContainer && viewport.zoom >= PDF_MAX_ZOOM}
        onSelect={(event) => {
         event.preventDefault();
-        viewport.setFitToContainer(false);
-        viewport.setZoom(nextPdfZoom(viewport.zoom));
+        viewport.zoomIn();
        }}
       >
        <ZoomIn />
@@ -410,8 +396,7 @@ function NotePdfMoreMenu({
        disabled={!viewport.fitToContainer && viewport.zoom <= PDF_MIN_ZOOM}
        onSelect={(event) => {
         event.preventDefault();
-        viewport.setFitToContainer(false);
-        viewport.setZoom(previousPdfZoom(viewport.zoom));
+        viewport.zoomOut();
        }}
       >
        <ZoomOut />
@@ -479,7 +464,10 @@ function NotePdfMoreMenu({
 function NotePdfZoomControl({
  viewport,
 }: {
- viewport: Pick<PdfViewport, "zoom" | "setZoom" | "fitToContainer" | "setFitToContainer">;
+ viewport: Pick<
+  PdfViewport,
+  "zoom" | "zoomIn" | "zoomOut" | "fitToContainer" | "setFitToContainer"
+ >;
 }) {
  const t = useTranslations("Notes.editor.pdf");
  const reader = useTranslations("Reader.pdf");
@@ -502,10 +490,7 @@ function NotePdfZoomControl({
        size="icon-toolbar"
        aria-label={reader("zoomOut")}
        disabled={!viewport.fitToContainer && viewport.zoom <= PDF_MIN_ZOOM}
-       onClick={() => {
-        viewport.setFitToContainer(false);
-        viewport.setZoom(previousPdfZoom(viewport.zoom));
-       }}
+       onClick={viewport.zoomOut}
       >
        <ZoomOut />
       </Button>
@@ -524,10 +509,7 @@ function NotePdfZoomControl({
        size="icon-toolbar"
        aria-label={reader("zoomIn")}
        disabled={!viewport.fitToContainer && viewport.zoom >= PDF_MAX_ZOOM}
-       onClick={() => {
-        viewport.setFitToContainer(false);
-        viewport.setZoom(nextPdfZoom(viewport.zoom));
-       }}
+       onClick={viewport.zoomIn}
       >
        <ZoomIn />
       </Button>
@@ -635,7 +617,7 @@ function NotePdfToolOptions({ ink }: { ink: PdfPageInk }) {
      onChange={(event) => setWidth(Number(event.target.value))}
     />
    </label>
-   {drawingTool === "pen" || drawingTool === "brush" ? (
+   {drawingTool === "pen" ? (
     <NotePdfInkSwitch
      label={reader("scribbleErase")}
      hint={reader("scribbleEraseHint")}
