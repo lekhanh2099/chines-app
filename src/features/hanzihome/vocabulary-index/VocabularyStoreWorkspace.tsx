@@ -15,6 +15,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
+import { VocabularyWordSheetProvider } from "./VocabularyWordSheet";
 import { VocabularyEntryCard } from "./VocabularyEntryCard";
 import type { VocabularyEntry } from "./vocabulary-index";
 import { wordPinyinKey } from "./word-key";
@@ -144,18 +145,23 @@ export function VocabularyStoreWorkspace({
       className="min-h-0 overflow-x-hidden overflow-y-auto scrollbar-soft"
      >
       {items.length > 0 ? (
-       <ul
-        className={cn(
-         "grid min-w-0 gap-2",
-         view === "grid" ? "sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "grid-cols-1",
-        )}
-       >
-        {items.map((entry) => (
-         <li key={`${entry.hanzi}:${wordPinyinKey(entry.hanzi, entry.pinyin)}`} className="min-w-0">
-          <VocabularyEntryCard entry={entry} />
-         </li>
-        ))}
-       </ul>
+       <VocabularyWordSheetProvider words={items.map((entry) => entry.hanzi)}>
+        <ul
+         className={cn(
+          "grid min-w-0 gap-2",
+          view === "grid" ? "sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "grid-cols-1",
+         )}
+        >
+         {items.map((entry) => (
+          <li
+           key={`${entry.hanzi}:${wordPinyinKey(entry.hanzi, entry.pinyin)}`}
+           className="min-w-0"
+          >
+           <VocabularyEntryCard entry={entry} />
+          </li>
+         ))}
+        </ul>
+       </VocabularyWordSheetProvider>
       ) : (
        <Card variant="subtle" padding="lg" className="grid gap-1">
         <Typography as="p" variant="label" align="center">

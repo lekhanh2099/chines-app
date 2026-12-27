@@ -14,16 +14,18 @@ import {
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
-import { Link } from "@/i18n/navigation";
 
+import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
+import { VocabularyWordLink } from "./VocabularyWordLink";
 import { vocabularyWordHref, type VocabularyEntry } from "./vocabulary-index";
 
 const previewOccurrenceCount = 4;
 
-/** One word of the store: the gist on the card, every lesson meaning on hover, the page on click. */
+/** One word of the store: the gist on the card, every lesson meaning on hover, the whole word on click. */
 export function VocabularyEntryCard({ entry }: { entry: VocabularyEntry }) {
  const t = useTranslations("Inspector.store");
  const [hintOpen, setHintOpen] = useState(false);
+ const sheet = useVocabularyWordSheet();
  const href = vocabularyWordHref(entry.hanzi);
  const [firstOccurrence] = entry.occurrences;
  const otherCount = entry.occurrences.length - 1;
@@ -32,11 +34,11 @@ export function VocabularyEntryCard({ entry }: { entry: VocabularyEntry }) {
   <Card variant="default" padding="md" className="grid h-full content-start gap-1.5">
    <div className="flex min-w-0 items-start gap-2">
     <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-1">
-     <Link href={href} prefetch={false} aria-label={t("openWord", { hanzi: entry.hanzi })}>
+     <VocabularyWordLink hanzi={entry.hanzi} aria-label={t("openWord", { hanzi: entry.hanzi })}>
       <HanziText as="span" size="card" tone="primary" weight="black" leading="none">
        {entry.hanzi}
       </HanziText>
-     </Link>
+     </VocabularyWordLink>
      {entry.pinyin ? (
       <PinyinText tone="accent" weight="bold">
        {entry.pinyin}
@@ -54,6 +56,7 @@ export function VocabularyEntryCard({ entry }: { entry: VocabularyEntry }) {
       label={t("hintAria", { hanzi: entry.hanzi })}
       open={hintOpen}
       onOpenChange={setHintOpen}
+      onOpenDetail={sheet.isAvailable ? () => sheet.openWord(entry.hanzi) : undefined}
      >
       {entry.occurrences.slice(0, previewOccurrenceCount).map((occurrence) => (
        <div key={`${occurrence.source.href}:${occurrence.meaning}`} className="grid gap-0.5">
@@ -63,14 +66,14 @@ export function VocabularyEntryCard({ entry }: { entry: VocabularyEntry }) {
         <HanziAwareText text={occurrence.meaning} variant="bodySmall" tone="default" />
        </div>
       ))}
-      <Link
-       href={href}
-       prefetch={false}
+      <VocabularyWordLink
+       hanzi={entry.hanzi}
+       onOpened={() => setHintOpen(false)}
        className="flex items-center gap-1 text-sm font-bold text-primary"
       >
        {t("openWord", { hanzi: entry.hanzi })}
        <ArrowRight className="size-3.5" />
-      </Link>
+      </VocabularyWordLink>
      </DetailHint>
      <MandarinSpeakButton text={entry.hanzi} />
     </div>

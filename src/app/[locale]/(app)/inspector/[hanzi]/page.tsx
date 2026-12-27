@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { VocabularyWordWorkspace } from "@/features/hanzihome/vocabulary-index/VocabularyWordWorkspace";
-import { getVocabularyEntries } from "@/features/hanzihome/vocabulary-index/vocabulary-index.server";
+import { getVocabularyWord } from "@/features/hanzihome/vocabulary-index/vocabulary-index.server";
 import { requireAuthenticatedRoute } from "@/lib/api/authenticated-route";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,11 +16,11 @@ export default async function VocabularyWordPage({
 }: Pick<PageProps<"/[locale]/inspector/[hanzi]">, "params">) {
  const hanzi = decodeURIComponent((await params).hanzi);
  const auth = await requireAuthenticatedRoute();
- const entries = await getVocabularyEntries({
+ const word = await getVocabularyWord({
   ownerId: auth.authenticated ? auth.context.user.id : "",
   hanzi,
  });
- if (entries.length === 0) notFound();
+ if (word.entries.length === 0) notFound();
 
- return <VocabularyWordWorkspace entries={entries} />;
+ return <VocabularyWordWorkspace word={word} />;
 }

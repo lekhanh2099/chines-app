@@ -55,14 +55,23 @@
   "charactersTitle": "Giải nghĩa từng chữ",
   "openCharacter": "Xem chi tiết chữ {hanzi}",
   "strokesTitle": "Nét viết",
-  "strokesHelp": "Xem thứ tự nét hoặc luyện viết từng chữ.",
+  "listen": "Nghe",
+  "position": "Từ {position} / {total}",
+  "relatedPosition": "Từ cùng chữ",
+  "openPrevious": "Từ trước: {hanzi}",
+  "openNext": "Từ sau: {hanzi}",
+  "characterUnexplained": "Chữ này chưa có bài giải nghĩa bộ thủ, nên chỉ hiện nghĩa có trong kho từ.",
+  "relatedWords": "Từ khác có chữ {hanzi} trong kho",
+  "wordMissing": "Từ này chưa có trong kho từ vựng.",
+  "loadError": "Không tải được chi tiết từ này.",
   "breadcrumbAria": "Điều hướng kho từ vựng",
   "reuseHintAria": "{hanzi} xuất hiện ở nhiều bài",
   "reuseLoadError": "Không tải được các nơi xuất hiện."
  },
  "writer": {
   "correct": "Viết đúng rồi!",
-  "strokes": "Nét viết",
+  "progress": "Nét {stroke} / {total}",
+  "strokes": "Xem nét",
   "practice": "Tập viết"
  }
 }

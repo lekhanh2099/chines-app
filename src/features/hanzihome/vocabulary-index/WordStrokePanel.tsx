@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { Chip } from "@/components/ui/actions/chip";
+import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
-import { Typography } from "@/components/ui/display/typography";
+import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+
 import { CharacterWriterCard } from "./CharacterWriterCard";
 import { getUniqueChineseCharacters } from "./hanzi-characters";
-import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 
 /** Stroke order and writing practice for each character of a store word. */
 export function WordStrokePanel({ hanzi }: { hanzi: string }) {
@@ -20,35 +20,33 @@ export function WordStrokePanel({ hanzi }: { hanzi: string }) {
  const activeCharacter = characters.includes(selected) ? selected : firstCharacter;
 
  return (
-  <Card asChild variant="section" padding="md">
-   <aside className="grid min-w-0 content-start gap-3" aria-label={t("strokesTitle")}>
-    <div className="grid gap-0.5">
-     <Typography as="h2" variant="sectionTitle">
-      {t("strokesTitle")}
-     </Typography>
-     <Typography as="p" variant="bodySmall" tone="muted">
-      {t("strokesHelp")}
-     </Typography>
-    </div>
-    {characters.length > 1 ? (
-     <div className="flex flex-wrap gap-2">
-      {characters.map((character) => (
-       <Chip
-        key={character}
-        size="sm"
-        pressed={activeCharacter === character}
-        variant={activeCharacter === character ? "accent" : "default"}
-        onClick={() => setSelected(character)}
-       >
-        <HanziText as="span" size="medium" leading="none">
-         {character}
-        </HanziText>
-       </Chip>
-      ))}
-     </div>
-    ) : null}
-    <CharacterWriterCard character={activeCharacter} />
-   </aside>
+  <Card asChild variant="section" padding="lg">
+   <section aria-label={t("strokesTitle")}>
+    <CharacterWriterCard
+     character={activeCharacter}
+     title={t("strokesTitle")}
+     picker={
+      characters.length > 1 ? (
+       <div className="flex flex-wrap gap-2">
+        {characters.map((character) => (
+         <Button
+          key={character}
+          type="button"
+          size="icon"
+          variant={activeCharacter === character ? "active" : "outline"}
+          aria-pressed={activeCharacter === character}
+          onClick={() => setSelected(character)}
+         >
+          <HanziText as="span" size="medium" leading="none">
+           {character}
+          </HanziText>
+         </Button>
+        ))}
+       </div>
+      ) : undefined
+     }
+    />
+   </section>
   </Card>
  );
 }

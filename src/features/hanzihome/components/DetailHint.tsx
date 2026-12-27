@@ -14,7 +14,7 @@ import { useRouter } from "@/i18n/navigation";
 
 /**
  * The shared "(i)" of study lists: hover (or tap on touch) previews `children`;
- * pressing it with a mouse or keyboard opens the detail page at `href`.
+ * pressing it with a mouse or keyboard opens the detail.
  */
 export function DetailHint({
  href,
@@ -22,6 +22,7 @@ export function DetailHint({
  open,
  onOpenChange,
  icon = <Info />,
+ onOpenDetail,
  children,
 }: {
  href: string;
@@ -30,6 +31,8 @@ export function DetailHint({
  icon?: ReactNode;
  open: boolean;
  onOpenChange: (open: boolean) => void;
+ /** Shows the detail over the current page instead of going to `href`. */
+ onOpenDetail?: () => void;
  children: ReactNode;
 }) {
  const router = useRouter();
@@ -39,7 +42,8 @@ export function DetailHint({
    open={open}
    onOpenChange={(nextOpen, details) => {
     if (details.reason === "trigger-press" && !hasCoarsePointer()) {
-     router.push(href);
+     if (onOpenDetail) onOpenDetail();
+     else router.push(href);
      return;
     }
     onOpenChange(nextOpen);

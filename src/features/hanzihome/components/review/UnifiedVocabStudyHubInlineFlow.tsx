@@ -23,6 +23,8 @@ import {
 import { VocabVaultToggleButton } from "@/features/hanzihome/components/lesson-overview/overview/VocabPreviewRow";
 import { CharacterNoteHint } from "@/features/hanzihome/radical-characters/CharacterNoteHint";
 import { WordOccurrencesHint } from "@/features/hanzihome/vocabulary-index/WordOccurrencesHint";
+import { VocabularyWordLink } from "@/features/hanzihome/vocabulary-index/VocabularyWordLink";
+import { VocabularyWordSheetProvider } from "@/features/hanzihome/vocabulary-index/VocabularyWordSheet";
 import { matchesVocabularyQuery } from "@/features/hanzihome/components/lesson-overview/overview/vocabulary-search";
 import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
@@ -275,28 +277,32 @@ export function UnifiedVocabStudyHubInlineFlow({
       >
        {matches.length === 0 ? (
         <VocabularyNoResults query={query} />
-       ) : view === "grid" ? (
-        <div className="grid min-w-0 grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
-         {pageItems.map((item) => (
-          <VocabHubWordCard
-           key={item.runtimeId}
-           item={item}
-           lessonLabel={lessonLabels.get(item.lessonId ?? "") ?? ""}
-           isWeak={isWeakVocabEntry(vocabWeaknessEntry(weaknessMap, item.hanzi))}
-          />
-         ))}
-        </div>
        ) : (
-        <div className="grid min-w-0 gap-2">
-         {pageItems.map((item) => (
-          <VocabHubWordRow
-           key={item.runtimeId}
-           item={item}
-           lessonLabel={lessonLabels.get(item.lessonId ?? "") ?? ""}
-           isWeak={isWeakVocabEntry(vocabWeaknessEntry(weaknessMap, item.hanzi))}
-          />
-         ))}
-        </div>
+        <VocabularyWordSheetProvider words={matches.map((item) => item.hanzi)}>
+         {view === "grid" ? (
+          <div className="grid min-w-0 grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+           {pageItems.map((item) => (
+            <VocabHubWordCard
+             key={item.runtimeId}
+             item={item}
+             lessonLabel={lessonLabels.get(item.lessonId ?? "") ?? ""}
+             isWeak={isWeakVocabEntry(vocabWeaknessEntry(weaknessMap, item.hanzi))}
+            />
+           ))}
+          </div>
+         ) : (
+          <div className="grid min-w-0 gap-2">
+           {pageItems.map((item) => (
+            <VocabHubWordRow
+             key={item.runtimeId}
+             item={item}
+             lessonLabel={lessonLabels.get(item.lessonId ?? "") ?? ""}
+             isWeak={isWeakVocabEntry(vocabWeaknessEntry(weaknessMap, item.hanzi))}
+            />
+           ))}
+          </div>
+         )}
+        </VocabularyWordSheetProvider>
        )}
        {pageCount > 1 && matches.length > 0 ? (
         <div className="flex justify-end pt-1">{renderPager()}</div>
@@ -385,7 +391,7 @@ function VocabHubWordCard({
       leading="none"
       wrapping="breakWords"
      >
-      <ContextualHanzi text={item.hanzi} pinyin={item.pinyin} pinyinVisible={false} />
+      <VocabularyWordLink hanzi={item.hanzi}>{item.hanzi}</VocabularyWordLink>
      </HanziText>
      <MandarinSpeakButton text={item.hanzi} />
     </div>
@@ -452,7 +458,7 @@ function VocabHubWordRow({
     <div className="grid min-w-0 gap-0.5">
      <div className="flex min-w-0 items-center gap-1">
       <HanziText as="span" size="card" weight="black" leading="none" wrapping="breakWords">
-       <ContextualHanzi text={item.hanzi} pinyin={item.pinyin} pinyinVisible={false} />
+       <VocabularyWordLink hanzi={item.hanzi}>{item.hanzi}</VocabularyWordLink>
       </HanziText>
       <MandarinSpeakButton text={item.hanzi} />
      </div>

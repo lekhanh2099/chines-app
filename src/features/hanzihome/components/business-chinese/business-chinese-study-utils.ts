@@ -553,7 +553,7 @@ function extractLessonSentences(lesson: TextbookLesson): readonly ExtractedTextb
 
 function findBestVocabSentence(
  sentences: readonly ExtractedTextbookSentence[],
- word: TextbookLesson["vocab"][number],
+ word: Pick<TextbookLesson["vocab"][number], "hanzi">,
 ): ExtractedTextbookSentence | null {
  const candidates = sentences.filter((s) => {
   if (!s.zh.includes(word.hanzi)) return false;
@@ -584,6 +584,22 @@ function findBestVocabSentence(
  });
 
  return sorted[0] ?? null;
+}
+
+/** A row of words to use in an exercise ("词语提示：记性、计较、无数…") shows none of them in use. */
+function isWordList(text: string) {
+ return /^词语提示/u.test(text) || text.split("、").length > 5;
+}
+
+/** The sentence of `lesson` that shows `hanzi` in use best; empty when the lesson has none. */
+export function lessonWordExamples(lesson: TextbookLesson, hanzi: string) {
+ const sentence = findBestVocabSentence(
+  extractLessonSentences(lesson).filter((candidate) => !isWordList(candidate.zh)),
+  { hanzi },
+ );
+ if (!sentence) return [];
+ // Exercise sentences keep their number, which is no part of what is read or heard.
+ return [{ zh: sentence.zh.replace(/^[（(]\d+[）)]\s*/u, ""), vi: sentence.vi }];
 }
 
 const multiLessonSummaryTitlePattern = /nhóm\s+\d+\s*:|theo bài|tổng hợp từ vựng/iu;

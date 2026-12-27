@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { PenTool, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/actions/button";
+import { Typography } from "@/components/ui/display/typography";
 import {
  playCharacterCompleteSound,
  playStrokeMistakeSound,
@@ -16,8 +17,7 @@ import {
 type HanziWriterModule = (typeof import("hanzi-writer"))["default"];
 type HanziWriterInstance = ReturnType<HanziWriterModule["create"]>;
 
-const writerContainerClassName =
- "relative flex aspect-square h-auto w-full max-w-40 items-center justify-center rounded-xl border border-border-default bg-bg-card text-8xl font-bold text-text-primary";
+const strokePauseMs = 200;
 
 /**
  * A theme token as `rgba()`. hanzi-writer only reads hex and `rgb()/rgba()`, and throws on the
@@ -36,120 +36,66 @@ function getThemeColor(name: string) {
  return `rgba(${red}, ${green}, ${blue}, ${(alpha / 255).toFixed(3)})`;
 }
 
-type CharacterWriterCardProps = {
+/** The writing on show belongs to `character`; one of another character counts as not started. */
+type Writing = {
  character: string;
+ stroke: number;
+ total: number;
+ isQuiz: boolean;
+ isUnavailable: boolean;
 };
 
-function CharacterWriterCard({ character }: CharacterWriterCardProps) {
+const notStarted: Writing = {
+ character: "",
+ stroke: 0,
+ total: 0,
+ isQuiz: false,
+ isUnavailable: false,
+};
+
+/** Draws `character` stroke by stroke in `targetRef`, or lets the learner write it there. */
+function useCharacterWriter(character: string) {
  const t = useTranslations("Inspector.writer");
- const containerRef = useRef<HTMLDivElement>(null);
- const writerRef = useRef<{ value?: HanziWriterInstance }>({});
- const [quizMode, setQuizMode] = useState(false);
+ const targetRef = useRef<HTMLDivElement>(null);
+ const writerRef = useRef<{ value?: HanziWriterInstance; total: number; run: number }>({
+  total: 0,
+  run: 0,
+ });
+ const [writing, setWriting] = useState(notStarted);
+ const current = writing.character === character ? writing : notStarted;
 
- useEffect(() => {
-  if (!containerRef.current || typeof window === "undefined") return;
+ /** Each start ends the one before it: `run` tells a stopped animation that it is over. */
+ const animate = async () => {
+  const { value: writer, total } = writerRef.current;
+  if (!writer) return;
+  writerRef.current.run += 1;
+  const { run } = writerRef.current;
+  const isCurrent = () => writerRef.current.run === run;
+  const show = (stroke: number) =>
+   setWriting({ character, stroke, total, isQuiz: false, isUnavailable: false });
 
-  const container = containerRef.current;
-  const writerState = writerRef.current;
-  let isActive = true;
-
-  writerState.value?.cancelQuiz?.();
-  delete writerState.value;
-  setQuizMode(false);
-  container.className = writerContainerClassName;
-  container.innerHTML = "";
-
-  const drawGrid = () => {
-   if (container.querySelector(".hanzi-grid-bg")) return;
-
-   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-   svg.setAttribute("class", "hanzi-grid-bg");
-   svg.setAttribute("width", "160");
-   svg.setAttribute("height", "160");
-   svg.style.position = "absolute";
-   svg.style.top = "0";
-   svg.style.left = "0";
-   svg.style.zIndex = "0";
-   svg.style.pointerEvents = "none";
-   svg.style.opacity = "0.15";
-   svg.style.color = getThemeColor("--border");
-   svg.innerHTML = `
-    <rect width="160" height="160" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <line x1="80" y1="0" x2="80" y2="160" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4,3"/>
-    <line x1="0" y1="80" x2="160" y2="80" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4,3"/>
-    <line x1="0" y1="0" x2="160" y2="160" stroke="currentColor" stroke-width="0.5" stroke-dasharray="4,3"/>
-    <line x1="160" y1="0" x2="0" y2="160" stroke="currentColor" stroke-width="0.5" stroke-dasharray="4,3"/>
-   `;
-   container.insertBefore(svg, container.firstChild);
-  };
-
-  const renderStaticCharacter = () => {
-   container.className = writerContainerClassName;
-   container.innerHTML = "";
-   container.textContent = character;
-  };
-
-  void import("hanzi-writer")
-   .then(async (HanziWriterModule) => {
-    if (!isActive) return;
-
-    const HanziWriter = HanziWriterModule.default;
-    const strokeColor = getThemeColor("--foreground");
-    const radicalColor = getThemeColor("--primary");
-    const outlineColor = getThemeColor("--border");
-    const drawingColor = getThemeColor("--destructive");
-
-    try {
-     const charData = await HanziWriter.loadCharacterData(character);
-     if (!isActive) return;
-
-     drawGrid();
-     const writer = HanziWriter.create(container, character, {
-      width: 160,
-      height: 160,
-      padding: 10,
-      strokeAnimationSpeed: 1,
-      delayBetweenStrokes: 200,
-      strokeColor,
-      radicalColor,
-      outlineColor,
-      drawingColor,
-      showOutline: true,
-      showCharacter: true,
-      charDataLoader: () => charData,
-     });
-
-     writerState.value = writer;
-     requestAnimationFrame(() => {
-      if (!isActive) return;
-      void writer.hideCharacter?.({ duration: 0 })?.then(() => writer.animateCharacter?.());
-     });
-    } catch {
-     renderStaticCharacter();
-    }
-   })
-   .catch(() => {
-    if (isActive) renderStaticCharacter();
-   });
-
-  return () => {
-   isActive = false;
-   writerState.value?.cancelQuiz?.();
-   delete writerState.value;
-   container.innerHTML = "";
-  };
- }, [character]);
-
- const handlePlayAnimation = () => {
-  void writerRef.current.value?.animateCharacter?.();
+  writer.cancelQuiz();
+  show(0);
+  await writer.hideCharacter({ duration: 0 });
+  for (let stroke = 0; stroke < total; stroke += 1) {
+   if (!isCurrent()) return;
+   show(stroke + 1);
+   await writer.animateStroke(stroke);
+   await new Promise((resolve) => setTimeout(resolve, strokePauseMs));
+  }
  };
 
- const handleQuizMode = () => {
-  if (!writerRef.current.value?.quiz) return;
+ const practise = () => {
+  const { value: writer, total } = writerRef.current;
+  if (!writer) return;
+  writerRef.current.run += 1;
+  const show = (stroke: number, isQuiz: boolean) =>
+   setWriting({ character, stroke, total, isQuiz, isUnavailable: false });
 
-  setQuizMode(true);
-  void writerRef.current.value.quiz({
-   onCorrectStroke: () => {
+  show(0, true);
+  void writer.quiz({
+   onCorrectStroke: ({ strokeNum }) => {
+    show(strokeNum + 1, true);
     playStrokeSuccessSound();
     triggerHaptic("stroke");
    },
@@ -158,36 +104,138 @@ function CharacterWriterCard({ character }: CharacterWriterCardProps) {
     triggerHaptic("mistake");
    },
    onComplete: () => {
+    show(total, false);
     playCharacterCompleteSound();
     triggerHaptic("success");
     toast.success(t("correct"));
-    setQuizMode(false);
    },
   });
  };
 
- return (
-  <div className="flex w-full max-w-full min-w-0 flex-col items-center gap-3 overflow-hidden">
-   <div ref={containerRef} className={writerContainerClassName} />
+ const animateFirst = useEffectEvent(() => void animate());
 
-   <div className="flex flex-wrap items-center justify-center gap-2">
-    <Button variant="outline" size="sm" className="min-w-0" onClick={handlePlayAnimation}>
-     <Play className="h-3.5 w-3.5" />
-     {t("strokes")}
-    </Button>
-    <Button
-     variant="ghost"
-     size="sm"
-     className="min-w-0"
-     onClick={handleQuizMode}
-     disabled={quizMode}
-    >
-     <PenTool className="h-3.5 w-3.5" />
-     {t("practice")}
-    </Button>
+ useEffect(() => {
+  const target = targetRef.current;
+  const state = writerRef.current;
+  if (!target) return;
+  let isActive = true;
+
+  const load = async () => {
+   const { default: HanziWriter } = await import("hanzi-writer");
+   const data = await HanziWriter.loadCharacterData(character);
+   if (!isActive || !data) return;
+   const size = target.clientWidth;
+   state.total = data.strokes.length;
+   state.value = HanziWriter.create(target, character, {
+    width: size,
+    height: size,
+    padding: size / 16,
+    strokeAnimationSpeed: 1,
+    strokeColor: getThemeColor("--foreground"),
+    radicalColor: getThemeColor("--primary"),
+    outlineColor: getThemeColor("--border"),
+    drawingColor: getThemeColor("--destructive"),
+    showOutline: true,
+    showCharacter: false,
+    charDataLoader: () => data,
+   });
+   animateFirst();
+  };
+  load().catch(() => {
+   if (isActive) setWriting({ ...notStarted, character, isUnavailable: true });
+  });
+
+  return () => {
+   isActive = false;
+   state.run += 1;
+   state.value?.cancelQuiz();
+   delete state.value;
+   target.replaceChildren();
+  };
+ }, [character]);
+
+ return { targetRef, writing: current, animate, practise };
+}
+
+/** One character to watch or to write, beside its title, progress and `picker`. */
+export function CharacterWriterCard({
+ character,
+ title,
+ picker,
+}: {
+ character: string;
+ title: string;
+ /** Chooses another character of the same word. */
+ picker?: ReactNode;
+}) {
+ const t = useTranslations("Inspector.writer");
+ const { targetRef, writing, animate, practise } = useCharacterWriter(character);
+ const isReady = writing.total > 0;
+
+ return (
+  <div className="grid min-w-0 gap-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center">
+   <div className="relative mx-auto aspect-square w-full max-w-72 overflow-hidden rounded-xl border border-border-default bg-bg-card">
+    <WritingGrid />
+    <div ref={targetRef} className="absolute inset-0 touch-none" />
+    {writing.isUnavailable ? (
+     <span
+      lang="zh-CN"
+      className="absolute inset-0 grid place-items-center text-8xl font-bold text-text-primary"
+     >
+      {character}
+     </span>
+    ) : null}
+   </div>
+   <div className="grid min-w-0 gap-3">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+     <Typography as="h3" variant="sectionTitle">
+      {title}
+     </Typography>
+     {isReady ? (
+      <Typography as="span" variant="bodySmall" tone="muted" className="tabular-nums">
+       {t("progress", { stroke: writing.stroke, total: writing.total })}
+      </Typography>
+     ) : null}
+    </div>
+    {picker}
+    <div className="grid gap-2 sm:flex sm:flex-wrap">
+     <Button
+      type="button"
+      variant="outline"
+      size="touch"
+      disabled={!isReady}
+      onClick={() => void animate()}
+     >
+      <Play data-icon="inline-start" />
+      {t("strokes")}
+     </Button>
+     <Button
+      type="button"
+      variant="outline"
+      size="touch"
+      disabled={!isReady || writing.isQuiz}
+      onClick={practise}
+     >
+      <PenTool data-icon="inline-start" />
+      {t("practice")}
+     </Button>
+    </div>
    </div>
   </div>
  );
 }
 
-export { CharacterWriterCard };
+function WritingGrid() {
+ return (
+  <svg
+   aria-hidden="true"
+   viewBox="0 0 160 160"
+   className="absolute inset-0 size-full text-text-muted opacity-25"
+   stroke="currentColor"
+   strokeWidth="0.6"
+   strokeDasharray="4 3"
+  >
+   <path d="M80 0V160M0 80H160M0 0L160 160M160 0L0 160" />
+  </svg>
+ );
+}

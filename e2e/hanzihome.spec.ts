@@ -1000,6 +1000,22 @@ test("opens Studio and textbooks online: word lookup keeps its tools in view and
   }),
  );
  await page.goto(`/vi/inspector/${encodeURIComponent("尽管")}`);
- const strokes = page.getByRole("complementary", { name: "Nét viết" });
+ const strokes = page.getByRole("region", { name: "Nét viết" });
  await expect(strokes.locator("svg path[clip-path]").first()).toBeAttached();
+
+ // In the list a word opens over it: the address, the filters and the page stay where they were.
+ await page.goto("/vi/inspector");
+ const firstWord = page
+  .getByRole("link", { name: /\p{Script=Han}/u })
+  .and(page.locator('[aria-haspopup="dialog"]'));
+ await firstWord.first().click();
+ const sheet = page.getByRole("dialog");
+ await expect(sheet.getByText(/^Từ 1 \/ \d+$/u)).toBeVisible();
+ await expect(sheet.getByRole("region", { name: "Nghĩa theo từng bài" }).first()).toBeVisible();
+ await sheet.getByRole("button", { name: /^Từ sau:/u }).click();
+ await expect(sheet.getByText(/^Từ 2 \/ \d+$/u)).toBeVisible();
+ await expect(page).toHaveURL(/\/vi\/inspector$/u);
+ await sheet.getByRole("button", { name: "Đóng" }).click();
+ await expect(sheet).toBeHidden();
+ await expect(search).toBeVisible();
 });
