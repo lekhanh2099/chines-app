@@ -10,6 +10,7 @@ import {
  pdfPageWidthRem,
  previousPdfZoom,
 } from "@/features/reading/pdf/pdf-viewer-utils";
+import { createPdfPenTouchGuard } from "@/features/reading/pdf/pdf-ink-pointer-gate";
 
 type Point = { x: number; y: number };
 
@@ -139,8 +140,20 @@ export function usePdfPageViewport({
    clearTimeout(wheelTimer);
    wheelTimer = setTimeout(endZoom, WHEEL_SETTLE_MS);
   };
+  const penGuard = createPdfPenTouchGuard();
+  const onPenDown = (event: PointerEvent) => {
+   if (event.pointerType !== "pen") return;
+   penGuard.penLanded(event.timeStamp);
+   // Two contacts of a palm may already have started a scroll or zoom.
+   pinchDistance = 0;
+   endZoom();
+  };
+  const onPenUp = (event: PointerEvent) => {
+   if (event.pointerType === "pen") penGuard.penLifted(event.timeStamp);
+  };
   const onTouchStart = (event: TouchEvent) => {
-   if (event.touches.length !== 2) return;
+   penGuard.touchLanded(event.timeStamp, event.touches.length === event.changedTouches.length);
+   if (event.touches.length !== 2 || penGuard.isWriting()) return;
    endZoom();
    pinchDistance = touchDistance(event.touches);
    lastPoint = touchCenter(event.touches, lastPoint);
@@ -164,7 +177,7 @@ export function usePdfPageViewport({
    pinchDistance = distance;
   };
   const onTouchEnd = (event: TouchEvent) => {
-   if (event.touches.length >= 2) {
+   if (event.touches.length >= 2 && !penGuard.isWriting()) {
     pinchDistance = touchDistance(event.touches);
     return;
    }
@@ -177,6 +190,9 @@ export function usePdfPageViewport({
 
   const active = { passive: false };
   scrollArea.addEventListener("wheel", onWheel, active);
+  scrollArea.addEventListener("pointerdown", onPenDown, true);
+  scrollArea.addEventListener("pointerup", onPenUp, true);
+  scrollArea.addEventListener("pointercancel", onPenUp, true);
   scrollArea.addEventListener("touchstart", onTouchStart, { passive: true });
   scrollArea.addEventListener("touchmove", onTouchMove, active);
   scrollArea.addEventListener("touchend", onTouchEnd);
@@ -186,6 +202,9 @@ export function usePdfPageViewport({
   return () => {
    clearTimeout(wheelTimer);
    scrollArea.removeEventListener("wheel", onWheel);
+   scrollArea.removeEventListener("pointerdown", onPenDown, true);
+   scrollArea.removeEventListener("pointerup", onPenUp, true);
+   scrollArea.removeEventListener("pointercancel", onPenUp, true);
    scrollArea.removeEventListener("touchstart", onTouchStart);
    scrollArea.removeEventListener("touchmove", onTouchMove);
    scrollArea.removeEventListener("touchend", onTouchEnd);

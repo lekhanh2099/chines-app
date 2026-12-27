@@ -146,7 +146,12 @@ export function usePdfInkTools({ fingerInk = false }: { fingerInk?: boolean } = 
  const finishEraseStroke = () => {
   if (eraserReturns) setDrawingToolState(toolBeforeEraserRef.current);
  };
- const [touchInk, setTouchInk] = useState(fingerInk);
+ // Remembered, so on a device with a pen a palm never draws again.
+ const { value: touchInk, update: setTouchInk } = useStoredSwitch(
+  "hanzihome-pdf-finger-ink",
+  fingerInk,
+ );
+ const { value: penSeen, update: setPenSeen } = useStoredSwitch("hanzihome-pdf-pen-seen", false);
  const { pens, penIndex, setPenIndex, pen, editPen } = usePens();
  const [highlighterWidth, setHighlighterWidth] = useState(PEN_WIDTH);
  const highlighting = drawingTool === "highlighter";
@@ -166,10 +171,9 @@ export function usePdfInkTools({ fingerInk = false }: { fingerInk?: boolean } = 
  const [eraserSize, setEraserSize] = useState(24);
  // The first stylus stroke switches finger ink off once, so a resting palm
  // cannot draw; turning it back on afterwards is the reader's choice.
- const penSeenRef = useRef(false);
  const preferPenInk = () => {
-  if (penSeenRef.current) return;
-  penSeenRef.current = true;
+  if (penSeen) return;
+  setPenSeen(true);
   setTouchInk(false);
  };
 

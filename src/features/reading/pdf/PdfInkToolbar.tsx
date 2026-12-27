@@ -111,7 +111,7 @@ export function PdfInkToolbar({
       aria-label={t("touch")}
       disabled={!canEdit}
       aria-pressed={touchInk}
-      onClick={() => setTouchInk((current) => !current)}
+      onClick={() => setTouchInk(!touchInk)}
      >
       <Pen />
      </Button>
