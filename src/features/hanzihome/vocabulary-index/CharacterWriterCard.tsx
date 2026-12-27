@@ -19,8 +19,21 @@ type HanziWriterInstance = ReturnType<HanziWriterModule["create"]>;
 const writerContainerClassName =
  "relative flex aspect-square h-auto w-full max-w-40 items-center justify-center rounded-xl border border-border-default bg-bg-card text-8xl font-bold text-text-primary";
 
+/**
+ * A theme token as `rgba()`. hanzi-writer only reads hex and `rgb()/rgba()`, and throws on the
+ * `oklch()`/`lab()` values of the theme, so one canvas pixel does the conversion.
+ */
 function getThemeColor(name: string) {
- return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+ const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+ const canvas = document.createElement("canvas");
+ canvas.width = 1;
+ canvas.height = 1;
+ const context = canvas.getContext("2d", { willReadFrequently: true });
+ if (!context) return "rgb(128, 128, 128)";
+ context.fillStyle = value;
+ context.fillRect(0, 0, 1, 1);
+ const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+ return `rgba(${red}, ${green}, ${blue}, ${(alpha / 255).toFixed(3)})`;
 }
 
 type CharacterWriterCardProps = {

@@ -969,3 +969,37 @@ test("fences linked Reader Notes writes through the authenticated API and return
   await userClient.auth.signOut();
  }
 });
+
+test("opens Studio and textbooks online: word lookup keeps its tools in view and draws strokes", async ({
+ page,
+}) => {
+ await login(page, accountA);
+ await page.setViewportSize({ width: 1440, height: 800 });
+ await page.goto("/vi/inspector");
+ const search = page.getByRole("searchbox", { name: "Tìm từ vựng" });
+ await expect(search).toBeInViewport();
+ // The pager below the last card: reaching it scrolls the cards, not the tools above them.
+ const nextPage = page.getByRole("button", { name: "Trang sau" });
+ await nextPage.last().scrollIntoViewIfNeeded();
+ await expect(nextPage.last()).toBeInViewport();
+ await expect(search).toBeInViewport();
+ await nextPage.last().click();
+ await expect(nextPage.last()).not.toBeInViewport();
+
+ await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer-data@**", (route) =>
+  route.fulfill({
+   json: {
+    strokes: ["M 100 100 L 900 100 L 900 200 Z"],
+    medians: [
+     [
+      [100, 150],
+      [900, 150],
+     ],
+    ],
+   },
+  }),
+ );
+ await page.goto(`/vi/inspector/${encodeURIComponent("尽管")}`);
+ const strokes = page.getByRole("complementary", { name: "Nét viết" });
+ await expect(strokes.locator("svg path[clip-path]").first()).toBeAttached();
+});

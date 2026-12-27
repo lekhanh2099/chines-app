@@ -97,8 +97,8 @@ export function VocabularyStoreWorkspace({
     {t("title")}
    </Typography>
    {isStudyOpen ? (
-    <div className="h-full min-w-0 overflow-y-auto scrollbar-soft [--side-panel-inset:6rem]">
-     <UnifiedVocabStudyHub defaultOpenInline headerAction={viewToggle} />
+    <div className="h-full min-w-0 overflow-y-auto scrollbar-soft lg:overflow-hidden [--side-panel-inset:6rem]">
+     <UnifiedVocabStudyHub defaultOpenInline fillHeight headerAction={viewToggle} />
     </div>
    ) : (
     <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-2">
