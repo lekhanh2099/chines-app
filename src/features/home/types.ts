@@ -33,6 +33,8 @@ export type HomeDashboardModel = {
  courses: HomeCourseGroup[];
  /** Books being studied, most recent first (see `buildHomeResumeBooks`). */
  resumeBooks: HomeResumeBook[];
+ /** When each book was last studied, by its id. */
+ studiedAt: UserLearningState["settings"]["bookLastStudiedAt"];
  catalogUnavailable: boolean;
  learningPulse: HomeLearningPulse;
  retryLearningOverview: () => void;

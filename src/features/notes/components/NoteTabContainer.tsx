@@ -1,33 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefCallback } from "react";
 import { useSelector } from "@tanstack/react-store";
-import { ArrowLeft, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { z } from "zod";
 
-import {
- AppHeaderBreadcrumb,
- AppHeaderBreadcrumbItem,
- AppHeaderBreadcrumbLink,
- AppHeaderBreadcrumbSeparator,
-} from "@/components/layout/header/app-header-breadcrumb";
 import { NoteEditorPanel } from "@/features/notes/components/NoteEditorPanel";
-import { NoteTabBar } from "@/components/notes/NoteTabBar";
+import { NoteHeader } from "@/features/notes/components/NoteHeader";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
-import {
- Select,
- SelectContent,
- SelectGroup,
- SelectItem,
- SelectTrigger,
- SelectValue,
-} from "@/components/ui/forms/select";
 import { Typography } from "@/components/ui/display/typography";
 import { useNotesList } from "@/features/notes/hooks/useNotesList";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { mergeSelectableNotes, type SelectableNote } from "@/features/notes/note-library-utils";
+import { mergeSelectableNotes } from "@/features/notes/note-library-utils";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 import { noteTabsStore } from "@/stores/notes/note-tabs-store";
@@ -57,10 +43,10 @@ export function NoteTabContainer({ initialNoteId, initialTitle }: NoteTabContain
  const router = useRouter();
  const pathname = usePathname();
  const hadTabsRef = useRef(false);
- const [mobileHeaderActionsContainer, setMobileHeaderActionsContainer] =
-  useState<HTMLDivElement | null>(null);
- const [desktopActionsContainer, setDesktopActionsContainer] = useState<HTMLDivElement | null>(
-  null,
+ const [headerSlot, setHeaderSlot] = useState<HTMLElement>();
+ const headerSlotRef: RefCallback<HTMLDivElement> = useCallback(
+  (element) => setHeaderSlot(element ?? undefined),
+  [],
  );
 
  const selectableNotes = useMemo(
@@ -68,13 +54,10 @@ export function NoteTabContainer({ initialNoteId, initialTitle }: NoteTabContain
   [focusModeEnabled, notes, t, tabs],
  );
 
- const selectedNoteId = activeNoteId ?? tabs[0]?.noteId ?? "";
-
  useEffect(() => {
   setHeaderToolbar(
-   <NoteQuickSelect
+   <NoteHeader
     notes={selectableNotes}
-    selectedNoteId={selectedNoteId}
     focusLocked={focusModeEnabled}
     onSelectNote={(noteId) => {
      const note = selectableNotes.find((item) => item.id === noteId);
@@ -84,7 +67,8 @@ export function NoteTabContainer({ initialNoteId, initialTitle }: NoteTabContain
      }
      openTab(noteId, note?.title || t("untitled"));
     }}
-    actionsRef={setMobileHeaderActionsContainer}
+    onCreateNote={() => router.push("/notes?action=new")}
+    actionsRef={headerSlotRef}
    />,
   );
 
@@ -92,9 +76,10 @@ export function NoteTabContainer({ initialNoteId, initialTitle }: NoteTabContain
  }, [
   clearHeaderToolbar,
   focusModeEnabled,
+  headerSlotRef,
   openTab,
+  router,
   selectableNotes,
-  selectedNoteId,
   setHeaderToolbar,
   t,
   tabs,
@@ -167,82 +152,15 @@ export function NoteTabContainer({ initialNoteId, initialTitle }: NoteTabContain
  }
 
  return (
-  <div className="flex h-full min-h-0 flex-col overflow-hidden bg-bg-primary">
-   <NoteTabBar
-    actionsRef={setDesktopActionsContainer}
-    focusLocked={focusModeEnabled}
-    onCreateNote={() => router.push("/notes?action=new")}
-   />
-   <div className="relative min-h-0 flex-1 overflow-hidden">
-    {tabs.map((tab) => (
-     <NoteEditorPanel
-      key={tab.noteId}
-      noteId={tab.noteId}
-      isVisible={tab.noteId === activeNoteId}
-      mobileHeaderActionsContainer={mobileHeaderActionsContainer}
-      desktopActionsContainer={desktopActionsContainer}
-     />
-    ))}
-   </div>
-  </div>
- );
-}
-
-function NoteQuickSelect({
- notes,
- selectedNoteId,
- focusLocked,
- onSelectNote,
- actionsRef,
-}: {
- notes: SelectableNote[];
- selectedNoteId: string;
- focusLocked: boolean;
- onSelectNote: (noteId: string) => void;
- actionsRef: ComponentProps<"div">["ref"];
-}) {
- const t = useTranslations("Notes.tabs");
-
- return (
-  <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-   <AppHeaderBreadcrumb
-    aria-label={t("navigation")}
-    className="min-w-0 max-w-[min(12rem,48vw)] md:max-w-none"
-   >
-    <AppHeaderBreadcrumbItem className="hidden md:flex">
-     <AppHeaderBreadcrumbLink
-      href="/notes"
-      disabled={focusLocked}
-      icon={<ArrowLeft className="h-4 w-4" />}
-      title={focusLocked ? t("focusBlocksLeave") : t("back")}
-      className="max-w-[9rem]"
-     >
-      {t("back")}
-     </AppHeaderBreadcrumbLink>
-    </AppHeaderBreadcrumbItem>
-    <AppHeaderBreadcrumbSeparator className="hidden md:flex" />
-    <AppHeaderBreadcrumbItem className="min-w-0">
-     <Select value={selectedNoteId} onValueChange={onSelectNote}>
-      <SelectTrigger
-       aria-label={t("quickSelect")}
-       variant="breadcrumb"
-       className="w-[min(10rem,40vw)] sm:w-64 xl:w-[24rem]"
-      >
-       <SelectValue placeholder={t("selectPlaceholder")} />
-      </SelectTrigger>
-      <SelectContent align="start" className="min-w-[min(32rem,calc(100vw-2rem))] text-sm">
-       <SelectGroup>
-        {notes.map((note) => (
-         <SelectItem key={note.id} value={note.id}>
-          {note.title}
-         </SelectItem>
-        ))}
-       </SelectGroup>
-      </SelectContent>
-     </Select>
-    </AppHeaderBreadcrumbItem>
-   </AppHeaderBreadcrumb>
-   <div ref={actionsRef} className="flex shrink-0 items-center xl:hidden" />
+  <div className="relative h-full min-h-0 overflow-hidden bg-bg-primary">
+   {tabs.map((tab) => (
+    <NoteEditorPanel
+     key={tab.noteId}
+     noteId={tab.noteId}
+     isVisible={tab.noteId === activeNoteId}
+     headerSlot={headerSlot}
+    />
+   ))}
   </div>
  );
 }

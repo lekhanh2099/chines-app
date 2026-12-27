@@ -9,8 +9,8 @@ type InkPointer = Pick<
 const TAP_MAX_DURATION_MS = 400;
 const TAP_MAX_LANDING_SPREAD_MS = 200;
 const TAP_MAX_TRAVEL_PX = 12;
-/** Touches this soon after the pen are a hand settling between strokes, not a tap. */
-const TAP_QUIET_AFTER_PEN_MS = 600;
+/** Touches this soon after the pen are the writing hand settling, not a tap, pan or pinch. */
+const QUIET_AFTER_PEN_MS = 600;
 
 /**
  * Decides what each pointer on a PDF ink layer does while a drawing tool is
@@ -22,6 +22,7 @@ const TAP_QUIET_AFTER_PEN_MS = 600;
  * - a second finger turns a touch stroke or pan into a pinch;
  * - while a pen is down, or the moment one lands, touches are a resting palm:
  *   they neither ink nor pan, and a palm stroke in progress is taken back;
+ * - a touch that lands right after the pen lifts does not pan either;
  * - a quick two- or three-finger tap (as in GoodNotes) is reported when the
  *   last finger lifts, for undo and redo.
  */
@@ -64,7 +65,7 @@ export function createPdfInkPointerGate() {
       lastLanding: pointer.timeStamp,
       fingers: 0,
       still: true,
-      pen: pointer.timeStamp - lastPenAt < TAP_QUIET_AFTER_PEN_MS,
+      pen: pointer.timeStamp - lastPenAt < QUIET_AFTER_PEN_MS,
      };
     }
     touches.add(pointer.pointerId);
@@ -78,7 +79,7 @@ export function createPdfInkPointerGate() {
    const penIsInking = inkPointerId !== -1 && !inkIsTouch;
    const singleTouch = isTouch && touches.size === 1 && !penIsInking;
    const draws = canInk && (isTouch ? singleTouch && touchInk : inkPointerId === -1);
-   const pans = singleTouch && !draws;
+   const pans = singleTouch && !draws && !sequence.pen;
    if (draws) {
     inkPointerId = pointer.pointerId;
     inkIsTouch = isTouch;
@@ -119,5 +120,33 @@ export function createPdfInkPointerGate() {
     pointer.timeStamp - start <= TAP_MAX_DURATION_MS;
    return { tapFingers: tapped ? fingers : 0 };
   },
+ };
+}
+
+/**
+ * Tells the two-finger scroll and zoom which touches belong to a writing hand.
+ * iPad Safari lists Apple Pencil among the touches, so a pencil and a resting
+ * palm look like a pinch. Touches that were down together with the pen, or
+ * landed right after it, stay ignored until every one of them lifts.
+ */
+export function createPdfPenTouchGuard() {
+ let penDown = false;
+ let lastPenAt = -Infinity;
+ let writing = false;
+ return {
+  penLanded(time: number) {
+   penDown = true;
+   writing = true;
+   lastPenAt = time;
+  },
+  penLifted(time: number) {
+   penDown = false;
+   lastPenAt = time;
+  },
+  /** `isFirst`: no other touch was down before this one. */
+  touchLanded(time: number, isFirst: boolean) {
+   if (isFirst) writing = penDown || time - lastPenAt < QUIET_AFTER_PEN_MS;
+  },
+  isWriting: () => writing,
  };
 }

@@ -267,7 +267,11 @@ section
 subtle
 elevated
 interactive
+interactiveFeatured
 ```
+
+`interactiveFeatured` is an `interactive` card for the one item of a list that
+comes first, such as the latest place in "Tiếp tục".
 
 `interactive` may use `asChild` when the entire card is one Link/action target.
 
@@ -497,6 +501,10 @@ button or row style.
   open while several items are being ticked.
 - The consumer passes the breakpoint (`hidden xl:flex` and `xl:hidden`), chosen so the
   content stays readable with the global Sidebar open.
+- Details of one item of a list open over it with `DialogContent placement="sideSheet"`:
+  at the right edge from `md`, from the bottom edge on phones with the same grab handle
+  (`useSheetDrag`). The list keeps its filters, page and scroll position, and the item
+  keeps a real address for a new tab.
 
 Page/section headers let text and actions wrap. Mobile rows protect their
 primary label with `min-w-0`; secondary badges/actions can move below it.

@@ -63,7 +63,7 @@ function pathLength(points: readonly PdfPoint[]): number {
  return length;
 }
 
-/** Whether a pen or brush stroke is a quick back-and-forth scribble rather than writing. */
+/** Whether a pen stroke is a quick back-and-forth scribble rather than writing. */
 export function isPdfScribble(points: readonly PdfPoint[]): boolean {
  if (points.length < 8) return false;
  const box = boundingBox(points);

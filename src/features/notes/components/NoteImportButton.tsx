@@ -90,7 +90,7 @@ export function NoteImportButton({
     ) : (
      <Upload data-icon="inline-start" />
     )}
-    <span className={cn(compactOnTablet && "hidden 2xl:inline")}>
+    <span className={cn(compactOnTablet && "hidden lg:inline")}>
      {pdfImport.isPending ? t("import.pdfImporting") : t("import.button")}
     </span>
    </Button>

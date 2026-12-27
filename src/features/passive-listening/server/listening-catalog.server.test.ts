@@ -6,7 +6,9 @@ vi.mock("server-only", () => ({}));
 
 import { getTextbookLesson } from "@/features/hanzihome/static-json/business-chinese-static-content";
 import {
+ getCourseTextbookCatalog,
  getStudyTextbookCatalog,
+ getTextbookCatalog,
  getTextbookCatalogForBookKeys,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 
@@ -120,6 +122,27 @@ describe("getListeningBooks", () => {
     expect(listeningTrackSchema.safeParse(track).success).toBe(true);
    }
   }
+ });
+
+ it("knows every track by the lesson that the learner marks in the textbook", () => {
+  const lessonIds = new Set(
+   [...getCourseTextbookCatalog(), ...getTextbookCatalog()].flatMap((book) =>
+    book.lessons.map((lesson) => lesson.id),
+   ),
+  );
+  for (const { tracks: bookTracks, lessons } of allBooks) {
+   expect(lessons.flatMap(({ trackIds }) => trackIds)).toEqual(bookTracks.map(({ id }) => id));
+   for (const { id } of lessons) expect(lessonIds.has(id), id).toBe(true);
+  }
+  const lesson = "nhip-cau-lesson-05";
+  const tracksOfLesson = allBooks
+   .flatMap((book) => book.lessons)
+   .flatMap(({ id, trackIds }) => (id === lesson ? trackIds : []));
+  expect(tracksOfLesson).toEqual([
+   "nhip-cau/l05-text",
+   "nhip-cau/l05-reading",
+   "nhip-cau/l05-vocab",
+  ]);
  });
 
  it("lists every recording of these books exactly once, and only files that exist", () => {

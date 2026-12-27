@@ -10,7 +10,7 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Track   | Một bản thu nguyên bài, hoặc từ vựng của một bài đọc liền một mạch. `id` không bao giờ đổi vì playlist trên mọi máy trỏ vào nó. |
 | Book    | Một nguồn track theo thứ tự bài: các bản thu (`book`) hoặc từ vựng (`vocab`) của một giáo trình.                                |
-| List    | Thứ đang xem và có thể phát: tất cả bản thu, một book, hoặc một playlist của người học.                                         |
+| List    | Thứ đang xem và có thể phát: tất cả bản thu, các bài đã đánh dấu, một book, hoặc một playlist của người học.                    |
 | Queue   | Bản chụp của list tại lúc bấm phát. Xem list khác không đụng tới queue; list gốc bị xóa thì queue vẫn chạy.                     |
 | Session | Queue cộng track đang nghe và vị trí, lưu theo tài khoản trên từng máy.                                                         |
 | Line    | Một câu của bài khóa hoặc một từ của track từ vựng, kèm lúc bắt đầu đọc, bản dịch và người nói. Lời bài là các line của track.  |
@@ -60,6 +60,13 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 - Trên máy tính, chuyển bài thì hiện lời bài mới. Mở một list, tạo playlist hoặc bấm tên bài ở thanh phát thì lời đóng lại; đóng rồi thì danh sách còn đúng chỗ đang cuộn. Tải lại trang thì lời vẫn mở.
 - Trên máy tính, track từ vựng hiện mỗi từ một dòng, luôn đủ pinyin và nghĩa. Bản thu bài tập nghe không có mốc từng câu nên không có lời, chỉ có nút `Mở bài`.
 
+### Bài đã đánh dấu
+
+- `Bài đã đánh dấu` là list tự gom, đứng ngay dưới `Tất cả bài nghe`: mọi bản thu rồi tới từ vựng của những bài học mang dấu trang, theo thứ tự giáo trình. Dấu trang là dấu ở trang giáo trình (`bookmarks.lessons`), cùng dữ liệu với `Bài đã đánh dấu` của khung ôn từ. Trang nghe chỉ đọc, không đặt hay bỏ dấu.
+- Đánh dấu hay bỏ dấu một bài thì list đổi theo. Queue đang phát thì không đổi, như mọi list không phải playlist của người học.
+- `Tất cả bài nghe` và từng giáo trình có chip `Đã đánh dấu`, dùng chung được với chip loại bài. List không có bài nào mang dấu thì không có chip. `Chọn bài` của playlist lọc được theo `Bài đã đánh dấu`.
+- Dấu chưa đọc xong thì list báo đang tải chứ không báo trống. Bài mang dấu mà không có gì để nghe thì không nằm trong list.
+
 ### Tua, tốc độ, hẹn giờ
 
 - Thanh tua kéo được bằng tay, chuột và phím. Đang dừng mà tua thì vẫn dừng.
@@ -102,6 +109,7 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 | Danh mục track                      | `server/listening-catalog.server.ts`, dựng lúc build từ JSON giáo trình, vào trang qua props (chỉ metadata)         |
 | List đang xem                       | Query `?list=` của trang                                                                                            |
 | Queue, trạng thái phát, tốc độ, lặp | `runtime/listening-player-store.ts`; chỉ `listening-player.ts` ghi, theo sự kiện của thẻ audio                      |
+| Bài đã đánh dấu                     | `bookmarks.lessons` của learning state, đọc qua `useLearningState`; `lessons` của mỗi book nối bài học với track    |
 | Lời bài đang mở trên máy tính       | Query `?text=1` của trang                                                                                           |
 | Câu và mốc giờ                      | `sentenceAudioCues` trong JSON bài học, ghép thành line ở `model/track-lines.ts`; pinyin tính trên máy              |
 | Bật tắt pinyin và nghĩa             | `runtime/listening-text-store.ts`, lưu theo máy chứ không theo tài khoản                                            |

@@ -721,7 +721,7 @@ test("keeps two Notes drafts separate and requires a choice before overwriting a
     return result.data.revision;
    })
    .toBe(1);
-  await expect(page.getByRole("main").getByTitle("Đã lưu", { exact: true })).toBeVisible();
+  await expect(page.getByTitle("Đã lưu", { exact: true })).toBeVisible();
   const pageB = await context.newPage();
   await pageB.goto(`/vi/notes/${note.id}`);
   const editorB = pageB.locator('.note-editor-scroll [contenteditable="true"]');
@@ -968,4 +968,54 @@ test("fences linked Reader Notes writes through the authenticated API and return
   if (removed.error) throw removed.error;
   await userClient.auth.signOut();
  }
+});
+
+test("opens Studio and textbooks online: word lookup keeps its tools in view and draws strokes", async ({
+ page,
+}) => {
+ await login(page, accountA);
+ await page.setViewportSize({ width: 1440, height: 800 });
+ await page.goto("/vi/inspector");
+ const search = page.getByRole("searchbox", { name: "Tìm từ vựng" });
+ await expect(search).toBeInViewport();
+ // The pager below the last card: reaching it scrolls the cards, not the tools above them.
+ const nextPage = page.getByRole("button", { name: "Trang sau" });
+ await nextPage.last().scrollIntoViewIfNeeded();
+ await expect(nextPage.last()).toBeInViewport();
+ await expect(search).toBeInViewport();
+ await nextPage.last().click();
+ await expect(nextPage.last()).not.toBeInViewport();
+
+ await page.route("https://cdn.jsdelivr.net/npm/hanzi-writer-data@**", (route) =>
+  route.fulfill({
+   json: {
+    strokes: ["M 100 100 L 900 100 L 900 200 Z"],
+    medians: [
+     [
+      [100, 150],
+      [900, 150],
+     ],
+    ],
+   },
+  }),
+ );
+ await page.goto(`/vi/inspector/${encodeURIComponent("尽管")}`);
+ const strokes = page.getByRole("region", { name: "Nét viết" });
+ await expect(strokes.locator("svg path[clip-path]").first()).toBeAttached();
+
+ // In the list a word opens over it: the address, the filters and the page stay where they were.
+ await page.goto("/vi/inspector");
+ const firstWord = page
+  .getByRole("link", { name: /\p{Script=Han}/u })
+  .and(page.locator('[aria-haspopup="dialog"]'));
+ await firstWord.first().click();
+ const sheet = page.getByRole("dialog");
+ await expect(sheet.getByText(/^Từ 1 \/ \d+$/u)).toBeVisible();
+ await expect(sheet.getByRole("region", { name: "Nghĩa theo từng bài" }).first()).toBeVisible();
+ await sheet.getByRole("button", { name: /^Từ sau:/u }).click();
+ await expect(sheet.getByText(/^Từ 2 \/ \d+$/u)).toBeVisible();
+ await expect(page).toHaveURL(/\/vi\/inspector$/u);
+ await sheet.getByRole("button", { name: "Đóng" }).click();
+ await expect(sheet).toBeHidden();
+ await expect(search).toBeVisible();
 });

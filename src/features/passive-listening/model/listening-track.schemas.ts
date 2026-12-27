@@ -43,4 +43,6 @@ export type ListeningBook = {
  shortTitle?: string;
  cover: ListeningCover;
  tracks: readonly ListeningTrack[];
+ /** The lessons behind the tracks, by the id under which a learner marks a lesson. */
+ lessons: readonly { id: string; trackIds: readonly string[] }[];
 };

@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useClientSession } from "@/components/providers/QueryProvider";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
 
-import { reusedVocabularyResponseSchema, vocabularyWordResponseSchema } from "./vocabulary-index";
+import { reusedVocabularyResponseSchema, vocabularyWordSchema } from "./vocabulary-index";
 
 const storeStaleTime = 5 * 60 * 1000;
 
@@ -26,7 +26,7 @@ export function useIsReusedVocabularyWord(hanzi: string) {
  return reused.data?.has(hanzi.trim()) ?? false;
 }
 
-/** Every reading of `hanzi` with the meaning it carries in each lesson, loaded on demand. */
+/** Every reading of `hanzi`, its meaning in each lesson and its characters, loaded on demand. */
 export function useVocabularyWord(hanzi: string, enabled: boolean) {
  const { userId } = useClientSession();
  const word = hanzi.trim();
@@ -37,7 +37,7 @@ export function useVocabularyWord(hanzi: string, enabled: boolean) {
     signal,
    });
    if (!response.ok) throw new Error(`Vocabulary word failed with status ${response.status}`);
-   return vocabularyWordResponseSchema.parse(await response.json()).entries;
+   return vocabularyWordSchema.parse(await response.json());
   },
   enabled: enabled && Boolean(userId) && word.length > 0,
   staleTime: storeStaleTime,

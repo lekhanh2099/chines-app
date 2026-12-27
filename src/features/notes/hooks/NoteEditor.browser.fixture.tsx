@@ -697,7 +697,7 @@ function mount() {
  root.render(
   <NextIntlClientProvider locale={fixtureLocale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
    <QueryClientProvider client={client}>
-    {exportHeaderEnabled ? (
+    {exportHeaderEnabled || libraryMode ? (
      <div className="flex h-dvh min-h-0 flex-col">
       <FixtureHeaderToolbar />
       <div className="min-h-0 flex-1">{workspace}</div>

@@ -78,7 +78,7 @@ function seedSuggestions(client: QueryClient, data: ShadowingVideoSuggestionsRes
 }
 
 describe("SkillsHubVideoSection", () => {
- it("offers the video in progress and hides it from the suggestions", () => {
+ it("hides a video in progress, which the strip above offers, from the suggestions", () => {
   const html = renderSection((client) => {
    client.setQueryData(historyKey, [practiced]);
    seedSuggestions(client, {
@@ -91,10 +91,8 @@ describe("SkillsHubVideoSection", () => {
    });
   });
 
-  expect(html).toContain("Đang luyện · 8/42 câu");
-  expect(html).toContain("Tiếp tục từ câu 9");
   expect(html).toContain('href="/shadowing?v=bbbbbbbbbbb"');
-  expect(html.match(/\/shadowing\?v=aaaaaaaaaaa/gu)).toHaveLength(1);
+  expect(html).not.toContain("/shadowing?v=aaaaaaaaaaa");
   expect(html).not.toContain("kênh chưa phản hồi");
  });
 
@@ -109,7 +107,6 @@ describe("SkillsHubVideoSection", () => {
   });
 
   expect(html).toContain("2 kênh chưa phản hồi nên danh sách có thể thiếu.");
-  expect(html).not.toContain("Tiếp tục từ câu");
  });
 
  it("explains an empty list when every suggested video was practiced", () => {

@@ -42,12 +42,49 @@ type UnifiedVocabStudyHubProps = {
  readonly defaultOpenInline?: boolean;
  /** Page-level action shown beside "Làm tiếp" in the inline layout. */
  readonly headerAction?: ReactNode;
+ /** From `lg`, the hub fills its parent and only the word cards scroll. */
+ readonly fillHeight?: boolean;
 };
+
+/** Short source label for each lesson or IT topic of the deck; names the book when several mix. */
+function useLessonLabels({
+ anyLesson,
+ itCorpus,
+ selectedBookmarkedLessons,
+}: ReturnType<typeof useVocabStudyHubDeck>) {
+ const tHub = useTranslations("BusinessChinese.vocabHub.workspace");
+ return useMemo(() => {
+  const checkedLibraryIds = new Set(anyLesson.checkedLessonIds);
+  const labelledLessons = [
+   ...selectedBookmarkedLessons,
+   ...anyLesson.textbookGroups
+    .flatMap((group) => group.lessons)
+    .filter((lesson) => checkedLibraryIds.has(lesson.id)),
+  ];
+  const isMultiBook = new Set(labelledLessons.map((lesson) => lesson.bookKey)).size > 1;
+  return new Map([
+   ...labelledLessons.map((lesson): [string, string] => [
+    lesson.id,
+    isMultiBook
+     ? tHub("lessonInBook", { book: lesson.bookLabel, number: lesson.number })
+     : tHub("lessonNumber", { number: lesson.number }),
+   ]),
+   ...itCorpus.groups.map((group): [string, string] => [group.id, group.label]),
+  ]);
+ }, [
+  anyLesson.checkedLessonIds,
+  anyLesson.textbookGroups,
+  itCorpus.groups,
+  selectedBookmarkedLessons,
+  tHub,
+ ]);
+}
 
 export function UnifiedVocabStudyHub({
  defaultSource = "bookmarked-lessons",
  defaultOpenInline = false,
  headerAction,
+ fillHeight = false,
 }: UnifiedVocabStudyHubProps) {
  const tHub = useTranslations("BusinessChinese.vocabHub.workspace");
  const weaknessMap = useVocabWeaknessMap();
@@ -130,31 +167,7 @@ export function UnifiedVocabStudyHub({
      ? selectedBookmarkedTitle
      : activeBundle.title;
 
- const lessonLabels = useMemo(() => {
-  const checkedLibraryIds = new Set(anyLesson.checkedLessonIds);
-  const labelledLessons = [
-   ...selectedBookmarkedLessons,
-   ...anyLesson.textbookGroups
-    .flatMap((group) => group.lessons)
-    .filter((lesson) => checkedLibraryIds.has(lesson.id)),
-  ];
-  const isMultiBook = new Set(labelledLessons.map((lesson) => lesson.bookKey)).size > 1;
-  return new Map([
-   ...labelledLessons.map((lesson): [string, string] => [
-    lesson.id,
-    isMultiBook
-     ? tHub("lessonInBook", { book: lesson.bookLabel, number: lesson.number })
-     : tHub("lessonNumber", { number: lesson.number }),
-   ]),
-   ...itCorpus.groups.map((group): [string, string] => [group.id, group.label]),
-  ]);
- }, [
-  anyLesson.checkedLessonIds,
-  anyLesson.textbookGroups,
-  itCorpus.groups,
-  selectedBookmarkedLessons,
-  tHub,
- ]);
+ const lessonLabels = useLessonLabels(deck);
  const selectedWordCount = hasActiveVocab
   ? activeBundle.vocabItems.length
   : isDeferredBookmarkedSummary
@@ -192,11 +205,20 @@ export function UnifiedVocabStudyHub({
  return (
   <section
    aria-labelledby="unified-vocab-hub-heading"
-   className={cn("grid w-full min-w-0 gap-3", !defaultOpenInline && "h-full")}
+   className={cn(
+    "grid w-full min-w-0 gap-3",
+    !defaultOpenInline && "h-full",
+    fillHeight && "lg:h-full lg:min-h-0 lg:grid-rows-[minmax(0,1fr)]",
+   )}
   >
    {defaultOpenInline ? (
     <>
-     <div className="grid min-w-0 gap-3 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-5">
+     <div
+      className={cn(
+       "grid min-w-0 gap-3 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-5",
+       fillHeight && "lg:min-h-0 lg:grid-rows-[minmax(0,1fr)]",
+      )}
+     >
       <UnifiedVocabStudyHubLessonPicker
        deck={deck}
        selectionTitle={
@@ -210,7 +232,13 @@ export function UnifiedVocabStudyHub({
        onLaunchPip={handleLaunchPip}
       />
 
-      <div className="grid min-w-0 content-start gap-3">
+      <div
+       className={cn(
+        "flex min-w-0 flex-col gap-3",
+        // Scrolls only while the vault manager sits above the full-height word list.
+        fillHeight && "scrollbar-soft lg:min-h-0 lg:overflow-y-auto",
+       )}
+      >
        {vaultManager ? (
         <Card variant="section" padding="md">
          {vaultManager}
@@ -249,6 +277,7 @@ export function UnifiedVocabStudyHub({
           </div>
          }
          isExternalOpen={isPipActive}
+         fillHeight={fillHeight}
          activeBundle={activeBundle}
          lessonLabels={lessonLabels}
          onReturnFromExternal={() => {

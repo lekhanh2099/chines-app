@@ -88,6 +88,7 @@ function libraryFolder(id: string, overrides: Partial<NoteFolder> = {}): NoteFol
 describe("complete library policies", () => {
  const filterInput: Parameters<typeof filterNoteLibrary>[1] = {
   view: "recent",
+  pdfNoteIds: new Set<string>(),
   category: "all",
   sourceHost: "all",
   searchQuery: "",
@@ -194,11 +195,11 @@ describe("complete library policies", () => {
     ],
    }),
   ];
-  expect(countNoteLibraryView(notes, "recent")).toBe(2);
-  expect(countNoteLibraryView(notes, "lesson")).toBe(2);
-  expect(countNoteLibraryView(notes, "quick")).toBe(1);
-  expect(countNoteLibraryView(notes, "unfiled")).toBe(1);
-  expect(countNoteLibraryView(notes, "completed")).toBe(1);
+  expect(countNoteLibraryView(notes, "recent", new Set())).toBe(2);
+  expect(countNoteLibraryView(notes, "lesson", new Set())).toBe(2);
+  expect(countNoteLibraryView(notes, "quick", new Set())).toBe(1);
+  expect(countNoteLibraryView(notes, "unfiled", new Set())).toBe(1);
+  expect(countNoteLibraryView(notes, "completed", new Set())).toBe(1);
   expect(countNotesInFolder(notes, "f")).toBe(1);
  });
 

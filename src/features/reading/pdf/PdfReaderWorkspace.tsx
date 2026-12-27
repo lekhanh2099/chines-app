@@ -1,7 +1,7 @@
 "use client";
 
 import { Download, Info } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -25,7 +25,7 @@ import { usePdfAnnotations } from "@/features/reading/pdf/usePdfAnnotations";
 import { usePdfInkTools, usePdfPageInk } from "@/features/reading/pdf/usePdfPageInk";
 import { usePdfPageViewport } from "@/features/reading/pdf/usePdfPageViewport";
 import {
- pdfPageWidthRem,
+ pdfPageInlineSize,
  pdfHref,
  importedPdfAssetId,
 } from "@/features/reading/pdf/pdf-viewer-utils";
@@ -177,7 +177,6 @@ export function PdfReaderWorkspace({
 
 function PdfPageViewer({ asset }: { asset: ReaderPdfAsset }) {
  const t = useTranslations("Reader.pdf");
- const pageRef = useRef<HTMLDivElement>(null);
  const common = useTranslations("Common");
  const {
   strokes,
@@ -195,7 +194,8 @@ function PdfPageViewer({ asset }: { asset: ReaderPdfAsset }) {
  const {
   viewerRef,
   zoom,
-  setZoom,
+  zoomIn,
+  zoomOut,
   fitToContainer,
   setFitToContainer,
   isFullscreen,
@@ -234,7 +234,8 @@ function PdfPageViewer({ asset }: { asset: ReaderPdfAsset }) {
    <PdfPageViewerHeader
     asset={asset}
     zoom={zoom}
-    setZoom={setZoom}
+    zoomIn={zoomIn}
+    zoomOut={zoomOut}
     fitToContainer={fitToContainer}
     setFitToContainer={setFitToContainer}
     toggleFullscreen={toggleFullscreen}
@@ -289,12 +290,12 @@ function PdfPageViewer({ asset }: { asset: ReaderPdfAsset }) {
 
     <div className="grid justify-items-center gap-3">
      <div
-      ref={pageRef}
+      data-pdf-page={asset.pdfPage}
       className={cn(
        "relative min-w-[18.75rem] bg-surface shadow-lg",
        fitToContainer ? "w-full max-w-[60rem]" : "max-w-none",
       )}
-      style={fitToContainer ? undefined : { inlineSize: `${pdfPageWidthRem(zoom)}rem` }}
+      style={fitToContainer ? undefined : { inlineSize: pdfPageInlineSize(zoom) }}
      >
       {imageFailed ? (
        <div className="grid min-h-[60dvh] place-content-center gap-3 p-4 text-center">

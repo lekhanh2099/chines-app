@@ -1,4 +1,4 @@
-import { getVocabularyEntries } from "@/features/hanzihome/vocabulary-index/vocabulary-index.server";
+import { getVocabularyWord } from "@/features/hanzihome/vocabulary-index/vocabulary-index.server";
 import {
  apiError,
  privateNoStoreJson,
@@ -22,9 +22,7 @@ export async function GET(_request: Request, context: RouteContext) {
  if (!hanzi) return apiError("Missing word", 400, "INVALID_VOCABULARY_WORD");
 
  try {
-  return privateNoStoreJson({
-   entries: await getVocabularyEntries({ ownerId: auth.context.user.id, hanzi }),
-  });
+  return privateNoStoreJson(await getVocabularyWord({ ownerId: auth.context.user.id, hanzi }));
  } catch {
   return apiError("Could not load vocabulary word", 503, "VOCABULARY_UNAVAILABLE");
  }

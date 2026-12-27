@@ -9,6 +9,7 @@ import {
  ChevronUp,
  Clock3,
  Ellipsis,
+ FileText,
  Folder,
  FolderPlus,
  Inbox,
@@ -78,6 +79,7 @@ const smartViewDefinitions: Array<{
  icon: typeof Clock3;
 }> = [
  { value: "recent", icon: Clock3 },
+ { value: "pdf", icon: FileText },
  { value: "inbox", icon: Bookmark },
  { value: "reading", icon: BookOpen },
  { value: "completed", icon: CheckCircle2 },
@@ -96,6 +98,7 @@ export function useNoteLibraryViewLabel(activeView: NoteLibraryView, folders: No
 
 export function NotesLibraryNavigator({
  notes,
+ pdfNoteIds,
  folders,
  activeView,
  onViewChange,
@@ -103,6 +106,7 @@ export function NotesLibraryNavigator({
  onNavigate,
 }: {
  notes: NoteListItem[];
+ pdfNoteIds: Parameters<typeof countNoteLibraryView>[2];
  folders: NoteFolder[];
  activeView: NoteLibraryView;
  onViewChange: (view: NoteLibraryView) => void;
@@ -183,7 +187,7 @@ export function NotesLibraryNavigator({
       <SidePanelRow
        key={value}
        leading={<Icon />}
-       trailing={<SidePanelCount>{countNoteLibraryView(notes, value)}</SidePanelCount>}
+       trailing={<SidePanelCount>{countNoteLibraryView(notes, value, pdfNoteIds)}</SidePanelCount>}
        active={activeView === value}
        aria-pressed={activeView === value}
        onClick={() => chooseView(value)}

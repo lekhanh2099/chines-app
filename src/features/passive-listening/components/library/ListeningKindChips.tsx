@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Plus } from "lucide-react";
+import { Bookmark, Check, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Chip } from "@/components/ui/actions/chip";
@@ -9,21 +9,24 @@ import { Typography } from "@/components/ui/display/typography";
 import type { countTrackKinds } from "../../model/listening-lists";
 import type { ListeningTrackKind } from "../../model/listening-track.schemas";
 
-/** One kind of recording at a time, and the choice to have the exercises of the books as well. */
+/** One kind of recording at a time, only the marked lessons, and the exercises of the books as well. */
 export function ListeningKindChips({
  kinds,
  activeKind,
  onKindChange,
+ marked,
  exercises,
 }: {
  kinds: ReturnType<typeof countTrackKinds>;
  activeKind?: ListeningTrackKind;
  onKindChange: (kind?: ListeningTrackKind) => void;
+ /** Missing for a list without marked lessons, and for the list that has nothing else. */
+ marked?: { count: number; isOnly: boolean; setOnly: (isOnly: boolean) => void };
  /** Missing for a list without exercises to offer. */
  exercises?: { isIncluded: boolean; setIncluded: (isIncluded: boolean) => void };
 }) {
  const t = useTranslations("PassiveListening");
- if (kinds.length < 2 && !exercises) return null;
+ if (kinds.length < 2 && !marked && !exercises) return null;
 
  const total = kinds.reduce((sum, { count }) => sum + count, 0);
  const choices = [
@@ -56,6 +59,19 @@ export function ListeningKindChips({
       </Chip>
      ))}
     </div>
+   ) : null}
+   {marked ? (
+    <Chip
+     size="lg"
+     variant={marked.isOnly ? "accent" : "default"}
+     pressed={marked.isOnly}
+     className="min-h-9"
+     onClick={() => marked.setOnly(!marked.isOnly)}
+    >
+     <Bookmark aria-hidden="true" className={marked.isOnly ? "fill-current" : undefined} />
+     {t("list.markedOnly")}
+     <span className="font-medium tabular-nums">{marked.count}</span>
+    </Chip>
    ) : null}
    {exercises ? (
     <Chip

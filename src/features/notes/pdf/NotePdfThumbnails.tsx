@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type RefCallback } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefCallback } from "react";
 import { useTranslations } from "next-intl";
 
 import { ActionCard } from "@/components/ui/actions/action-card";
@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/display/badge";
 import { NotePdfPageCanvas } from "./NotePdfPageCanvas";
 import type { PdfDocument } from "./pdfjs-loader";
 
-/** One thumbnail; its page is drawn only once it scrolls near the sidebar viewport. */
+/** One thumbnail; its page is drawn only while it is near the sidebar viewport. */
 function Thumbnail({
  document,
  pageNumber,
@@ -31,12 +31,10 @@ function Thumbnail({
  useEffect(() => {
   const box = boxRef.current;
   if (!box) return;
-  const observer = new IntersectionObserver(
-   ([entry]) => {
-    if (entry?.isIntersecting) setNear(true);
-   },
-   { root, rootMargin: "200% 0px" },
-  );
+  const observer = new IntersectionObserver(([entry]) => setNear(Boolean(entry?.isIntersecting)), {
+   root,
+   rootMargin: "200% 0px",
+  });
   observer.observe(box);
   return () => observer.disconnect();
  }, [root]);
@@ -78,11 +76,14 @@ export function NotePdfThumbnails({
  aspectRatio,
  currentPage,
  onSelect,
+ navigator,
 }: {
  document: PdfDocument;
  aspectRatio: number;
  currentPage: number;
  onSelect: (page: number) => void;
+ /** Page controls above the thumbnails, where no toolbar shows them. */
+ navigator?: ReactNode;
 }) {
  const t = useTranslations("Notes.editor.pdf");
  const [root, setRoot] = useState<HTMLElement>();
@@ -93,23 +94,32 @@ export function NotePdfThumbnails({
 
  return (
   <nav
-   ref={rootRef}
    aria-label={t("pages")}
-   className="relative grid min-h-0 content-start gap-2 overflow-y-auto overscroll-contain border-e border-border-subtle bg-surface p-2.5 scrollbar-soft"
+   className="flex min-h-0 min-w-0 flex-1 flex-col border-e border-border-subtle bg-surface"
   >
-   {root
-    ? Array.from({ length: document.numPages }, (_, index) => (
-       <Thumbnail
-        key={index + 1}
-        document={document}
-        pageNumber={index + 1}
-        aspectRatio={aspectRatio}
-        current={index + 1 === currentPage}
-        root={root}
-        onSelect={onSelect}
-       />
-      ))
-    : null}
+   {navigator ? (
+    <div className="flex shrink-0 justify-center border-b border-border-subtle p-1">
+     {navigator}
+    </div>
+   ) : null}
+   <div
+    ref={rootRef}
+    className="relative grid min-h-0 flex-1 content-start gap-2 overflow-y-auto overscroll-contain p-2.5 scrollbar-soft"
+   >
+    {root
+     ? Array.from({ length: document.numPages }, (_, index) => (
+        <Thumbnail
+         key={index + 1}
+         document={document}
+         pageNumber={index + 1}
+         aspectRatio={aspectRatio}
+         current={index + 1 === currentPage}
+         root={root}
+         onSelect={onSelect}
+        />
+       ))
+     : null}
+   </div>
   </nav>
  );
 }

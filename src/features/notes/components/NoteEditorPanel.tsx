@@ -1,57 +1,34 @@
 "use client";
 
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
-import { useSelector } from "@tanstack/react-store";
-import { createPortal } from "react-dom";
-import { FileText, SlidersHorizontal } from "lucide-react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Editor } from "@/components/editor/Editor";
 import { SplitViewEditor } from "@/components/editor/SplitViewEditor";
-import { Button } from "@/components/ui/actions/button";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Input } from "@/components/ui/forms/input";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
 import { Typography } from "@/components/ui/display/typography";
 import { NoteLibraryMetadataDialog } from "@/features/notes/components/NoteLibraryMetadataDialog";
 import { NoteConflictDialog } from "@/features/notes/components/NoteConflictDialog";
+import { useNoteLayout } from "@/features/notes/hooks/useNoteLayout";
 import { useNoteEditor } from "@/features/notes/hooks/useNoteEditor";
 import { NotePdfPanel } from "@/features/notes/pdf/NotePdfPanel";
 import { useNotePdf } from "@/features/notes/pdf/useNotePdf";
-import { focusModeStore } from "@/stores/shell/focus-mode-store";
 import { noteTabsStore } from "@/stores/notes/note-tabs-store";
 import { NoteEditorDeleteDialog } from "./NoteEditorDeleteDialog";
-import { NoteEditorDesktopActions } from "./NoteEditorDesktopActions";
-import { NoteEditorMobileActionsSheet } from "./NoteEditorMobileActionsSheet";
-import { SaveStatusBadge } from "./NoteEditorSaveStatusBadge";
+import { NoteHeaderActions, type NotePdfHeaderParts } from "./NoteHeaderActions";
 import { useNoteEditorPanelSync } from "./useNoteEditorPanelSync";
 
 interface NoteEditorPanelProps {
  noteId: string;
  isVisible: boolean;
- mobileHeaderActionsContainer?: HTMLElement | null;
- desktopActionsContainer?: HTMLElement | null;
+ /** The app header element that receives the visible note's actions. */
+ headerSlot?: HTMLElement;
 }
 
-const mobileReadOnlyQuery = "(max-width: 767px)";
-
-function subscribeToMobileViewport(onChange: () => void) {
- const media = window.matchMedia(mobileReadOnlyQuery);
- media.addEventListener("change", onChange);
- return () => media.removeEventListener("change", onChange);
-}
-
-function getMobileViewportSnapshot() {
- return window.matchMedia(mobileReadOnlyQuery).matches;
-}
-
-export function NoteEditorPanel({
- noteId,
- isVisible,
- mobileHeaderActionsContainer,
- desktopActionsContainer,
-}: NoteEditorPanelProps) {
+export function NoteEditorPanel({ noteId, isVisible, headerSlot }: NoteEditorPanelProps) {
  const t = useTranslations("Notes.editor");
  const common = useTranslations("Common");
  const notesLabels = useTranslations("Notes");
@@ -89,25 +66,21 @@ export function NoteEditorPanel({
   if (pdfAttachmentId) setIsPdfView(true);
  }
  const { forgetDeletedNotePdf } = notePdf;
- const handleTogglePdfView = () => setIsPdfView((current) => !current);
- const pdfViewLabel = isPdfView ? t("pdf.close") : t("pdf.open");
+
+ // Every open tab keeps its data in sync, but its editor or PDF is built the
+ // first time the tab is shown, so opening one note does not open them all.
+ const [wasShown, setWasShown] = useState(isVisible);
+ if (isVisible && !wasShown) setWasShown(true);
 
  const { closeTab } = noteTabsStore.actions;
- const focusModeEnabled = useSelector(focusModeStore, (state) => state.enabled);
 
  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
- const [mobileActionsOpen, setMobileActionsOpen] = useState(false);
  const [metadataOpen, setMetadataOpen] = useState(false);
- const isMobileViewport = useSyncExternalStore(
-  subscribeToMobileViewport,
-  getMobileViewportSnapshot,
-  () => false,
- );
+ const { isPhone } = useNoteLayout();
  const [readOnlyOverride, setReadOnlyOverride] = useState<boolean | null>(null);
- const isReadOnlyMode = readOnlyOverride ?? isMobileViewport;
+ const isReadOnlyMode = readOnlyOverride ?? isPhone;
  const [isToolbarVisible, setIsToolbarVisible] = useState(true);
  const importInputRef = useRef<HTMLInputElement>(null);
- const mobileActionsTriggerRef = useRef<HTMLButtonElement>(null);
  const { isSplitView, handleToggleSplitView } = useNoteEditorPanelSync({
   noteId,
   isVisible,
@@ -157,6 +130,37 @@ export function NoteEditorPanel({
   void retrySave().catch(() => toast.error(t("save.error")));
  };
 
+ const view = isSplitView ? "split" : isPdfView ? "pdf" : "note";
+ const changeView = (next: string) => {
+  if ((next === "split") !== isSplitView) handleToggleSplitView();
+  // A split view starts with the PDF beside the note when there is one.
+  setIsPdfView(next === "split" ? Boolean(notePdf.attachment) : next === "pdf");
+ };
+ const renderHeader = (pdf?: NotePdfHeaderParts) =>
+  isVisible ? (
+   <NoteHeaderActions
+    slot={headerSlot}
+    pdf={pdf}
+    view={view}
+    onViewChange={changeView}
+    pdfInSplit={isPdfView}
+    onPdfInSplitChange={setIsPdfView}
+    saveStatus={displaySaveStatus}
+    onRetrySave={handleRetrySave}
+    isReadOnly={isReadOnlyMode}
+    onReadOnlyChange={setReadOnlyOverride}
+    isToolbarVisible={isToolbarVisible}
+    onToolbarVisibleChange={setIsToolbarVisible}
+    isImporting={isImporting}
+    onImport={() => importInputRef.current?.click()}
+    onExport={handleExport}
+    onEditMetadata={() => setMetadataOpen(true)}
+    onDelete={() => setShowDeleteConfirm(true)}
+   />
+  ) : null;
+
+ if (!wasShown) return null;
+
  return (
   <div
    className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-bg-primary"
@@ -202,84 +206,8 @@ export function NoteEditorPanel({
       }}
      />
 
-     {mobileHeaderActionsContainer && isVisible
-      ? createPortal(
-         <div className="flex items-center gap-0.5 xl:hidden">
-          <SaveStatusBadge status={displaySaveStatus} onRetry={handleRetrySave} />
-          <Button
-           type="button"
-           variant="navigationRail"
-           size="icon"
-           className="shrink-0 xl:hidden"
-           aria-pressed={isPdfView}
-           aria-label={pdfViewLabel}
-           title={pdfViewLabel}
-           onClick={handleTogglePdfView}
-          >
-           <FileText />
-          </Button>
-          <Button
-           type="button"
-           variant="ghost"
-           size="icon"
-           className="shrink-0 xl:hidden"
-           ref={mobileActionsTriggerRef}
-           aria-label={t("options")}
-           title={t("options")}
-           aria-haspopup="dialog"
-           aria-expanded={mobileActionsOpen}
-           onClick={() => setMobileActionsOpen(true)}
-          >
-           <SlidersHorizontal />
-          </Button>
-         </div>,
-         mobileHeaderActionsContainer,
-        )
-      : null}
-
-     {desktopActionsContainer && isVisible
-      ? createPortal(
-         <NoteEditorDesktopActions
-          note={note}
-          displaySaveStatus={displaySaveStatus}
-          handleRetrySave={handleRetrySave}
-          importInputRef={importInputRef}
-          isReadOnlyMode={isReadOnlyMode}
-          setReadOnlyOverride={setReadOnlyOverride}
-          isToolbarVisible={isToolbarVisible}
-          setIsToolbarVisible={setIsToolbarVisible}
-          isSplitView={isSplitView}
-          handleToggleSplitView={handleToggleSplitView}
-          isImporting={isImporting}
-          handleExport={handleExport}
-          setShowDeleteConfirm={setShowDeleteConfirm}
-          isPdfView={isPdfView}
-          handleTogglePdfView={handleTogglePdfView}
-         />,
-         desktopActionsContainer,
-        )
-      : null}
-
-     <NoteEditorMobileActionsSheet
-      noteId={noteId}
-      mobileActionsOpen={mobileActionsOpen}
-      setMobileActionsOpen={setMobileActionsOpen}
-      mobileActionsTriggerRef={mobileActionsTriggerRef}
-      importInputRef={importInputRef}
-      isReadOnlyMode={isReadOnlyMode}
-      setReadOnlyOverride={setReadOnlyOverride}
-      isSplitView={isSplitView}
-      handleToggleSplitView={handleToggleSplitView}
-      isToolbarVisible={isToolbarVisible}
-      setIsToolbarVisible={setIsToolbarVisible}
-      setMetadataOpen={setMetadataOpen}
-      setShowDeleteConfirm={setShowDeleteConfirm}
-      isImporting={isImporting}
-      focusModeEnabled={focusModeEnabled}
-      handleExport={handleExport}
-      isPdfView={isPdfView}
-      handleTogglePdfView={handleTogglePdfView}
-     />
+     {/* The PDF side draws the header itself, with its own actions in it. */}
+     {isPdfView ? null : renderHeader()}
 
      {metadataOpen ? (
       <NoteLibraryMetadataDialog note={note} open onOpenChange={setMetadataOpen} hideTrigger />
@@ -296,13 +224,15 @@ export function NoteEditorPanel({
 
      {isPdfView && !isSplitView ? (
       <div className="min-h-0 flex-1 overflow-hidden">
-       <NotePdfPanel notePdf={notePdf} />
+       <NotePdfPanel notePdf={notePdf} renderHeader={renderHeader} />
       </div>
      ) : isSplitView ? (
       <div className="min-h-0 flex-1 overflow-hidden">
        <SplitViewEditor
         key={`split-${importVersion}`}
-        leadingPane={isPdfView ? <NotePdfPanel notePdf={notePdf} /> : undefined}
+        leadingPane={
+         isPdfView ? <NotePdfPanel notePdf={notePdf} renderHeader={renderHeader} /> : undefined
+        }
         noteId={noteId}
         noteContent={noteContent}
         readingContent={readingContent}

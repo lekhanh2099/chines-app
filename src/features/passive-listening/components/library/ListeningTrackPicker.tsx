@@ -24,6 +24,7 @@ export function ListeningTrackPicker({
  playlist,
  commands,
  includeExercises,
+ markedIds,
  isOpen,
  onDone,
 }: {
@@ -31,6 +32,7 @@ export function ListeningTrackPicker({
  playlist: EditablePlaylist;
  commands: PlaylistCommands;
  includeExercises: boolean;
+ markedIds?: ReadonlySet<string>;
  isOpen: boolean;
  onDone: () => void;
 }) {
@@ -50,6 +52,7 @@ export function ListeningTrackPicker({
    books={books}
    selectedIds={new Set(playlist.trackIds)}
    includeExercises={includeExercises}
+   markedIds={markedIds}
    onCheckedChange={(trackIds, checked) => {
     if (checked) commands.addTracks(playlist, trackIds);
     // The tick itself brings a single track back.

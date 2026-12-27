@@ -5,7 +5,6 @@ import { describe, expect, it, vi } from "vitest";
 
 import { ContinueLearningPanel } from "@/features/home/components/ContinueLearningPanel";
 import { RecentNotesPanel } from "@/features/home/components/RecentNotesPanel";
-import { TodayFocusWidget } from "@/features/home/components/TodayFocusWidget";
 import { buildHomeResumeBooks } from "@/features/home/home-dashboard.utils";
 import type { HomeDashboardModel, HomeLessonTarget } from "@/features/home/types";
 import type { AppLocale } from "@/i18n/config";
@@ -25,8 +24,15 @@ const lesson = {
  isRecent: true,
 } satisfies HomeLessonTarget;
 
+/** Stands in "Tiếp tục" above the panel, which therefore leaves it out. */
+const latestBook = {
+ id: "latest",
+ title: "Latest volume",
+ lesson: { ...lesson, href: "/hanzihome?lesson=9" },
+};
+
 const localeCases = [
- { locale: "vi", heading: "Học tiếp", module: "Từ vựng", lesson: "Bài 1: 你好" },
+ { locale: "vi", heading: "Giáo trình đang học", module: "Từ vựng", lesson: "Bài 1: 你好" },
 ] satisfies ReadonlyArray<{
  locale: AppLocale;
  heading: string;
@@ -35,27 +41,7 @@ const localeCases = [
 }>;
 
 describe("Home messages", () => {
- it("omits legacy Learning Loop banner and personal vocab progress from TodayFocusWidget", async () => {
-  const messages = await loadAppMessages("vi");
-  const emptyMarkup = renderToStaticMarkup(
-   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <TodayFocusWidget book={{ id: "book", title: "Book", lesson: null }} />
-   </NextIntlClientProvider>,
-  );
-  expect(emptyMarkup).toBe("");
-
-  const markup = renderToStaticMarkup(
-   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <TodayFocusWidget book={{ id: "book", title: "HSK 1", lesson }} />
-   </NextIntlClientProvider>,
-  );
-  expect(markup).toContain("Bài 1: 你好");
-  expect(markup).toContain('href="/hanzihome?lesson=1"');
-  expect(markup).not.toContain('href="/learning-loop"');
-  expect(markup).not.toContain("Tiến độ từ vựng cá nhân");
- });
-
- it("keeps a resumed Khẩu ngữ review title in both continuation surfaces", async () => {
+ it("keeps a resumed Khẩu ngữ review title in the list of other books", async () => {
   const messages = await loadAppMessages("vi");
   const review = {
    ...lesson,
@@ -75,11 +61,13 @@ describe("Home messages", () => {
   ];
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <ContinueLearningPanel books={buildHomeResumeBooks(courses, undefined)} unavailable={false} />
-    <TodayFocusWidget book={courses[0].books[0]} />
+    <ContinueLearningPanel
+     books={[latestBook, ...buildHomeResumeBooks(courses, undefined)]}
+     unavailable={false}
+    />
    </NextIntlClientProvider>,
   );
-  expect(markup.match(/ÔN TẬP 4: 国际婚姻/gu)).toHaveLength(2);
+  expect(markup.match(/ÔN TẬP 4: 国际婚姻/gu)).toHaveLength(1);
   expect(markup).not.toContain("Bài 24");
   expect(markup).toContain(review.href.replaceAll("&", "&amp;"));
  });
@@ -88,7 +76,10 @@ describe("Home messages", () => {
   const messages = await loadAppMessages(testCase.locale);
   const markup = renderToStaticMarkup(
    <NextIntlClientProvider locale={testCase.locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
-    <ContinueLearningPanel books={[{ id: "book", title: "HSK 1", lesson }]} unavailable={false} />
+    <ContinueLearningPanel
+     books={[latestBook, { id: "book", title: "HSK 1", lesson }]}
+     unavailable={false}
+    />
    </NextIntlClientProvider>,
   );
 
@@ -123,11 +114,15 @@ describe("Home messages", () => {
      messages={messages}
      timeZone="Asia/Ho_Chi_Minh"
     >
-     <ContinueLearningPanel books={buildHomeResumeBooks(courses, undefined)} unavailable={false} />
+     <ContinueLearningPanel
+      books={[latestBook, ...buildHomeResumeBooks(courses, undefined)]}
+      unavailable={false}
+     />
     </NextIntlClientProvider>,
    );
 
    expect(markup.split(`href="${lesson.href}"`)).toHaveLength(2);
+   expect(markup).not.toContain("Latest volume");
    expect(markup).toContain("Continued volume");
    expect(markup).not.toContain("Unstarted volume");
    expect(markup).not.toContain("Empty volume");

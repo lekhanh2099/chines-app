@@ -28,6 +28,8 @@ export function SkillsHubWeekStrip() {
  if (!isClient) return null;
 
  const week = resolvePracticeWeek(ledger.practiceDates, now);
+ // The formatter names days in the time zone of the server, the day before for a learner east of it.
+ const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
  const practisedCount = week.filter((day) => day.practised).length;
 
  return (
@@ -45,7 +47,7 @@ export function SkillsHubWeekStrip() {
        weight={day.isToday ? "semibold" : "normal"}
        aria-hidden="true"
       >
-       {format.dateTime(day.date, { weekday: "narrow" })}
+       {format.dateTime(day.date, { weekday: "narrow", timeZone })}
       </Typography>
       <span
        aria-hidden="true"
@@ -56,7 +58,7 @@ export function SkillsHubWeekStrip() {
        }
       />
       <span className="sr-only">
-       {format.dateTime(day.date, { weekday: "long" })}:{" "}
+       {format.dateTime(day.date, { weekday: "long", timeZone })}:{" "}
        {day.practised ? t("practised") : t("notPractised")}
       </span>
      </li>

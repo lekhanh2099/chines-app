@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type ComponentProps } from "react";
-import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -13,7 +12,7 @@ import { PdfInkQuickActions } from "@/features/reading/pdf/PdfInkQuickActions";
 import { usePdfAnnotations } from "@/features/reading/pdf/usePdfAnnotations";
 import { usePdfPageInk, type usePdfInkTools } from "@/features/reading/pdf/usePdfPageInk";
 import { NotePdfPageCanvas } from "./NotePdfPageCanvas";
-import { NotePdfToolbar } from "./NotePdfToolbar";
+import { NotePdfCommands } from "./NotePdfCommands";
 import type { PdfDocument } from "./pdfjs-loader";
 
 // Ink is kept on the device as it is drawn and pushed to the server when the
@@ -21,15 +20,15 @@ import type { PdfDocument } from "./pdfjs-loader";
 // tab closes) — and, while it stays open, once every five minutes.
 const SAVE_EVERY_MS = 5 * 60 * 1000;
 
-type ToolbarProps = Omit<
- ComponentProps<typeof NotePdfToolbar>,
+type CommandProps = Omit<
+ ComponentProps<typeof NotePdfCommands>,
  "ink" | "annotations" | "pageNumber"
 >;
 
 /**
  * One page of the vertically scrolling note PDF with its own ink. Mounted only
- * while near the viewport; the current page also renders the command bar into
- * the viewer's toolbar slot, so undo/redo and save state follow that page.
+ * while near the viewport; the current page also places the controls
+ * (`NotePdfCommands`), so undo/redo and save state follow that page.
  */
 export function NotePdfPage({
  document,
@@ -38,8 +37,7 @@ export function NotePdfPage({
  aspectRatio,
  tools,
  isCurrent,
- toolbarSlot,
- toolbarProps,
+ commandProps,
 }: {
  document: PdfDocument;
  attachmentId: string;
@@ -48,8 +46,7 @@ export function NotePdfPage({
  aspectRatio: number;
  tools: ReturnType<typeof usePdfInkTools>;
  isCurrent: boolean;
- toolbarSlot: HTMLElement;
- toolbarProps: ToolbarProps;
+ commandProps: CommandProps;
 }) {
  const t = useTranslations("Notes.editor.pdf");
  const reader = useTranslations("Reader.pdf");
@@ -78,17 +75,14 @@ export function NotePdfPage({
 
  return (
   <>
-   {isCurrent
-    ? createPortal(
-       <NotePdfToolbar
-        {...toolbarProps}
-        pageNumber={pageNumber}
-        ink={ink}
-        annotations={annotations}
-       />,
-       toolbarSlot,
-      )
-    : null}
+   {isCurrent ? (
+    <NotePdfCommands
+     {...commandProps}
+     pageNumber={pageNumber}
+     ink={ink}
+     annotations={annotations}
+    />
+   ) : null}
 
    {conflict.active ? (
     <PdfAnnotationConflict

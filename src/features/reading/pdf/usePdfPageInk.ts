@@ -11,16 +11,16 @@ import {
 } from "@/lib/storage/versioned-storage";
 
 import {
+ appendPdfStrokePoints,
  createPdfStroke,
  erasePdfStrokesAtPoint,
  type PdfDrawingTool,
  type PdfPoint,
  type PdfStroke,
- updateStrokeAtId,
 } from "@/features/reading/pdf/pdf-annotations";
 import type { usePdfAnnotations } from "@/features/reading/pdf/usePdfAnnotations";
 import { createPdfInkPointerGate } from "@/features/reading/pdf/pdf-ink-pointer-gate";
-import { finishPdfBrushStroke, liveBrushWidth } from "@/features/reading/pdf/pdf-brush-strokes";
+import { createPdfPanMomentum } from "@/features/reading/pdf/pdf-pan-momentum";
 import { pdfStrokesErasedByScribble } from "@/features/reading/pdf/pdf-scribble-erase";
 import { normalizedPdfPoint } from "@/features/reading/pdf/pdf-viewer-utils";
 
@@ -29,11 +29,6 @@ type PdfEditorTool = PdfDrawingTool | "eraser";
 export const PEN_COLORS = ["#ef4444", "#2563eb", "#16a34a", "#f59e0b", "#111827"];
 
 type PdfAnnotations = ReturnType<typeof usePdfAnnotations>;
-
-/** Handwriting on a tablet is about this tall on screen (CSS pixels) until the writer's own size is known. */
-const DEFAULT_SCREEN_EM_PX = 40;
-/** The remembered on-screen character size is updated when it moves by more than this share. */
-const SCREEN_EM_CHANGE = 0.1;
 
 /** Holding the pen this long without moving opens the quick-action menu (0 turns it off)… */
 const DEFAULT_QUICK_ACTIONS_HOLD_MS = 2000;
@@ -50,14 +45,18 @@ const roundedPdfPoint = (point: PdfPoint): PdfPoint => ({
 });
 
 /**
- * What the ink layer shows on top of the saved ink: the gesture in progress,
- * the eraser's reach while erasing (radius 0 when hidden, in page widths) and
- * the quick-action menu opened by holding the pen still.
+ * What the ink layer shows while a gesture is in progress: the finished strokes
+ * under it, the stroke being drawn (none or one) with the points the browser
+ * predicts next (shown only, never kept), the eraser's reach (radius 0 when
+ * hidden, in page widths) and the quick-action menu opened by holding the pen
+ * still.
  */
 type LiveInk = {
  active: boolean;
  strokes: PdfStroke[];
- eraser: { x: number; y: number; radius: number };
+ drawing: PdfStroke[];
+ predicted: PdfPoint[];
+ eraser: { x: number; y: number; radius: number; aspect: number };
  menu: { open: boolean; x: number; y: number };
 };
 
@@ -65,7 +64,9 @@ const createLiveInkStore = () => {
  const idle: LiveInk = {
   active: false,
   strokes: [],
-  eraser: { x: 0, y: 0, radius: 0 },
+  drawing: [],
+  predicted: [],
+  eraser: { x: 0, y: 0, radius: 0, aspect: 1 },
   menu: { open: false, x: 0, y: 0 },
  };
  return createStore(idle);
@@ -76,28 +77,6 @@ function useStoredSwitch(key: string, fallback: boolean) {
  const config = { key, version: 1, schema: z.boolean(), fallback };
  const [value, setValue] = useState(() => readVersionedStorage(getBrowserStorage(), config));
  const update = (next: boolean) => {
-  setValue(next);
-  writeVersionedStorage(getBrowserStorage(), config, next);
- };
- return { value, update };
-}
-
-/**
- * The writer's usual Kaishu character size on screen, in CSS pixels: people
- * keep writing at about the same size on the glass whatever the zoom, so it
- * sizes the first strokes of a page before any character there is finished.
- */
-function useStoredScreenEm() {
- const config = {
-  key: "hanzihome-pdf-brush-screen-em",
-  version: 1,
-  schema: z.number().positive(),
-  fallback: DEFAULT_SCREEN_EM_PX,
- };
- const [value, setValue] = useState(() => readVersionedStorage(getBrowserStorage(), config));
- const update = (next: number) => {
-  // Only a real change is remembered, not every stroke's rounding.
-  if (Math.abs(next - value) < value * SCREEN_EM_CHANGE) return;
   setValue(next);
   writeVersionedStorage(getBrowserStorage(), config, next);
  };
@@ -120,7 +99,31 @@ function useStoredHold() {
  return { value, update };
 }
 
-/** Owns the ink tool choice (tool, colour, widths); it can outlive a single page. */
+const PEN_WIDTH = 4;
+const pensSchema = z
+ .array(z.object({ color: z.string().min(1), width: z.number().min(1).max(12) }))
+ .length(3);
+const pensStorage = {
+ key: "hanzihome-pdf-pens",
+ version: 1,
+ schema: pensSchema,
+ fallback: ["#2563eb", "#ef4444", "#111827"].map((color) => ({ color, width: PEN_WIDTH })),
+};
+
+/** The three ready pens, remembered; the colour and width in use are the active pen's. */
+function usePens() {
+ const [pens, setPens] = useState(() => readVersionedStorage(getBrowserStorage(), pensStorage));
+ const [penIndex, setPenIndex] = useState(0);
+ const pen = pens[penIndex] ?? { color: "#2563eb", width: PEN_WIDTH };
+ const editPen = (change: Partial<typeof pen>) => {
+  const next = pens.map((item, index) => (index === penIndex ? { ...item, ...change } : item));
+  setPens(next);
+  writeVersionedStorage(getBrowserStorage(), pensStorage, next);
+ };
+ return { pens, penIndex, setPenIndex, pen, editPen };
+}
+
+/** Owns the ink tool choice (tool, pens, widths); it can outlive a single page. */
 export function usePdfInkTools({ fingerInk = false }: { fingerInk?: boolean } = {}) {
  const [drawingTool, setDrawingToolState] = useState<PdfEditorTool | null>(null);
  // The tool picked before the eraser, which the eraser hands back to.
@@ -139,21 +142,38 @@ export function usePdfInkTools({ fingerInk = false }: { fingerInk?: boolean } = 
   "hanzihome-pdf-eraser-returns",
   false,
  );
- const { value: brushScreenEm, update: rememberBrushScreenEm } = useStoredScreenEm();
  const { value: quickActionsHoldMs, update: setQuickActionsHoldMs } = useStoredHold();
  const finishEraseStroke = () => {
   if (eraserReturns) setDrawingToolState(toolBeforeEraserRef.current);
  };
- const [touchInk, setTouchInk] = useState(fingerInk);
- const [color, setColor] = useState(PEN_COLORS[0] ?? "#ef4444");
- const [width, setWidth] = useState(4);
+ // Remembered, so on a device with a pen a palm never draws again.
+ const { value: touchInk, update: setTouchInk } = useStoredSwitch(
+  "hanzihome-pdf-finger-ink",
+  fingerInk,
+ );
+ const { value: penSeen, update: setPenSeen } = useStoredSwitch("hanzihome-pdf-pen-seen", false);
+ const { pens, penIndex, setPenIndex, pen, editPen } = usePens();
+ const [highlighterWidth, setHighlighterWidth] = useState(PEN_WIDTH);
+ const highlighting = drawingTool === "highlighter";
+ const setColor = (color: string) => editPen({ color });
+ const setWidth = (width: number) =>
+  highlighting ? setHighlighterWidth(width) : editPen({ width });
+ const choosePen = (index: number) => {
+  setPenIndex(index);
+  setDrawingTool("pen");
+ };
+ /** Write in this colour: with the ready pen that has it, else by recolouring the active pen. */
+ const writeInColor = (color: string) => {
+  const ready = pens.findIndex((item) => item.color === color);
+  if (ready < 0) setColor(color);
+  choosePen(ready < 0 ? penIndex : ready);
+ };
  const [eraserSize, setEraserSize] = useState(24);
  // The first stylus stroke switches finger ink off once, so a resting palm
  // cannot draw; turning it back on afterwards is the reader's choice.
- const penSeenRef = useRef(false);
  const preferPenInk = () => {
-  if (penSeenRef.current) return;
-  penSeenRef.current = true;
+  if (penSeen) return;
+  setPenSeen(true);
   setTouchInk(false);
  };
 
@@ -168,13 +188,15 @@ export function usePdfInkTools({ fingerInk = false }: { fingerInk?: boolean } = 
   eraserReturns,
   setEraserReturns,
   finishEraseStroke,
-  brushScreenEm,
-  rememberBrushScreenEm,
   quickActionsHoldMs,
   setQuickActionsHoldMs,
-  color,
+  pens,
+  penIndex,
+  choosePen,
+  writeInColor,
+  color: pen.color,
   setColor,
-  width,
+  width: highlighting ? highlighterWidth : pen.width,
   setWidth,
   eraserSize,
   setEraserSize,
@@ -196,7 +218,7 @@ export function usePdfPageInk({
  const activeStrokeRef = useRef("");
  const [pointerGate] = useState(createPdfInkPointerGate);
  const strokesBeforeRef = useRef<PdfStroke[]>([]);
- // The stroke list of the gesture in progress. Pointer events can arrive
+ // The finished strokes of the gesture in progress. Pointer events can arrive
  // faster than React re-renders, so each move builds on this, not on the
  // `strokes` captured by the last render.
  const gestureStrokesRef = useRef<PdfStroke[]>([]);
@@ -214,10 +236,15 @@ export function usePdfPageInk({
    ...state,
    active: false,
    strokes: [],
-   eraser: { x: 0, y: 0, radius: 0 },
+   drawing: [],
+   predicted: [],
+   eraser: { x: 0, y: 0, radius: 0, aspect: 1 },
   }));
- const showEraser = (point: PdfPoint, radius: number) =>
-  liveInk.setState((state) => ({ ...state, eraser: { x: point.x, y: point.y, radius } }));
+ /** Only the stroke being drawn changes, so the ink already on the page is not repainted. */
+ const showDrawing = (stroke: PdfStroke, predicted: PdfPoint[]) =>
+  liveInk.setState((state) => ({ ...state, drawing: [stroke], predicted }));
+ const showEraser = (point: PdfPoint, reach: { radius: number; aspect: number }) =>
+  liveInk.setState((state) => ({ ...state, eraser: { x: point.x, y: point.y, ...reach } }));
  const closeQuickActions = () =>
   liveInk.setState((state) => ({ ...state, menu: { ...state.menu, open: false } }));
  /** Saves the gesture's strokes once; a gesture that changed nothing leaves no undo step. */
@@ -273,9 +300,15 @@ export function usePdfPageInk({
   const rect = event.currentTarget.getBoundingClientRect();
   const native = event.nativeEvent;
   const samples = "getCoalescedEvents" in native ? native.getCoalescedEvents() : [];
-  return (samples.length ? samples : [native]).map((sample) =>
-   roundedPdfPoint(normalizedPdfPoint(sample.clientX, sample.clientY, rect)),
-  );
+  const toPagePoint = (sample: typeof native) =>
+   roundedPdfPoint(normalizedPdfPoint(sample.clientX, sample.clientY, rect));
+  // Where the pen is heading: drawn ahead of it to hide the display's delay.
+  const ahead =
+   event.pointerType === "pen" && "getPredictedEvents" in native ? native.getPredictedEvents() : [];
+  return {
+   points: (samples.length ? samples : [native]).map(toPagePoint),
+   predicted: ahead.map(toPagePoint),
+  };
  };
  /** About one screen pixel on the page as rendered, so zooming in keeps detail. */
  const minPointDistance = (event: PointerEvent<SVGSVGElement>) =>
@@ -312,7 +345,9 @@ export function usePdfPageInk({
  // Where the panning finger last was, and whether it has moved far enough to
  // count as a pan rather than a palm settling on the screen.
  const panRef = useRef({ x: 0, y: 0, started: false });
+ const [panMomentum] = useState(createPdfPanMomentum);
  const beginStroke = (event: PointerEvent<SVGSVGElement>) => {
+  panMomentum.stop();
   const { draws, pans, discardActive, penArrived } = pointerGate.down(event, {
    canInk: canEdit && drawingTool !== null,
    touchInk,
@@ -329,6 +364,9 @@ export function usePdfPageInk({
   }
   if (!draws) return;
   event.preventDefault();
+  // Touch and pen are captured by the browser; a mouse is not, and without
+  // this a button released outside the page would leave its stroke running.
+  if (event.pointerType === "mouse") event.currentTarget.setPointerCapture(event.pointerId);
   // A press on the page must not start (or keep) a native text selection.
   window.getSelection()?.removeAllRanges();
   // While the quick-action menu is open, a press elsewhere only closes it.
@@ -352,23 +390,19 @@ export function usePdfPageInk({
    const { radius, aspect } = eraserReach(event);
    const remaining = erasePdfStrokesAtPoint(base, point, radius, aspect);
    replaceGestureStrokes(remaining.length === base.length ? base : remaining);
-   showEraser(point, radius);
+   showEraser(point, { radius, aspect });
    return;
   }
   if (tool === null) return;
-  const strokeWidth =
-   tool === "highlighter"
-    ? Math.max(12, width * 4)
-    : tool === "brush"
-      ? liveBrushWidth(base, width)
-      : width;
+  const strokeWidth = tool === "highlighter" ? Math.max(12, width * 4) : width;
   const stroke = createPdfStroke(
    tool,
    tool === "highlighter" ? "#facc15" : color,
    strokeWidth,
    point,
   );
-  replaceGestureStrokes([...base, stroke]);
+  replaceGestureStrokes(base);
+  showDrawing(stroke, []);
   activeStrokeRef.current = stroke.id;
  };
  const panPage = (event: PointerEvent<SVGSVGElement>) => {
@@ -377,7 +411,10 @@ export function usePdfPageInk({
   const dy = event.clientY - pan.y;
   if (!pan.started && Math.hypot(dx, dy) < PAN_SLOP_PX) return;
   panRef.current = { x: event.clientX, y: event.clientY, started: true };
-  event.currentTarget.closest("[data-pdf-scroll]")?.scrollBy(-dx, -dy);
+  const scrollArea = event.currentTarget.closest("[data-pdf-scroll]");
+  if (!scrollArea) return;
+  scrollArea.scrollBy(-dx, -dy);
+  panMomentum.track(scrollArea, { x: event.clientX, y: event.clientY, time: event.timeStamp });
  };
  const continueStroke = (event: PointerEvent<SVGSVGElement>) => {
   pointerGate.track(event);
@@ -394,7 +431,7 @@ export function usePdfPageInk({
   }
   if (!pointerGate.inks(event) || !activeStrokeRef.current) return;
   event.preventDefault();
-  const points = pointsFromMove(event);
+  const { points, predicted } = pointsFromMove(event);
   const current = gestureStrokesRef.current;
   if (activeStrokeRef.current === "eraser") {
    const { radius, aspect } = eraserReach(event);
@@ -404,11 +441,12 @@ export function usePdfPageInk({
    );
    if (remaining.length !== current.length) replaceGestureStrokes(remaining);
    const last = points.at(-1);
-   if (last) showEraser(last, radius);
+   if (last) showEraser(last, { radius, aspect });
    return;
   }
-  const next = updateStrokeAtId(current, activeStrokeRef.current, points, minPointDistance(event));
-  if (next.some((stroke, index) => stroke !== current[index])) replaceGestureStrokes(next);
+  const [drawing] = liveInk.state.drawing;
+  if (!drawing) return;
+  showDrawing(appendPdfStrokePoints(drawing, points, minPointDistance(event)), predicted);
  };
  /** Scribble to erase: a pen scribble over ink removes that ink and itself. */
  const eraseScribbledInk = (strokeId: string) => {
@@ -425,6 +463,9 @@ export function usePdfPageInk({
   if (holdStartRef.current.pointerId === event.pointerId) cancelHold();
   // A palm lifting mid-stroke must not end the pen's stroke.
   const endsInk = pointerGate.inks(event);
+  if (pointerGate.pans(event) && panRef.current.started && event.type === "pointerup") {
+   panMomentum.release(event.timeStamp);
+  }
   const { tapFingers } = pointerGate.up(event);
   if (event.currentTarget.hasPointerCapture(event.pointerId)) {
    event.currentTarget.releasePointerCapture(event.pointerId);
@@ -435,25 +476,12 @@ export function usePdfPageInk({
   if (!endsInk) return;
   const finished = activeStrokeRef.current;
   activeStrokeRef.current = "";
-  if (finished !== "eraser" && finished) {
+  const [drawn] = liveInk.state.drawing;
+  if (drawn) {
+   replaceGestureStrokes([...gestureStrokesRef.current, drawn]);
    // A deliberate lift may be a scribble; a cancelled stroke (the system took
    // the touch) is kept as written.
    if (event.type === "pointerup") eraseScribbledInk(finished);
-   const page = event.currentTarget.getBoundingClientRect();
-   const stillThere = gestureStrokesRef.current.some((stroke) => stroke.id === finished);
-   if (page.width > 0 && drawingTool === "brush" && stillThere) {
-    // Page units per CSS pixel: 1000 across the page as it is drawn now.
-    const unitsPerPixel = 1000 / page.width;
-    const result = finishPdfBrushStroke(
-     gestureStrokesRef.current,
-     finished,
-     page.height / page.width,
-     width,
-     tools.brushScreenEm * unitsPerPixel,
-    );
-    replaceGestureStrokes(result.strokes);
-    if (result.learnedEm > 0) tools.rememberBrushScreenEm(result.learnedEm / unitsPerPixel);
-   }
   }
   commitGesture();
   if (finished === "eraser") tools.finishEraseStroke();

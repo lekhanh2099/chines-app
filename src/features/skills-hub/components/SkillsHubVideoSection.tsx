@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AudioLines, Play, RefreshCw } from "lucide-react";
+import { AudioLines, RefreshCw } from "lucide-react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -11,7 +11,6 @@ import { Typography } from "@/components/ui/display/typography";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { QueryErrorCard } from "@/components/ui/feedback/query-error-card";
 import { Card } from "@/components/ui/layout/card";
-import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { YoutubeLinkForm } from "@/features/youtube-shadowing/components/YoutubeLinkForm";
 import { useShadowingProgressHistory } from "@/features/youtube-shadowing/hooks/useShadowingProgressHistory";
 import { useShadowingVideoSuggestions } from "@/features/youtube-shadowing/hooks/useShadowingVideoSuggestions";
@@ -19,7 +18,6 @@ import {
  shadowingVideoTopicSchema,
  type ShadowingVideoTopic,
 } from "@/features/youtube-shadowing/model/video-suggestions.schemas";
-import { Link } from "@/i18n/navigation";
 
 import { SkillsHubHostCompetition } from "./SkillsHubHostCompetition";
 import { SkillsHubVideoList } from "./SkillsHubVideoList";
@@ -37,7 +35,6 @@ export function SkillsHubVideoSection() {
  const suggestions = useShadowingVideoSuggestions(topic);
 
  const practiced = history ?? [];
- const current = practiced[0];
  const practicedVideoIds = new Set(practiced.map((progress) => progress.videoId));
  const freshVideos = suggestions.data?.videos.filter(
   (video) => !practicedVideoIds.has(video.videoId),
@@ -90,38 +87,6 @@ export function SkillsHubVideoSection() {
      <YoutubeLinkForm density="compact" />
     </div>
    </div>
-
-   {current ? (
-    <Card variant="subtle" padding="sm" asChild>
-     <section
-      aria-label={t("continue.label")}
-      className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2"
-     >
-      <div className="grid min-w-0 flex-[1_1_14rem] gap-0.5">
-       <Typography as="p" variant="overline" tone="muted">
-        {current.segments.length > 0
-         ? t("continue.progress", {
-            current: Math.min(current.sentenceIndex, current.segments.length),
-            total: current.segments.length,
-           })
-         : t("continue.label")}
-       </Typography>
-       <HanziText as="h3" size="small" wrapping="breakWords" clamp="one">
-        {current.title || t("untitled")}
-       </HanziText>
-      </div>
-      <Button asChild size="toolbar">
-       <Link
-        href={{ pathname: "/shadowing", query: { v: current.videoId, mode: current.mode } }}
-        prefetch={false}
-       >
-        <Play data-icon="inline-start" aria-hidden="true" />
-        {t("continue.action", { sentence: current.sentenceIndex + 1 })}
-       </Link>
-      </Button>
-     </section>
-    </Card>
-   ) : null}
 
    <div className="grid min-w-0 gap-2" aria-live="polite">
     {/* The suggestion list carries the topic chips beside its pager. */}

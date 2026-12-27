@@ -1,12 +1,6 @@
 "use client";
 
-import {
- useEffect,
- useRef,
- type ComponentProps,
- type PointerEvent as ReactPointerEvent,
- type ReactNode,
-} from "react";
+import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { useSelector } from "@tanstack/react-store";
 import {
  ChevronDown,
@@ -28,12 +22,10 @@ import {
  TooltipTrigger,
 } from "@/components/ui/overlays/tooltip";
 import { useCloseRequest } from "@/hooks/useCloseRequest";
+import { useSheetDrag } from "@/hooks/useSheetDrag";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { sidePanelStore } from "@/stores/shell/side-panel-store";
-
-/** Dragging the sheet header further than this many pixels closes the sheet. */
-const SHEET_CLOSE_DISTANCE = 80;
 
 /** Reads and changes one panel's remembered size. */
 export function useSidePanelSize(panelId: string) {
@@ -509,29 +501,8 @@ export function SidePanelSheet({
  children: ReactNode;
 }) {
  const common = useTranslations("Common.actions");
- const contentRef = useRef<HTMLDivElement>(null);
- const dragStart = useRef<{ y: number; active: boolean }>({ y: 0, active: false });
+ const { contentRef, dragHandlers } = useSheetDrag(() => onOpenChange(false));
  useCloseRequest(open, () => onOpenChange(false));
-
- const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
-  if (event.target instanceof Element && event.target.closest("button")) return;
-  dragStart.current = { y: event.clientY, active: true };
-  event.currentTarget.setPointerCapture(event.pointerId);
- };
- const drag = (event: ReactPointerEvent<HTMLDivElement>) => {
-  if (!dragStart.current.active || !contentRef.current) return;
-  const distance = Math.max(0, event.clientY - dragStart.current.y);
-  contentRef.current.style.transform = `translateY(${distance}px)`;
- };
- const endDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
-  if (!dragStart.current.active) return;
-  dragStart.current.active = false;
-  if (event.type === "pointerup" && event.clientY - dragStart.current.y > SHEET_CLOSE_DISTANCE) {
-   onOpenChange(false);
-   return;
-  }
-  if (contentRef.current) contentRef.current.style.transform = "";
- };
 
  return (
   <Dialog open={open} onOpenChange={onOpenChange}>
@@ -543,13 +514,7 @@ export function SidePanelSheet({
     className="sm:max-w-xl"
    >
     <div data-slot="side-panel-sheet" className="flex min-h-0 flex-1 flex-col">
-     <div
-      className="shrink-0 touch-none"
-      onPointerDown={startDrag}
-      onPointerMove={drag}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-     >
+     <div className="shrink-0 touch-none" {...dragHandlers}>
       <div aria-hidden="true" className="flex justify-center pt-2">
        <div className="h-1 w-10 rounded-full bg-border-strong" />
       </div>

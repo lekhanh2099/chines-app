@@ -1,13 +1,11 @@
 {
  "page": {
   "title": "Trang học",
-  "description": "Tiếp tục bài đang học, xem phần cần ôn và quay lại những nội dung vừa dùng.",
   "overviewAria": "Tổng quan học tập",
   "loading": "Đang tải trang học"
  },
  "continueLearning": {
-  "title": "Học tiếp",
-  "description": "Quay lại những bài bạn đang học.",
+  "title": "Giáo trình đang học",
   "recentLesson": "Bài vừa học",
   "startHanziHome": "Bắt đầu học",
   "lesson": "Bài {number}: {title}",
@@ -16,9 +14,9 @@
   "start": "Bắt đầu",
   "books": "{count} quyển",
   "catalogUnavailable": "Chưa tải được danh sách Bài học. Các giáo trình khác vẫn khả dụng.",
-  "browseLibrary": "Xem tất cả giáo trình",
+  "browseLibrary": "Tất cả giáo trình",
   "empty": "Bạn chưa bắt đầu bài học nào. Chọn một giáo trình để bắt đầu.",
-  "otherBooks": "Các giáo trình khác đang học"
+  "onlyOne": "Các giáo trình khác bạn mở sẽ hiện ở đây."
  },
  "modules": {
   "overview": "Tổng quan",
@@ -44,8 +42,6 @@
   "noDueDescription": "Bạn có thể tiếp tục học bài mới hoặc đọc bài viết tiếng Trung để mở rộng vốn từ.",
   "reviewNow": "Ôn tập ngay ({count})",
   "viewCards": "Xem kho thẻ từ",
-  "resumeLesson": "Học tiếp bài học gần nhất",
-  "resumeNow": "Vào học ngay",
   "vocabProgress": "Tiến độ từ vựng cá nhân",
   "knownWords": "từ đã thuộc",
   "learning": "Đang học:",
@@ -53,7 +49,6 @@
  },
  "notes": {
   "title": "Ghi chú mới cập nhật",
-  "description": "Tiếp tục các note đang dùng gần đây.",
   "viewAll": "Xem tất cả",
   "untitled": "Ghi chú chưa đặt tên",
   "loadErrorTitle": "Không tải được ghi chú gần đây",
@@ -67,5 +62,15 @@
   "all": "Toàn bài",
   "core": "Nội dung chính",
   "translation": "Luyện dịch"
+ },
+ "continueStrip": {
+  "title": "Tiếp tục",
+  "action": "Học tiếp",
+  "note": "Ghi chú",
+  "reopenNote": "Mở lại ghi chú"
+ },
+ "skills": {
+  "title": "Mở nhanh kỹ năng",
+  "viewAll": "Luyện kỹ năng"
  }
 }

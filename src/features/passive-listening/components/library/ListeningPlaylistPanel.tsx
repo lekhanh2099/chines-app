@@ -21,7 +21,9 @@ import { listeningListKindSchema, type ListeningList } from "../../model/listeni
 import { ListeningCoverTile } from "../ListeningCoverTile";
 
 const listKind = listeningListKindSchema.enum;
-const listKinds = listeningListKindSchema.options;
+/** The marked lessons stand right below all recordings, without a heading of their own. */
+const groupOf = (kind: ListeningList["kind"]) => (kind === listKind.marked ? listKind.all : kind);
+const groupKinds = listeningListKindSchema.exclude(["marked"]).options;
 
 type PlaylistChoiceProps = {
  lists: readonly ListeningList[];
@@ -67,9 +69,9 @@ function PlaylistRows({ lists, openListId, playingListId, onOpen, onCreate }: Pl
   vocab: t("vocab"),
  };
 
- return listKinds.map((kind) => {
+ return groupKinds.map((kind) => {
   const isMine = kind === listKind.playlist;
-  const listsOfKind = lists.filter((list) => list.kind === kind);
+  const listsOfKind = lists.filter((list) => groupOf(list.kind) === kind);
   return (
    <SidePanelGroup
     key={kind}
@@ -104,7 +106,7 @@ function PlaylistRows({ lists, openListId, playingListId, onOpen, onCreate }: Pl
           <span className="sr-only">{t("playing")}</span>
          </>
         ) : null}
-        <SidePanelCount>{list.tracks.length}</SidePanelCount>
+        {list.isPending ? null : <SidePanelCount>{list.tracks.length}</SidePanelCount>}
        </>
       }
       onClick={() => onOpen(list.id)}
@@ -141,7 +143,9 @@ function PlaylistMiniItems({
   <>
    {lists.map((list, index) => (
     <div key={list.id} className="grid justify-items-center gap-1">
-     {index > 0 && list.kind !== lists[index - 1]?.kind ? <SidePanelMiniDivider /> : null}
+     {index > 0 && groupOf(list.kind) !== groupOf(lists[index - 1]?.kind ?? list.kind) ? (
+      <SidePanelMiniDivider />
+     ) : null}
      <SidePanelMiniItem
       label={list.id === playingListId ? `${list.title} · ${t("playing")}` : list.title}
       active={list.id === openListId}
@@ -199,7 +203,7 @@ export function ListeningPlaylistPanel({
     <SidePanelTrigger
      label={t("pick")}
      icon={<ListMusic aria-hidden="true" />}
-     meta={t("trackCount", { count: openList.tracks.length })}
+     meta={openList.isPending ? undefined : t("trackCount", { count: openList.tracks.length })}
      className="flex-1"
      onClick={() => setIsSheetOpen(true)}
     >

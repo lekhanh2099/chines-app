@@ -20,6 +20,7 @@
   "title": "Playlist",
   "pick": "Chọn playlist",
   "all": "Tất cả bài nghe",
+  "marked": "Bài đã đánh dấu",
   "books": "Giáo trình",
   "mine": "Playlist của bạn",
   "vocab": "Từ vựng",
@@ -30,6 +31,7 @@
  "list": {
   "kinds": {
    "all": "Toàn bộ",
+   "marked": "Playlist gom sẵn",
    "book": "Giáo trình",
    "playlist": "Playlist của bạn",
    "vocab": "Đọc Trung, Việt, Trung"
@@ -51,11 +53,15 @@
   "undo": "Hoàn tác",
   "filterAria": "Lọc theo loại bài",
   "allKinds": "Tất cả",
+  "markedOnly": "Đã đánh dấu",
+  "loading": "Đang tải…",
   "withExercises": "Kèm bài tập nghe",
   "tracksAria": "Các bài trong {list}",
   "emptyTitle": "Playlist này chưa có bài nào",
   "emptyDescription": "Chọn bài khóa hoặc bài đọc muốn nghe, playlist tự lưu.",
-  "pickTracks": "Chọn bài"
+  "pickTracks": "Chọn bài",
+  "noMarkedTitle": "Chưa có bài nào được đánh dấu",
+  "noMarkedDescription": "Trong giáo trình, mở ô chọn bài rồi bấm dấu trang cạnh tên bài. Bài khóa và từ vựng của bài đó tự vào đây."
  },
  "row": {
   "play": "Phát {title}",

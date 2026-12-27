@@ -45,7 +45,7 @@ export function QuickNoteButton({
    ) : (
     <Zap data-icon="inline-start" className="size-4" />
    )}
-   <span className={cn(compactOnTablet && "hidden 2xl:inline")}>{t("quick.button")}</span>
+   <span className={cn(compactOnTablet && "hidden lg:inline")}>{t("quick.button")}</span>
   </Button>
  );
 }

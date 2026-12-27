@@ -21,6 +21,7 @@ import {
 } from "@/features/passive-listening/components/ListeningNowPlaying";
 import { ListeningPlayerAgent } from "@/features/passive-listening/runtime/ListeningPlayerAgent";
 import { LearningProgressSyncAgent } from "@/features/personal-learning/sync/LearningProgressSyncAgent";
+import { SkillVisitAgent } from "@/features/skills-hub/runtime/SkillVisitAgent";
 import { ShadowingScriptAgent } from "@/features/youtube-shadowing/runtime/ShadowingScriptAgent";
 import { Suspense } from "react";
 
@@ -42,6 +43,9 @@ export default function AppLayout({
    <ShadowingScriptAgent />
    <LearningProgressSyncAgent />
    <ListeningPlayerAgent />
+   <Suspense fallback={null}>
+    <SkillVisitAgent />
+   </Suspense>
    <AppNotificationToasts />
    <AppShellFrame sidebar={<HanziHomeSidebar nowPlaying={<ListeningSidebarSlot />} />}>
     <Header

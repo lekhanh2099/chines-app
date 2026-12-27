@@ -6,13 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import type { ReaderPdfAsset } from "@/features/reading/model/reading-assets.schemas";
-import {
- nextPdfZoom,
- PDF_MAX_ZOOM,
- PDF_MIN_ZOOM,
- pdfHref,
- previousPdfZoom,
-} from "@/features/reading/pdf/pdf-viewer-utils";
+import { PDF_MAX_ZOOM, PDF_MIN_ZOOM, pdfHref } from "@/features/reading/pdf/pdf-viewer-utils";
 import type { usePdfPageViewport } from "@/features/reading/pdf/usePdfPageViewport";
 
 type PdfPageViewport = ReturnType<typeof usePdfPageViewport>;
@@ -20,14 +14,16 @@ type PdfPageViewport = ReturnType<typeof usePdfPageViewport>;
 export function PdfPageViewerHeader({
  asset,
  zoom,
- setZoom,
+ zoomIn,
+ zoomOut,
  fitToContainer,
  setFitToContainer,
  toggleFullscreen,
 }: {
  asset: ReaderPdfAsset;
  zoom: PdfPageViewport["zoom"];
- setZoom: PdfPageViewport["setZoom"];
+ zoomIn: PdfPageViewport["zoomIn"];
+ zoomOut: PdfPageViewport["zoomOut"];
  fitToContainer: PdfPageViewport["fitToContainer"];
  setFitToContainer: PdfPageViewport["setFitToContainer"];
  toggleFullscreen: PdfPageViewport["toggleFullscreen"];
@@ -51,10 +47,7 @@ export function PdfPageViewerHeader({
      size="icon-toolbar"
      aria-label={t("zoomOut")}
      disabled={!fitToContainer && zoom <= PDF_MIN_ZOOM}
-     onClick={() => {
-      setFitToContainer(false);
-      setZoom(previousPdfZoom(zoom));
-     }}
+     onClick={zoomOut}
     >
      <ZoomOut />
     </Button>
@@ -67,10 +60,7 @@ export function PdfPageViewerHeader({
      size="icon-toolbar"
      aria-label={t("zoomIn")}
      disabled={!fitToContainer && zoom >= PDF_MAX_ZOOM}
-     onClick={() => {
-      setFitToContainer(false);
-      setZoom(nextPdfZoom(zoom));
-     }}
+     onClick={zoomIn}
     >
      <ZoomIn />
     </Button>

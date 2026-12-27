@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { normalizeSearchText } from "@/features/hanzihome/search/normalize";
+import { getUniqueChineseCharacters } from "./hanzi-characters";
 import { wordPinyinKey } from "./word-key";
 
 const vocabularySourceSchema = z.object({ label: z.string(), href: z.string() });
@@ -12,12 +13,15 @@ export type VocabularyRecord = {
  pinyin: string;
  hanViet: string;
  meaning: string;
+ /** The part of speech as the source writes it ("连", "động từ"), empty when it has none. */
+ pos: string;
  source: VocabularySource;
 };
 
 /** The meaning a word carries in one lesson or note. */
 const vocabularyOccurrenceSchema = z.object({
  meaning: z.string(),
+ pos: z.string(),
  source: vocabularySourceSchema,
 });
 export type VocabularyOccurrence = z.output<typeof vocabularyOccurrenceSchema>;
@@ -31,13 +35,42 @@ const vocabularyEntrySchema = z.object({
 });
 export type VocabularyEntry = z.output<typeof vocabularyEntrySchema>;
 
-/** Every reading of one written form, as served to study surfaces. */
-export const vocabularyWordResponseSchema = z.object({ entries: z.array(vocabularyEntrySchema) });
+/** A sentence of the lesson that uses the word. */
+const vocabularyExampleSchema = z.object({ zh: z.string(), vi: z.string() });
+export type VocabularyExample = z.output<typeof vocabularyExampleSchema>;
+
+const vocabularyWordOccurrenceSchema = vocabularyOccurrenceSchema.extend({
+ examples: z.array(vocabularyExampleSchema),
+});
+export type VocabularyWordOccurrence = z.output<typeof vocabularyWordOccurrenceSchema>;
+
+const vocabularyWordEntrySchema = vocabularyEntrySchema.extend({
+ occurrences: z.array(vocabularyWordOccurrenceSchema),
+});
+
+/** One character of a word: what the store knows of it alone and the other words that use it. */
+const vocabularyWordCharacterSchema = z.object({
+ hanzi: z.string(),
+ pinyin: z.string(),
+ hanViet: z.string(),
+ meaning: z.string(),
+ relatedWords: z.array(z.object({ hanzi: z.string(), meaning: z.string() })),
+});
+export type VocabularyWordCharacter = z.output<typeof vocabularyWordCharacterSchema>;
+
+/** Every reading of one written form with its characters, as served to study surfaces. */
+export const vocabularyWordSchema = z.object({
+ entries: z.array(vocabularyWordEntrySchema),
+ characters: z.array(vocabularyWordCharacterSchema),
+});
+export type VocabularyWord = z.output<typeof vocabularyWordSchema>;
 
 /** Written forms that occur in more than one lesson, textbook or note. */
 export const reusedVocabularyResponseSchema = z.object({ words: z.array(z.string()) });
 
 export const VOCABULARY_PAGE_SIZE = 60;
+
+const MAX_RELATED_WORDS = 6;
 
 /** A record names one reading; an empty pinyin or a list ("chuán / zhuàn") names none. */
 function readingKeys(hanzi: string, pinyin: string): string[] {
@@ -90,7 +123,7 @@ export function mergeVocabularyRecords(records: readonly VocabularyRecord[]): Vo
   const occurrenceKey = [key, record.source.href, normalizeSearchText(meaning)].join("\u0000");
   if (!seenOccurrences.has(occurrenceKey)) {
    seenOccurrences.add(occurrenceKey);
-   entry.occurrences.push({ meaning, source: record.source });
+   entry.occurrences.push({ meaning, pos: record.pos.trim(), source: record.source });
   }
  }
  return [...entries.values()];
@@ -111,6 +144,7 @@ export function combineVocabularyEntries(
     pinyin: entry.pinyin,
     hanViet: entry.hanViet,
     meaning: occurrence.meaning,
+    pos: occurrence.pos,
     source: occurrence.source,
    })),
   ),
@@ -179,6 +213,32 @@ export function paginateVocabularyEntries(entries: readonly VocabularyEntry[], p
   page: currentPage,
   pageCount,
  };
+}
+
+/** The characters of `hanzi`, each with the most reused other words of the store that contain it. */
+export function buildVocabularyWordCharacters(
+ index: VocabularySearchIndex,
+ hanzi: string,
+): VocabularyWordCharacter[] {
+ return getUniqueChineseCharacters(hanzi).map((character) => {
+  const own = index.find((item) => item.entry.hanzi === character)?.entry;
+  const related = new Map<string, VocabularyEntry>();
+  for (const { entry } of index) {
+   if (entry.hanzi === hanzi || entry.hanzi === character) continue;
+   if (entry.hanzi.includes(character) && !related.has(entry.hanzi))
+    related.set(entry.hanzi, entry);
+  }
+  return {
+   hanzi: character,
+   pinyin: own?.pinyin ?? "",
+   hanViet: own?.hanViet ?? "",
+   meaning: own?.occurrences[0]?.meaning ?? "",
+   relatedWords: [...related.values()]
+    .sort((left, right) => right.occurrences.length - left.occurrences.length)
+    .slice(0, MAX_RELATED_WORDS)
+    .map((entry) => ({ hanzi: entry.hanzi, meaning: entry.occurrences[0]?.meaning ?? "" })),
+  };
+ });
 }
 
 /** Detail page of one word of the store. */

@@ -48,6 +48,7 @@ export function mergeSelectableNotes(
 
 export type NoteLibraryView =
  | "recent"
+ | "pdf"
  | "inbox"
  | "reading"
  | "completed"
@@ -55,6 +56,9 @@ export type NoteLibraryView =
  | "quick"
  | "unfiled"
  | `folder:${string}`;
+
+/** Ids of the notes that hold a PDF. */
+type PdfNoteIds = Pick<ReadonlySet<NoteListItem["id"]>, "has">;
 
 export type NoteFolderTreeNode = NoteFolder & { children: NoteFolderTreeNode[] };
 
@@ -117,8 +121,13 @@ export function buildNoteFolderTree(folders: NoteFolder[]): NoteFolderTreeNode[]
  return roots;
 }
 
-function matchesNoteLibraryView(note: NoteListItem, view: NoteLibraryView): boolean {
+function matchesNoteLibraryView(
+ note: NoteListItem,
+ view: NoteLibraryView,
+ pdfNoteIds: PdfNoteIds,
+): boolean {
  if (view === "recent") return true;
+ if (view === "pdf") return pdfNoteIds.has(note.id);
  if (view === "lesson") return note.links.length > 0 || Boolean(note.linked_lesson_id);
  if (view === "quick") return note.tags.includes("quick-note");
  if (view === "unfiled") return note.folder_id === null;
@@ -157,6 +166,7 @@ export function filterNoteLibrary(
  notes: NoteListItem[],
  input: Parameters<typeof matchesNoteFacets>[1] & {
   view: NoteLibraryView;
+  pdfNoteIds: PdfNoteIds;
   searchQuery: string;
   lessonLookup: LessonLookup;
   contextLabels: NoteContextLabels;
@@ -165,7 +175,7 @@ export function filterNoteLibrary(
 ): NoteListItem[] {
  const normalizedSearch = input.searchQuery.trim().toLowerCase();
  return notes.filter((note) => {
-  if (!matchesNoteLibraryView(note, input.view)) return false;
+  if (!matchesNoteLibraryView(note, input.view, input.pdfNoteIds)) return false;
   if (!matchesNoteFacets(note, input)) return false;
   if (!normalizedSearch) return true;
   const context = getNoteContext(note, input.lessonLookup, input.contextLabels);
@@ -231,8 +241,12 @@ export function getNoteFolderBreadcrumb(
  return parent ? `${parent.name} / ${folder.name}` : folder.name;
 }
 
-export function countNoteLibraryView(notes: NoteListItem[], view: NoteLibraryView): number {
- return notes.filter((note) => matchesNoteLibraryView(note, view)).length;
+export function countNoteLibraryView(
+ notes: NoteListItem[],
+ view: NoteLibraryView,
+ pdfNoteIds: PdfNoteIds,
+): number {
+ return notes.filter((note) => matchesNoteLibraryView(note, view, pdfNoteIds)).length;
 }
 
 export function countNotesInFolder(notes: NoteListItem[], folderId: NoteFolder["id"]): number {

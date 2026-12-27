@@ -29,6 +29,8 @@ import { formatTrackTime } from "./listening-time";
 
 /** Every recording. Words are chosen book by book, so that "Chọn tất cả" does not take 138 lessons. */
 const ALL_BOOKS = "all";
+/** The recordings and the words of the lessons that the learner marked. */
+const MARKED_LESSONS = "marked";
 
 /** 36px in the panel, 44px in the phone sheet, like the shared panel rows. */
 const touchHeightClassName = "in-data-[slot=side-panel-sheet]:min-h-11";
@@ -45,11 +47,13 @@ export function ListeningTrackChecklist({
  books,
  selectedIds,
  includeExercises,
+ markedIds,
  onCheckedChange,
 }: {
  books: readonly ListeningBook[];
  selectedIds: ReadonlySet<string>;
  includeExercises: boolean;
+ markedIds?: ReadonlySet<string>;
  onCheckedChange: (trackIds: readonly string[], checked: boolean) => void;
 }) {
  const t = useTranslations("PassiveListening");
@@ -61,14 +65,19 @@ export function ListeningTrackChecklist({
 
  const recordingBooks = books.filter((book) => book.kind === listeningBookKindSchema.enum.book);
  const vocabBooks = books.filter((book) => book.kind === listeningBookKindSchema.enum.vocab);
- const chosenBooks =
-  bookId === ALL_BOOKS ? recordingBooks : books.filter((book) => book.id === bookId);
+ const isMarkedOnly = bookId === MARKED_LESSONS;
+ const chosenBooks = isMarkedOnly
+  ? books
+  : bookId === ALL_BOOKS
+    ? recordingBooks
+    : books.filter((book) => book.id === bookId);
  const normalizedQuery = query.trim().toLocaleLowerCase("vi");
  const visibleBooks = chosenBooks
   .map((book) => ({
    ...book,
    tracks: book.tracks.filter(
     (track) =>
+     (!isMarkedOnly || markedIds?.has(track.id)) &&
      (includeExercises ||
       track.kind !== listeningTrackKindSchema.enum.exercise ||
       idsAtStart.has(track.id)) &&
@@ -99,6 +108,7 @@ export function ListeningTrackChecklist({
     <SelectContent align="start">
      <SelectGroup>
       <SelectItem value={ALL_BOOKS}>{t("picker.allBooks")}</SelectItem>
+      {markedIds?.size ? <SelectItem value={MARKED_LESSONS}>{t("panel.marked")}</SelectItem> : null}
       {recordingBooks.map((book) => (
        <SelectItem key={book.id} value={book.id}>
         {book.title}

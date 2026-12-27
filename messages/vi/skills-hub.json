@@ -43,7 +43,6 @@
    "action": "Mở"
   }
  },
- "otherSkills": "Kỹ năng khác",
  "video": {
   "title": "Shadowing theo video",
   "topicsAria": "Chủ đề video gợi ý",
@@ -54,11 +53,6 @@
    "lifestyle": "Đời sống"
   },
   "untitled": "Video chưa có tiêu đề",
-  "continue": {
-   "label": "Đang luyện",
-   "progress": "Đang luyện · {current}/{total} câu",
-   "action": "Tiếp tục từ câu {sentence}"
-  },
   "suggestions": {
    "loading": "Đang tìm video mới của chủ đề {topic}",
    "meta": "{channel} · {published}",
@@ -116,5 +110,22 @@
   "summary": "Tuần này đã luyện {count} ngày",
   "practised": "đã luyện",
   "notPractised": "chưa luyện"
+ },
+ "groups": {
+  "title": "Tất cả kỹ năng",
+  "listening": "Nghe",
+  "speaking": "Nói",
+  "readingAndExams": "Đọc và ôn thi",
+  "notOpened": "Chưa mở trên máy này"
+ },
+ "continue": {
+  "title": "Luyện tiếp",
+  "action": "Tiếp tục",
+  "sentence": "Câu {current}/{total}",
+  "lesson": "Bài {number}",
+  "track": "{book} · Bài {number}: {title}",
+  "reopen": "Mở lại",
+  "dictation": "Bài chép gần nhất",
+  "article": "Bài đang đọc"
  }
 }

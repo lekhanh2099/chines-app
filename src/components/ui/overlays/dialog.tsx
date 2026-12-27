@@ -34,6 +34,12 @@ const dialogContentVariants = cva(
     /** The same sheet, only as tall as its content, for short lists. */
     bottomSheetFit:
      "bottom-0 max-h-[85dvh] w-full max-w-none rounded-b-none pb-[env(safe-area-inset-bottom)] data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100",
+    /**
+     * Details over a list that stays behind: a panel at the right edge from `md`, a sheet that
+     * leaves a strip of the page in view on phones.
+     */
+    sideSheet:
+     "bottom-0 h-[calc(100dvh-4rem)] max-h-none w-full max-w-none rounded-b-none pb-[env(safe-area-inset-bottom)] data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100 max-md:data-[state=closed]:slide-out-to-bottom max-md:data-[state=open]:slide-in-from-bottom md:right-0 md:left-auto md:h-dvh md:w-170 md:max-w-[calc(100%-4rem)] md:translate-x-0 md:rounded-none md:data-[state=closed]:slide-out-to-right md:data-[state=open]:slide-in-from-right",
    },
    scrollMode: {
     body: "overflow-hidden",

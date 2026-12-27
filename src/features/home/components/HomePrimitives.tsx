@@ -11,19 +11,17 @@ import { cn } from "@/lib/utils";
 export function HomeSectionHeader({
  id,
  title,
- description,
  action,
  className,
 }: {
  id: string;
  title: string;
- description?: string;
  action?: ReactNode;
  className?: string;
 }) {
  return (
-  <div className={cn("flex flex-wrap items-end justify-between gap-x-3 gap-y-2", className)}>
-   <div className="grid min-w-0 flex-[1_1_14rem] gap-1">
+  <div className={cn("flex items-center justify-between gap-3", className)}>
+   <div className="grid min-w-0 flex-1">
     <Typography
      as="h2"
      variant="sectionTitle"
@@ -34,11 +32,6 @@ export function HomeSectionHeader({
     >
      {title}
     </Typography>
-    {description ? (
-     <Typography as="p" variant="bodySmall" tone="muted" weight="semibold" leading="compact">
-      {description}
-     </Typography>
-    ) : null}
    </div>
    {action ? <div className="shrink-0">{action}</div> : null}
   </div>

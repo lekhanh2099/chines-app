@@ -16,10 +16,18 @@ import { Button } from "@/components/ui/actions/button";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { cn } from "@/lib/utils";
-import { pdfPageWidthRem } from "@/features/reading/pdf/pdf-viewer-utils";
+import { pdfPageInlineSize } from "@/features/reading/pdf/pdf-viewer-utils";
 import { usePdfInkTools } from "@/features/reading/pdf/usePdfPageInk";
 import { usePdfPageViewport } from "@/features/reading/pdf/usePdfPageViewport";
 import type { NotePdfAttachment } from "@/services/notes/note-pdf.service";
+import { useNoteLayout } from "@/features/notes/hooks/useNoteLayout";
+import {
+ markPdfOpened,
+ readLastPdfPage,
+ writeLastPdfPage,
+} from "@/features/notes/local/note-pdf-progress";
+import { useNotePdfPalettePlace } from "./NotePdfPalette";
+import { NotePdfPageNavigator } from "./NotePdfToolbar";
 import { DEFAULT_PDF_PAGE_ASPECT } from "./NotePdfPageCanvas";
 import { NotePdfPage } from "./NotePdfPage";
 import { NotePdfThumbnails } from "./NotePdfThumbnails";
@@ -27,18 +35,29 @@ import { useNotePdfDocument } from "./useNotePdfDocument";
 import type { PdfDocument } from "./pdfjs-loader";
 
 type PageProps = ComponentProps<typeof NotePdfPage>;
+type CommandProps = PageProps["commandProps"];
 
-function lastPageKey(attachmentId: string) {
- return `hanzihome:note-pdf-page:${attachmentId}`;
+/** An element that the current page fills with its controls. */
+function useSlot() {
+ const [element, setElement] = useState<HTMLElement>();
+ const ref: RefCallback<HTMLDivElement> = useCallback((next) => setElement(next ?? undefined), []);
+ return { element, ref };
 }
 
-function readLastPage(attachmentId: string, pageCount: number) {
- try {
-  const stored = Number(window.localStorage.getItem(lastPageKey(attachmentId)));
-  return Number.isInteger(stored) && stored >= 1 && stored <= pageCount ? stored : 1;
- } catch {
-  return 1;
+/** The last page starting at or above `y` on screen; pages are in order, so few are measured. */
+function lastPageAbove(slots: NodeListOf<HTMLElement>, y: number) {
+ let page = 1;
+ let low = 0;
+ let high = slots.length - 1;
+ while (low <= high) {
+  const middle = (low + high) >> 1;
+  const slot = slots[middle];
+  if (slot && slot.getBoundingClientRect().top <= y) {
+   page = middle + 1;
+   low = middle + 1;
+  } else high = middle - 1;
  }
+ return page;
 }
 
 /**
@@ -101,10 +120,12 @@ function NotePdfPageSlot({
  */
 export function NotePdfViewer({
  attachment,
+ renderHeader,
  onReplace,
  onRemove,
 }: {
  attachment: NotePdfAttachment;
+ renderHeader: CommandProps["renderHeader"];
  onReplace: () => void;
  onRemove: () => void;
 }) {
@@ -115,11 +136,14 @@ export function NotePdfViewer({
  const tools = usePdfInkTools({ fingerInk: true });
  const viewport = usePdfPageViewport({ expandInPage: true });
  const { viewerRef, scrollAreaRef, zoom, fitToContainer, isFullscreen } = viewport;
- const [toolbarSlot, setToolbarSlot] = useState<HTMLElement>();
- const toolbarSlotRef: RefCallback<HTMLDivElement> = useCallback(
-  (element) => setToolbarSlot(element ?? undefined),
-  [],
- );
+ const { isDesktop, isPhone } = useNoteLayout();
+ const isTablet = !isDesktop && !isPhone;
+ const palettePlace = useNotePdfPalettePlace();
+ const { element: row, ref: rowRef } = useSlot();
+ const { element: cover, ref: coverRef } = useSlot();
+ const { element: overlay, ref: overlayRef } = useSlot();
+ const { element: bottom, ref: bottomRef } = useSlot();
+ const slots = row && cover && overlay && bottom ? { row, cover, overlay, bottom } : undefined;
  const [scrollArea, setScrollArea] = useState<HTMLDivElement>();
  const scrollRef: RefCallback<HTMLDivElement> = useCallback(
   (element) => {
@@ -130,17 +154,12 @@ export function NotePdfViewer({
  );
  const [sidebarOpen, setSidebarOpen] = useState(false);
  const [currentPage, setCurrentPage] = useState(() =>
-  readLastPage(attachment.id, attachment.page_count),
+  readLastPdfPage(attachment.id, attachment.page_count),
  );
  const pageCount = document?.numPages ?? attachment.page_count;
 
- useEffect(() => {
-  try {
-   window.localStorage.setItem(lastPageKey(attachment.id), String(currentPage));
-  } catch {
-   // Remembering the page is a convenience only.
-  }
- }, [attachment.id, currentPage]);
+ useEffect(() => writeLastPdfPage(attachment.id, currentPage), [attachment.id, currentPage]);
+ useEffect(() => markPdfOpened(attachment.id), [attachment.id]);
 
  const goToPage = useCallback(
   (next: number) => {
@@ -161,12 +180,8 @@ export function NotePdfViewer({
    frame = window.requestAnimationFrame(() => {
     frame = 0;
     const probe = scrollArea.getBoundingClientRect().top + scrollArea.clientHeight / 3;
-    let page = 1;
-    for (const slot of scrollArea.querySelectorAll<HTMLElement>("[data-pdf-page]")) {
-     if (slot.getBoundingClientRect().top <= probe) page = Number(slot.dataset.pdfPage);
-     else break;
-    }
-    setCurrentPage(page);
+    const slots = scrollArea.querySelectorAll<HTMLElement>("[data-pdf-page]");
+    setCurrentPage(lastPageAbove(slots, probe));
    });
   };
   scrollArea.addEventListener("scroll", track, { passive: true });
@@ -181,7 +196,7 @@ export function NotePdfViewer({
  useEffect(() => {
   if (restoredRef.current || !document || !scrollArea) return;
   restoredRef.current = true;
-  const page = readLastPage(attachment.id, document.numPages);
+  const page = readLastPdfPage(attachment.id, document.numPages);
   if (page > 1) window.requestAnimationFrame(() => goToPage(page));
  }, [attachment.id, document, goToPage, scrollArea]);
 
@@ -202,10 +217,22 @@ export function NotePdfViewer({
    )}
    onKeyDown={handleKeyDown}
   >
-   <div ref={toolbarSlotRef} className="min-h-12 shrink-0 bg-background" />
+   <div
+    className={cn(
+     "flex shrink-0 items-center border-b border-border-subtle bg-background",
+     isDesktop || isFullscreen ? "min-h-12" : "hidden",
+    )}
+   >
+    <div ref={rowRef} className="min-w-0 flex-1" />
+    <div
+     ref={coverRef}
+     className={cn("flex shrink-0 items-center gap-0.5 px-1", !isFullscreen && "hidden")}
+    />
+   </div>
 
    {failed ? (
     <div className="grid flex-1 place-content-center p-4">
+     {renderHeader()}
      <EmptyState
       surface="card"
       title={t("loadError")}
@@ -220,61 +247,83 @@ export function NotePdfViewer({
    ) : (
     <div className="relative flex min-h-0 flex-1">
      {sidebarOpen && document ? (
-      <div className="absolute inset-y-0 start-0 z-20 flex w-40 shadow-lg md:static md:w-44 md:shadow-none">
+      <div className="absolute inset-y-0 start-0 z-30 flex w-48 shadow-lg md:static md:shadow-none">
        <NotePdfThumbnails
         document={document}
         aspectRatio={DEFAULT_PDF_PAGE_ASPECT}
         currentPage={currentPage}
+        navigator={
+         isDesktop ? undefined : (
+          <NotePdfPageNavigator
+           pageNumber={currentPage}
+           pageCount={pageCount}
+           onGoToPage={goToPage}
+          />
+         )
+        }
         onSelect={(page) => {
          goToPage(page);
-         if (window.matchMedia("(max-width: 767px)").matches) setSidebarOpen(false);
+         if (isPhone) setSidebarOpen(false);
         }}
        />
       </div>
      ) : null}
-     <div
-      ref={scrollRef}
-      className="relative min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain px-2 py-3 sm:px-4"
-      data-pdf-scroll
-     >
+     <div className="relative flex min-h-0 min-w-0 flex-1">
+      <div ref={overlayRef} className="pointer-events-none absolute inset-2 z-20" />
       <div
+       ref={scrollRef}
        className={cn(
-        "grid justify-items-center gap-3",
-        fitToContainer ? "w-full" : "mx-auto w-max min-w-full",
+        "relative min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain px-2 py-3 sm:px-4",
+        // Room for the tool palette, so it never covers the writing on the page.
+        isTablet && (palettePlace.atEnd ? "sm:pe-16" : "sm:ps-16"),
        )}
+       data-pdf-scroll
       >
-       {document && toolbarSlot && scrollArea ? (
-        <NotePdfPages
-         document={document}
-         attachmentId={attachment.id}
-         fileName={attachment.file_name}
-         currentPage={currentPage}
-         root={scrollArea}
-         toolbarSlot={toolbarSlot}
-         tools={tools}
-         viewport={viewport}
-         zoomWidth={`${pdfPageWidthRem(zoom)}rem`}
-         sidebarOpen={sidebarOpen}
-         onToggleSidebar={() => setSidebarOpen((open) => !open)}
-         onGoToPage={goToPage}
-         onReplace={onReplace}
-         onRemove={onRemove}
-        />
-       ) : (
-        <AppLoading
-         variant="section"
-         surface="card"
-         label={t("loading")}
-         className={cn(
-          "min-h-[18rem] min-w-[18.75rem]",
-          fitToContainer ? "w-full max-w-[60rem]" : "max-w-none",
-         )}
-        />
-       )}
+       <div
+        className={cn(
+         "grid justify-items-center gap-3",
+         fitToContainer ? "w-full" : "mx-auto w-max min-w-full",
+        )}
+       >
+        {document && slots && scrollArea ? (
+         <NotePdfPages
+          document={document}
+          attachmentId={attachment.id}
+          fileName={attachment.file_name}
+          currentPage={currentPage}
+          root={scrollArea}
+          slots={slots}
+          palettePlace={palettePlace}
+          renderHeader={renderHeader}
+          tools={tools}
+          viewport={viewport}
+          zoomWidth={pdfPageInlineSize(zoom)}
+          sidebarOpen={sidebarOpen}
+          onToggleSidebar={() => setSidebarOpen((open) => !open)}
+          onGoToPage={goToPage}
+          onReplace={onReplace}
+          onRemove={onRemove}
+         />
+        ) : (
+         <>
+          {renderHeader()}
+          <AppLoading
+           variant="section"
+           surface="card"
+           label={t("loading")}
+           className={cn(
+            "min-h-[18rem] min-w-[18.75rem]",
+            fitToContainer ? "w-full max-w-[60rem]" : "max-w-none",
+           )}
+          />
+         </>
+        )}
+       </div>
       </div>
      </div>
     </div>
    )}
+   <div ref={bottomRef} className="shrink-0" />
   </section>
  );
 }
@@ -286,7 +335,9 @@ function NotePdfPages({
  fileName,
  currentPage,
  root,
- toolbarSlot,
+ slots,
+ palettePlace,
+ renderHeader,
  tools,
  viewport,
  zoomWidth,
@@ -301,9 +352,11 @@ function NotePdfPages({
  fileName: string;
  currentPage: number;
  root: HTMLElement;
- toolbarSlot: HTMLElement;
+ slots: CommandProps["slots"];
+ palettePlace: CommandProps["palettePlace"];
+ renderHeader: CommandProps["renderHeader"];
  tools: PageProps["tools"];
- viewport: PageProps["toolbarProps"]["viewport"];
+ viewport: CommandProps["viewport"];
  zoomWidth: string;
  sidebarOpen: boolean;
  onToggleSidebar: () => void;
@@ -323,7 +376,7 @@ function NotePdfPages({
   };
  }, [document]);
 
- const toolbarProps: PageProps["toolbarProps"] = {
+ const commandProps: CommandProps = {
   fileName,
   pageCount: document.numPages,
   onGoToPage,
@@ -332,6 +385,9 @@ function NotePdfPages({
   onRemove,
   sidebarOpen,
   onToggleSidebar,
+  slots,
+  palettePlace,
+  renderHeader,
  };
 
  return Array.from({ length: document.numPages }, (_, index) => {
@@ -353,8 +409,7 @@ function NotePdfPages({
       aspectRatio={aspectRatio}
       tools={tools}
       isCurrent={pageNumber === currentPage}
-      toolbarSlot={toolbarSlot}
-      toolbarProps={toolbarProps}
+      commandProps={commandProps}
      />
     )}
    />

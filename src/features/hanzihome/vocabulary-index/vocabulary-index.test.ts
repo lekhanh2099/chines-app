@@ -15,6 +15,9 @@ vi.mock("next-intl", async () => {
   useMessages: () => ({ Reader: { document } }),
  };
 });
+vi.mock("@/features/hanzihome/components/lesson-overview/overview/VocabPreviewRow", () => ({
+ VocabVaultToggleButton: () => null,
+}));
 vi.mock("@/features/hanzihome/listening/MandarinSpeakButton", () => ({
  MandarinSpeakButton: () => null,
 }));
@@ -35,7 +38,14 @@ const record = (
  hanViet: string,
  meaning: string,
  href: string,
-): VocabularyRecord => ({ hanzi, pinyin, hanViet, meaning, source: { label: href, href } });
+): VocabularyRecord => ({
+ hanzi,
+ pinyin,
+ hanViet,
+ meaning,
+ pos: "",
+ source: { label: href, href },
+});
 
 const entries = mergeVocabularyRecords([
  record("健康", "", "", "sức khỏe", "/radicals"),
@@ -56,7 +66,15 @@ describe("unified vocabulary store", () => {
    createElement(
     QueryClientProvider,
     { client: new QueryClient() },
-    createElement(VocabularyWordWorkspace, { entries: words }),
+    createElement(VocabularyWordWorkspace, {
+     word: {
+      entries: words.map((entry) => ({
+       ...entry,
+       occurrences: entry.occurrences.map((occurrence) => ({ ...occurrence, examples: [] })),
+      })),
+      characters: [],
+     },
+    }),
    ),
   );
   expect(markup).toContain("xíng");
@@ -150,9 +168,9 @@ describe("unified vocabulary store", () => {
    pinyin: "jiànkāng",
    hanViet: "Kiện khang",
    occurrences: [
-    { meaning: "sức khỏe", source: { label: "/radicals", href: "/radicals" } },
-    { meaning: "Sức khỏe", source: { label: "/notes", href: "/notes" } },
-    { meaning: "khỏe mạnh", source: { label: "/notes", href: "/notes" } },
+    { meaning: "sức khỏe", pos: "", source: { label: "/radicals", href: "/radicals" } },
+    { meaning: "Sức khỏe", pos: "", source: { label: "/notes", href: "/notes" } },
+    { meaning: "khỏe mạnh", pos: "", source: { label: "/notes", href: "/notes" } },
    ],
   });
  });

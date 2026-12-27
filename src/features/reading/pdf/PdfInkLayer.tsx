@@ -2,11 +2,10 @@
 
 import { useSelector } from "@tanstack/react-store";
 import { useTranslations } from "next-intl";
-import { memo, useLayoutEffect, useRef, useState } from "react";
+import { memo, useLayoutEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 import { pdfStrokePath, type PdfStroke } from "@/features/reading/pdf/pdf-annotations";
-import { pdfBrushOutlinePath } from "@/features/reading/pdf/pdf-brush-strokes";
 import type { usePdfPageInk } from "@/features/reading/pdf/usePdfPageInk";
 
 type PdfPageInk = ReturnType<typeof usePdfPageInk>;
@@ -24,27 +23,10 @@ export function PdfInkLayer({ ink, strokes }: { ink: PdfPageInk; strokes: readon
  // `touch-action` to Apple Pencil too, so native finger panning would make the
  // pencil scroll. The ink hook pans for fingers that do not draw.
  const capturesTouch = ink.drawingTool !== null;
- // During a gesture the live strokes repaint here alone; finished strokes keep
- // their identity, so only the stroke being drawn recomputes its path.
- const live = useSelector(ink.liveInk, (state) => state);
- const shown = live.active ? live.strokes : strokes;
+ // Only an erase changes the finished strokes during a gesture; the stroke
+ // being drawn repaints alone in `PdfLiveStroke`.
+ const shown = useSelector(ink.liveInk, (state) => (state.active ? state.strokes : strokes));
  const layerRef = useRef<SVGSVGElement>(null);
- // Page height over width: brush outlines are built in isotropic units and
- // scaled back into the stretched 1000×1000 view box.
- const [aspect, setAspect] = useState(0);
-
- useLayoutEffect(() => {
-  const layer = layerRef.current;
-  if (!layer) return;
-  const measure = () => {
-   const { width, height } = layer.getBoundingClientRect();
-   if (width > 0) setAspect(height / width);
-  };
-  measure();
-  const observer = new ResizeObserver(measure);
-  observer.observe(layer);
-  return () => observer.disconnect();
- }, []);
 
  useLayoutEffect(() => {
   const layer = layerRef.current;
@@ -82,43 +64,51 @@ export function PdfInkLayer({ ink, strokes }: { ink: PdfPageInk; strokes: readon
     WebkitUserSelect: "none",
    }}
   >
-   {shown.map((stroke) => (
-    <PdfStrokePath key={stroke.id} stroke={stroke} aspect={aspect} />
-   ))}
-   {live.eraser.radius > 0 && aspect > 0 ? (
-    // The eraser's reach, round on screen in the stretched view box.
-    <ellipse
-     className="text-muted-foreground"
-     cx={live.eraser.x * 1000}
-     cy={live.eraser.y * 1000}
-     rx={live.eraser.radius * 1000}
-     ry={(live.eraser.radius * 1000) / aspect}
-     fill="currentColor"
-     fillOpacity={0.12}
-     stroke="currentColor"
-     strokeOpacity={0.6}
-     strokeWidth={1}
-     vectorEffect="non-scaling-stroke"
-    />
-   ) : null}
+   <PdfStrokes strokes={shown} />
+   <PdfLiveStroke ink={ink} />
+   <PdfEraserReach ink={ink} />
   </svg>
  );
 }
 
-const PdfStrokePath = memo(function PdfStrokePath({
- stroke,
- aspect,
-}: {
- stroke: PdfStroke;
- aspect: number;
-}) {
- if (stroke.widths && aspect > 0) {
-  return (
-   <g transform={`scale(1 ${1 / aspect})`}>
-    <path d={pdfBrushOutlinePath(stroke, aspect)} fill={stroke.color} />
-   </g>
-  );
- }
+/** The stroke under the pen, on its own so nothing else repaints while writing. */
+function PdfLiveStroke({ ink }: { ink: PdfPageInk }) {
+ const drawing = useSelector(ink.liveInk, (state) => state.drawing);
+ const predicted = useSelector(ink.liveInk, (state) => state.predicted);
+ return drawing.map((stroke) => (
+  <PdfStrokePath
+   key={stroke.id}
+   stroke={predicted.length ? { ...stroke, points: [...stroke.points, ...predicted] } : stroke}
+  />
+ ));
+}
+
+/** The eraser's reach, round on screen in the stretched view box. */
+function PdfEraserReach({ ink }: { ink: PdfPageInk }) {
+ const { x, y, radius, aspect } = useSelector(ink.liveInk, (state) => state.eraser);
+ if (radius <= 0) return null;
+ return (
+  <ellipse
+   className="text-muted-foreground"
+   cx={x * 1000}
+   cy={y * 1000}
+   rx={radius * 1000}
+   ry={(radius * 1000) / aspect}
+   fill="currentColor"
+   fillOpacity={0.12}
+   stroke="currentColor"
+   strokeOpacity={0.6}
+   strokeWidth={1}
+   vectorEffect="non-scaling-stroke"
+  />
+ );
+}
+
+const PdfStrokes = memo(function PdfStrokes({ strokes }: { strokes: readonly PdfStroke[] }) {
+ return strokes.map((stroke) => <PdfStrokePath key={stroke.id} stroke={stroke} />);
+});
+
+const PdfStrokePath = memo(function PdfStrokePath({ stroke }: { stroke: PdfStroke }) {
  return (
   <path
    d={pdfStrokePath(stroke)}

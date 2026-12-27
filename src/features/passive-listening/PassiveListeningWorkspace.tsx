@@ -13,6 +13,7 @@ import {
 } from "react";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
+import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { useAddressQuery } from "@/hooks/useAddressQuery";
 import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 
@@ -33,6 +34,7 @@ import {
  buildListeningLists,
  listeningListKindSchema,
  listeningPlaylistList,
+ markedTrackIds,
 } from "./model/listening-lists";
 import type { ListeningPlaylist } from "./model/listening-playlist.schemas";
 import { currentTrack } from "./model/listening-queue";
@@ -45,8 +47,11 @@ import { listeningLibraryStore } from "./runtime/listening-library-store";
 import { listeningPlayer } from "./runtime/listening-player";
 import { listeningPlayerStore, listeningStatusSchema } from "./runtime/listening-player-store";
 
+type ListFilter = { listId: string; kind?: ListeningTrackKind; isMarkedOnly?: boolean };
+
 const neverChanges = () => () => {};
 const noPlaylists: readonly ListeningPlaylist[] = [];
+const noMarkedLessons: readonly string[] = [];
 
 /** Says in the address what the page shows, without asking the server for the page again. */
 function changeAddress(change: (params: URLSearchParams) => void) {
@@ -77,11 +82,14 @@ function useListeningState() {
  const queue = useSelector(listeningPlayerStore, (state) => state.queue);
  const status = useSelector(listeningPlayerStore, (state) => state.status);
  const { playlists, includeExercises } = useSelector(listeningLibraryStore);
+ const { state: learningState, isLoading } = useLearningState();
  return {
   queue: isInBrowser ? queue : undefined,
   isPlaying: isInBrowser && status !== listeningStatusSchema.enum.paused,
   playlists: isInBrowser ? playlists : noPlaylists,
   includeExercises: isInBrowser && includeExercises,
+  markedLessonIds:
+   isInBrowser && !isLoading ? (learningState.bookmarks.lessons ?? noMarkedLessons) : undefined,
  };
 }
 
@@ -94,14 +102,14 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
  const { userId } = useClientSession();
  const query = useAddressQuery();
  const isDesktop = useDesktopLayout();
- const { queue, isPlaying, playlists, includeExercises } = useListeningState();
+ const { queue, isPlaying, playlists, includeExercises, markedLessonIds } = useListeningState();
  const commands = usePlaylistCommands(books);
  // Without a list in the address the page shows the one that plays, also after the player was closed.
  const [lastQueueListId, setLastQueueListId] = useState(ALL_TRACKS_LIST_ID);
  // A new playlist is only here until its first track or its first own name.
  const [draft, setDraft] = useState<EditablePlaylist>();
  const [editedId, setEditedId] = useState<string>();
- const [filter, setFilter] = useState<{ listId: string; kind?: ListeningTrackKind }>();
+ const [filter, setFilter] = useState<ListFilter>();
  const [revealedListId, setRevealedListId] = useState<string>();
  const forgetReveal = useCallback(() => setRevealedListId(undefined), []);
 
@@ -112,9 +120,20 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
  }, [userId]);
  const shortcutArea = useListeningShortcuts(queue !== undefined);
 
+ const markedIds = useMemo(
+  () => markedLessonIds && markedTrackIds(books, markedLessonIds),
+  [books, markedLessonIds],
+ );
  const lists = useMemo(
-  () => buildListeningLists({ books, playlists, includeExercises, allTitle: t("panel.all") }),
-  [books, includeExercises, playlists, t],
+  () =>
+   buildListeningLists({
+    books,
+    playlists,
+    includeExercises,
+    markedIds,
+    titles: { all: t("panel.all"), marked: t("panel.marked") },
+   }),
+  [books, includeExercises, markedIds, playlists, t],
  );
  const address = new URLSearchParams(query);
  const addressId = address.get(LISTENING_LIST_PARAM) ?? lastQueueListId;
@@ -162,10 +181,15 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
   setRevealedListId(listId);
  };
 
- const offersExercises = books.some(
-  (book) =>
-   (book.id === list.id || list.kind === listeningListKindSchema.enum.all) &&
-   book.tracks.some((track) => track.kind === listeningTrackKindSchema.enum.exercise),
+ const listFilter = filter?.listId === list.id ? filter : { listId: list.id };
+ const offersExercises = books.some((book) =>
+  book.tracks.some(
+   (track) =>
+    track.kind === listeningTrackKindSchema.enum.exercise &&
+    (book.id === list.id ||
+     list.kind === listeningListKindSchema.enum.all ||
+     (list.kind === listeningListKindSchema.enum.marked && markedIds?.has(track.id))),
+  ),
  );
 
  return (
@@ -188,6 +212,7 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
       playlist={playlist}
       commands={commands}
       includeExercises={includeExercises}
+      markedIds={markedIds}
       isOpen={isEditing}
       onDone={finishEditing}
      />
@@ -198,8 +223,11 @@ export function PassiveListeningWorkspace({ books }: { books: readonly Listening
      <ListeningListPane
       key={list.id}
       list={list}
-      kind={filter?.listId === list.id ? filter.kind : undefined}
-      onKindChange={(kind) => setFilter({ listId: list.id, kind })}
+      kind={listFilter.kind}
+      onKindChange={(kind) => setFilter({ ...listFilter, kind })}
+      markedIds={markedIds}
+      isMarkedOnly={listFilter.isMarkedOnly ?? false}
+      onMarkedOnlyChange={(isMarkedOnly) => setFilter({ ...listFilter, isMarkedOnly })}
       exercises={
        offersExercises
         ? {

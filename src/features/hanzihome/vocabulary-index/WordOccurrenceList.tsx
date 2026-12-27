@@ -34,8 +34,8 @@ export function WordOccurrenceList({
  }
  if (!word.data) return <Spinner />;
 
- const multipleReadings = word.data.length > 1;
- return word.data.map((entry) => (
+ const multipleReadings = word.data.entries.length > 1;
+ return word.data.entries.map((entry) => (
   <div key={entry.pinyin} className="grid gap-2">
    {multipleReadings && entry.pinyin ? (
     <PinyinText tone="accent" weight="bold">

@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { createPdfStroke, type PdfPoint, type PdfStroke } from "./pdf-annotations";
+import {
+ createPdfStroke,
+ type PdfDrawingTool,
+ type PdfPoint,
+ type PdfStroke,
+} from "./pdf-annotations";
 import { isPdfScribble, pdfStrokesErasedByScribble } from "./pdf-scribble-erase";
 
-function stroke(points: PdfPoint[], tool: PdfStroke["tool"] = "pen"): PdfStroke {
+function stroke(points: PdfPoint[], tool: PdfDrawingTool = "pen"): PdfStroke {
  const [first = { x: 0, y: 0 }] = points;
  return { ...createPdfStroke(tool, "#ef4444", 4, first), points };
 }
@@ -138,12 +143,5 @@ describe("scribble to erase", () => {
 
  it("needs several passes: a single back-and-forth is not a scribble", () => {
   expect(isPdfScribble(scribbleOver(0.29, 0.39, 0.485, 2).points)).toBe(false);
- });
-
- it("erases with the Kaishu brush too, after four passes", () => {
-  const brushScribble: PdfStroke = { ...scribbleOver(0.29, 0.39, 0.485, 4), tool: "brush" };
-  expect(pdfStrokesErasedByScribble([...word, brushScribble], brushScribble)).toHaveLength(
-   word.length,
-  );
  });
 });
