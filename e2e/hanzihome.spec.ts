@@ -721,7 +721,7 @@ test("keeps two Notes drafts separate and requires a choice before overwriting a
     return result.data.revision;
    })
    .toBe(1);
-  await expect(page.getByRole("main").getByTitle("Đã lưu", { exact: true })).toBeVisible();
+  await expect(page.getByTitle("Đã lưu", { exact: true })).toBeVisible();
   const pageB = await context.newPage();
   await pageB.goto(`/vi/notes/${note.id}`);
   const editorB = pageB.locator('.note-editor-scroll [contenteditable="true"]');
