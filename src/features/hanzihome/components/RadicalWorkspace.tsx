@@ -6,6 +6,7 @@ import { Typography } from "@/components/ui/display/typography";
 import { useEffect, useMemo, useState } from "react";
 import { LayoutGrid, List, Search } from "lucide-react";
 
+import { DetailSheetLink } from "@/components/layout/workspace/detail-sheet";
 import { ActionCard } from "@/components/ui/actions/action-card";
 import { Badge } from "@/components/ui/display/badge";
 import { Card } from "@/components/ui/layout/card";
@@ -24,8 +25,8 @@ import type { StaticRadicalData } from "@/features/hanzihome/types";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
 
+import { RadicalSheet } from "@/features/hanzihome/radical-characters/RadicalSheet";
 import { radicalHref } from "@/features/hanzihome/radical-characters/radical-character-forms";
-import { useRouter } from "@/i18n/navigation";
 
 import {
  StrokeFilterSchema,
@@ -59,16 +60,24 @@ export function RadicalWorkspace({ radicals: catalog }: RadicalWorkspaceProps) {
   ],
   [t],
  );
- const router = useRouter();
+ const [openRadicalId, setOpenRadicalId] = useState("");
+ const [isSheetOpen, setIsSheetOpen] = useState(false);
+ const openRadical = (radicalId: string) => {
+  setOpenRadicalId(radicalId);
+  setIsSheetOpen(true);
+ };
  const searchIntent = useHanziHomeSearchNavigationIntent();
- const intentRadicalId = searchIntent?.module === "radicals" ? searchIntent.targetId : "";
- // A global-search hit lands on the list first; forward it to that radical's page.
+ const intentRadicalId = searchIntent?.module === "radicals" ? (searchIntent.targetId ?? "") : "";
+ // A global-search hit lands on the list and opens its radical there.
+ const [handledIntentId, setHandledIntentId] = useState("");
+ if (intentRadicalId !== handledIntentId) {
+  setHandledIntentId(intentRadicalId);
+  if (intentRadicalId) openRadical(intentRadicalId);
+ }
  useEffect(() => {
-  if (!intentRadicalId) return;
-  // Consume the intent so returning to the list does not redirect again.
-  clearHanziHomeSearchNavigationIntent();
-  router.replace(radicalHref(intentRadicalId));
- }, [intentRadicalId, router]);
+  // Consume the intent so returning to the list does not open it again.
+  if (intentRadicalId) clearHanziHomeSearchNavigationIntent();
+ }, [intentRadicalId]);
  const [searchValue, setSearchValue] = useState("");
  const [strokeFilter, setStrokeFilter] = useState<StrokeFilter>("all");
  const [view, setView] = useState<RadicalView>(RadicalViewSchema.enum.grid);
@@ -155,7 +164,8 @@ export function RadicalWorkspace({ radicals: catalog }: RadicalWorkspaceProps) {
           <li key={radical.id} className="min-w-0">
            <RadicalBrowseCard
             radical={radical}
-            onOpen={() => router.push(radicalHref(radical.id))}
+            isActive={isSheetOpen && radical.id === openRadicalId}
+            onOpen={() => openRadical(radical.id)}
            />
           </li>
          ))}
@@ -174,6 +184,14 @@ export function RadicalWorkspace({ radicals: catalog }: RadicalWorkspaceProps) {
      </div>
     )}
    </div>
+   <RadicalSheet
+    radicals={radicals}
+    list={visibleRadicals}
+    radicalId={openRadicalId}
+    open={isSheetOpen}
+    onOpenChange={setIsSheetOpen}
+    onSelect={openRadical}
+   />
   </>
  );
 }
@@ -181,9 +199,11 @@ export function RadicalWorkspace({ radicals: catalog }: RadicalWorkspaceProps) {
 /** One radical: the glyph at reading size, its name and strokes, and the core meaning. */
 function RadicalBrowseCard({
  radical,
+ isActive,
  onOpen,
 }: {
  radical: StaticRadicalData;
+ isActive: boolean;
  onOpen: () => void;
 }) {
  const t = useTranslations("Radicals");
@@ -193,39 +213,45 @@ function RadicalBrowseCard({
 
  return (
   <ActionCard
+   asChild
    padding="md"
-   onClick={onOpen}
-   aria-label={t("openRadical", { radical: radical.radical, name })}
    className="flex h-full w-full min-w-0 items-center gap-3 text-left"
   >
-   <HanziText
-    as="span"
-    size="review"
-    tone="primary"
-    weight="black"
-    leading="none"
-    className="w-12 shrink-0 text-center"
+   <DetailSheetLink
+    href={radicalHref(radical.id)}
+    onOpen={onOpen}
+    aria-current={isActive ? "true" : undefined}
+    aria-label={t("openRadical", { radical: radical.radical, name })}
    >
-    {mainForm}
-   </HanziText>
-   <div className="grid min-w-0 flex-1 gap-0.5">
-    <div className="flex min-w-0 items-center justify-between gap-2">
-     <Typography as="h3" variant="cardTitle" tone="default" clamp="one" className="min-w-0">
-      {name}
-     </Typography>
-     <Badge variant="info" size="sm" casing="natural" className="shrink-0 whitespace-nowrap">
-      {t("strokes", { count: radical.strokes ?? "?" })}
-     </Badge>
+    <HanziText
+     as="span"
+     size="review"
+     tone="primary"
+     weight="black"
+     leading="none"
+     className="w-12 shrink-0 text-center"
+    >
+     {mainForm}
+    </HanziText>
+    <div className="grid min-w-0 flex-1 gap-0.5">
+     <div className="flex min-w-0 items-center justify-between gap-2">
+      <Typography as="h3" variant="cardTitle" tone="default" clamp="one" className="min-w-0">
+       {name}
+      </Typography>
+      <Badge variant="info" size="sm" casing="natural" className="shrink-0 whitespace-nowrap">
+       {t("strokes", { count: radical.strokes ?? "?" })}
+      </Badge>
+     </div>
+     <StudyInstructionText variant="bodySmall" tone="secondary" clamp="two">
+      {radical.coreMeaning.modern || radical.recognition || t("noDescription")}
+     </StudyInstructionText>
+     <StudyInstructionText variant="bodySmall" tone="muted" clamp="one">
+      #{radical.index}
+      {otherForms.length > 0 ? ` · ${otherForms.join(" / ")}` : ""} ·{" "}
+      {t("relatedCount", { count: supportingCount })}
+     </StudyInstructionText>
     </div>
-    <StudyInstructionText variant="bodySmall" tone="secondary" clamp="two">
-     {radical.coreMeaning.modern || radical.recognition || t("noDescription")}
-    </StudyInstructionText>
-    <StudyInstructionText variant="bodySmall" tone="muted" clamp="one">
-     #{radical.index}
-     {otherForms.length > 0 ? ` · ${otherForms.join(" / ")}` : ""} ·{" "}
-     {t("relatedCount", { count: supportingCount })}
-    </StudyInstructionText>
-   </div>
+   </DetailSheetLink>
   </ActionCard>
  );
 }

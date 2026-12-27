@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { LayoutGrid, List } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll";
+import { DetailSheetLink } from "@/components/layout/workspace/detail-sheet";
+import { Chip } from "@/components/ui/actions/chip";
 import { Badge } from "@/components/ui/display/badge";
 import { Card } from "@/components/ui/layout/card";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
@@ -15,7 +18,6 @@ import {
  StudyInstructionText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
-import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { radicalCharacterHref } from "./radical-character-forms";
@@ -25,12 +27,16 @@ import type { RadicalCharacterSet, RadicalCharacterView } from "./radical-charac
 export function RadicalCharacterNotes({
  set,
  focusCharacter,
+ onOpenCharacter,
 }: {
  set: RadicalCharacterSet;
  focusCharacter: string;
+ /** Shows a character in the sheet around the notes; without it, a character opens its page. */
+ onOpenCharacter?: (hanzi: string) => void;
 }) {
  const t = useTranslations("Radicals.characterNotes");
  const [view, setView] = useState<RadicalCharacterView>("grid");
+ const groupsRef = useRef(new Map<string, HTMLElement>());
  const count = set.groups.reduce((sum, group) => sum + group.characters.length, 0);
 
  return (
@@ -56,15 +62,39 @@ export function RadicalCharacterNotes({
      className="w-auto"
     />
    </div>
+   {set.groups.length > 1 ? (
+    <div
+     role="group"
+     aria-label={t("groupsAria")}
+     className="no-scrollbar flex min-w-0 gap-1.5 overflow-x-auto *:shrink-0"
+    >
+     {set.groups.map((group) => (
+      <Chip
+       key={group.name}
+       size="md"
+       onClick={() =>
+        scrollAppContentToElement(groupsRef.current.get(group.name) ?? null, { block: "start" })
+       }
+      >
+       <span className="max-w-56 truncate">{group.name}</span>
+       <Typography as="span" variant="bodySmall" tone="muted">
+        {group.characters.length}
+       </Typography>
+      </Chip>
+     ))}
+    </div>
+   ) : null}
    {set.groups.map((group) => (
-    <div key={group.name} className="grid min-w-0 gap-2">
+    <div
+     key={group.name}
+     ref={(element) => {
+      if (element) groupsRef.current.set(group.name, element);
+      else groupsRef.current.delete(group.name);
+     }}
+     className="grid min-w-0 gap-2"
+    >
      <HanziAwareText text={group.name} variant="label" tone="accent" weight="black" />
-     <ul
-      className={cn(
-       "grid min-w-0 gap-2",
-       view === "grid" ? "sm:grid-cols-2 2xl:grid-cols-3" : "grid-cols-1",
-      )}
-     >
+     <ul className={cn("grid min-w-0 gap-2", view === "grid" ? "sm:grid-cols-2" : "grid-cols-1")}>
       {group.characters.map((character) => {
        const focused = [character.hanzi, ...character.otherForms].includes(focusCharacter);
        return (
@@ -77,14 +107,15 @@ export function RadicalCharacterNotes({
          >
           <div className="flex min-w-0 items-start gap-2">
            <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-1">
-            <Link
+            <DetailSheetLink
              href={radicalCharacterHref(character.hanzi)}
+             onOpen={onOpenCharacter ? () => onOpenCharacter(character.hanzi) : undefined}
              aria-label={t("openDetail", { hanzi: character.hanzi })}
             >
              <HanziText as="span" size="card" tone="primary" weight="black" leading="none">
               {character.hanzi}
              </HanziText>
-            </Link>
+            </DetailSheetLink>
             {character.otherForms.map((form) => (
              <HanziText key={form} as="span" size="large" tone="muted" leading="none">
               {form}

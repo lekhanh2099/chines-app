@@ -1019,3 +1019,18 @@ test("opens Studio and textbooks online: word lookup keeps its tools in view and
  await expect(sheet).toBeHidden();
  await expect(search).toBeVisible();
 });
+
+test("opens Studio and textbooks online: a radical opens in a sheet over the list", async ({
+ page,
+}) => {
+ await login(page, accountA);
+ await page.goto("/vi/radicals");
+ await page.getByRole("link", { name: "Mở bộ 一 (Nhất)" }).click();
+ const sheet = page.getByRole("dialog");
+ await expect(sheet.getByRole("heading", { name: "Nhất", exact: true })).toBeVisible();
+ await expect(sheet.getByRole("heading", { name: "Ý nghĩa cốt lõi" })).toBeVisible();
+ await expect(page).toHaveURL(/\/vi\/radicals$/u);
+ await sheet.getByRole("button", { name: "Đóng" }).click();
+ await expect(sheet).toBeHidden();
+ await expect(page.getByRole("textbox", { name: "Tìm bộ thủ" })).toBeVisible();
+});

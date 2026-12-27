@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -10,16 +10,11 @@ import {
  AppHeaderBreadcrumbPage,
  AppHeaderBreadcrumbSeparator,
 } from "@/components/layout/header/app-header-breadcrumb";
-import { Card } from "@/components/ui/layout/card";
-import { RadicalDetailPanel } from "@/features/hanzihome/components/RadicalDetailPanel";
-import { RadicalEditDialog } from "@/features/hanzihome/components/RadicalEditDialog";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
-import { useHanziHomeCanEdit } from "@/features/hanzihome/hooks/useHanziHomeCanEdit";
 import { useHanziHomeCatalogQuery } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 
-import { RadicalCharacterNotes } from "./RadicalCharacterNotes";
-import { useRadicalCharacterIndex } from "./useRadicalCharacterIndex";
+import { RadicalDetail } from "./RadicalDetail";
 
 const headerOwnerId = "radical-detail";
 
@@ -28,11 +23,7 @@ export function RadicalDetailWorkspace({ radicalId }: { radicalId: string }) {
  const t = useTranslations("Radicals");
  const tShell = useTranslations("Shell");
  const catalog = useHanziHomeCatalogQuery({ includeRadicals: true });
- const canEdit = useHanziHomeCanEdit();
- const characterIndex = useRadicalCharacterIndex(true);
- const [editing, setEditing] = useState(false);
  const radical = catalog.data.radicals.find((item) => item.id === radicalId);
- const characterSet = characterIndex.data?.sets.find((set) => set.radicalId === radicalId);
  const title = radical ? `${radical.radical} · ${radical.nameVi || t("unnamed")}` : "";
 
  useEffect(() => {
@@ -61,10 +52,10 @@ export function RadicalDetailWorkspace({ radicalId }: { radicalId: string }) {
  useEffect(() => () => headerToolbarStore.actions.clearOwnedContent(headerOwnerId), []);
 
  return (
-  <div className="hanzihome-static-page grid w-full min-w-0 content-start gap-4">
-   <Card variant="section" padding="md">
+  <div className="hanzihome-static-page">
+   <div className="mx-auto w-full max-w-3xl min-w-0 pb-6">
     {radical ? (
-     <RadicalDetailPanel radical={radical} editMode={canEdit} onEdit={() => setEditing(true)} />
+     <RadicalDetail radical={radical} />
     ) : (
      <StudyInstructionText tone="muted">
       {catalog.isPending
@@ -74,15 +65,7 @@ export function RadicalDetailWorkspace({ radicalId }: { radicalId: string }) {
          : t("characterNotes.radicalMissing")}
      </StudyInstructionText>
     )}
-   </Card>
-   {characterSet ? <RadicalCharacterNotes set={characterSet} focusCharacter="" /> : null}
-   {radical ? (
-    <RadicalEditDialog
-     radical={editing ? radical : null}
-     open={editing}
-     onOpenChange={setEditing}
-    />
-   ) : null}
+   </div>
   </div>
  );
 }

@@ -1,27 +1,15 @@
-import { Typography } from "@/components/ui/display/typography";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
 
-export function RadicalSection({
- title,
- children,
- className,
-}: {
- title: string;
- children: ReactNode;
- className?: string;
-}) {
+import { Typography } from "@/components/ui/display/typography";
+
+/** One titled row about a radical, with the title beside its text where there is room. */
+export function RadicalSection({ title, children }: { title: string; children: ReactNode }) {
  return (
-  <section
-   className={cn(
-    "grid content-start gap-2 rounded-xl bg-bg-subtle p-4 text-base leading-relaxed text-text-secondary",
-    className,
-   )}
-  >
-   <Typography as="h4" variant="cardTitle" tone="default" weight="black">
+  <section className="grid min-w-0 gap-x-4 gap-y-1.5 p-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:px-4">
+   <Typography as="h3" variant="label" tone="muted">
     {title}
    </Typography>
-   {children}
+   <div className="grid min-w-0 content-start gap-1.5">{children}</div>
   </section>
  );
 }
