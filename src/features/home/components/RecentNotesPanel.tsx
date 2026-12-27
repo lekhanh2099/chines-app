@@ -1,5 +1,5 @@
 import { Typography } from "@/components/ui/display/typography";
-import { Clock3, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 
 import { EmptyState } from "@/components/patterns/empty-state";
@@ -30,11 +30,10 @@ export function RecentNotesPanel({
 
  return (
   <section aria-labelledby="recent-notes-title">
-   <Card variant="section" padding="lg" className="grid gap-4">
+   <Card variant="section" padding="lg" className="grid gap-2">
     <HomeSectionHeader
      id="recent-notes-title"
      title={t("notes.title")}
-     description={t("notes.description")}
      action={
       <Button variant="link" size="inline" asChild>
        <Link href="/notes">{t("notes.viewAll")}</Link>
@@ -57,33 +56,25 @@ export function RecentNotesPanel({
        <Link
         key={note.id}
         href={`/notes/${note.id}`}
-        className="group flex min-h-11 items-center gap-3 py-3 first:pt-0 last:pb-0"
+        className="group flex min-h-11 items-center gap-3 py-2"
        >
         <IconTile size="sm" tone="neutral">
          <FileText />
         </IconTile>
 
-        <span className="grid min-w-0 flex-1 gap-0.5">
-         <Typography
-          tone="default"
-          weight="bold"
-          clamp="one"
-          stateTone="groupAccent"
-          className="block"
-         >
-          {note.title || t("notes.untitled")}
-         </Typography>
-         <Typography
-          variant="caption"
-          tone="muted"
-          weight="semibold"
-          className="flex items-center gap-1"
-         >
-          <Clock3 className="size-3" />
-          {format.relativeTime(new Date(note.updated_at), { now })}
-         </Typography>
-        </span>
-
+        <Typography
+         as="span"
+         variant="bodySmall"
+         weight="bold"
+         clamp="one"
+         stateTone="groupAccent"
+         className="min-w-0 flex-1"
+        >
+         {note.title || t("notes.untitled")}
+        </Typography>
+        <Typography as="span" variant="caption" tone="muted" className="shrink-0">
+         {format.relativeTime(new Date(note.updated_at), { now })}
+        </Typography>
         <HomeArrowIcon />
        </Link>
       ))}

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import {
+ getTextbookCatalog,
+ isListeningSkillBookKey,
+} from "@/features/hanzihome/static-json/textbook-catalog";
 import { SkillsHubHeaderContext } from "@/features/skills-hub/SkillsHubHeaderContext";
 import { SkillsHubPage } from "@/features/skills-hub/SkillsHubPage";
 import { resolveRouteLocale } from "@/i18n/route-locale";
@@ -16,7 +20,9 @@ export default function SkillsPage() {
  return (
   <>
    <SkillsHubHeaderContext />
-   <SkillsHubPage />
+   <SkillsHubPage
+    listeningBook={getTextbookCatalog().find((book) => isListeningSkillBookKey(book.key))}
+   />
   </>
  );
 }

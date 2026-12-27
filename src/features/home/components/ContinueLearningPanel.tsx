@@ -1,87 +1,81 @@
 import { BookOpenCheck } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useNow, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
 import { IconTile } from "@/components/ui/display/icon-tile";
 import { Typography } from "@/components/ui/display/typography";
+import { Card } from "@/components/ui/layout/card";
 import {
  HomeArrowIcon,
  HomeSectionHeader,
  useHomeLessonTitle,
  useHomeModuleLabel,
 } from "@/features/home/components/HomePrimitives";
-import { TodayFocusWidget } from "@/features/home/components/TodayFocusWidget";
-import type { HomeResumeBook } from "@/features/home/types";
+import type { HomeDashboardModel } from "@/features/home/types";
 import { Link } from "@/i18n/navigation";
 
+const NOW_UPDATE_INTERVAL_MS = 60_000;
+
 /**
- * "Học tiếp": the most recent book leads as the focus card, followed by every
- * other book being studied (catalog and static textbooks), most recent first.
+ * The books being studied (catalog and static textbooks), most recent first. The first one stands in
+ * "Tiếp tục" above, so the rows are the others.
  */
 export function ContinueLearningPanel({
  books,
+ studiedAt,
  unavailable,
 }: {
- books: readonly HomeResumeBook[];
+ books: HomeDashboardModel["resumeBooks"];
+ studiedAt?: HomeDashboardModel["studiedAt"];
  unavailable: boolean;
 }) {
  const t = useTranslations("Home");
+ const format = useFormatter();
+ const now = useNow({ updateInterval: NOW_UPDATE_INTERVAL_MS });
  const moduleLabel = useHomeModuleLabel();
  const lessonTitle = useHomeLessonTitle();
- const [primaryBook, ...otherBooks] = books;
- const isStudying = books.some((book) => book.lesson?.isRecent);
+ const otherBooks = books.slice(1);
 
  return (
-  <section aria-labelledby="continue-learning-title" className="grid min-w-0 gap-3">
-   <HomeSectionHeader
-    id="continue-learning-title"
-    title={t("continueLearning.title")}
-    description={t("continueLearning.description")}
-    action={
-     <Button asChild variant="outline" size="sm">
-      <Link href="/hanzihome">{t("continueLearning.browseLibrary")}</Link>
-     </Button>
-    }
-   />
-   {unavailable ? (
-    <Typography as="p" variant="bodySmall" tone="muted">
-     {t("continueLearning.catalogUnavailable")}
-    </Typography>
-   ) : null}
-   {!isStudying && !unavailable ? (
-    <Typography as="p" variant="bodySmall" tone="muted">
-     {t("continueLearning.empty")}
-    </Typography>
-   ) : null}
-   {primaryBook ? <TodayFocusWidget book={primaryBook} /> : null}
-   {otherBooks.length ? (
-    <div className="grid min-w-0 gap-2">
-     <Typography as="h3" variant="caption" tone="muted" weight="bold">
-      {t("continueLearning.otherBooks")}
+  <section aria-labelledby="continue-learning-title" className="min-w-0">
+   <Card variant="section" padding="lg" className="grid min-w-0 gap-2">
+    <HomeSectionHeader
+     id="continue-learning-title"
+     title={t("continueLearning.title")}
+     action={
+      <Button variant="link" size="inline" asChild>
+       <Link href="/hanzihome">{t("continueLearning.browseLibrary")}</Link>
+      </Button>
+     }
+    />
+    {unavailable ? (
+     <Typography as="p" variant="bodySmall" tone="muted">
+      {t("continueLearning.catalogUnavailable")}
      </Typography>
-     <div className="min-w-0 divide-y divide-border-default/70" data-home-other-books>
-      {otherBooks.map((book) => {
-       const lesson = book.lesson;
+    ) : null}
+    {otherBooks.length === 0 && !unavailable ? (
+     <Typography as="p" variant="bodySmall" tone="muted">
+      {books.length === 0 ? t("continueLearning.empty") : t("continueLearning.onlyOne")}
+     </Typography>
+    ) : null}
+    {otherBooks.length > 0 ? (
+     <div className="min-w-0 divide-y divide-border-default/70">
+      {otherBooks.map(({ id, title, lesson }) => {
        if (!lesson) return null;
+       const at = studiedAt?.[id];
        return (
-        // Fetching a lesson ahead loads all of it, which only the focus card above is worth.
+        // Fetching a lesson ahead loads all of it.
         <Link
-         key={book.id}
+         key={id}
          href={lesson.href}
          prefetch={false}
-         data-home-resume-row={book.id}
+         data-home-resume-row={id}
          className="group flex min-h-11 min-w-0 items-center gap-3 py-2"
         >
          <IconTile size="sm" tone="neutral">
           <BookOpenCheck />
          </IconTile>
          <span className="grid min-w-0 flex-1 gap-0.5">
-          <Typography as="span" variant="caption" tone="muted">
-           {lesson.courseTitle === book.title
-            ? book.title
-            : `${lesson.courseTitle} · ${book.title}`}{" "}
-           · {moduleLabel(lesson.module)}
-          </Typography>
           <Typography
            as="span"
            variant="bodySmall"
@@ -91,14 +85,23 @@ export function ContinueLearningPanel({
           >
            {lessonTitle(lesson)}
           </Typography>
+          <Typography as="span" variant="caption" tone="muted" clamp="one">
+           {lesson.courseTitle === title ? title : `${lesson.courseTitle} · ${title}`} ·{" "}
+           {moduleLabel(lesson.module)}
+          </Typography>
          </span>
+         {at ? (
+          <Typography as="span" variant="caption" tone="muted" className="shrink-0">
+           {format.relativeTime(new Date(at), { now })}
+          </Typography>
+         ) : null}
          <HomeArrowIcon />
         </Link>
        );
       })}
      </div>
-    </div>
-   ) : null}
+    ) : null}
+   </Card>
   </section>
  );
 }

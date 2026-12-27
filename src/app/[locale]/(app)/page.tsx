@@ -15,6 +15,7 @@ export default function HomePage() {
      (book) => book.key !== "tm2" && !isListeningSkillBookKey(book.key),
     ),
    ]}
+   listeningBook={getTextbookCatalog().find((book) => isListeningSkillBookKey(book.key))}
   />
  );
 }
