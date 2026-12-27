@@ -99,7 +99,31 @@ function useStoredHold() {
  return { value, update };
 }
 
-/** Owns the ink tool choice (tool, colour, widths); it can outlive a single page. */
+const PEN_WIDTH = 4;
+const pensSchema = z
+ .array(z.object({ color: z.string().min(1), width: z.number().min(1).max(12) }))
+ .length(3);
+const pensStorage = {
+ key: "hanzihome-pdf-pens",
+ version: 1,
+ schema: pensSchema,
+ fallback: ["#2563eb", "#ef4444", "#111827"].map((color) => ({ color, width: PEN_WIDTH })),
+};
+
+/** The three ready pens, remembered; the colour and width in use are the active pen's. */
+function usePens() {
+ const [pens, setPens] = useState(() => readVersionedStorage(getBrowserStorage(), pensStorage));
+ const [penIndex, setPenIndex] = useState(0);
+ const pen = pens[penIndex] ?? { color: "#2563eb", width: PEN_WIDTH };
+ const editPen = (change: Partial<typeof pen>) => {
+  const next = pens.map((item, index) => (index === penIndex ? { ...item, ...change } : item));
+  setPens(next);
+  writeVersionedStorage(getBrowserStorage(), pensStorage, next);
+ };
+ return { pens, penIndex, setPenIndex, pen, editPen };
+}
+
+/** Owns the ink tool choice (tool, pens, widths); it can outlive a single page. */
 export function usePdfInkTools({ fingerInk = false }: { fingerInk?: boolean } = {}) {
  const [drawingTool, setDrawingToolState] = useState<PdfEditorTool | null>(null);
  // The tool picked before the eraser, which the eraser hands back to.
@@ -123,8 +147,22 @@ export function usePdfInkTools({ fingerInk = false }: { fingerInk?: boolean } = 
   if (eraserReturns) setDrawingToolState(toolBeforeEraserRef.current);
  };
  const [touchInk, setTouchInk] = useState(fingerInk);
- const [color, setColor] = useState(PEN_COLORS[0] ?? "#ef4444");
- const [width, setWidth] = useState(4);
+ const { pens, penIndex, setPenIndex, pen, editPen } = usePens();
+ const [highlighterWidth, setHighlighterWidth] = useState(PEN_WIDTH);
+ const highlighting = drawingTool === "highlighter";
+ const setColor = (color: string) => editPen({ color });
+ const setWidth = (width: number) =>
+  highlighting ? setHighlighterWidth(width) : editPen({ width });
+ const choosePen = (index: number) => {
+  setPenIndex(index);
+  setDrawingTool("pen");
+ };
+ /** Write in this colour: with the ready pen that has it, else by recolouring the active pen. */
+ const writeInColor = (color: string) => {
+  const ready = pens.findIndex((item) => item.color === color);
+  if (ready < 0) setColor(color);
+  choosePen(ready < 0 ? penIndex : ready);
+ };
  const [eraserSize, setEraserSize] = useState(24);
  // The first stylus stroke switches finger ink off once, so a resting palm
  // cannot draw; turning it back on afterwards is the reader's choice.
@@ -148,9 +186,13 @@ export function usePdfInkTools({ fingerInk = false }: { fingerInk?: boolean } = 
   finishEraseStroke,
   quickActionsHoldMs,
   setQuickActionsHoldMs,
-  color,
+  pens,
+  penIndex,
+  choosePen,
+  writeInColor,
+  color: pen.color,
   setColor,
-  width,
+  width: highlighting ? highlighterWidth : pen.width,
   setWidth,
   eraserSize,
   setEraserSize,

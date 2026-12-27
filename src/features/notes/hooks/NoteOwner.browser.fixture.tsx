@@ -1,13 +1,14 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useSelector } from "@tanstack/react-store";
 import { NextIntlClientProvider } from "next-intl";
 import { useEffect, type ComponentProps } from "react";
 import { createRoot } from "react-dom/client";
 
 import { QueryProvider, useClientSession } from "@/components/providers/QueryProvider";
-import { NoteTabBar } from "@/components/notes/NoteTabBar";
 import { NoteTabContainer } from "../components/NoteTabContainer";
 import { Input } from "@/components/ui/forms/input";
+import { Tabs } from "@/components/ui/navigation/tabs";
 import { Button } from "@/components/ui/actions/button";
 import { loadAppMessages } from "@/i18n/messages";
 import type { createClient as browserCreateClient } from "@/lib/supabase/client";
@@ -49,6 +50,18 @@ export function Link(props: ComponentProps<"a">) {
  return <a {...props} />;
 }
 
+function OpenTabs() {
+ const tabs = useSelector(noteTabsStore, (state) => state.tabs);
+ const activeNoteId = useSelector(noteTabsStore, (state) => state.activeNoteId);
+ return (
+  <Tabs
+   value={activeNoteId ?? ""}
+   items={tabs.map((tab) => ({ key: tab.noteId, label: tab.title }))}
+   onValueChange={noteTabsStore.actions.setActive}
+  />
+ );
+}
+
 function Probe() {
  const { userId, isResolved } = useClientSession();
  const client = useQueryClient();
@@ -59,7 +72,6 @@ function Probe() {
  }, [client]);
  return (
   <>
-   <NoteTabBar />
    <output id="owner">{isResolved ? (userId ?? "guest") : "resolving"}</output>
    <Input
     aria-label="Content"
@@ -80,6 +92,7 @@ const root = createRoot(container);
 root.render(
  <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
   <QueryProvider>
+   <OpenTabs />
    {new URLSearchParams(window.location.search).has("direct") ? (
     <NoteTabContainer initialNoteId={noteA} />
    ) : (

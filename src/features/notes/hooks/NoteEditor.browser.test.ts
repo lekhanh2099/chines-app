@@ -89,23 +89,28 @@ it
        });
        await options.focus();
        await page.keyboard.press("Enter");
-       await browserExpect(page.getByRole("dialog")).toBeVisible();
+       await browserExpect(page.getByRole("menu")).toBeVisible();
        await page.keyboard.press("Escape");
-       await browserExpect(page.getByRole("dialog")).toHaveCount(0);
+       await browserExpect(page.getByRole("menu")).toHaveCount(0);
        await browserExpect(options).toBeFocused();
-       await options.click();
+       // A phone has its own view button; a tablet keeps the choice in the menu.
+       const viewMenu =
+        width === 412
+         ? page.getByRole("button", { name: messages.Notes.editor.viewLabel, exact: true })
+         : options;
+       await viewMenu.click();
        await page
-        .getByRole("button", { name: messages.Notes.editor.openSplit, exact: true })
+        .getByRole("menuitemradio", { name: messages.Notes.editor.views.split, exact: true })
         .click();
-       await browserExpect(page.getByRole("dialog")).toHaveCount(0);
-       await browserExpect(options).toBeFocused();
+       await browserExpect(page.getByRole("menu")).toHaveCount(0);
+       await browserExpect(viewMenu).toBeFocused();
        if (width === 412) {
         await browserExpect(page.locator('[contenteditable="true"]')).toHaveCount(0);
         await options.click();
         await page
-         .getByRole("button", { name: messages.Notes.editor.editMode, exact: true })
+         .getByRole("menuitem", { name: messages.Notes.editor.editMode, exact: true })
          .click();
-        await browserExpect(page.getByRole("dialog")).toHaveCount(0);
+        await browserExpect(page.getByRole("menu")).toHaveCount(0);
         await browserExpect(options).toBeFocused();
        }
        const content = page.locator('.split-view-pane-right [contenteditable="true"]:visible');
@@ -137,7 +142,7 @@ it
        await options.click();
        const downloaded = page.waitForEvent("download", { timeout: 5000 });
        await page
-        .getByRole("button", { name: messages.Notes.editor.exportAction, exact: true })
+        .getByRole("menuitem", { name: messages.Notes.editor.exportAction, exact: true })
         .click();
        const download = await downloaded;
        const path = await download.path();
@@ -149,7 +154,7 @@ it
        expect(JSON.stringify(payload.note.content)).toContain(expectedContent);
        expect(JSON.stringify(payload.note.readingContent)).toContain(expectedReading);
        expect(payload.note.splitViewEnabled).toBe(true);
-       await browserExpect(page.getByRole("dialog")).toHaveCount(0);
+       await browserExpect(page.getByRole("menu")).toHaveCount(0);
        await browserExpect(options).toBeFocused();
        expect(
         await page.evaluate(() => window.notesTabHarness.draft("audit-scale-note-1")),
@@ -599,7 +604,10 @@ it
         folder: { name: "New child", parentName: "New parent", color: "blue" },
        },
       };
-      const importButton = page.getByRole("button", { name: "Import ghi chú", exact: true });
+      const importButton = page.getByRole("button", {
+       name: "Nhập file ghi chú (.json) hoặc PDF",
+       exact: true,
+      });
       await input.setInputFiles({
        name: "import.json",
        mimeType: "application/json",
@@ -734,7 +742,7 @@ it
       await dialog.getByLabel("Tag", { exact: true }).fill("中文, , grammar, 中文");
       await dialog.getByRole("combobox").nth(1).click();
       await page.getByRole("option", { name: "Văn hóa", exact: true }).click();
-      await dialog.getByRole("button", { name: "Tạo", exact: true }).click();
+      await dialog.getByRole("button", { name: "Tạo ghi chú", exact: true }).click();
       await browserExpect(dialog).toHaveCount(0);
       snapshot = await page.evaluate(() => window.notesLibraryHarness.creationSnapshot());
       expect(snapshot.notes[0]).toMatchObject({
@@ -901,7 +909,7 @@ it
           fullPage: true,
          });
         if (viewport.width < 1280) {
-         await page.getByRole("button", { name: openLibraryLabel, exact: true }).click();
+         await page.getByRole("button", { name: new RegExp(`^${openLibraryLabel}`) }).click();
          await page.getByRole("button", { name: "Reading folder 26", exact: true }).click();
          await browserExpect(
           page.getByRole("button", { name: previousLabel, exact: true }),

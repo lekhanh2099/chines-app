@@ -215,11 +215,8 @@ export function PdfInkQuickActions({ ink }: { ink: PdfPageInk }) {
   label: colorNames[index] ?? preset,
   pressed: ink.color === preset,
   disabled: false,
-  onSelect: act(() => {
-   ink.setColor(preset);
-   // A colour is for writing: leave the eraser or highlighter for the pen.
-   if (ink.drawingTool !== "pen") ink.setDrawingTool("pen");
-  }),
+  // A colour is for writing: this also leaves the eraser or highlighter for the pen.
+  onSelect: act(() => ink.writeInColor(preset)),
   content: swatch(preset),
  }));
  const colorCenter = arcAngles(actions.length, center)[2] ?? center;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo } from "react";
 import { FileText } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/patterns/empty-state";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import type { NoteLibraryView } from "@/features/notes/local/note-library-view";
-import { useNotePdfLibrary } from "@/features/notes/pdf/useNotePdfLibrary";
+import type { useNotePdfLibrary } from "@/features/notes/pdf/useNotePdfLibrary";
 import type { NoteFolder, NoteListItem } from "@/services/notes/notes.service";
 import { getNoteLibraryPage, groupNoteLibraryByMonth } from "@/features/notes/note-library-utils";
 
@@ -17,7 +17,6 @@ import { NoteCreateDialog } from "./NoteCreateDialog";
 import { NoteGridCard, NoteNotebookCover, NotePdfCover } from "./NoteGridCard";
 import { NoteImportButton } from "./NoteImportButton";
 import { NoteListRow } from "./NoteListRow";
-import { NotePdfImportTile } from "./NotePdfImportTile";
 import { useNoteContextLabels } from "./useNoteContextLabels";
 
 export function NoteList({
@@ -28,6 +27,7 @@ export function NoteList({
  page,
  onPageChange,
  groupByMonth = false,
+ pdfLibrary: { byNoteId, forgetDeletedNote },
 }: {
  notes: NoteListItem[];
  view: NoteLibraryView;
@@ -36,12 +36,11 @@ export function NoteList({
  page: number;
  onPageChange: (page: number) => void;
  groupByMonth?: boolean;
+ pdfLibrary: ReturnType<typeof useNotePdfLibrary>;
 }) {
  const t = useTranslations("Notes");
  const locale = useLocale();
  const contextLabels = useNoteContextLabels();
- const contentViewportRef = useRef<HTMLDivElement>(null);
- const { byNoteId, forgetDeletedNote } = useNotePdfLibrary();
  const visiblePage = useMemo(() => getNoteLibraryPage(notes, page), [notes, page]);
  const groups = useMemo(
   () => groupNoteLibraryByMonth(visiblePage.notes, locale, groupByMonth),
@@ -50,7 +49,7 @@ export function NoteList({
 
  if (notes.length === 0) {
   return (
-   <div className="flex min-h-0 flex-1 items-center justify-center bg-bg-primary px-4 py-10 sm:px-6 lg:px-8">
+   <div className="flex items-center justify-center px-4 py-10">
     <EmptyState
      className="max-w-sm"
      size="compact"
@@ -69,97 +68,90 @@ export function NoteList({
  }
 
  return (
-  <div
-   ref={contentViewportRef}
-   className="min-h-0 flex-1 overflow-y-auto bg-bg-primary px-3 py-2 scrollbar-soft sm:px-4 lg:px-5"
-  >
-   <div className="grid gap-3">
-    {groups.map(([month, monthNotes], groupIndex) => (
-     <section key={month || "all"} className="grid gap-2">
-      {month ? (
-       <Typography
-        as="h2"
-        variant="sectionTitle"
-        tone="secondary"
-        weight="black"
-        transform="capitalize"
-        className="px-1"
-       >
-        {month}
-       </Typography>
-      ) : null}
-      {view === "grid" ? (
-       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(10rem,42vw),1fr))] gap-x-3 gap-y-4">
-        {groupIndex === 0 && visiblePage.page === 1 ? <NotePdfImportTile /> : null}
-        {monthNotes.map((note) => {
-         const context = getNoteContext(note, lessonLookup, contextLabels);
-         const pdf = byNoteId.get(note.id);
-         return (
-          <NoteGridCard
-           key={note.id}
-           note={note}
-           folders={folders}
-           context={context}
-           cover={pdf ? <NotePdfCover attachment={pdf} /> : <NoteNotebookCover context={context} />}
-           onDeleted={() => forgetDeletedNote(note.id)}
-          />
-         );
-        })}
-       </div>
-      ) : (
-       <div className="grid min-w-0">
-        {monthNotes.map((note) => (
-         <NoteListRow
+  <div className="grid gap-3">
+   {groups.map(([month, monthNotes]) => (
+    <section key={month || "all"} className="grid gap-2">
+     {month ? (
+      <Typography
+       as="h2"
+       variant="sectionTitle"
+       tone="secondary"
+       weight="black"
+       transform="capitalize"
+       className="px-1"
+      >
+       {month}
+      </Typography>
+     ) : null}
+     {view === "grid" ? (
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(13rem,42vw),1fr))] gap-3">
+       {monthNotes.map((note) => {
+        const context = getNoteContext(note, lessonLookup, contextLabels);
+        const pdf = byNoteId.get(note.id);
+        return (
+         <NoteGridCard
           key={note.id}
           note={note}
           folders={folders}
-          lessonLookup={lessonLookup}
-          pdfPages={byNoteId.get(note.id)?.page_count}
+          context={context}
+          cover={pdf ? <NotePdfCover attachment={pdf} /> : <NoteNotebookCover context={context} />}
+          pdfPages={pdf?.page_count}
           onDeleted={() => forgetDeletedNote(note.id)}
          />
-        ))}
-       </div>
-      )}
-     </section>
-    ))}
-    {visiblePage.totalPages > 1 ? (
-     <nav
-      aria-label={t("list.pagination")}
-      className="flex flex-wrap items-center justify-end gap-2"
+        );
+       })}
+      </div>
+     ) : (
+      <div className="grid min-w-0">
+       {monthNotes.map((note) => (
+        <NoteListRow
+         key={note.id}
+         note={note}
+         folders={folders}
+         lessonLookup={lessonLookup}
+         pdfPages={byNoteId.get(note.id)?.page_count}
+         onDeleted={() => forgetDeletedNote(note.id)}
+        />
+       ))}
+      </div>
+     )}
+    </section>
+   ))}
+   {visiblePage.totalPages > 1 ? (
+    <nav
+     aria-label={t("list.pagination")}
+     className="flex flex-wrap items-center justify-end gap-2"
+    >
+     <Typography variant="caption" tone="muted" className="mr-auto" aria-live="polite">
+      {t("list.range", { start: visiblePage.start, end: visiblePage.end, total: notes.length })}
+     </Typography>
+     <Button
+      type="button"
+      size="sm"
+      variant="outline"
+      disabled={visiblePage.page <= 1}
+      onClick={() => {
+       onPageChange(visiblePage.page - 1);
+      }}
      >
-      <Typography variant="caption" tone="muted" className="mr-auto" aria-live="polite">
-       {t("list.range", { start: visiblePage.start, end: visiblePage.end, total: notes.length })}
-      </Typography>
-      <Button
-       type="button"
-       size="sm"
-       variant="outline"
-       disabled={visiblePage.page <= 1}
-       onClick={() => {
-        onPageChange(visiblePage.page - 1);
-        contentViewportRef.current?.scrollTo({ top: 0 });
-       }}
-      >
-       {t("list.previous")}
-      </Button>
-      <Typography as="span" variant="bodySmall" tone="muted">
-       {t("list.page", { page: visiblePage.page, total: visiblePage.totalPages })}
-      </Typography>
-      <Button
-       type="button"
-       size="sm"
-       variant="outline"
-       disabled={visiblePage.page >= visiblePage.totalPages}
-       onClick={() => {
-        onPageChange(visiblePage.page + 1);
-        contentViewportRef.current?.scrollTo({ top: 0 });
-       }}
-      >
-       {t("list.next")}
-      </Button>
-     </nav>
-    ) : null}
-   </div>
+      {t("list.previous")}
+     </Button>
+     <Typography as="span" variant="bodySmall" tone="muted">
+      {t("list.page", { page: visiblePage.page, total: visiblePage.totalPages })}
+     </Typography>
+     <Button
+      type="button"
+      size="sm"
+      variant="outline"
+      disabled={visiblePage.page >= visiblePage.totalPages}
+      onClick={() => {
+       onPageChange(visiblePage.page + 1);
+      }}
+     >
+      {t("list.next")}
+     </Button>
+    </nav>
+   ) : null}
   </div>
  );
 }

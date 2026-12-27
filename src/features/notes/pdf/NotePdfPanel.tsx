@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type DragEvent } from "react";
+import { useRef, useState, type DragEvent, type ReactNode } from "react";
 import { FileText, FileUp, FileX, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -19,6 +19,7 @@ import {
  DialogTitle,
 } from "@/components/ui/overlays/dialog";
 import { EmptyState } from "@/components/patterns/empty-state";
+import type { NotePdfHeaderParts } from "@/features/notes/components/NoteHeaderActions";
 import { NotePdfViewer } from "./NotePdfViewer";
 import { NotePdfSizeError, NotePdfTypeError, NotePdfUnreadableError } from "./note-pdf-file";
 import type { useNotePdf } from "./useNotePdf";
@@ -26,7 +27,14 @@ import type { useNotePdf } from "./useNotePdf";
 type NotePdf = ReturnType<typeof useNotePdf>;
 
 /** The PDF side of a note: an import prompt, or the PDF with its ink. */
-export function NotePdfPanel({ notePdf }: { notePdf: NotePdf }) {
+export function NotePdfPanel({
+ notePdf,
+ renderHeader,
+}: {
+ notePdf: NotePdf;
+ /** Draws the note's header actions; an open PDF adds its own to them. */
+ renderHeader: (pdf?: NotePdfHeaderParts) => ReactNode;
+}) {
  const t = useTranslations("Notes.editor.pdf");
  const common = useTranslations("Common");
  const inputRef = useRef<HTMLInputElement>(null);
@@ -87,6 +95,7 @@ export function NotePdfPanel({ notePdf }: { notePdf: NotePdf }) {
  if (notePdf.isLoading) {
   return (
    <div className="grid h-full place-content-center">
+    {renderHeader()}
     <Spinner className="size-6" />
    </div>
   );
@@ -95,6 +104,7 @@ export function NotePdfPanel({ notePdf }: { notePdf: NotePdf }) {
  if (notePdf.loadFailed) {
   return (
    <div className="grid h-full place-content-center p-4">
+    {renderHeader()}
     <QueryErrorCard
      title={t("loadError")}
      description={t("loadErrorDescription")}
@@ -116,6 +126,7 @@ export function NotePdfPanel({ notePdf }: { notePdf: NotePdf }) {
     onDragLeave={() => setDragging(false)}
     onDrop={handleDrop}
    >
+    {renderHeader()}
     {fileInput}
     <EmptyState
      surface={dragging ? "accent" : "card"}
@@ -146,6 +157,7 @@ export function NotePdfPanel({ notePdf }: { notePdf: NotePdf }) {
    <NotePdfViewer
     key={attachment.id}
     attachment={attachment}
+    renderHeader={renderHeader}
     onReplace={() => setConfirmReplace(true)}
     onRemove={() => setConfirmRemove(true)}
    />

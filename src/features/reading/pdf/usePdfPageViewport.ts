@@ -198,7 +198,8 @@ export function usePdfPageViewport({
  useEffect(() => {
   if (!expandInPage || !isFullscreen) return;
   const closeOnEscape = (event: KeyboardEvent) => {
-   if (event.key === "Escape") setIsFullscreen(false);
+   // An open menu or popover takes the first Escape and marks it handled.
+   if (event.key === "Escape" && !event.defaultPrevented) setIsFullscreen(false);
   };
   window.addEventListener("keydown", closeOnEscape);
   return () => window.removeEventListener("keydown", closeOnEscape);

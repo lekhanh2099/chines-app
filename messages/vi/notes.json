@@ -17,6 +17,10 @@
    "culture": "Văn hóa"
   }
  },
+ "continue": {
+  "title": "Mở tiếp",
+  "page": "Trang {page} / {total}"
+ },
  "loadError": {
   "title": "Không tải được thư viện ghi chú",
   "description": "Danh sách ghi chú, folder hoặc dữ liệu bài học hiện không khả dụng."
@@ -24,6 +28,7 @@
  "views": {
   "library": "Thư viện",
   "recent": "Gần đây",
+  "pdf": "Có PDF",
   "inbox": "Đọc sau",
   "reading": "Đang đọc",
   "completed": "Đã đọc",
@@ -62,7 +67,7 @@
  },
  "create": {
   "triggerAria": "Tạo ghi chú hoặc bài đọc",
-  "trigger": "Tạo",
+  "trigger": "Tạo ghi chú",
   "note": "Ghi chú thường",
   "noteDescription": "Ý tưởng và ghi chú tự do.",
   "reading": "Bài đọc",
@@ -85,8 +90,8 @@
   "error": "Không thể tạo ghi chú."
  },
  "import": {
-  "label": "Import ghi chú (.json) hoặc PDF",
-  "button": "Import",
+  "label": "Nhập file ghi chú (.json) hoặc PDF",
+  "button": "Nhập file",
   "focusBlocked": "Focus mode đang bật. Không thể import thành ghi chú mới.",
   "success": "Đã import ghi chú.",
   "error": "File import không đúng định dạng ghi chú.",
@@ -95,7 +100,7 @@
  },
  "quick": {
   "label": "Tạo ghi chú nhanh",
-  "button": "Ghi chú nhanh",
+  "button": "Ghi nhanh",
   "defaultTitle": "Ghi chú nhanh — {date}",
   "focusBlocked": "Focus mode đang bật. Không thể tạo ghi chú mới.",
   "error": "Không thể tạo ghi chú nhanh"
@@ -175,11 +180,9 @@
   "bookLesson": "{book} · Bài {number}"
  },
  "grid": {
-  "pdfPages": "PDF · {count} trang",
+  "pdfPages": "PDF, {count} trang",
   "viewLabel": "Kiểu hiển thị",
   "grid": "Lưới",
-  "list": "Danh sách",
-  "addPdf": "Thêm PDF",
-  "addPdfHint": "Tạo ghi chú từ file PDF"
+  "list": "Danh sách"
  }
 }

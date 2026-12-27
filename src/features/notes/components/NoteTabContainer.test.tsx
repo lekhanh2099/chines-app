@@ -27,7 +27,7 @@ vi.mock("@/features/notes/hooks/useNotesList", () => ({ useNotesList: () => ({ d
 vi.mock("@/features/notes/components/NoteEditorPanel", () => ({
  NoteEditorPanel: () => null,
 }));
-vi.mock("@/components/notes/NoteTabBar", () => ({ NoteTabBar: () => null }));
+vi.mock("@/features/notes/components/NoteHeader", () => ({ NoteHeader: () => null }));
 
 import { NoteTabContainer } from "./NoteTabContainer";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
