@@ -7,6 +7,9 @@ import { cn } from "@/lib/utils";
 const raisedCardClassName = "border-border-subtle bg-surface-raised shadow-tactile-card";
 const mutedCardClassName = "border-border-subtle bg-surface-muted/85 shadow-tactile-card";
 
+const interactiveCardClassName =
+ "transition-colors hover:border-border-default hover:bg-surface-hover hover:shadow-tactile-pill focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft motion-safe:transition-[background-color,border-color,box-shadow]";
+
 const cardVariants = cva("rounded-xl border", {
  variants: {
   variant: {
@@ -18,9 +21,10 @@ const cardVariants = cva("rounded-xl border", {
     mutedCardClassName,
     "hover:border-border-default hover:bg-surface-raised/90 motion-safe:transition-colors",
    ),
-   interactive: cn(
-    raisedCardClassName,
-    "transition-colors hover:border-border-default hover:bg-surface-hover hover:shadow-tactile-pill focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft motion-safe:transition-[background-color,border-color,box-shadow]",
+   interactive: cn(raisedCardClassName, interactiveCardClassName),
+   interactiveFeatured: cn(
+    "border-primary/40 bg-accent-subtle/50 shadow-tactile-card",
+    interactiveCardClassName,
    ),
    glass: raisedCardClassName,
   },

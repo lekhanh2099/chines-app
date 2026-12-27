@@ -267,7 +267,11 @@ section
 subtle
 elevated
 interactive
+interactiveFeatured
 ```
+
+`interactiveFeatured` is an `interactive` card for the one item of a list that
+comes first, such as the latest place in "Tiếp tục".
 
 `interactive` may use `asChild` when the entire card is one Link/action target.
 

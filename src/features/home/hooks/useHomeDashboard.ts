@@ -41,6 +41,7 @@ export function useHomeDashboard(textbooks: TextbookBookSummary[]): HomeDashboar
   return {
    courses,
    resumeBooks: buildHomeResumeBooks(courses, learning.state.settings.bookLastStudiedAt),
+   studiedAt: learning.state.settings.bookLastStudiedAt,
    catalogUnavailable: catalogQuery.isError,
    learningPulse: {
     bookmarkedCount,
