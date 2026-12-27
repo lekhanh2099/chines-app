@@ -30,7 +30,7 @@ export function RecentNotesPanel({
 
  return (
   <section aria-labelledby="recent-notes-title">
-   <Card variant="section" padding="lg" className="grid gap-2">
+   <Card variant="section" padding="lg" className="grid grid-cols-1 gap-2">
     <HomeSectionHeader
      id="recent-notes-title"
      title={t("notes.title")}

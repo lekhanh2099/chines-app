@@ -100,13 +100,17 @@ export function HomeDashboard({
      <SkillLaunchGrid />
     </section>
 
-    <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(22rem,1fr)] xl:items-start">
+    <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(22rem,1fr)] xl:items-start">
      <ContinueLearningPanel
       books={dashboard.resumeBooks}
       studiedAt={dashboard.studiedAt}
       unavailable={dashboard.catalogUnavailable}
      />
-     <div className="grid min-w-0 gap-4" aria-label={t("page.overviewAria")} role="complementary">
+     <div
+      className="grid min-w-0 grid-cols-1 gap-4"
+      aria-label={t("page.overviewAria")}
+      role="complementary"
+     >
       <UnifiedVocabStudyHub />
       <RecentNotesPanel
        notes={dashboard.recentNotes}
