@@ -159,6 +159,18 @@ function vocabTrack(
  };
 }
 
+/** The tracks of a book, and which of them belong to which lesson. */
+function tracksByLesson(
+ lessons: readonly TextbookLesson[],
+ lessonTracks: (lesson: TextbookLesson) => readonly ListeningTrack[],
+): Pick<ListeningBook, "tracks" | "lessons"> {
+ const entries = lessons.map((lesson) => ({ id: lesson.id, tracks: lessonTracks(lesson) }));
+ return {
+  tracks: entries.flatMap(({ tracks }) => tracks),
+  lessons: entries.map(({ id, tracks }) => ({ id, trackIds: tracks.map((track) => track.id) })),
+ };
+}
+
 /** The lessons of a textbook in their order, and the name of the book. */
 function getTextbook(key: TextbookLesson["bookKey"]) {
  return getTextbookCatalogForBookKeys([key]).map(({ label, lessons }) => ({
@@ -175,8 +187,10 @@ export function getListeningBooks(vocabTitle: (bookTitle: string) => string): Li
  const recordingBooks = textbooks.flatMap(({ key, cover, sectionTitle }) =>
   getTextbook(key).map(({ label, lessons }) => {
    const book = { id: key, kind: bookKinds.book, title: label, cover };
-   const tracks = lessons.flatMap((lesson) => recordingTracks(book, lesson, sectionTitle));
-   return { ...book, tracks };
+   return {
+    ...book,
+    ...tracksByLesson(lessons, (lesson) => recordingTracks(book, lesson, sectionTitle)),
+   };
   }),
  );
  const vocabBooks = vocabTextbooks.flatMap(({ key, series }) =>
@@ -189,7 +203,7 @@ export function getListeningBooks(vocabTitle: (bookTitle: string) => string): Li
     shortTitle,
     cover: { glyph: libraryTextbookCharacters[key], tone: vocabTone },
    };
-   return { ...book, tracks: lessons.map((lesson) => vocabTrack(book, lesson)) };
+   return { ...book, ...tracksByLesson(lessons, (lesson) => [vocabTrack(book, lesson)]) };
   }),
  );
  return [...recordingBooks, ...vocabBooks];

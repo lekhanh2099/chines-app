@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { ListMusic } from "lucide-react";
+import { Bookmark, ListMusic } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll";
 import { EmptyState } from "@/components/patterns/empty-state";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
 
 import {
  countTrackKinds,
@@ -34,6 +35,9 @@ export function ListeningListPane({
  list,
  kind,
  onKindChange,
+ markedIds,
+ isMarkedOnly,
+ onMarkedOnlyChange,
  exercises,
  queue,
  isPlaying,
@@ -46,6 +50,10 @@ export function ListeningListPane({
  list: ListeningList;
  kind?: ListeningTrackKind;
  onKindChange: (kind?: ListeningTrackKind) => void;
+ /** The tracks of the lessons that the learner marked. */
+ markedIds?: ReadonlySet<string>;
+ isMarkedOnly: boolean;
+ onMarkedOnlyChange: (isMarkedOnly: boolean) => void;
  exercises?: { isIncluded: boolean; setIncluded: (isIncluded: boolean) => void };
  queue?: ListeningQueue;
  isPlaying: boolean;
@@ -61,10 +69,16 @@ export function ListeningListPane({
  const rowsRef = useRef<HTMLOListElement>(null);
 
  const isOwn = list.kind === listKind.playlist;
- const kinds = isOwn ? [] : countTrackKinds(list.tracks);
+ const isMarked = list.kind === listKind.marked;
+ const markedTracks =
+  isOwn || isMarked ? [] : list.tracks.filter((track) => markedIds?.has(track.id));
+ // Without marked lessons the filter for them is gone as well.
+ const showsMarked = isMarkedOnly && markedTracks.length > 0;
+ const offeredTracks = showsMarked ? markedTracks : list.tracks;
+ const kinds = isOwn ? [] : countTrackKinds(offeredTracks);
  // Without exercises the filter for them is gone as well.
  const activeKind = kinds.find((entry) => entry.kind === kind)?.kind;
- const tracks = activeKind ? tracksOfKind(list.tracks, activeKind) : list.tracks;
+ const tracks = activeKind ? tracksOfKind(offeredTracks, activeKind) : offeredTracks;
  // The queue follows an edited playlist by itself, apart from a removed track that still plays.
  const isInQueue =
   queue !== undefined && queue.listId === list.id && (isOwn || hasSameTracks(queue.tracks, tracks));
@@ -104,7 +118,11 @@ export function ListeningListPane({
       onPlay={() => (isInQueue ? listeningPlayer.toggle() : play({ shuffle: false }))}
       onShuffle={() => play({ shuffle: true })}
       onSaveAsPlaylist={() => {
-       const title = activeKind ? `${list.title} · ${t(`kinds.${activeKind}`)}` : list.title;
+       const title = [
+        list.title,
+        ...(activeKind ? [t(`kinds.${activeKind}`)] : []),
+        ...(showsMarked ? [t("list.markedOnly")] : []),
+       ].join(" · ");
        onSavedCopy(
         commands.saveCopy(
          title,
@@ -120,6 +138,11 @@ export function ListeningListPane({
       kinds={kinds}
       activeKind={activeKind}
       onKindChange={onKindChange}
+      marked={
+       markedTracks.length > 0
+        ? { count: markedTracks.length, isOnly: showsMarked, setOnly: onMarkedOnlyChange }
+        : undefined
+      }
       exercises={exercises}
      />
     )}
@@ -145,6 +168,14 @@ export function ListeningListPane({
        />
       ))}
      </ol>
+    ) : list.isPending ? (
+     <AppLoading />
+    ) : isMarked ? (
+     <EmptyState
+      icon={<Bookmark aria-hidden="true" />}
+      title={t("list.noMarkedTitle")}
+      description={t("list.noMarkedDescription")}
+     />
     ) : (
      <EmptyState
       icon={<ListMusic aria-hidden="true" />}

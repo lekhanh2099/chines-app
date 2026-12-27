@@ -15,12 +15,8 @@ import {
 import { useDesktopLayout } from "@/hooks/useDesktopLayout";
 import { cn } from "@/lib/utils";
 
-import {
- listeningListKindSchema,
- totalWordCount,
- type ListeningList,
-} from "../../model/listening-lists";
-import type { ListeningTrack } from "../../model/listening-track.schemas";
+import { totalWordCount, type ListeningList } from "../../model/listening-lists";
+import { listeningTrackKindSchema, type ListeningTrack } from "../../model/listening-track.schemas";
 import { ListeningCoverTile } from "../ListeningCoverTile";
 import { useListDuration } from "./listening-time";
 import { PlaylistNameField } from "./PlaylistNameField";
@@ -98,11 +94,13 @@ export function ListeningListHero({
       </Typography>
      )}
      <Typography as="p" variant="bodySmall" tone="secondary" weight="normal" leading="compact">
-      {isEmpty
-       ? t("count", { count: 0 })
-       : list.kind === listeningListKindSchema.enum.vocab
-         ? t("vocabSummary", { ...summary, words: totalWordCount(tracks) })
-         : t("summary", summary)}
+      {list.isPending
+       ? t("loading")
+       : isEmpty
+         ? t("count", { count: 0 })
+         : tracks.every((track) => track.kind === listeningTrackKindSchema.enum.vocab)
+           ? t("vocabSummary", { ...summary, words: totalWordCount(tracks) })
+           : t("summary", summary)}
      </Typography>
     </div>
 

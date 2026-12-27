@@ -17,18 +17,24 @@ export const LISTENING_LIST_PARAM = "list";
 export const LISTENING_TEXT_PARAM = "text";
 /** The list of every recording, without the words; books and playlists go by their own ids. */
 export const ALL_TRACKS_LIST_ID = "all";
+/** The list that fills itself with the recordings and the words of the lessons a learner marked. */
+export const MARKED_TRACKS_LIST_ID = "marked";
 
 /** In the order that the panel shows them. */
-export const listeningListKindSchema = z.enum(["all", "book", "playlist", "vocab"]);
+export const listeningListKindSchema = z.enum(["all", "marked", "book", "playlist", "vocab"]);
 
 export type ListeningList = Pick<ListeningBook, "id" | "title" | "shortTitle"> & {
  kind: z.infer<typeof listeningListKindSchema>;
  /** One cover, or those of the first four tracks of a playlist. */
  covers: readonly ListeningCover[];
  tracks: readonly ListeningTrack[];
+ /** It is not known yet what is on the list. */
+ isPending?: boolean;
 };
 
 const allTracksCover: ListeningCover = { glyph: "全", tone: "neutral" };
+/** From 收藏, what Chinese apps call the things that one keeps. */
+const markedTracksCover: ListeningCover = { glyph: "藏", tone: "neutral" };
 const emptyPlaylistCover: ListeningCover = { glyph: "听", tone: "neutral" };
 
 /** The address of the page with one list open. */
@@ -59,42 +65,72 @@ export function listeningPlaylistList(
  };
 }
 
+/** The tracks of the marked lessons. */
+export function markedTrackIds(
+ books: readonly ListeningBook[],
+ lessonIds: readonly string[],
+): ReadonlySet<string> {
+ const marked = new Set(lessonIds);
+ return new Set(
+  books.flatMap(({ lessons }) =>
+   lessons.flatMap(({ id, trackIds }) => (marked.has(id) ? trackIds : [])),
+  ),
+ );
+}
+
 /**
- * Every list the learner can play: all recordings, each textbook, the learner's own playlists, and
- * then the words of each textbook. Exercises only join the first two when the learner asked for them;
- * in a playlist they were picked by hand.
+ * Every list the learner can play: all recordings, the marked lessons, each textbook, the learner's
+ * own playlists, and then the words of each textbook. Exercises only join when the learner asked for
+ * them; in a playlist they were picked by hand.
  */
 export function buildListeningLists({
  books,
  playlists,
  includeExercises,
- allTitle,
+ markedIds,
+ titles,
 }: {
  books: readonly ListeningBook[];
  playlists: readonly ListeningPlaylist[];
  includeExercises: boolean;
- allTitle: string;
+ /** Missing until the marks of the learner are loaded. */
+ markedIds?: ReadonlySet<string>;
+ titles: { all: string; marked: string };
 }): ListeningList[] {
  const listsOf = (kind: ListeningBook["kind"]) =>
   books
    .filter((book) => book.kind === kind)
-   .map(({ cover, tracks, ...book }) => ({
-    ...book,
+   .map(({ id, kind: bookKind, title, shortTitle, cover, tracks }) => ({
+    id,
+    kind: bookKind,
+    title,
+    shortTitle,
     covers: [cover],
     tracks: visibleTracks(tracks, includeExercises),
    }));
  const recordingLists = listsOf(listeningBookKindSchema.enum.book);
+ const vocabLists = listsOf(listeningBookKindSchema.enum.vocab);
  return [
   {
    id: ALL_TRACKS_LIST_ID,
    kind: listeningListKindSchema.enum.all,
-   title: allTitle,
+   title: titles.all,
    covers: [allTracksCover],
    tracks: recordingLists.flatMap((list) => list.tracks),
   },
+  {
+   id: MARKED_TRACKS_LIST_ID,
+   kind: listeningListKindSchema.enum.marked,
+   title: titles.marked,
+   covers: [markedTracksCover],
+   tracks: [...recordingLists, ...vocabLists].flatMap((list) =>
+    list.tracks.filter((track) => markedIds?.has(track.id)),
+   ),
+   isPending: markedIds === undefined,
+  },
   ...recordingLists,
   ...playlists.map((playlist) => listeningPlaylistList(playlist, books)),
-  ...listsOf(listeningBookKindSchema.enum.vocab),
+  ...vocabLists,
  ];
 }
 

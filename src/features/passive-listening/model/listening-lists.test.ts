@@ -6,13 +6,14 @@ import {
  countTrackKinds,
  listeningListHref,
  listeningPlaylistList,
+ markedTrackIds,
  totalDurationSec,
  totalWordCount,
  tracksOfKind,
 } from "./listening-lists";
 import type { ListeningBook, ListeningTrack } from "./listening-track.schemas";
 
-const bridge: Omit<ListeningBook, "tracks"> = {
+const bridge: Omit<ListeningBook, "tracks" | "lessons"> = {
  id: "nhip-cau",
  kind: "book",
  title: "Nhịp cầu Hán ngữ",
@@ -56,6 +57,10 @@ const books: readonly ListeningBook[] = [
  {
   ...bridge,
   tracks: [track(bridge, "l01-text", "text", "希"), track(bridge, "l05-reading", "reading", "投")],
+  lessons: [
+   { id: "nhip-cau-lesson-01", trackIds: ["nhip-cau/l01-text"] },
+   { id: "nhip-cau-lesson-05", trackIds: ["nhip-cau/l05-reading"] },
+  ],
  },
  {
   ...listening,
@@ -64,8 +69,22 @@ const books: readonly ListeningBook[] = [
    track(listening, "l01-ext-1", "extra", "待"),
    track(listening, "l01-short-abcd", "exercise", "迎"),
   ],
+  lessons: [
+   {
+    id: "nghe-han-ngu-3-lesson-1",
+    trackIds: [
+     "nghe-han-ngu-3/l01-main-text",
+     "nghe-han-ngu-3/l01-ext-1",
+     "nghe-han-ngu-3/l01-short-abcd",
+    ],
+   },
+  ],
  },
- { ...words, tracks: [{ ...track(words, "l01-vocab", "vocab", "希"), wordCount: 70 }] },
+ {
+  ...words,
+  tracks: [{ ...track(words, "l01-vocab", "vocab", "希"), wordCount: 70 }],
+  lessons: [{ id: "nhip-cau-lesson-01", trackIds: ["tu-vung-nhip-cau/l01-vocab"] }],
+ },
 ];
 
 const playlist: ListeningPlaylist = {
@@ -77,14 +96,21 @@ const playlist: ListeningPlaylist = {
  deleted: false,
 };
 
-const lists = (includeExercises: boolean) =>
- buildListeningLists({ books, playlists: [playlist], includeExercises, allTitle: "Tất cả" });
+const lists = (includeExercises: boolean, markedLessonIds: readonly string[] = []) =>
+ buildListeningLists({
+  books,
+  playlists: [playlist],
+  includeExercises,
+  markedIds: markedTrackIds(books, markedLessonIds),
+  titles: { all: "Tất cả", marked: "Đã đánh dấu" },
+ });
 const idsOf = (tracks: readonly ListeningTrack[]) => tracks.map((item) => item.id);
 
 describe("buildListeningLists", () => {
  it("lists all recordings, the books, the learner's playlists, and the words of the books", () => {
   expect(lists(false).map(({ id, kind, title }) => ({ id, kind, title }))).toEqual([
    { id: "all", kind: "all", title: "Tất cả" },
+   { id: "marked", kind: "marked", title: "Đã đánh dấu" },
    { id: "nhip-cau", kind: "book", title: "Nhịp cầu Hán ngữ" },
    { id: "nghe-han-ngu-3", kind: "book", title: "Nghe Hán ngữ 3" },
    { id: "p1", kind: "playlist", title: "Đi làm" },
@@ -109,6 +135,42 @@ describe("buildListeningLists", () => {
   expect(listsWith(true)).toEqual(["all", "nghe-han-ngu-3", "p1"]);
   expect(lists(false)[0]?.tracks).toHaveLength(4);
   expect(lists(true)[0]?.tracks).toHaveLength(5);
+ });
+});
+
+describe("the list of the marked lessons", () => {
+ const marked = (...args: Parameters<typeof lists>) =>
+  lists(...args).find((list) => list.id === "marked");
+
+ it("has the recordings of the marked lessons and then their words, in the order of the books", () => {
+  const list = marked(false, ["nghe-han-ngu-3-lesson-1", "nhip-cau-lesson-01"]);
+  expect(idsOf(list?.tracks ?? [])).toEqual([
+   "nhip-cau/l01-text",
+   "nghe-han-ngu-3/l01-main-text",
+   "nghe-han-ngu-3/l01-ext-1",
+   "tu-vung-nhip-cau/l01-vocab",
+  ]);
+ });
+
+ it("takes the exercises of a marked lesson along when asked", () => {
+  const exercise = "nghe-han-ngu-3/l01-short-abcd";
+  const list = marked(true, ["nghe-han-ngu-3-lesson-1"]);
+  expect(idsOf(list?.tracks ?? [])).toContain(exercise);
+ });
+
+ it("is empty without marks or with lessons that have nothing to listen to", () => {
+  expect(marked(true)).toMatchObject({ tracks: [], isPending: false });
+  expect(marked(true, ["business-chinese-tm2-lesson-01"])?.tracks).toEqual([]);
+ });
+
+ it("says so while the marks are not known yet", () => {
+  const pending = buildListeningLists({
+   books,
+   playlists: [],
+   includeExercises: false,
+   titles: { all: "Tất cả", marked: "Đã đánh dấu" },
+  });
+  expect(pending.filter((list) => list.isPending).map((list) => list.id)).toEqual(["marked"]);
  });
 });
 
