@@ -14,6 +14,7 @@ import {
  requireSessionOrBearerAuthenticatedRoute,
 } from "@/lib/api/authenticated-route";
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -93,9 +94,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) return jsonError("Unauthorized", 401);
  if (!(await hasHanziHomeContentCapability(supabase, user.id))) {

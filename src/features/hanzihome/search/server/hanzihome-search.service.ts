@@ -1,8 +1,8 @@
 import "server-only";
 
-import { hanzihomeContentRepository } from "@/features/hanzihome/repositories/hanzihome-content-repository";
 import { getCourseTextbookCatalog } from "@/features/hanzihome/static-json/textbook-catalog";
 import { getTextbookLessonOnServer } from "@/features/hanzihome/static-json/course-textbooks.server";
+import { getRadicals } from "@/features/hanzihome/static-json/radicals-static-content";
 import type { AuthenticatedRouteContext } from "@/lib/api/authenticated-route";
 import { getUserNotesForSearch } from "@/services/notes/notes.service";
 
@@ -18,56 +18,44 @@ import {
 import { createSearchEngine, prepareSearchQuery, type SearchEngine } from "./search-engine";
 import { rankSearchHits } from "./search-ranking";
 
-/** Radicals are editable, so they are re-read on this TTL; static content only changes on deploy. */
-const RADICAL_SEARCH_INDEX_TTL_MS = 5 * 60 * 1000;
 /** Notes are read live per request; this bounds the per-request read to the most recent notes. */
 export const NOTE_SEARCH_LIMIT = 300;
 
-const staticEngineCache: { promise?: Promise<SearchEngine> } = {};
+const staticEnginesCache: { promise?: Promise<SearchEngine[]> } = {};
 
-async function buildStaticSearchEngine() {
+async function buildStaticSearchEngines() {
  const readerDocuments = await collectReaderDocuments();
- return createSearchEngine([
-  ...collectTextbookDocuments(),
-  ...collectTextbookDocuments({
-   catalog: getCourseTextbookCatalog(),
-   getLesson: getTextbookLessonOnServer,
-  }),
-  ...collectStudioCourseDocuments(),
-  ...collectNavigationDocuments(),
-  ...readerDocuments,
- ]);
+ return [
+  createSearchEngine([
+   ...collectTextbookDocuments(),
+   ...collectTextbookDocuments({
+    catalog: getCourseTextbookCatalog(),
+    getLesson: getTextbookLessonOnServer,
+   }),
+   ...collectStudioCourseDocuments(),
+   ...collectNavigationDocuments(),
+   ...readerDocuments,
+  ]),
+  // Scores count how rare a word is within its index. The radicals keep their own, so the many
+  // lesson texts do not change how a radical ranks.
+  createSearchEngine(collectRadicalDocuments(getRadicals())),
+ ];
 }
 
 /**
- * Static textbooks, the converted course books, the Studio course, Studio Reader
- * and the navigation shortcuts, built once per server process.
+ * The checked-in content: textbooks, the converted course books, the Studio course, Studio Reader,
+ * the navigation shortcuts and the radicals. Indexed once per server process, because it only
+ * changes with a deployment.
  */
-function getStaticSearchEngine() {
- if (!staticEngineCache.promise) {
-  const promise = buildStaticSearchEngine();
-  staticEngineCache.promise = promise;
+function getStaticSearchEngines() {
+ if (!staticEnginesCache.promise) {
+  const promise = buildStaticSearchEngines();
+  staticEnginesCache.promise = promise;
   promise.catch(() => {
-   if (staticEngineCache.promise === promise) delete staticEngineCache.promise;
+   if (staticEnginesCache.promise === promise) delete staticEnginesCache.promise;
   });
  }
- return staticEngineCache.promise;
-}
-
-const radicalEngineCache: { engine?: SearchEngine; expiresAt: number } = { expiresAt: 0 };
-
-/** Radicals are shared seed rows, so one index serves every signed-in learner. */
-async function getRadicalSearchEngine() {
- const now = Date.now();
- if (radicalEngineCache.engine && radicalEngineCache.expiresAt > now) {
-  return radicalEngineCache.engine;
- }
- const engine = createSearchEngine(
-  collectRadicalDocuments(await hanzihomeContentRepository.getRadicals()),
- );
- radicalEngineCache.engine = engine;
- radicalEngineCache.expiresAt = now + RADICAL_SEARCH_INDEX_TTL_MS;
- return engine;
+ return staticEnginesCache.promise;
 }
 
 async function getNoteSearchEngine(context: AuthenticatedRouteContext) {
@@ -75,16 +63,15 @@ async function getNoteSearchEngine(context: AuthenticatedRouteContext) {
  return createSearchEngine(collectNoteDocuments(rows));
 }
 
-/** Searches static content, the radicals and the user's own notes. */
+/** Searches the checked-in content and the user's own notes. */
 export async function searchHanziHome(
  context: AuthenticatedRouteContext,
  request: HanziHomeSearchRequest,
 ) {
  const query = prepareSearchQuery(request.q);
- const engines = await Promise.all([
-  getStaticSearchEngine(),
-  getRadicalSearchEngine(),
+ const [staticEngines, noteEngine] = await Promise.all([
+  getStaticSearchEngines(),
   getNoteSearchEngine(context),
  ]);
- return rankSearchHits(engines, query, request);
+ return rankSearchHits([...staticEngines, noteEngine], query, request);
 }

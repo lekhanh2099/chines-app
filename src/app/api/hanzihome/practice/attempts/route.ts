@@ -3,12 +3,17 @@ import { z } from "zod";
 
 import {
  countPracticeAttempts,
+ listLatestPracticeAttempts,
  listPracticeAttempts,
  listRecentPracticeAttempts,
+ PracticeAttemptRefusedError,
  savePracticeAttempt,
 } from "@/features/hanzihome/practice/practice-attempt-repository.server";
-import { JsonObjectSchema } from "@/types/json";
-import { practiceAttemptSurfaceSchema } from "@/features/hanzihome/practice/practice-attempt.schemas";
+import {
+ LATEST_ATTEMPTS_MAX_CONTENT_IDS,
+ practiceAttemptPayloadSchema,
+ practiceAttemptSurfaceSchema,
+} from "@/features/hanzihome/practice/practice-attempt.schemas";
 import {
  apiError,
  expectedAuthenticatedOwnerHeader,
@@ -28,20 +33,35 @@ const querySchema = z.strictObject({
  since: z.iso.datetime({ offset: true }).optional(),
  until: z.iso.datetime({ offset: true }).optional(),
 });
-const payloadSchema = z.strictObject({
- attemptId: z.uuid().optional(),
+const latestQuerySchema = z.strictObject({
  surface: practiceAttemptSurfaceSchema,
- contentId: z.string().min(1),
- direction: z.string().min(1).nullable(),
- answer: JsonObjectSchema,
- scorePercent: z.number().int().min(0).max(100).nullable(),
- responseMs: z.number().int().nonnegative().nullable(),
+ contentIds: z.array(z.string().min(1)).min(1).max(LATEST_ATTEMPTS_MAX_CONTENT_IDS),
 });
 
 export async function GET(request: Request) {
  const auth = await requireAuthenticatedRoute();
  if (!auth.authenticated) return auth.response;
+ if (request.headers.has(expectedAuthenticatedOwnerHeader)) {
+  const ownerError = verifyExpectedAuthenticatedOwner(request, auth.context);
+  if (ownerError) return ownerError;
+ }
  const searchParams = new URL(request.url).searchParams;
+
+ if (searchParams.get("mode") === "latest") {
+  const latest = latestQuerySchema.safeParse({
+   surface: searchParams.get("surface"),
+   contentIds: searchParams.getAll("contentId"),
+  });
+  if (!latest.success) return apiError("Invalid practice history query", 400, "INVALID_QUERY");
+  try {
+   return privateNoStoreJson({
+    attempts: await listLatestPracticeAttempts(latest.data, auth.context.user.id),
+   });
+  } catch {
+   return apiError("Could not load practice history", 503, "PRACTICE_HISTORY_UNAVAILABLE");
+  }
+ }
+
  const parsed = querySchema.safeParse({
   mode: searchParams.get("mode") || undefined,
   surface: searchParams.get("surface"),
@@ -100,14 +120,18 @@ export async function POST(request: Request) {
  }
 
  const body: JsonFieldValue = await request.json().catch(() => null);
- const parsed = payloadSchema.safeParse(body);
+ const parsed = practiceAttemptPayloadSchema.safeParse(body);
  if (!parsed.success) return apiError("Invalid practice attempt payload", 400, "INVALID_PAYLOAD");
 
  try {
   return privateNoStoreJson({
    attempt: await savePracticeAttempt(parsed.data, auth.context.user.id),
   });
- } catch {
+ } catch (error) {
+  // A browser sends an attempt again after a failure, but drops one that was refused.
+  if (error instanceof PracticeAttemptRefusedError) {
+   return apiError("Invalid practice attempt payload", 400, "INVALID_PAYLOAD");
+  }
   return apiError("Could not save practice attempt", 503, "PRACTICE_ATTEMPT_UNAVAILABLE");
  }
 }

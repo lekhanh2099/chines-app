@@ -1,4 +1,5 @@
 import { containsHanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import { wordTableColumns } from "@/features/hanzihome/static-json/lesson-words";
 import {
  courseBookKeySchema,
  type TextbookLesson,
@@ -119,10 +120,7 @@ export function buildBusinessChineseReaderDocument(
    }
    if (block.type === "table") {
     const headers = block.rows[0] ?? [];
-    const pinyinColumnIndex = headers.findIndex((header) => /pinyin/iu.test(header));
-    const hanziColumnIndex = headers.findIndex((header) =>
-     /tiếng trung|giản thể|hán tự|từ vựng|^từ$/iu.test(header),
-    );
+    const { hanzi: hanziColumnIndex, pinyin: pinyinColumnIndex } = wordTableColumns(headers);
     block.rows.slice(1).forEach((row, rowIndex) => {
      row.forEach((cell, cellIndex) => {
       if (cellIndex === pinyinColumnIndex) return;

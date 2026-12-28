@@ -22,6 +22,9 @@ const buttonVariants = cva("group/button ui-btn", {
     "border-transparent bg-primary text-primary-foreground shadow-tactile-pill not-aria-invalid:hover:border-border-strong hover:bg-primary-hover",
    outline: cn(raisedClassName, "text-foreground"),
    secondary: cn(raisedClassName, "text-foreground"),
+   /* A secondary action on a raised card, which has the background of `outline` itself. */
+   cardAction:
+    "border-border-default bg-surface-raised text-foreground hover:border-border-strong hover:bg-surface-hover",
    ghost: "ui-btn-ghost",
    navigation:
     "border-transparent text-foreground-muted hover:bg-surface-muted hover:text-foreground",

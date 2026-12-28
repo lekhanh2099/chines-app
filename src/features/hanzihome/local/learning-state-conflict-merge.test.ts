@@ -325,6 +325,48 @@ describe("mergeLearningStateAfterConflict", () => {
   ]);
  });
 
+ it("merges the edits of store words word by word and place by place", () => {
+  const first = "2026-12-28T08:00:00.000Z";
+  const later = "2026-12-28T09:00:00.000Z";
+  const base = stateWith({
+   settings: {
+    wordEdits: { undone: { pinyin: "a", editedAt: first }, both: { pinyin: "b", editedAt: first } },
+    meaningEdits: { place: { wordId: "both", meaning: "cũ", editedAt: first } },
+   },
+  });
+  const local = stateWith({
+   settings: {
+    wordEdits: { both: { pinyin: "máy này", editedAt: later } },
+    meaningEdits: { place: { wordId: "both", meaning: "cũ", editedAt: first } },
+   },
+  });
+  const remote = stateWith({
+   settings: {
+    wordEdits: {
+     undone: { pinyin: "a", editedAt: first },
+     both: { pinyin: "máy kia", editedAt: later },
+     added: { hanviet: "thêm", editedAt: later },
+    },
+    meaningEdits: {},
+   },
+  });
+
+  const { settings } = mergeLearningStateAfterConflict({ base, local, remote });
+
+  expect(settings.wordEdits).toEqual({
+   both: { pinyin: "máy này", editedAt: later },
+   added: { hanviet: "thêm", editedAt: later },
+  });
+  expect(settings.meaningEdits).toEqual({});
+  const untouched = mergeLearningStateAfterConflict({
+   base: emptyLearningState,
+   local: emptyLearningState,
+   remote: emptyLearningState,
+  });
+  expect(untouched.settings).not.toHaveProperty("wordEdits");
+  expect(untouched.settings).not.toHaveProperty("meaningEdits");
+ });
+
  it("applies local bookmark additions over unrelated remote additions", () => {
   const base = stateWith({ bookmarks: { lessons: ["A"] } });
   const local = stateWith({ bookmarks: { lessons: ["A", "B"] } });

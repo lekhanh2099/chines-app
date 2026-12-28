@@ -15,6 +15,8 @@ import {
  createTextbookReadingContent,
 } from "@/features/hanzihome/components/notes/lessonNoteContent";
 import { getTextbookCatalog, getTextbookLesson } from "./business-chinese-static-content";
+import spokenChineseSeed from "./khau-ngu.json";
+import { textbookBookSourceSchema } from "./textbook-source";
 
 const book = getTextbookCatalog().find((item) => item.key === "khau-ngu");
 if (!book) throw new Error("Missing Khẩu ngữ book.");
@@ -24,26 +26,37 @@ const allLessons = book.lessons.map((summary) => {
  return lesson;
 });
 
-const lessons = [3, 5, 7, 8, 9].map((number) => {
+const reviewedNumbers = [3, 5, 7, 8, 9];
+
+const lessons = reviewedNumbers.map((number) => {
  const lesson = getTextbookLesson("khau-ngu", number);
  if (!lesson) throw new Error(`Missing Khẩu ngữ source lesson ${number}.`);
  return lesson;
 });
 
+/**
+ * The lessons as their file has them: which word stands where and what it means there. How a word is
+ * written and read belongs to words.json and may be corrected there without changing a lesson.
+ */
+const sourceLessons = textbookBookSourceSchema.parse(spokenChineseSeed).lessons;
+const reviewedSourceLessons = sourceLessons.filter((lesson) =>
+ reviewedNumbers.includes(lesson.number),
+);
+
 const reviewedVocabularyHashes = [
- "8a17eefdf33e7ddd4901770b951230ddf2cdc6aeeeebad6d88a1472142fcbbe6",
- "b04eade3300aee3026afb36e3c4c611e0d84c1ab4b058af8891af38c177ab16c",
- "11048a90ac0cd3ba810ece6cb7130df0dc33dd1d2674e4c08c00597dc0494efd",
- "b2044834e399522ec642b4325f1922e3876562d108e80d03ac170b9e7ead7f0a",
- "caa991ae956eca7806fe81d7531b880a7b014c52af880ed54935d42daaa3fd43",
+ "426456810d5d13ed7106a4e6544c36b54a8e15232e3b4cc8ca7deba0131d7c50",
+ "fd65d427cf5c65b8c296669bfaf90e7c6620082765fea35bf5860c949b927e69",
+ "72beb2925c2f596e4ed1e46d21b61f14fba100e902de12db81a4ead47eed7242",
+ "c3824b8535a445f1cc8c73f1f85ea7aa2be70a49471cd25d1aa4bc1bccd22d43",
+ "d585da588e662a0f81d22e9f3ae7e204f7e0f74c20ccf4e29ba372944b326305",
 ];
 
 const reviewedSectionHashes = [
- "6ccabd802f263ab2b481127660ae1c9d8674fa2e63a78b94e232124b26d2a973",
- "10b38dead8a837c4644d86cd4770b60482a03dce9f37be60bbb2c3e48f9f1acc",
- "e7d3674f6b253c453980d2bc8de467af2a87652b2ba1d4a968a05b1697bf2bd2",
- "7e00a2b78d36e1d0e93683a42fbcf8fa2feaa30ffe3401fcfc8ab135876f665c",
- "fa84a95dc476835146a53648f866007f0e86b58edeb7e02cf156186768c99423",
+ "4be201521c9360f4e29878808f635911d766de0ff3557d1eca6c682e16124dcd",
+ "c4bd358fefca2ee796c08db1ef8466f683315831054c39badec6de465373a15d",
+ "f007fe456115073086dca48b472572e7347f8c315931679427ad8ebd20a8d49d",
+ "0a76ae51670f5c57d1b76bc28a37d6b00d5ebef512747c1bc9e9d202e2a2fdf9",
+ "f079e56c084a42ca8f32b8eec16f7aca77f63d65b106a8b9197fd8ca961758ed",
 ];
 
 describe("Khẩu ngữ static content", () => {
@@ -116,10 +129,7 @@ describe("Khẩu ngữ static content", () => {
     ]),
    );
    expect(
-    lesson.vocab.every(
-     (word) =>
-      word.traditional === "" && (word.hanviet !== "" || !/\p{Script=Han}/u.test(word.hanzi)),
-    ),
+    lesson.vocab.every((word) => word.hanviet !== "" || !/\p{Script=Han}/u.test(word.hanzi)),
    ).toBe(true);
    expect(new Set(lesson.vocab.map((word) => `${word.hanzi}:${word.pinyin}`)).size).toBe(
     lesson.vocab.length,
@@ -133,13 +143,9 @@ describe("Khẩu ngữ static content", () => {
    meaning: "đậu phụ Ma Bà (Mapo)",
   });
   expect(
-   lessons.map((lesson) =>
+   reviewedSourceLessons.map((lesson) =>
     createHash("sha256")
-     .update(
-      JSON.stringify(
-       lesson.vocab.map((word) => [word.hanzi, word.pinyin, word.pos, word.hanviet, word.meaning]),
-      ),
-     )
+     .update(JSON.stringify(lesson.vocab.map((row) => [row.word, row.pos, row.meaning])))
      .digest("hex"),
    ),
   ).toEqual(reviewedVocabularyHashes);
@@ -428,17 +434,19 @@ describe("Khẩu ngữ static content", () => {
 
  it("locks all ordered sections reviewed against the Vietnamese source packet", () => {
   expect(
-   lessons.map((lesson) =>
+   reviewedSourceLessons.map((lesson) =>
     createHash("sha256").update(JSON.stringify(lesson.sections)).digest("hex"),
    ),
   ).toEqual(reviewedSectionHashes);
  });
 
  it("locks the fifteen additional lessons and four reviews checked against the complete source scan", () => {
-  const additionalLessons = allLessons.filter((lesson) => ![3, 5, 7, 8, 9].includes(lesson.number));
+  const additionalLessons = sourceLessons.filter(
+   (lesson) => !reviewedNumbers.includes(lesson.number),
+  );
   expect(additionalLessons).toHaveLength(19);
   expect(createHash("sha256").update(JSON.stringify(additionalLessons)).digest("hex")).toBe(
-   "49403c3cc38bcfa47a9b0f4140d18edaee05b716ad0bff989a2edd45d20be129",
+   "1133685bfb4bfecb2ee04f4442fd760fc29f6d77789a419b54376a765af206ac",
   );
  });
 });

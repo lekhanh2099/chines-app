@@ -64,6 +64,10 @@ export function normalizeMandarinAnswer(text: string): string {
   .trim();
 }
 
+export function isErrorCorrectionCorrect(draft: string, item: ErrorCorrectionItem): boolean {
+ return normalizeMandarinAnswer(draft) === normalizeMandarinAnswer(item.plainCorrected);
+}
+
 export function isWordOrderAnswerCorrect(
  selectedChunks: readonly string[],
  item: WordOrderItem,

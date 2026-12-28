@@ -14,173 +14,140 @@
      "title": "你能吃辣的吗",
      "vocab": [
       {
-       "hanzi": "辣",
-       "pinyin": "là",
+       "word": "辣",
        "vi": "cay"
       },
       {
-       "hanzi": "受不了",
-       "pinyin": "shòu bu liǎo",
+       "word": "受不了",
        "vi": "không chịu nổi"
       },
       {
-       "hanzi": "尝",
-       "pinyin": "cháng",
+       "word": "尝",
        "vi": "nếm, ăn thử"
       },
       {
-       "hanzi": "四川菜 / 川菜",
-       "pinyin": "Sìchuān cài / Chuāncài",
+       "word": "四川菜",
+       "otherWords": ["川菜"],
        "vi": "món Tứ Xuyên"
       },
       {
-       "hanzi": "麻",
-       "pinyin": "má",
+       "word": "麻",
        "vi": "tê cay (vị hoa tiêu)"
       },
       {
-       "hanzi": "鲁菜",
-       "pinyin": "Lǔcài",
+       "word": "鲁菜",
        "vi": "món Sơn Đông"
       },
       {
-       "hanzi": "粤菜",
-       "pinyin": "Yuècài",
+       "word": "粤菜",
        "vi": "món Quảng Đông"
       },
       {
-       "hanzi": "特色菜",
-       "pinyin": "tèsècài",
+       "word": "特色菜",
        "vi": "món đặc sắc"
       },
       {
-       "hanzi": "发展",
-       "pinyin": "fāzhǎn",
+       "word": "发展",
        "vi": "phát triển"
       },
       {
-       "hanzi": "花茶",
-       "pinyin": "huāchá",
+       "word": "花茶",
        "vi": "trà ướp hoa"
       },
       {
-       "hanzi": "绿茶",
-       "pinyin": "lǜchá",
+       "word": "绿茶",
        "vi": "trà xanh"
       },
       {
-       "hanzi": "龙井茶",
-       "pinyin": "Lóngjǐng chá",
+       "word": "龙井茶",
        "vi": "trà Long Tỉnh"
       },
       {
-       "hanzi": "茉莉花茶",
-       "pinyin": "mòlì huāchá",
+       "word": "茉莉花茶",
        "vi": "trà hoa nhài"
       },
       {
-       "hanzi": "红茶",
-       "pinyin": "hóngchá",
+       "word": "红茶",
        "vi": "hồng trà (trà đen theo tiếng Việt)"
       },
       {
-       "hanzi": "乌龙茶",
-       "pinyin": "wūlóngchá",
+       "word": "乌龙茶",
        "vi": "trà ô long"
       },
       {
-       "hanzi": "奶茶",
-       "pinyin": "nǎichá",
+       "word": "奶茶",
        "vi": "trà sữa"
       },
       {
-       "hanzi": "出差",
-       "pinyin": "chūchāi",
+       "word": "出差",
        "vi": "đi công tác"
       },
       {
-       "hanzi": "特产",
-       "pinyin": "tèchǎn",
+       "word": "特产",
        "vi": "đặc sản địa phương"
       },
       {
-       "hanzi": "少数民族",
-       "pinyin": "shǎoshù mínzú",
+       "word": "少数民族",
        "vi": "dân tộc thiểu số"
       },
       {
-       "hanzi": "机会",
-       "pinyin": "jīhuì",
+       "word": "机会",
        "vi": "cơ hội"
       },
       {
-       "hanzi": "快餐",
-       "pinyin": "kuàicān",
+       "word": "快餐",
        "vi": "đồ ăn nhanh / bữa ăn nhanh"
       },
       {
-       "hanzi": "汉堡包",
-       "pinyin": "hànbǎobāo",
+       "word": "汉堡包",
        "vi": "bánh hamburger"
       },
       {
-       "hanzi": "热狗",
-       "pinyin": "règǒu",
+       "word": "热狗",
        "vi": "bánh hot dog"
       },
       {
-       "hanzi": "节奏",
-       "pinyin": "jiézòu",
+       "word": "节奏",
        "vi": "nhịp độ"
       },
       {
-       "hanzi": "节省",
-       "pinyin": "jiéshěng",
+       "word": "节省",
        "vi": "tiết kiệm"
       },
       {
-       "hanzi": "西式",
-       "pinyin": "xīshì",
+       "word": "西式",
        "vi": "kiểu phương Tây"
       },
       {
-       "hanzi": "口味儿",
-       "pinyin": "kǒuwèir",
+       "word": "口味儿",
        "vi": "khẩu vị"
       },
       {
-       "hanzi": "营养",
-       "pinyin": "yíngyǎng",
+       "word": "营养",
        "vi": "dinh dưỡng"
       },
       {
-       "hanzi": "鱼香肉丝",
-       "pinyin": "yúxiāng ròusī",
+       "word": "鱼香肉丝",
        "vi": "thịt heo thái sợi kiểu ngư hương"
       },
       {
-       "hanzi": "宫爆鸡丁（教材写法）",
-       "pinyin": "gōngbào jīdīng",
+       "word": "宫爆鸡丁（教材写法）",
        "vi": "gà thái hạt lựu xào; cách viết thông dụng hiện nay: 宫保鸡丁"
       },
       {
-       "hanzi": "麻婆豆腐",
-       "pinyin": "mápó dòufu",
+       "word": "麻婆豆腐",
        "vi": "đậu phụ Mapo"
       },
       {
-       "hanzi": "怪味鸡",
-       "pinyin": "guàiwèijī",
+       "word": "怪味鸡",
        "vi": "gà vị đặc biệt"
       },
       {
-       "hanzi": "麦当劳",
-       "pinyin": "Màidāngláo",
+       "word": "麦当劳",
        "vi": "McDonald’s"
       },
       {
-       "hanzi": "肯德基",
-       "pinyin": "Kěndéjī",
+       "word": "肯德基",
        "vi": "KFC"
       }
      ],
@@ -324,98 +291,79 @@
      "title": "你的理想职业是什么",
      "vocab": [
       {
-       "hanzi": "布置",
-       "pinyin": "bùzhì",
+       "word": "布置",
        "vi": "giao, bố trí (công việc); sắp đặt"
       },
       {
-       "hanzi": "报告",
-       "pinyin": "bàogào",
+       "word": "报告",
        "vi": "báo cáo"
       },
       {
-       "hanzi": "为难",
-       "pinyin": "wéinán",
+       "word": "为难",
        "vi": "khó xử, thấy khó"
       },
       {
-       "hanzi": "出主意",
-       "pinyin": "chū zhǔyi",
+       "word": "出主意",
        "vi": "góp ý, hiến kế"
       },
       {
-       "hanzi": "求职观",
-       "pinyin": "qiúzhíguān",
+       "word": "求职观",
        "vi": "quan niệm tìm việc"
       },
       {
-       "hanzi": "对象",
-       "pinyin": "duìxiàng",
+       "word": "对象",
        "vi": "đối tượng"
       },
       {
-       "hanzi": "专业",
-       "pinyin": "zhuānyè",
+       "word": "专业",
        "vi": "chuyên ngành; chuyên nghiệp"
       },
       {
-       "hanzi": "单调",
-       "pinyin": "dāndiào",
+       "word": "单调",
        "vi": "đơn điệu"
       },
       {
-       "hanzi": "标准",
-       "pinyin": "biāozhǔn",
+       "word": "标准",
        "vi": "tiêu chuẩn"
       },
       {
-       "hanzi": "挑战性",
-       "pinyin": "tiǎozhànxìng",
+       "word": "挑战性",
        "vi": "tính thử thách"
       },
       {
-       "hanzi": "待遇",
-       "pinyin": "dàiyù",
+       "word": "待遇",
        "vi": "chế độ đãi ngộ"
       },
       {
-       "hanzi": "大四",
-       "pinyin": "dàsì",
+       "word": "大四",
        "vi": "năm tư đại học"
       },
       {
-       "hanzi": "樱花",
-       "pinyin": "yīnghuā",
+       "word": "樱花",
        "vi": "hoa anh đào"
       },
       {
-       "hanzi": "论文",
-       "pinyin": "lùnwén",
+       "word": "论文",
        "vi": "luận văn"
       },
       {
-       "hanzi": "答辩",
-       "pinyin": "dábiàn",
+       "word": "答辩",
        "vi": "bảo vệ luận văn"
       },
       {
-       "hanzi": "典礼",
-       "pinyin": "diǎnlǐ",
+       "word": "典礼",
        "vi": "nghi lễ"
       },
       {
-       "hanzi": "特意",
-       "pinyin": "tèyì",
+       "word": "特意",
        "vi": "cố ý, đặc biệt dành công"
       },
       {
-       "hanzi": "赶",
-       "pinyin": "gǎn",
+       "word": "赶",
        "vi": "vội đến /赶来"
       },
       {
-       "hanzi": "独生子(女)",
-       "pinyin": "dúshēngzǐ (nǚ)",
+       "word": "独生子(女)",
        "vi": "con một trai (gái)"
       }
      ],
@@ -616,113 +564,91 @@
      "title": "讨价还价",
      "vocab": [
       {
-       "hanzi": "讨价还价",
-       "pinyin": "tǎojià-huánjià",
+       "word": "讨价还价",
        "vi": "mặc cả, trả giá qua lại"
       },
       {
-       "hanzi": "砍价",
-       "pinyin": "kǎnjià",
+       "word": "砍价",
        "vi": "trả giá / ép giá"
       },
       {
-       "hanzi": "砍",
-       "pinyin": "kǎn",
+       "word": "砍",
        "vi": "chặt; trong 砍价 là trả giá mạnh"
       },
       {
-       "hanzi": "质量",
-       "pinyin": "zhìliàng",
+       "word": "质量",
        "vi": "chất lượng"
       },
       {
-       "hanzi": "公道",
-       "pinyin": "gōngdao",
+       "word": "公道",
        "vi": "hợp lý, công bằng (về giá)"
       },
       {
-       "hanzi": "五颜六色",
-       "pinyin": "wǔyán-liùsè",
+       "word": "五颜六色",
        "vi": "đủ màu sắc"
       },
       {
-       "hanzi": "T恤",
-       "pinyin": "T-xù",
+       "word": "T恤",
        "vi": "áo thun"
       },
       {
-       "hanzi": "赔",
-       "pinyin": "péi",
+       "word": "赔",
        "vi": "lỗ, thua lỗ"
       },
       {
-       "hanzi": "赔本",
-       "pinyin": "péiběn",
+       "word": "赔本",
        "vi": "bán lỗ vốn"
       },
       {
-       "hanzi": "真丝",
-       "pinyin": "zhēnsī",
+       "word": "真丝",
        "vi": "lụa tơ tằm thật"
       },
       {
-       "hanzi": "当",
-       "pinyin": "dàng",
+       "word": "当 dàng",
        "vi": "coi là, tưởng là (trong bài)"
       },
       {
-       "hanzi": "人造棉",
-       "pinyin": "rénzàomián",
+       "word": "人造棉",
        "vi": "sợi nhân tạo loại giống bông"
       },
       {
-       "hanzi": "摊主",
-       "pinyin": "tānzhǔ",
+       "word": "摊主",
        "vi": "chủ sạp"
       },
       {
-       "hanzi": "袜子",
-       "pinyin": "wàzi",
+       "word": "袜子",
        "vi": "tất, vớ"
       },
       {
-       "hanzi": "纯棉",
-       "pinyin": "chúnmián",
+       "word": "纯棉",
        "vi": "100% cotton"
       },
       {
-       "hanzi": "弹性",
-       "pinyin": "tánxìng",
+       "word": "弹性",
        "vi": "độ đàn hồi"
       },
       {
-       "hanzi": "批发",
-       "pinyin": "pīfā",
+       "word": "批发",
        "vi": "bán sỉ"
       },
       {
-       "hanzi": "小贩",
-       "pinyin": "xiǎofàn",
+       "word": "小贩",
        "vi": "người bán rong"
       },
       {
-       "hanzi": "比划",
-       "pinyin": "bǐhua",
+       "word": "比划",
        "vi": "ra hiệu bằng tay"
       },
       {
-       "hanzi": "交流",
-       "pinyin": "jiāoliú",
+       "word": "交流",
        "vi": "giao lưu, trao đổi"
       },
       {
-       "hanzi": "耐心",
-       "pinyin": "nàixīn",
+       "word": "耐心",
        "vi": "kiên nhẫn"
       },
       {
-       "hanzi": "秀水街",
-       "pinyin": "Xiùshuǐ Jiē",
+       "word": "秀水街",
        "vi": "phố Tú Thủy, Bắc Kinh"
       }
      ],
@@ -876,93 +802,75 @@
      "title": "你喜欢什么",
      "vocab": [
       {
-       "hanzi": "宠物",
-       "pinyin": "chǒngwù",
+       "word": "宠物",
        "vi": "thú cưng"
       },
       {
-       "hanzi": "馋",
-       "pinyin": "chán",
+       "word": "馋",
        "vi": "ham ăn"
       },
       {
-       "hanzi": "躲",
-       "pinyin": "duǒ",
+       "word": "躲",
        "vi": "trốn, né"
       },
       {
-       "hanzi": "凶",
-       "pinyin": "xiōng",
+       "word": "凶",
        "vi": "hung dữ"
       },
       {
-       "hanzi": "嫌",
-       "pinyin": "xián",
+       "word": "嫌",
        "vi": "chê, ngại vì thấy không vừa ý"
       },
       {
-       "hanzi": "随地",
-       "pinyin": "suídì",
+       "word": "随地",
        "vi": "bừa bãi, tùy nơi"
       },
       {
-       "hanzi": "眼泪",
-       "pinyin": "yǎnlèi",
+       "word": "眼泪",
        "vi": "nước mắt"
       },
       {
-       "hanzi": "感动",
-       "pinyin": "gǎndòng",
+       "word": "感动",
        "vi": "cảm động, làm xúc động"
       },
       {
-       "hanzi": "研究生",
-       "pinyin": "yánjiūshēng",
+       "word": "研究生",
        "vi": "học viên sau đại học"
       },
       {
-       "hanzi": "悲剧",
-       "pinyin": "bēijù",
+       "word": "悲剧",
        "vi": "bi kịch"
       },
       {
-       "hanzi": "哭哭啼啼",
-       "pinyin": "kūkūtítí",
+       "word": "哭哭啼啼",
        "vi": "khóc lóc thút thít"
       },
       {
-       "hanzi": "铁打的",
-       "pinyin": "tiě dǎ de",
+       "word": "铁打的",
        "vi": "cứng như sắt, rất kiên cường (ví von)"
       },
       {
-       "hanzi": "武侠小说",
-       "pinyin": "wǔxiá xiǎoshuō",
+       "word": "武侠小说",
        "vi": "tiểu thuyết võ hiệp"
       },
       {
-       "hanzi": "坚强",
-       "pinyin": "jiānqiáng",
+       "word": "坚强",
        "vi": "kiên cường"
       },
       {
-       "hanzi": "棒球",
-       "pinyin": "bàngqiú",
+       "word": "棒球",
        "vi": "bóng chày"
       },
       {
-       "hanzi": "输",
-       "pinyin": "shū",
+       "word": "输",
        "vi": "thua"
       },
       {
-       "hanzi": "偏",
-       "pinyin": "piān",
+       "word": "偏",
        "vi": "cứ nhất quyết làm ngược; cố tình"
       },
       {
-       "hanzi": "武术",
-       "pinyin": "wǔshù",
+       "word": "武术",
        "vi": "võ thuật"
       }
      ],
@@ -1115,103 +1023,83 @@
      "title": "生活中什么最重要",
      "vocab": [
       {
-       "hanzi": "应酬",
-       "pinyin": "yìngchou",
+       "word": "应酬",
        "vi": "giao tiếp xã giao trong công việc; tiệc tiếp khách"
       },
       {
-       "hanzi": "三天两头",
-       "pinyin": "sān tiān liǎng tóu",
+       "word": "三天两头",
        "vi": "dăm ba hôm lại, thường xuyên"
       },
       {
-       "hanzi": "瞎说",
-       "pinyin": "xiāshuō",
+       "word": "瞎说",
        "vi": "nói linh tinh, nói bừa"
       },
       {
-       "hanzi": "挣",
-       "pinyin": "zhèng",
+       "word": "挣",
        "vi": "kiếm (tiền)"
       },
       {
-       "hanzi": "辛苦",
-       "pinyin": "xīnkǔ",
+       "word": "辛苦",
        "vi": "vất vả"
       },
       {
-       "hanzi": "埋怨",
-       "pinyin": "mányuàn",
+       "word": "埋怨",
        "vi": "trách móc, than phiền"
       },
       {
-       "hanzi": "设计师",
-       "pinyin": "shèjìshī",
+       "word": "设计师",
        "vi": "nhà thiết kế"
       },
       {
-       "hanzi": "单身",
-       "pinyin": "dānshēn",
+       "word": "单身",
        "vi": "độc thân"
       },
       {
-       "hanzi": "贵族",
-       "pinyin": "guìzú",
+       "word": "贵族",
        "vi": "quý tộc"
       },
       {
-       "hanzi": "梦想",
-       "pinyin": "mèngxiǎng",
+       "word": "梦想",
        "vi": "ước mơ"
       },
       {
-       "hanzi": "寂寞",
-       "pinyin": "jìmò",
+       "word": "寂寞",
        "vi": "cô đơn"
       },
       {
-       "hanzi": "独身",
-       "pinyin": "dúshēn",
+       "word": "独身",
        "vi": "sống độc thân"
       },
       {
-       "hanzi": "一辈子",
-       "pinyin": "yíbèizi",
+       "word": "一辈子",
        "vi": "cả đời"
       },
       {
-       "hanzi": "婚姻",
-       "pinyin": "hūnyīn",
+       "word": "婚姻",
        "vi": "hôn nhân"
       },
       {
-       "hanzi": "实话实说",
-       "pinyin": "shíhuà shíshuō",
+       "word": "实话实说",
        "vi": "nói thật, nói thẳng"
       },
       {
-       "hanzi": "话题",
-       "pinyin": "huàtí",
+       "word": "话题",
        "vi": "chủ đề"
       },
       {
-       "hanzi": "批评",
-       "pinyin": "pīpíng",
+       "word": "批评",
        "vi": "phê bình"
       },
       {
-       "hanzi": "俗话",
-       "pinyin": "súhuà",
+       "word": "俗话",
        "vi": "tục ngữ, lời nói dân gian"
       },
       {
-       "hanzi": "富有",
-       "pinyin": "fùyǒu",
+       "word": "富有",
        "vi": "giàu có"
       },
       {
-       "hanzi": "乐观",
-       "pinyin": "lèguān",
+       "word": "乐观",
        "vi": "lạc quan"
       }
      ],
@@ -1396,208 +1284,167 @@
      "title": "健康第一",
      "vocab": [
       {
-       "hanzi": "秘诀",
-       "pinyin": "mìjué",
+       "word": "秘诀",
        "vi": "bí quyết"
       },
       {
-       "hanzi": "坚持",
-       "pinyin": "jiānchí",
+       "word": "坚持",
        "vi": "kiên trì; duy trì"
       },
       {
-       "hanzi": "三天打鱼，两天晒网",
-       "pinyin": "sān tiān dǎ yú, liǎng tiān shài wǎng",
+       "word": "三天打鱼，两天晒网",
        "vi": "làm bữa đực bữa cái; thiếu kiên trì"
       },
       {
-       "hanzi": "脸色",
-       "pinyin": "liǎnsè",
+       "word": "脸色",
        "vi": "sắc mặt"
       },
       {
-       "hanzi": "毛病",
-       "pinyin": "máobìng",
+       "word": "毛病",
        "vi": "bệnh tật; vấn đề/tật xấu"
       },
       {
-       "hanzi": "犯",
-       "pinyin": "fàn",
+       "word": "犯",
        "vi": "tái phát; mắc phải (bệnh/lỗi)"
       },
       {
-       "hanzi": "治",
-       "pinyin": "zhì",
+       "word": "治",
        "vi": "chữa trị"
       },
       {
-       "hanzi": "见效",
-       "pinyin": "jiànxiào",
+       "word": "见效",
        "vi": "phát huy hiệu quả; có tác dụng"
       },
       {
-       "hanzi": "临时",
-       "pinyin": "línshí",
+       "word": "临时",
        "vi": "tạm thời; nhất thời"
       },
       {
-       "hanzi": "止疼片",
-       "pinyin": "zhǐténgpiàn",
+       "word": "止疼片",
        "vi": "viên thuốc giảm đau"
       },
       {
-       "hanzi": "副作用",
-       "pinyin": "fùzuòyòng",
+       "word": "副作用",
        "vi": "tác dụng phụ"
       },
       {
-       "hanzi": "实在",
-       "pinyin": "shízài",
+       "word": "实在",
        "vi": "thực sự; quả thật"
       },
       {
-       "hanzi": "住院",
-       "pinyin": "zhùyuàn",
+       "word": "住院",
        "vi": "nằm viện"
       },
       {
-       "hanzi": "山坡",
-       "pinyin": "shānpō",
+       "word": "山坡",
        "vi": "sườn núi"
       },
       {
-       "hanzi": "滚",
-       "pinyin": "gǔn",
+       "word": "滚",
        "vi": "lăn"
       },
       {
-       "hanzi": "摔",
-       "pinyin": "shuāi",
+       "word": "摔",
        "vi": "ngã; làm rơi"
       },
       {
-       "hanzi": "骨折",
-       "pinyin": "gǔzhé",
+       "word": "骨折",
        "vi": "gãy xương"
       },
       {
-       "hanzi": "皮肉",
-       "pinyin": "píròu",
+       "word": "皮肉",
        "vi": "da thịt"
       },
       {
-       "hanzi": "至于",
-       "pinyin": "zhìyú",
+       "word": "至于",
        "vi": "đến mức; còn về (tùy cấu trúc)"
       },
       {
-       "hanzi": "伤口",
-       "pinyin": "shāngkǒu",
+       "word": "伤口",
        "vi": "vết thương"
       },
       {
-       "hanzi": "发炎",
-       "pinyin": "fāyán",
+       "word": "发炎",
        "vi": "bị viêm; viêm nhiễm"
       },
       {
-       "hanzi": "皮肤",
-       "pinyin": "pífū",
+       "word": "皮肤",
        "vi": "da"
       },
       {
-       "hanzi": "任何",
-       "pinyin": "rènhé",
+       "word": "任何",
        "vi": "bất kỳ; bất cứ"
       },
       {
-       "hanzi": "补药",
-       "pinyin": "bǔyào",
+       "word": "补药",
        "vi": "thuốc bổ"
       },
       {
-       "hanzi": "人参",
-       "pinyin": "rénshēn",
+       "word": "人参",
        "vi": "nhân sâm"
       },
       {
-       "hanzi": "种类",
-       "pinyin": "zhǒnglèi",
+       "word": "种类",
        "vi": "chủng loại"
       },
       {
-       "hanzi": "用途",
-       "pinyin": "yòngtú",
+       "word": "用途",
        "vi": "công dụng"
       },
       {
-       "hanzi": "广",
-       "pinyin": "guǎng",
+       "word": "广",
        "vi": "rộng; phong phú"
       },
       {
-       "hanzi": "病毒感染",
-       "pinyin": "bìngdú gǎnrǎn",
+       "word": "病毒感染",
        "vi": "Nhiễm virus"
       },
       {
-       "hanzi": "自然疗法",
-       "pinyin": "zìrán liáofǎ",
+       "word": "自然疗法",
        "vi": "Phương pháp trị liệu tự nhiên"
       },
       {
-       "hanzi": "快速恢复",
-       "pinyin": "kuàisù huīfù",
+       "word": "快速恢复",
        "vi": "Phục hồi nhanh chóng"
       },
       {
-       "hanzi": "免疫系统",
-       "pinyin": "miǎnyì xìtǒng",
+       "word": "免疫系统",
        "vi": "Hệ miễn dịch"
       },
       {
-       "hanzi": "免疫力",
-       "pinyin": "miǎnyì lì",
+       "word": "免疫力",
        "vi": "Sức đề kháng / khả năng miễn dịch"
       },
       {
-       "hanzi": "滥用药物",
-       "pinyin": "lànyòng yàowù",
+       "word": "滥用药物",
        "vi": "Lạm dụng thuốc"
       },
       {
-       "hanzi": "拖久",
-       "pinyin": "tuōjiǔ",
+       "word": "拖久",
        "vi": "Kéo dài (thời gian)"
       },
       {
-       "hanzi": "拖着不治",
-       "pinyin": "tuōzhe bù zhì",
+       "word": "拖着不治",
        "vi": "Dây dưa kéo dài không chịu chữa"
       },
       {
-       "hanzi": "敌人",
-       "pinyin": "dírén",
+       "word": "敌人",
        "vi": "Kẻ thù"
       },
       {
-       "hanzi": "退烧药",
-       "pinyin": "tuìshāoyào",
+       "word": "退烧药",
        "vi": "Thuốc hạ sốt"
       },
       {
-       "hanzi": "止咳药",
-       "pinyin": "zhǐkéyào",
+       "word": "止咳药",
        "vi": "Thuốc giảm ho"
       },
       {
-       "hanzi": "指导下正确使用",
-       "pinyin": "zhǐdǎo xià zhèngquè shǐyòng",
+       "word": "指导下正确使用",
        "vi": "Sử dụng đúng cách dưới sự hướng dẫn"
       },
       {
-       "hanzi": "缓解症状",
-       "pinyin": "huǎnjiě zhèngzhuàng",
+       "word": "缓解症状",
        "vi": "Làm giảm nhẹ triệu chứng"
       }
      ],
@@ -1812,158 +1659,127 @@
      "title": "好东西人人爱吃",
      "vocab": [
       {
-       "hanzi": "光",
-       "pinyin": "guāng",
+       "word": "光",
        "vi": "chỉ; mỗi (chỉ làm A là chưa đủ)"
       },
       {
-       "hanzi": "点菜",
-       "pinyin": "diǎn cài",
+       "word": "点菜",
        "vi": "gọi món"
       },
       {
-       "hanzi": "手艺",
-       "pinyin": "shǒuyì",
+       "word": "手艺",
        "vi": "tay nghề; tài nấu nướng"
       },
       {
-       "hanzi": "胃口",
-       "pinyin": "wèikǒu",
+       "word": "胃口",
        "vi": "khẩu vị; sự thèm ăn"
       },
       {
-       "hanzi": "请客",
-       "pinyin": "qǐngkè",
+       "word": "请客",
        "vi": "mời khách; mời ăn"
       },
       {
-       "hanzi": "菜单",
-       "pinyin": "càidān",
+       "word": "菜单",
        "vi": "thực đơn"
       },
       {
-       "hanzi": "指",
-       "pinyin": "zhǐ",
+       "word": "指",
        "vi": "chỉ; có ý chỉ"
       },
       {
-       "hanzi": "推荐",
-       "pinyin": "tuījiàn",
+       "word": "推荐",
        "vi": "giới thiệu; đề xuất"
       },
       {
-       "hanzi": "清蒸",
-       "pinyin": "qīngzhēng",
+       "word": "清蒸",
        "vi": "hấp cách thủy (không nêm đậm)"
       },
       {
-       "hanzi": "皖鱼",
-       "pinyin": "wǎnyú",
+       "word": "皖鱼",
        "vi": "tên cá trong sách (xem lưu ý dị bản bên dưới)"
       },
       {
-       "hanzi": "清淡",
-       "pinyin": "qīngdàn",
+       "word": "清淡",
        "vi": "thanh đạm; ít dầu, ít vị mạnh"
       },
       {
-       "hanzi": "可口",
-       "pinyin": "kěkǒu",
+       "word": "可口",
        "vi": "ngon miệng; hợp khẩu vị"
       },
       {
-       "hanzi": "淡水（鱼）",
-       "pinyin": "dànshuǐ (yú)",
+       "word": "淡水（鱼）",
        "vi": "nước ngọt (cá nước ngọt)"
       },
       {
-       "hanzi": "道",
-       "pinyin": "dào",
+       "word": "道",
        "vi": "lượng từ cho món ăn"
       },
       {
-       "hanzi": "重",
-       "pinyin": "zhòng",
+       "word": "重",
        "vi": "nặng, đậm (vị)"
       },
       {
-       "hanzi": "腻",
-       "pinyin": "nì",
+       "word": "腻",
        "vi": "ngấy; béo ngậy"
       },
       {
-       "hanzi": "麻婆豆腐",
-       "pinyin": "mápó dòufu",
+       "word": "麻婆豆腐",
        "vi": "đậu phụ Ma Bà"
       },
       {
-       "hanzi": "口味（儿）",
-       "pinyin": "kǒuwèi(r)",
+       "word": "口味（儿）",
        "vi": "khẩu vị; mùi vị"
       },
       {
-       "hanzi": "速冻",
-       "pinyin": "sùdòng",
+       "word": "速冻",
        "vi": "đông lạnh nhanh"
       },
       {
-       "hanzi": "采购",
-       "pinyin": "cǎigòu",
+       "word": "采购",
        "vi": "thu mua; mua sắm theo kế hoạch"
       },
       {
-       "hanzi": "荤",
-       "pinyin": "hūn",
+       "word": "荤",
        "vi": "mặn (món thịt/cá)"
       },
       {
-       "hanzi": "素",
-       "pinyin": "sù",
+       "word": "素",
        "vi": "chay; món rau, không thịt"
       },
       {
-       "hanzi": "炖",
-       "pinyin": "dùn",
+       "word": "炖",
        "vi": "hầm; ninh"
       },
       {
-       "hanzi": "排骨",
-       "pinyin": "páigǔ",
+       "word": "排骨",
        "vi": "sườn (heo)"
       },
       {
-       "hanzi": "红烧",
-       "pinyin": "hóngshāo",
+       "word": "红烧",
        "vi": "om/kho kiểu xì dầu (món Trung)"
       },
       {
-       "hanzi": "清炒",
-       "pinyin": "qīngchǎo",
+       "word": "清炒",
        "vi": "xào nhẹ, ít gia vị"
       },
       {
-       "hanzi": "凉拌",
-       "pinyin": "liángbàn",
+       "word": "凉拌",
        "vi": "trộn nguội, làm nộm"
       },
       {
-       "hanzi": "砸",
-       "pinyin": "zá",
+       "word": "砸",
        "vi": "làm hỏng; thất bại (một việc)"
       },
       {
-       "hanzi": "埋怨",
-       "pinyin": "mányuàn",
+       "word": "埋怨",
        "vi": "trách móc"
       },
       {
-       "hanzi": "懒得",
-       "pinyin": "lǎnde",
+       "word": "懒得",
        "vi": "ngại/không buồn làm"
       },
       {
-       "hanzi": "大饱口福",
-       "pinyin": "dà bǎo kǒufú",
+       "word": "大饱口福",
        "vi": "được ăn một bữa thật ngon; thỏa khẩu phúc"
       }
      ],
@@ -2194,143 +2010,115 @@
      "title": "你喜欢逛商店吗？",
      "vocab": [
       {
-       "hanzi": "参谋",
-       "pinyin": "cānmou",
+       "word": "参谋",
        "vi": "góp ý; tham mưu"
       },
       {
-       "hanzi": "开业",
-       "pinyin": "kāiyè",
+       "word": "开业",
        "vi": "khai trương"
       },
       {
-       "hanzi": "一律",
-       "pinyin": "yílǜ",
+       "word": "一律",
        "vi": "đồng loạt; không ngoại lệ"
       },
       {
-       "hanzi": "打折",
-       "pinyin": "dǎzhé",
+       "word": "打折",
        "vi": "giảm giá"
       },
       {
-       "hanzi": "探亲",
-       "pinyin": "tànqīn",
+       "word": "探亲",
        "vi": "thăm người thân"
       },
       {
-       "hanzi": "拿定主意",
-       "pinyin": "ná dìng zhǔyi",
+       "word": "拿定主意",
        "vi": "quyết định dứt khoát"
       },
       {
-       "hanzi": "主意",
-       "pinyin": "zhǔyi",
+       "word": "主意",
        "vi": "ý định; chủ ý"
       },
       {
-       "hanzi": "在行",
-       "pinyin": "zàiháng",
+       "word": "在行",
        "vi": "am hiểu; thạo việc"
       },
       {
-       "hanzi": "实惠",
-       "pinyin": "shíhuì",
+       "word": "实惠",
        "vi": "thiết thực; đáng tiền"
       },
       {
-       "hanzi": "用具",
-       "pinyin": "yòngjù",
+       "word": "用具",
        "vi": "dụng cụ; đồ dùng"
       },
       {
-       "hanzi": "电饭锅",
-       "pinyin": "diànfànguō",
+       "word": "电饭锅",
        "vi": "nồi cơm điện"
       },
       {
-       "hanzi": "微波炉",
-       "pinyin": "wēibōlú",
+       "word": "微波炉",
        "vi": "lò vi sóng"
       },
       {
-       "hanzi": "倒车",
-       "pinyin": "dǎo chē",
+       "word": "倒车",
        "vi": "chuyển xe, đổi tuyến (đi lại)"
       },
       {
-       "hanzi": "用品",
-       "pinyin": "yòngpǐn",
+       "word": "用品",
        "vi": "đồ dùng; vật dụng"
       },
       {
-       "hanzi": "被罩",
-       "pinyin": "bèizhào",
+       "word": "被罩",
        "vi": "vỏ chăn"
       },
       {
-       "hanzi": "毯子",
-       "pinyin": "tǎnzi",
+       "word": "毯子",
        "vi": "chăn/mền (thường mỏng)"
       },
       {
-       "hanzi": "被炉",
-       "pinyin": "bèilú",
+       "word": "被炉",
        "vi": "bàn sưởi kiểu Nhật (kotatsu)"
       },
       {
-       "hanzi": "关节炎",
-       "pinyin": "guānjiéyán",
+       "word": "关节炎",
        "vi": "viêm khớp"
       },
       {
-       "hanzi": "除非",
-       "pinyin": "chúfēi",
+       "word": "除非",
        "vi": "trừ phi; chỉ trong điều kiện"
       },
       {
-       "hanzi": "节俭",
-       "pinyin": "jiéjiǎn",
+       "word": "节俭",
        "vi": "tiết kiệm, tằn tiện"
       },
       {
-       "hanzi": "舍得",
-       "pinyin": "shěde",
+       "word": "舍得",
        "vi": "nỡ, sẵn lòng bỏ ra"
       },
       {
-       "hanzi": "高档",
-       "pinyin": "gāodàng",
+       "word": "高档",
        "vi": "cao cấp"
       },
       {
-       "hanzi": "吓一跳",
-       "pinyin": "xià yí tiào",
+       "word": "吓一跳",
        "vi": "giật mình; hết hồn"
       },
       {
-       "hanzi": "顶",
-       "pinyin": "dǐng",
+       "word": "顶",
        "vi": "tương đương; bằng (giá trị)"
       },
       {
-       "hanzi": "心疼",
-       "pinyin": "xīnténg",
+       "word": "心疼",
        "vi": "xót; tiếc (tiền); đau lòng"
       },
       {
-       "hanzi": "故意",
-       "pinyin": "gùyì",
+       "word": "故意",
        "vi": "cố ý"
       },
       {
-       "hanzi": "过季",
-       "pinyin": "guòjì",
+       "word": "过季",
        "vi": "qua mùa; hết mùa"
       },
       {
-       "hanzi": "接受",
-       "pinyin": "jiēshòu",
+       "word": "接受",
        "vi": "tiếp nhận; chấp nhận"
       }
      ],
@@ -2649,143 +2437,115 @@
      "title": "让我们轻松一下",
      "vocab": [
       {
-       "hanzi": "约",
-       "pinyin": "yuē",
+       "word": "约",
        "vi": "hẹn; rủ"
       },
       {
-       "hanzi": "歇",
-       "pinyin": "xiē",
+       "word": "歇",
        "vi": "nghỉ; nghỉ ngơi"
       },
       {
-       "hanzi": "依我看",
-       "pinyin": "yī wǒ kàn",
+       "word": "依我看",
        "vi": "theo tôi thấy"
       },
       {
-       "hanzi": "打牌",
-       "pinyin": "dǎpái",
+       "word": "打牌",
        "vi": "chơi bài"
       },
       {
-       "hanzi": "保险",
-       "pinyin": "bǎoxiǎn",
+       "word": "保险",
        "vi": "chắc ăn; an toàn"
       },
       {
-       "hanzi": "省得",
-       "pinyin": "shěngde",
+       "word": "省得",
        "vi": "để khỏi; nhằm tránh"
       },
       {
-       "hanzi": "白",
-       "pinyin": "bái",
+       "word": "白",
        "vi": "uổng công; vô ích"
       },
       {
-       "hanzi": "特色",
-       "pinyin": "tèsè",
+       "word": "特色",
        "vi": "đặc sắc; nét riêng"
       },
       {
-       "hanzi": "活跃",
-       "pinyin": "huóyuè",
+       "word": "活跃",
        "vi": "sôi nổi; năng động"
       },
       {
-       "hanzi": "赚钱",
-       "pinyin": "zhuànqián",
+       "word": "赚钱",
        "vi": "kiếm tiền"
       },
       {
-       "hanzi": "会计",
-       "pinyin": "kuàijì",
+       "word": "会计",
        "vi": "kế toán"
       },
       {
-       "hanzi": "化妆",
-       "pinyin": "huàzhuāng",
+       "word": "化妆",
        "vi": "trang điểm"
       },
       {
-       "hanzi": "插花",
-       "pinyin": "chāhuā",
+       "word": "插花",
        "vi": "cắm hoa"
       },
       {
-       "hanzi": "打发",
-       "pinyin": "dǎfa",
+       "word": "打发",
        "vi": "giết/tiêu khiển thời gian"
       },
       {
-       "hanzi": "丰富",
-       "pinyin": "fēngfù",
+       "word": "丰富",
        "vi": "phong phú"
       },
       {
-       "hanzi": "追求",
-       "pinyin": "zhuīqiú",
+       "word": "追求",
        "vi": "theo đuổi"
       },
       {
-       "hanzi": "情调",
-       "pinyin": "qíngdiào",
+       "word": "情调",
        "vi": "không khí, phong vị, cảm xúc đặc trưng"
       },
       {
-       "hanzi": "午夜",
-       "pinyin": "wǔyè",
+       "word": "午夜",
        "vi": "nửa đêm"
       },
       {
-       "hanzi": "夜宵",
-       "pinyin": "yèxiāo",
+       "word": "夜宵",
        "vi": "bữa ăn khuya"
       },
       {
-       "hanzi": "保龄球",
-       "pinyin": "bǎolíngqiú",
+       "word": "保龄球",
        "vi": "bowling"
       },
       {
-       "hanzi": "聚会",
-       "pinyin": "jùhuì",
+       "word": "聚会",
        "vi": "buổi tụ họp"
       },
       {
-       "hanzi": "娱乐",
-       "pinyin": "yúlè",
+       "word": "娱乐",
        "vi": "giải trí"
       },
       {
-       "hanzi": "项目",
-       "pinyin": "xiàngmù",
+       "word": "项目",
        "vi": "hạng mục; loại hình/dự án"
       },
       {
-       "hanzi": "无聊",
-       "pinyin": "wúliáo",
+       "word": "无聊",
        "vi": "buồn chán"
       },
       {
-       "hanzi": "乏味",
-       "pinyin": "fáwèi",
+       "word": "乏味",
        "vi": "nhạt nhẽo; tẻ nhạt"
       },
       {
-       "hanzi": "单身汉",
-       "pinyin": "dānshēnhàn",
+       "word": "单身汉",
        "vi": "đàn ông độc thân"
       },
       {
-       "hanzi": "伴儿",
-       "pinyin": "bànr",
+       "word": "伴儿",
        "vi": "bạn đồng hành; người đi cùng"
       },
       {
-       "hanzi": "频道",
-       "pinyin": "píndào",
+       "word": "频道",
        "vi": "kênh (truyền hình...)"
       }
      ],
@@ -2931,123 +2691,99 @@
      "title": "计划赶不上变化",
      "vocab": [
       {
-       "hanzi": "制订",
-       "pinyin": "zhìdìng",
+       "word": "制订",
        "vi": "xây dựng/đề ra (kế hoạch, quy định)"
       },
       {
-       "hanzi": "执行",
-       "pinyin": "zhíxíng",
+       "word": "执行",
        "vi": "thực hiện, thi hành"
       },
       {
-       "hanzi": "出版社",
-       "pinyin": "chūbǎnshè",
+       "word": "出版社",
        "vi": "nhà xuất bản"
       },
       {
-       "hanzi": "签",
-       "pinyin": "qiān",
+       "word": "签",
        "vi": "ký"
       },
       {
-       "hanzi": "合同",
-       "pinyin": "hétong",
+       "word": "合同",
        "vi": "hợp đồng"
       },
       {
-       "hanzi": "期限",
-       "pinyin": "qīxiàn",
+       "word": "期限",
        "vi": "thời hạn"
       },
       {
-       "hanzi": "手头",
-       "pinyin": "shǒutóu",
+       "word": "手头",
        "vi": "trong tay, hiện có"
       },
       {
-       "hanzi": "冲突",
-       "pinyin": "chōngtū",
+       "word": "冲突",
        "vi": "xung đột; trùng lịch"
       },
       {
-       "hanzi": "日程",
-       "pinyin": "rìchéng",
+       "word": "日程",
        "vi": "lịch trình"
       },
       {
-       "hanzi": "排",
-       "pinyin": "pái",
+       "word": "排",
        "vi": "sắp xếp"
       },
       {
-       "hanzi": "空闲",
-       "pinyin": "kòngxián",
+       "word": "空闲",
        "vi": "thời gian rảnh"
       },
       {
-       "hanzi": "提纲",
-       "pinyin": "tígāng",
+       "word": "提纲",
        "vi": "dàn ý; đề cương"
       },
       {
-       "hanzi": "初稿",
-       "pinyin": "chūgǎo",
+       "word": "初稿",
        "vi": "bản thảo đầu"
       },
       {
-       "hanzi": "修改",
-       "pinyin": "xiūgǎi",
+       "word": "修改",
        "vi": "sửa đổi; chỉnh sửa"
       },
       {
-       "hanzi": "出版",
-       "pinyin": "chūbǎn",
+       "word": "出版",
        "vi": "xuất bản"
       },
       {
-       "hanzi": "最佳",
-       "pinyin": "zuìjiā",
+       "word": "最佳",
        "vi": "tối ưu; tốt nhất"
       },
       {
-       "hanzi": "动身",
-       "pinyin": "dòngshēn",
+       "word": "动身",
        "vi": "lên đường; khởi hành"
       },
       {
-       "hanzi": "卧铺",
-       "pinyin": "wòpù",
+       "word": "卧铺",
        "vi": "giường nằm (trên tàu)"
       },
       {
-       "hanzi": "当晚",
-       "pinyin": "dàngwǎn",
+       "word": "当晚",
        "vi": "ngay tối hôm đó"
       },
       {
-       "hanzi": "长途",
-       "pinyin": "chángtú",
+       "word": "长途",
        "vi": "đường dài"
       },
       {
-       "hanzi": "耽误",
-       "pinyin": "dānwu",
+       "word": "耽误",
        "vi": "làm lỡ; trì hoãn"
       },
       {
-       "hanzi": "落空",
-       "pinyin": "luòkōng",
+       "word": "落空",
        "vi": "không thành; hụt kế hoạch"
       },
       {
-       "hanzi": "突然",
-       "pinyin": "tūrán",
+       "word": "突然",
        "vi": "đột nhiên"
       },
       {
-       "hanzi": "生意",
-       "pinyin": "shēngyi",
+       "word": "生意",
        "vi": "việc kinh doanh"
       }
      ],
@@ -3222,153 +2958,123 @@
      "title": "大手大脚还是精打细算",
      "vocab": [
       {
-       "hanzi": "大手大脚",
-       "pinyin": "dà shǒu dà jiǎo",
+       "word": "大手大脚",
        "vi": "tiêu xài hoang, vung tay quá trán"
       },
       {
-       "hanzi": "精打细算",
-       "pinyin": "jīng dǎ xì suàn",
+       "word": "精打细算",
        "vi": "tính toán chi li; chi tiêu cân nhắc"
       },
       {
-       "hanzi": "攒",
-       "pinyin": "zǎn",
+       "word": "攒",
        "vi": "tích góp; để dành"
       },
       {
-       "hanzi": "节省",
-       "pinyin": "jiéshěng",
+       "word": "节省",
        "vi": "tiết kiệm; ít tốn kém"
       },
       {
-       "hanzi": "奢侈",
-       "pinyin": "shēchǐ",
+       "word": "奢侈",
        "vi": "xa xỉ"
       },
       {
-       "hanzi": "存",
-       "pinyin": "cún",
+       "word": "存",
        "vi": "gửi/để dành (tiền)"
       },
       {
-       "hanzi": "开销",
-       "pinyin": "kāixiāo",
+       "word": "开销",
        "vi": "chi tiêu; khoản chi"
       },
       {
-       "hanzi": "记账",
-       "pinyin": "jìzhàng",
+       "word": "记账",
        "vi": "ghi chép thu chi"
       },
       {
-       "hanzi": "开支",
-       "pinyin": "kāizhī",
+       "word": "开支",
        "vi": "khoản chi; chi phí"
       },
       {
-       "hanzi": "涨",
-       "pinyin": "zhǎng",
+       "word": "涨",
        "vi": "tăng lên (giá)"
       },
       {
-       "hanzi": "法子",
-       "pinyin": "fǎzi",
+       "word": "法子",
        "vi": "cách, biện pháp (khẩu ngữ)"
       },
       {
-       "hanzi": "分期付款",
-       "pinyin": "fēnqī fùkuǎn",
+       "word": "分期付款",
        "vi": "trả góp; thanh toán theo kỳ"
       },
       {
-       "hanzi": "贷款",
-       "pinyin": "dàikuǎn",
+       "word": "贷款",
        "vi": "vay tiền; khoản vay (ngữ cảnh)"
       },
       {
-       "hanzi": "欠债",
-       "pinyin": "qiànzhài",
+       "word": "欠债",
        "vi": "mắc nợ"
       },
       {
-       "hanzi": "踏实",
-       "pinyin": "tāshi",
+       "word": "踏实",
        "vi": "yên tâm; vững dạ"
       },
       {
-       "hanzi": "观念",
-       "pinyin": "guānniàn",
+       "word": "观念",
        "vi": "quan niệm"
       },
       {
-       "hanzi": "财政",
-       "pinyin": "cáizhèng",
+       "word": "财政",
        "vi": "tài chính (đặc biệt ngân sách công)"
       },
       {
-       "hanzi": "预算",
-       "pinyin": "yùsuàn",
+       "word": "预算",
        "vi": "ngân sách dự toán"
       },
       {
-       "hanzi": "收入",
-       "pinyin": "shōurù",
+       "word": "收入",
        "vi": "thu nhập"
       },
       {
-       "hanzi": "属于",
-       "pinyin": "shǔyú",
+       "word": "属于",
        "vi": "thuộc về; được xếp vào"
       },
       {
-       "hanzi": "高薪",
-       "pinyin": "gāoxīn",
+       "word": "高薪",
        "vi": "lương cao"
       },
       {
-       "hanzi": "日常",
-       "pinyin": "rìcháng",
+       "word": "日常",
        "vi": "hằng ngày; thường nhật"
       },
       {
-       "hanzi": "用于",
-       "pinyin": "yòngyú",
+       "word": "用于",
        "vi": "dùng vào việc; dành cho"
       },
       {
-       "hanzi": "保证",
-       "pinyin": "bǎozhèng",
+       "word": "保证",
        "vi": "bảo đảm"
       },
       {
-       "hanzi": "前途",
-       "pinyin": "qiántú",
+       "word": "前途",
        "vi": "tương lai, tiền đồ"
       },
       {
-       "hanzi": "保险",
-       "pinyin": "bǎoxiǎn",
+       "word": "保险",
        "vi": "bảo hiểm"
       },
       {
-       "hanzi": "下降",
-       "pinyin": "xiàjiàng",
+       "word": "下降",
        "vi": "giảm xuống"
       },
       {
-       "hanzi": "失业",
-       "pinyin": "shīyè",
+       "word": "失业",
        "vi": "thất nghiệp"
       },
       {
-       "hanzi": "高等教育",
-       "pinyin": "gāoděng jiàoyù",
+       "word": "高等教育",
        "vi": "giáo dục đại học"
       },
       {
-       "hanzi": "还清",
-       "pinyin": "huánqīng",
+       "word": "还清",
        "vi": "trả hết (nợ)"
       }
      ],

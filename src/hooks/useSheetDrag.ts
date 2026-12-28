@@ -22,11 +22,18 @@ export function useSheetDrag(onClose: () => void) {
  const endDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
   if (!dragStart.current.active) return;
   dragStart.current.active = false;
+  const putBack = () => {
+   if (contentRef.current) contentRef.current.style.transform = "";
+  };
   if (event.type === "pointerup" && event.clientY - dragStart.current.y > SHEET_CLOSE_DISTANCE) {
    onClose();
+   // The owner may keep the sheet open, such as to ask about text that is not saved.
+   requestAnimationFrame(() => {
+    if (contentRef.current?.dataset.state === "open") putBack();
+   });
    return;
   }
-  if (contentRef.current) contentRef.current.style.transform = "";
+  putBack();
  };
 
  return {

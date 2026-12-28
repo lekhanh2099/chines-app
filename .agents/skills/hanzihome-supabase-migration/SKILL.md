@@ -13,7 +13,9 @@ Keep schema history reproducible and preserve the study/edit flow while database
 
 Read [Supabase instructions](../../../supabase/AGENTS.md) for the approval,
 existing-row, security and verification contract. For HanziHome content changes,
-also read the affected subtree contract and accepted ownership ADRs.
+also read the affected subtree contract and accepted ownership ADRs. Shared content is
+checked-in JSON; a migration that would bring it back into the database conflicts
+with [ADR 0001](../../../docs/adr/0001-shared-content-and-learner-data.md).
 
 Inspect related migrations, generated types, repository queries, route
 authorization and tests. Trace ownership (`seed`, `custom`, or `user_override`),

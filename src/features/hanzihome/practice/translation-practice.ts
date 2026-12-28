@@ -37,7 +37,7 @@ const lessonPracticeReadingTextSchema = ReadingTextItemSchema.pick({
 const translationDirectionSchema = z.enum(["zh-vi", "vi-zh"]);
 export type TranslationDirection = z.output<typeof translationDirectionSchema>;
 
-/** Key of one segment's attempt in one direction; persisted in practice state, keep the format stable. */
+/** Key of one segment's attempt in one direction. */
 export function translationAttemptKey(segmentId: string, direction: TranslationDirection) {
  return `${segmentId}:${direction}`;
 }
@@ -60,21 +60,6 @@ const translationAttemptSchema = z.strictObject({
  responseMs: z.number().int().nonnegative().nullable(),
 });
 export type TranslationAttempt = z.output<typeof translationAttemptSchema>;
-
-export const translationPracticeStateSchema = z.strictObject({
- activeIndex: z.number().int().nonnegative(),
- direction: translationDirectionSchema,
- drafts: z.record(z.string().min(1), z.string()),
- checked: z.record(z.string().min(1), z.boolean()),
-});
-export type TranslationPracticeState = z.output<typeof translationPracticeStateSchema>;
-
-export const emptyTranslationPracticeState: TranslationPracticeState = {
- activeIndex: 0,
- direction: "zh-vi",
- drafts: {},
- checked: {},
-};
 
 export function translationSourceText(
  segment: TranslationSegment,

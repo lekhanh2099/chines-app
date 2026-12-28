@@ -10,6 +10,7 @@ import { AnswerInput } from "@/components/ui/forms/answer-input";
 import { Textarea } from "@/components/ui/forms/textarea";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
+import type { ExerciseAnswer } from "@/features/hanzihome/practice/saved-answers/useExerciseAnswers";
 import {
  TranslationDirectionSchema,
  type TranslationParagraph,
@@ -20,11 +21,13 @@ import {
  evaluateTranslationSentenceDraft,
 } from "../model/useExamPracticeSession";
 import { ExamHighlightedText, ExamTermHighlightText } from "./ExamHighlightedText";
+import { ExamPreviousResult } from "./ExamSavedAnswersStrip";
 import { ExamSourceLabel } from "./ExamSourceBadge";
 
 export function TranslationSentenceCard({
  item,
  draft,
+ previousAnswer,
  isQuickReview,
  isRevealed,
  showExplanations,
@@ -36,6 +39,7 @@ export function TranslationSentenceCard({
 }: {
  item: TranslationSentence;
  draft: string;
+ previousAnswer?: ExerciseAnswer;
  isQuickReview: boolean;
  isRevealed: boolean;
  showExplanations: boolean;
@@ -43,7 +47,8 @@ export function TranslationSentenceCard({
  needsRecheck?: boolean;
  onDraftChange: (id: string, value: string) => void;
  onCheckOrAdvance: (item: TranslationSentence) => void;
- onToggleReveal: (id: string) => void;
+ /** Left out in a session, where only a check opens the answer. */
+ onToggleReveal?: () => void;
 }) {
  const t = useTranslations("ExamHub");
  const inputRef = useRef<HTMLInputElement>(null);
@@ -82,11 +87,12 @@ export function TranslationSentenceCard({
        {item.grammarHint}
       </span>
      ) : null}
+     <ExamPreviousResult answer={previousAnswer} />
     </div>
 
     <div className="flex items-center gap-1">
-     {!isQuickReview && !focusSession ? (
-      <Button type="button" variant="ghost" size="compact" onClick={() => onToggleReveal(item.id)}>
+     {!isQuickReview && onToggleReveal ? (
+      <Button type="button" variant="ghost" size="compact" onClick={onToggleReveal}>
        {isRevealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
        <span>{isRevealed ? t("actions.hideAnswer") : t("actions.showAnswer")}</span>
       </Button>
@@ -233,6 +239,7 @@ export function TranslationSentenceCard({
 export function TranslationParagraphCard({
  para,
  draft,
+ previousAnswer,
  isQuickReview,
  isRevealed,
  showExplanations,
@@ -243,13 +250,15 @@ export function TranslationParagraphCard({
 }: {
  para: TranslationParagraph;
  draft: string;
+ previousAnswer?: ExerciseAnswer;
  isQuickReview: boolean;
  isRevealed: boolean;
  showExplanations: boolean;
  focusSession?: boolean;
  onDraftChange: (id: string, value: string) => void;
  onCheckOrAdvance: (para: TranslationParagraph) => void;
- onToggleReveal: (id: string) => void;
+ /** Left out in a session, where only a check opens the answer. */
+ onToggleReveal?: () => void;
 }) {
  const t = useTranslations("ExamHub");
  const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -274,11 +283,12 @@ export function TranslationParagraphCard({
      <span lang="zh-CN" className="font-hanzi text-base text-text-muted">
       · {para.lessonTitleZh}
      </span>
+     <ExamPreviousResult answer={previousAnswer} />
     </div>
 
     <div className="flex items-center gap-1">
-     {!isQuickReview && !focusSession ? (
-      <Button type="button" variant="ghost" size="compact" onClick={() => onToggleReveal(para.id)}>
+     {!isQuickReview && onToggleReveal ? (
+      <Button type="button" variant="ghost" size="compact" onClick={onToggleReveal}>
        {isRevealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
        <span>{isRevealed ? t("actions.hideAnswer") : t("actions.showAnswer")}</span>
       </Button>

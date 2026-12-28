@@ -160,7 +160,7 @@
   "legendMistakes": "Còn lỗi",
   "legendCurrent": "Đang luyện",
   "checkedSummary": "{checked} / {total} đã chấm",
-  "averageScore": "TB {score}%",
+  "averageScore": "trung bình {score}%",
   "answerPrompt": "Bạn nghe được gì?",
   "answerMeta": "{count} chữ",
   "attemptMeta": "{count} chữ · lần {attempt}",

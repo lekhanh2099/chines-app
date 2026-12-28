@@ -57,7 +57,7 @@ const preferences = aiConversationAccountPreferencesSchema.parse({
 function authenticatedClient() {
  return {
   auth: {
-   getUser: vi.fn().mockResolvedValue({ data: { user: { id: userId } } }),
+   getClaims: vi.fn().mockResolvedValue({ data: { claims: { sub: userId } }, error: null }),
   },
  };
 }
@@ -174,7 +174,7 @@ describe("Phase 6 AI settings route", () => {
 
  it("rejects unauthenticated settings access", async () => {
   createClient.mockResolvedValue({
-   auth: { getUser: vi.fn().mockResolvedValue({ data: { user: null } }) },
+   auth: { getClaims: vi.fn().mockResolvedValue({ data: null, error: null }) },
   });
 
   const response = await GET(new NextRequest("http://localhost/api/settings/ai-conversation"));

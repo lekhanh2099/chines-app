@@ -683,10 +683,19 @@ describe("the lock screen", () => {
 
 describe("a track of words", () => {
  const words = [
-  { hanzi: "开户", pinyin: "kāihù", meaning: "mở tài khoản", number: 1, startSec: 0 },
-  { hanzi: "汇款", pinyin: "huìkuǎn", meaning: "chuyển tiền", number: 2, startSec: 6 },
-  { hanzi: "柜台", pinyin: "guìtái", meaning: "quầy", number: 3, startSec: 12 },
- ];
+  { hanzi: "开户", pinyin: "kāihù", meaning: "mở tài khoản" },
+  { hanzi: "汇款", pinyin: "huìkuǎn", meaning: "chuyển tiền" },
+  { hanzi: "柜台", pinyin: "guìtái", meaning: "quầy" },
+ ].map((word, index) => ({
+  ...word,
+  id: `row-${index}`,
+  wordId: word.hanzi,
+  traditional: "",
+  hanviet: "",
+  pos: "",
+  number: index + 1,
+  startSec: index * 6,
+ }));
 
  /** A list that starts with words that are still being fetched. */
  async function awaitPage(...ids: string[]) {
@@ -782,6 +791,23 @@ describe("a track of words", () => {
   expect(store.state.word).toBeUndefined();
   await audio.arrive();
   expect(mediaSession.metadata).toMatchObject({ title: "Track a", artist: "Book" });
+ });
+
+ it("shows the words as the learner edited them, also while one is read", async () => {
+  const { player, store, audio, read } = await awaitPage("words", "a");
+  const editedAt = "2026-12-28T00:00:00.000Z";
+  player.editWords({ wordEdits: { 开户: { pinyin: "kāi hù", editedAt } } });
+  await read("words", 18);
+  expect(store.state.word).toEqual({ ...words[0], pinyin: "kāi hù" });
+  player.editWords({
+   meaningEdits: { "row-0": { wordId: "开户", meaning: "lập tài khoản", editedAt } },
+  });
+  expect(store.state.word).toEqual({ ...words[0], meaning: "lập tài khoản" });
+  expect(mediaSession.metadata).toMatchObject({ title: "开户 kāihù", artist: "lập tài khoản" });
+
+  await audio.end();
+  player.editWords({});
+  expect(store.state.word).toBeUndefined();
  });
 
  it("is skipped through word by word, and a recording by five seconds", async () => {

@@ -84,21 +84,9 @@ function fetchShippedJson<T>(url: string, schema: z.ZodType<T>, signal?: AbortSi
 
 export async function fetchHanziHomeCatalog(options: {
  includeLessons?: boolean;
- includeRadicals?: boolean;
 }): Promise<HanziHomeCatalogData> {
- const params = new URLSearchParams();
-
- if (options.includeLessons) {
-  params.set("includeLessons", "1");
- }
- if (options.includeRadicals) {
-  params.set("includeRadicals", "1");
- }
-
- const url = params.size ? `/api/hanzihome/catalog?${params.toString()}` : "/api/hanzihome/catalog";
- // Radicals can be edited in the app; everything else in the catalog ships with the deployment.
- const payload = await (options.includeRadicals ? fetchJson : fetchShippedJson)(
-  url,
+ const payload = await fetchShippedJson(
+  options.includeLessons ? "/api/hanzihome/catalog?includeLessons=1" : "/api/hanzihome/catalog",
   catalogApiResponseSchema,
  );
 
@@ -161,7 +149,7 @@ export async function fetchHanziHomeAggregateItems({
  const url = params.size
   ? `/api/hanzihome/aggregate/${kind}?${params.toString()}`
   : `/api/hanzihome/aggregate/${kind}`;
- const payload = await fetchJson(url, aggregateApiResponseSchema);
+ const payload = await fetchShippedJson(url, aggregateApiResponseSchema);
 
  return payload.items;
 }

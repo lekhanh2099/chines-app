@@ -5,6 +5,7 @@ import { Bookmark, BookmarkCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
+import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
 import {
  HanziText,
@@ -13,9 +14,14 @@ import {
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { PartOfSpeechLabel } from "@/features/hanzihome/components/vocab/PartOfSpeechLabel";
 import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
-import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
+import type { NewCustomVocabItem } from "@/features/hanzihome/hooks/learning-state-update-model";
+import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { CharacterNoteHint } from "@/features/hanzihome/radical-characters/CharacterNoteHint";
+import type { PlacedWord } from "@/features/hanzihome/static-json/textbook-catalog";
+import { EditWordButton } from "@/features/hanzihome/vocabulary-index/EditWordButton";
+import { isEditedPlace } from "@/features/hanzihome/vocabulary-index/learner-words";
+import { useSavedWord } from "@/features/hanzihome/vocabulary-index/useSavedWord";
 import { WordOccurrencesHint } from "@/features/hanzihome/vocabulary-index/WordOccurrencesHint";
 
 /** Longer words drop a size so they stay on one line in the narrowest card. */
@@ -29,6 +35,7 @@ export function VocabPreviewRow({
  meaning,
  rawMeaning,
  rawHanviet,
+ place,
  header,
  footerAction,
  children,
@@ -40,13 +47,19 @@ export function VocabPreviewRow({
  meaning: string;
  rawMeaning?: string;
  rawHanviet?: string;
+ /** Where the content teaches the word; absent for a word that is not of the shared store. */
+ place?: Pick<PlacedWord, "id" | "wordId" | "words">;
  header?: ReactNode;
  /** A compact control in the action row, such as the example popover. */
  footerAction?: ReactNode;
  children?: ReactNode;
 }) {
+ const t = useTranslations("Vocab.cards");
+ const edits = useWordEdits();
  const posTags = parsePartOfSpeech(category);
  const isLongWord = Array.from(hanzi.trim()).length > LONG_WORD_LENGTH;
+ // A row that teaches several words is saved and edited by its first one.
+ const [firstWord] = place?.words ?? [];
 
  return (
   <Card variant="vocabulary" padding="sm" className="flex min-w-0 flex-col gap-1.5">
@@ -95,19 +108,36 @@ export function VocabPreviewRow({
     </div>
    ) : null}
    <div className="mt-auto flex min-w-0 items-center justify-between gap-2 border-t border-dashed border-border-subtle pt-1.5">
-    <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
      <PartOfSpeechLabel tags={posTags} />
+     {place && isEditedPlace(place, edits) ? (
+      <>
+       {posTags.length > 0 ? (
+        <Typography as="span" variant="bodySmall" tone="warning" aria-hidden="true">
+         ·
+        </Typography>
+       ) : null}
+       <Typography as="span" variant="bodySmall" tone="warning" weight="semibold">
+        {t("edited")}
+       </Typography>
+      </>
+     ) : null}
     </div>
     <div className="flex shrink-0 items-center">
      <WordOccurrencesHint hanzi={hanzi} />
      <CharacterNoteHint text={hanzi} />
      {footerAction}
+     {place ? <EditWordButton hanzi={hanzi} wordId={place.wordId} /> : null}
      <VocabVaultToggleButton
-      hanzi={hanzi}
-      pinyin={pinyin}
-      meaning={rawMeaning || meaning || hanzi}
-      hanviet={rawHanviet || hanviet}
-      category={category}
+      word={{
+       wordId: place?.wordId,
+       placeId: place?.id,
+       hanzi: firstWord?.hanzi ?? hanzi,
+       pinyin: firstWord?.pinyin ?? pinyin,
+       hanviet: firstWord?.hanviet ?? (rawHanviet || hanviet),
+       meaning: rawMeaning || meaning || hanzi,
+       pos: category,
+      }}
      />
     </div>
    </div>
@@ -116,45 +146,22 @@ export function VocabPreviewRow({
  );
 }
 
-/** Saves a word to, or removes it from, the learner's own vocabulary vault. */
-export function VocabVaultToggleButton({
- hanzi,
- pinyin,
- meaning,
- hanviet,
- category,
-}: {
- hanzi: string;
- pinyin: string;
- meaning: string;
- hanviet: string;
- category: string;
-}) {
+/** Saves a word to, or takes it out of, the learner's own words. */
+export function VocabVaultToggleButton({ word }: { word: NewCustomVocabItem }) {
  const t = useTranslations("Vocab.cards");
- const learning = useLearningState();
- const customVocabList = learning.state.settings.customVocab ?? [];
- const isSavedToVault = customVocabList.some((word) => word.hanzi.trim() === hanzi.trim());
+ const { isSaved, toggle } = useSavedWord(word);
+ const { hanzi } = word;
 
  return (
   <Button
    type="button"
-   variant={isSavedToVault ? "active" : "ghost"}
+   variant={isSaved ? "active" : "ghost"}
    size="compact"
-   onClick={() =>
-    learning.toggleCustomVocabByHanzi({
-     hanzi,
-     pinyin,
-     meaning,
-     hanviet: hanviet || undefined,
-     pos: category || undefined,
-    })
-   }
-   title={isSavedToVault ? t("savedInVaultTitle") : t("saveToVaultTitle")}
-   aria-label={
-    isSavedToVault ? t("removeFromVaultAria", { hanzi }) : t("saveToVaultAria", { hanzi })
-   }
+   onClick={toggle}
+   title={isSaved ? t("savedInVaultTitle") : t("saveToVaultTitle")}
+   aria-label={isSaved ? t("removeFromVaultAria", { hanzi }) : t("saveToVaultAria", { hanzi })}
   >
-   {isSavedToVault ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
+   {isSaved ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
   </Button>
  );
 }

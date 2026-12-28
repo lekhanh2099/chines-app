@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 import { redirect, notFound } from "next/navigation";
 
 /**
@@ -12,9 +13,9 @@ export default async function ShortNoteRedirect({
 }) {
  const { shortId } = await params;
  const supabase = await createClient();
- const { data: authData, error: authError } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
- if (authError || !authData?.user) {
+ if (!user) {
   redirect("/login");
  }
 
@@ -22,7 +23,7 @@ export default async function ShortNoteRedirect({
   .from("notes")
   .select("id")
   .eq("short_id", shortId)
-  .eq("user_id", authData.user.id)
+  .eq("user_id", user.id)
   .single();
 
  if (!data) {

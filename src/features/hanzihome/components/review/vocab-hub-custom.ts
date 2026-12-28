@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 import {
  DeepVocabularyItemSchema,
  VocabularyExampleSchema,
@@ -7,9 +9,14 @@ import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
 
-// Custom-vault and word-list helpers. Kept free of the static textbook corpus so
-// routes that only need these (Daily Reading, the custom vault, IT presets) do
-// not ship the ~4 MB textbook bundle.
+// Helpers for the learner's own words and other word lists. Kept free of the static textbook corpus
+// so routes that only need these (Daily Reading, the learner's words, IT presets) do not ship the
+// ~4 MB textbook bundle.
+
+export const OWN_WORDS_LABEL = "Từ của bạn";
+
+/** Unlike a word of a book, a word that a learner typed may have no reading. */
+const learnerVocabularyItemSchema = DeepVocabularyItemSchema.extend({ pinyin: z.string().trim() });
 
 function customVocabToHanziHomeVocabItem(item: CustomVocabItem, order: number): HanziHomeVocabItem {
  const noteObjects = item.note ? [{ text_vi: item.note }] : [];
@@ -25,7 +32,7 @@ function customVocabToHanziHomeVocabItem(item: CustomVocabItem, order: number): 
       highlight: [item.hanzi],
       grammar_refs: [],
       vocab_refs: [item.id],
-      source_ref: "Kho từ riêng",
+      source_ref: OWN_WORDS_LABEL,
       level: "basic",
       audio_key: "",
       notes: noteObjects,
@@ -34,13 +41,13 @@ function customVocabToHanziHomeVocabItem(item: CustomVocabItem, order: number): 
     ]
   : [];
 
- const parsedBase = DeepVocabularyItemSchema.parse({
+ const parsedBase = learnerVocabularyItemSchema.parse({
   id: item.id,
   order,
   hanzi: item.hanzi,
-  pinyin: item.pinyin || "",
+  pinyin: item.pinyin,
   pos: {
-   raw_vi: item.pos || "Kho riêng",
+   raw_vi: item.pos || OWN_WORDS_LABEL,
    raw_cn: "",
    normalized: "unknown",
    notes: [],
@@ -86,7 +93,9 @@ function customVocabToHanziHomeVocabItem(item: CustomVocabItem, order: number): 
   examples,
   runtimeId: item.id,
   lessonId: "custom-vault",
-  category: item.pos || "Kho riêng",
+  wordId: item.wordId,
+  placeId: item.placeId,
+  category: item.pos || OWN_WORDS_LABEL,
   tone: "",
   detailSections: [],
  };
@@ -180,80 +189,6 @@ export function dictationSourcesToPipItems(
   }
  }
  return items;
-}
-
-const HANZI_REGEX = /[\u4e00-\u9fff]/u;
-
-export function parseBulkCustomVocabInput(
- rawText: string,
-): Omit<CustomVocabItem, "id" | "createdAt">[] {
- const lines = rawText
-  .split(/\r?\n/u)
-  .map((line) => line.trim())
-  .filter((line) => line.length > 0);
-
- const results: Omit<CustomVocabItem, "id" | "createdAt">[] = [];
-
- for (const line of lines) {
-  // Skip markdown table header or separator lines
-  if (/^\|?[\s\-:|]+\|?$/u.test(line)) continue;
-  if (line.includes("中文") && line.includes("Pinyin")) continue;
-
-  let parts: string[] = [];
-  if (line.includes("|")) {
-   parts = line.split("|").map((p) => p.trim());
-   if (parts[0] === "") parts.shift();
-   if (parts.at(-1) === "") parts.pop();
-  } else if (line.includes("\t")) {
-   parts = line.split("\t").map((p) => p.trim());
-  } else if (/\s+[-–—:]\s+/u.test(line)) {
-   parts = line
-    .split(/\s+[-–—:]\s+/u)
-    .map((p) => p.trim())
-    .filter((p) => p.length > 0);
-  } else if (line.includes(":")) {
-   const colonIdx = line.indexOf(":");
-   parts = [line.slice(0, colonIdx).trim(), line.slice(colonIdx + 1).trim()].filter(Boolean);
-  } else if (line.includes("-")) {
-   const dashIdx = line.indexOf("-");
-   parts = [line.slice(0, dashIdx).trim(), line.slice(dashIdx + 1).trim()].filter(Boolean);
-  }
-
-  if (parts.length >= 3) {
-   const hanzi = parts[0] ?? "";
-   const pinyin = parts[1] ?? "";
-   const meaning = parts[2] ?? "";
-   const fourth = parts[3] ?? "";
-   const fifth = parts[4] ?? "";
-   const hasChineseInFourth = Boolean(fourth && HANZI_REGEX.test(fourth));
-   if (hanzi && meaning && HANZI_REGEX.test(hanzi)) {
-    results.push({
-     hanzi,
-     pinyin,
-     meaning,
-     exampleZh: hasChineseInFourth ? fourth : undefined,
-     exampleVi: hasChineseInFourth && fifth ? fifth : undefined,
-     note: !hasChineseInFourth && fourth ? fourth : fifth || undefined,
-    });
-   }
-  } else if (parts.length === 2) {
-   const first = parts[0] ?? "";
-   const second = parts[1] ?? "";
-   // Check if first part has "hanzi (pinyin)" format
-   const parenMatch = first.match(/^([\u4e00-\u9fff\s…，、]+)\s*[(（]([^)）]+)[)）]$/u);
-   if (parenMatch) {
-    const hanzi = parenMatch[1]?.trim() ?? "";
-    const pinyin = parenMatch[2]?.trim() ?? "";
-    if (hanzi && second) {
-     results.push({ hanzi, pinyin, meaning: second });
-    }
-   } else if (first && second && HANZI_REGEX.test(first)) {
-    results.push({ hanzi: first, pinyin: "", meaning: second });
-   }
-  }
- }
-
- return results;
 }
 
 export function buildExercisesFromVocabItems(

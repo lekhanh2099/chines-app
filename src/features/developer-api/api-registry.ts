@@ -4,7 +4,6 @@ import { JsonValueSchema, type JsonFieldValue } from "@/types/json";
 
 export const IntegrationScopeSchema = z.enum([
  "content:read",
- "content:write",
  "notes:read",
  "notes:write",
  "learning:read",
@@ -240,24 +239,6 @@ export const publicV1Endpoints = [
     responseStatus: 200,
     responseContentType: "application/json",
     responseBody: '{\n  "items": []\n}',
-   },
-  ],
- }),
- endpoint({
-  group: "HanziHome content",
-  methods: ["PATCH"],
-  path: "/api/v1/hanzihome/content/radicals/[entityId]",
-  scope: "content:write",
-  summary: "Cập nhật bộ thủ với optimistic concurrency.",
-  operations: [
-   {
-    method: "PATCH",
-    query: null,
-    requestBody:
-     '{\n  "expectedUpdatedAt": "2026-08-09T00:00:00.000Z",\n  "reason": "Sửa nghĩa",\n  "changes": { "name_vi": "nhân" }\n}',
-    responseStatus: 200,
-    responseContentType: "application/json",
-    responseBody: '{\n  "item": { "id": "RADICAL_ID", "name_vi": "nhân" }\n}',
    },
   ],
  }),
@@ -854,15 +835,6 @@ export const currentApiInventory = [
   internalReason: null,
  }),
  inventoryEntry({
-  currentPath: "/api/hanzihome/content/radicals/[entityId]",
-  methods: ["PATCH"],
-  source: "route",
-  group: "HanziHome content",
-  exposure: "public-v1",
-  v1Path: "/api/v1/hanzihome/content/radicals/[entityId]",
-  internalReason: null,
- }),
- inventoryEntry({
   currentPath: "/api/hanzihome/library-covers",
   methods: ["GET"],
   source: "route",
@@ -1232,8 +1204,25 @@ export const currentApiInventory = [
   group: "HanziHome đọc",
   exposure: "internal-only",
   v1Path: null,
-  internalReason:
-   "The unified vocabulary store merges the authenticated user's course vocabulary with bundled content.",
+  internalReason: "Serves the shipped vocabulary store to the study hub; it holds no learner data.",
+ }),
+ inventoryEntry({
+  currentPath: "/api/hanzihome/vocabulary/entries",
+  methods: ["GET"],
+  source: "route",
+  group: "HanziHome đọc",
+  exposure: "internal-only",
+  v1Path: null,
+  internalReason: "Serves the shipped vocabulary store to the study hub; it holds no learner data.",
+ }),
+ inventoryEntry({
+  currentPath: "/api/hanzihome/vocabulary/it",
+  methods: ["GET"],
+  source: "route",
+  group: "HanziHome đọc",
+  exposure: "internal-only",
+  v1Path: null,
+  internalReason: "Serves the shipped vocabulary store to the study hub; it holds no learner data.",
  }),
  inventoryEntry({
   currentPath: "/api/hanzihome/vocabulary/words/[hanzi]",
@@ -1242,8 +1231,7 @@ export const currentApiInventory = [
   group: "HanziHome đọc",
   exposure: "internal-only",
   v1Path: null,
-  internalReason:
-   "The unified vocabulary store merges the authenticated user's course vocabulary with bundled content.",
+  internalReason: "Serves the shipped vocabulary store to the study hub; it holds no learner data.",
  }),
  inventoryEntry({
   currentPath: "/api/hanzihome/search",

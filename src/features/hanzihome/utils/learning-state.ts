@@ -50,6 +50,30 @@ export function normalizeLearningState(value: PartialLearningState): UserLearnin
  };
 }
 
+/**
+ * A page opened before a deployment sends the settings without the ones it does not know. They stay
+ * as stored; a page that knows them always sends them, also after the learner undid every edit.
+ */
+export function keepUnsentWordSettings(
+ sent: UserLearningState,
+ stored: UserLearningState,
+): UserLearningState {
+ const storedWords = new Map(stored.settings.customVocab?.map((word) => [word.id, word]));
+ const customVocab = sent.settings.customVocab?.map((word) => {
+  const { wordId, placeId } = storedWords.get(word.id) ?? {};
+  return { ...word, wordId: word.wordId ?? wordId, placeId: word.placeId ?? placeId };
+ });
+ return {
+  ...sent,
+  settings: {
+   ...sent.settings,
+   ...(customVocab ? { customVocab } : {}),
+   wordEdits: sent.settings.wordEdits ?? stored.settings.wordEdits,
+   meaningEdits: sent.settings.meaningEdits ?? stored.settings.meaningEdits,
+  },
+ };
+}
+
 // Catalog IDs and static corpus IDs belong to separate namespaces.
 export function lessonBookKey(lesson: Pick<HanziHomeLesson, "bookId" | "courseId">): string {
  return lesson.bookId ? `catalog:${lesson.bookId}` : `catalog-course:${lesson.courseId ?? ""}`;

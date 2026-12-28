@@ -1,10 +1,8 @@
-import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import type { LessonWord } from "@/features/hanzihome/static-json/textbook-catalog";
 import { cleanMandarinSpeechText, cleanVietnameseSpeechText } from "@/lib/speech/speech-text-clean";
 
-export type VocabWord = Pick<TextbookLesson["vocab"][number], "hanzi" | "pinyin" | "meaning">;
-
 /** The two texts of a word as the voice pack knows them. */
-export function spokenTexts({ hanzi, meaning }: Pick<VocabWord, "hanzi" | "meaning">) {
+export function spokenTexts({ hanzi, meaning }: Pick<LessonWord, "hanzi" | "meaning">) {
  return {
   zh: cleanMandarinSpeechText(hanzi),
   vi: cleanVietnameseSpeechText(meaning),
@@ -30,7 +28,7 @@ const SEC_PER_CHARACTER = 0.507;
 const SEC_PER_SYLLABLE = 0.344;
 
 /** How long the words will take, from their texts alone. */
-export function estimateReadingSec(words: readonly Pick<VocabWord, "hanzi" | "meaning">[]) {
+export function estimateReadingSec(words: readonly Pick<LessonWord, "hanzi" | "meaning">[]) {
  return words
   .map(spokenTexts)
   .reduce(

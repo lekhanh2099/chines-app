@@ -2,6 +2,10 @@ import {
  pauseOtherLessonAudio,
  registerLessonAudioStop,
 } from "@/features/hanzihome/listening/shared-lesson-audio";
+import {
+ editPlacedWord,
+ type WordEdits,
+} from "@/features/hanzihome/vocabulary-index/learner-words";
 import { claimAudioFocus, releaseAudioFocus } from "@/lib/audio/audio-focus";
 
 import {
@@ -70,6 +74,8 @@ export type ListeningPlayer = {
  sleepAtTrackEnd: () => void;
  /** Follows an edit of the list that is playing; any other list is ignored. */
  updateList: (list: PlayableList) => void;
+ /** Names the words that are read as the learner has them. The sound stays that of the lesson. */
+ editWords: (edits: WordEdits) => void;
  /** Ends the sound, hides every player and forgets the queue. */
  close: () => void;
 };
@@ -93,8 +99,10 @@ const speaker: { audio?: HTMLAudioElement; otherTabs?: BroadcastChannel } = {};
 let userId = "";
 /** The track whose recording is in the element. After a reload, an error or `letGo`, none. */
 let loadedId = "";
-/** The words of the loaded recording, for a track of words. */
+/** The words of the loaded recording, for a track of words: as they are read, and as shown. */
+let recordedWords: readonly SpokenWord[] = [];
 let loadedWords: readonly SpokenWord[] = [];
+let wordEdits: WordEdits = {};
 /** The track whose words are still being fetched. Meanwhile the element repeats a silent clip. */
 let awaitedId = "";
 /** The next track, once its words were asked for ahead of time. */
@@ -125,6 +133,18 @@ function isInElement() {
 function wordAt(positionSec: number) {
  // A jump to the start of a word can end a little before it.
  return loadedWords.findLast(({ startSec }) => startSec <= positionSec + 0.05);
+}
+
+function setWords(words: readonly SpokenWord[]) {
+ recordedWords = words;
+ loadedWords = words.map((word) => editPlacedWord(word, wordEdits));
+}
+
+function editWords(edits: WordEdits) {
+ wordEdits = edits;
+ setWords(recordedWords);
+ // While no word is on show, these may still be the words of another track.
+ if (listeningPlayerStore.state.word) showWord();
 }
 
 /** The store stands still while the page is hidden, so the element is asked whenever it knows. */
@@ -251,7 +271,7 @@ function load(
  words: readonly SpokenWord[] = [],
 ) {
  loadedId = id;
- loadedWords = words;
+ setWords(words);
  awaitedId = "";
  preparedId = "";
  audio.loop = false;
@@ -596,5 +616,6 @@ export const listeningPlayer: ListeningPlayer = {
   show({ queue: followList(queue, list, shuffle) });
   saveQueue();
  },
+ editWords,
  close,
 };

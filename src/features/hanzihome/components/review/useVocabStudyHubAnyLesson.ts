@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { hashKey, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
+import type { WordEdits } from "@/features/hanzihome/vocabulary-index/learner-words";
 import type {
  BookmarkedLessonEntry,
  BookmarkedTextbookGroup,
@@ -23,7 +24,13 @@ const NO_TEXTBOOK_GROUPS: readonly BookmarkedTextbookGroup[] = [];
  * checklist (only while this source is active), the checked lessons and their deck.
  * Checking a lesson never bookmarks it or touches workspace resume state.
  */
-export function useVocabStudyHubAnyLesson({ enabled }: { enabled: boolean }) {
+export function useVocabStudyHubAnyLesson({
+ enabled,
+ edits,
+}: {
+ enabled: boolean;
+ edits: WordEdits;
+}) {
  const t = useTranslations("BusinessChinese.vocabHub.anyLesson");
  const {
   data: textbookGroupsData,
@@ -53,6 +60,10 @@ export function useVocabStudyHubAnyLesson({ enabled }: { enabled: boolean }) {
    ? findAnyLessonOption(groups, `static:${checkedEntries[0]?.id ?? ""}`)
    : undefined;
  const loadedEntries = enabled && option ? checkedEntries : [];
+ const bundleKey = hanzihomeQueryKeys.bookmarkedTextbookBundle(
+  loadedEntries.map((lesson) => lesson.id),
+  edits,
+ );
  const setLessonsChecked = useCallback((lessonIds: readonly string[], checked: boolean) => {
   setCheckedLessonIds((current) =>
    checked
@@ -61,22 +72,30 @@ export function useVocabStudyHubAnyLesson({ enabled }: { enabled: boolean }) {
   );
  }, []);
 
- // Same key and data as the bookmarked lessons' deck; no placeholder data, so a new
- // pick never shows the previous deck while loading.
+ // Same key and data as the bookmarked lessons' deck. An edited word keeps the deck on show while
+ // it is built again; a new pick never shows the previous deck while loading.
  const {
-  data: staticBundle,
+  data: loadedBundle,
   isPending: isStaticBundlePending,
   isError: isStaticBundleError,
   refetch: refetchStaticBundle,
  } = useQuery({
-  queryKey: hanzihomeQueryKeys.bookmarkedTextbookBundle(loadedEntries.map((lesson) => lesson.id)),
-  queryFn: async () => ({
-   ...(await (await loadTextbookStudy()).buildStudyBundleFromBookmarkedLessons(loadedEntries)),
-   title: describeCheckedLessons(loadedEntries),
-  }),
+  queryKey: bundleKey,
+  queryFn: async () =>
+   (await loadTextbookStudy()).buildStudyBundleFromBookmarkedLessons(loadedEntries, edits),
   enabled: loadedEntries.length > 0,
   staleTime: Number.POSITIVE_INFINITY,
+  // The edits are the last part of the key.
+  placeholderData: (previous, previousQuery) =>
+   previousQuery && hashKey(previousQuery.queryKey.slice(0, -1)) === hashKey(bundleKey.slice(0, -1))
+    ? previous
+    : undefined,
  });
+ const title = describeCheckedLessons(loadedEntries);
+ const staticBundle = useMemo(
+  () => loadedBundle && { ...loadedBundle, title },
+  [loadedBundle, title],
+ );
 
  const emptyBundle = useMemo<StudyBundle>(
   () => ({

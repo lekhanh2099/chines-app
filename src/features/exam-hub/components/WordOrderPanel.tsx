@@ -10,6 +10,9 @@ import { Chip } from "@/components/ui/actions/chip";
 import { Typography } from "@/components/ui/display/typography";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
+import type { ExerciseAnswer } from "@/features/hanzihome/practice/saved-answers/useExerciseAnswers";
+import { useRoundState } from "@/features/hanzihome/practice/saved-answers/useRoundState";
+import { findTokenOrder } from "@/features/hanzihome/practice/token-order";
 import type { IOption } from "@/types/option";
 import { filterWordOrderItems, isWordOrderAnswerCorrect } from "../model/exam-hub-data";
 import {
@@ -19,8 +22,10 @@ import {
  type WordOrderItem,
 } from "../model/exam-hub.schema";
 import { SessionItemOutcomeSchema, useExamPracticeSession } from "../model/useExamPracticeSession";
+import { useExamResults } from "../model/useExamResults";
 import { ExamTermHighlightText } from "./ExamHighlightedText";
 import { ExamPracticeSessionShell } from "./ExamPracticeSessionShell";
+import { ExamPreviousResult, ExamSavedAnswersStrip } from "./ExamSavedAnswersStrip";
 import { ExamEmptyResult, ExamSourceLabel } from "./ExamSourceBadge";
 import { ExamStudyToolbar } from "./ExamStudyToolbar";
 
@@ -30,9 +35,30 @@ const ITEM_PAGE_STEP = 25;
 const WordOrderCheckStatusSchema = z.enum(["idle", "correct", "incorrect"]);
 type WordOrderCheckStatus = z.infer<typeof WordOrderCheckStatusSchema>;
 
+/** What the learner did with the sentences since the panel opened, by item id. */
+type WordOrderWork = {
+ selectedIndexMap: Readonly<Record<string, readonly number[]>>;
+ statusMap: Readonly<Record<string, WordOrderCheckStatus>>;
+ revealedIds: Readonly<Record<string, boolean>>;
+};
+const NO_WORK: WordOrderWork = { selectedIndexMap: {}, statusMap: {}, revealedIds: {} };
+
+/** A complete sentence is saved; one that is only begun would be lost. */
+function keepBegunSentences({ selectedIndexMap, statusMap }: WordOrderWork): WordOrderWork {
+ return {
+  ...NO_WORK,
+  selectedIndexMap: Object.fromEntries(
+   Object.entries(selectedIndexMap).filter(
+    ([id, indices]) => indices.length > 0 && statusMap[id] === WordOrderCheckStatusSchema.enum.idle,
+   ),
+  ),
+ };
+}
+
 function WordOrderCard({
  item,
  index,
+ previousAnswer,
  isQuickReview,
  showExplanations,
  selectedIndices,
@@ -46,6 +72,7 @@ function WordOrderCard({
 }: {
  item: WordOrderItem;
  index: number;
+ previousAnswer?: ExerciseAnswer;
  isQuickReview: boolean;
  showExplanations: boolean;
  selectedIndices: readonly number[];
@@ -53,7 +80,7 @@ function WordOrderCard({
  isRevealed: boolean;
  focusSession?: boolean;
  onSelectChunk: (item: WordOrderItem, chunkIndex: number) => void;
- onRemoveChunk: (itemId: string, chunkIndex: number) => void;
+ onRemoveChunk: (item: WordOrderItem, chunkIndex: number) => void;
  onResetItem: (itemId: string) => void;
  onToggleReveal: (itemId: string) => void;
 }) {
@@ -78,6 +105,7 @@ function WordOrderCard({
      >
       {item.tag}
      </span>
+     <ExamPreviousResult answer={previousAnswer} />
     </div>
 
     <div className="flex items-center gap-1">
@@ -123,7 +151,7 @@ function WordOrderCard({
            variant={placedVariant}
            size="lg"
            aria-label={t("wordOrder.removeChunkAria", { chunk })}
-           onClick={() => onRemoveChunk(item.id, chunkIdx)}
+           onClick={() => onRemoveChunk(item, chunkIdx)}
           >
            <span lang="zh-CN" className="font-hanzi text-lg font-normal">
             {chunk}
@@ -256,12 +284,11 @@ export function WordOrderPanel({
  const [source, setSource] = useState("all");
  const [query, setQuery] = useState("");
  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_ITEMS);
- const [selectedIndexMap, setSelectedIndexMap] = useState<Record<string, number[]>>({});
- const [statusMap, setStatusMap] = useState<Record<string, WordOrderCheckStatus>>({});
- const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
 
  const isQuickReview = mode === ExamStudyModeSchema.enum["quick-review"];
  const session = useExamPracticeSession(data.items);
+ const { shownAnswers, record, ...results } = useExamResults({ isSession: session.isActive });
+ const { state: work, update: updateWork } = useRoundState(NO_WORK, keepBegunSentences);
 
  const lessonOptions = useMemo<IOption[]>(() => {
   const seen = new Map<string, string>();
@@ -290,70 +317,80 @@ export function WordOrderPanel({
   [data.items, lessonKey, source, query],
  );
 
+ const selectedIndicesOf = (item: WordOrderItem) =>
+  work.selectedIndexMap[item.id] ??
+  findTokenOrder(item.scrambledChunks, shownAnswers.get(item.id)?.answer.text ?? "");
+ const statusOf = (itemId: string) =>
+  work.statusMap[itemId] ?? WordOrderCheckStatusSchema.enum.idle;
+ const isRevealedItem = (itemId: string) => work.revealedIds[itemId] === true;
+
+ const placeChunks = (itemId: string, indices: readonly number[], status: WordOrderCheckStatus) =>
+  updateWork((current) => ({
+   ...current,
+   selectedIndexMap: { ...current.selectedIndexMap, [itemId]: indices },
+   statusMap: { ...current.statusMap, [itemId]: status },
+  }));
+
  const handleSelectChunk = (item: WordOrderItem, chunkIndex: number) => {
-  const current = selectedIndexMap[item.id] ?? [];
-  if (current.includes(chunkIndex)) {
+  const selected = selectedIndicesOf(item);
+  if (selected.includes(chunkIndex)) {
    return;
   }
-  const nextIndices = [...current, chunkIndex];
-  setSelectedIndexMap((prev) => ({ ...prev, [item.id]: nextIndices }));
-
-  if (nextIndices.length === item.scrambledChunks.length) {
-   const assembled = nextIndices
-    .map((idx) => item.scrambledChunks[idx])
-    .filter((chunk): chunk is string => typeof chunk === "string");
-   const ok = isWordOrderAnswerCorrect(assembled, item);
-   setStatusMap((prev) => ({
-    ...prev,
-    [item.id]: ok
-     ? WordOrderCheckStatusSchema.enum.correct
-     : WordOrderCheckStatusSchema.enum.incorrect,
-   }));
-   session.markOutcome(
-    item.id,
-    ok ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
-   );
-  } else {
-   setStatusMap((prev) => ({ ...prev, [item.id]: WordOrderCheckStatusSchema.enum.idle }));
+  const nextIndices = [...selected, chunkIndex];
+  if (nextIndices.length < item.scrambledChunks.length) {
+   placeChunks(item.id, nextIndices, WordOrderCheckStatusSchema.enum.idle);
+   return;
   }
+
+  const assembled = nextIndices
+   .map((idx) => item.scrambledChunks[idx])
+   .filter((chunk): chunk is string => typeof chunk === "string");
+  const isCorrect = isWordOrderAnswerCorrect(assembled, item);
+  placeChunks(
+   item.id,
+   nextIndices,
+   isCorrect ? WordOrderCheckStatusSchema.enum.correct : WordOrderCheckStatusSchema.enum.incorrect,
+  );
+  session.markOutcome(
+   item.id,
+   isCorrect ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
+  );
+  const text = assembled.join("");
+  // The saved sentence put together again as it was is no new attempt.
+  if (text !== shownAnswers.get(item.id)?.answer.text) record(item.id, text, isCorrect);
  };
 
- const handleRemoveChunk = (itemId: string, chunkIndex: number) => {
-  setSelectedIndexMap((prev) => {
-   const current = prev[itemId] ?? [];
-   return { ...prev, [itemId]: current.filter((idx) => idx !== chunkIndex) };
-  });
-  setStatusMap((prev) => ({ ...prev, [itemId]: WordOrderCheckStatusSchema.enum.idle }));
- };
+ const handleRemoveChunk = (item: WordOrderItem, chunkIndex: number) =>
+  placeChunks(
+   item.id,
+   selectedIndicesOf(item).filter((idx) => idx !== chunkIndex),
+   WordOrderCheckStatusSchema.enum.idle,
+  );
 
- const handleResetItem = (itemId: string) => {
-  setSelectedIndexMap((prev) => ({ ...prev, [itemId]: [] }));
-  setStatusMap((prev) => ({ ...prev, [itemId]: WordOrderCheckStatusSchema.enum.idle }));
- };
+ const handleResetItem = (itemId: string) =>
+  placeChunks(itemId, [], WordOrderCheckStatusSchema.enum.idle);
 
  const handleToggleReveal = (itemId: string) => {
-  setRevealedIds((prev) => {
-   const nextVal = !prev[itemId];
-   if (nextVal && session.outcomes[itemId] === undefined) {
-    session.markOutcome(itemId, SessionItemOutcomeSchema.enum.reviewed);
-   }
-   return { ...prev, [itemId]: nextVal };
-  });
+  const willReveal = !isRevealedItem(itemId);
+  if (willReveal && session.outcomes[itemId] === undefined) {
+   session.markOutcome(itemId, SessionItemOutcomeSchema.enum.reviewed);
+  }
+  updateWork((current) => ({
+   ...current,
+   revealedIds: { ...current.revealedIds, [itemId]: willReveal },
+  }));
  };
 
- const resetSessionLocalState = () => {
-  setSelectedIndexMap({});
-  setStatusMap({});
-  setRevealedIds({});
+ const startSession = (items: readonly WordOrderItem[]) => {
+  updateWork(() => NO_WORK);
+  session.start(items);
  };
 
  if (session.isActive) {
   const current = session.currentItem;
   const status =
-   current !== undefined
-    ? (statusMap[current.id] ?? WordOrderCheckStatusSchema.enum.idle)
-    : WordOrderCheckStatusSchema.enum.idle;
-  const isRevealed = current !== undefined && revealedIds[current.id] === true;
+   current !== undefined ? statusOf(current.id) : WordOrderCheckStatusSchema.enum.idle;
+  const isRevealed = current !== undefined && isRevealedItem(current.id);
   const canAdvance = status === WordOrderCheckStatusSchema.enum.correct || isRevealed;
 
   return (
@@ -372,11 +409,11 @@ export function WordOrderPanel({
     onNext={session.next}
     onShuffle={session.shuffle}
     onRestart={() => {
-     resetSessionLocalState();
+     updateWork(() => NO_WORK);
      session.restart();
     }}
     onRetryNeedsReview={() => {
-     resetSessionLocalState();
+     updateWork(() => NO_WORK);
      session.retryNeedsReview();
     }}
     onExit={session.exit}
@@ -387,7 +424,7 @@ export function WordOrderPanel({
       index={session.currentIndex}
       isQuickReview={false}
       showExplanations={showExplanations}
-      selectedIndices={selectedIndexMap[current.id] ?? []}
+      selectedIndices={selectedIndicesOf(current)}
       checkStatus={status}
       isRevealed={isRevealed}
       focusSession
@@ -433,11 +470,17 @@ export function WordOrderPanel({
      setQuery("");
      setVisibleCount(INITIAL_VISIBLE_ITEMS);
     }}
-    onStartPractice={() => {
-     resetSessionLocalState();
-     session.start(filteredItems);
-    }}
+    onStartPractice={() => startSession(filteredItems)}
    />
+
+   {isQuickReview ? null : (
+    <ExamSavedAnswersStrip
+     results={results}
+     items={filteredItems}
+     onContinue={startSession}
+     onRedo={startSession}
+    />
+   )}
 
    {filteredItems.length === 0 ? (
     <ExamEmptyResult />
@@ -448,11 +491,16 @@ export function WordOrderPanel({
        key={item.id}
        item={item}
        index={idx}
+       previousAnswer={
+        isQuickReview || statusOf(item.id) !== WordOrderCheckStatusSchema.enum.idle
+         ? undefined
+         : shownAnswers.get(item.id)
+       }
        isQuickReview={isQuickReview}
        showExplanations={showExplanations}
-       selectedIndices={selectedIndexMap[item.id] ?? []}
-       checkStatus={statusMap[item.id] ?? WordOrderCheckStatusSchema.enum.idle}
-       isRevealed={isQuickReview || revealedIds[item.id] === true}
+       selectedIndices={selectedIndicesOf(item)}
+       checkStatus={statusOf(item.id)}
+       isRevealed={isQuickReview || isRevealedItem(item.id)}
        onSelectChunk={handleSelectChunk}
        onRemoveChunk={handleRemoveChunk}
        onResetItem={handleResetItem}

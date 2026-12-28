@@ -299,6 +299,7 @@ describe("pinyin-engine", () => {
    ["重重地撞", "zhòng zhòng de zhuàng"],
    ["撒上花椒粉", "sǎ shàng huā jiāo fěn"],
    ["潮水卷走", "cháo shuǐ juǎn zǒu"],
+   ["内卷", "nèi juǎn"],
    ["杂志夹在书里", "zá zhì jiā zài shū lǐ"],
    ["文件夹在桌上", "wén jiàn jiā zài zhuō shàng"],
    ["东栅和西栅", "dōng zhà hé xī zhà"],

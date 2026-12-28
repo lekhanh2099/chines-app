@@ -71,7 +71,7 @@ export function DeveloperApiFilters({
       id="api-endpoint-search"
       value={searchQuery}
       onChange={(event) => setSearchQuery(event.target.value)}
-      placeholder="Ví dụ: note, content:write, /tts…"
+      placeholder="Ví dụ: note, notes:write, /tts…"
       adornment="start"
       density="search"
       className="w-full"

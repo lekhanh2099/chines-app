@@ -75,6 +75,7 @@ function createItem(params: {
  targetId?: string;
  href?: string;
  pinyin?: string;
+ word?: HanziHomeSearchIndexItem["word"];
  metadata?: HanziHomeSearchIndexItem["metadata"];
 }) {
  const { lesson } = params;
@@ -85,6 +86,7 @@ function createItem(params: {
   subtitle: params.subtitle,
   searchText: compactSearchText(params.title, params.subtitle, params.body),
   pinyin: params.pinyin,
+  word: params.word,
   courseId: lesson?.courseId,
   courseTitle: lesson?.courseTitle,
   bookId: lesson?.bookId,
@@ -122,12 +124,23 @@ function buildVocabItems(lesson: HanziHomeLesson) {
    id: `vocab:${vocab.runtimeId}`,
    kind: "vocab",
    title: vocab.hanzi,
-   subtitle: lessonContext(lesson, `Từ vựng · ${vocab.pinyin}`),
+   subtitle: lessonContext(lesson, "Từ vựng"),
    body,
    lesson,
    module: "vocab",
    targetId: vocab.runtimeId,
    pinyin: vocab.pinyin,
+   word: vocab.wordId
+    ? {
+       id: vocab.placeId ?? vocab.id,
+       wordId: vocab.wordId,
+       hanzi: vocab.hanzi,
+       traditional: "",
+       pinyin: vocab.pinyin,
+       hanviet: vocab.meaning.hanviet ?? "",
+       meaning: vocab.meaning.meaning_vi,
+      }
+    : undefined,
   });
  });
 }

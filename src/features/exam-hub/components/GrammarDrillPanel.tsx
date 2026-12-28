@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react";
 import { MapPin, Tags } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
@@ -10,6 +10,8 @@ import { Typography } from "@/components/ui/display/typography";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
+import type { ExerciseAnswer } from "@/features/hanzihome/practice/saved-answers/useExerciseAnswers";
+import { useRoundState } from "@/features/hanzihome/practice/saved-answers/useRoundState";
 import type { IOption } from "@/types/option";
 import { filterPosChoiceItems, filterPositionChoiceItems } from "../model/exam-hub-data";
 import {
@@ -22,8 +24,10 @@ import {
  type PositionChoiceItem,
 } from "../model/exam-hub.schema";
 import { SessionItemOutcomeSchema, useExamPracticeSession } from "../model/useExamPracticeSession";
+import { useExamResults } from "../model/useExamResults";
 import { ExamPositionSentence, ExamTermHighlightText } from "./ExamHighlightedText";
 import { ExamPracticeSessionShell } from "./ExamPracticeSessionShell";
+import { ExamPreviousResult, ExamSavedAnswersStrip } from "./ExamSavedAnswersStrip";
 import { ExamEmptyResult, ExamSourceLabel } from "./ExamSourceBadge";
 import { ExamStudyToolbar } from "./ExamStudyToolbar";
 
@@ -36,6 +40,9 @@ const CHOICE_LETTERS: readonly ChoiceLetter[] = [
  ChoiceLetterSchema.enum.C,
  ChoiceLetterSchema.enum.D,
 ];
+
+/** The options that the learner chose since the panel opened, by item id. */
+const NO_CHOICES: Readonly<Record<string, ChoiceLetter>> = {};
 
 function keyToChoiceLetter(key: string): ChoiceLetter | undefined {
  const upper = key.toUpperCase();
@@ -76,10 +83,25 @@ function computeDrillScore(
  return { answered, correct };
 }
 
+/** An earlier choice shows whether it was right, but not which option was. */
+function choiceVariant({
+ isRight,
+ isPicked,
+ isRevealed,
+}: {
+ isRight: boolean;
+ isPicked: boolean;
+ isRevealed: boolean;
+}) {
+ if (isRight && (isRevealed || isPicked)) return "active";
+ return isPicked ? "destructive" : "outline";
+}
+
 function PositionChoiceCard({
  item,
  index,
  selected,
+ previousAnswer,
  isQuickReview,
  showExplanations,
  focusSession = false,
@@ -88,6 +110,7 @@ function PositionChoiceCard({
  item: PositionChoiceItem;
  index: number;
  selected?: ChoiceLetter;
+ previousAnswer?: ExerciseAnswer;
  isQuickReview: boolean;
  showExplanations: boolean;
  focusSession?: boolean;
@@ -114,6 +137,7 @@ function PositionChoiceCard({
        {item.word}
       </span>
      </span>
+     <ExamPreviousResult answer={selected ? undefined : previousAnswer} />
     </div>
 
     <div className="flex items-center gap-1.5">
@@ -150,14 +174,12 @@ function PositionChoiceCard({
    {!isQuickReview ? (
     <div className="flex flex-wrap items-center gap-2">
      {CHOICE_LETTERS.map((letter) => {
-      const isPicked = selected === letter;
-      const isRightOption = isRevealed && letter === item.answer;
-      const variant = isRightOption ? "active" : isPicked ? "destructive" : "outline";
+      const isPicked = (selected ?? previousAnswer?.answer.text) === letter;
       return (
        <Button
         key={`${item.id}-${letter}`}
         type="button"
-        variant={variant}
+        variant={choiceVariant({ isRight: letter === item.answer, isPicked, isRevealed })}
         size="compact"
         aria-label={t("grammarDrills.chooseOptionAria", { letter })}
         aria-pressed={isPicked}
@@ -209,6 +231,7 @@ function PosChoiceCard({
  item,
  index,
  selected,
+ previousAnswer,
  isQuickReview,
  showExplanations,
  focusSession = false,
@@ -217,6 +240,7 @@ function PosChoiceCard({
  item: PosChoiceItem;
  index: number;
  selected?: ChoiceLetter;
+ previousAnswer?: ExerciseAnswer;
  isQuickReview: boolean;
  showExplanations: boolean;
  focusSession?: boolean;
@@ -239,6 +263,7 @@ function PosChoiceCard({
        {item.targetWord}
       </span>
      </span>
+     <ExamPreviousResult answer={selected ? undefined : previousAnswer} />
     </div>
 
     <div className="flex items-center gap-1.5">
@@ -275,15 +300,12 @@ function PosChoiceCard({
 
    <div className="grid min-w-0 gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
     {item.options.map((opt) => {
-     const isPicked = selected === opt.letter;
-     const isRightOption = isRevealed && opt.letter === item.answer;
-     const variant = isRightOption ? "active" : isPicked ? "destructive" : "outline";
-
+     const isPicked = (selected ?? previousAnswer?.answer.text) === opt.letter;
      return (
       <Button
        key={`${item.id}-${opt.letter}`}
        type="button"
-       variant={variant}
+       variant={choiceVariant({ isRight: opt.letter === item.answer, isPicked, isRevealed })}
        size="compact"
        disabled={isQuickReview}
        aria-label={t("grammarDrills.chooseOptionAria", { letter: opt.letter })}
@@ -321,6 +343,53 @@ function PosChoiceCard({
  );
 }
 
+function GrammarDrillSession<T extends { id: string }>({
+ session,
+ isAnswered,
+ showExplanations,
+ onShowExplanationsChange,
+ onStartAgain,
+ children,
+}: {
+ session: ReturnType<typeof useExamPracticeSession<T>>;
+ /** Whether the current question has a choice. */
+ isAnswered: boolean;
+ showExplanations: boolean;
+ onShowExplanationsChange: (checked: boolean) => void;
+ onStartAgain: () => void;
+ children: ReactNode;
+}) {
+ const t = useTranslations("ExamHub");
+ return (
+  <ExamPracticeSessionShell
+   currentIndex={session.currentIndex}
+   total={session.stats.total}
+   answeredCount={session.stats.answeredCount}
+   correctCount={session.stats.correctCount}
+   retryCount={session.stats.retryIds.length}
+   isCompleted={session.isCompleted}
+   canAdvance={isAnswered}
+   smartHint={isAnswered ? t("session.hintPressNext") : t("session.hintGrammarKeys")}
+   showExplanations={showExplanations}
+   onShowExplanationsChange={onShowExplanationsChange}
+   onPrev={session.prev}
+   onNext={session.next}
+   onShuffle={session.shuffle}
+   onRestart={() => {
+    onStartAgain();
+    session.restart();
+   }}
+   onRetryNeedsReview={() => {
+    onStartAgain();
+    session.retryNeedsReview();
+   }}
+   onExit={session.exit}
+  >
+   {children}
+  </ExamPracticeSessionShell>
+ );
+}
+
 export function GrammarDrillPanel({
  data,
  mode,
@@ -339,13 +408,19 @@ export function GrammarDrillPanel({
  const [lessonKey, setLessonKey] = useState("all");
  const [source, setSource] = useState("all");
  const [query, setQuery] = useState("");
- const [selectedAnswers, setSelectedAnswers] = useState<Record<string, ChoiceLetter>>({});
+ // A choice is checked at once, so nothing of it is left to keep when the switch moves.
+ const { state: selectedAnswers, update: updateSelectedAnswers } = useRoundState(
+  NO_CHOICES,
+  () => NO_CHOICES,
+ );
 
  const isQuickReview = mode === ExamStudyModeSchema.enum["quick-review"];
  const isPositionTab = subTab === GrammarDrillSubTabSchema.enum.position;
 
  const positionSession = useExamPracticeSession(data.positionChoices);
  const posSession = useExamPracticeSession(data.posChoices);
+ const { isActive, isCompleted } = isPositionTab ? positionSession : posSession;
+ const { shownAnswers, record, ...results } = useExamResults({ isSession: isActive });
 
  const lessonOptions = useMemo(
   () => buildPositionLessonOptions(data.positionChoices, t("filters.lessonAll")),
@@ -376,97 +451,71 @@ export function GrammarDrillPanel({
   [data.posChoices, data.positionChoices, isPositionTab, selectedAnswers],
  );
 
- const handleSelectPosition = useCallback(
-  (item: PositionChoiceItem, letter: ChoiceLetter) => {
-   setSelectedAnswers((prev) => ({ ...prev, [item.id]: letter }));
-   positionSession.markOutcome(
-    item.id,
-    letter === item.answer
-     ? SessionItemOutcomeSchema.enum.correct
-     : SessionItemOutcomeSchema.enum.reviewed,
-   );
-  },
-  [positionSession],
- );
+ const choose = (
+  { id, answer }: Pick<PositionChoiceItem, "id" | "answer">,
+  letter: ChoiceLetter,
+  markOutcome: typeof positionSession.markOutcome,
+ ) => {
+  const isCorrect = letter === answer;
+  updateSelectedAnswers((current) => ({ ...current, [id]: letter }));
+  markOutcome(
+   id,
+   isCorrect ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
+  );
+  // Choosing the same option again, or the restored one, is no new attempt.
+  if (letter !== (selectedAnswers[id] ?? shownAnswers.get(id)?.answer.text)) {
+   record(id, letter, isCorrect);
+  }
+ };
+ const handleSelectPosition = (item: PositionChoiceItem, letter: ChoiceLetter) =>
+  choose(item, letter, positionSession.markOutcome);
+ const handleSelectPos = (item: PosChoiceItem, letter: ChoiceLetter) =>
+  choose(item, letter, posSession.markOutcome);
 
- const handleSelectPos = useCallback(
-  (item: PosChoiceItem, letter: ChoiceLetter) => {
-   setSelectedAnswers((prev) => ({ ...prev, [item.id]: letter }));
-   posSession.markOutcome(
-    item.id,
-    letter === item.answer
-     ? SessionItemOutcomeSchema.enum.correct
-     : SessionItemOutcomeSchema.enum.reviewed,
-   );
-  },
-  [posSession],
- );
-
- useEffect(() => {
-  const activePosition = isPositionTab && positionSession.isActive && !positionSession.isCompleted;
-  const activePos = !isPositionTab && posSession.isActive && !posSession.isCompleted;
-  if (!activePosition && !activePos) {
+ const answerWithKey = useEffectEvent((event: KeyboardEvent) => {
+  const letter = keyToChoiceLetter(event.key);
+  if (letter === undefined || event.metaKey || event.ctrlKey || event.altKey) {
    return;
   }
-
-  const onKeyDown = (event: KeyboardEvent) => {
-   const letter = keyToChoiceLetter(event.key);
-   if (letter === undefined || event.metaKey || event.ctrlKey || event.altKey) {
-    return;
-   }
-   if (activePosition && positionSession.currentItem !== undefined) {
-    event.preventDefault();
-    handleSelectPosition(positionSession.currentItem, letter);
-   } else if (activePos && posSession.currentItem !== undefined) {
-    event.preventDefault();
-    handleSelectPos(posSession.currentItem, letter);
-   }
-  };
-
+  if (isPositionTab && positionSession.currentItem !== undefined) {
+   event.preventDefault();
+   handleSelectPosition(positionSession.currentItem, letter);
+  } else if (!isPositionTab && posSession.currentItem !== undefined) {
+   event.preventDefault();
+   handleSelectPos(posSession.currentItem, letter);
+  }
+ });
+ const isAnswering = isActive && !isCompleted;
+ useEffect(() => {
+  if (!isAnswering) {
+   return;
+  }
+  const onKeyDown = (event: KeyboardEvent) => answerWithKey(event);
   window.addEventListener("keydown", onKeyDown);
   return () => window.removeEventListener("keydown", onKeyDown);
- }, [
-  handleSelectPos,
-  handleSelectPosition,
-  isPositionTab,
-  posSession.currentItem,
-  posSession.isActive,
-  posSession.isCompleted,
-  positionSession.currentItem,
-  positionSession.isActive,
-  positionSession.isCompleted,
- ]);
+ }, [isAnswering]);
+
+ const startPositionSession = (items: readonly PositionChoiceItem[]) => {
+  updateSelectedAnswers(() => NO_CHOICES);
+  positionSession.start(items);
+ };
+ const startPosSession = (items: readonly PosChoiceItem[]) => {
+  updateSelectedAnswers(() => NO_CHOICES);
+  posSession.start(items);
+ };
+
+ const sessionProps = {
+  showExplanations,
+  onShowExplanationsChange,
+  onStartAgain: () => updateSelectedAnswers(() => NO_CHOICES),
+ };
 
  if (isPositionTab && positionSession.isActive) {
   const current = positionSession.currentItem;
-  const selected = current !== undefined ? selectedAnswers[current.id] : undefined;
-  const isAnswered = selected !== undefined;
+  const selected = current && selectedAnswers[current.id];
 
   return (
-   <ExamPracticeSessionShell
-    currentIndex={positionSession.currentIndex}
-    total={positionSession.stats.total}
-    answeredCount={positionSession.stats.answeredCount}
-    correctCount={positionSession.stats.correctCount}
-    retryCount={positionSession.stats.retryIds.length}
-    isCompleted={positionSession.isCompleted}
-    canAdvance={isAnswered}
-    smartHint={isAnswered ? t("session.hintPressNext") : t("session.hintGrammarKeys")}
-    showExplanations={showExplanations}
-    onShowExplanationsChange={onShowExplanationsChange}
-    onPrev={positionSession.prev}
-    onNext={positionSession.next}
-    onShuffle={positionSession.shuffle}
-    onRestart={() => {
-     setSelectedAnswers({});
-     positionSession.restart();
-    }}
-    onRetryNeedsReview={() => {
-     setSelectedAnswers({});
-     positionSession.retryNeedsReview();
-    }}
-    onExit={positionSession.exit}
-   >
+   <GrammarDrillSession {...sessionProps} session={positionSession} isAnswered={Boolean(selected)}>
     {current ? (
      <PositionChoiceCard
       item={current}
@@ -478,40 +527,16 @@ export function GrammarDrillPanel({
       onSelect={handleSelectPosition}
      />
     ) : null}
-   </ExamPracticeSessionShell>
+   </GrammarDrillSession>
   );
  }
 
  if (!isPositionTab && posSession.isActive) {
   const current = posSession.currentItem;
-  const selected = current !== undefined ? selectedAnswers[current.id] : undefined;
-  const isAnswered = selected !== undefined;
+  const selected = current && selectedAnswers[current.id];
 
   return (
-   <ExamPracticeSessionShell
-    currentIndex={posSession.currentIndex}
-    total={posSession.stats.total}
-    answeredCount={posSession.stats.answeredCount}
-    correctCount={posSession.stats.correctCount}
-    retryCount={posSession.stats.retryIds.length}
-    isCompleted={posSession.isCompleted}
-    canAdvance={isAnswered}
-    smartHint={isAnswered ? t("session.hintPressNext") : t("session.hintGrammarKeys")}
-    showExplanations={showExplanations}
-    onShowExplanationsChange={onShowExplanationsChange}
-    onPrev={posSession.prev}
-    onNext={posSession.next}
-    onShuffle={posSession.shuffle}
-    onRestart={() => {
-     setSelectedAnswers({});
-     posSession.restart();
-    }}
-    onRetryNeedsReview={() => {
-     setSelectedAnswers({});
-     posSession.retryNeedsReview();
-    }}
-    onExit={posSession.exit}
-   >
+   <GrammarDrillSession {...sessionProps} session={posSession} isAnswered={Boolean(selected)}>
     {current ? (
      <PosChoiceCard
       item={current}
@@ -523,7 +548,7 @@ export function GrammarDrillPanel({
       onSelect={handleSelectPos}
      />
     ) : null}
-   </ExamPracticeSessionShell>
+   </GrammarDrillSession>
   );
  }
 
@@ -554,7 +579,8 @@ export function GrammarDrillPanel({
      />
     </div>
 
-    {!isQuickReview && scoreStats.answered > 0 ? (
+    {/* The strip below counts for a learner whose answers are saved. */}
+    {!isQuickReview && results.status === "hidden" && scoreStats.answered > 0 ? (
      <Typography as="span" variant="caption" tone="success" weight="semibold">
       {t("grammarDrills.scoreSummary", {
        correct: scoreStats.correct,
@@ -585,14 +611,26 @@ export function GrammarDrillPanel({
      setQuery("");
     }}
     onStartPractice={() => {
-     setSelectedAnswers({});
-     if (isPositionTab) {
-      positionSession.start(filteredPosition);
-     } else {
-      posSession.start(filteredPos);
-     }
+     if (isPositionTab) startPositionSession(filteredPosition);
+     else startPosSession(filteredPos);
     }}
    />
+
+   {isQuickReview ? null : isPositionTab ? (
+    <ExamSavedAnswersStrip
+     results={results}
+     items={filteredPosition}
+     onContinue={startPositionSession}
+     onRedo={startPositionSession}
+    />
+   ) : (
+    <ExamSavedAnswersStrip
+     results={results}
+     items={filteredPos}
+     onContinue={startPosSession}
+     onRedo={startPosSession}
+    />
+   )}
 
    {isPositionTab ? (
     filteredPosition.length === 0 ? (
@@ -605,6 +643,7 @@ export function GrammarDrillPanel({
         item={item}
         index={idx}
         selected={selectedAnswers[item.id]}
+        previousAnswer={isQuickReview ? undefined : shownAnswers.get(item.id)}
         isQuickReview={isQuickReview}
         showExplanations={showExplanations}
         onSelect={handleSelectPosition}
@@ -622,6 +661,7 @@ export function GrammarDrillPanel({
        item={item}
        index={idx}
        selected={selectedAnswers[item.id]}
+       previousAnswer={isQuickReview ? undefined : shownAnswers.get(item.id)}
        isQuickReview={isQuickReview}
        showExplanations={showExplanations}
        onSelect={handleSelectPos}

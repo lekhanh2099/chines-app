@@ -17,18 +17,18 @@ import { BusinessChineseContextualDrills } from "./BusinessChineseContextualDril
 import type { ContextualVocabDrillItem } from "./business-chinese-study-utils";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
 
-const LessonDictationWorkspace = dynamic(
+const SavedLessonDictationWorkspace = dynamic(
  () =>
   import("@/features/hanzihome/practice/LessonDictationWorkspace").then(
-   (module) => module.LessonDictationWorkspace,
+   (module) => module.SavedLessonDictationWorkspace,
   ),
  { loading: () => <AppLoading variant="section" /> },
 );
 
-const LessonTranslationWorkspace = dynamic(
+const SavedLessonTranslationWorkspace = dynamic(
  () =>
   import("@/features/hanzihome/practice/LessonTranslationWorkspace").then(
-   (module) => module.LessonTranslationWorkspace,
+   (module) => module.SavedLessonTranslationWorkspace,
   ),
  { loading: () => <AppLoading variant="section" /> },
 );
@@ -94,12 +94,13 @@ export function BusinessChineseReviewView({
    }
    translationContent={
     translationSegments.length > 0 ? (
-     <LessonTranslationWorkspace segments={translationSegments} displayMode={displayMode} />
+     <SavedLessonTranslationWorkspace segments={translationSegments} displayMode={displayMode} />
     ) : undefined
    }
    dictationContent={
     dictationSources.length > 0 ? (
-     <LessonDictationWorkspace
+     <SavedLessonDictationWorkspace
+      lessonId={lesson.id}
       sources={dictationSources}
       titleVi={lesson.title}
       titleZh={lesson.bookLabel}

@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { z } from "zod";
 
 import { normalizeMandarinAnswer, stripInlineExamTags } from "./exam-hub-data";
-import { type TranslationSentence } from "./exam-hub.schema";
+import type { TranslationParagraph, TranslationSentence } from "./exam-hub.schema";
 
 export const SessionItemOutcomeSchema = z.enum(["correct", "reviewed"]);
 export type SessionItemOutcome = z.infer<typeof SessionItemOutcomeSchema>;
@@ -80,6 +80,23 @@ export function evaluateRequiredVocabDraft(
   }
  }
  return { matched, missing };
+}
+
+/** A sentence is right when it matches an answer or has every keyword of it. */
+export function isTranslationSentenceCorrect(draft: string, item: TranslationSentence): boolean {
+ const { isExactMatch, matchedKeywords, missingKeywords } = evaluateTranslationSentenceDraft(
+  draft,
+  item,
+ );
+ return isExactMatch || (matchedKeywords.length > 0 && missingKeywords.length === 0);
+}
+
+/** A paragraph is right when it uses every required word. */
+export function isTranslationParagraphCorrect(draft: string, para: TranslationParagraph): boolean {
+ return (
+  para.vocabList.length > 0 &&
+  evaluateRequiredVocabDraft(draft, para.vocabList).missing.length === 0
+ );
 }
 
 function shuffleArray(ids: readonly string[]): string[] {

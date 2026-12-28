@@ -23,7 +23,9 @@ import type {
 } from "@/features/hanzihome/types";
 import { JsonObjectSchema } from "@/types/json";
 
+import { placeWords } from "./lesson-words";
 import studioSeed from "./studio-seed.json";
+import { getStoreWords } from "./words-static-content";
 import {
  listeningAnswerSchema,
  listeningExerciseTypeSchema,
@@ -99,9 +101,7 @@ const staticVocabSchema = z.object({
  course_id: z.string().min(1),
  book_id: z.string().min(1),
  item_order: z.number().int().positive(),
- word: z.string().min(1),
- pinyin: z.string(),
- han_viet: z.string(),
+ word_id: z.string().min(1),
  meaning: z.string().min(1),
  category: z.string().min(1),
  level: z.string().nullable(),
@@ -197,7 +197,7 @@ const staticCountRefSchema = z.object({
 type StaticCourseRow = z.infer<typeof staticCourseSchema>;
 type StaticBookRow = z.infer<typeof staticBookSchema>;
 type StaticLessonRow = z.infer<typeof staticLessonSchema>;
-type StaticVocabRow = z.infer<typeof staticVocabSchema>;
+type StaticVocabRow = z.infer<typeof staticVocabSchema> & ReturnType<typeof placeWords>;
 type StaticVocabDetailRow = z.infer<typeof staticVocabDetailSchema>;
 type StaticGrammarRow = z.infer<typeof staticGrammarSchema>;
 type StaticGrammarExampleRow = z.infer<typeof staticGrammarExampleSchema>;
@@ -313,7 +313,11 @@ function getGrammarCounts(): CountIndex {
 
 function getVocabItems(): readonly StaticVocabRow[] {
  if (!_vocabItems) {
-  _vocabItems = z.array(staticVocabSchema).parse(studioSeed.canonical.vocabItems);
+  const store = getStoreWords();
+  _vocabItems = z
+   .array(staticVocabSchema)
+   .parse(studioSeed.canonical.vocabItems)
+   .map((row) => ({ ...row, ...placeWords({ word: row.word_id }, store) }));
  }
  return _vocabItems;
 }
@@ -434,7 +438,7 @@ function staticVocabItemToViewModel(row: StaticVocabRow, lessonId: string): Hanz
  const parsed = runtimeDeepVocabularyItemSchema.parse({
   id: row.id,
   order: row.item_order,
-  hanzi: row.word,
+  hanzi: row.hanzi,
   pinyin: row.pinyin,
   pos: {
    raw_vi: row.pos_vi ?? "",
@@ -445,7 +449,7 @@ function staticVocabItemToViewModel(row: StaticVocabRow, lessonId: string): Hanz
   level_tag: staticLevel(row.level),
   tags: row.tags,
   meaning: {
-   hanviet: row.han_viet,
+   hanviet: row.hanviet,
    meaning_vi: row.meaning,
    meaning_en: "",
    natural_translations_vi: [row.meaning],
@@ -483,6 +487,8 @@ function staticVocabItemToViewModel(row: StaticVocabRow, lessonId: string): Hanz
   examples: [],
   runtimeId: `${lessonId}__${row.id}`,
   lessonId,
+  wordId: row.wordId,
+  placeId: row.id,
   category: row.category,
   tone: row.tone ?? "",
   detailSections: details.map((detail) => ({
@@ -634,7 +640,8 @@ export function getStaticStudioLessonDetail(lessonId: string): HanziHomeLesson |
  };
 }
 
-function matchesStaticQuery(values: string[], query: string) {
+/** Whether one of `values` contains `query`, ignoring case; an empty query matches everything. */
+export function matchesStaticQuery(values: string[], query: string) {
  const normalized = query.trim().toLocaleLowerCase("vi-VN");
  return (
   !normalized || values.some((value) => value.toLocaleLowerCase("vi-VN").includes(normalized))
@@ -661,16 +668,16 @@ export function getStaticStudioAggregateItems({
     const lesson = lessonsById.get(item.lesson_id);
     return {
      id: `${item.lesson_id}__${item.id}`,
-     wordId: null,
+     wordId: item.wordId,
      courseId: item.course_id,
      bookId: item.book_id,
      lessonId: item.lesson_id,
      lessonNumber: lesson?.lesson_number ?? 1,
      lessonOrder: lesson?.lesson_order ?? item.item_order,
      lessonTitle: lesson?.title_zh ?? item.lesson_id,
-     word: item.word,
+     word: item.hanzi,
      pinyin: item.pinyin,
-     hanViet: item.han_viet,
+     hanViet: item.hanviet,
      meaning: item.meaning,
      category: item.category,
      level: item.level,

@@ -1,11 +1,14 @@
 "use client";
 
+import { useMemo } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
+import { useLearnerStoreWords } from "@/features/hanzihome/vocabulary-index/useLearnerWords";
 import { useDebounce } from "@/hooks/useDebounce";
 
+import { addLearnerWords } from "./learner-search-results";
 import {
  HanziHomeSearchResponseSchema,
  type HanziHomeSearchCategory,
@@ -42,18 +45,25 @@ export function useHanziHomeSearch({
  const { userId } = useClientSession();
  const debouncedQuery = useDebounce(query.trim(), SEARCH_INPUT_DEBOUNCE_MS);
  const params: SearchParams = { q: debouncedQuery, category, courseId, lessonId };
+ const isWanted = enabled && Boolean(userId) && debouncedQuery.length > 0;
+ const { learner } = useLearnerStoreWords(isWanted);
  const search = useQuery({
   queryKey: hanzihomeQueryKeys.search(userId, params),
   queryFn: ({ signal }) => fetchHanziHomeSearch(params, signal),
-  enabled: enabled && Boolean(userId) && debouncedQuery.length > 0,
+  enabled: isWanted,
   placeholderData: keepPreviousData,
   staleTime: SEARCH_RESULTS_STALE_TIME,
   refetchOnWindowFocus: false,
  });
 
+ const data = useMemo(
+  () => search.data && addLearnerWords(search.data, learner),
+  [learner, search.data],
+ );
+
  const isSettled = query.trim() === debouncedQuery;
  return {
-  data: search.data,
+  data,
   isError: search.isError,
   refetch: search.refetch,
   /** Typing has not settled yet or the settled query is still being fetched. */

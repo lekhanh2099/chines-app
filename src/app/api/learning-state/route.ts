@@ -6,9 +6,11 @@ import { userLearningStateSchema } from "@/features/hanzihome/schemas/learning-s
 import type { UserLearningState } from "@/features/hanzihome/types";
 import {
  emptyLearningState,
+ keepUnsentWordSettings,
  normalizeLearningState,
 } from "@/features/hanzihome/utils/learning-state";
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -84,9 +86,7 @@ function invalidStoredLearningStateResponse() {
 
 export async function GET(request: Request) {
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return jsonError("Unauthorized", 401);
@@ -126,9 +126,7 @@ export async function GET(request: Request) {
 
 export async function PUT(request: Request) {
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return jsonError("Unauthorized", 401);
@@ -150,7 +148,6 @@ export async function PUT(request: Request) {
   );
  }
 
- const state = normalizeLearningState(parsed.data.state);
  const { data: current, error: currentError } = await supabase
   .from("user_learning_state")
   .select("settings, bookmarks, updated_at")
@@ -164,8 +161,9 @@ export async function PUT(request: Request) {
   return jsonError("Could not inspect learning state", 500, currentError.code);
  }
 
+ let stored: UserLearningState;
  try {
-  rowToLearningState(current);
+  stored = rowToLearningState(current);
  } catch (error) {
   if (error instanceof InvalidStoredLearningStateError) {
    return invalidStoredLearningStateResponse();
@@ -184,6 +182,7 @@ export async function PUT(request: Request) {
   );
  }
 
+ const state = keepUnsentWordSettings(normalizeLearningState(parsed.data.state), stored);
  const updatedAt = new Date().toISOString();
  const write = {
   user_id: user.id,

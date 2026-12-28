@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { getItWebVocabCorpus } from "@/features/hanzihome/static-json/it-web-vocab-static-content";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
+import { getItWebVocabCorpus } from "@/features/hanzihome/static-json/it-web-vocab.server";
 import type { BookmarkedTextbookGroup } from "./vocab-hub-adapter";
 import {
  buildCustomVaultBundle,
@@ -59,10 +62,10 @@ describe("buildItQuickBundle", () => {
  const corpus = getItWebVocabCorpus();
 
  it("labels preset decks and falls back to core20 for an unknown preset", () => {
-  expect(buildItQuickBundle("preset:core20", corpus).title).toBe(
+  expect(buildItQuickBundle("preset:core20", corpus, {}).title).toBe(
    "IT / Làm Web · 20 từ cốt lõi ngày đầu",
   );
-  expect(buildItQuickBundle("preset:bogus", corpus).title).toBe(
+  expect(buildItQuickBundle("preset:bogus", corpus, {}).title).toBe(
    "IT / Làm Web · 20 từ cốt lõi ngày đầu",
   );
  });
@@ -70,7 +73,7 @@ describe("buildItQuickBundle", () => {
  it("builds a single-group deck labelled by the group", () => {
   const group = corpus.groups[0];
   if (!group) throw new Error("IT corpus has no groups");
-  const bundle = buildItQuickBundle(`group:${group.id}`, corpus);
+  const bundle = buildItQuickBundle(`group:${group.id}`, corpus, {});
   expect(bundle.title).toBe(`IT / Làm Web · ${group.label}`);
   expect(bundle.vocabItems).toHaveLength(group.items.length);
   expect(bundle.grammarItems).toEqual([]);
@@ -80,7 +83,7 @@ describe("buildItQuickBundle", () => {
 describe("buildCustomVaultBundle", () => {
  it("returns an empty private-vault deck for no custom words", () => {
   expect(buildCustomVaultBundle([])).toEqual({
-   title: "Kho từ vựng riêng",
+   title: "Từ của bạn",
    vocabItems: [],
    sentenceDictationItems: [],
    grammarItems: [],

@@ -1,8 +1,8 @@
 "use client";
 
 import { useSelector } from "@tanstack/react-store";
-import { useEffect, useMemo, useSyncExternalStore } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo } from "react";
+import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
 import type { CustomVocabItem, UserLearningState } from "@/features/hanzihome/types";
@@ -12,6 +12,8 @@ import {
  normalizeLearningState,
 } from "@/features/hanzihome/utils/learning-state";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
+import type { WordEdits } from "@/features/hanzihome/vocabulary-index/learner-words";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
 import {
  defaultSyncUiState,
@@ -23,43 +25,23 @@ import {
  applyBookmarkToggle,
  applyCustomVocabAdd,
  applyCustomVocabRemove,
- applyCustomVocabToggleByHanzi,
+ applyCustomVocabRestore,
+ applyCustomVocabToggle,
  applyCustomVocabUpdate,
  applySettingsUpdate,
+ applyWordEdit,
+ type NewCustomVocabItem,
+ type WordDraft,
 } from "./learning-state-update-model";
 import { useLearningStateWrites } from "./useLearningStateWrites";
 
 export { getLearningStateSyncState, type DurabilityStatus } from "./learning-state-sync-store";
 
-function getBrowserOnlineState() {
- return typeof window === "undefined" ? true : navigator.onLine;
-}
-
-function getServerOnlineState() {
- return true;
-}
-
-function subscribeToBrowserOnlineState(onStoreChange: () => void) {
- if (typeof window === "undefined") return () => undefined;
-
- window.addEventListener("online", onStoreChange);
- window.addEventListener("offline", onStoreChange);
-
- return () => {
-  window.removeEventListener("online", onStoreChange);
-  window.removeEventListener("offline", onStoreChange);
- };
-}
-
-export function LearningStateSyncAgent() {
- const { userId, isResolved } = useClientSession();
- const queryClient = useQueryClient();
- const isOnline = useSyncExternalStore(
-  subscribeToBrowserOnlineState,
-  getBrowserOnlineState,
-  getServerOnlineState,
- );
- const query = useQuery({
+function learningStateQueryOptions({
+ userId,
+ isResolved,
+}: Pick<ReturnType<typeof useClientSession>, "userId" | "isResolved">) {
+ return queryOptions({
   queryKey: hanzihomeQueryKeys.learningState(userId),
   enabled: isResolved,
   networkMode: "always",
@@ -68,6 +50,14 @@ export function LearningStateSyncAgent() {
     ? loadLearningStateLocalFirst(userId)
     : Promise.resolve(normalizeLearningState(emptyLearningState)),
  });
+}
+
+export function LearningStateSyncAgent() {
+ const session = useClientSession();
+ const { userId } = session;
+ const queryClient = useQueryClient();
+ const isOnline = useOnlineStatus();
+ const query = useQuery(learningStateQueryOptions(session));
 
  useEffect(() => {
   if (!userId) return;
@@ -92,37 +82,40 @@ export function LearningStateSyncAgent() {
 }
 
 export function useLearningSettings(): UserLearningState["settings"] {
- const { userId, isResolved } = useClientSession();
  const query = useQuery({
-  queryKey: hanzihomeQueryKeys.learningState(userId),
-  enabled: isResolved,
-  networkMode: "always",
-  queryFn: () =>
-   userId
-    ? loadLearningStateLocalFirst(userId)
-    : Promise.resolve(normalizeLearningState(emptyLearningState)),
+  ...learningStateQueryOptions(useClientSession()),
   select: (state) => state.settings,
  });
  return query.data ?? emptyLearningState.settings;
 }
 
+const selectWordEdits = ({
+ settings: { wordEdits, meaningEdits },
+}: UserLearningState): WordEdits => ({
+ wordEdits,
+ meaningEdits,
+});
+const noWordEdits: WordEdits = {};
+
+/** What the learner changed of the store words. The object stays the same until an edit does. */
+export function useWordEdits(): WordEdits {
+ const query = useQuery({
+  ...learningStateQueryOptions(useClientSession()),
+  select: selectWordEdits,
+ });
+ return query.data ?? noWordEdits;
+}
+
 export function useLearningState() {
- const { userId, isResolved } = useClientSession();
+ const session = useClientSession();
+ const { userId, isResolved } = session;
  const queryClient = useQueryClient();
  const syncUiState = useSelector(
   learningStateSyncStore,
   (value) => (userId ? value.byOwner.get(userId) : undefined) ?? defaultSyncUiState,
  );
  const queryKey = hanzihomeQueryKeys.learningState(userId);
- const query = useQuery({
-  queryKey,
-  enabled: isResolved,
-  networkMode: "always",
-  queryFn: () =>
-   userId
-    ? loadLearningStateLocalFirst(userId)
-    : Promise.resolve(normalizeLearningState(emptyLearningState)),
- });
+ const query = useQuery(learningStateQueryOptions(session));
  const state = useMemo(
   () => normalizeLearningState(query.data ?? emptyLearningState),
   [query.data],
@@ -153,16 +146,22 @@ export function useLearningState() {
    toggleBookmark: (scope: keyof UserLearningState["bookmarks"], id: string) =>
     updateState((current) => applyBookmarkToggle(current, scope, id)),
 
-   addCustomVocab: (items: readonly Omit<CustomVocabItem, "id" | "createdAt">[]) =>
+   addCustomVocab: (items: readonly NewCustomVocabItem[]) =>
     updateState((current) => applyCustomVocabAdd(current, items)),
 
-   updateCustomVocab: (id: string, patch: Partial<Omit<CustomVocabItem, "id" | "createdAt">>) =>
+   updateCustomVocab: (id: string, patch: Partial<NewCustomVocabItem>) =>
     updateState((current) => applyCustomVocabUpdate(current, id, patch)),
 
    removeCustomVocab: (id: string) => updateState((current) => applyCustomVocabRemove(current, id)),
 
-   toggleCustomVocabByHanzi: (item: Omit<CustomVocabItem, "id" | "createdAt">) =>
-    updateState((current) => applyCustomVocabToggleByHanzi(current, item)),
+   restoreCustomVocab: (item: CustomVocabItem) =>
+    updateState((current) => applyCustomVocabRestore(current, item)),
+
+   toggleCustomVocab: (item: NewCustomVocabItem) =>
+    updateState((current) => applyCustomVocabToggle(current, item)),
+
+   editWord: (entry: Parameters<typeof applyWordEdit>[1], draft: WordDraft) =>
+    updateState((current) => applyWordEdit(current, entry, draft)),
   }),
   [isResolved, query.isError, query.isLoading, retrySync, state, syncUiState, updateState],
  );

@@ -21,12 +21,16 @@ The repository root `AGENTS.md` remains authoritative.
   database checks; static checks alone do not prove a live environment.
 - Report the environment actually touched. Production application, schema, auth, RLS, or data
   mutation requires explicit confirmation.
-- Lesson content is static JSON in the app; the database keeps radicals and the
-  vocabulary store rows. Preserve `hanzihome_vocab_items` as the single
-  canonical vocabulary row table (read by the unified vocabulary store).
-- Preserve active vocabulary uniqueness within a lesson by
-  `(lesson_id, word, pinyin)`. Do not make vocabulary globally unique across
-  lessons.
+- The database holds learner data only; shared content is checked-in JSON
+  ([ADR 0001](../docs/adr/0001-shared-content-and-learner-data.md)). Do not add a table for
+  lessons, words of books or radicals. A learner row names its content by id, without a foreign key
+  to content.
+- `hanzihome_vocab_items`, `hanzihome_words` and `hanzihome_radicals` are retired: the app neither
+  reads nor writes them. Keep them unchanged until the owner confirms their removal.
+- The project runs on the Free plan: 500 MB of database, a pause after a week with little activity
+  and no automatic backups. Estimate the growth of a new table, and take a
+  [copy](../docs/architecture/current-system.md#backup-and-restore) before a change to existing
+  learner rows.
 
 Migration review records the precedent/invariant, migration path, exact target and drift,
 existing-row/nullability and lock risk, authorization/ownership and affected read/write contracts,

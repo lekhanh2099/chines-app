@@ -10,10 +10,11 @@ import type { UniversalExerciseItem } from "./universal-exercise.types";
 export function useUniversalExerciseSession({
  rawItems,
  onComplete,
+ previousAnswers,
+ onAnswer,
 }: {
  rawItems: UniversalExerciseRunnerProps["items"];
- onComplete: UniversalExerciseRunnerProps["onComplete"];
-}) {
+} & Pick<UniversalExerciseRunnerProps, "onComplete" | "previousAnswers" | "onAnswer">) {
  const [retryingMistakes, setRetryingMistakes] = useState<readonly UniversalExerciseItem[] | null>(
   null,
  );
@@ -22,6 +23,8 @@ export function useUniversalExerciseSession({
  const [answers, setAnswers] = useState<ReadonlyMap<string, string>>(new Map());
  const [submissions, setSubmissions] = useState<ReadonlyMap<string, boolean>>(new Map());
  const [isCompleted, setIsCompleted] = useState(false);
+ // Doing the deck or its mistakes again starts blank.
+ const [startsBlank, setStartsBlank] = useState(false);
 
  if (rawItems !== prevRawItems) {
   setPrevRawItems(rawItems);
@@ -30,6 +33,7 @@ export function useUniversalExerciseSession({
   setAnswers(new Map());
   setSubmissions(new Map());
   setIsCompleted(false);
+  setStartsBlank(false);
  }
 
  const activeItems = retryingMistakes ?? rawItems;
@@ -46,7 +50,9 @@ export function useUniversalExerciseSession({
  }, [activeItems, submissions]);
  const totalCount = activeItems.length;
  const currentItem = activeItems[currentIndex];
- const currentAnswer = currentItem ? (answers.get(currentItem.id) ?? "") : "";
+ const typedAnswer = currentItem && answers.get(currentItem.id);
+ const previousAnswer = currentItem && !startsBlank && previousAnswers?.get(currentItem.id);
+ const currentAnswer = typedAnswer ?? (previousAnswer || "");
  const currentEvaluation = currentItem ? evaluations.get(currentItem.id) : undefined;
  const isCurrentSubmitted = Boolean(currentItem && submissions.has(currentItem.id));
 
@@ -62,12 +68,17 @@ export function useUniversalExerciseSession({
   if (!currentItem || !currentAnswer.trim() || isCurrentSubmitted) return;
   const isCorrect = evaluateUniversalAnswer(currentItem, currentAnswer);
   setSubmissions((prev) => new Map(prev).set(currentItem.id, isCorrect));
+  // An earlier answer that was not touched is saved already.
+  if (typedAnswer !== undefined) {
+   const isOpen = currentItem.interaction.type === "open";
+   onAnswer?.(currentItem, currentAnswer, isOpen ? null : isCorrect ? 100 : 0);
+  }
 
   // If correct, play audio for linguistic context
   if (isCorrect && currentItem.audioText) {
    speak(currentItem.audioText);
   }
- }, [currentAnswer, currentItem, isCurrentSubmitted, speak]);
+ }, [currentAnswer, currentItem, isCurrentSubmitted, onAnswer, speak, typedAnswer]);
 
  const handleNext = useCallback(() => {
   if (!isCurrentSubmitted || isCompleted) return;
@@ -115,6 +126,7 @@ export function useUniversalExerciseSession({
    setAnswers(new Map());
    setSubmissions(new Map());
    setIsCompleted(false);
+   setStartsBlank(true);
   }
  }, [activeItems, evaluations, stopSpeech]);
 
@@ -125,6 +137,7 @@ export function useUniversalExerciseSession({
   setAnswers(new Map());
   setSubmissions(new Map());
   setIsCompleted(false);
+  setStartsBlank(true);
  }, [stopSpeech]);
 
  return {

@@ -257,7 +257,11 @@ Owns CI/release checks, audits and import tooling.
 - Do not move a page or broad feature tree to the client merely because one
   child needs state.
 - Browser APIs and client stores stay below a Client boundary.
-- Route handlers validate input and derive trusted identity server-side.
+- Route handlers validate input and derive trusted identity server-side. Pages and routes read the
+  signed-in learner with `requireAuthenticatedRoute` or `getServerSessionUser`
+  (`src/lib/supabase/server-session.ts`), which checks the signature of the session token without a
+  request. `auth.getUser()` asks Supabase every time; use it only where a session that was ended
+  elsewhere must stop working at once: saved API keys and publishing.
 - External data and IDs are validated/normalized once at their owning boundary.
 
 ### Prerendered shell and hydration

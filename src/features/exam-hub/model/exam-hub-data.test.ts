@@ -16,6 +16,8 @@ import {
  evaluateRequiredVocabDraft,
  evaluateTranslationSentenceDraft,
  extractExpectedKeywords,
+ isTranslationParagraphCorrect,
+ isTranslationSentenceCorrect,
 } from "./useExamPracticeSession";
 
 function hasBalancedExamTags(text: string): boolean {
@@ -239,5 +241,17 @@ describe("exam-hub static datasets and helpers", () => {
   ]);
   expect(vocabEval.matched).toEqual(["救助", "贫困"]);
   expect(vocabEval.missing).toEqual(["报答"]);
+ });
+
+ it("counts a translation as right once it has every keyword", () => {
+  for (const sentence of dataset.translation.sentences) {
+   expect(isTranslationSentenceCorrect(stripInlineExamTags(sentence.answer), sentence)).toBe(true);
+   expect(isTranslationSentenceCorrect("我不知道。", sentence)).toBe(false);
+  }
+  for (const paragraph of dataset.translation.paragraphs) {
+   const words = paragraph.vocabList;
+   expect(isTranslationParagraphCorrect(words.join("，"), paragraph)).toBe(words.length > 0);
+   expect(isTranslationParagraphCorrect(words.slice(1).join("，"), paragraph)).toBe(false);
+  }
  });
 });

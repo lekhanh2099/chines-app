@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type KeyboardEventHandler } from "react";
+import { useEffect, useEffectEvent, useRef, type KeyboardEventHandler } from "react";
 import { ArrowRight, Lightbulb, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -11,18 +11,26 @@ import {
  PinyinText,
  TranslationText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
-import type { DictationAttempt } from "@/features/dictation/dictation-session";
 import {
  createListeningHotkeyHandlers,
  resolveListeningShortcut,
  runListeningShortcutAction,
 } from "@/features/hanzihome/listening/useListeningHotkeys";
+import { PreviousResultBadge } from "@/features/hanzihome/practice/saved-answers/PreviousResultBadge";
 import { normalizeChineseAnswer } from "@/features/hanzihome/practice/text-comparison";
+import { cn } from "@/lib/utils";
 
 import { LessonDictationDiffResult } from "./LessonDictationDiffResult";
 import { annotateDictationDiff, type LessonDictationEntry } from "./lesson-dictation-model";
+import type { DictationWorkItem } from "./useDictationWork";
 
 export type LessonDictationHotkeys = Parameters<typeof createListeningHotkeyHandlers>[0];
+
+/**
+ * Asks the editor to focus what comes next: the action after a check, or the answer, with the
+ * caret where editing goes on. Every new object is a new request.
+ */
+export type LessonDictationFocus = { caret?: number };
 
 /**
  * Answer box of one sentence. Enter checks the answer and, once checked, moves
@@ -32,14 +40,11 @@ export type LessonDictationHotkeys = Parameters<typeof createListeningHotkeyHand
 export function LessonDictationSentenceEditor({
  entry,
  index,
- answer,
- attempt,
- attemptCount,
- isChecked,
+ item: { answer, attempt, attemptCount, isChecked, previous },
  hintVisible,
  hotkeys,
  hasNext,
- editCaret,
+ focus,
  onAnswerChange,
  onCheck,
  onEditAgain,
@@ -49,15 +54,11 @@ export function LessonDictationSentenceEditor({
 }: {
  entry: LessonDictationEntry;
  index: number;
- answer: string;
- attempt?: DictationAttempt;
- attemptCount: number;
- isChecked: boolean;
+ item: DictationWorkItem;
  hintVisible: boolean;
  hotkeys: LessonDictationHotkeys;
  hasNext: boolean;
- /** Caret to place in the answer when editing reopens after a check. */
- editCaret: number | null;
+ focus: LessonDictationFocus;
  onAnswerChange: (value: string) => void;
  onCheck: () => void;
  onEditAgain: () => void;
@@ -73,7 +74,7 @@ export function LessonDictationSentenceEditor({
 
  const perfect = attempt?.score === 100;
 
- useEffect(() => {
+ const moveFocus = useEffectEvent(({ caret }: LessonDictationFocus) => {
   // After a check Enter acts on the focused button: a perfect sentence moves on,
   // a sentence with mistakes reopens with the caret on the first one.
   if (isChecked) {
@@ -83,8 +84,10 @@ export function LessonDictationSentenceEditor({
   const textarea = textareaRef.current;
   if (!textarea) return;
   textarea.focus({ preventScroll: true });
-  if (editCaret !== null) textarea.setSelectionRange(editCaret, editCaret);
- }, [entry.id, isChecked, editCaret]);
+  if (caret !== undefined) textarea.setSelectionRange(caret, caret);
+ });
+ // The switch for earlier answers can close a check too, and must keep the focus it has.
+ useEffect(() => moveFocus(focus), [focus]);
 
  const onKeyDown: KeyboardEventHandler<HTMLTextAreaElement> = (event) => {
   if (event.key === "Control") {
@@ -118,15 +121,29 @@ export function LessonDictationSentenceEditor({
   if (downTime >= 0 && !comboUsed && event.timeStamp - downTime < 600) hotkeys.onPlayToggle();
  };
 
+ const showsPrevious = !isChecked && previous !== undefined;
  const tokens = isChecked && attempt ? annotateDictationDiff(entry.zh, attempt.answer) : [];
 
  return (
   <div className="grid min-w-0 gap-3">
-   <div className="flex flex-wrap items-baseline justify-between gap-2 in-data-[room=open]:hidden">
-    <Typography as="label" htmlFor={`dictation-answer-${entry.id}`} variant="cardTitle">
+   <div
+    className={cn(
+     "flex flex-wrap items-center gap-x-3 gap-y-1.5",
+     !showsPrevious && "in-data-[room=open]:hidden",
+    )}
+   >
+    <Typography
+     as="label"
+     htmlFor={`dictation-answer-${entry.id}`}
+     variant="cardTitle"
+     className="in-data-[room=open]:hidden"
+    >
      {t("answerPrompt")}
     </Typography>
-    <Typography variant="caption" tone="muted">
+    {showsPrevious ? (
+     <PreviousResultBadge score={previous.score} answeredAt={previous.created_at} usesPercent />
+    ) : null}
+    <Typography variant="caption" tone="muted" className="ml-auto in-data-[room=open]:hidden">
      {attemptCount > 0
       ? t("attemptMeta", { count: characterCount, attempt: attemptCount + (isChecked ? 0 : 1) })
       : t("answerMeta", { count: characterCount })}

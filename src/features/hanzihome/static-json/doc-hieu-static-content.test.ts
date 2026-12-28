@@ -6,6 +6,8 @@ import {
  splitBusinessChineseExercise,
 } from "../components/business-chinese/business-chinese-study-utils";
 import { getTextbookCatalog, getTextbookLesson } from "./business-chinese-static-content";
+import readingComprehensionSeed from "./doc-hieu.json";
+import { textbookBookSourceSchema } from "./textbook-source";
 
 const readingLessons = Array.from({ length: 18 }, (_, index) => {
  const lesson = getTextbookLesson("doc-hieu", index + 1);
@@ -13,25 +15,31 @@ const readingLessons = Array.from({ length: 18 }, (_, index) => {
  return lesson;
 });
 
+/**
+ * The lessons as their file has them: which word stands where and what it means there. How a word is
+ * written and read belongs to words.json and may be corrected there without changing a lesson.
+ */
+const sourceLessons = textbookBookSourceSchema.parse(readingComprehensionSeed).lessons;
+
 const reviewedPayloadHashes = [
- "4b7ed3b961b95d33d2ebf8bd522262a240711327a9d6c3cf8be0737334e761c4",
- "6e95701682eabb3ff851eda09f94a2c9c74f76b9ce5f41fd3ddfe08848782eea",
- "1964b05fa9ad2ec9d8e56c14adc18bcad274287684993867278b5f5b2ff16cdb",
- "8a57e5fc984747963addcca02bb31eb006366d8722a2f4aac4fddea921ce6f37",
- "8763f8201b2b0af4f6976ddca920e4d942abf191d26c3aaf9e7e742a9632296b",
- "6b5ef741e56b259efc518d1eebe6d0a465d32b430d21341626250d51d799cbe8",
- "59e851349fa84481856a5a4c55e329df517b290c50cb36becbcb20f36ee215a0",
- "4349780fce59c3f9b2ab6f4d06ce5dce347a2f91a2404526d25a5ffb11f6e982",
- "4ae58c94823269b3e86a9e51b0dc80141c5b36ba778b4eedecbf89f110d40597",
- "ef705436a245791ccc71a65befd57598adf1fd01fd27b967cda68e9f0ec13bce",
- "1744163892fe3251bfdffd6968ec5cbb6a4fc860660fc781a48affc73f58d0c0",
- "6c07f2994e35bb3641fb1bbb6e7eca885c420af05d6722c94df9007f5655431d",
- "7b2a409f77af64b331abac04de888957e3e3b36d0a7459f1611060f4325d971c",
- "ae29daf5fbad8e83514540b0a4711483f993b400e370714d9864fc08abcbf628",
- "2fa3cf92b42e4a07df83bf3a66645191567a21027e2914ef74ba42ce61f5d93b",
- "8f168306c7144bde15779d8ef305b92f43d4761297bbfe69de2565f63afef2c8",
- "f3d9a63af8cc2794eaba827aa376030ffcd59f9e4b09c2849f6040c1406d353b",
- "632d58fc8e2f3096e5abcafff13659d98b29b02d294ccb9f745b5af4b7877e07",
+ "d0637941cf053b69465803324aaa329d6def0947200fbd0a4a4e9422507dbca9",
+ "ab76bce2b965a06d7b429774bcf203f462a6a1431c6a6d92e07ca77fb1d23f7f",
+ "4e6e86c04abcbb93da573a9108bd8d417455eab6edac78da5b9dc7c1691bd145",
+ "c35f71840c8aebe04c0db89eb1a9086be54ab649848bd53b598fe981e30f6d11",
+ "83788b753a4cc086026ffc4f5331a376a11dc77bf1d80d324335312e1b96d8d8",
+ "de7ae1f48604c1c3aa2f79ca84d9e65a7a4f27a01c320c262c5ffd125f925c07",
+ "37b08a7ccec23a0a1d201743d0eab526ab86e3bf786d6faf05b412bfdf5d7231",
+ "33421a60ab344a1c6146836763bc071272463d508bdf30be53b24ecd3905a7e0",
+ "d6e518d766a44d3d879ded76fd38c9ead6083bf609901f165e118889babfadd9",
+ "8eaf8c83e523771fedb7a0098b5c941afbe540d8c73fe5e07f7ea5ae26a9d76c",
+ "780fe66526336523b8ff3027cabff6d23f41fd8b45f845cbc18cc532223a7e60",
+ "51742aa0dce99d21dc3ca0826c7304fb24a839a63a9c669f189c5f2914d5b79f",
+ "87048ad916ec18b7ec946886d6f0c3537999acd497884fceaca5f52eed35f2ce",
+ "13952d968d8c1ceaa9c7b992ea934c69ee071f4f74e7270ff332c4f288cf1ec8",
+ "261a007f93d8663fa4e3f6935bc2a4135aa2aa36a626f238d1d404a2f4992cf5",
+ "13474f273b7a1ef361984c12da02b3253d6227bca2b3efb676f0729328b653f6",
+ "066022641aa71e39d2a5117fd3e00757de5ce209d9c7244338e80fd23f42a0ec",
+ "fb6dcd3fe29327eeb31d396e97061dabacceec42f63fe5716d6250281bcdc5c6",
 ];
 
 describe("Đọc hiểu static content", () => {
@@ -76,7 +84,7 @@ describe("Đọc hiểu static content", () => {
   expect(readingLessons[0].vocab[0]).toMatchObject({
    hanzi: "白天",
    pinyin: "báitiān",
-   hanviet: "Bạch thiên",
+   hanviet: "bạch thiên",
    meaning: "ban ngày",
    pos: "名",
    traditional: "",
@@ -209,7 +217,7 @@ describe("Đọc hiểu static content", () => {
 
  it("locks the ordered reviewed source and spreadsheet payload for every unit", () => {
   expect(
-   readingLessons.map((lesson) =>
+   sourceLessons.map((lesson) =>
     createHash("sha256")
      .update(JSON.stringify({ sections: lesson.sections, vocab: lesson.vocab }))
      .digest("hex"),

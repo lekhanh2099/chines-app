@@ -31,8 +31,8 @@ export function RadicalCharacterDetail({
  headingLevel: ComponentProps<typeof HanziText>["as"];
 }) {
  const t = useTranslations("Radicals.characterNotes");
- const word = useVocabularyWord(character.hanzi, true);
- const relatedWords = word.data?.characters[0]?.relatedWords ?? [];
+ const [stored] = useVocabularyWord(character.hanzi, true).data?.characters ?? [];
+ const relatedWords = stored?.relatedWords ?? [];
 
  return (
   <div className="grid min-w-0 content-start gap-6">
@@ -58,11 +58,13 @@ export function RadicalCharacterDetail({
     <div className="flex shrink-0 items-center gap-1.5">
      <MandarinSpeakButton text={character.hanzi} actionLabel={t("listen")} />
      <VocabVaultToggleButton
-      hanzi={character.hanzi}
-      pinyin={character.pinyin}
-      meaning={character.explanation}
-      hanviet={character.hanViet}
-      category=""
+      word={{
+       wordId: stored?.word?.id,
+       hanzi: character.hanzi,
+       pinyin: character.pinyin,
+       hanviet: character.hanViet,
+       meaning: character.explanation,
+      }}
      />
     </div>
    </div>

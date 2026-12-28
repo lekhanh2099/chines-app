@@ -1,19 +1,16 @@
 "use client";
 
-import { useEffect, useRef, type Dispatch, type ReactNode, type SetStateAction } from "react";
-import dynamic from "next/dynamic";
-import { useTranslations } from "next-intl";
-import { PictureInPicture2, Sparkles } from "lucide-react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
-import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { Separator } from "@/components/ui/layout/separator";
 import type { LessonReviewMode } from "@/features/hanzihome/components/review/LessonReviewHub";
-import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
-import type { TranslationSegment } from "@/features/hanzihome/practice/translation-practice";
 import { LessonAudioPlayer } from "@/features/hanzihome/listening/LessonAudioPlayer";
-import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
+import {
+ isListeningSkillBookKey,
+ type TextbookLesson,
+} from "@/features/hanzihome/static-json/textbook-catalog";
 import {
  GlyphBudgetProvider,
  splitGlyphBudget,
@@ -23,29 +20,17 @@ import {
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import { cn } from "@/lib/utils";
+import {
+ BusinessChinesePracticeHeader,
+ type OpenedPractice,
+ type PracticeMaterials,
+} from "./BusinessChinesePracticeHeader";
 import { BusinessChineseReader } from "./BusinessChineseReader";
 import { BusinessChineseSection } from "./BusinessChineseSection";
-import { CompactSectionNavigation } from "./BusinessChineseSectionNavigation";
+import { LessonExercisesStrip } from "./LessonExercisesStrip";
 import { TextbookVocabularyPreview } from "./TextbookVocabularyPreview";
 import { businessChineseSectionText } from "./business-chinese-glyph-budget";
-import { businessChineseVisibleBlocks } from "./business-chinese-study-utils";
 import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
-
-const UniversalExerciseRunner = dynamic(
- () =>
-  import("@/features/hanzihome/components/practice/UniversalExerciseRunner").then(
-   (module) => module.UniversalExerciseRunner,
-  ),
- { loading: () => <AppLoading variant="section" /> },
-);
-
-type PracticeMaterials = {
- translationSegments: readonly TranslationSegment[];
- dictationEntryCount: number;
- practiceItems: readonly UniversalExerciseItem[];
-};
-
-type PracticeJumpTarget = Pick<TextbookLesson["sections"][number], "id" | "title">;
 
 /**
  * Defers heavy below-the-fold sections in All-view so SSR stays compact, while
@@ -97,95 +82,6 @@ function DeferredLessonSection({
  );
 }
 
-/** Launchers shown above the practice tab sections: in-page jumps, step-by-step runner, PiP, translation, dictation. */
-function BusinessChinesePracticeToolbar({
- practiceSubheadings,
- onSelectSection,
- translationSegments,
- dictationEntryCount,
- practiceItems,
- isInteractivePracticeOpen,
- onInteractivePracticeOpenChange,
- pip,
- onOpenReviewMode,
-}: PracticeMaterials & {
- practiceSubheadings: readonly PracticeJumpTarget[];
- onSelectSection: (sectionId: string) => void;
- isInteractivePracticeOpen: boolean;
- onInteractivePracticeOpenChange: Dispatch<SetStateAction<boolean>>;
- pip: BusinessChinesePipControls;
- onOpenReviewMode: (mode: LessonReviewMode) => void;
-}) {
- const t = useTranslations("BusinessChinese");
- const { isPipOpen, isInAppFloatingOpen, pipMode, handleTogglePip } = pip;
-
- return (
-  <div className="flex min-w-0 flex-wrap items-center gap-1.5 border-b border-border-subtle pb-2">
-   {practiceItems.length > 0 ? (
-    <Button
-     type="button"
-     size="toolbar"
-     variant={isInteractivePracticeOpen ? "secondary" : "default"}
-     wrap="normal"
-     onClick={() => onInteractivePracticeOpenChange((prev) => !prev)}
-    >
-     <Sparkles className="size-3.5" />
-     <span>
-      {isInteractivePracticeOpen
-       ? "Đóng chế độ từng câu"
-       : `Luyện tập từng câu (${practiceItems.length} câu)`}
-     </span>
-    </Button>
-   ) : null}
-   <CompactSectionNavigation sections={practiceSubheadings} onSelect={onSelectSection} />
-   {practiceItems.length > 0 ? (
-    <Button
-     type="button"
-     size="toolbar"
-     variant={(isPipOpen || isInAppFloatingOpen) && pipMode === "practice" ? "secondary" : "ghost"}
-     onClick={() => handleTogglePip("practice")}
-     title="Mở cửa sổ nổi PiP để luyện tập bài tập"
-    >
-     <PictureInPicture2 className="size-3.5" />
-     <span>
-      {(isPipOpen || isInAppFloatingOpen) && pipMode === "practice"
-       ? "Đang mở PiP"
-       : "Cửa sổ nổi (PiP)"}
-     </span>
-    </Button>
-   ) : null}
-   {translationSegments.length > 0 ? (
-    <Button
-     type="button"
-     size="toolbar"
-     variant="ghost"
-     title={t("practice.translation.description")}
-     onClick={() => onOpenReviewMode("translation")}
-    >
-     <span className="sm:hidden">{t("tabs.translation")}</span>
-     <span className="hidden sm:inline">
-      {t("practice.translation.open", { count: translationSegments.length })}
-     </span>
-    </Button>
-   ) : null}
-   {dictationEntryCount > 0 ? (
-    <Button
-     type="button"
-     size="toolbar"
-     variant="ghost"
-     title={t("practice.dictation.description")}
-     onClick={() => onOpenReviewMode("dictation")}
-    >
-     <span className="sm:hidden">{t("tabs.dictation")}</span>
-     <span className="hidden sm:inline">
-      {t("practice.dictation.open", { count: dictationEntryCount })}
-     </span>
-    </Button>
-   ) : null}
-  </div>
- );
-}
-
 /**
  * The section-document views ("all", "overview", "core", "grammar", "practice"):
  * the lesson sections, with text sections
@@ -211,43 +107,31 @@ export function BusinessChineseSectionsView({
  translationSegments,
  dictationEntryCount,
  practiceItems,
- isInteractivePracticeOpen,
- onInteractivePracticeOpenChange,
+ openedItems,
+ onOpenItems,
  pip,
  onOpenReviewMode,
-}: PracticeMaterials & {
- lesson: TextbookLesson;
- activeView: string;
- onActiveViewChange: (value: string) => void;
- onOpenReviewMode: (mode: LessonReviewMode) => void;
- displayMode: LessonDisplayMode;
- visibleSections: TextbookLesson["sections"];
- onSelectSection: (sectionId: string) => void;
- revealedSectionIds: ReadonlySet<string>;
- onRevealSection: (sectionId: string) => void;
- showGrammarNavigation: boolean;
- translations: ReadonlyMap<string, string>;
- canonicalVocabularyTableIds: readonly string[];
- bookKey: string;
- sectionDocuments: ReadonlyMap<string, ReaderDocumentModel>;
- textReaderDocument: ReaderDocumentModel;
- firstSectionServices: ReaderServices;
- otherSectionServices: ReaderServices;
- isInteractivePracticeOpen: boolean;
- onInteractivePracticeOpenChange: Dispatch<SetStateAction<boolean>>;
- pip: BusinessChinesePipControls;
-}) {
- const practiceSubheadings: PracticeJumpTarget[] =
-  activeView === "practice"
-   ? visibleSections.flatMap((section) =>
-      section.category === "practice"
-       ? businessChineseVisibleBlocks(section, canonicalVocabularyTableIds)
-          .filter((block) => block.type === "subheading")
-          .map((block) => ({ id: block.id, title: block.text }))
-       : [],
-     )
-   : [];
-
+}: PracticeMaterials &
+ OpenedPractice & {
+  lesson: TextbookLesson;
+  activeView: string;
+  onActiveViewChange: (value: string) => void;
+  onOpenReviewMode: (mode: LessonReviewMode) => void;
+  displayMode: LessonDisplayMode;
+  visibleSections: TextbookLesson["sections"];
+  onSelectSection: (sectionId: string) => void;
+  revealedSectionIds: ReadonlySet<string>;
+  onRevealSection: (sectionId: string) => void;
+  showGrammarNavigation: boolean;
+  translations: ReadonlyMap<string, string>;
+  canonicalVocabularyTableIds: readonly string[];
+  bookKey: string;
+  sectionDocuments: ReadonlyMap<string, ReaderDocumentModel>;
+  textReaderDocument: ReaderDocumentModel;
+  firstSectionServices: ReaderServices;
+  otherSectionServices: ReaderServices;
+  pip: BusinessChinesePipControls;
+ }) {
  const deferBelowFoldSections = activeView === "all" && visibleSections.length >= 4;
  const sectionBudgets = splitGlyphBudget(
   useGlyphBudget(),
@@ -265,28 +149,26 @@ export function BusinessChineseSectionsView({
      onOpenVocabulary={() => onActiveViewChange("vocab")}
     />
    ) : null}
-   {activeView === "practice" &&
-   (practiceSubheadings.length > 1 ||
-    translationSegments.length > 0 ||
-    dictationEntryCount > 0 ||
-    practiceItems.length > 0) ? (
-    <BusinessChinesePracticeToolbar
-     practiceSubheadings={practiceSubheadings}
+   {activeView === "practice" ? (
+    <BusinessChinesePracticeHeader
+     lesson={lesson}
+     sections={visibleSections}
+     canonicalVocabularyTableIds={canonicalVocabularyTableIds}
      onSelectSection={onSelectSection}
      translationSegments={translationSegments}
      dictationEntryCount={dictationEntryCount}
      practiceItems={practiceItems}
-     isInteractivePracticeOpen={isInteractivePracticeOpen}
-     onInteractivePracticeOpenChange={onInteractivePracticeOpenChange}
+     openedItems={openedItems}
+     onOpenItems={onOpenItems}
      pip={pip}
      onOpenReviewMode={onOpenReviewMode}
     />
    ) : null}
-   {activeView === "practice" && isInteractivePracticeOpen && practiceItems.length > 0 ? (
-    <UniversalExerciseRunner
-     items={practiceItems}
-     title={`Luyện tập bài học: ${lesson.title}`}
-     onClose={() => onInteractivePracticeOpenChange(false)}
+   {isListeningSkillBookKey(lesson.bookKey) ? (
+    <LessonExercisesStrip
+     sections={visibleSections}
+     canonicalVocabularyTableIds={canonicalVocabularyTableIds}
+     onSelectSection={onSelectSection}
     />
    ) : null}
    {visibleSections.map((section, index) => {

@@ -4,7 +4,6 @@ import { getTextbookLesson } from "@/features/hanzihome/static-json/business-chi
 import { DEFAULT_LESSON_DISPLAY_MODE } from "@/features/hanzihome/components/lesson-overview/types";
 import {
  businessChineseTableColumns,
- isCanonicalVocabularyTable,
  isChineseOnlyText,
  pairedTextbookTranslations,
  splitBusinessChineseExercise,
@@ -430,8 +429,9 @@ describe("Business Chinese study policies", () => {
  });
 
  it("preserves source sections, empty navigation rules and canonical vocabulary visibility", () => {
+  const wordList = { ...block, listsLessonWords: true };
   const sections: TextbookLesson["sections"] = [
-   { id: "source", title: "BÀI KHÓA", category: "text", blocks: [block] },
+   { id: "source", title: "BÀI KHÓA", category: "text", blocks: [wordList] },
    { id: "translation", title: "DỊCH BÀI KHÓA", category: "text", blocks: [block] },
    { id: "empty", title: "Empty", category: "grammar", blocks: [] },
   ];
@@ -475,6 +475,7 @@ describe("Business Chinese study policies", () => {
   const vocab: TextbookLesson["vocab"] = [
    {
     id: "word",
+    wordId: "你好",
     hanzi: "你好",
     traditional: "你好",
     pinyin: "nǐ hǎo",
@@ -483,7 +484,7 @@ describe("Business Chinese study policies", () => {
     meaning: "Chào",
    },
   ];
-  const ids = businessChineseVocabularyTableIds(content, vocab);
+  const ids = businessChineseVocabularyTableIds(content);
   expect(ids).toEqual(["table-1"]);
   const first = content[0];
   if (!first) throw new Error("Missing content section");
@@ -491,7 +492,7 @@ describe("Business Chinese study policies", () => {
   expect(businessChineseReaderVocabulary(vocab)).toEqual([
    { id: "word", word: "你好", pinyin: "nǐ hǎo", meaning: "Chào" },
   ]);
-  expect(sections[0]?.blocks).toEqual([block]);
+  expect(sections[0]?.blocks).toEqual([wordList]);
  });
  it("creates section Reader documents with only their segments and the first heading", () => {
   const document: ReaderDocumentModel = {
@@ -584,27 +585,6 @@ describe("Business Chinese study policies", () => {
     .visibleColumnIndexes,
   ).toEqual([0, 1, 3]);
   expect(block.rows[0]).toHaveLength(4);
- });
- it("identifies canonical vocab by exact ordered Hanzi and pinyin, preserving alternate tables", () => {
-  const vocabulary: TextbookLesson["vocab"] = [
-   {
-    id: "vocab-1",
-    hanzi: "你好",
-    traditional: "你好",
-    pinyin: "nǐ hǎo",
-    pos: "",
-    hanviet: "",
-    meaning: "Xin chào",
-   },
-  ];
-  expect(isCanonicalVocabularyTable(block, vocabulary)).toBe(true);
-  expect(
-   isCanonicalVocabularyTable(
-    { ...block, rows: [block.rows[0] ?? [], ["你好", "ní hǎo", "Xin chào", "你好"]] },
-    vocabulary,
-   ),
-  ).toBe(false);
-  expect(isCanonicalVocabularyTable(block, [])).toBe(false);
  });
  it("pairs translations by source block identity and handles absent translation sections", () => {
   const sections: TextbookLesson["sections"] = [

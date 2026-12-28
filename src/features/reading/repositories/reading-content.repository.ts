@@ -2,7 +2,9 @@ import "server-only";
 
 import { z } from "zod";
 
+import { placeWords } from "@/features/hanzihome/static-json/lesson-words";
 import studioSeed from "@/features/hanzihome/static-json/studio-seed.json";
+import { getStoreWords } from "@/features/hanzihome/static-json/words-static-content";
 
 import {
  readerExerciseGroupRowSchema,
@@ -18,15 +20,14 @@ import {
 import {
  readerDocumentRowSchema,
  readerParagraphRowSchema,
- readerVocabularyRowSchema,
+ readerStoreWordRowSchema,
  readerVocabularyLinkRowSchema,
  type ReaderDocumentRow,
 } from "@/features/reading/model/reading-resource.schemas";
 
 const staticVocabularyRowSchema = z.object({
  id: z.string().min(1),
- word: z.string().min(1),
- pinyin: z.string(),
+ word_id: z.string().min(1),
  meaning: z.string(),
 });
 
@@ -44,6 +45,10 @@ const staticReaderSeedSchema = z.object({
 });
 
 const staticReaderSeed = staticReaderSeedSchema.parse(studioSeed);
+const staticReaderVocabulary = staticReaderSeed.canonical.vocabItems.map((row) => {
+ const { wordId, hanzi, pinyin } = placeWords({ word: row.word_id }, getStoreWords());
+ return { id: row.id, wordId, word: hanzi, pinyin, meaning: row.meaning };
+});
 
 function sourceOrder(document: ReaderDocumentRow) {
  const sourceId = document.source_metadata.source_id;
@@ -83,7 +88,7 @@ export async function getStaticReaderDataQualityReport() {
  const documents = staticReaderDocuments();
  const documentIds = new Set(documents.map((document) => document.id));
  const groupIds = new Set(staticReaderSeed.reader.exerciseGroups.map((group) => group.id));
- const vocabIds = new Set(staticReaderSeed.canonical.vocabItems.map((vocabulary) => vocabulary.id));
+ const vocabIds = new Set(staticReaderVocabulary.map((vocabulary) => vocabulary.id));
  const orphanParagraphs = staticReaderSeed.reader.paragraphs.filter(
   (paragraph) => !documentIds.has(paragraph.document_id),
  ).length;
@@ -99,7 +104,7 @@ export async function getStaticReaderDataQualityReport() {
  const orphanAssets = staticReaderSeed.reader.assets.filter(
   (asset) => asset.document_id !== null && !documentIds.has(asset.document_id),
  ).length;
- const missingVocabularyPinyin = staticReaderSeed.canonical.vocabItems.filter(
+ const missingVocabularyPinyin = staticReaderVocabulary.filter(
   (vocabulary) => vocabulary.pinyin.trim().length === 0,
  ).length;
  const kindCounts = new Map<string, number>();
@@ -213,7 +218,7 @@ export async function getReaderDocument(documentId: string) {
   .filter((asset) => asset.document_id === documentId)
   .sort((left, right) => left.created_at.localeCompare(right.created_at));
  const vocabularyById = new Map(
-  staticReaderSeed.canonical.vocabItems.map((vocabulary) => [vocabulary.id, vocabulary]),
+  staticReaderVocabulary.map((vocabulary) => [vocabulary.id, vocabulary]),
  );
  const vocabulary = vocabularyLinks.map((link) => {
   const vocabularyItem = vocabularyById.get(link.vocab_item_id);
@@ -231,7 +236,7 @@ export async function getReaderDocument(documentId: string) {
   document,
   paragraphs,
   vocabularyLinks,
-  vocabulary: readerVocabularyRowSchema.array().parse(vocabulary),
+  vocabulary: readerStoreWordRowSchema.array().parse(vocabulary),
   exerciseGroups: groups,
   exerciseItems: itemsResult,
   assets,

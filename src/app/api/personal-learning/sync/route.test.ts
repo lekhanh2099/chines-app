@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ getUser: vi.fn(), from: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getClaims: vi.fn(), from: vi.fn() }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({
- createClient: () => Promise.resolve({ auth: { getUser: mocks.getUser } }),
+ createClient: () => Promise.resolve({ auth: { getClaims: mocks.getClaims } }),
 }));
 vi.mock("@/lib/supabase/service-role.server", () => ({
  createServiceRoleSupabaseClient: () => ({ from: mocks.from }),
@@ -51,7 +51,7 @@ function syncRequest(search = "", body?: object, owner = ownerId) {
 describe("/api/personal-learning/sync", () => {
  beforeEach(() => {
   vi.clearAllMocks();
-  mocks.getUser.mockResolvedValue({ data: { user: { id: ownerId } }, error: null });
+  mocks.getClaims.mockResolvedValue({ data: { claims: { sub: ownerId } }, error: null });
  });
 
  it("refuses visitors and requests made for another account", async () => {
@@ -60,7 +60,7 @@ describe("/api/personal-learning/sync", () => {
    (await PUT(syncRequest("", { nodeId: videoNodeId, expectedRevision: 0, state: {} }, "x")))
     .status,
   ).toBe(412);
-  mocks.getUser.mockResolvedValue({ data: { user: null }, error: null });
+  mocks.getClaims.mockResolvedValue({ data: null, error: null });
   expect((await GET(syncRequest())).status).toBe(401);
   expect(mocks.from).not.toHaveBeenCalled();
  });

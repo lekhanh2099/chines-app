@@ -36,22 +36,31 @@ const inputVariants = cva(
     success: "border-success bg-success-subtle",
     danger: "border-destructive",
    },
+   font: {
+    sans: "",
+    /**
+     * A word the learner types: Hanzi font at reading size (sized by `input.font-hanzi` in
+     * globals.css, like the Textarea), with a Vietnamese placeholder.
+     */
+    hanzi: "font-hanzi placeholder:text-base placeholder:[font-family:var(--font-vietnamese)]",
+   },
   },
   defaultVariants: {
    density: "default",
    surface: "default",
    adornment: "none",
    validation: "none",
+   font: "sans",
   },
  },
 );
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
- ({ adornment, className, density, surface, type, validation, ...props }, ref) => {
+ ({ adornment, className, density, font, surface, type, validation, ...props }, ref) => {
   return (
    <input
     type={type}
-    className={cn(inputVariants({ adornment, density, surface, validation }), className)}
+    className={cn(inputVariants({ adornment, density, font, surface, validation }), className)}
     ref={ref}
     {...props}
    />

@@ -1,93 +1,49 @@
-import type { JsonFieldValue } from "@/types/json";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-const { getAggregateItems, requireAuthenticatedRoute } = vi.hoisted(() => ({
- getAggregateItems: vi.fn(),
- requireAuthenticatedRoute: vi.fn(),
-}));
+import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/features/hanzihome/repositories/hanzihome-content-repository", () => ({
- hanzihomeContentRepository: { getAggregateItems },
-}));
-vi.mock("@/lib/api/authenticated-route", () => ({
- requireAuthenticatedRoute,
- apiError: (message: string, status: number, code?: string) =>
-  Response.json({ error: message, ...(code ? { code } : {}) }, { status }),
- privateNoStoreJson: (body: JsonFieldValue) =>
-  Response.json(body, { headers: { "Cache-Control": "private, no-store" } }),
-}));
+vi.mock("@/lib/content-version", () => ({ contentVersion: "build-1" }));
 
 import { GET } from "./route";
 
+const get = (kind: string, query = "") =>
+ GET(new Request(`https://app.example/api${query}`), { params: Promise.resolve({ kind }) });
+const isStudioItem = (item: { id: string }) => item.id.startsWith("hanzihome-studio-");
+
 describe("GET /api/hanzihome/aggregate/:kind", () => {
- beforeEach(() => {
-  getAggregateItems.mockReset();
-  requireAuthenticatedRoute.mockReset();
+ it("serves the grammar of one Studio course and of all of them", async () => {
+  const course = await get("grammar", "?courseId=hanzihome-studio-grammar&bookId=&lessonId=&q=");
+  const all = await get("grammar");
+
+  expect(course.status).toBe(200);
+  expect((await course.json()).items).toHaveLength(577);
+  expect((await all.json()).items).toHaveLength(581);
  });
 
- it("serves the bundled Studio grammar aggregate without querying Supabase", async () => {
-  requireAuthenticatedRoute.mockResolvedValue({ authenticated: true, context: {} });
-
-  const response = await GET(
-   new Request("https://app.example/api?courseId=hanzihome-studio-grammar&bookId=&lessonId=&q="),
-   { params: Promise.resolve({ kind: "grammar" }) },
-  );
+ it("lists the words of the course books before the Studio words", async () => {
+  const response = await get("vocab");
 
   expect(response.status).toBe(200);
-  expect(requireAuthenticatedRoute).not.toHaveBeenCalled();
-  expect(getAggregateItems).not.toHaveBeenCalled();
-  const payload = await response.json();
-  expect(payload.items).toHaveLength(577);
+  const { items } = await response.json();
+  expect(items[0]).toMatchObject({ word: "喂", bookId: "hanyu-q2-shang", lessonNumber: 1 });
+  expect(items.findIndex(isStudioItem)).toBe(items.length - 354);
+  expect(items.filter(isStudioItem)).toHaveLength(354);
  });
 
- it("serves grammar from bundled content only, without a session or a database read", async () => {
-  const response = await GET(new Request("https://app.example/api"), {
-   params: Promise.resolve({ kind: "grammar" }),
-  });
+ it("applies the filters to the words", async () => {
+  const { items } = await (await get("vocab", "?bookId=hanyu-q3-shang&q=尽管")).json();
 
-  expect(response.status).toBe(200);
-  expect(requireAuthenticatedRoute).not.toHaveBeenCalled();
-  expect(getAggregateItems).not.toHaveBeenCalled();
-  const payload = await response.json();
-  expect(payload.items).toHaveLength(581);
+  expect(items).toEqual([expect.objectContaining({ word: "尽管", bookId: "hanyu-q3-shang" })]);
  });
 
- it("merges the vocabulary store rows with bundled Studio vocabulary", async () => {
-  requireAuthenticatedRoute.mockResolvedValue({ authenticated: true, context: {} });
-  getAggregateItems.mockResolvedValue([
-   {
-    id: "canonical-vocab-1",
-    courseId: "canonical-course",
-    bookId: "canonical-book",
-    lessonId: "canonical-lesson",
-    lessonNumber: 1,
-    lessonOrder: 1,
-    lessonTitle: "Canonical",
-    word: "你好",
-    pinyin: "nǐ hǎo",
-    hanViet: "nhĩ hảo",
-    meaning: "xin chào",
-    category: "greeting",
-    level: null,
-    pos: { vi: null, zh: null },
-   },
-  ]);
+ it("lets the browser keep the answer of this deployment only", async () => {
+  const shipped = await get("vocab", "?lessonId=none&v=build-1");
+  const other = await get("vocab", "?lessonId=none&v=build-2");
 
-  const response = await GET(new Request("https://app.example/api"), {
-   params: Promise.resolve({ kind: "vocab" }),
-  });
+  expect(shipped.headers.get("Cache-Control")).toBe("public, max-age=31536000, immutable");
+  expect(other.headers.get("Cache-Control")).toBe("private, no-store");
+ });
 
-  expect(response.status).toBe(200);
-  expect(getAggregateItems).toHaveBeenCalledWith({
-   kind: "vocab",
-   filters: { courseId: "", bookId: "", lessonId: "", q: "" },
-  });
-  const payload = await response.json();
-  expect(payload.items).toHaveLength(355);
-  expect(payload.items[0].id).toBe("canonical-vocab-1");
-  expect(
-   payload.items.some((item: { id: string }) => item.id.startsWith("hanzihome-studio-")),
-  ).toBe(true);
+ it("rejects an unknown kind", async () => {
+  expect((await get("lessons")).status).toBe(400);
  });
 });

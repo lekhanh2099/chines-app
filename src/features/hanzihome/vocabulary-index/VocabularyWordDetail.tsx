@@ -1,9 +1,11 @@
 "use client";
 
 import { Fragment, type ComponentProps } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { useClientSession } from "@/components/providers/QueryProvider";
+import { Button } from "@/components/ui/actions/button";
 import { Chip } from "@/components/ui/actions/chip";
 import { Badge } from "@/components/ui/display/badge";
 import { Typography } from "@/components/ui/display/typography";
@@ -18,6 +20,7 @@ import {
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { VocabVaultToggleButton } from "@/features/hanzihome/components/lesson-overview/overview/VocabPreviewRow";
 import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
+import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import {
  explainedCharactersIn,
@@ -27,33 +30,34 @@ import { useRadicalCharacterIndex } from "@/features/hanzihome/radical-character
 import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
 import { Link } from "@/i18n/navigation";
 
-import type {
- VocabularyWord,
- VocabularyWordCharacter,
- VocabularyWordOccurrence,
-} from "./vocabulary-index";
+import { editVocabularyEntry, savedWordOf, type LearnerReading } from "./learner-words";
+import type { VocabularyWordCharacter, VocabularyWordOccurrence } from "./vocabulary-index";
 import { VocabularyWordLink } from "./VocabularyWordLink";
-import { wordPinyinKey } from "./word-key";
 import { WordStrokePanel } from "./WordStrokePanel";
 
-/** Everything about one store word: its meaning in every lesson, its strokes and its characters. */
+/** Everything about one word: its meaning in every place, its strokes and its characters. */
 export function VocabularyWordDetail({
- word,
+ readings,
+ characters,
  headingLevel,
+ onEdit,
 }: {
- word: VocabularyWord;
+ readings: readonly LearnerReading[];
+ characters: readonly VocabularyWordCharacter[];
  /** Of the word itself: the title of its own page, or a part of the page below a sheet. */
  headingLevel: ComponentProps<typeof HanziText>["as"];
+ /** Opens the edit form of the word with this id. */
+ onEdit: (wordId: string) => void;
 }) {
  const t = useTranslations("Inspector.store");
- const [firstEntry] = word.entries;
- if (!firstEntry) return null;
+ const [first] = readings;
+ if (!first) return null;
 
  return (
   <div className="grid min-w-0 content-start gap-6">
-   {word.entries.map((entry, index) => (
-    <Fragment key={wordPinyinKey(entry.hanzi, entry.pinyin)}>
-     <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
+   {readings.map(({ entry, stored }, index) => (
+    <Fragment key={entry.id}>
+     <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4">
       <HanziText
        as={index === 0 ? headingLevel : "h2"}
        size="hero"
@@ -63,7 +67,8 @@ export function VocabularyWordDetail({
       >
        <ContextualHanzi text={entry.hanzi} pinyin={entry.pinyin} pinyinVisible={false} />
       </HanziText>
-      <div className="grid min-w-0 flex-1 gap-0.5">
+      {/* Goes to the next line where its longest word has no room. */}
+      <div className="grid min-w-min flex-1 gap-0.5">
        {entry.pinyin ? (
         <PinyinText variant="sectionTitle" tone="accent" weight="bold">
          {entry.pinyin}
@@ -75,18 +80,11 @@ export function VocabularyWordDetail({
         </StudyInstructionText>
        ) : null}
       </div>
-      {index === 0 ? (
-       <div className="flex shrink-0 items-center gap-1.5">
-        <MandarinSpeakButton text={entry.hanzi} actionLabel={t("listen")} />
-        <VocabVaultToggleButton
-         hanzi={entry.hanzi}
-         pinyin={entry.pinyin}
-         meaning={entry.occurrences[0]?.meaning || entry.hanzi}
-         hanviet={entry.hanViet}
-         category={entry.occurrences[0]?.pos ?? ""}
-        />
-       </div>
-      ) : null}
+      <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+       {index === 0 ? <MandarinSpeakButton text={entry.hanzi} actionLabel={t("listen")} /> : null}
+       <EditButton hanzi={entry.hanzi} onEdit={() => onEdit(entry.id)} />
+       {stored ? <VocabVaultToggleButton word={savedWordOf(entry)} /> : null}
+      </div>
      </div>
 
      <section className="grid min-w-0 gap-2" aria-label={t("meaningsTitle")}>
@@ -101,10 +99,7 @@ export function VocabularyWordDetail({
       <Card asChild variant="default" padding="none">
        <ul className="grid min-w-0 divide-y divide-border-subtle">
         {entry.occurrences.map((occurrence) => (
-         <li
-          key={`${occurrence.source.href}:${occurrence.source.label}:${occurrence.meaning}`}
-          className="min-w-0 p-3 sm:px-4"
-         >
+         <li key={occurrence.id} className="min-w-0 p-3 sm:px-4">
           <OccurrenceRow hanzi={entry.hanzi} occurrence={occurrence} />
          </li>
         ))}
@@ -114,9 +109,28 @@ export function VocabularyWordDetail({
     </Fragment>
    ))}
 
-   <WordStrokePanel hanzi={firstEntry.hanzi} />
-   <WordCharacters characters={word.characters} />
+   <WordStrokePanel hanzi={first.entry.hanzi} />
+   <WordCharacters characters={characters} />
   </div>
+ );
+}
+
+/** Hidden for a guest, who has nowhere to keep an edit. */
+function EditButton({ hanzi, onEdit }: { hanzi: string; onEdit: () => void }) {
+ const t = useTranslations("Inspector.store");
+ const { userId } = useClientSession();
+ if (!userId) return null;
+ return (
+  <Button
+   type="button"
+   variant="outline"
+   size="toolbar"
+   aria-label={t("editWord", { hanzi })}
+   onClick={onEdit}
+  >
+   <Pencil />
+   <span className="hidden sm:inline">{t("edit")}</span>
+  </Button>
  );
 }
 
@@ -152,14 +166,20 @@ function OccurrenceRow({
      <MandarinSpeakButton text={example.zh} />
     </div>
    ))}
-   <Link
-    href={occurrence.source.href}
-    prefetch={false}
-    className="flex max-w-full min-w-0 items-center gap-1 justify-self-start text-sm font-medium text-success-text hover:underline"
-   >
-    <span className="truncate">{occurrence.source.label}</span>
-    <ArrowRight className="size-3.5 shrink-0" />
-   </Link>
+   {occurrence.source.href ? (
+    <Link
+     href={occurrence.source.href}
+     prefetch={false}
+     className="flex max-w-full min-w-0 items-center gap-1 justify-self-start text-sm font-medium text-success-text hover:underline"
+    >
+     <span className="truncate">{occurrence.source.label}</span>
+     <ArrowRight className="size-3.5 shrink-0" />
+    </Link>
+   ) : (
+    <Typography as="span" variant="bodySmall" tone="success">
+     {occurrence.source.label}
+    </Typography>
+   )}
   </div>
  );
 }
@@ -196,15 +216,16 @@ function WordCharacters({ characters }: { characters: readonly VocabularyWordCha
 
 /** Other words of the store that use the same character. */
 export function RelatedWords({ words }: { words: VocabularyWordCharacter["relatedWords"] }) {
+ const edits = useWordEdits();
  return (
   <div className="flex min-w-0 flex-wrap gap-1.5">
-   {words.map((related) => (
-    <Chip key={related.hanzi} asChild size="md" className="max-w-full">
-     <VocabularyWordLink hanzi={related.hanzi}>
+   {words.map((word) => (
+    <Chip key={word.id} asChild size="md" className="max-w-full">
+     <VocabularyWordLink hanzi={word.hanzi}>
       <HanziText as="span" size="small" weight="bold" className="shrink-0">
-       {related.hanzi}
+       {word.hanzi}
       </HanziText>
-      <span className="truncate">{related.meaning}</span>
+      <span className="truncate">{editVocabularyEntry(word, edits).occurrences[0]?.meaning}</span>
      </VocabularyWordLink>
     </Chip>
    ))}
@@ -217,8 +238,11 @@ function CharacterNote({ character }: { character: VocabularyWordCharacter }) {
  const t = useTranslations("Inspector.store");
  const isExplained = explainedCharactersIn(character.hanzi).length > 0;
  const index = useRadicalCharacterIndex(isExplained);
+ const edits = useWordEdits();
  const [note] = index.data?.notesByForm.get(character.hanzi) ?? [];
- const { pinyin, hanViet } = note?.character ?? character;
+ const word = character.word && editVocabularyEntry(character.word, edits);
+ const { pinyin, hanViet } = note?.character ?? word ?? { pinyin: "", hanViet: "" };
+ const meaning = word?.occurrences[0]?.meaning;
 
  return (
   <>
@@ -262,9 +286,7 @@ function CharacterNote({ character }: { character: VocabularyWordCharacter }) {
     <Spinner />
    ) : (
     <>
-     {character.meaning ? (
-      <HanziAwareText text={character.meaning} variant="bodySmall" tone="default" />
-     ) : null}
+     {meaning ? <HanziAwareText text={meaning} variant="bodySmall" tone="default" /> : null}
      {isExplained ? null : (
       <Typography as="p" variant="bodySmall" tone="muted">
        {t("characterUnexplained")}

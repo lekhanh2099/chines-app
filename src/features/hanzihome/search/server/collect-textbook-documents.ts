@@ -1,6 +1,5 @@
 import {
  businessChineseContentSections,
- isCanonicalVocabularyTable,
  pairedTextbookTranslations,
  splitBusinessChineseExercise,
 } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
@@ -104,10 +103,9 @@ function lessonDocuments(book: TextbookBookSummary, lesson: TextbookLesson): Sea
     id: `textbook-vocab:${entry.id}`,
     kind: "vocab",
     title: entry.hanzi,
-    subtitle: [entry.pinyin, entry.meaning, `${book.label} · ${lessonLabel(lesson)}`]
-     .filter(Boolean)
-     .join(" · "),
+    subtitle: `${book.label} · ${lessonLabel(lesson)}`,
     pinyin: entry.pinyin,
+    word: entry,
     href: textbookTabHref(lesson, "vocab"),
     metadata: metadata(lesson, "vocab", entry.id),
    },
@@ -138,7 +136,7 @@ function lessonDocuments(book: TextbookBookSummary, lesson: TextbookLesson): Sea
 
   let heading = section.title;
   for (const block of section.blocks) {
-   if (isCanonicalVocabularyTable(block, lesson.vocab)) continue;
+   if (block.listsLessonWords) continue;
    if (block.type === "subheading") heading = block.text;
    if (block.type === "subheading" && block.text === section.title) continue;
 

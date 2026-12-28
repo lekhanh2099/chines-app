@@ -76,7 +76,6 @@ export type StaticRadicalData = {
   name: string;
   chars: string[];
  }>;
- editMeta?: HanziHomeEditableRecordMeta;
 };
 
 type HanziHomeMeta = {
@@ -119,6 +118,10 @@ export type HanziHomeVocabItem = Omit<DeepVocabularyItem, "examples"> & {
  >;
  runtimeId: string;
  lessonId?: string;
+ /** The word of the shared store; absent for a word the learner typed and for a sentence. */
+ wordId?: string;
+ /** The content row that gives the meaning. */
+ placeId?: string;
  category: string;
  tone?: string;
  detailSections?: VocabDetailSection[];

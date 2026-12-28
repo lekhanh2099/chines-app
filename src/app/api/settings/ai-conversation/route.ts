@@ -26,6 +26,7 @@ import {
 } from "@/features/settings/model/ai-conversation-settings.schema";
 import { logger } from "@/lib/logger";
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 
 const memoryResourceSchema = z.literal("memories");
 const memoryMutationSchema = z.discriminatedUnion("action", [
@@ -67,11 +68,7 @@ function persistenceErrorResponse(error: unknown) {
 }
 
 async function requireUser() {
- const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
- return user;
+ return getServerSessionUser(await createClient());
 }
 
 export async function GET(request: NextRequest) {

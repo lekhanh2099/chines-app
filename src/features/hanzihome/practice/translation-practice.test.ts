@@ -7,11 +7,9 @@ import { getTextbookLesson } from "@/features/hanzihome/static-json/business-chi
 import {
  clampTranslationIndex,
  createTranslationAttempt,
- emptyTranslationPracticeState,
  orderedTranslationSegments,
  scoreTranslationAttempt,
  translationAttemptKey,
- translationPracticeStateSchema,
  translationReferenceText,
  translationSourceText,
  translationSegmentSchema,
@@ -67,12 +65,6 @@ describe("HanziHome translation practice", () => {
   const ordered = orderedTranslationSegments([segment, { ...segment, id: "segment-0", order: 1 }]);
   expect(ordered.map((item) => item.id)).toEqual(["segment-0", "segment-1"]);
   expect(segment.order).toBe(2);
- });
-
- it("provides a strict initial state for the HanziHome owner", () => {
-  expect(translationPracticeStateSchema.parse(emptyTranslationPracticeState)).toEqual(
-   emptyTranslationPracticeState,
-  );
  });
 
  it("builds stable segments from lesson text, supplementary reading, and resolved exercises", () => {

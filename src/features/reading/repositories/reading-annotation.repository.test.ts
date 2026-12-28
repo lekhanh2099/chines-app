@@ -33,13 +33,7 @@ const context: AuthenticatedRouteContext = {
  supabase: createClient<Database>("https://example.supabase.co", "test-key", {
   auth: { autoRefreshToken: false, persistSession: false },
  }),
- user: {
-  id: userId,
-  app_metadata: {},
-  user_metadata: {},
-  aud: "authenticated",
-  created_at: now,
- },
+ user: { id: userId },
 };
 
 function textbookInput(bookKey: textbookContent.TextbookLesson["bookKey"]): ReaderAnnotationInput {

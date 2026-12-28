@@ -42,7 +42,9 @@ const { mockLearningState, learningStateMock, checkboxItemMock, radioGroupMock, 
    addCustomVocab: () => undefined,
    updateCustomVocab: () => undefined,
    removeCustomVocab: () => undefined,
-   toggleCustomVocabByHanzi: () => undefined,
+   restoreCustomVocab: () => undefined,
+   toggleCustomVocab: () => undefined,
+   editWord: () => undefined,
   } satisfies ReturnType<typeof useLearningState>,
  }));
 

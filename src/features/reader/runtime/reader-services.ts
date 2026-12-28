@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { ReactNode } from "react";
-import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
+import type { ReaderVocabularyRow } from "@/features/reading/model/reading-resource.schemas";
 import type { ReaderSegment, ReaderSection } from "../model/reader-document.types";
 import type {
  ContextualPronunciationAnalysis,
@@ -22,7 +22,7 @@ const readerAnnotationSchema = z.strictObject({
 export type ReaderAnnotation = z.output<typeof readerAnnotationSchema>;
 export type ReaderServices = {
  compactContent?: boolean;
- vocabulary?: Readonly<ReaderDocumentResource["vocabulary"]>;
+ vocabulary?: readonly ReaderVocabularyRow[];
  toolbar?: {
   stickyOffset?: "none" | "page" | "tabs";
   actions?: ReactNode;

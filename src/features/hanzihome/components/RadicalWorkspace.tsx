@@ -34,7 +34,6 @@ import {
  countRadicalStrokeFilters,
  countRadicalSupportingItems,
  filterRadicals,
- listedRadicals,
  radicalForms,
 } from "./radical-workspace-utils";
 
@@ -45,9 +44,8 @@ type RadicalWorkspaceProps = {
 const RadicalViewSchema = z.enum(["grid", "list"]);
 type RadicalView = z.infer<typeof RadicalViewSchema>;
 
-export function RadicalWorkspace({ radicals: catalog }: RadicalWorkspaceProps) {
+export function RadicalWorkspace({ radicals }: RadicalWorkspaceProps) {
  const t = useTranslations("Radicals");
- const radicals = useMemo(() => listedRadicals(catalog), [catalog]);
  const strokeFilters = useMemo(
   () => [
    { value: StrokeFilterSchema.enum.all, label: t("all") },

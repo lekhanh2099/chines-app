@@ -13,12 +13,12 @@ import {
 import { Typography } from "@/components/ui/display/typography";
 import { RadicalDetailPanel } from "@/features/hanzihome/components/RadicalDetailPanel";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
-import { useHanziHomeCatalogQuery } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 
 import { RadicalCharacterDetail } from "./RadicalCharacterDetail";
 import { RadicalCharacterNotes } from "./RadicalCharacterNotes";
 import type { RadicalCharacterSet } from "./radical-characters.schemas";
+import { useRadicals } from "./useRadicals";
 
 const headerOwnerId = "radical-character";
 
@@ -32,9 +32,9 @@ export function RadicalCharacterWorkspace({
 }) {
  const t = useTranslations("Radicals.characterNotes");
  const tShell = useTranslations("Shell");
- // The radical itself is catalog content; only rows that exist there are shown.
- const catalog = useHanziHomeCatalogQuery({ includeRadicals: true, enabled: set.radicalId !== "" });
- const radical = catalog.data.radicals.find((item) => item.id === set.radicalId);
+ // Some radicals with explained characters are not in the radical list.
+ const radicals = useRadicals(set.radicalId !== "");
+ const radical = radicals.data?.find((item) => item.id === set.radicalId);
  const character = set.groups
   .flatMap((group) => group.characters)
   .find((item) => [item.hanzi, ...item.otherForms].includes(hanzi));
@@ -70,12 +70,12 @@ export function RadicalCharacterWorkspace({
       {t("radicalTitle", { radical: set.radical, name: set.hanViet })}
      </Typography>
      {radical ? (
-      <RadicalDetailPanel radical={radical} editMode={false} onEdit={() => undefined} />
+      <RadicalDetailPanel radical={radical} />
      ) : (
       <StudyInstructionText tone="muted">
        {set.radicalId === ""
         ? t("notInCatalog")
-        : catalog.isPending
+        : radicals.isPending
           ? t("radicalLoading")
           : t("radicalUnavailable")}
       </StudyInstructionText>

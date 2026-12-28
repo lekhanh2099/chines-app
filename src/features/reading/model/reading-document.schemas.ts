@@ -8,7 +8,7 @@ import { readerAssetRowSchema } from "@/features/reading/model/reading-assets.sc
 import {
  readerDocumentRowSchema,
  readerParagraphRowSchema,
- readerVocabularyRowSchema,
+ readerStoreWordRowSchema,
  readerVocabularyLinkRowSchema,
 } from "@/features/reading/model/reading-resource.schemas";
 
@@ -16,7 +16,7 @@ export const readerDocumentResponseSchema = z.strictObject({
  document: readerDocumentRowSchema,
  paragraphs: z.array(readerParagraphRowSchema),
  vocabularyLinks: z.array(readerVocabularyLinkRowSchema),
- vocabulary: z.array(readerVocabularyRowSchema),
+ vocabulary: z.array(readerStoreWordRowSchema),
  exerciseGroups: z.array(readerExerciseGroupRowSchema),
  exerciseItems: z.array(parsedReaderExerciseItemRowSchema),
  assets: z.array(readerAssetRowSchema),

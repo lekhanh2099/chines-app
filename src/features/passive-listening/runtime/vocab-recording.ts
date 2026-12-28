@@ -1,20 +1,26 @@
 import { z } from "zod";
 
-import { textbookLessonSchema } from "@/features/hanzihome/static-json/textbook-catalog";
+import {
+ textbookLessonSchema,
+ type LessonWord,
+} from "@/features/hanzihome/static-json/textbook-catalog";
 import { loadVoicePackClip, voicePackClipUrl } from "@/lib/audio/voice-pack";
 import { versionedContentUrl } from "@/lib/content-version";
 
 import type { ListeningTrack } from "../model/listening-track.schemas";
-import { spokenTexts, vocabReading, type VocabWord } from "../model/vocab-reading";
+import { spokenTexts, vocabReading } from "../model/vocab-reading";
 
 /** A word and where its reading starts. */
-export type SpokenWord = VocabWord & {
+export type SpokenWord = LessonWord & {
  /** Its place among the words of the recording, from 1. */
  number: number;
  startSec: number;
 };
 
-/** The words of a lesson read out in one file, so that nothing has to happen between two words. */
+/**
+ * The words of a lesson read out in one file, so that nothing has to happen between two words. They
+ * are as the lesson has them: the voice pack does not know what a learner wrote instead.
+ */
 type VocabRecording = {
  src: string;
  words: readonly SpokenWord[];
@@ -78,7 +84,7 @@ async function loadFrames(text: string, voice: string, signal: AbortSignal) {
 }
 
 /** Both voices of a word in the order of `vocabReading`; empty without its Chinese one. */
-async function readWord(word: VocabWord, signal: AbortSignal) {
+async function readWord(word: LessonWord, signal: AbortSignal) {
  const texts = spokenTexts(word);
  const [zh, vi] = await Promise.all([
   loadFrames(texts.zh, "zh", signal),
@@ -93,7 +99,7 @@ async function readWord(word: VocabWord, signal: AbortSignal) {
  );
 }
 
-async function readWords(words: readonly VocabWord[], signal: AbortSignal) {
+async function readWords(words: readonly LessonWord[], signal: AbortSignal) {
  const readings: Blob[] = [];
  const queue = words.entries();
  const work = async () => {
@@ -110,11 +116,8 @@ async function readLesson(src: string, signal: AbortSignal): Promise<VocabRecord
  let size = 0;
  for (const [index, reading] of readings.entries()) {
   if (reading.size === 0) continue;
-  const { hanzi, pinyin, meaning } = lessonWords[index];
   words.push({
-   hanzi,
-   pinyin,
-   meaning,
+   ...lessonWords[index],
    number: words.length + 1,
    startSec: size / BYTES_PER_SEC,
   });

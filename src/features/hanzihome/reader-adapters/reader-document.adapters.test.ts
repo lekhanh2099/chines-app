@@ -74,7 +74,9 @@ function createResource(): ReaderDocumentResource {
    },
   ],
   vocabularyLinks: [],
-  vocabulary: [{ id: "vocab-1", word: "长城", pinyin: "chángchéng", meaning: "Trường Thành" }],
+  vocabulary: [
+   { id: "vocab-1", wordId: "长城", word: "长城", pinyin: "chángchéng", meaning: "Trường Thành" },
+  ],
   exerciseGroups: [
    {
     id: "group-1",

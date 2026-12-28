@@ -13,18 +13,28 @@ import {
  resolveListeningShortcut,
  runListeningShortcutAction,
 } from "@/features/hanzihome/listening/useListeningHotkeys";
+import { PreviousAnswersSwitch } from "@/features/hanzihome/practice/saved-answers/PreviousAnswersSwitch";
+import { PreviousResultBadge } from "@/features/hanzihome/practice/saved-answers/PreviousResultBadge";
+import { SavedAnswersNotice } from "@/features/hanzihome/practice/saved-answers/SavedAnswersNotice";
+import type { DictationAnswers } from "@/features/hanzihome/practice/saved-answers/useDictationAnswers";
 import { normalizeChineseAnswer } from "@/features/hanzihome/practice/text-comparison";
 
-import type { LessonDictationEntry, PassageSentenceResult } from "./lesson-dictation-model";
+import {
+ passageScore,
+ type LessonDictationEntry,
+ type PassageSentenceResult,
+} from "./lesson-dictation-model";
 import type { LessonDictationHotkeys } from "./LessonDictationSentenceEditor";
+import type { DictationWorkItem } from "./useDictationWork";
 
 const WEAK_SCORE = 80;
 
 /** Whole-passage dictation: one answer box, then a result for each sentence. */
 export function LessonDictationPassagePanel({
  entries,
- answer,
+ item: { answer, isChecked, previous },
  results,
+ savedAnswers,
  hotkeys,
  onAnswerChange,
  onCheck,
@@ -32,8 +42,9 @@ export function LessonDictationPassagePanel({
  onPracticeSentence,
 }: {
  entries: readonly LessonDictationEntry[];
- answer: string;
+ item: DictationWorkItem;
  results: readonly PassageSentenceResult[];
+ savedAnswers?: Pick<DictationAnswers, "status" | "waitingCount">;
  hotkeys: LessonDictationHotkeys;
  onAnswerChange: (value: string) => void;
  onCheck: () => void;
@@ -42,22 +53,8 @@ export function LessonDictationPassagePanel({
 }) {
  const t = useTranslations("Dictation.lesson");
  const controlTapRef = useRef({ downTime: -1, comboUsed: false });
- const isChecked = results.length > 0;
  const typedCount = Array.from(normalizeChineseAnswer(answer)).length;
- const totalExpected = entries.reduce(
-  (sum, entry) => sum + Array.from(normalizeChineseAnswer(entry.zh)).length,
-  0,
- );
- const weightedScore =
-  totalExpected > 0
-   ? Math.round(
-      results.reduce((sum, result, index) => {
-       const entry = entries[index];
-       const weight = entry ? Array.from(normalizeChineseAnswer(entry.zh)).length : 0;
-       return sum + result.score * weight;
-      }, 0) / totalExpected,
-     )
-   : 0;
+ const score = passageScore(entries, results);
  const weakIndexes = results.flatMap((result, index) => (result.score < WEAK_SCORE ? [index] : []));
 
  const onKeyDown: KeyboardEventHandler<HTMLTextAreaElement> = (event) => {
@@ -83,13 +80,28 @@ export function LessonDictationPassagePanel({
 
  return (
   <Card variant="section" padding="md" className="grid min-w-0 content-start gap-3">
-   <div className="flex flex-wrap items-baseline justify-between gap-2">
-    <Typography as="label" htmlFor="dictation-passage-answer" variant="cardTitle">
-     {t("passageTitle")}
-    </Typography>
-    <Typography variant="caption" tone="muted">
-     {t("passageMeta", { count: typedCount })}
-    </Typography>
+   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+     <Typography as="label" htmlFor="dictation-passage-answer" variant="cardTitle">
+      {t("passageTitle")}
+     </Typography>
+     {!isChecked && previous ? (
+      <PreviousResultBadge score={previous.score} answeredAt={previous.created_at} usesPercent />
+     ) : null}
+    </div>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+     {savedAnswers ? (
+      <div className="in-data-[room=open]:hidden">
+       <PreviousAnswersSwitch />
+      </div>
+     ) : null}
+     <Typography variant="caption" tone="muted">
+      {t("passageMeta", { count: typedCount })}
+     </Typography>
+    </div>
+    {savedAnswers ? (
+     <SavedAnswersNotice {...savedAnswers} className="basis-full in-data-[room=open]:hidden" />
+    ) : null}
    </div>
    <Textarea
     font="hanzi"
@@ -136,10 +148,10 @@ export function LessonDictationPassagePanel({
       </Typography>
       <Typography
        variant="label"
-       tone={weightedScore === 100 ? "success" : "warning"}
+       tone={score === 100 ? "success" : "warning"}
        className="tabular-nums"
       >
-       {t("passageScore", { score: weightedScore })}
+       {t("passageScore", { score })}
       </Typography>
      </div>
      <Typography variant="caption" tone="muted">

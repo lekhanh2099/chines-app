@@ -6,16 +6,13 @@ import { Typography } from "@/components/ui/display/typography";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { RadicalWorkspace } from "@/features/hanzihome/components/RadicalWorkspace";
 import { HanziHomeWorkspaceMessage } from "@/features/hanzihome/components/layout/HanziHomeWorkspaceMessage";
-import { useHanziHomeCatalogQuery } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
+import { useRadicals } from "@/features/hanzihome/radical-characters/useRadicals";
 
 export function RadicalsPageView() {
  const tWorkspace = useTranslations("Shell.workspace");
- const catalogQuery = useHanziHomeCatalogQuery({
-  includeLessons: false,
-  includeRadicals: true,
- });
+ const radicalsQuery = useRadicals();
 
- if (catalogQuery.isError) {
+ if (radicalsQuery.isError) {
   return (
    <HanziHomeWorkspaceMessage
     eyebrow={tWorkspace("radicalsTitle")}
@@ -23,13 +20,13 @@ export function RadicalsPageView() {
     description={tWorkspace("loadErrorDescription")}
     showLibraryLink
     onRetry={() => {
-     void catalogQuery.refetch();
+     void radicalsQuery.refetch();
     }}
    />
   );
  }
 
- if (catalogQuery.isPending) {
+ if (radicalsQuery.isPending) {
   return <AppLoading variant="page" />;
  }
 
@@ -39,7 +36,7 @@ export function RadicalsPageView() {
     {tWorkspace("radicalsTitle")}
    </Typography>
    <div className="hanzihome-workspace-shell flex w-full max-w-full flex-col gap-2.5">
-    <RadicalWorkspace radicals={catalogQuery.data.radicals ?? []} />
+    <RadicalWorkspace radicals={radicalsQuery.data} />
    </div>
   </div>
  );

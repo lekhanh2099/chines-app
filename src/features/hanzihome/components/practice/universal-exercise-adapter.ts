@@ -6,6 +6,7 @@ import {
  pairPracticeBlankAnswers,
  parsePracticeExerciseItem,
 } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
+import { findTokenOrder } from "@/features/hanzihome/practice/token-order";
 import type { UniversalExerciseItem, UniversalInteraction } from "./universal-exercise.types";
 
 const PUNCTUATION_CLEANUP = /[，。！？；：、“”‘’（）().,!?;:'"\s…—_＿-]/gu;
@@ -290,4 +291,12 @@ const EVALUATOR_REGISTRY: Record<UniversalInteraction["type"], EvaluatorStrategy
 export function evaluateUniversalAnswer(item: UniversalExerciseItem, userAnswer: string): boolean {
  const evaluate = EVALUATOR_REGISTRY[item.interaction.type];
  return evaluate(item.interaction, userAnswer);
+}
+
+/** A saved answer in the form that the interaction of the item reads; empty when it no longer fits. */
+export function restoreUniversalAnswer({ interaction }: UniversalExerciseItem, text: string) {
+ if (interaction.type !== "reorder") return text;
+ return findTokenOrder(interaction.tokens, text.replace(QUESTION_NUMBER, ""))
+  .map((index) => interaction.tokens[index])
+  .join(" ");
 }

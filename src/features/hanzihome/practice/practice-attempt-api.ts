@@ -1,29 +1,25 @@
-import { JsonObjectSchema } from "@/types/json";
 import { z } from "zod";
 
 import {
+ latestPracticeAttemptSchema,
+ practiceAttemptPayloadSchema,
  practiceAttemptRowSchema,
- practiceAttemptSurfaceSchema,
+ type PracticeAttemptPayload,
+ type PracticeAttemptSurface,
 } from "@/features/hanzihome/practice/practice-attempt.schemas";
 
-const practiceAttemptPayloadSchema = z.strictObject({
- attemptId: z.uuid().optional(),
- surface: practiceAttemptSurfaceSchema,
- contentId: z.string().min(1),
- direction: z.string().min(1).nullable(),
- answer: JsonObjectSchema,
- scorePercent: z.number().int().min(0).max(100).nullable(),
- responseMs: z.number().int().nonnegative().nullable(),
-});
 const practiceAttemptResponseSchema = z.strictObject({ attempt: practiceAttemptRowSchema });
 const practiceAttemptsResponseSchema = z.strictObject({
  attempts: z.array(practiceAttemptRowSchema),
+});
+const latestPracticeAttemptsResponseSchema = z.strictObject({
+ attempts: z.array(latestPracticeAttemptSchema),
 });
 const practiceAttemptCountResponseSchema = z.strictObject({
  count: z.number().int().nonnegative(),
 });
 
-export type PracticeAttemptPayload = z.output<typeof practiceAttemptPayloadSchema>;
+export type { PracticeAttemptPayload };
 
 export class PracticeAttemptApiError extends Error {
  constructor(
@@ -38,7 +34,7 @@ export class PracticeAttemptApiError extends Error {
 
 export async function savePracticeAttempt(
  input: PracticeAttemptPayload,
- options?: { expectedOwnerId?: string },
+ options?: { expectedOwnerId?: string; signal?: AbortSignal },
 ) {
  const payload = practiceAttemptPayloadSchema.parse(input);
  const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -50,6 +46,7 @@ export async function savePracticeAttempt(
   method: "POST",
   headers,
   body: JSON.stringify(payload),
+  signal: options?.signal,
  });
  const value = await response.json().catch(() => null);
  if (!response.ok) {
@@ -66,21 +63,27 @@ export async function savePracticeAttempt(
  return practiceAttemptResponseSchema.parse(value).attempt;
 }
 
-export async function fetchPracticeAttempts(input: {
- surface: z.output<typeof practiceAttemptSurfaceSchema>;
- contentId: string;
-}) {
- const response = await fetch(
-  `/api/hanzihome/practice/attempts?surface=${encodeURIComponent(input.surface)}&contentId=${encodeURIComponent(input.contentId)}`,
-  { cache: "no-store" },
- );
+/** The learner's newest attempt of every item of the named contents. */
+export async function fetchLatestPracticeAttempts(
+ input: { surface: PracticeAttemptSurface; contentIds: readonly string[] },
+ expectedOwnerId: string,
+) {
+ const params = new URLSearchParams([
+  ["mode", "latest"],
+  ["surface", input.surface],
+  ...input.contentIds.map((contentId) => ["contentId", contentId]),
+ ]);
+ const response = await fetch(`/api/hanzihome/practice/attempts?${params.toString()}`, {
+  cache: "no-store",
+  headers: { "X-HanziHome-Owner-Id": expectedOwnerId },
+ });
  const value = await response.json().catch(() => null);
- if (!response.ok) throw new Error("Không tải được lịch sử luyện tập.");
- return practiceAttemptsResponseSchema.parse(value).attempts;
+ if (!response.ok) throw new Error("Không tải được bài làm cũ.");
+ return latestPracticeAttemptsResponseSchema.parse(value).attempts;
 }
 
 export async function fetchRecentPracticeAttempts(input: {
- surface: z.output<typeof practiceAttemptSurfaceSchema>;
+ surface: PracticeAttemptSurface;
  limit?: number;
 }) {
  const limit = Math.max(1, Math.min(input.limit ?? 50, 100));
@@ -94,7 +97,7 @@ export async function fetchRecentPracticeAttempts(input: {
 }
 
 export async function fetchPracticeAttemptCount(input: {
- surface: z.output<typeof practiceAttemptSurfaceSchema>;
+ surface: PracticeAttemptSurface;
  since: string;
  until: string;
 }) {

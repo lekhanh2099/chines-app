@@ -13,6 +13,9 @@ import { SpeakableBusinessChineseText } from "@/features/hanzihome/components/bu
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import { VocabPreviewRow } from "@/features/hanzihome/components/lesson-overview/overview/VocabPreviewRow";
 import { VocabularyCardGrid } from "@/features/hanzihome/components/lesson-overview/overview/VocabularyCardList";
+import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
+import { editPlacedWord } from "@/features/hanzihome/vocabulary-index/learner-words";
+import { VocabularyWordSheetProvider } from "@/features/hanzihome/vocabulary-index/VocabularyWordSheet";
 
 import type { SpeakingDrillSelection } from "./speaking-drills.types";
 
@@ -25,6 +28,8 @@ export function SpeakingDrillMaterials({
  displayMode: LessonDisplayMode;
 }) {
  const t = useTranslations("SpeakingDrills");
+ const edits = useWordEdits();
+ const vocab = lesson.vocab.map((word) => editPlacedWord(word, edits));
 
  return (
   <div className="grid min-w-0 gap-3 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] 2xl:items-start">
@@ -37,28 +42,32 @@ export function SpeakingDrillMaterials({
       {t("vocabCount", { count: lesson.vocab.length })}
      </Typography>
     </div>
-    <VocabularyCardGrid>
-     {lesson.vocab.map((item, index) => (
-      <VocabPreviewRow
-       key={`${item.hanzi}:${item.pinyin}`}
-       hanzi={item.hanzi}
-       pinyin={item.pinyin}
-       hanviet=""
-       category=""
-       meaning={displayMode.showMeaning ? item.vi : ""}
-       rawMeaning={item.vi}
-       header={
-        <SpeakableBusinessChineseText
-         pronunciationId={`speaking-drill-vocab-${lesson.id}-${index}`}
-         text={item.hanzi}
-         sourcePinyin={item.pinyin}
-         displayMode={displayMode}
-         variant="body"
-        />
-       }
-      />
-     ))}
-    </VocabularyCardGrid>
+    <VocabularyWordSheetProvider words={vocab.map((word) => word.hanzi)}>
+     <VocabularyCardGrid>
+      {vocab.map((item, index) => (
+       <VocabPreviewRow
+        key={item.id}
+        hanzi={item.hanzi}
+        pinyin={item.pinyin}
+        hanviet={displayMode.showMeaning ? item.hanviet : ""}
+        category=""
+        meaning={displayMode.showMeaning ? item.meaning : ""}
+        rawMeaning={item.meaning}
+        rawHanviet={item.hanviet}
+        place={item}
+        header={
+         <SpeakableBusinessChineseText
+          pronunciationId={`speaking-drill-vocab-${lesson.id}-${index}`}
+          text={item.hanzi}
+          sourcePinyin={item.pinyin}
+          displayMode={displayMode}
+          variant="body"
+         />
+        }
+       />
+      ))}
+     </VocabularyCardGrid>
+    </VocabularyWordSheetProvider>
    </Card>
 
    <div className="grid min-w-0 gap-3">

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { createBearerSupabaseClient, getBearerUser, getUser } = vi.hoisted(() => ({
+const { createBearerSupabaseClient, getBearerUser, getClaims } = vi.hoisted(() => ({
  createBearerSupabaseClient: vi.fn(),
  getBearerUser: vi.fn(),
- getUser: vi.fn(),
+ getClaims: vi.fn(),
 }));
 
 vi.mock("server-only", () => ({}));
@@ -17,7 +17,7 @@ vi.mock("@/lib/env/public", () => ({
  },
 }));
 vi.mock("@/lib/supabase/server", () => ({
- createClient: vi.fn(async () => ({ auth: { getUser } })),
+ createClient: vi.fn(async () => ({ auth: { getClaims } })),
 }));
 
 import {
@@ -32,11 +32,11 @@ describe("authenticated route contract", () => {
  beforeEach(() => {
   createBearerSupabaseClient.mockReset();
   getBearerUser.mockReset();
-  getUser.mockReset();
+  getClaims.mockReset();
  });
 
  it("returns a stable 401 response when no session exists", async () => {
-  getUser.mockResolvedValue({ data: { user: null }, error: null });
+  getClaims.mockResolvedValue({ data: null, error: null });
 
   const result = await requireAuthenticatedRoute();
 
@@ -51,18 +51,17 @@ describe("authenticated route contract", () => {
  });
 
  it("returns the verified user and session client", async () => {
-  const user = { id: "user-1" };
-  getUser.mockResolvedValue({ data: { user }, error: null });
+  getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } }, error: null });
 
   const result = await requireAuthenticatedRoute();
 
   expect(result.authenticated).toBe(true);
   if (!result.authenticated) throw new Error("Expected authenticated result");
-  expect(result.context.user).toBe(user);
+  expect(result.context.user).toEqual({ id: "user-1" });
  });
 
  it("binds an expected owner to the verified cookie session, including after an account switch", async () => {
-  getUser.mockResolvedValue({ data: { user: { id: "new-owner" } }, error: null });
+  getClaims.mockResolvedValue({ data: { claims: { sub: "new-owner" } }, error: null });
   const auth = await requireAuthenticatedRoute();
   if (!auth.authenticated) throw new Error("Expected authenticated result");
   const url = "https://app.example/api/hanzihome/lesson-annotations";
@@ -91,8 +90,7 @@ describe("authenticated route contract", () => {
  });
 
  it("keeps the cookie session path when no Bearer header is supplied", async () => {
-  const user = { id: "session-user" };
-  getUser.mockResolvedValue({ data: { user }, error: null });
+  getClaims.mockResolvedValue({ data: { claims: { sub: "session-user" } }, error: null });
 
   const result = await requireSessionOrBearerAuthenticatedRoute(
    new Request("https://app.example/api/hanzihome/html-artifacts"),
@@ -100,7 +98,7 @@ describe("authenticated route contract", () => {
 
   expect(result.authenticated).toBe(true);
   if (!result.authenticated) throw new Error("Expected authenticated result");
-  expect(result.context.user).toBe(user);
+  expect(result.context.user).toEqual({ id: "session-user" });
   expect(createBearerSupabaseClient).not.toHaveBeenCalled();
  });
 
@@ -118,7 +116,7 @@ describe("authenticated route contract", () => {
   expect(result.authenticated).toBe(true);
   if (!result.authenticated) throw new Error("Expected authenticated result");
   expect(result.context.user).toBe(user);
-  expect(getUser).not.toHaveBeenCalled();
+  expect(getClaims).not.toHaveBeenCalled();
   expect(getBearerUser).toHaveBeenCalledWith("access-token");
   expect(createBearerSupabaseClient).toHaveBeenCalledWith(
    "https://project.supabase.co",
@@ -140,7 +138,7 @@ describe("authenticated route contract", () => {
   expect(malformed.authenticated).toBe(false);
   if (malformed.authenticated) throw new Error("Expected unauthenticated result");
   expect(malformed.response.status).toBe(401);
-  expect(getUser).not.toHaveBeenCalled();
+  expect(getClaims).not.toHaveBeenCalled();
   expect(createBearerSupabaseClient).not.toHaveBeenCalled();
 
   const empty = await requireSessionOrBearerAuthenticatedRoute(
@@ -152,7 +150,7 @@ describe("authenticated route contract", () => {
   expect(empty.authenticated).toBe(false);
   if (empty.authenticated) throw new Error("Expected unauthenticated result");
   expect(empty.response.status).toBe(401);
-  expect(getUser).not.toHaveBeenCalled();
+  expect(getClaims).not.toHaveBeenCalled();
 
   createBearerSupabaseClient.mockReturnValue({ auth: { getUser: getBearerUser } });
   getBearerUser.mockResolvedValue({ data: { user: null }, error: null });
@@ -167,7 +165,7 @@ describe("authenticated route contract", () => {
   if (invalid.authenticated) throw new Error("Expected unauthenticated result");
   expect(invalid.response.status).toBe(401);
   expect(invalid.response.headers.get("Cache-Control")).toBe("private, no-store");
-  expect(getUser).not.toHaveBeenCalled();
+  expect(getClaims).not.toHaveBeenCalled();
  });
 
  it("marks private API data as non-cacheable", async () => {

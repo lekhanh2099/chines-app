@@ -19,7 +19,7 @@ const radicalCharacterSetSchema = z.object({
  order: z.number().int().positive(),
  radical: z.string().min(1),
  hanViet: z.string().min(1),
- // `hanzihome_radicals.id` of the matching row; empty when the radical has no row yet.
+ // The id of the radical in `radicals.json`; empty when it has no entry there yet.
  radicalId: z.string(),
  groups: z.array(radicalCharacterGroupSchema).min(1),
 });

@@ -61,25 +61,4 @@ for (const userId of [userA, userB]) {
  if (state.error) throw state.error;
 }
 
-// The real Search repository requires a non-empty seed radical catalog.
-const radicals = await admin
- .from("hanzihome_radicals")
- .select("id")
- .eq("source", "seed")
- .is("deleted_at", null)
- .limit(1);
-if (radicals.error) throw radicals.error;
-if (radicals.data.length === 0) {
- const radical = await admin.from("hanzihome_radicals").insert({
-  id: "e2e-search-radical",
-  source: "seed",
-  radical_index: 1,
-  radical: "一",
-  name_vi: "Nhất",
-  strokes: 1,
-  core_meaning: { modern: "một" },
- });
- if (radical.error) throw radical.error;
-}
-
 console.log(`Seeded HanziHome E2E fixtures: ${accounts.map(({ email }) => email).join(", ")}`);

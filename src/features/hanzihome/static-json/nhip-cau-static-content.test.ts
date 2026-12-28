@@ -6,41 +6,43 @@ import {
  textbookLessonToReviewLesson,
 } from "../components/business-chinese/business-chinese-study-utils";
 import { getTextbookCatalog, getTextbookLesson } from "./business-chinese-static-content";
+import chineseBridgeSeed from "./nhip-cau.json";
+import { textbookBookSourceSchema } from "./textbook-source";
 
 const expectedVocabularyHashes = [
- "6ebdf9ee41ca7f2df3e067b00adf97635ef78ee5e287b43e5a471358855b1034",
- "9eb159630269d033d78bab2a28e691bf757bccab48cfda5675a5845852a01c19",
- "cc9e15e1b605b1748e17aa6c1e804ddcb599375a61ffeb7830da31b61035552c",
- "b216e92434d1d3ee09b3e6a60d3df5167c992b9323e6f8c39eb17845a97cf3c6",
- "ce96cc1b537c5be72fb98fca7f75540164abc747b7cd407c9da11e1d95b4891b",
- "6b3021dfcd2c1891da1e677fbc1583e71d2fa9722e2441c83a3ab114728ab077",
- "03b81474bbb153418f2e50ba9451f5bdc83e0de583b90306068c6a1becfe7a16",
- "a6e629cc43afae3f88ab4a76cd326575c38bb98cb244d7e99b5e8f66924dab0b",
- "0ebd98be5b8bbfdc928800229acf008e5dff920b52d74ce84cf06bfeb5233498",
- "21b208848d38488d68c74ffdb120b3e4b146ae3b350cc2aac1c685ae4de808cf",
- "5a977f0678060128ac08251439268cbe1001127fe30d6f961d0fc2530c4e45fe",
- "2299423a98781ff163000e0c1a0d58ff2177561afe64cdfa0c2ce3e6fd47b4ad",
- "357f59020a15e461330d61cee554b1d4db4500a5a51fa4609458166ce7c0cc1c",
- "095b312152866ff35d443e546e9edb6a62acc50efd4182cf984e33eea0e515e3",
- "3a506c3b82e583f33f25bc8e79d4c973b9541cd461f74ae21fab433e8f6e65e5",
+ "e491cba7f55d8dea3663e01422eef79184156560a7cbf7fddec6836c4c5cbbbf",
+ "2943b3a19a5280fc08cc08d372c69b3440765c44b64c38b018bff997072e2f87",
+ "bcb97d3ef0b187c4df63353c3f54f2999cfd8a0a81a3eb33709858d6d85c3f0f",
+ "c3f5e6e53b55c049b5cd6dec75605ab52df114ff6c5af176b364b2bdfb0bbac7",
+ "c2a75ab937a2827afa57f8da6338ec23df87d0cf6efa31504cd93727ba25706f",
+ "e781d97a2167ea30cfbe65a2b0f336a24f61d73d322edb5811075b5a754b8cd1",
+ "b81055aa888afa68be666e9b68922bb1042f7957705be1840fdc73bf61e63b61",
+ "7deaa00ee73a027aaac67655c81b625debe3944c409bdb07889800999d700b7a",
+ "8707c1af7e909449761813f8045ff58984b06fcff62aff70daa11c3090a9c528",
+ "6c41b5ac6a9d88446f9512e54893bf5308a2e0a38ef6f444979cadcbf423dba8",
+ "1f3072f012d30412658d1ea14618b5ea29f4fba896180b52acfae4ab77b117cb",
+ "400665ac22d91d92fb239d4ba92cf1017b2b20928c173ba16fc3b3f749c6e5d0",
+ "7dcaff2d222d6cfc8d59a8409597c5b3bb65459389de81377432c8b477db6fac",
+ "aa56d8b631f9fbaae55d3c8798f0fe41063f74d583adce1ca686beb8718ce54f",
+ "6c9b2401c5ac1cbd2426aca5daf69f3426119b71ff89facc192b8c73b1ff0f4c",
 ];
 
 const expectedSectionHashes = [
- "a610081682adf6775b9dcacd9bb7684a5c7afa8d0c1f488eb5c4a70948f11aa7",
- "52e23bb851bceeefd421f7c5cb962639ff6110e883afab67870d600f3070131b",
- "84fb65a65c07e49d787c1e26e4dfc9a05f77b2ae254c801846fc4f833cadba3c",
- "b5cb685fa20d811ce1331c88d3e9c32d374075d8e196a3b41016fcfe1eb32819",
- "56cdb90b0ff6265c0abac4976b0a54f359c16abd94d3503e9fbe93c7892f2cf8",
- "5d5d6ffb63431bebfe83697b0f6b014e1440f4c4de98d17f5b9d63cfad55ef74",
- "7d782fc09c5adfa71170add6136c554e9981439202573facf7e61d128bd64a9d",
- "a0f2170a0d2813fabe5c5243b2a43b4171863c5893c3abd075474a6fbbbac42c",
- "aa1eae383bb6411790f34dfb8fa3fae17d37c80ee03f52726c72c68029bff183",
- "decaec143982ab41ee4b9243c7a8b5d00c29f943ec3bebf92587c2108183e78a",
- "60c7398e25f466d8463d075d3608443d10f3b5a2a8528cb06010790b2ac3306d",
- "f14aebaea09e941f60a730e4535bdb534d203f71c31fa4f38be7bac1af00e488",
- "2626050887c0d56733112d025a04cf09b0689a5535ab3b9ab382a375e07dce6f",
- "835e89e9d1beed25a1536aa8d00f339277766dc15645d9b122adc34cdd7501cc",
- "0f1b679ab209e5fe12b3e11ac673cbe6755531f92f867b33ae95d9cf722d3316",
+ "adc8343dbec9cb632883782acd1f41252e7f346385c56a40699a65c2f21a5863",
+ "425d574c290221bfc31b390dc9a5fceff3dc1615e0b37604368fd3dce2ced08c",
+ "5b1fa700bebb9e291bfb2f1a3e5e7264482fd384d0229273995cd92c2d87b923",
+ "3b236bf0e86a3c9ba5c7439dd64a1dc59fc57c5ac2e64cdf45950a545481f175",
+ "b8b5a3827e8a8f82937cc6ef25b5cca878d775a0bcb4af74fef5c6e888e14bd1",
+ "bf8660b3d181405efb5937e9c450c3a8db425281f0de93de5d7749587783722d",
+ "52c2e3ba13bfacb93f214c88286d3fea6999e7c122fa1a127330065e7b8bb532",
+ "1cd02e9d489293ed22ae0c0c21995330ad30bedd49182bc0d6896bb60462ca36",
+ "7458a1bd1387c115f5bf6882057036e8d6f5faf1e3989972785b3f882694739e",
+ "799b7d20a9ed727155283b240fef479883d78d6a7138eaa4500b759be7bceb51",
+ "b8668d3d008f4ce780033a0d8532e126f32bd5337917998639ca612ff3828fc5",
+ "7ff8e46383ffcb4764c72797f66387eabe48691d728798ff60729d328bcb3e75",
+ "7e0a08abd856fb2a883f14394db52889d29df10dcba0e0ed3b59df2c6877557f",
+ "6b524b234a002f57cc39d7e39bc608bd3d01b69df2fe24a9655d1d03c45303c3",
+ "c46d987e8f3a454715b8cab047bb6646d3ceea23701a50c639b5749f80ebea75",
 ];
 
 const lessons = Array.from({ length: 15 }, (_, index) => {
@@ -48,6 +50,12 @@ const lessons = Array.from({ length: 15 }, (_, index) => {
  if (!lesson) throw new Error(`Missing Nhịp cầu lesson ${index + 1}.`);
  return lesson;
 });
+
+/**
+ * The lessons as their file has them: which word stands where and what it means there. How a word is
+ * written and read belongs to words.json and may be corrected there without changing a lesson.
+ */
+const sourceLessons = textbookBookSourceSchema.parse(chineseBridgeSeed).lessons;
 
 describe("Nhịp cầu static content", () => {
  it("keeps all fifteen lessons and their source vocabulary counts", () => {
@@ -68,13 +76,13 @@ describe("Nhịp cầu static content", () => {
 
  it("preserves exact lexical values and order from the workbook and the textbook", () => {
   expect(
-   lessons.map((lesson) =>
+   sourceLessons.map((lesson) =>
     createHash("sha256")
      .update(
       JSON.stringify(
        lesson.vocab
-        .filter((word) => lesson.number >= 11 || !word.id.startsWith(`${lesson.id}-vocab-bo-sung-`))
-        .map((word) => [word.hanzi, word.pinyin, word.pos, word.hanviet, word.meaning]),
+        .filter((row) => lesson.number >= 11 || !row.id.startsWith(`${lesson.id}-vocab-bo-sung-`))
+        .map((row) => [row.word, row.pos, row.meaning]),
       ),
      )
      .digest("hex"),
@@ -309,20 +317,11 @@ describe("Nhịp cầu static content", () => {
 
  it("locks the reconciled source sections and excludes only export chatter and progress", () => {
   expect(
-   lessons.map((lesson) => {
+   sourceLessons.map((lesson) => {
     // Recording metadata is locked by the dictation audio tests; this hash locks the text.
     const sections = lesson.sections.map(({ audio: _audio, ...section }) => ({
      ...section,
-     blocks: section.blocks.map(({ sentenceAudioCues: _cues, ...block }) =>
-      block.id === `${lesson.id}-workbook-vocab`
-       ? {
-          ...block,
-          rows: block.rows
-           .filter((row, index) => index === 0 || !row[7])
-           .map((row) => row.slice(0, 7)),
-         }
-       : block,
-     ),
+     blocks: section.blocks.map(({ sentenceAudioCues: _cues, ...block }) => block),
     }));
     return createHash("sha256").update(JSON.stringify(sections)).digest("hex");
    }),

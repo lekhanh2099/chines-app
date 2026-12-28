@@ -13,10 +13,8 @@ import {
  getTextbookLesson,
  textbookLessonSchema,
 } from "@/features/hanzihome/static-json/business-chinese-static-content";
-import {
- getItWebVocabCorpus,
- getItWebVocabItemsByFilter,
-} from "@/features/hanzihome/static-json/it-web-vocab-static-content";
+import { getItWebVocabItemsByFilter } from "@/features/hanzihome/static-json/it-web-vocab";
+import { getItWebVocabCorpus } from "@/features/hanzihome/static-json/it-web-vocab.server";
 import { mergeLearningStateAfterConflict } from "@/features/hanzihome/local/learning-state-conflict-merge";
 import { emptyLearningState } from "@/features/hanzihome/utils/learning-state";
 import {
@@ -33,13 +31,16 @@ import {
 import {
  buildExercisesFromVocabItems,
  customVocabListToHanziHomeVocabItems,
- parseBulkCustomVocabInput,
 } from "./vocab-hub-custom";
 import { UnifiedVocabStudyHub } from "./UnifiedVocabStudyHub";
 import { UnifiedVocabStudyHubInlineFlow } from "./UnifiedVocabStudyHubInlineFlow";
+import { buildItQuickBundle } from "./vocab-hub-model";
 import { vocabWeaknessStore } from "./vocab-weakness-store";
 
-const { mockLearningState } = vi.hoisted(() => ({
+vi.mock("server-only", () => ({}));
+
+const { mockLearningState, noEdits } = vi.hoisted(() => ({
+ noEdits: {},
  mockLearningState: {
   state: {
    settings: {
@@ -76,12 +77,15 @@ const { mockLearningState } = vi.hoisted(() => ({
   addCustomVocab: () => undefined,
   updateCustomVocab: () => undefined,
   removeCustomVocab: () => undefined,
-  toggleCustomVocabByHanzi: () => undefined,
+  restoreCustomVocab: () => undefined,
+  toggleCustomVocab: () => undefined,
+  editWord: () => undefined,
  } satisfies ReturnType<typeof useLearningState>,
 }));
 
 vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
  useLearningState: () => mockLearningState,
+ useWordEdits: () => noEdits,
 }));
 
 // The "any lesson" source reads lesson resources through the session-scoped cache.
@@ -131,6 +135,7 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
    const groups = getBookmarkedTextbookGroups(["nhip-cau-lesson-01"]);
    const bundle = await buildStudyBundleFromBookmarkedLessons(
     groups.flatMap((group) => group.lessons),
+    noEdits,
    );
    const item = bundle.vocabItems.find((word) => word.hanzi === "坚持下去");
    if (!item) throw new Error("Missing the sourced vocabulary fixture");
@@ -142,6 +147,7 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
        headingId="vocab-hub-test-heading"
        summary="1 từ"
        action={null}
+       emptyText=""
        activeBundle={{ ...bundle, vocabItems: [item] }}
        lessonLabels={new Map([[item.lessonId ?? "", "Bài 1"]])}
        isExternalOpen={false}
@@ -172,7 +178,7 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
   expect(corpus.meta.vocabCount).toBeGreaterThanOrEqual(250);
   expect(corpus.sentences.length).toBeGreaterThanOrEqual(15);
 
-  const core20 = getItWebVocabItemsByFilter({ preset: "core20" });
+  const core20 = getItWebVocabItemsByFilter(corpus, { preset: "core20" });
   expect(core20.length).toBe(20);
   expect(core20.some((item) => item.hanzi.includes("需求"))).toBe(true);
   expect(core20.some((item) => item.hanzi.includes("排查"))).toBe(true);
@@ -180,7 +186,10 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
 
   const firstGroup = corpus.groups[0];
   if (!firstGroup) throw new Error("Expected first IT group");
-  const group1 = getItWebVocabItemsByFilter({ preset: "all", groupIds: [firstGroup.id] });
+  const group1 = getItWebVocabItemsByFilter(corpus, {
+   preset: "all",
+   groupIds: [firstGroup.id],
+  });
   expect(group1.length).toBe(firstGroup.items.length);
  });
 
@@ -201,7 +210,7 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
   const selectedEntries = groups.flatMap((g) => g.lessons);
   const fetchMock = serveBundledLessons();
   try {
-   const bundle = await buildStudyBundleFromBookmarkedLessons(selectedEntries);
+   const bundle = await buildStudyBundleFromBookmarkedLessons(selectedEntries, noEdits);
    expect(bundle.vocabItems.length).toBeGreaterThan(20);
    expect(bundle.practiceItems.length).toBeGreaterThan(10);
   } finally {
@@ -220,6 +229,7 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
   try {
    const bundle = await buildStudyBundleFromBookmarkedLessons(
     groups.flatMap((group) => group.lessons),
+    noEdits,
    );
    expect(fetchMock).toHaveBeenCalledWith("/api/hanzihome/textbooks/tm3/lessons/1", {
     signal: undefined,
@@ -257,45 +267,64 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
   }
  });
 
- it("parses multi-format bulk custom vocabulary input and generates contextual exercises", () => {
-  const rawInput = [
-   "排期 | páiqī | Lên lịch làm | 这个需求什么时候能排期？",
-   "联调\tliántiáo\tTest tích hợp FE-BE\t下午我们联调一下接口。",
-   "上线 - shàngxiàn - Go-live / đưa lên bản thật",
-  ].join("\n");
+ it("studies the words as the learner edited them, in the IT list and in a lesson", async () => {
+  const lesson = getTextbookLesson("khau-ngu", 3);
+  const corpus = getItWebVocabCorpus();
+  const lessonWord = lesson?.vocab.at(0);
+  const itWord = corpus.groups.flatMap((group) => group.items).find((word) => word.isCore20);
+  if (!lesson || !lessonWord || !itWord) throw new Error("Missing the edited words");
+  const editedAt = "2026-12-28T08:00:00.000Z";
+  const edits = {
+   wordEdits: {
+    [lessonWord.wordId]: { pinyin: "pinyin mới", editedAt },
+    [itWord.wordId]: { hanviet: "hán việt mới", editedAt },
+   },
+   meaningEdits: {
+    [lessonWord.id]: { wordId: lessonWord.wordId, meaning: "nghĩa mới", editedAt },
+    [itWord.id]: { wordId: itWord.wordId, meaning: "nghĩa IT mới", editedAt },
+   },
+  };
 
-  const parsed = parseBulkCustomVocabInput(rawInput);
-  expect(parsed).toHaveLength(3);
-  expect(parsed[0]).toMatchObject({
-   hanzi: "排期",
-   pinyin: "páiqī",
-   meaning: "Lên lịch làm",
-   exampleZh: "这个需求什么时候能排期？",
+  const itDeck = buildItQuickBundle("preset:core20", corpus, edits);
+  expect(itDeck.vocabItems.find((word) => word.placeId === itWord.id)).toMatchObject({
+   meaning: { hanviet: "hán việt mới", meaning_vi: "nghĩa IT mới" },
   });
-  expect(parsed[1]?.hanzi).toBe("联调");
-  expect(parsed[2]?.hanzi).toBe("上线");
+  const fetchMock = serveBundledLessons();
+  try {
+   const groups = getBookmarkedTextbookGroups([lesson.id]);
+   const lessonDeck = await buildStudyBundleFromBookmarkedLessons(
+    groups.flatMap((group) => group.lessons),
+    edits,
+   );
+   expect(lessonDeck.vocabItems.find((word) => word.placeId === lessonWord.id)).toMatchObject({
+    pinyin: "pinyin mới",
+    meaning: { meaning_vi: "nghĩa mới" },
+   });
+  } finally {
+   fetchMock.mockRestore();
+  }
+ });
 
-  const positionalEmpty = parseBulkCustomVocabInput("需求\t\tyêu cầu\t我有需求。");
-  expect(positionalEmpty[0]).toMatchObject({
-   hanzi: "需求",
-   pinyin: "",
-   meaning: "yêu cầu",
-   exampleZh: "我有需求。",
-  });
-
-  const vocabItems = customVocabListToHanziHomeVocabItems(
-   parsed.map((item, idx) => ({
-    ...item,
-    id: `custom-${idx}`,
-    createdAt: "2026-11-07T00:00:00.000Z",
-   })),
-  );
+ it("generates contextual exercises from the learner's own words", () => {
+  const createdAt = "2026-11-07T00:00:00.000Z";
+  const vocabItems = customVocabListToHanziHomeVocabItems([
+   {
+    id: "custom-0",
+    hanzi: "排期",
+    pinyin: "páiqī",
+    meaning: "Lên lịch làm",
+    exampleZh: "这个需求什么时候能排期？",
+    createdAt,
+   },
+   { id: "custom-1", hanzi: "联调", pinyin: "", meaning: "Test tích hợp FE-BE", createdAt },
+   { id: "custom-2", hanzi: "上线", pinyin: "shàngxiàn", meaning: "Go-live", createdAt },
+  ]);
   const exercises = buildExercisesFromVocabItems(vocabItems);
   expect(exercises.length).toBeGreaterThanOrEqual(4);
   expect(exercises.some((ex) => ex.category === "vocab_cloze")).toBe(true);
 
   const choice = buildExercisesFromVocabItems(
-   getItWebVocabItemsByFilter({ preset: "core20" }).slice(0, 6),
+   getItWebVocabItemsByFilter(getItWebVocabCorpus(), { preset: "core20" }).slice(0, 6),
   ).find((exercise) => exercise.interaction.type === "choice");
   expect(choice?.interaction.type).toBe("choice");
   if (!choice || choice.interaction.type !== "choice") throw new Error("Expected choice exercise");
@@ -368,7 +397,7 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
   const groups = getBookmarkedTextbookGroups(bookmarkedLessonIds);
   const lessons = groups.flatMap((group) => group.lessons);
   const fetchMock = serveBundledLessons();
-  const bundle = await buildStudyBundleFromBookmarkedLessons(lessons).finally(() =>
+  const bundle = await buildStudyBundleFromBookmarkedLessons(lessons, noEdits).finally(() =>
    fetchMock.mockRestore(),
   );
   const [weakWord, hardWord] = bundle.vocabItems;
@@ -384,7 +413,10 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
    groups,
   );
   queryClient.setQueryData(
-   hanzihomeQueryKeys.bookmarkedTextbookBundle(lessons.map((lesson) => lesson.id)),
+   hanzihomeQueryKeys.bookmarkedTextbookBundle(
+    lessons.map((lesson) => lesson.id),
+    noEdits,
+   ),
    bundle,
   );
   try {
@@ -425,6 +457,8 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
   "renders the PiP notice in $locale and keeps the inline session mounted",
   async ({ locale, title, description, returnLabel }) => {
    const messages = await loadAppMessages(locale);
+   const queryClient = new QueryClient();
+   queryClient.setQueryData(hanzihomeQueryKeys.itVocabulary, getItWebVocabCorpus());
    const pipSpy = vi.spyOn(pipHook, "useDocumentPip").mockReturnValue({
     isSupported: true,
     isOpen: true,
@@ -436,7 +470,7 @@ describe("UnifiedVocabStudyHub & Vocab Hub Adapter", () => {
    try {
     const markup = renderToStaticMarkup(
      <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
-      <QueryClientProvider client={new QueryClient()}>
+      <QueryClientProvider client={queryClient}>
        <UnifiedVocabStudyHub defaultOpenInline />
       </QueryClientProvider>
      </NextIntlClientProvider>,
@@ -538,7 +572,10 @@ describe("PiP any-lesson source", () => {
   expect(
    resolveAnyLessonDeck({ ...base, selection: "static:khau-ngu-lesson-03", option, bundle: ready }),
   ).toEqual({ bundle: ready, status: "empty", canRetry: false });
-  const studyable = { ...ready, vocabItems: getItWebVocabItemsByFilter({ preset: "core20" }) };
+  const studyable = {
+   ...ready,
+   vocabItems: getItWebVocabItemsByFilter(getItWebVocabCorpus(), { preset: "core20" }),
+  };
   expect(
    resolveAnyLessonDeck({
     ...base,
@@ -556,7 +593,7 @@ describe("PiP any-lesson source", () => {
   if (!entry) throw new Error("Expected Khẩu ngữ lesson 3");
   const fetchMock = serveBundledLessons();
   try {
-   const bundle = await buildStudyBundleFromBookmarkedLessons([entry]);
+   const bundle = await buildStudyBundleFromBookmarkedLessons([entry], noEdits);
    expect(fetchMock).toHaveBeenCalledWith("/api/hanzihome/textbooks/khau-ngu/lessons/3", {
     signal: undefined,
    });
@@ -584,6 +621,7 @@ describe("PiP any-lesson source", () => {
    vocab: [
     {
      id: `${entry.id}-vocab-a`,
+     wordId: "套",
      hanzi: "套",
      traditional: "",
      pinyin: "tào",
@@ -597,7 +635,7 @@ describe("PiP any-lesson source", () => {
    .spyOn(globalThis, "fetch")
    .mockResolvedValue(new Response(JSON.stringify({ lesson }), { status: 200 }));
   try {
-   const bundle = await buildStudyBundleFromBookmarkedLessons([entry]);
+   const bundle = await buildStudyBundleFromBookmarkedLessons([entry], noEdits);
    expect(fetchMock).toHaveBeenCalledWith(
     `/api/hanzihome/textbooks/${entry.bookKey}/lessons/${entry.number}`,
     { signal: undefined },

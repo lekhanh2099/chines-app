@@ -9,6 +9,7 @@ import {
 import { createHtmlArtifactFolderPayloadSchema } from "@/features/hanzihome/html-artifacts/html-artifact.schema";
 import { hasHanziHomeContentCapability } from "@/features/hanzihome/server/content-capability";
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -26,9 +27,7 @@ function isMissingFoldersTable(code: Parameters<typeof jsonError>[2]) {
 
 export async function GET() {
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return jsonError("Unauthorized", 401);
@@ -60,9 +59,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return jsonError("Unauthorized", 401);

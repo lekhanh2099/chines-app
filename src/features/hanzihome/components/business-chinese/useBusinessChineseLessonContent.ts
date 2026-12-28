@@ -38,8 +38,8 @@ export function useBusinessChineseLessonSections(lesson: TextbookLesson, activeV
   [sourceSections],
  );
  const canonicalVocabularyTableIds = useMemo(
-  () => businessChineseVocabularyTableIds(contentSections, lesson.vocab),
-  [contentSections, lesson.vocab],
+  () => businessChineseVocabularyTableIds(contentSections),
+  [contentSections],
  );
  const visibleSections = useMemo(
   () => businessChineseVisibleSections(contentSections, activeView, lesson.bookKey),

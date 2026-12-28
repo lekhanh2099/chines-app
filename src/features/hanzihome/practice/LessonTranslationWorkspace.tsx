@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 
 import { useUnsavedDraftGuard } from "@/components/layout/navigation/UnsavedDraftNavigationGuard";
+import { Badge } from "@/components/ui/display/badge";
 import { Card } from "@/components/ui/layout/card";
 import { Textarea } from "@/components/ui/forms/textarea";
 import { Typography } from "@/components/ui/display/typography";
@@ -10,44 +12,80 @@ import { analyzeContextualPronunciation } from "@/features/hanzihome/pronunciati
 import { DEFAULT_LESSON_DISPLAY_MODE } from "@/features/hanzihome/components/lesson-overview/types";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 
+import { savedScorePercent } from "./saved-answers/saved-answers";
+import {
+ useTranslationAnswers,
+ type TranslationAnswer,
+ type TranslationAnswers,
+} from "./saved-answers/useTranslationAnswers";
 import {
  clampTranslationIndex,
- createTranslationAttempt,
- emptyTranslationPracticeState,
  orderedTranslationSegments,
- scoreTranslationAttempt,
  translationReferenceText,
  translationSourceText,
- translationAttemptKey,
- type TranslationAttempt,
  type TranslationDirection,
- type TranslationPracticeState,
  type TranslationSegment,
 } from "./translation-practice";
-import { savePracticeAttempt } from "./practice-attempt-api";
 import { useLessonTranslationShortcuts } from "./useLessonTranslationShortcuts";
+import { translationItemKey, useTranslationWork } from "./useTranslationWork";
 import { TranslationEvaluationCard } from "./TranslationEvaluationCard";
 import {
  TranslationAnswerActions,
  TranslationSegmentNavigator,
  TranslationSourceCard,
 } from "./TranslationPracticePanels";
-import { buildTranslationDiff, summarizeTranslationDiff } from "./translation-comparison";
+import {
+ buildTranslationDiff,
+ summarizeTranslationDiff,
+ translationScoreBadgeVariant,
+ translationScoreLabel,
+} from "./translation-comparison";
 
 type LessonTranslationWorkspaceProps = {
  segments: readonly TranslationSegment[];
  displayMode?: LessonDisplayMode;
+ /** The learner's earlier translations of these segments, to open them again. */
+ savedAnswers?: TranslationAnswers;
 };
+
+/** The translation practice of a textbook lesson, which opens with the learner's earlier answers. */
+export function SavedLessonTranslationWorkspace(
+ props: Omit<LessonTranslationWorkspaceProps, "savedAnswers">,
+) {
+ const savedAnswers = useTranslationAnswers(props.segments);
+ return <LessonTranslationWorkspace {...props} savedAnswers={savedAnswers} />;
+}
+
+/** The last saved result, without the reference that would give the answer away. */
+function PreviousTranslationResult({ answer }: { answer: TranslationAnswer }) {
+ const t = useTranslations("SavedAnswers");
+ const format = useFormatter();
+ const score = savedScorePercent(answer) ?? 0;
+ return (
+  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-t border-border-default pt-2.5">
+   <Badge variant={translationScoreBadgeVariant(score)} size="lg" casing="natural">
+    {translationScoreLabel(score)}
+   </Badge>
+   <Typography variant="bodySmall" tone="secondary">
+    {t("attempt", {
+     count: answer.attempt_count,
+     date: format.dateTime(new Date(answer.created_at), { day: "numeric", month: "numeric" }),
+    })}
+   </Typography>
+  </div>
+ );
+}
 
 export function LessonTranslationWorkspace({
  segments: rawSegments,
  displayMode: propDisplayMode = DEFAULT_LESSON_DISPLAY_MODE,
+ savedAnswers,
 }: LessonTranslationWorkspaceProps) {
  const segments = useMemo(() => orderedTranslationSegments(rawSegments), [rawSegments]);
  const [activeIndex, setActiveIndex] = useState(0);
  const [direction, setDirection] = useState<TranslationDirection>("zh-vi");
- const [state, setState] = useState<TranslationPracticeState>(emptyTranslationPracticeState);
- const [attemptHistory, setAttemptHistory] = useState<Record<string, TranslationAttempt[]>>({});
+ const work = useTranslationWork(savedAnswers);
+ useUnsavedDraftGuard(work.hasUnsavedDraft);
  const displayMode = useMemo<LessonDisplayMode>(
   () => ({
    ...DEFAULT_LESSON_DISPLAY_MODE,
@@ -56,14 +94,6 @@ export function LessonTranslationWorkspace({
   [propDisplayMode],
  );
  const [showPinyin, setShowPinyin] = useState(displayMode.showPinyin);
- const [attemptSaveError, setAttemptSaveError] = useState("");
- useUnsavedDraftGuard(
-  Object.entries(state.drafts).some(
-   ([key, value]) =>
-    value.trim().length > 0 && (!state.checked[key] || attemptSaveError.length > 0),
-  ),
- );
- const startedAtRef = useRef<Record<string, number>>({});
  const textareaRef = useRef<HTMLTextAreaElement>(null);
  const segment = segments[activeIndex];
 
@@ -92,77 +122,30 @@ export function LessonTranslationWorkspace({
   });
  }, [direction, segment]);
 
- const key = segment ? translationAttemptKey(segment.id, direction) : "";
- const draft = key ? (state.drafts[key] ?? "") : "";
- const checked = key ? state.checked[key] === true : false;
- const score = checked && segment ? scoreTranslationAttempt(segment, direction, draft) : null;
+ const key = segment ? translationItemKey(segment.id, direction) : "";
+ const { draft, attempts, isChecked, isRestored, previous, score } = work.read(key);
  const sourceText = segment ? translationSourceText(segment, direction) : "";
  const referenceText = segment ? translationReferenceText(segment, direction) : "";
- const completedCount = segments.filter(
-  (candidate) => state.checked[translationAttemptKey(candidate.id, direction)] === true,
- ).length;
- const history = key ? (attemptHistory[key] ?? []) : [];
+ const scoreById = new Map<string, number>();
+ for (const { id } of segments) {
+  const { score: segmentScore } = work.read(translationItemKey(id, direction));
+  if (segmentScore !== null) scoreById.set(id, segmentScore);
+ }
 
- const updateDraft = (value: string) => {
-  if (!key) return;
-  if (value.trim() && startedAtRef.current[key] === undefined) {
-   startedAtRef.current[key] = Date.now();
-  }
-  setState((current) => ({
-   ...current,
-   drafts: { ...current.drafts, [key]: value },
-   checked: { ...current.checked, [key]: false },
-  }));
+ const checkAnswer = () => {
+  if (segment) work.check(segment, direction);
  };
-
- const checkAnswer = useCallback(() => {
+ const editAgain = () => {
   if (!segment) return;
-  const targetKey = translationAttemptKey(segment.id, direction);
-  const startedAt = startedAtRef.current[targetKey];
-  const responseMs = startedAt === undefined ? null : Math.max(0, Date.now() - startedAt);
-  const attempt = createTranslationAttempt(segment, direction, draft, responseMs);
-  delete startedAtRef.current[targetKey];
-  setAttemptSaveError("");
-  setAttemptHistory((current) => ({
-   ...current,
-   [targetKey]: [...(current[targetKey] ?? []), attempt],
-  }));
-  void savePracticeAttempt({
-   surface: "translation",
-   contentId: segment.id,
-   direction,
-   answer: {
-    answer: attempt.answer,
-    reference: referenceText,
-   },
-   scorePercent: attempt.score,
-   responseMs: attempt.responseMs,
-  }).catch((error: Error) => setAttemptSaveError(error.message));
-  setState((current) => ({
-   ...current,
-   checked: { ...current.checked, [targetKey]: true },
-  }));
- }, [segment, direction, draft, referenceText]);
-
- const editAgain = useCallback(() => {
-  if (!segment) return;
-  const targetKey = translationAttemptKey(segment.id, direction);
-  setState((current) => ({
-   ...current,
-   checked: { ...current.checked, [targetKey]: false },
-  }));
+  work.edit(key);
   setTimeout(() => {
    textareaRef.current?.focus();
   }, 50);
- }, [segment, direction]);
-
- const move = useCallback(
-  (index: number) => {
-   setActiveIndex(clampTranslationIndex(index, segments.length));
-   setAttemptSaveError("");
-  },
-  [segments.length],
- );
+ };
+ const move = (index: number) => {
+  setActiveIndex(clampTranslationIndex(index, segments.length));
+  work.clearSaveError();
+ };
 
  useEffect(() => {
   textareaRef.current?.focus();
@@ -170,7 +153,7 @@ export function LessonTranslationWorkspace({
 
  useLessonTranslationShortcuts({
   activeIndex,
-  checked,
+  checked: isChecked || isRestored,
   draft,
   score,
   segmentCount: segments.length,
@@ -180,14 +163,14 @@ export function LessonTranslationWorkspace({
  });
 
  const diff = useMemo(() => {
-  if (!checked || !referenceText) return [];
+  if (!isChecked || !referenceText) return [];
   return buildTranslationDiff(referenceText, draft, direction);
- }, [checked, referenceText, draft, direction]);
+ }, [isChecked, referenceText, draft, direction]);
 
  const summary = useMemo(() => {
-  if (!checked) return null;
+  if (!isChecked) return null;
   return summarizeTranslationDiff(diff, direction);
- }, [checked, diff, direction]);
+ }, [isChecked, diff, direction]);
 
  if (!segment) {
   return (
@@ -203,14 +186,14 @@ export function LessonTranslationWorkspace({
   <div className="grid min-w-0 gap-3">
    <TranslationSegmentNavigator
     activeIndex={activeIndex}
-    completedCount={completedCount}
     direction={direction}
     segment={segment}
     segments={segments}
-    state={state}
+    scoreById={scoreById}
+    savedAnswers={savedAnswers}
     onDirectionChange={(nextDirection) => {
      setDirection(nextDirection);
-     setAttemptSaveError("");
+     work.clearSaveError();
     }}
     onMove={move}
    />
@@ -238,7 +221,7 @@ export function LessonTranslationWorkspace({
      <Textarea
       ref={textareaRef}
       value={draft}
-      onChange={(event) => updateDraft(event.target.value)}
+      onChange={(event) => work.setDraft(key, event.target.value)}
       placeholder={direction === "zh-vi" ? "Nhập bản dịch tiếng Việt…" : "Nhập câu tiếng Trung…"}
       aria-label="Câu trả lời dịch"
       className="min-h-36"
@@ -248,7 +231,8 @@ export function LessonTranslationWorkspace({
      />
      <TranslationAnswerActions
       activeIndex={activeIndex}
-      checked={checked}
+      checked={isChecked || isRestored}
+      canCheckAgain={isChecked && draft.trim() !== ""}
       draft={draft}
       score={score}
       segmentCount={segments.length}
@@ -256,15 +240,17 @@ export function LessonTranslationWorkspace({
       onEditAgain={editAgain}
       onMove={move}
      />
-     {attemptSaveError ? (
+     {work.saveError ? (
       <Typography as="p" variant="caption" tone="danger">
-       {attemptSaveError}
+       {work.saveError}
       </Typography>
      ) : null}
-     {checked && score !== null && summary !== null ? (
+     {!isChecked && previous ? <PreviousTranslationResult answer={previous} /> : null}
+     {isChecked && score !== null && summary !== null ? (
       <TranslationEvaluationCard
        score={score}
-       history={history}
+       history={attempts}
+       attemptCount={Math.max(attempts.length, savedAnswers?.answers.get(key)?.attempt_count ?? 0)}
        diff={diff}
        summary={summary}
        direction={direction}

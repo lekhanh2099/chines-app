@@ -2,6 +2,7 @@ import {
  isListeningSkillBookKey,
  type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
+import { wordTableColumns } from "@/features/hanzihome/static-json/lesson-words";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import type { ReaderAnnotation } from "@/features/reader/runtime/reader-services";
@@ -25,50 +26,25 @@ export function isChineseOnlyText(value: string) {
  return value.replace(nonChineseTextPattern, "").trim().length === value.trim().length;
 }
 
-function tableColumns(block: TextbookLesson["sections"][number]["blocks"][number]) {
- const headers = block.rows[0] ?? [];
- const pinyinColumnIndex = headers.findIndex((header) => /pinyin/iu.test(header));
- const hanziColumnIndex = headers.findIndex((header) =>
-  /tiếng trung|giản thể|hán tự|từ vựng|^từ$/iu.test(header),
- );
- return { headers, pinyinColumnIndex, hanziColumnIndex };
-}
-
 export function businessChineseTableColumns(
  block: TextbookLesson["sections"][number]["blocks"][number],
  displayMode: LessonDisplayMode,
  answerVisible: boolean,
 ) {
- const columns = tableColumns(block);
- const visibleColumnIndexes = columns.headers
+ const headers = block.rows[0] ?? [];
+ const { hanzi: hanziColumnIndex, pinyin: pinyinColumnIndex } = wordTableColumns(headers);
+ const visibleColumnIndexes = headers
   .map((header, index) => ({ header, index }))
   .filter(({ header }) => displayMode.showMeaning || !/tiếng việt|nghĩa|hán việt/iu.test(header))
   .filter(({ index }) => answerVisible || !block.answerColumnIndexes?.includes(index))
   .map(({ index }) => index);
  return {
-  ...columns,
-  isVocabularyTable: columns.hanziColumnIndex >= 0 && columns.pinyinColumnIndex >= 0,
+  headers,
+  hanziColumnIndex,
+  pinyinColumnIndex,
+  isVocabularyTable: hanziColumnIndex >= 0 && pinyinColumnIndex >= 0,
   visibleColumnIndexes,
  };
-}
-
-export function isCanonicalVocabularyTable(
- block: TextbookLesson["sections"][number]["blocks"][number],
- vocabulary: TextbookLesson["vocab"],
-) {
- const { pinyinColumnIndex, hanziColumnIndex } = tableColumns(block);
- const rows = block.rows.slice(1);
-
- return (
-  hanziColumnIndex >= 0 &&
-  pinyinColumnIndex >= 0 &&
-  rows.length === vocabulary.length &&
-  vocabulary.every(
-   (item, index) =>
-    rows[index]?.[hanziColumnIndex] === item.hanzi &&
-    rows[index]?.[pinyinColumnIndex] === item.pinyin,
-  )
- );
 }
 
 export function pairedTextbookTranslations(sections: TextbookLesson["sections"]) {
@@ -213,7 +189,7 @@ export function parseExercisePromptTurns(
  return { itemNumber, turns };
 }
 
-type ParsedPracticeExerciseItem = {
+export type ParsedPracticeExerciseItem = {
  prompt: string;
  displayPrompt: string;
  answer: string;
@@ -383,14 +359,10 @@ export function businessChineseTabAvailable(
  );
 }
 
-export function businessChineseVocabularyTableIds(
- sections: TextbookLesson["sections"],
- vocabulary: TextbookLesson["vocab"],
-) {
+/** The tables that show the lesson's own word list, which the vocabulary view shows as cards. */
+export function businessChineseVocabularyTableIds(sections: TextbookLesson["sections"]) {
  return sections.flatMap((section) =>
-  section.blocks
-   .filter((block) => isCanonicalVocabularyTable(block, vocabulary))
-   .map((block) => block.id),
+  section.blocks.filter((block) => block.listsLessonWords).map((block) => block.id),
  );
 }
 
@@ -612,52 +584,23 @@ function isLessonSupplementalVocabSection(section: TextbookLesson["sections"][nu
 
 /**
  * Returns every vocabulary item belonging to a textbook lesson: canonical
- * `lesson.vocab` followed by supplemental lesson vocabulary tables (extra
- * readings, proper nouns, secondary 生词 tables), deduplicated by Hanzi +
- * Pinyin while excluding multi-lesson book-summary appendices.
+ * `lesson.vocab` followed by the words of supplemental lesson vocabulary tables
+ * (extra readings, proper nouns, secondary 生词 tables), each word once, while
+ * excluding multi-lesson book-summary appendices.
  */
 export function collectTextbookLessonVocabulary(lesson: TextbookLesson): TextbookLesson["vocab"] {
  const items: TextbookLesson["vocab"] = [...lesson.vocab];
- const seen = new Set(
-  lesson.vocab.map((item) => `${item.hanzi.trim()}::${item.pinyin.trim().toLowerCase()}`),
- );
+ const seen = new Set(lesson.vocab.map((item) => item.wordId));
 
  for (const section of lesson.sections) {
   if (!isLessonSupplementalVocabSection(section)) continue;
   for (const block of section.blocks) {
-   if (block.type !== "table" || block.rows.length < 2) continue;
-   if (isCanonicalVocabularyTable(block, lesson.vocab)) continue;
-
-   const { headers, hanziColumnIndex, pinyinColumnIndex } = tableColumns(block);
-   if (hanziColumnIndex < 0 || pinyinColumnIndex < 0) continue;
-   if (headers.some((header) => /^bài$/iu.test(header.trim()))) continue;
-
-   const traditionalColumnIndex = headers.findIndex((header) => /phồn thể/iu.test(header));
-   const posColumnIndex = headers.findIndex((header) => /từ loại/iu.test(header));
-   const hanvietColumnIndex = headers.findIndex((header) => /hán việt/iu.test(header));
-   const meaningColumnIndex = headers.findIndex((header) =>
-    /dịch nghĩa|nghĩa tiếng việt|^nghĩa$/iu.test(header),
-   );
-
-   block.rows.slice(1).forEach((row, rowIndex) => {
-    const hanzi = (row[hanziColumnIndex] ?? "").trim();
-    const pinyin = (row[pinyinColumnIndex] ?? "").trim();
-    if (!hanzi) return;
-
-    const dedupeKey = `${hanzi}::${pinyin.toLowerCase()}`;
-    if (seen.has(dedupeKey)) return;
-    seen.add(dedupeKey);
-
-    items.push({
-     id: `${block.id}-vocab-${rowIndex + 1}`,
-     hanzi,
-     traditional: traditionalColumnIndex >= 0 ? (row[traditionalColumnIndex] ?? "").trim() : "",
-     pinyin,
-     pos: posColumnIndex >= 0 ? (row[posColumnIndex] ?? "").trim() : "",
-     hanviet: hanvietColumnIndex >= 0 ? (row[hanvietColumnIndex] ?? "").trim() : "",
-     meaning: meaningColumnIndex >= 0 ? (row[meaningColumnIndex] ?? "").trim() : "",
-    });
-   });
+   if (block.rows[0]?.some((header) => /^bài$/iu.test(header.trim()))) continue;
+   for (const word of block.words ?? []) {
+    if (seen.has(word.wordId)) continue;
+    seen.add(word.wordId);
+    items.push(word);
+   }
   }
  }
 
@@ -670,9 +613,7 @@ export function textbookLessonToReviewLesson(lesson: TextbookLesson): HanziHomeL
  const vocabularyTable = lesson.sections
   .filter((section) => section.category === "vocab")
   .flatMap((section) => section.blocks)
-  .find(
-   (block) => block.rows[0]?.includes("Ví dụ") && isCanonicalVocabularyTable(block, lesson.vocab),
-  );
+  .find((block) => block.listsLessonWords && block.rows[0]?.includes("Ví dụ"));
  const headers = vocabularyTable?.rows[0] ?? [];
  const sourceIndex = headers.indexOf("Nhóm");
  const exampleIndex = headers.indexOf("Ví dụ");
@@ -758,6 +699,8 @@ export function textbookLessonToReviewLesson(lesson: TextbookLesson): HanziHomeL
    examples,
    runtimeId: item.id,
    lessonId: lesson.id,
+   wordId: item.wordId,
+   placeId: item.id,
    category: item.pos || "vocab",
    tone: "",
    detailSections: [],

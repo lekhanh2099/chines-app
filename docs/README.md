@@ -4,7 +4,8 @@
 
 ## Flow chính
 
-- **Course → lesson → học/chỉnh content:** [current architecture](architecture/current-system.md), [Reader/Pinyin](refactors/unified-reader-architecture-2026-08-18.md), [content ownership](adr/0002-content-ownership.md), [lesson resources](adr/0004-lesson-resource-boundaries.md). Contract Memory Tips nằm trong current architecture.
+- **Kim chỉ nam:** nội dung dùng chung (bài khóa, bài tập, từ trong sách, bộ thủ) là JSON trong source; Supabase chỉ giữ dữ liệu của người học và gọi nội dung bằng id ([ADR 0001](adr/0001-shared-content-and-learner-data.md)). Thêm hoặc sửa bài: [luật giữ id](../src/features/hanzihome/AGENTS.md#content-ids).
+- **Course → lesson → học, lưu và hiện lại đáp án:** [current architecture](architecture/current-system.md), [Reader/Pinyin](refactors/unified-reader-architecture-2026-08-18.md), [content ownership](adr/0002-content-ownership.md), [lesson resources](adr/0004-lesson-resource-boundaries.md).
 - **Reader → notes → offline/sync:** [annotation/cache/offline contract](architecture/reader-annotations-offline-and-sync.md).
 - **Nghe thụ động → playlist → trình phát theo mọi trang:** [hành vi và điểm mở rộng](architecture/passive-listening.md).
 - **AI/BYOK và Daily Reading:** [runtime/task routing](architecture/ai-runtime-byok.md), [operations](architecture/ai-runtime-daily-reading-operations.md), [source acquisition](architecture/daily-reading-generation-handoff.md).
@@ -13,7 +14,7 @@
 
 ## Development và verification
 
-- [Frontend structure/state ownership](architecture/frontend-structure.md), [Supabase runtime source](adr/0001-supabase-runtime-source.md).
+- [Frontend structure/state ownership](architecture/frontend-structure.md), [sao lưu và khôi phục database](architecture/current-system.md#backup-and-restore).
 - [Contribution/commands](../CONTRIBUTING.md), [risk/confirmation](agent/risk-confirmation.md).
 - [Solo AI engineering workflow v1](agent/solo-ai-engineering-workflow.md) adapts the research blueprint to HanziHome, preserves existing ownership and remains unvalidated by a pilot; it grants no authority to install tools, publish or deploy.
 - [AGENTS.md](../AGENTS.md) là owner routing của năm core skills: architecture/state, UI, content editing, test review và Supabase. Hướng dẫn bảo trì skills cũng nằm tại đó; không giữ inventory/scorecard riêng.

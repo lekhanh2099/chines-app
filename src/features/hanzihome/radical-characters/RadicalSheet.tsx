@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { useUnsavedDraftGuard } from "@/components/layout/navigation/UnsavedDraftNavigationGuard";
 import {
  DetailSheet,
  DetailSheetNeighbour,
@@ -14,7 +15,7 @@ import { Typography } from "@/components/ui/display/typography";
 import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { radicalForms } from "@/features/hanzihome/components/radical-workspace-utils";
 import type { StaticRadicalData } from "@/features/hanzihome/types";
-import { VocabularyWordPanel } from "@/features/hanzihome/vocabulary-index/VocabularyWordPanel";
+import { VocabularyWordPane } from "@/features/hanzihome/vocabulary-index/VocabularyWordPane";
 import { VocabularyWordSheetContext } from "@/features/hanzihome/vocabulary-index/vocabulary-word-sheet-context";
 
 import { RadicalCharacterDetail } from "./RadicalCharacterDetail";
@@ -52,6 +53,9 @@ function OpenRadicalSheet({
  // What lies over the radical; empty strings while nothing does.
  const [hanzi, setHanzi] = useState("");
  const [word, setWord] = useState("");
+ const [editWordId, setEditWordId] = useState("");
+ // Asks first while the edit form of a word holds text that is not saved.
+ const leaveWord = useUnsavedDraftGuard(false);
  const set = characterIndex.data?.sets.find((item) => item.radicalId === radical.id);
  const characters = set?.groups.flatMap((group) => group.characters) ?? [];
  const characterPosition = characters.findIndex((item) => item.hanzi === hanzi);
@@ -72,7 +76,11 @@ function OpenRadicalSheet({
    setWord("");
   }
  };
- const back = word ? () => setWord("") : character ? () => setHanzi("") : undefined;
+ const back = word
+  ? () => leaveWord(() => setWord(""))
+  : character
+    ? () => setHanzi("")
+    : undefined;
 
  const radicalNeighbour = (neighbour: StaticRadicalData, isNext: boolean) => {
   const [form = neighbour.radical] = radicalForms(neighbour.radical);
@@ -102,7 +110,7 @@ function OpenRadicalSheet({
  return (
   <DetailSheet
    open={open}
-   onOpenChange={changeOpen}
+   onOpenChange={(nextOpen) => leaveWord(() => changeOpen(nextOpen))}
    onBack={back}
    title={
     word
@@ -150,7 +158,17 @@ function OpenRadicalSheet({
     ) : null
    }
   >
-   <VocabularyWordSheetContext value={{ isAvailable: true, openWord: setWord, activeHanzi: word }}>
+   <VocabularyWordSheetContext
+    value={{
+     isAvailable: true,
+     openWord: (nextWord, nextEditWordId = "") => {
+      setWord(nextWord.trim());
+      setEditWordId(nextEditWordId);
+     },
+     closeWord: () => setWord(""),
+     activeHanzi: word,
+    }}
+   >
     <DetailSheetPane key={radical.id} isCovered={Boolean(character)}>
      <RadicalDetail radical={radical} onOpenCharacter={setHanzi} />
     </DetailSheetPane>
@@ -160,9 +178,7 @@ function OpenRadicalSheet({
      </DetailSheetPane>
     ) : null}
     {word ? (
-     <DetailSheetPane key={`word:${word}`}>
-      <VocabularyWordPanel hanzi={word} />
-     </DetailSheetPane>
+     <VocabularyWordPane key={`word:${word}:${editWordId}`} hanzi={word} editWordId={editWordId} />
     ) : null}
    </VocabularyWordSheetContext>
   </DetailSheet>

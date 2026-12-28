@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { Typography } from "@/components/ui/display/typography";
 import { DEFAULT_LESSON_DISPLAY_MODE } from "@/features/hanzihome/components/lesson-overview/types";
-import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
+import { useLearningState, useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
+import { editReaderVocabulary } from "@/features/hanzihome/vocabulary-index/learner-words";
 import {
  formatContextualReadingPinyin,
  getContextualReadingUnits,
@@ -48,7 +49,7 @@ import {
 import { ReaderDocumentStudyTabs } from "@/features/reading/workspaces/ReaderDocumentStudyTabs";
 
 export const ReaderDocumentStudy = memo(function ReaderDocumentStudy({
- resource,
+ resource: shippedResource,
  stateOwner = "reader",
  backHref = "/hsk",
  backLabel,
@@ -62,6 +63,13 @@ export const ReaderDocumentStudy = memo(function ReaderDocumentStudy({
  navigationDocuments?: ReadonlyArray<ReaderDocumentRow>;
  stickyParentTabs?: boolean;
 }) {
+ const edits = useWordEdits();
+ const resource = useMemo(() => {
+  const vocabulary = editReaderVocabulary(shippedResource.vocabulary, edits);
+  return vocabulary === shippedResource.vocabulary
+   ? shippedResource
+   : { ...shippedResource, vocabulary };
+ }, [edits, shippedResource]);
  const study = useReaderStudyState(resource, stateOwner);
  const speech = useMandarinReaderSpeechService();
  const learning = useLearningState();

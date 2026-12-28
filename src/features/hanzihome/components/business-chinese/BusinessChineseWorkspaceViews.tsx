@@ -1,6 +1,6 @@
 "use client";
 
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import type { ReactNode } from "react";
 import { Typography } from "@/components/ui/display/typography";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import {
@@ -14,6 +14,7 @@ import {
  BusinessChineseReviewView,
  type BusinessChineseReviewMode,
 } from "./BusinessChineseReviewView";
+import type { OpenedPractice } from "./BusinessChinesePracticeHeader";
 import { BusinessChineseSectionsView } from "./BusinessChineseSectionsView";
 import {
  BusinessChineseTextListeningBar,
@@ -59,9 +60,9 @@ export function BusinessChineseWorkspaceViews({
  onRevealSection,
  showGrammarNavigation,
  focusMode,
- isInteractivePracticeOpen,
- onInteractivePracticeOpenChange,
-}: {
+ openedItems,
+ onOpenItems,
+}: OpenedPractice & {
  lesson: TextbookLesson;
  activeView: string;
  onActiveViewChange: (value: string) => void;
@@ -86,8 +87,6 @@ export function BusinessChineseWorkspaceViews({
  onRevealSection: (sectionId: string) => void;
  showGrammarNavigation: boolean;
  focusMode: boolean;
- isInteractivePracticeOpen: boolean;
- onInteractivePracticeOpenChange: Dispatch<SetStateAction<boolean>>;
 }) {
  const { pairedTranslations, contentSections, canonicalVocabularyTableIds, visibleSections } =
   lessonSections;
@@ -182,8 +181,8 @@ export function BusinessChineseWorkspaceViews({
      translationSegments={practice.translationSegments}
      dictationEntryCount={practice.dictationEntryCount}
      practiceItems={practice.universalTextbookPracticeItems}
-     isInteractivePracticeOpen={isInteractivePracticeOpen}
-     onInteractivePracticeOpenChange={onInteractivePracticeOpenChange}
+     openedItems={openedItems}
+     onOpenItems={onOpenItems}
      pip={pip}
     />
    ) : null}

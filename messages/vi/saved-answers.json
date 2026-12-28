@@ -1,0 +1,18 @@
+{
+ "label": "Bài làm đã lưu",
+ "done": "Đã làm {done}/{total} câu",
+ "correct": "{count} đúng",
+ "incorrect": "{count} chưa đúng",
+ "needsReview": "{count} cần xem lại",
+ "waiting": "{count} câu chờ gửi, có mạng sẽ tự lưu",
+ "loading": "Đang tải bài làm cũ…",
+ "loadFailed": "Chưa tải được bài làm cũ, có mạng sẽ tải lại",
+ "showPrevious": "Hiện bài làm cũ",
+ "continue": "Làm tiếp",
+ "redoNeedsReview": "Làm lại {count} câu cần xem",
+ "previousResult": "Lần trước, {date}: {result, select, correct {đúng} incorrect {chưa đúng} needsReview {cần xem lại} other {đã làm}}",
+ "previousScore": "Lần trước, {date}: {percent}%",
+ "attempt": "Lần thứ {count}, {date}",
+ "saveFailed": "Chưa lưu được câu vừa làm.",
+ "saveAgain": "Lưu lại"
+}

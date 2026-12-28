@@ -32,16 +32,14 @@ const emptyCatalogData: HanziHomeCatalogData = {
 
 export function useHanziHomeCatalogQuery({
  includeLessons = false,
- includeRadicals = false,
  enabled = true,
 }: {
  includeLessons?: boolean;
- includeRadicals?: boolean;
  enabled?: boolean;
 } = {}) {
  const query = useQuery({
-  queryKey: hanzihomeQueryKeys.catalog(includeLessons, includeRadicals),
-  queryFn: () => fetchHanziHomeCatalog({ includeLessons, includeRadicals }),
+  queryKey: hanzihomeQueryKeys.catalog(includeLessons),
+  queryFn: () => fetchHanziHomeCatalog({ includeLessons }),
   staleTime: catalogStaleTime,
   gcTime: 30 * 60 * 1000,
   retry: false,
@@ -61,7 +59,6 @@ export function useHanziHomeCatalogQuery({
 export function useHanziHomeCatalogData(
  options: {
   includeLessons?: boolean;
-  includeRadicals?: boolean;
   enabled?: boolean;
  } = {},
 ) {

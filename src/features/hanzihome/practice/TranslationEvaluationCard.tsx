@@ -142,7 +142,9 @@ function TranslationSummaryBadges({ summary }: TranslationSummaryBadgesProps) {
 
 type TranslationEvaluationCardProps = {
  score: number;
- history: TranslationAttempt[];
+ history: readonly TranslationAttempt[];
+ /** How often the learner has translated this segment, earlier visits included. */
+ attemptCount: number;
  diff: TranslationDiffToken[];
  summary: TranslationDiffSummary;
  direction: TranslationDirection;
@@ -159,6 +161,7 @@ type TranslationEvaluationCardProps = {
 export function TranslationEvaluationCard({
  score,
  history,
+ attemptCount,
  diff,
  summary,
  direction,
@@ -193,7 +196,7 @@ export function TranslationEvaluationCard({
       {badgeLabel}
      </Badge>
      <Typography as="span" variant="caption" tone="muted">
-      Lần thử {history.length}
+      Lần thử {attemptCount}
      </Typography>
      {history.length > 1 ? (
       <Typography as="span" variant="caption" tone="muted">

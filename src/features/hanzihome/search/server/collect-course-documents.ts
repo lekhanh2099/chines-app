@@ -28,7 +28,6 @@ export function courseItemToSearchDocument(indexItem: HanziHomeSearchIndexItem):
  };
 }
 
-/** Radicals as stored in the database; they are shared seed content, not owned by a user. */
 export function collectRadicalDocuments(radicals: readonly StaticRadicalData[]) {
  return buildHanziHomeRadicalSearchItems(radicals).map(courseItemToSearchDocument);
 }

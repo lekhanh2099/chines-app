@@ -80,6 +80,8 @@ function mergeCustomVocabItem(
 ): CustomVocabItem {
  return {
   id: remote.id,
+  wordId: mergeScalarField(base.wordId, local.wordId, remote.wordId),
+  placeId: mergeScalarField(base.placeId, local.placeId, remote.placeId),
   hanzi: mergeScalarField(base.hanzi, local.hanzi, remote.hanzi),
   pinyin: mergeScalarField(base.pinyin, local.pinyin, remote.pinyin),
   meaning: mergeScalarField(base.meaning, local.meaning, remote.meaning),
@@ -127,6 +129,21 @@ function mergeCustomVocabList(
  return Array.from(mergedMap.values());
 }
 
+/** Each word or meaning on its own: what this device edited or undid since `base` applies. */
+function mergeEdits<Edit extends { editedAt: string }>(
+ base: Record<string, Edit> = {},
+ local: Record<string, Edit> = {},
+ remote: Record<string, Edit> = {},
+): Record<string, Edit> {
+ const merged = { ...remote };
+ for (const key of new Set([...Object.keys(base), ...Object.keys(local)])) {
+  if (local[key]?.editedAt === base[key]?.editedAt) continue;
+  if (local[key]) merged[key] = local[key];
+  else delete merged[key];
+ }
+ return merged;
+}
+
 /** Per book, the later study time wins; books only one side knows are kept. */
 function mergeLatestTimestamps(
  local: UserLearningState["settings"]["bookLastStudiedAt"],
@@ -149,7 +166,8 @@ function mergeLatestTimestamps(
  * - lesson display settings merge per nested field against the product defaults when absent;
  * - per-book study times (`bookLastStudiedAt`) keep the later timestamp per book, so recency
  *   from either generation survives and the most recent book is the same on every device;
- * - bookmark arrays are membership sets: local add/remove deltas apply to the latest remote set.
+ * - bookmark arrays are membership sets: local add/remove deltas apply to the latest remote set;
+ * - edits of store words merge per word and per place; an edit undone here stays undone.
  */
 export function mergeLearningStateAfterConflict({
  base,
@@ -272,6 +290,20 @@ export function mergeLearningStateAfterConflict({
  );
  if (mergedCustomVocab === undefined) delete settings.customVocab;
  else settings.customVocab = mergedCustomVocab;
+ if (base.settings.wordEdits ?? local.settings.wordEdits ?? remote.settings.wordEdits) {
+  settings.wordEdits = mergeEdits(
+   base.settings.wordEdits,
+   local.settings.wordEdits,
+   remote.settings.wordEdits,
+  );
+ }
+ if (base.settings.meaningEdits ?? local.settings.meaningEdits ?? remote.settings.meaningEdits) {
+  settings.meaningEdits = mergeEdits(
+   base.settings.meaningEdits,
+   local.settings.meaningEdits,
+   remote.settings.meaningEdits,
+  );
+ }
 
  const bookmarks = {
   lessons: mergeMembershipList(

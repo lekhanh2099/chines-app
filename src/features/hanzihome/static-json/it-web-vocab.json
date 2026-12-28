@@ -15,8 +15,7 @@
    "items": [
     {
      "id": "it-group-1-word-01",
-     "hanzi": "需求",
-     "pinyin": "xūqiú",
+     "word": "需求",
      "meaning": "yêu cầu, nhu cầu về sản phẩm/tính năng",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -27,8 +26,7 @@
     },
     {
      "id": "it-group-1-word-02",
-     "hanzi": "功能",
-     "pinyin": "gōngnéng",
+     "word": "功能",
      "meaning": "chức năng",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -58,8 +56,7 @@
     },
     {
      "id": "it-group-1-word-03",
-     "hanzi": "要求",
-     "pinyin": "yāoqiú",
+     "word": "要求",
      "meaning": "yêu cầu, tiêu chí cần đáp ứng",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -77,8 +74,7 @@
     },
     {
      "id": "it-group-1-word-04",
-     "hanzi": "想法",
-     "pinyin": "xiǎngfǎ",
+     "word": "想法",
      "meaning": "ý tưởng, suy nghĩ",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -89,8 +85,7 @@
     },
     {
      "id": "it-group-1-word-05",
-     "hanzi": "意见",
-     "pinyin": "yìjiàn",
+     "word": "意见",
      "meaning": "ý kiến",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -101,8 +96,7 @@
     },
     {
      "id": "it-group-1-word-06",
-     "hanzi": "建议",
-     "pinyin": "jiànyì",
+     "word": "建议",
      "meaning": "đề xuất, gợi ý",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -113,8 +107,7 @@
     },
     {
      "id": "it-group-1-word-07",
-     "hanzi": "方案",
-     "pinyin": "fāng'àn",
+     "word": "方案",
      "meaning": "phương án, giải pháp",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -125,8 +118,7 @@
     },
     {
      "id": "it-group-1-word-08",
-     "hanzi": "参考",
-     "pinyin": "cānkǎo",
+     "word": "参考",
      "meaning": "tham khảo",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -137,8 +129,7 @@
     },
     {
      "id": "it-group-1-word-09",
-     "hanzi": "示例",
-     "pinyin": "shìlì",
+     "word": "示例",
      "meaning": "ví dụ mẫu",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -149,8 +140,7 @@
     },
     {
      "id": "it-group-1-word-10",
-     "hanzi": "确认",
-     "pinyin": "quèrèn",
+     "word": "确认",
      "meaning": "xác nhận",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -174,8 +164,7 @@
     },
     {
      "id": "it-group-1-word-11",
-     "hanzi": "核对",
-     "pinyin": "héduì",
+     "word": "核对",
      "meaning": "đối chiếu, kiểm tra lại",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -186,8 +175,7 @@
     },
     {
      "id": "it-group-1-word-12",
-     "hanzi": "澄清",
-     "pinyin": "chéngqīng",
+     "word": "澄清",
      "meaning": "làm rõ một vấn đề",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -198,8 +186,7 @@
     },
     {
      "id": "it-group-1-word-13",
-     "hanzi": "沟通",
-     "pinyin": "gōutōng",
+     "word": "沟通",
      "meaning": "trao đổi, giao tiếp công việc",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -210,8 +197,7 @@
     },
     {
      "id": "it-group-1-word-14",
-     "hanzi": "讨论",
-     "pinyin": "tǎolùn",
+     "word": "讨论",
      "meaning": "thảo luận",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -222,8 +208,7 @@
     },
     {
      "id": "it-group-1-word-15",
-     "hanzi": "反馈",
-     "pinyin": "fǎnkuì",
+     "word": "反馈",
      "meaning": "phản hồi, góp ý",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -234,8 +219,7 @@
     },
     {
      "id": "it-group-1-word-16",
-     "hanzi": "回复",
-     "pinyin": "huífù",
+     "word": "回复",
      "meaning": "trả lời tin nhắn, email",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -246,8 +230,7 @@
     },
     {
      "id": "it-group-1-word-17",
-     "hanzi": "跟进",
-     "pinyin": "gēnjìn",
+     "word": "跟进",
      "meaning": "theo dõi và tiếp tục xử lý",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -258,8 +241,7 @@
     },
     {
      "id": "it-group-1-word-18",
-     "hanzi": "修改",
-     "pinyin": "xiūgǎi",
+     "word": "修改",
      "meaning": "sửa đổi nội dung, tính năng, mã",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -270,8 +252,7 @@
     },
     {
      "id": "it-group-1-word-19",
-     "hanzi": "调整",
-     "pinyin": "tiáozhěng",
+     "word": "调整",
      "meaning": "điều chỉnh",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -295,8 +276,7 @@
     },
     {
      "id": "it-group-1-word-20",
-     "hanzi": "优化",
-     "pinyin": "yōuhuà",
+     "word": "优化",
      "meaning": "tối ưu, cải thiện",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -307,8 +287,7 @@
     },
     {
      "id": "it-group-1-word-21",
-     "hanzi": "补充",
-     "pinyin": "bǔchōng",
+     "word": "补充",
      "meaning": "bổ sung",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -319,8 +298,7 @@
     },
     {
      "id": "it-group-1-word-22",
-     "hanzi": "删除",
-     "pinyin": "shānchú",
+     "word": "删除",
      "meaning": "xóa",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -331,8 +309,7 @@
     },
     {
      "id": "it-group-1-word-23",
-     "hanzi": "保留",
-     "pinyin": "bǎoliú",
+     "word": "保留",
      "meaning": "giữ nguyên, giữ lại",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -343,8 +320,7 @@
     },
     {
      "id": "it-group-1-word-24",
-     "hanzi": "替换",
-     "pinyin": "tìhuàn",
+     "word": "替换",
      "meaning": "thay thế",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -355,8 +331,7 @@
     },
     {
      "id": "it-group-1-word-25",
-     "hanzi": "选择",
-     "pinyin": "xuǎnzé",
+     "word": "选择",
      "meaning": "lựa chọn",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -367,8 +342,7 @@
     },
     {
      "id": "it-group-1-word-26",
-     "hanzi": "决定",
-     "pinyin": "juédìng",
+     "word": "决定",
      "meaning": "quyết định",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -379,8 +353,7 @@
     },
     {
      "id": "it-group-1-word-27",
-     "hanzi": "同意",
-     "pinyin": "tóngyì",
+     "word": "同意",
      "meaning": "đồng ý",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -391,8 +364,7 @@
     },
     {
      "id": "it-group-1-word-28",
-     "hanzi": "合适",
-     "pinyin": "héshì",
+     "word": "合适",
      "meaning": "phù hợp",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -403,8 +375,7 @@
     },
     {
      "id": "it-group-1-word-29",
-     "hanzi": "可行",
-     "pinyin": "kěxíng",
+     "word": "可行",
      "meaning": "khả thi",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -415,8 +386,7 @@
     },
     {
      "id": "it-group-1-word-30",
-     "hanzi": "不太合适",
-     "pinyin": "bú tài héshì",
+     "word": "不太合适",
      "meaning": "chưa thật phù hợp",
      "groupId": "it-group-1",
      "groupLabel": "1. Nhận yêu cầu & trao đổi với sếp",
@@ -435,8 +405,7 @@
    "items": [
     {
      "id": "it-group-1b-word-01",
-     "hanzi": "微信",
-     "pinyin": "Wēixìn",
+     "word": "微信",
      "meaning": "WeChat",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -447,8 +416,7 @@
     },
     {
      "id": "it-group-1b-word-02",
-     "hanzi": "群",
-     "pinyin": "qún",
+     "word": "群",
      "meaning": "nhóm chat",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -459,8 +427,7 @@
     },
     {
      "id": "it-group-1b-word-03",
-     "hanzi": "消息",
-     "pinyin": "xiāoxi",
+     "word": "消息",
      "meaning": "tin nhắn, thông tin",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -471,8 +438,7 @@
     },
     {
      "id": "it-group-1b-word-04",
-     "hanzi": "发",
-     "pinyin": "fā",
+     "word": "发",
      "meaning": "gửi (tin nhắn, file)",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -490,8 +456,7 @@
     },
     {
      "id": "it-group-1b-word-05",
-     "hanzi": "收到",
-     "pinyin": "shōudào",
+     "word": "收到",
      "meaning": "nhận được",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -502,8 +467,7 @@
     },
     {
      "id": "it-group-1b-word-06",
-     "hanzi": "链接",
-     "pinyin": "liànjiē",
+     "word": "链接",
      "meaning": "đường liên kết/link",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -514,8 +478,7 @@
     },
     {
      "id": "it-group-1b-word-07",
-     "hanzi": "截图",
-     "pinyin": "jiétú",
+     "word": "截图",
      "meaning": "ảnh chụp màn hình; chụp màn hình",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -526,8 +489,7 @@
     },
     {
      "id": "it-group-1b-word-08",
-     "hanzi": "文件",
-     "pinyin": "wénjiàn",
+     "word": "文件",
      "meaning": "tệp/file",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -538,8 +500,7 @@
     },
     {
      "id": "it-group-1b-word-09",
-     "hanzi": "文档",
-     "pinyin": "wéndàng",
+     "word": "文档",
      "meaning": "tài liệu",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -550,8 +511,7 @@
     },
     {
      "id": "it-group-1b-word-10",
-     "hanzi": "附件",
-     "pinyin": "fùjiàn",
+     "word": "附件",
      "meaning": "tệp đính kèm",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -562,8 +522,7 @@
     },
     {
      "id": "it-group-1b-word-11",
-     "hanzi": "资料",
-     "pinyin": "zīliào",
+     "word": "资料",
      "meaning": "tài liệu, tư liệu/thông tin đầu vào",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -574,8 +533,7 @@
     },
     {
      "id": "it-group-1b-word-12",
-     "hanzi": "内容",
-     "pinyin": "nèiróng",
+     "word": "内容",
      "meaning": "nội dung",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -586,8 +544,7 @@
     },
     {
      "id": "it-group-1b-word-13",
-     "hanzi": "方便",
-     "pinyin": "fāngbiàn",
+     "word": "方便",
      "meaning": "thuận tiện, tiện (làm việc gì)",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -605,8 +562,7 @@
     },
     {
      "id": "it-group-1b-word-14",
-     "hanzi": "麻烦",
-     "pinyin": "máfan",
+     "word": "麻烦",
      "meaning": "phiền, nhờ làm giúp (lời nói lịch sự)",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -624,8 +580,7 @@
     },
     {
      "id": "it-group-1b-word-15",
-     "hanzi": "稍等",
-     "pinyin": "shāoděng",
+     "word": "稍等",
      "meaning": "chờ một lát",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -636,8 +591,7 @@
     },
     {
      "id": "it-group-1b-word-16",
-     "hanzi": "稍后",
-     "pinyin": "shāohòu",
+     "word": "稍后",
      "meaning": "lát nữa, sau một chút",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -655,8 +609,7 @@
     },
     {
      "id": "it-group-1b-word-17",
-     "hanzi": "重新",
-     "pinyin": "chóngxīn",
+     "word": "重新",
      "meaning": "làm lại, lại từ đầu",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -667,8 +620,7 @@
     },
     {
      "id": "it-group-1b-word-18",
-     "hanzi": "具体",
-     "pinyin": "jùtǐ",
+     "word": "具体",
      "meaning": "cụ thể",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -679,8 +631,7 @@
     },
     {
      "id": "it-group-1b-word-19",
-     "hanzi": "清楚",
-     "pinyin": "qīngchu",
+     "word": "清楚",
      "meaning": "rõ ràng",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -691,8 +642,7 @@
     },
     {
      "id": "it-group-1b-word-20",
-     "hanzi": "收集",
-     "pinyin": "shōují",
+     "word": "收集",
      "meaning": "thu thập (nội dung, thông tin)",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -703,8 +653,7 @@
     },
     {
      "id": "it-group-1b-word-21",
-     "hanzi": "整理",
-     "pinyin": "zhěnglǐ",
+     "word": "整理",
      "meaning": "tổng hợp, sắp xếp cho có trật tự",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -715,8 +664,7 @@
     },
     {
      "id": "it-group-1b-word-22",
-     "hanzi": "预算",
-     "pinyin": "yùsuàn",
+     "word": "预算",
      "meaning": "ngân sách dự kiến",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -727,8 +675,7 @@
     },
     {
      "id": "it-group-1b-word-23",
-     "hanzi": "费用",
-     "pinyin": "fèiyòng",
+     "word": "费用",
      "meaning": "chi phí",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -739,8 +686,7 @@
     },
     {
      "id": "it-group-1b-word-24",
-     "hanzi": "效果",
-     "pinyin": "xiàoguǒ",
+     "word": "效果",
      "meaning": "hiệu quả, kết quả thể hiện",
      "groupId": "it-group-1b",
      "groupLabel": "1B. Nhắn WeChat, gửi file & hỏi thông tin",
@@ -759,8 +705,7 @@
    "items": [
     {
      "id": "it-group-2-word-01",
-     "hanzi": "项目",
-     "pinyin": "xiàngmù",
+     "word": "项目",
      "meaning": "dự án",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -771,8 +716,7 @@
     },
     {
      "id": "it-group-2-word-02",
-     "hanzi": "任务",
-     "pinyin": "rènwu",
+     "word": "任务",
      "meaning": "nhiệm vụ",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -783,8 +727,7 @@
     },
     {
      "id": "it-group-2-word-03",
-     "hanzi": "进度",
-     "pinyin": "jìndù",
+     "word": "进度",
      "meaning": "tiến độ",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -795,8 +738,7 @@
     },
     {
      "id": "it-group-2-word-04",
-     "hanzi": "安排",
-     "pinyin": "ānpái",
+     "word": "安排",
      "meaning": "sắp xếp, bố trí",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -814,8 +756,7 @@
     },
     {
      "id": "it-group-2-word-05",
-     "hanzi": "计划",
-     "pinyin": "jìhuà",
+     "word": "计划",
      "meaning": "kế hoạch",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -826,8 +767,7 @@
     },
     {
      "id": "it-group-2-word-06",
-     "hanzi": "排期",
-     "pinyin": "páiqī",
+     "word": "排期",
      "meaning": "lên lịch triển khai, xếp lịch công việc",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -838,8 +778,7 @@
     },
     {
      "id": "it-group-2-word-07",
-     "hanzi": "优先级",
-     "pinyin": "yōuxiānjí",
+     "word": "优先级",
      "meaning": "mức độ ưu tiên",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -850,8 +789,7 @@
     },
     {
      "id": "it-group-2-word-08",
-     "hanzi": "截止时间",
-     "pinyin": "jiézhǐ shíjiān",
+     "word": "截止时间",
      "meaning": "thời hạn chót",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -862,8 +800,7 @@
     },
     {
      "id": "it-group-2-word-09",
-     "hanzi": "预计",
-     "pinyin": "yùjì",
+     "word": "预计",
      "meaning": "dự kiến, ước tính",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -881,8 +818,7 @@
     },
     {
      "id": "it-group-2-word-10",
-     "hanzi": "大概",
-     "pinyin": "dàgài",
+     "word": "大概",
      "meaning": "khoảng chừng, đại khái",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -893,8 +829,7 @@
     },
     {
      "id": "it-group-2-word-11",
-     "hanzi": "按时",
-     "pinyin": "ànshí",
+     "word": "按时",
      "meaning": "đúng hạn",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -905,8 +840,7 @@
     },
     {
      "id": "it-group-2-word-12",
-     "hanzi": "提前",
-     "pinyin": "tíqián",
+     "word": "提前",
      "meaning": "sớm hơn dự kiến",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -917,8 +851,7 @@
     },
     {
      "id": "it-group-2-word-13",
-     "hanzi": "延期",
-     "pinyin": "yánqī",
+     "word": "延期",
      "meaning": "hoãn, dời hạn",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -929,8 +862,7 @@
     },
     {
      "id": "it-group-2-word-14",
-     "hanzi": "推迟",
-     "pinyin": "tuīchí",
+     "word": "推迟",
      "meaning": "lùi thời gian",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -941,8 +873,7 @@
     },
     {
      "id": "it-group-2-word-15",
-     "hanzi": "尽快",
-     "pinyin": "jǐnkuài",
+     "word": "尽快",
      "meaning": "càng sớm càng tốt",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -953,8 +884,7 @@
     },
     {
      "id": "it-group-2-word-16",
-     "hanzi": "优先处理",
-     "pinyin": "yōuxiān chǔlǐ",
+     "word": "优先处理",
      "meaning": "xử lý trước, ưu tiên xử lý",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -965,8 +895,7 @@
     },
     {
      "id": "it-group-2-word-17",
-     "hanzi": "目前",
-     "pinyin": "mùqián",
+     "word": "目前",
      "meaning": "hiện tại, tính đến thời điểm này",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -984,8 +913,7 @@
     },
     {
      "id": "it-group-2-word-18",
-     "hanzi": "暂时",
-     "pinyin": "zànshí",
+     "word": "暂时",
      "meaning": "tạm thời",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -996,8 +924,7 @@
     },
     {
      "id": "it-group-2-word-19",
-     "hanzi": "已经",
-     "pinyin": "yǐjīng",
+     "word": "已经",
      "meaning": "đã",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1039,8 +966,7 @@
     },
     {
      "id": "it-group-2-word-20",
-     "hanzi": "还没",
-     "pinyin": "hái méi",
+     "word": "还没",
      "meaning": "vẫn chưa",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1051,8 +977,7 @@
     },
     {
      "id": "it-group-2-word-21",
-     "hanzi": "正在",
-     "pinyin": "zhèngzài",
+     "word": "正在",
      "meaning": "đang (tiến hành hành động)",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1070,8 +995,7 @@
     },
     {
      "id": "it-group-2-word-22",
-     "hanzi": "完成",
-     "pinyin": "wánchéng",
+     "word": "完成",
      "meaning": "hoàn thành",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1107,8 +1031,7 @@
     },
     {
      "id": "it-group-2-word-23",
-     "hanzi": "做好",
-     "pinyin": "zuòhǎo",
+     "word": "做好",
      "meaning": "làm xong và đạt trạng thái sẵn sàng",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1126,8 +1049,7 @@
     },
     {
      "id": "it-group-2-word-24",
-     "hanzi": "交付",
-     "pinyin": "jiāofù",
+     "word": "交付",
      "meaning": "bàn giao sản phẩm/kết quả",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1138,8 +1060,7 @@
     },
     {
      "id": "it-group-2-word-25",
-     "hanzi": "负责人",
-     "pinyin": "fùzérén",
+     "word": "负责人",
      "meaning": "người phụ trách",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1150,8 +1071,7 @@
     },
     {
      "id": "it-group-2-word-26",
-     "hanzi": "影响",
-     "pinyin": "yǐngxiǎng",
+     "word": "影响",
      "meaning": "ảnh hưởng",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1162,8 +1082,7 @@
     },
     {
      "id": "it-group-2-word-27",
-     "hanzi": "风险",
-     "pinyin": "fēngxiǎn",
+     "word": "风险",
      "meaning": "rủi ro",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1174,8 +1093,7 @@
     },
     {
      "id": "it-group-2-word-28",
-     "hanzi": "依赖",
-     "pinyin": "yīlài",
+     "word": "依赖",
      "meaning": "phụ thuộc vào (điều kiện, hệ thống)",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1186,8 +1104,7 @@
     },
     {
      "id": "it-group-2-word-29",
-     "hanzi": "紧急",
-     "pinyin": "jǐnjí",
+     "word": "紧急",
      "meaning": "khẩn cấp",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1198,8 +1115,7 @@
     },
     {
      "id": "it-group-2-word-30",
-     "hanzi": "重要",
-     "pinyin": "zhòngyào",
+     "word": "重要",
      "meaning": "quan trọng",
      "groupId": "it-group-2",
      "groupLabel": "2. Kế hoạch, tiến độ, báo cáo & deadline",
@@ -1218,8 +1134,7 @@
    "items": [
     {
      "id": "it-group-3-word-01",
-     "hanzi": "网站",
-     "pinyin": "wǎngzhàn",
+     "word": "网站",
      "meaning": "website",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1230,8 +1145,7 @@
     },
     {
      "id": "it-group-3-word-02",
-     "hanzi": "网页",
-     "pinyin": "wǎngyè",
+     "word": "网页",
      "meaning": "trang web",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1242,8 +1156,7 @@
     },
     {
      "id": "it-group-3-word-03",
-     "hanzi": "页面",
-     "pinyin": "yèmiàn",
+     "word": "页面",
      "meaning": "trang/màn hình giao diện",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1273,8 +1186,7 @@
     },
     {
      "id": "it-group-3-word-04",
-     "hanzi": "首页",
-     "pinyin": "shǒuyè",
+     "word": "首页",
      "meaning": "trang chủ",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1285,8 +1197,7 @@
     },
     {
      "id": "it-group-3-word-05",
-     "hanzi": "登录页",
-     "pinyin": "dēnglù yè",
+     "word": "登录页",
      "meaning": "trang đăng nhập",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1297,8 +1208,7 @@
     },
     {
      "id": "it-group-3-word-06",
-     "hanzi": "详情页",
-     "pinyin": "xiángqíng yè",
+     "word": "详情页",
      "meaning": "trang chi tiết",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1309,8 +1219,7 @@
     },
     {
      "id": "it-group-3-word-07",
-     "hanzi": "设置页",
-     "pinyin": "shèzhì yè",
+     "word": "设置页",
      "meaning": "trang cài đặt",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1321,8 +1230,7 @@
     },
     {
      "id": "it-group-3-word-08",
-     "hanzi": "管理后台",
-     "pinyin": "guǎnlǐ hòutái",
+     "word": "管理后台",
      "meaning": "giao diện quản trị (admin dashboard)",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1333,8 +1241,7 @@
     },
     {
      "id": "it-group-3-word-09",
-     "hanzi": "前端",
-     "pinyin": "qiánduān",
+     "word": "前端",
      "meaning": "front-end",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1352,8 +1259,7 @@
     },
     {
      "id": "it-group-3-word-10",
-     "hanzi": "后端",
-     "pinyin": "hòuduān",
+     "word": "后端",
      "meaning": "back-end",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1371,8 +1277,7 @@
     },
     {
      "id": "it-group-3-word-11",
-     "hanzi": "界面",
-     "pinyin": "jièmiàn",
+     "word": "界面",
      "meaning": "giao diện",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1383,8 +1288,7 @@
     },
     {
      "id": "it-group-3-word-12",
-     "hanzi": "设计稿",
-     "pinyin": "shèjìgǎo",
+     "word": "设计稿",
      "meaning": "bản thiết kế giao diện",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1402,8 +1306,7 @@
     },
     {
      "id": "it-group-3-word-13",
-     "hanzi": "效果图",
-     "pinyin": "xiàoguǒtú",
+     "word": "效果图",
      "meaning": "hình minh họa hiệu quả/diện mạo thiết kế",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1414,8 +1317,7 @@
     },
     {
      "id": "it-group-3-word-14",
-     "hanzi": "样式",
-     "pinyin": "yàngshì",
+     "word": "样式",
      "meaning": "kiểu hiển thị, style",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1426,8 +1328,7 @@
     },
     {
      "id": "it-group-3-word-15",
-     "hanzi": "布局",
-     "pinyin": "bùjú",
+     "word": "布局",
      "meaning": "bố cục",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1438,8 +1339,7 @@
     },
     {
      "id": "it-group-3-word-16",
-     "hanzi": "排版",
-     "pinyin": "páibǎn",
+     "word": "排版",
      "meaning": "dàn trang, bố trí văn bản/hình ảnh",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1450,8 +1350,7 @@
     },
     {
      "id": "it-group-3-word-17",
-     "hanzi": "字体",
-     "pinyin": "zìtǐ",
+     "word": "字体",
      "meaning": "phông chữ",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1462,8 +1361,7 @@
     },
     {
      "id": "it-group-3-word-18",
-     "hanzi": "字号",
-     "pinyin": "zìhào",
+     "word": "字号",
      "meaning": "cỡ chữ",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1474,8 +1372,7 @@
     },
     {
      "id": "it-group-3-word-19",
-     "hanzi": "颜色",
-     "pinyin": "yánsè",
+     "word": "颜色",
      "meaning": "màu sắc",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1486,8 +1383,7 @@
     },
     {
      "id": "it-group-3-word-20",
-     "hanzi": "背景",
-     "pinyin": "bèijǐng",
+     "word": "背景",
      "meaning": "nền, background",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1498,8 +1394,7 @@
     },
     {
      "id": "it-group-3-word-21",
-     "hanzi": "边框",
-     "pinyin": "biānkuàng",
+     "word": "边框",
      "meaning": "đường viền",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1510,8 +1405,7 @@
     },
     {
      "id": "it-group-3-word-22",
-     "hanzi": "圆角",
-     "pinyin": "yuánjiǎo",
+     "word": "圆角",
      "meaning": "góc bo tròn",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1522,8 +1416,7 @@
     },
     {
      "id": "it-group-3-word-23",
-     "hanzi": "间距",
-     "pinyin": "jiànjù",
+     "word": "间距",
      "meaning": "khoảng cách",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1534,8 +1427,7 @@
     },
     {
      "id": "it-group-3-word-24",
-     "hanzi": "对齐",
-     "pinyin": "duìqí",
+     "word": "对齐",
      "meaning": "căn chỉnh thẳng hàng",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1546,8 +1438,7 @@
     },
     {
      "id": "it-group-3-word-25",
-     "hanzi": "图片",
-     "pinyin": "túpiàn",
+     "word": "图片",
      "meaning": "hình ảnh",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1558,8 +1449,7 @@
     },
     {
      "id": "it-group-3-word-26",
-     "hanzi": "图标",
-     "pinyin": "túbiāo",
+     "word": "图标",
      "meaning": "biểu tượng, icon",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1570,8 +1460,7 @@
     },
     {
      "id": "it-group-3-word-27",
-     "hanzi": "素材",
-     "pinyin": "sùcái",
+     "word": "素材",
      "meaning": "tài nguyên nội dung như ảnh, icon, video",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1582,8 +1471,7 @@
     },
     {
      "id": "it-group-3-word-28",
-     "hanzi": "文案",
-     "pinyin": "wén'àn",
+     "word": "文案",
      "meaning": "câu chữ/copy hiển thị trên website",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1594,8 +1482,7 @@
     },
     {
      "id": "it-group-3-word-29",
-     "hanzi": "组件",
-     "pinyin": "zǔjiàn",
+     "word": "组件",
      "meaning": "component, thành phần giao diện",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1606,8 +1493,7 @@
     },
     {
      "id": "it-group-3-word-30",
-     "hanzi": "模块",
-     "pinyin": "mókuài",
+     "word": "模块",
      "meaning": "module, khối chức năng",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1618,8 +1504,7 @@
     },
     {
      "id": "it-group-3-word-31",
-     "hanzi": "导航栏",
-     "pinyin": "dǎohánglán",
+     "word": "导航栏",
      "meaning": "thanh điều hướng",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1630,8 +1515,7 @@
     },
     {
      "id": "it-group-3-word-32",
-     "hanzi": "侧边栏",
-     "pinyin": "cèbiānlán",
+     "word": "侧边栏",
      "meaning": "thanh bên",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1642,8 +1526,7 @@
     },
     {
      "id": "it-group-3-word-33",
-     "hanzi": "页脚",
-     "pinyin": "yèjiǎo",
+     "word": "页脚",
      "meaning": "footer",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1654,8 +1537,7 @@
     },
     {
      "id": "it-group-3-word-34",
-     "hanzi": "弹窗",
-     "pinyin": "tánchuāng",
+     "word": "弹窗",
      "meaning": "popup, cửa sổ bật lên",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1666,8 +1548,7 @@
     },
     {
      "id": "it-group-3-word-35",
-     "hanzi": "按钮",
-     "pinyin": "ànniǔ",
+     "word": "按钮",
      "meaning": "nút bấm",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1685,8 +1566,7 @@
     },
     {
      "id": "it-group-3-word-36",
-     "hanzi": "输入框",
-     "pinyin": "shūrùkuāng",
+     "word": "输入框",
      "meaning": "ô nhập liệu",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1697,8 +1577,7 @@
     },
     {
      "id": "it-group-3-word-37",
-     "hanzi": "下拉菜单",
-     "pinyin": "xiàlā càidān",
+     "word": "下拉菜单",
      "meaning": "menu thả xuống",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1709,8 +1588,7 @@
     },
     {
      "id": "it-group-3-word-38",
-     "hanzi": "表单",
-     "pinyin": "biǎodān",
+     "word": "表单",
      "meaning": "form",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1721,8 +1599,7 @@
     },
     {
      "id": "it-group-3-word-39",
-     "hanzi": "表格",
-     "pinyin": "biǎogé",
+     "word": "表格",
      "meaning": "bảng",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1733,8 +1610,7 @@
     },
     {
      "id": "it-group-3-word-40",
-     "hanzi": "列表",
-     "pinyin": "lièbiǎo",
+     "word": "列表",
      "meaning": "danh sách",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1745,8 +1621,7 @@
     },
     {
      "id": "it-group-3-word-41",
-     "hanzi": "响应式",
-     "pinyin": "xiǎngyìngshì",
+     "word": "响应式",
      "meaning": "responsive",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1757,8 +1632,7 @@
     },
     {
      "id": "it-group-3-word-42",
-     "hanzi": "适配",
-     "pinyin": "shìpèi",
+     "word": "适配",
      "meaning": "điều chỉnh để tương thích màn hình/thiết bị",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1769,8 +1643,7 @@
     },
     {
      "id": "it-group-3-word-43",
-     "hanzi": "手机端",
-     "pinyin": "shǒujī duān",
+     "word": "手机端",
      "meaning": "giao diện phía điện thoại",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1781,8 +1654,7 @@
     },
     {
      "id": "it-group-3-word-44",
-     "hanzi": "电脑端",
-     "pinyin": "diànnǎo duān",
+     "word": "电脑端",
      "meaning": "giao diện phía máy tính",
      "groupId": "it-group-3",
      "groupLabel": "3. Website, trang và giao diện (FE/UI)",
@@ -1801,8 +1673,7 @@
    "items": [
     {
      "id": "it-group-4-word-01",
-     "hanzi": "点击",
-     "pinyin": "diǎnjī",
+     "word": "点击",
      "meaning": "nhấp/chạm vào",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1820,8 +1691,7 @@
     },
     {
      "id": "it-group-4-word-02",
-     "hanzi": "进入",
-     "pinyin": "jìnrù",
+     "word": "进入",
      "meaning": "đi vào một trang/mục",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1832,8 +1702,7 @@
     },
     {
      "id": "it-group-4-word-03",
-     "hanzi": "跳转",
-     "pinyin": "tiàozhuǎn",
+     "word": "跳转",
      "meaning": "điều hướng/chuyển sang trang khác",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1851,8 +1720,7 @@
     },
     {
      "id": "it-group-4-word-04",
-     "hanzi": "返回",
-     "pinyin": "fǎnhuí",
+     "word": "返回",
      "meaning": "quay lại; trả về dữ liệu, tùy ngữ cảnh",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1870,8 +1738,7 @@
     },
     {
      "id": "it-group-4-word-05",
-     "hanzi": "打开",
-     "pinyin": "dǎkāi",
+     "word": "打开",
      "meaning": "mở",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1882,8 +1749,7 @@
     },
     {
      "id": "it-group-4-word-06",
-     "hanzi": "关闭",
-     "pinyin": "guānbì",
+     "word": "关闭",
      "meaning": "đóng/tắt",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1894,8 +1760,7 @@
     },
     {
      "id": "it-group-4-word-07",
-     "hanzi": "显示",
-     "pinyin": "xiǎnshì",
+     "word": "显示",
      "meaning": "hiển thị",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1906,8 +1771,7 @@
     },
     {
      "id": "it-group-4-word-08",
-     "hanzi": "隐藏",
-     "pinyin": "yǐncáng",
+     "word": "隐藏",
      "meaning": "ẩn",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1918,8 +1782,7 @@
     },
     {
      "id": "it-group-4-word-09",
-     "hanzi": "加载",
-     "pinyin": "jiāzài",
+     "word": "加载",
      "meaning": "tải dữ liệu/tài nguyên để hiển thị",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1930,8 +1793,7 @@
     },
     {
      "id": "it-group-4-word-10",
-     "hanzi": "刷新",
-     "pinyin": "shuāxīn",
+     "word": "刷新",
      "meaning": "làm mới/reload",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1942,8 +1804,7 @@
     },
     {
      "id": "it-group-4-word-11",
-     "hanzi": "输入",
-     "pinyin": "shūrù",
+     "word": "输入",
      "meaning": "nhập",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1954,8 +1815,7 @@
     },
     {
      "id": "it-group-4-word-12",
-     "hanzi": "搜索",
-     "pinyin": "sōusuǒ",
+     "word": "搜索",
      "meaning": "tìm kiếm",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1966,8 +1826,7 @@
     },
     {
      "id": "it-group-4-word-13",
-     "hanzi": "筛选",
-     "pinyin": "shāixuǎn",
+     "word": "筛选",
      "meaning": "lọc theo điều kiện",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1978,8 +1837,7 @@
     },
     {
      "id": "it-group-4-word-14",
-     "hanzi": "排序",
-     "pinyin": "páixù",
+     "word": "排序",
      "meaning": "sắp xếp theo thứ tự",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -1990,8 +1848,7 @@
     },
     {
      "id": "it-group-4-word-15",
-     "hanzi": "分页",
-     "pinyin": "fēnyè",
+     "word": "分页",
      "meaning": "phân trang",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2002,8 +1859,7 @@
     },
     {
      "id": "it-group-4-word-16",
-     "hanzi": "新增",
-     "pinyin": "xīnzēng",
+     "word": "新增",
      "meaning": "thêm mới",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2014,8 +1870,7 @@
     },
     {
      "id": "it-group-4-word-17",
-     "hanzi": "编辑",
-     "pinyin": "biānjí",
+     "word": "编辑",
      "meaning": "chỉnh sửa",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2026,8 +1881,7 @@
     },
     {
      "id": "it-group-4-word-18",
-     "hanzi": "保存",
-     "pinyin": "bǎocún",
+     "word": "保存",
      "meaning": "lưu",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2038,8 +1892,7 @@
     },
     {
      "id": "it-group-4-word-19",
-     "hanzi": "提交",
-     "pinyin": "tíjiāo",
+     "word": "提交",
      "meaning": "gửi/nộp form hoặc dữ liệu",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2050,8 +1903,7 @@
     },
     {
      "id": "it-group-4-word-20",
-     "hanzi": "取消",
-     "pinyin": "qǔxiāo",
+     "word": "取消",
      "meaning": "hủy",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2062,8 +1914,7 @@
     },
     {
      "id": "it-group-4-word-21",
-     "hanzi": "上传",
-     "pinyin": "shàngchuán",
+     "word": "上传",
      "meaning": "tải lên",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2074,8 +1925,7 @@
     },
     {
      "id": "it-group-4-word-22",
-     "hanzi": "下载",
-     "pinyin": "xiàzài",
+     "word": "下载",
      "meaning": "tải xuống",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2086,8 +1936,7 @@
     },
     {
      "id": "it-group-4-word-23",
-     "hanzi": "复制",
-     "pinyin": "fùzhì",
+     "word": "复制",
      "meaning": "sao chép",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2098,8 +1947,7 @@
     },
     {
      "id": "it-group-4-word-24",
-     "hanzi": "粘贴",
-     "pinyin": "zhāntiē",
+     "word": "粘贴",
      "meaning": "dán",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2110,8 +1958,7 @@
     },
     {
      "id": "it-group-4-word-25",
-     "hanzi": "批量操作",
-     "pinyin": "pīliàng cāozuò",
+     "word": "批量操作",
      "meaning": "thao tác hàng loạt",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2122,8 +1969,7 @@
     },
     {
      "id": "it-group-4-word-26",
-     "hanzi": "登录",
-     "pinyin": "dēnglù",
+     "word": "登录",
      "meaning": "đăng nhập",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2134,8 +1980,7 @@
     },
     {
      "id": "it-group-4-word-27",
-     "hanzi": "注册",
-     "pinyin": "zhùcè",
+     "word": "注册",
      "meaning": "đăng ký tài khoản",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2146,8 +1991,7 @@
     },
     {
      "id": "it-group-4-word-28",
-     "hanzi": "退出登录",
-     "pinyin": "tuìchū dēnglù",
+     "word": "退出登录",
      "meaning": "đăng xuất",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2158,8 +2002,7 @@
     },
     {
      "id": "it-group-4-word-29",
-     "hanzi": "权限",
-     "pinyin": "quánxiàn",
+     "word": "权限",
      "meaning": "quyền truy cập/thao tác",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2170,8 +2013,7 @@
     },
     {
      "id": "it-group-4-word-30",
-     "hanzi": "验证码",
-     "pinyin": "yànzhèngmǎ",
+     "word": "验证码",
      "meaning": "mã xác minh",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2182,8 +2024,7 @@
     },
     {
      "id": "it-group-4-word-31",
-     "hanzi": "提示",
-     "pinyin": "tíshì",
+     "word": "提示",
      "meaning": "nhắc/hiển thị lời gợi ý",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2194,8 +2035,7 @@
     },
     {
      "id": "it-group-4-word-32",
-     "hanzi": "通知",
-     "pinyin": "tōngzhī",
+     "word": "通知",
      "meaning": "thông báo",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2206,8 +2046,7 @@
     },
     {
      "id": "it-group-4-word-33",
-     "hanzi": "多语言",
-     "pinyin": "duō yǔyán",
+     "word": "多语言",
      "meaning": "đa ngôn ngữ",
      "groupId": "it-group-4",
      "groupLabel": "4. Thao tác người dùng & tính năng",
@@ -2226,8 +2065,7 @@
    "items": [
     {
      "id": "it-group-5-word-01",
-     "hanzi": "开发",
-     "pinyin": "kāifā",
+     "word": "开发",
      "meaning": "phát triển phần mềm",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2245,8 +2083,7 @@
     },
     {
      "id": "it-group-5-word-02",
-     "hanzi": "实现",
-     "pinyin": "shíxiàn",
+     "word": "实现",
      "meaning": "hiện thực hóa/triển khai một chức năng",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2257,8 +2094,7 @@
     },
     {
      "id": "it-group-5-word-03",
-     "hanzi": "技术",
-     "pinyin": "jìshù",
+     "word": "技术",
      "meaning": "kỹ thuật/công nghệ",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2269,8 +2105,7 @@
     },
     {
      "id": "it-group-5-word-04",
-     "hanzi": "代码",
-     "pinyin": "dàimǎ",
+     "word": "代码",
      "meaning": "mã nguồn",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2281,8 +2116,7 @@
     },
     {
      "id": "it-group-5-word-05",
-     "hanzi": "数据",
-     "pinyin": "shùjù",
+     "word": "数据",
      "meaning": "dữ liệu",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2300,8 +2134,7 @@
     },
     {
      "id": "it-group-5-word-06",
-     "hanzi": "数据库",
-     "pinyin": "shùjùkù",
+     "word": "数据库",
      "meaning": "cơ sở dữ liệu",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2312,8 +2145,7 @@
     },
     {
      "id": "it-group-5-word-07",
-     "hanzi": "接口",
-     "pinyin": "jiēkǒu",
+     "word": "接口",
      "meaning": "API/interface (thường là API khi nói liên kết FE–BE)",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2337,8 +2169,7 @@
     },
     {
      "id": "it-group-5-word-08",
-     "hanzi": "接口文档",
-     "pinyin": "jiēkǒu wéndàng",
+     "word": "接口文档",
      "meaning": "tài liệu API",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2349,8 +2180,7 @@
     },
     {
      "id": "it-group-5-word-09",
-     "hanzi": "接口返回",
-     "pinyin": "jiēkǒu fǎnhuí",
+     "word": "接口返回",
      "meaning": "dữ liệu API trả về",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2368,8 +2198,7 @@
     },
     {
      "id": "it-group-5-word-10",
-     "hanzi": "请求",
-     "pinyin": "qǐngqiú",
+     "word": "请求",
      "meaning": "request, yêu cầu gửi đến hệ thống",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2380,8 +2209,7 @@
     },
     {
      "id": "it-group-5-word-11",
-     "hanzi": "响应",
-     "pinyin": "xiǎngyìng",
+     "word": "响应",
      "meaning": "response/phản hồi của hệ thống",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2392,8 +2220,7 @@
     },
     {
      "id": "it-group-5-word-12",
-     "hanzi": "对接",
-     "pinyin": "duìjiē",
+     "word": "对接",
      "meaning": "phối hợp tích hợp với hệ thống/bên khác",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2404,8 +2231,7 @@
     },
     {
      "id": "it-group-5-word-13",
-     "hanzi": "前后端联调",
-     "pinyin": "qiánhòuduān liántiáo",
+     "word": "前后端联调",
      "meaning": "kiểm thử tích hợp phối hợp FE–BE",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2416,8 +2242,7 @@
     },
     {
      "id": "it-group-5-word-14",
-     "hanzi": "配置",
-     "pinyin": "pèizhì",
+     "word": "配置",
      "meaning": "cấu hình",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2428,8 +2253,7 @@
     },
     {
      "id": "it-group-5-word-15",
-     "hanzi": "服务器",
-     "pinyin": "fúwùqì",
+     "word": "服务器",
      "meaning": "máy chủ",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2440,8 +2264,7 @@
     },
     {
      "id": "it-group-5-word-16",
-     "hanzi": "域名",
-     "pinyin": "yùmíng",
+     "word": "域名",
      "meaning": "tên miền",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2452,8 +2275,7 @@
     },
     {
      "id": "it-group-5-word-17",
-     "hanzi": "缓存",
-     "pinyin": "huǎncún",
+     "word": "缓存",
      "meaning": "bộ nhớ đệm/lưu đệm",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2464,8 +2286,7 @@
     },
     {
      "id": "it-group-5-word-18",
-     "hanzi": "清除缓存",
-     "pinyin": "qīngchú huǎncún",
+     "word": "清除缓存",
      "meaning": "xóa bộ nhớ đệm",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2476,8 +2297,7 @@
     },
     {
      "id": "it-group-5-word-19",
-     "hanzi": "数据同步",
-     "pinyin": "shùjù tóngbù",
+     "word": "数据同步",
      "meaning": "đồng bộ dữ liệu",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2488,8 +2308,7 @@
     },
     {
      "id": "it-group-5-word-20",
-     "hanzi": "实时更新",
-     "pinyin": "shíshí gēngxīn",
+     "word": "实时更新",
      "meaning": "cập nhật thời gian thực",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2500,8 +2319,7 @@
     },
     {
      "id": "it-group-5-word-21",
-     "hanzi": "自动保存",
-     "pinyin": "zìdòng bǎocún",
+     "word": "自动保存",
      "meaning": "tự động lưu",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2512,8 +2330,7 @@
     },
     {
      "id": "it-group-5-word-22",
-     "hanzi": "第三方服务",
-     "pinyin": "dì sānfāng fúwù",
+     "word": "第三方服务",
      "meaning": "dịch vụ bên thứ ba",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2524,8 +2341,7 @@
     },
     {
      "id": "it-group-5-word-23",
-     "hanzi": "支持",
-     "pinyin": "zhīchí",
+     "word": "支持",
      "meaning": "hỗ trợ, có hỗ trợ tính năng",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2536,8 +2352,7 @@
     },
     {
      "id": "it-group-5-word-24",
-     "hanzi": "兼容",
-     "pinyin": "jiānróng",
+     "word": "兼容",
      "meaning": "tương thích",
      "groupId": "it-group-5",
      "groupLabel": "5. Kỹ thuật web (API, DB, Server, Cache)",
@@ -2556,8 +2371,7 @@
    "items": [
     {
      "id": "it-group-6-word-01",
-     "hanzi": "问题",
-     "pinyin": "wèntí",
+     "word": "问题",
      "meaning": "vấn đề",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2599,8 +2413,7 @@
     },
     {
      "id": "it-group-6-word-02",
-     "hanzi": "错误",
-     "pinyin": "cuòwù",
+     "word": "错误",
      "meaning": "lỗi/sai sót",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2611,8 +2424,7 @@
     },
     {
      "id": "it-group-6-word-03",
-     "hanzi": "报错",
-     "pinyin": "bàocuò",
+     "word": "报错",
      "meaning": "báo lỗi (hệ thống hiển thị lỗi)",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2623,8 +2435,7 @@
     },
     {
      "id": "it-group-6-word-04",
-     "hanzi": "异常",
-     "pinyin": "yìcháng",
+     "word": "异常",
      "meaning": "bất thường",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2635,8 +2446,7 @@
     },
     {
      "id": "it-group-6-word-05",
-     "hanzi": "故障",
-     "pinyin": "gùzhàng",
+     "word": "故障",
      "meaning": "sự cố hệ thống",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2647,8 +2457,7 @@
     },
     {
      "id": "it-group-6-word-06",
-     "hanzi": "失败",
-     "pinyin": "shībài",
+     "word": "失败",
      "meaning": "thất bại/không thành công",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2659,8 +2468,7 @@
     },
     {
      "id": "it-group-6-word-07",
-     "hanzi": "无法访问",
-     "pinyin": "wúfǎ fǎngwèn",
+     "word": "无法访问",
      "meaning": "không thể truy cập",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2671,8 +2479,7 @@
     },
     {
      "id": "it-group-6-word-08",
-     "hanzi": "无法显示",
-     "pinyin": "wúfǎ xiǎnshì",
+     "word": "无法显示",
      "meaning": "không thể hiển thị",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2683,8 +2490,7 @@
     },
     {
      "id": "it-group-6-word-09",
-     "hanzi": "页面空白",
-     "pinyin": "yèmiàn kòngbái",
+     "word": "页面空白",
      "meaning": "trang hiển thị trắng/trống",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2695,8 +2501,7 @@
     },
     {
      "id": "it-group-6-word-10",
-     "hanzi": "卡顿",
-     "pinyin": "kǎdùn",
+     "word": "卡顿",
      "meaning": "giật, lag",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2707,8 +2512,7 @@
     },
     {
      "id": "it-group-6-word-11",
-     "hanzi": "加载缓慢",
-     "pinyin": "jiāzài huǎnmàn",
+     "word": "加载缓慢",
      "meaning": "tải chậm",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2719,8 +2523,7 @@
     },
     {
      "id": "it-group-6-word-12",
-     "hanzi": "数据丢失",
-     "pinyin": "shùjù diūshī",
+     "word": "数据丢失",
      "meaning": "mất dữ liệu",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2731,8 +2534,7 @@
     },
     {
      "id": "it-group-6-word-13",
-     "hanzi": "数据不一致",
-     "pinyin": "shùjù bù yízhì",
+     "word": "数据不一致",
      "meaning": "dữ liệu không nhất quán",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2750,8 +2552,7 @@
     },
     {
      "id": "it-group-6-word-14",
-     "hanzi": "重复",
-     "pinyin": "chóngfù",
+     "word": "重复",
      "meaning": "trùng lặp",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2762,8 +2563,7 @@
     },
     {
      "id": "it-group-6-word-15",
-     "hanzi": "排查",
-     "pinyin": "páichá",
+     "word": "排查",
      "meaning": "rà soát để tìm nguyên nhân",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2781,8 +2581,7 @@
     },
     {
      "id": "it-group-6-word-16",
-     "hanzi": "定位问题",
-     "pinyin": "dìngwèi wèntí",
+     "word": "定位问题",
      "meaning": "xác định vị trí/nguyên nhân lỗi",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2793,8 +2592,7 @@
     },
     {
      "id": "it-group-6-word-17",
-     "hanzi": "复现问题",
-     "pinyin": "fùxiàn wèntí",
+     "word": "复现问题",
      "meaning": "tái hiện lỗi",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2805,8 +2603,7 @@
     },
     {
      "id": "it-group-6-word-18",
-     "hanzi": "修复",
-     "pinyin": "xiūfù",
+     "word": "修复",
      "meaning": "sửa lỗi, khắc phục",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2824,8 +2621,7 @@
     },
     {
      "id": "it-group-6-word-19",
-     "hanzi": "解决",
-     "pinyin": "jiějué",
+     "word": "解决",
      "meaning": "giải quyết",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2836,8 +2632,7 @@
     },
     {
      "id": "it-group-6-word-20",
-     "hanzi": "重新测试",
-     "pinyin": "chóngxīn cèshì",
+     "word": "重新测试",
      "meaning": "kiểm thử lại",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2848,8 +2643,7 @@
     },
     {
      "id": "it-group-6-word-21",
-     "hanzi": "检查",
-     "pinyin": "jiǎnchá",
+     "word": "检查",
      "meaning": "kiểm tra",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2867,8 +2661,7 @@
     },
     {
      "id": "it-group-6-word-22",
-     "hanzi": "测试",
-     "pinyin": "cèshì",
+     "word": "测试",
      "meaning": "kiểm thử",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2886,8 +2679,7 @@
     },
     {
      "id": "it-group-6-word-23",
-     "hanzi": "兼容性问题",
-     "pinyin": "jiānróngxìng wèntí",
+     "word": "兼容性问题",
      "meaning": "lỗi tương thích",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2898,8 +2690,7 @@
     },
     {
      "id": "it-group-6-word-24",
-     "hanzi": "性能",
-     "pinyin": "xìngnéng",
+     "word": "性能",
      "meaning": "hiệu năng",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2910,8 +2701,7 @@
     },
     {
      "id": "it-group-6-word-25",
-     "hanzi": "稳定性",
-     "pinyin": "wěndìngxìng",
+     "word": "稳定性",
      "meaning": "tính ổn định",
      "groupId": "it-group-6",
      "groupLabel": "6. Lỗi, kiểm tra & xử lý sự cố (Bug/Test)",
@@ -2930,8 +2720,7 @@
    "items": [
     {
      "id": "it-group-7-word-01",
-     "hanzi": "演示",
-     "pinyin": "yǎnshì",
+     "word": "演示",
      "meaning": "trình diễn/demo",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -2942,8 +2731,7 @@
     },
     {
      "id": "it-group-7-word-02",
-     "hanzi": "预览",
-     "pinyin": "yùlǎn",
+     "word": "预览",
      "meaning": "xem trước",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -2954,8 +2742,7 @@
     },
     {
      "id": "it-group-7-word-03",
-     "hanzi": "测试环境",
-     "pinyin": "cèshì huánjìng",
+     "word": "测试环境",
      "meaning": "môi trường kiểm thử",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -2966,8 +2753,7 @@
     },
     {
      "id": "it-group-7-word-04",
-     "hanzi": "生产环境",
-     "pinyin": "shēngchǎn huánjìng",
+     "word": "生产环境",
      "meaning": "môi trường production",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -2978,8 +2764,7 @@
     },
     {
      "id": "it-group-7-word-05",
-     "hanzi": "正式环境",
-     "pinyin": "zhèngshì huánjìng",
+     "word": "正式环境",
      "meaning": "môi trường chính thức",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -2990,8 +2775,7 @@
     },
     {
      "id": "it-group-7-word-06",
-     "hanzi": "测试版本",
-     "pinyin": "cèshì bǎnběn",
+     "word": "测试版本",
      "meaning": "phiên bản thử nghiệm",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3002,8 +2786,7 @@
     },
     {
      "id": "it-group-7-word-07",
-     "hanzi": "正式版本",
-     "pinyin": "zhèngshì bǎnběn",
+     "word": "正式版本",
      "meaning": "phiên bản chính thức",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3014,8 +2797,7 @@
     },
     {
      "id": "it-group-7-word-08",
-     "hanzi": "版本",
-     "pinyin": "bǎnběn",
+     "word": "版本",
      "meaning": "phiên bản",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3033,8 +2815,7 @@
     },
     {
      "id": "it-group-7-word-09",
-     "hanzi": "更新",
-     "pinyin": "gēngxīn",
+     "word": "更新",
      "meaning": "cập nhật",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3045,8 +2826,7 @@
     },
     {
      "id": "it-group-7-word-10",
-     "hanzi": "发布",
-     "pinyin": "fābù",
+     "word": "发布",
      "meaning": "phát hành/công bố bản cập nhật",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3057,8 +2837,7 @@
     },
     {
      "id": "it-group-7-word-11",
-     "hanzi": "部署",
-     "pinyin": "bùshǔ",
+     "word": "部署",
      "meaning": "triển khai phần mềm lên môi trường",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3069,8 +2848,7 @@
     },
     {
      "id": "it-group-7-word-12",
-     "hanzi": "上线",
-     "pinyin": "shàngxiàn",
+     "word": "上线",
      "meaning": "đưa hệ thống/tính năng vào vận hành trực tuyến",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3088,8 +2866,7 @@
     },
     {
      "id": "it-group-7-word-13",
-     "hanzi": "维护",
-     "pinyin": "wéihù",
+     "word": "维护",
      "meaning": "bảo trì",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3100,8 +2877,7 @@
     },
     {
      "id": "it-group-7-word-14",
-     "hanzi": "自测",
-     "pinyin": "zìcè",
+     "word": "自测",
      "meaning": "tự kiểm thử",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3112,8 +2888,7 @@
     },
     {
      "id": "it-group-7-word-15",
-     "hanzi": "提测",
-     "pinyin": "tícè",
+     "word": "提测",
      "meaning": "chuyển sang bước kiểm thử chính thức",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3124,8 +2899,7 @@
     },
     {
      "id": "it-group-7-word-16",
-     "hanzi": "验收",
-     "pinyin": "yànshōu",
+     "word": "验收",
      "meaning": "nghiệm thu, chấp nhận kết quả",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3136,8 +2910,7 @@
     },
     {
      "id": "it-group-7-word-17",
-     "hanzi": "回滚",
-     "pinyin": "huígǔn",
+     "word": "回滚",
      "meaning": "quay lại bản trước",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3148,8 +2921,7 @@
     },
     {
      "id": "it-group-7-word-18",
-     "hanzi": "备份",
-     "pinyin": "bèifèn",
+     "word": "备份",
      "meaning": "sao lưu",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3160,8 +2932,7 @@
     },
     {
      "id": "it-group-7-word-19",
-     "hanzi": "确认无误",
-     "pinyin": "quèrèn wúwù",
+     "word": "确认无误",
      "meaning": "xác nhận không có sai sót",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3172,8 +2943,7 @@
     },
     {
      "id": "it-group-7-word-20",
-     "hanzi": "正常运行",
-     "pinyin": "zhèngcháng yùnxíng",
+     "word": "正常运行",
      "meaning": "hoạt động bình thường",
      "groupId": "it-group-7",
      "groupLabel": "7. Demo, test, nghiệm thu & đưa web lên chạy",
@@ -3192,8 +2962,7 @@
    "items": [
     {
      "id": "it-group-8-word-01",
-     "hanzi": "公司介绍",
-     "pinyin": "gōngsī jièshào",
+     "word": "公司介绍",
      "meaning": "giới thiệu công ty",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3204,8 +2973,7 @@
     },
     {
      "id": "it-group-8-word-02",
-     "hanzi": "产品介绍",
-     "pinyin": "chǎnpǐn jièshào",
+     "word": "产品介绍",
      "meaning": "giới thiệu sản phẩm",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3216,8 +2984,7 @@
     },
     {
      "id": "it-group-8-word-03",
-     "hanzi": "产品列表",
-     "pinyin": "chǎnpǐn lièbiǎo",
+     "word": "产品列表",
      "meaning": "danh sách sản phẩm",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3228,8 +2995,7 @@
     },
     {
      "id": "it-group-8-word-04",
-     "hanzi": "商品详情",
-     "pinyin": "shāngpǐn xiángqíng",
+     "word": "商品详情",
      "meaning": "chi tiết hàng hóa",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3240,8 +3006,7 @@
     },
     {
      "id": "it-group-8-word-05",
-     "hanzi": "联系方式",
-     "pinyin": "liánxì fāngshì",
+     "word": "联系方式",
      "meaning": "thông tin liên hệ",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3252,8 +3017,7 @@
     },
     {
      "id": "it-group-8-word-06",
-     "hanzi": "联系我们",
-     "pinyin": "liánxì wǒmen",
+     "word": "联系我们",
      "meaning": "liên hệ chúng tôi",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3264,8 +3028,7 @@
     },
     {
      "id": "it-group-8-word-07",
-     "hanzi": "客户",
-     "pinyin": "kèhù",
+     "word": "客户",
      "meaning": "khách hàng",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3276,8 +3039,7 @@
     },
     {
      "id": "it-group-8-word-08",
-     "hanzi": "用户",
-     "pinyin": "yònghù",
+     "word": "用户",
      "meaning": "người dùng",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3288,8 +3050,7 @@
     },
     {
      "id": "it-group-8-word-09",
-     "hanzi": "访客",
-     "pinyin": "fǎngkè",
+     "word": "访客",
      "meaning": "khách truy cập",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3300,8 +3061,7 @@
     },
     {
      "id": "it-group-8-word-10",
-     "hanzi": "账号",
-     "pinyin": "zhànghào",
+     "word": "账号",
      "meaning": "tài khoản",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3312,8 +3072,7 @@
     },
     {
      "id": "it-group-8-word-11",
-     "hanzi": "订单",
-     "pinyin": "dìngdān",
+     "word": "订单",
      "meaning": "đơn hàng",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3324,8 +3083,7 @@
     },
     {
      "id": "it-group-8-word-12",
-     "hanzi": "价格",
-     "pinyin": "jiàgé",
+     "word": "价格",
      "meaning": "giá cả",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3336,8 +3094,7 @@
     },
     {
      "id": "it-group-8-word-13",
-     "hanzi": "支付",
-     "pinyin": "zhīfù",
+     "word": "支付",
      "meaning": "thanh toán",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3348,8 +3105,7 @@
     },
     {
      "id": "it-group-8-word-14",
-     "hanzi": "购物车",
-     "pinyin": "gòuwùchē",
+     "word": "购物车",
      "meaning": "giỏ hàng",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3360,8 +3116,7 @@
     },
     {
      "id": "it-group-8-word-15",
-     "hanzi": "运营",
-     "pinyin": "yùnyíng",
+     "word": "运营",
      "meaning": "vận hành nội dung/kinh doanh của sản phẩm",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3372,8 +3127,7 @@
     },
     {
      "id": "it-group-8-word-16",
-     "hanzi": "管理员",
-     "pinyin": "guǎnlǐyuán",
+     "word": "管理员",
      "meaning": "quản trị viên",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3384,8 +3138,7 @@
     },
     {
      "id": "it-group-8-word-17",
-     "hanzi": "统计",
-     "pinyin": "tǒngjì",
+     "word": "统计",
      "meaning": "thống kê",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3396,8 +3149,7 @@
     },
     {
      "id": "it-group-8-word-18",
-     "hanzi": "报表",
-     "pinyin": "bàobiǎo",
+     "word": "报表",
      "meaning": "báo cáo dạng bảng",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3408,8 +3160,7 @@
     },
     {
      "id": "it-group-8-word-19",
-     "hanzi": "数据展示",
-     "pinyin": "shùjù zhǎnshì",
+     "word": "数据展示",
      "meaning": "hiển thị dữ liệu",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3420,8 +3171,7 @@
     },
     {
      "id": "it-group-8-word-20",
-     "hanzi": "内容管理",
-     "pinyin": "nèiróng guǎnlǐ",
+     "word": "内容管理",
      "meaning": "quản lý nội dung",
      "groupId": "it-group-8",
      "groupLabel": "8. Nội dung doanh nghiệp & người dùng web",
@@ -3440,8 +3190,7 @@
    "items": [
     {
      "id": "it-group-9-word-01",
-     "hanzi": "看一下",
-     "pinyin": "kàn yíxià",
+     "word": "看一下",
      "meaning": "xem một chút",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3465,8 +3214,7 @@
     },
     {
      "id": "it-group-9-word-02",
-     "hanzi": "确认一下",
-     "pinyin": "quèrèn yíxià",
+     "word": "确认一下",
      "meaning": "xác nhận một chút",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3484,8 +3232,7 @@
     },
     {
      "id": "it-group-9-word-03",
-     "hanzi": "改一下",
-     "pinyin": "gǎi yíxià",
+     "word": "改一下",
      "meaning": "sửa một chút",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3496,8 +3243,7 @@
     },
     {
      "id": "it-group-9-word-04",
-     "hanzi": "调整一下",
-     "pinyin": "tiáozhěng yíxià",
+     "word": "调整一下",
      "meaning": "điều chỉnh một chút",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3508,8 +3254,7 @@
     },
     {
      "id": "it-group-9-word-05",
-     "hanzi": "处理一下",
-     "pinyin": "chǔlǐ yíxià",
+     "word": "处理一下",
      "meaning": "xử lý một chút",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3520,8 +3265,7 @@
     },
     {
      "id": "it-group-9-word-06",
-     "hanzi": "我这边",
-     "pinyin": "wǒ zhèbiān",
+     "word": "我这边",
      "meaning": "phía tôi/bên tôi",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3539,8 +3283,7 @@
     },
     {
      "id": "it-group-9-word-07",
-     "hanzi": "您那边",
-     "pinyin": "nín nèibiān",
+     "word": "您那边",
      "meaning": "phía anh/chị (kính trọng)",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3551,8 +3294,7 @@
     },
     {
      "id": "it-group-9-word-08",
-     "hanzi": "没问题",
-     "pinyin": "méi wèntí",
+     "word": "没问题",
      "meaning": "không vấn đề gì",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3563,8 +3305,7 @@
     },
     {
      "id": "it-group-9-word-09",
-     "hanzi": "还需要",
-     "pinyin": "hái xūyào",
+     "word": "还需要",
      "meaning": "vẫn còn cần",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3575,8 +3316,7 @@
     },
     {
      "id": "it-group-9-word-10",
-     "hanzi": "先……再……",
-     "pinyin": "xiān… zài…",
+     "word": "先……再……",
      "meaning": "trước tiên… rồi mới…",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3594,8 +3334,7 @@
     },
     {
      "id": "it-group-9-word-11",
-     "hanzi": "如果……就……",
-     "pinyin": "rúguǒ… jiù…",
+     "word": "如果……就……",
      "meaning": "nếu… thì…",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3613,8 +3352,7 @@
     },
     {
      "id": "it-group-9-word-12",
-     "hanzi": "按照设计稿",
-     "pinyin": "ànzhào shèjìgǎo",
+     "word": "按照设计稿",
      "meaning": "theo bản thiết kế",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3632,8 +3370,7 @@
     },
     {
      "id": "it-group-9-word-13",
-     "hanzi": "按照您的要求",
-     "pinyin": "ànzhào nín de yāoqiú",
+     "word": "按照您的要求",
      "meaning": "theo yêu cầu của anh/chị",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3651,8 +3388,7 @@
     },
     {
      "id": "it-group-9-word-14",
-     "hanzi": "跟您确认一下",
-     "pinyin": "gēn nín quèrèn yíxià",
+     "word": "跟您确认一下",
      "meaning": "xác nhận lại với anh/chị một chút",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3670,8 +3406,7 @@
     },
     {
      "id": "it-group-9-word-15",
-     "hanzi": "麻烦您看一下",
-     "pinyin": "máfan nín kàn yíxià",
+     "word": "麻烦您看一下",
      "meaning": "phiền anh/chị xem giúp một chút",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3682,8 +3417,7 @@
     },
     {
      "id": "it-group-9-word-16",
-     "hanzi": "有什么需要调整的",
-     "pinyin": "yǒu shénme xūyào tiáozhěng de",
+     "word": "有什么需要调整的",
      "meaning": "có chỗ nào cần điều chỉnh",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3694,8 +3428,7 @@
     },
     {
      "id": "it-group-9-word-17",
-     "hanzi": "还在处理中",
-     "pinyin": "hái zài chǔlǐ zhōng",
+     "word": "还在处理中",
      "meaning": "vẫn đang trong quá trình xử lý",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3706,8 +3439,7 @@
     },
     {
      "id": "it-group-9-word-18",
-     "hanzi": "预计明天完成",
-     "pinyin": "yùjì míngtiān wánchéng",
+     "word": "预计明天完成",
      "meaning": "dự kiến mai hoàn thành",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3718,8 +3450,7 @@
     },
     {
      "id": "it-group-9-word-19",
-     "hanzi": "需要一点时间",
-     "pinyin": "xūyào yìdiǎn shíjiān",
+     "word": "需要一点时间",
      "meaning": "cần một ít thời gian",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",
@@ -3730,8 +3461,7 @@
     },
     {
      "id": "it-group-9-word-20",
-     "hanzi": "暂时还不确定",
-     "pinyin": "zànshí hái bù quèdìng",
+     "word": "暂时还不确定",
      "meaning": "tạm thời vẫn chưa chắc chắn",
      "groupId": "it-group-9",
      "groupLabel": "9. Cụm từ giao tiếp công việc thường dùng",

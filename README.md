@@ -2,7 +2,7 @@
 
 HanziHome is a Chinese self-study application built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, TanStack Query/Form, and Supabase.
 
-The product flow is Course → Book/Volume → Lesson → Module. Supabase normalized tables remain the runtime source for canonical HanziHome content; the reviewed Hanzi Studio Reader/practice corpus is an explicit checked-in static JSON runtime package. JSON is never a silent fallback for canonical Supabase content.
+The product flow is Course → Book/Volume → Lesson → Module. Shared content (lessons, exercises, the words of the books, radicals) is checked-in, schema-validated JSON and changes with a deployment. Supabase holds what belongs to a learner: answers, progress, notes, personal words and settings. Learner data names its content by id ([ADR 0001](docs/adr/0001-shared-content-and-learner-data.md)).
 
 ## Local setup
 
@@ -72,15 +72,15 @@ See [script ownership](CONTRIBUTING.md#script-ownership) for current entrypoints
 - Add schema changes as timestamped files under `supabase/migrations/`.
 - Refresh checked-in database types with `npm run types:supabase` after setting `SUPABASE_PROJECT_REF` and `SUPABASE_ACCESS_TOKEN`.
 - Use `npm run types:supabase:check` to detect remote type drift.
-- Never mutate external static seed artifacts from the app or trust client-provided ownership fields.
+- Never mutate the checked-in content from the app or trust client-provided ownership fields.
+- The Free plan makes no backups: copy learner data with `npm run backup:export` ([backup and restore](docs/architecture/current-system.md#backup-and-restore)).
 
 ## Documentation
 
 For supported security updates and private vulnerability reporting, see the
 [security policy](SECURITY.md).
 
-Start with [docs/README.md](docs/README.md), [current architecture](docs/architecture/current-system.md), and the repository [AGENTS.md](AGENTS.md). The Hanzi Studio contract lives in the current architecture, with static
-published content and Supabase-owned new user state. Quality work has one
+Start with [docs/README.md](docs/README.md), [current architecture](docs/architecture/current-system.md), and the repository [AGENTS.md](AGENTS.md). Quality work has one
 [master plan](docs/refactors/feature-quality-audit-enhancement-2026-10-04.md),
 with [flow coverage](docs/testing/frontend-flow-coverage.md); historical reports,
 superseded plans and receipts are

@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 import { NextRequest, NextResponse } from "next/server";
 import { searchNotesByTitle } from "@/services/notes/notes.service";
 
@@ -8,9 +9,7 @@ import { searchNotesByTitle } from "@/services/notes/notes.service";
  */
 export async function GET(request: NextRequest) {
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

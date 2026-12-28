@@ -3,22 +3,26 @@
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
-import {
- DetailSheet,
- DetailSheetNeighbour,
- DetailSheetPane,
-} from "@/components/layout/workspace/detail-sheet";
+import { useUnsavedDraftGuard } from "@/components/layout/navigation/UnsavedDraftNavigationGuard";
+import { DetailSheet, DetailSheetNeighbour } from "@/components/layout/workspace/detail-sheet";
 import {
  HanziText,
  PinyinText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 
-import { useVocabularyWord } from "./useVocabularyWords";
-import { VocabularyWordPanel } from "./VocabularyWordPanel";
+import { useLearnerWord } from "./useLearnerWords";
+import { VocabularyWordPane } from "./VocabularyWordPane";
 import { VocabularyWordSheetContext } from "./vocabulary-word-sheet-context";
 
 /** The word on show: a place in the list, or a related word reached from that place. */
-type SheetPosition = { index: number; relatedHanzi: string };
+type ShownWord = {
+ /** The list as it was when the sheet opened; an edit may change the one on the page. */
+ list: readonly string[];
+ index: number;
+ relatedHanzi: string;
+ /** The word whose edit form is open at once; empty to read first. */
+ editWordId: string;
+};
 
 /** Shows the words of the list inside `children` in a sheet over it, one after the other. */
 export function VocabularyWordSheetProvider({
@@ -30,32 +34,43 @@ export function VocabularyWordSheetProvider({
  children: ReactNode;
 }) {
  const [isOpen, setIsOpen] = useState(false);
- const [position, setPosition] = useState<SheetPosition>({ index: 0, relatedHanzi: "" });
- const list = [...new Set(words.map((word) => word.trim()))];
- const hanzi = position.relatedHanzi || (list[position.index] ?? "");
- const activeHanzi = isOpen ? hanzi : "";
+ const [shown, setShown] = useState<ShownWord>({
+  list: [],
+  index: 0,
+  relatedHanzi: "",
+  editWordId: "",
+ });
+ const hanzi = shown.relatedHanzi || (shown.list[shown.index] ?? "");
 
- const openWord = (word: string) => {
+ const openWord = (word: string, editWordId = "") => {
   const target = word.trim();
   if (isOpen) {
-   setPosition({ index: position.index, relatedHanzi: target });
+   setShown({ ...shown, relatedHanzi: target, editWordId });
    return;
   }
-  const index = list.indexOf(target);
-  setPosition({ index, relatedHanzi: index < 0 ? target : "" });
+  const known = [...new Set(words.map((item) => item.trim()))];
+  // A word from outside the list stands on its own.
+  const list = known.includes(target) ? known : [target];
+  setShown({ list, index: list.indexOf(target), relatedHanzi: "", editWordId });
   setIsOpen(true);
  };
 
  return (
-  <VocabularyWordSheetContext value={{ isAvailable: true, openWord, activeHanzi }}>
+  <VocabularyWordSheetContext
+   value={{
+    isAvailable: true,
+    openWord,
+    closeWord: () => setIsOpen(false),
+    activeHanzi: isOpen ? hanzi : "",
+   }}
+  >
    {children}
    <VocabularyWordSheet
     isOpen={isOpen}
     onOpenChange={setIsOpen}
-    list={list}
-    position={position}
+    shown={shown}
     hanzi={hanzi}
-    onSelect={(index) => setPosition({ index, relatedHanzi: "" })}
+    onSelect={(index) => setShown({ ...shown, index, relatedHanzi: "", editWordId: "" })}
    />
   </VocabularyWordSheetContext>
  );
@@ -64,39 +79,41 @@ export function VocabularyWordSheetProvider({
 function VocabularyWordSheet({
  isOpen,
  onOpenChange,
- list,
- position,
+ shown: { list, index, relatedHanzi, editWordId },
  hanzi,
  onSelect,
 }: {
  isOpen: boolean;
  onOpenChange: (open: boolean) => void;
- list: readonly string[];
- position: SheetPosition;
+ shown: ShownWord;
  hanzi: string;
  onSelect: (index: number) => void;
 }) {
  const t = useTranslations("Inspector.store");
+ // Asks first while the edit form holds text that is not saved.
+ const leaveWord = useUnsavedDraftGuard(false);
  // From a related word, "previous" leads back to the word it was opened from.
- const previousIndex = position.relatedHanzi ? position.index : position.index - 1;
- const nextIndex = position.index + 1;
+ const previousIndex = relatedHanzi ? index : index - 1;
+ const nextIndex = index + 1;
 
  return (
   <DetailSheet
    open={isOpen}
-   onOpenChange={onOpenChange}
+   onOpenChange={(open) => leaveWord(() => onOpenChange(open))}
    title={t("openWord", { hanzi })}
    position={
-    position.relatedHanzi
+    relatedHanzi
      ? t("relatedPosition")
-     : t("position", { position: position.index + 1, total: list.length })
+     : list.length > 1
+       ? t("position", { position: index + 1, total: list.length })
+       : ""
    }
    start={
     <WordNeighbour
      hanzi={list[previousIndex] ?? ""}
      isNext={false}
      isOpen={isOpen}
-     onSelect={() => onSelect(previousIndex)}
+     onSelect={() => leaveWord(() => onSelect(previousIndex))}
     />
    }
    end={
@@ -104,13 +121,11 @@ function VocabularyWordSheet({
      hanzi={list[nextIndex] ?? ""}
      isNext
      isOpen={isOpen}
-     onSelect={() => onSelect(nextIndex)}
+     onSelect={() => leaveWord(() => onSelect(nextIndex))}
     />
    }
   >
-   <DetailSheetPane key={hanzi}>
-    <VocabularyWordPanel hanzi={hanzi} />
-   </DetailSheetPane>
+   <VocabularyWordPane key={`${hanzi}:${editWordId}`} hanzi={hanzi} editWordId={editWordId} />
   </DetailSheet>
  );
 }
@@ -128,9 +143,9 @@ function WordNeighbour({
  onSelect: () => void;
 }) {
  const t = useTranslations("Inspector.store");
- const word = useVocabularyWord(hanzi, isOpen);
+ const { readings } = useLearnerWord(hanzi, isOpen);
  if (!hanzi) return null;
- const pinyin = word.data?.entries[0]?.pinyin ?? "";
+ const pinyin = readings[0]?.entry.pinyin ?? "";
 
  return (
   <DetailSheetNeighbour
