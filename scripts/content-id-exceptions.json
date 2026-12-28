@@ -1,1 +1,22 @@
-[]
+[
+ {
+  "id": "b7",
+  "reason": "Removed non-exam Lesson 7 from trung-cap speaking drills per official exam scope (Lessons 2, 3, 5, 8)."
+ },
+ {
+  "id": "b7-c1",
+  "reason": "Removed non-exam Lesson 7 topic from trung-cap speaking drills per official exam scope (Lessons 2, 3, 5, 8)."
+ },
+ {
+  "id": "b8-c1",
+  "reason": "Replaced reference draft of Lesson 8 speaking drill with the official 4-question exam slide dialogue."
+ },
+ {
+  "id": "b9",
+  "reason": "Removed non-exam Lesson 9 from trung-cap speaking drills per official exam scope (Lessons 2, 3, 5, 8)."
+ },
+ {
+  "id": "b9-c1",
+  "reason": "Removed non-exam Lesson 9 topic from trung-cap speaking drills per official exam scope (Lessons 2, 3, 5, 8)."
+ }
+]

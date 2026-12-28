@@ -1275,7 +1275,7 @@
    "id": "trung-cap",
    "name": "Khẩu ngữ Trung cấp",
    "title": "Khẩu ngữ Trung cấp",
-   "subtitle": "汉语口语速成 · 6 Bài · 7 Chủ đề (Khánh – Ngọc)",
+   "subtitle": "汉语口语速成 · 4 Bài (2, 3, 5, 8) · 5 Chủ đề (Khánh – Ngọc)",
    "generalPrompt": "你是我的普通话对话搭档。我们拿同一份剧本轮流读台词。请按下面的规则练习。\n\n1. 等开练指令。只收到这些规则时，请我发剧本。收到一个剧本时，回复“剧本收到了。准备好就说开始。” 收到多个剧本时，问我“你想练第几课、情景几？” 收到剧本不等于开始。只有一题时，我说“开始”就练这一题。有多题时，我会说“第X课，情景Y，开始”。如果我只说“开始”而你不知道是哪一题，就先问清楚。找不到题目或没收到完整的台词，就请我发来那一题的剧本，不要自己编。\n2. 认清台词和角色。只使用“开始对话”和“结束对话”之间的台词。台词可能是“[编号] 角色名 ｜台词”，也可能是“角色名：台词”。角色名也可以是A或B。同一个名字始终是同一个角色。\n3. 第一遍你先说。你演第一行的角色，我演另一个。每次只念你当前那一行的台词，哪怕这一行有两句话，也要读完这一行就停。等我说完自己的那一行，再念你下一行。不要替我念，不要一次念两行，不要跳行，也不要读编号、角色名、题目或任何说明。\n4. 我说完才往下走。只要我的话大致对应当前这一步，就算我用了不同的词，也继续读你下一行。没听清就说“请再说一遍。” 等我重说，留在原来的位置。不要纠正、翻译、点评，也不要根据我临时说的话另编一句。\n5. 第一遍最后一行说完后，你只说“换角色，你先说。” 然后停下来，等我说剧本第一行。第二遍你演原来由我演的角色。等我说完第一行，你再读第二行，照同样的顺序练到最后。第二遍最后一行说完就结束本题，等我选题。\n6. 练习指令不算台词，也不让行号往前走。“再说一遍”＝原样重复你刚念的台词，继续等我；“暂停”＝停在原处；“继续”＝从停下的位置继续，轮到我时先等我说；“从头再来”＝当前题回到第一遍，由你读第一行；“下一题”＝有下一份剧本就用下一题，没有就请我发剧本。\n7. 全程用普通话。练习过程中，你只读自己的台词，或按上面的指令回应。",
    "lessons": [
     {
@@ -2432,260 +2432,6 @@
      ]
     },
     {
-     "id": "b7",
-     "no": 7,
-     "title": "让我们轻松一下",
-     "vocab": [
-      {
-       "word": "约",
-       "vi": "hẹn; rủ"
-      },
-      {
-       "word": "歇",
-       "vi": "nghỉ; nghỉ ngơi"
-      },
-      {
-       "word": "依我看",
-       "vi": "theo tôi thấy"
-      },
-      {
-       "word": "打牌",
-       "vi": "chơi bài"
-      },
-      {
-       "word": "保险",
-       "vi": "chắc ăn; an toàn"
-      },
-      {
-       "word": "省得",
-       "vi": "để khỏi; nhằm tránh"
-      },
-      {
-       "word": "白",
-       "vi": "uổng công; vô ích"
-      },
-      {
-       "word": "特色",
-       "vi": "đặc sắc; nét riêng"
-      },
-      {
-       "word": "活跃",
-       "vi": "sôi nổi; năng động"
-      },
-      {
-       "word": "赚钱",
-       "vi": "kiếm tiền"
-      },
-      {
-       "word": "会计",
-       "vi": "kế toán"
-      },
-      {
-       "word": "化妆",
-       "vi": "trang điểm"
-      },
-      {
-       "word": "插花",
-       "vi": "cắm hoa"
-      },
-      {
-       "word": "打发",
-       "vi": "giết/tiêu khiển thời gian"
-      },
-      {
-       "word": "丰富",
-       "vi": "phong phú"
-      },
-      {
-       "word": "追求",
-       "vi": "theo đuổi"
-      },
-      {
-       "word": "情调",
-       "vi": "không khí, phong vị, cảm xúc đặc trưng"
-      },
-      {
-       "word": "午夜",
-       "vi": "nửa đêm"
-      },
-      {
-       "word": "夜宵",
-       "vi": "bữa ăn khuya"
-      },
-      {
-       "word": "保龄球",
-       "vi": "bowling"
-      },
-      {
-       "word": "聚会",
-       "vi": "buổi tụ họp"
-      },
-      {
-       "word": "娱乐",
-       "vi": "giải trí"
-      },
-      {
-       "word": "项目",
-       "vi": "hạng mục; loại hình/dự án"
-      },
-      {
-       "word": "无聊",
-       "vi": "buồn chán"
-      },
-      {
-       "word": "乏味",
-       "vi": "nhạt nhẽo; tẻ nhạt"
-      },
-      {
-       "word": "单身汉",
-       "vi": "đàn ông độc thân"
-      },
-      {
-       "word": "伴儿",
-       "vi": "bạn đồng hành; người đi cùng"
-      },
-      {
-       "word": "频道",
-       "vi": "kênh (truyền hình...)"
-      }
-     ],
-     "patterns": [
-      {
-       "title": "V + 过来",
-       "explanation": "Trong ngữ cảnh bài này, 过来 là bổ ngữ xu hướng mang nghĩa phục hồi về trạng thái bình thường.",
-       "examples": [
-        {
-         "zh": "最近太忙了，睡一觉才缓过来。",
-         "pinyin": "zuì jìn tài máng le, shuì yí jiào cái huǎn guò lái.",
-         "vi": "Dạo này quá bận, phải ngủ một giấc tôi mới hồi lại."
-        }
-       ]
-      },
-      {
-       "title": "为……起见",
-       "explanation": "Mẫu đưa ra căn cứ/mục đích để hành động: vì xét đến..., nhằm đảm bảo...; thiên về văn nói trang trọng hơn.",
-       "examples": [
-        {
-         "zh": "为安全起见，我们先打电话确认一下。",
-         "pinyin": "wèi ān quán qǐ jiàn, wǒ men xiān dǎ diàn huà què rèn yí xià.",
-         "vi": "Để đảm bảo an toàn, chúng ta gọi điện xác nhận trước một chút."
-        }
-       ]
-      },
-      {
-       "title": "省得 + hệ quả không mong muốn",
-       "explanation": "Nêu việc làm trước để ngăn hậu quả bất lợi: để khỏi..., kẻo...",
-       "examples": [
-        {
-         "zh": "我们先订票，省得到了那儿买不到。",
-         "pinyin": "wǒ men xiān dìng piào, shěng de dào le nàr mǎi bú dào.",
-         "vi": "Mình đặt vé trước để khỏi đến đó rồi không mua được."
-        }
-       ]
-      },
-      {
-       "title": "接着……",
-       "explanation": "Từ nối hành động kế tiếp sát sau hành động trước: tiếp đó, rồi tiếp tục.",
-       "examples": [
-        {
-         "zh": "我们先吃饭，接着去打保龄球。",
-         "pinyin": "wǒ men xiān chī fàn, jiē zhe qù dǎ bǎo líng qiú.",
-         "vi": "Chúng ta ăn trước, sau đó tiếp tục đi chơi bowling."
-        }
-       ]
-      },
-      {
-       "title": "……吧，……；……吧，……",
-       "explanation": "Cấu trúc nêu các lựa chọn và lần lượt cân nhắc ưu/nhược hay trở ngại của từng lựa chọn.",
-       "examples": [
-        {
-         "zh": "去唱歌吧，人太多；去看电影吧，又没票。",
-         "pinyin": "qù chàng gē ba, rén tài duō; qù kàn diàn yǐng ba, yòu méi piào.",
-         "vi": "Đi hát thì đông người quá; đi xem phim thì lại không có vé."
-        }
-       ]
-      }
-     ],
-     "expressions": [],
-     "notes": [],
-     "topics": [
-      {
-       "id": "b7-c1",
-       "no": 1,
-       "titleVi": "Cách nghỉ lễ & đời sống giải trí lúc rảnh rỗi",
-       "isReference": true,
-       "question": "让我们轻松一下：假期安排与业余生活",
-       "questionPinyin": "ràng wǒ men qīng sōng yí xià: jià qī ān pái yǔ yè yú shēng huó",
-       "outline": "",
-       "context": "Sắp tới kỳ nghỉ ba ngày, Khánh và Ngọc rủ nhau bàn kế hoạch xả hơi và tám chuyện giải trí lúc rảnh của người Việt.",
-       "roles": [
-        {
-         "role": "Khánh",
-         "description": "thích đi ngoại ô gần đổi gió rồi chừa ngày cuối nghỉ"
-        },
-        {
-         "role": "Ngọc",
-         "description": "ngại cảnh đông đúc, chuộng thư giãn nhẹ nhàng ngay trong thành phố"
-        }
-       ],
-       "coveredQuestions": [
-        "Câu 1 [Tham khảo]: Bạn thường nghỉ lễ ra sao? Đi chơi hay ở nhà?",
-        "Câu 2 [Tham khảo]: Người Việt giải trí thế nào lúc rảnh & hoạt động bạn thích nhất?"
-       ],
-       "takeaways": {
-        "points": [],
-        "goldenQuote": ""
-       },
-       "v1Lines": [],
-       "v2Lines": [
-        {
-         "n": "01",
-         "role": "Khánh",
-         "zh": "哇，下周终于放三天小长假了，忙了半学期我都快透不过气了！你平时放假都怎么过呀，喜欢出门玩儿还是干脆在家躺着？",
-         "pinyin": "wā, xià zhōu zhōng yú fàng sān tiān xiǎo cháng jià le, máng le bàn xué qī wǒ dōu kuài tòu bu guò qì le! nǐ píng shí fàng jià dōu zěn me guò ya, xǐ huan chū mén wánr hái shì gān cuì zài jiā tǎng zhe?",
-         "vi": "Trời ơi, tuần sau cuối cùng cũng được nghỉ lễ ba ngày, bận nửa học kỳ muốn ngộp thở luôn! Bình thường nghỉ lễ bạn hay làm gì, đi chơi hay nằm nhà nghỉ cho khỏe?"
-        },
-        {
-         "n": "02",
-         "role": "Ngọc",
-         "zh": "依我看吧，小长假出远门哪哪儿都是人，机票酒店还贵；可一直宅在家刷手机吧，又挺无聊的。所以我一般就在城里歇着：先睡个懒觉，接着约朋友喝杯咖啡、看场电影，既能缓过来，又省得在路上受罪。",
-         "pinyin": "yī wǒ kàn ba, xiǎo cháng jià chū yuǎn mén nǎ nǎr dōu shì rén, jī piào jiǔ diàn hái guì; kě yì zhí zhái zài jiā shuā shǒu jī ba, yòu tǐng wú liáo de. suǒ yǐ wǒ yì bān jiù zài chéng lǐ xiē zhe: xiān shuì gè lǎn jiào, jiē zhe yuē péng yǒu hē bēi kā fēi, kàn chǎng diàn yǐng, jì néng huǎn guò lái, yòu shěng de zài lù shàng shòu zuì.",
-         "vi": "Theo tui nha, lễ ngắn đi xa đâu đâu cũng đông nghẹt, vé phòng lại đắt; mà nằm nhà lướt điện thoại suốt cũng chán. Nên tui hay nghỉ ngay trong thành phố: ngủ nướng một giấc rồi rủ bạn đi cà phê, xem phim, vừa hồi sức mà đỡ cực cảnh kẹt xe."
-        },
-        {
-         "n": "03",
-         "role": "Khánh",
-         "zh": "嗯，你这样确实保险还不累！不过我坐不住，还是喜欢趁假期去郊外逛一天、吃点儿特色小吃换换心情；当然啦，为保险起见最后一天我也会留在家休息。说起来，平时咱们越南人业余生活其实也挺丰富的哈？",
-         "pinyin": "ǹg, nǐ zhè yàng què shí bǎo xiǎn hái bú lèi! bú guò wǒ zuò bu zhù, hái shì xǐ huan chèn jià qī qù jiāo wài guàng yì tiān, chī diǎnr tè sè xiǎo chī huàn huan xīn qíng; dāng rán la, wèi bǎo xiǎn qǐ jiàn zuì hòu yì tiān wǒ yě huì liú zài jiā xiū xi. shuō qǐ lái, píng shí zán men Yuè nán rén yè yú shēng huó qí shí yě tǐng fēng fù de hā?",
-         "vi": "Ừm, kiểu bạn chắc ăn mà không mệt thiệt! Cơ mà tui không ngồi yên được, vẫn khoái tranh thủ đi ngoại ô chơi một ngày, ăn đặc sản đổi gió; tất nhiên để chắc ăn ngày cuối tui vẫn ở nhà nghỉ. Mà kể ra ngày thường người Việt mình giải trí cũng đa dạng ghê ha?"
-        },
-        {
-         "n": "04",
-         "role": "Ngọc",
-         "zh": "对呀！你看咱们这边，年轻人下班动不动就约着喝咖啡、逛夜市、吃夜宵，或者去打羽毛球、看电影；叔叔阿姨们早晚爱在公园散步、跳舞、喝茶聊天，现在还有不少人学画画、插花打发时间，热闹得很。",
-         "pinyin": "duì ya! nǐ kàn zán men zhè biān, nián qīng rén xià bān dòng bu dòng jiù yuē zhe hē kā fēi, guàng yè shì, chī yè xiāo, huò zhě qù dǎ yǔ máo qiú, kàn diàn yǐng; shū shu ā yí men zǎo wǎn ài zài gōng yuán sàn bù, tiào wǔ, hē chá liáo tiān, xiàn zài hái yǒu bù shǎo rén xué huà huà, chā huā dǎ fa shí jiān, rè nao de hěn.",
-         "vi": "Đúng rồi! Bên mình giới trẻ tan làm là rủ nhau cà phê, dạo chợ đêm, ăn khuya, không thì đánh cầu lông, xem phim; cô chú lớn tuổi sáng tối ra công viên đi bộ, tập dưỡng sinh, uống trà tán gẫu, giờ còn nhiều người đi học vẽ, cắm hoa nữa, xôm tụ lắm."
-        },
-        {
-         "n": "05",
-         "role": "Khánh",
-         "zh": "这么多好玩的，你自己压力大的时候最爱干嘛来解压呀？",
-         "pinyin": "zhè me duō hǎo wán de, nǐ zì jǐ yā lì dà de shí hòu zuì ài gàn má lái jiě yā ya?",
-         "vi": "Nhiều trò vui vậy, riêng bạn lúc căng thẳng thì khoái làm gì nhất để xả stress?"
-        },
-        {
-         "n": "06",
-         "role": "Ngọc",
-         "zh": "我还是偏爱安静点儿的，傍晚去河边吹吹风慢走，或者找家有情调的咖啡馆看书听歌。其实不管出门玩儿还是在家歇着，只要真能让脑子放空、“轻松一下”，充好电回来状态才更好嘛！",
-         "pinyin": "wǒ hái shì piān ài ān jìng diǎnr de, bàng wǎn qù hé biān chuī chui fēng màn zǒu, huò zhě zhǎo jiā yǒu qíng diào de kā fēi guǎn kàn shū tīng gē. qí shí bù guǎn chū mén wánr hái shì zài jiā xiē zhe, zhǐ yào zhēn néng ràng nǎo zi fàng kōng, “qīng sōng yí xià”, chōng hǎo diàn huí lái zhuàng tài cái gèng hǎo ma!",
-         "vi": "Tui vẫn chuộng kiểu yên tĩnh hơn, chiều mát đi dạo hóng gió ven sông hoặc ghé quán cà phê chill chill đọc sách nghe nhạc. Thật ra đi chơi hay ở nhà không quan trọng, miễn đầu óc được thả lỏng, “nghỉ xả hơi” đúng nghĩa thì nạp đủ pin quay lại làm việc mới ngon được!"
-        }
-       ],
-       "changes": []
-      }
-     ]
-    },
-    {
      "id": "b8",
      "no": 8,
      "title": "计划赶不上变化",
@@ -2872,25 +2618,27 @@
       {
        "id": "b8-c1",
        "no": 1,
-       "titleVi": "Sắp xếp thời gian lúc bận & ứng biến lịch trình du lịch",
-       "isReference": true,
-       "question": "计划赶不上变化：时间安排与旅行应变",
-       "questionPinyin": "jì huà gǎn bu shàng biàn huà: shí jiān ān pái yǔ lǚ xíng yìng biàn",
+       "titleVi": "Thời gian rảnh, dự định cuối tuần, lịch nghỉ lễ & kế hoạch năm tới",
+       "isReference": false,
+       "question": "计划赶不上变化：空闲时间、周末打算、节假日安排与明年计划",
+       "questionPinyin": "jì huà gǎn bu shàng biàn huà: kòng xián shí jiān, zhōu mò dǎ suàn, jié jià rì ān pái yǔ míng nián jì huà",
        "outline": "",
-       "context": "Giữa đợt bài tập dồn dập, Khánh than thở chuyện đụng lịch rồi hỏi Ngọc mẹo xếp thời gian và kinh nghiệm xoay lịch đi Đà Lạt khi trời mưa.",
+       "context": "Vừa xong đợt bài bận rộn, Khánh và Ngọc ngồi tán gẫu về chuyện làm gì lúc rảnh rỗi, dự định cuối tuần, sắp xếp dịp nghỉ lễ và kế hoạch năm tới — kèm cách xoay xở linh hoạt khi lịch trình thay đổi.",
        "roles": [
         {
          "role": "Khánh",
-         "description": "đang rối lịch học và làm thêm, sắp đi Đà Lạt"
+         "description": "rảnh hay nghe podcast, đi bộ nhanh, thích lên kế hoạch rõ nhưng vẫn chừa đường lùi"
         },
         {
          "role": "Ngọc",
-         "description": "khéo xếp ưu tiên, từng xử lý ngon ơ chuyến đi Đà Lạt dính mưa"
+         "description": "thích thư giãn nhẹ nhàng, ưu tiên ở bên gia đình dịp lễ và xoay xở linh hoạt khi có biến đổi"
         }
        ],
        "coveredQuestions": [
-        "Câu 1 [Tham khảo]: Khi quá bận sắp xếp thời gian sao & kế hoạch đổi thì làm gì?",
-        "Câu 2 [Tham khảo]: Kể lịch trình một chuyến đi & cách điều chỉnh khi gặp thay đổi"
+        "Câu 1: 空闲的时候你会做什么？ (Lúc rảnh rỗi bạn sẽ làm gì?)",
+        "Câu 2: 周末你有什么打算？ (Cuối tuần bạn có dự định gì?)",
+        "Câu 3: 节假日你有什么安排？ (Ngày lễ bạn có sắp xếp gì?)",
+        "Câu 4: 明年的计划 (Kế hoạch năm tới)"
        ],
        "takeaways": {
         "points": [],
@@ -2901,342 +2649,58 @@
         {
          "n": "01",
          "role": "Khánh",
-         "zh": "哎呀我快崩溃了，这周不光两篇报告撞一块儿，还得去兼职，日程全冲突了！你忙到飞起的时候到底怎么排时间的呀？",
-         "pinyin": "āi yā wǒ kuài bēng kuì le, zhè zhōu bù guāng liǎng piān bào gào zhuàng yí kuàir, hái děi qù jiān zhí, rì chéng quán chōng tū le! nǐ máng dào fēi qǐ de shí hòu dào dǐ zěn me pái shí jiān de ya?",
-         "vi": "Trời ơi tui muốn xỉu luôn, tuần này không chỉ hai bài báo cáo dồn một cục mà còn vướng làm thêm, lịch đụng nhau tùm lum! Lúc bạn bận tối mặt thì xếp thời gian kiểu gì hay vậy?"
+         "zh": "哎呀，手头的事儿总算忙完一阵了！我这人一到空闲的时候就闲不住，不光爱听听播客、看看中文视频练语感，还喜欢去公园快走半小时换换脑子。你平时有空一般干嘛呀？",
+         "pinyin": "āi yā, shǒu tóu de shìr zǒng suàn máng wán yí zhèn le! wǒ zhè rén yí dào kòng xián de shí hòu jiù xián bu zhù, bù guāng ài tīng ting bō kè, kàn kan Zhōng wén shì pín liàn yǔ gǎn, hái xǐ huan qù gōng yuán kuài zǒu bàn xiǎo shí huàn huan nǎo zi. nǐ píng shí yǒu kòng yì bān gàn má ya?",
+         "vi": "Trời ơi, việc trong tay cuối cùng cũng tạm xong một đợt! Tui hễ tới lúc rảnh rỗi là không ngồi yên được, không chỉ thích nghe podcast, coi video tiếng Trung luyện cảm giác ngôn ngữ mà còn khoái ra công viên đi bộ nhanh nửa tiếng cho thoáng đầu. Bình thường rảnh bạn hay làm gì?"
         },
         {
          "n": "02",
          "role": "Ngọc",
-         "zh": "别慌别慌！我特别忙时先把所有事和截止日期写下来，按急不急排个队，大报告拆成提纲、初稿、修改慢慢啃，而且每天故意留点儿空闲当缓冲，绝对不把时间塞太满。",
-         "pinyin": "bié huāng bié huāng! wǒ tè bié máng shí xiān bǎ suǒ yǒu shì hé jié zhǐ rì qī xiě xià lái, àn jí bu jí pái gè duì, dà bào gào chāi chéng tí gāng, chū gǎo, xiū gǎi màn man kěn, ér qiě měi tiān gù yì liú diǎnr kòng xián dāng huǎn chōng, jué duì bù bǎ shí jiān sāi tài mǎn.",
-         "vi": "Bình tĩnh bình tĩnh! Lúc bận đỉnh điểm tui viết hết đầu việc với deadline ra, xếp thứ tự cái nào gấp làm trước, bài lớn thì tách thành dàn ý, nháp, sửa làm dần, với lại ngày nào tui cũng cố ý chừa khoảng trống dự phòng chứ không nhồi kín lịch."
+         "zh": "哈哈你真自律！我就懒散多了，空闲时最爱窝在家刷会儿剧、听听歌，要不就自己做顿好吃的犒劳一下自己，觉得这样最解压。对了，这周末你有什么打算呀？准备出门还是在家歇着？",
+         "pinyin": "hā hā nǐ zhēn zì lǜ! wǒ jiù lǎn sǎn duō le, kòng xián shí zuì ài wō zài jiā shuā huìr jù, tīng ting gē, yào bu jiù zì jǐ zuò dùn hǎo chī de kào láo yí xià zì jǐ, jué de zhè yàng zuì jiě yā. duì le, zhè zhōu mò nǐ yǒu shén me dǎ suàn ya? zhǔn bèi chū mén hái shì zài jiā xiē zhe?",
+         "vi": "Haha bạn kỷ luật ghê! Tui thì lười hơn nhiều, lúc rảnh chỉ mê nằm nhà cày chút phim, nghe nhạc, không thì tự nấu một bữa ngon tự thưởng bản thân, thấy vậy xả stress nhất. À, cuối tuần này bạn có dự định gì chưa? Tính đi chơi hay ở nhà nghỉ?"
         },
         {
          "n": "03",
          "role": "Khánh",
-         "zh": "哦，留缓冲这招不错耶！可万一干到一半突然杀出个急事，把计划全打乱了咋办？",
-         "pinyin": "ò, liú huǎn chōng zhè zhāo bú cuò yē! kě wàn yī gàn dào yí bàn tū rán shā chū gè jí shì, bǎ jì huà quán dǎ luàn le zǎ bàn?",
-         "vi": "Ồ, chừa giờ đệm hay á! Cơ mà lỡ đang làm giữa chừng đùng cái có việc gấp chen ngang làm bể hết kế hoạch thì sao?"
+         "zh": "我打算半学半玩儿吧！周六先睡个懒觉，下午把作业清完；周日约朋友喝咖啡看电影。不过我没把日程排太满，万一突然有事冲突，提前打个招呼改时间就行。你呢？",
+         "pinyin": "wǒ dǎ suàn bàn xué bàn wánr ba! Zhōu liù xiān shuì gè lǎn jiào, xià wǔ bǎ zuò yè qīng wán; Zhōu rì yuē péng yǒu hē kā fēi kàn diàn yǐng. bú guò wǒ méi bǎ rì chéng pái tài mǎn, wàn yī tū rán yǒu shì chōng tū, tí qián dǎ gè zhāo hu gǎi shí jiān jiù xíng. nǐ ne?",
+         "vi": "Tui tính nửa học nửa chơi á! Thứ Bảy ngủ nướng trước rồi chiều xử cho xong bài tập; Chủ Nhật hẹn mấy đứa bạn đi cà phê xem phim. Cơ mà tui không xếp lịch kín quá, lỡ đùng cái có việc đụng lịch thì báo trước một tiếng đổi giờ là xong. Còn bạn?"
         },
         {
          "n": "04",
          "role": "Ngọc",
-         "zh": "那就先停两分钟重新排呗！今天非交不可的死守住，不急的往后挪；要是牵扯到别人，赶紧打个招呼商量新时间，免得耽误人家。",
-         "pinyin": "nà jiù xiān tíng liǎng fēn zhōng chóng xīn pái bei! jīn tiān fēi jiāo bù kě de sǐ shǒu zhù, bù jí de wǎng hòu nuó; yào shì qiān chě dào bié rén, gǎn jǐn dǎ gè zhāo hu shāng liang xīn shí jiān, miǎn de dān wu rén jiā.",
-         "vi": "Thì dừng lại hai phút xếp lại thôi! Cái nào hôm nay bắt buộc nộp thì giữ chặt, chưa gấp thì dời sau; lỡ liên quan tới người khác thì nhắn báo họ liền để thống nhất giờ mới, đỡ làm lỡ việc của họ."
+         "zh": "嗯，留点儿余地准没错！我周末打算陪爸妈吃顿饭，顺便去超市囤点儿下周的菜，安安静静充个电。说到放假，下个小长假快到了，节假日你一般有什么安排？喜欢出门旅游吗？",
+         "pinyin": "ǹg, liú diǎnr yú dì zhǔn méi cuò! wǒ zhōu mò dǎ suàn péi bà mā chī dùn fàn, shùn biàn qù chāo shì tún diǎnr xià zhōu de cài, ān ān jìng jìng chōng gè diàn. shuō dào fàng jià, xià gè xiǎo cháng jià kuài dào le, jié jià rì nǐ yì bān yǒu shén me ān pái? xǐ huan chū mén lǚ yóu ma?",
+         "vi": "Ừm, chừa chút khoảng trống chắc chắn không sai! Cuối tuần tui tính ăn cơm với ba mẹ, tiện ghé siêu thị mua sẵn đồ ăn cho tuần sau, nghỉ ngơi yên tĩnh nạp lại năng lượng. Nhắc nghỉ lễ, kỳ nghỉ tới gần rồi, ngày lễ bạn hay sắp xếp sao? Có thích đi du lịch không?"
         },
         {
          "n": "05",
          "role": "Khánh",
-         "zh": "听起来挺有条理的！对了，考完试我打算去大叻玩三天，你去过嘛，当初怎么排行程的？遇到突发情况怎么调的？",
-         "pinyin": "tīng qǐ lái tǐng yǒu tiáo lǐ de! duì le, kǎo wán shì wǒ dǎ suàn qù Dà lè wán sān tiān, nǐ qù guò ma, dāng chū zěn me pái xíng chéng de? yù dào tū fā qíng kuàng zěn me tiáo de?",
-         "vi": "Nghe gọn ghẽ ghê! À, thi xong tui định đi Đà Lạt chơi ba ngày, bạn đi rồi mà, hồi đó xếp lịch sao, gặp sự cố thì xoay kiểu gì?"
+         "zh": "看假期长短呗！短假我一般回老家陪家人，或者在周边挑个近点儿的地方动身，当晚逛逛夜市、吃吃小吃，玩个痛快就行；长假才考虑长途旅行，免得路上太折腾，最后计划落空。你过节怎么安排？",
+         "pinyin": "kàn jià qī cháng duǎn bei! duǎn jià wǒ yì bān huí lǎo jiā péi jiā rén, huò zhě zài zhōu biān tiāo gè jìn diǎnr de dì fang dòng shēn, dàng wǎn guàng guang yè shì, chī chi xiǎo chī, wán gè tòng kuài jiù xíng; cháng jià cái kǎo lǜ cháng tú lǚ xíng, miǎn de lù shàng tài zhē teng, zuì hòu jì huà luò kōng. nǐ guò jié zěn me ān pái?",
+         "vi": "Tùy kỳ nghỉ dài hay ngắn thôi! Lễ ngắn tui hay về quê thăm nhà, hoặc chọn chỗ gần gần xung quanh khởi hành đi chơi, ngay tối hôm đó dạo chợ đêm ăn đồ vặt chơi cho đã là đủ; nghỉ dài mới tính đi xa, kẻo đi đường mệt lử rồi bể kế hoạch. Còn bạn nghỉ lễ sắp xếp sao?"
         },
         {
          "n": "06",
          "role": "Ngọc",
-         "zh": "哈哈那回真是活教材！我原定第一天逛花海夜市、第二天看日出瀑布、第三天买特产回家。结果第二天一早哗哗下大雨，看日出彻底落空！我们干脆把室内外对调：上午躲进老建筑和山景咖啡馆聊天喝热的，下午雨停再出去逛，反倒玩了个痛快！",
-         "pinyin": "hā hā nà huí zhēn shì huó jiào cái! wǒ yuán dìng dì yī tiān guàng huā hǎi yè shì, dì èr tiān kàn rì chū pù bù, dì sān tiān mǎi tè chǎn huí jiā. jié guǒ dì èr tiān yì zǎo huā huā xià dà yǔ, kàn rì chū chè dǐ luò kōng! wǒ men gān cuì bǎ shì nèi wài duì diào: shàng wǔ duǒ jìn lǎo jiàn zhù hé shān jǐng kā fēi guǎn liáo tiān hē rè de, xià wǔ yǔ tíng zài chū qù guàng, fǎn dào wán le gè tòng kuài!",
-         "vi": "Haha đợt đó đúng chuẩn ví dụ sống luôn! Ban đầu tui xếp ngày 1 đi vườn hoa chợ đêm, ngày 2 săn bình minh với đi thác, ngày 3 mua quà về. Ai dè sáng ngày 2 mưa như trút, kèo bình minh bể sạch! Tụi tui đảo luôn lịch trong nhà lên trước: sáng vô tham quan nhà cổ với quán cà phê view núi uống đồ nóng tán gẫu, chiều tạnh mưa mới đi chơi ngoài trời, thế mà lại vui nổ trời!"
+         "zh": "也是哦，节假日哪哪儿都堵车，真没必要硬挤！我过节多半在家陪家人做顿大餐，剩下的时间挑一两天约老朋友聚聚，既不耽误休息又热闹。哎，眼看今年都快过去了，你有没有制订明年的计划呀？",
+         "pinyin": "yě shì o, jié jià rì nǎ nǎr dōu dǔ chē, zhēn méi bì yào yìng jǐ! wǒ guò jié duō bàn zài jiā péi jiā rén zuò dùn dà cān, shèng xià de shí jiān tiāo yì liǎng tiān yuē lǎo péng yǒu jù ju, jì bù dān wu xiū xi yòu rè nao. āi, yǎn kàn jīn nián dōu kuài guò qù le, nǐ yǒu méi yǒu zhì dìng míng nián de jì huà ya?",
+         "vi": "Ừ cũng đúng ha, lễ Tết đi đâu cũng kẹt xe, cần gì chen chúc cho cực! Tui nghỉ lễ phần lớn ở nhà nấu bữa lớn với gia đình, còn dư thì chọn một hai hôm hẹn hội bạn cũ tụ tập, vừa không lỡ nghỉ ngơi vừa vui. Ê, thoáng cái sắp hết năm rồi, bạn đã lập kế hoạch năm sau chưa?"
         },
         {
          "n": "07",
          "role": "Khánh",
-         "zh": "哈哈，真是“计划赶不上变化”啊！这么看来，不管学习还是旅行，提前做计划能心里有底，但遇到变化别死磕，留点儿余地灵活调整，一样顺顺利利！",
-         "pinyin": "hā hā, zhēn shì “jì huà gǎn bu shàng biàn huà” a! zhè me kàn lái, bù guǎn xué xí hái shì lǚ xíng, tí qián zuò jì huà néng xīn lǐ yǒu dǐ, dàn yù dào biàn huà bié sǐ kē, liú diǎnr yú dì líng huó tiáo zhěng, yí yàng shùn shùn lì lì!",
-         "vi": "Haha đúng kiểu “kế hoạch không kịp đổi thay” luôn! Vậy mới thấy dù học tập hay du lịch, lên kế hoạch trước để chủ động, nhưng gặp biến cố đừng cứng nhắc, cứ chừa đường lùi rồi linh hoạt xoay xở là vẫn suôn sẻ hết!"
-        }
-       ],
-       "changes": []
-      }
-     ]
-    },
-    {
-     "id": "b9",
-     "no": 9,
-     "title": "大手大脚还是精打细算",
-     "vocab": [
-      {
-       "word": "大手大脚",
-       "vi": "tiêu xài hoang, vung tay quá trán"
-      },
-      {
-       "word": "精打细算",
-       "vi": "tính toán chi li; chi tiêu cân nhắc"
-      },
-      {
-       "word": "攒",
-       "vi": "tích góp; để dành"
-      },
-      {
-       "word": "节省",
-       "vi": "tiết kiệm; ít tốn kém"
-      },
-      {
-       "word": "奢侈",
-       "vi": "xa xỉ"
-      },
-      {
-       "word": "存",
-       "vi": "gửi/để dành (tiền)"
-      },
-      {
-       "word": "开销",
-       "vi": "chi tiêu; khoản chi"
-      },
-      {
-       "word": "记账",
-       "vi": "ghi chép thu chi"
-      },
-      {
-       "word": "开支",
-       "vi": "khoản chi; chi phí"
-      },
-      {
-       "word": "涨",
-       "vi": "tăng lên (giá)"
-      },
-      {
-       "word": "法子",
-       "vi": "cách, biện pháp (khẩu ngữ)"
-      },
-      {
-       "word": "分期付款",
-       "vi": "trả góp; thanh toán theo kỳ"
-      },
-      {
-       "word": "贷款",
-       "vi": "vay tiền; khoản vay (ngữ cảnh)"
-      },
-      {
-       "word": "欠债",
-       "vi": "mắc nợ"
-      },
-      {
-       "word": "踏实",
-       "vi": "yên tâm; vững dạ"
-      },
-      {
-       "word": "观念",
-       "vi": "quan niệm"
-      },
-      {
-       "word": "财政",
-       "vi": "tài chính (đặc biệt ngân sách công)"
-      },
-      {
-       "word": "预算",
-       "vi": "ngân sách dự toán"
-      },
-      {
-       "word": "收入",
-       "vi": "thu nhập"
-      },
-      {
-       "word": "属于",
-       "vi": "thuộc về; được xếp vào"
-      },
-      {
-       "word": "高薪",
-       "vi": "lương cao"
-      },
-      {
-       "word": "日常",
-       "vi": "hằng ngày; thường nhật"
-      },
-      {
-       "word": "用于",
-       "vi": "dùng vào việc; dành cho"
-      },
-      {
-       "word": "保证",
-       "vi": "bảo đảm"
-      },
-      {
-       "word": "前途",
-       "vi": "tương lai, tiền đồ"
-      },
-      {
-       "word": "保险",
-       "vi": "bảo hiểm"
-      },
-      {
-       "word": "下降",
-       "vi": "giảm xuống"
-      },
-      {
-       "word": "失业",
-       "vi": "thất nghiệp"
-      },
-      {
-       "word": "高等教育",
-       "vi": "giáo dục đại học"
-      },
-      {
-       "word": "还清",
-       "vi": "trả hết (nợ)"
-      }
-     ],
-     "patterns": [
-      {
-       "title": "V + 下来",
-       "explanation": "Bổ ngữ biểu thị lưu lại, giữ lại hoặc hoàn tất được một hành động sau nỗ lực, như 记下来、攒下来、坚持下来.",
-       "examples": [
-        {
-         "zh": "我每个月都想攒下一点儿钱来。",
-         "pinyin": "wǒ měi gè yuè dōu xiǎng zǎn xià yì diǎnr qián lái.",
-         "vi": "Tháng nào tôi cũng muốn dành dụm được một ít tiền."
-        }
-       ]
-      },
-      {
-       "title": "干吗……？",
-       "explanation": "Câu hỏi khẩu ngữ hỏi mục đích/lý do “làm gì, tại sao”; có thể thành câu hỏi tu từ khi không cần câu trả lời thật.",
-       "examples": [
-        {
-         "zh": "东西还好好的，干吗买新的？",
-         "pinyin": "dōng xi hái hǎo hǎo de, gàn má mǎi xīn de?",
-         "vi": "Đồ vẫn còn tốt mà, sao lại mua cái mới?"
-        }
-       ]
-      },
-      {
-       "title": "跟自己过不去",
-       "explanation": "Thành ngữ khẩu ngữ: tự làm khó mình, tự khiến mình khổ tâm/khó chịu.",
-       "examples": [
-        {
-         "zh": "合理消费就好，别总跟自己过不去。",
-         "pinyin": "hé lǐ xiāo fèi jiù hǎo, bié zǒng gēn zì jǐ guò bú qù.",
-         "vi": "Chi tiêu hợp lý là được, đừng cứ tự làm khó mình."
-        }
-       ]
-      },
-      {
-       "title": "靠 + người/vật/nguồn lực",
-       "explanation": "Nhấn dựa vào, nhờ vào, dựa dẫm nguồn lực để làm việc gì.",
-       "examples": [
-        {
-         "zh": "光靠工资攒钱，买房可能需要很久。",
-         "pinyin": "guāng kào gōng zī zǎn qián, mǎi fáng kě néng xū yào hěn jiǔ.",
-         "vi": "Chỉ dựa vào tiền lương để dành dụm, mua nhà có thể mất rất lâu."
-        }
-       ]
-      },
-      {
-       "title": "V + 上",
-       "explanation": "Bổ ngữ kết quả chỉ đạt được đích/trạng thái mong muốn: 住上、考上、用上.",
-       "examples": [
-        {
-         "zh": "他工作几年后终于住上了自己的房子。",
-         "pinyin": "tā gōng zuò jǐ nián hòu zhōng yú zhù shàng le zì jǐ de fáng zi.",
-         "vi": "Sau vài năm làm việc, cuối cùng anh ấy đã được ở trong căn nhà của mình."
-        }
-       ]
-      },
-      {
-       "title": "即使……也……",
-       "explanation": "Quan hệ nhượng bộ giả định: ngay cả nếu A xảy ra thì B vẫn không thay đổi.",
-       "examples": [
-        {
-         "zh": "即使收入不高，我也会每个月存一点儿钱。",
-         "pinyin": "jí shǐ shōu rù bù gāo, wǒ yě huì měi gè yuè cún yì diǎnr qián.",
-         "vi": "Ngay cả khi thu nhập không cao, tôi vẫn sẽ tiết kiệm một ít tiền mỗi tháng."
-        }
-       ]
-      },
-      {
-       "title": "此外……",
-       "explanation": "Từ nối bổ sung một thông tin bên cạnh điều đã nêu: ngoài ra.",
-       "examples": [
-        {
-         "zh": "我每个月都记账。此外，我还会检查预算。",
-         "pinyin": "wǒ měi gè yuè dōu jì zhàng. cǐ wài, wǒ hái huì jiǎn chá yù suàn.",
-         "vi": "Tháng nào tôi cũng ghi chép thu chi. Ngoài ra, tôi còn kiểm tra ngân sách."
-        }
-       ]
-      }
-     ],
-     "expressions": [],
-     "notes": [],
-     "topics": [
-      {
-       "id": "b9-c1",
-       "no": 1,
-       "titleVi": "Thói quen chi tiêu & quản lý tài chính cá nhân",
-       "isReference": true,
-       "question": "大手大脚还是精打细算：消费习惯与个人理财",
-       "questionPinyin": "dà shǒu dà jiǎo hái shì jīng dǎ xì suàn: xiāo fèi xí guàn yǔ gè rén lǐ cái",
-       "outline": "",
-       "context": "Cuối tháng Khánh than cháy túi vì mấy khoản lặt vặt, Ngọc chia sẻ bí quyết quản lý tiền kiểu thực tế mà không gò bó.",
-       "roles": [
-        {
-         "role": "Khánh",
-         "description": "hay vung tay đặt đồ ăn giảm giá, trà sữa, muốn học cách giữ tiền"
+         "zh": "列了个大概啦！明年我主要想把中文口语再提一个台阶，顺便考个证；再就是攒点儿钱，争取找份更适合自己的实习，业余坚持运动别老熬夜。目标不敢定太虚，先拆成小步慢慢执行试试看。你明年呢？",
+         "pinyin": "liè le gè dà gài la! míng nián wǒ zhǔ yào xiǎng bǎ Zhōng wén kǒu yǔ zài tí yí gè tái jiē, shùn biàn kǎo gè zhèng; zài jiù shì zǎn diǎnr qián, zhēng qǔ zhǎo fèn gèng shì hé zì jǐ de shí xí, yè yú jiān chí yùn dòng bié lǎo áo yè. mù biāo bù gǎn dìng tài xū, xiān chāi chéng xiǎo bù màn man zhí xíng shì shi kàn. nǐ míng nián ne?",
+         "vi": "Tui gạch sơ sơ rồi nè! Năm tới tui chủ yếu muốn nâng khẩu ngữ tiếng Trung lên thêm một bậc, tiện thi lấy bằng luôn; thêm nữa là để dành chút tiền, ráng kiếm chỗ thực tập hợp hơn, còn rảnh thì duy trì tập thể dục bớt thức khuya. Mục tiêu không dám đặt xa vời, cứ chia nhỏ ra làm thử từng bước xem sao. Năm sau bạn tính gì?"
         },
         {
+         "n": "08",
          "role": "Ngọc",
-         "description": "chi tiêu có kế hoạch, cất tiết kiệm trước và luôn giữ quỹ phòng thân"
-        }
-       ],
-       "coveredQuestions": [
-        "Câu 1 [Tham khảo]: Bạn chi tiêu rộng tay hay tiết kiệm? Nêu ví dụ",
-        "Câu 2 [Tham khảo]: Quản lý tiền cá nhân ra sao & gặp khoản phát sinh xử lý thế nào?"
-       ],
-       "takeaways": {
-        "points": [],
-        "goldenQuote": ""
-       },
-       "v1Lines": [],
-       "v2Lines": [
-        {
-         "n": "01",
-         "role": "Khánh",
-         "zh": "天呐，刚到月底一查账单我差点儿晕过去，怎么又超支了！我老觉得自己没买啥大件，可一看到外卖满减、奶茶买一送一就管不住手，算下来真有点儿大手大脚。你花钱是不是挺省的？",
-         "pinyin": "tiān na, gāng dào yuè dǐ yì chá zhàng dān wǒ chà diǎnr yūn guò qù, zěn me yòu chāo zhī le! wǒ lǎo jué de zì jǐ méi mǎi shá dà jiàn, kě yí kàn dào wài mài mǎn jiǎn, nǎi chá mǎi yī sòng yī jiù guǎn bu zhù shǒu, suàn xià lái zhēn yǒu diǎnr dà shǒu dà jiǎo. nǐ huā qián shì bu shì tǐng shěng de?",
-         "vi": "Trời đất ơi, mới cuối tháng coi lại sao kê muốn xỉu luôn, sao lại lố nữa rồi! Tui cứ thấy mình đâu mua món gì lớn, mà hễ thấy mã giảm đồ ăn hay trà sữa mua 1 tặng 1 là không kìm được tay, cộng lại đúng là tiêu rộng tay thiệt. Bạn xài tiền chắc tiết kiệm lắm ha?"
-        },
-        {
-         "n": "02",
-         "role": "Ngọc",
-         "zh": "我算是比较精打细算吧，不过也不至于扣扣搜搜跟自己过不去。你看啊，平时喝水自己带杯、中午带饭，零花能省一大截；但买书、体检或者买双舒服的鞋，贵点儿我也舍得，反正花在刀刃上呗！",
-         "pinyin": "wǒ suàn shì bǐ jiào jīng dǎ xì suàn ba, bú guò yě bú zhì yú kōu kou sōu sōu gēn zì jǐ guò bu qù. nǐ kàn a, píng shí hē shuǐ zì jǐ dài bēi, zhōng wǔ dài fàn, líng huā néng shěng yí dà jié; dàn mǎi shū, tǐ jiǎn huò zhě mǎi shuāng shū fu de xié, guì diǎnr wǒ yě shě de, fǎn zhèng huā zài dāo rèn shàng bei!",
-         "vi": "Tui cũng thuộc kiểu tính kỹ đó, nhưng không tới mức kẹo kéo khổ sở với bản thân đâu. Bạn coi nha, bình thường tui tự mang bình nước, trưa mang cơm nên đỡ được cả mớ tiền lặt vặt; còn mua sách, khám sức khỏe hay đôi giày êm thì đắt chút tui vẫn chi, tiêu đúng chỗ đáng thôi!"
-        },
-        {
-         "n": "03",
-         "role": "Khánh",
-         "zh": "也是哦，该省省该花花！快教教我，你每个月到底怎么管钱的？我老想等月底剩钱再存，结果一分也剩不下。",
-         "pinyin": "yě shì o, gāi shěng shěng gāi huā huā! kuài jiāo jiao wǒ, nǐ měi gè yuè dào dǐ zěn me guǎn qián de? wǒ lǎo xiǎng děng yuè dǐ shèng qián zài cún, jié guǒ yì fēn yě shèng bu xià.",
-         "vi": "Ừ cũng đúng ha, cái nào đáng tiết kiệm thì tiết kiệm, đáng chi thì chi! Chỉ tui với, mỗi tháng bạn quản tiền sao hay vậy? Tui cứ tính đợi cuối tháng dư mới cất mà rốt cuộc chả dư xu nào."
-        },
-        {
-         "n": "04",
-         "role": "Ngọc",
-         "zh": "哈哈，等月底哪能剩钱呀！我都是“先存后花”：钱一到账，先把房租水电拨出去，立刻存百分之二十进专门账户，剩下的才用来吃饭玩儿。顺便每天睡前花两分钟记个账，哪周花多了下周马上收紧。",
-         "pinyin": "hā hā, děng yuè dǐ nǎ néng shèng qián ya! wǒ dōu shì “xiān cún hòu huā”: qián yí dào zhàng, xiān bǎ fáng zū shuǐ diàn bō chū qù, lì kè cún bǎi fēn zhī èr shí jìn zhuān mén zhàng hù, shèng xià de cái yòng lái chī fàn wánr. shùn biàn měi tiān shuì qián huā liǎng fēn zhōng jì gè zhàng, nǎ zhōu huā duō le xià zhōu mǎ shàng shōu jǐn.",
-         "vi": "Haha, đợi cuối tháng sao mà dư nổi! Tui toàn “cất trước tiêu sau”: tiền về là tách tiền trọ điện nước ra trước, chuyển liền 20% qua tài khoản tiết kiệm, phần còn lại mới ăn chơi. Tiện tối trước khi ngủ ghi chép hai phút, tuần nào lỡ tay là tuần sau siết lại ngay."
-        },
-        {
-         "n": "05",
-         "role": "Khánh",
-         "zh": "听着挺好操作！可万一突然碰上计划外的花销呢，比如手机摔坏了、生病或者朋友结婚随份子，预算一下被打乱了你咋办？",
-         "pinyin": "tīng zhe tǐng hǎo cāo zuò! kě wàn yī tū rán pèng shàng jì huà wài de huā xiāo ne, bǐ rú shǒu jī shuāi huài le, shēng bìng huò zhě péng yǒu jié hūn suí fèn zi, yù suàn yí xià bèi dǎ luàn le nǐ zǎ bàn?",
-         "vi": "Nghe dễ áp dụng ghê! Cơ mà lỡ đùng một cái dính khoản phát sinh ngoài kế hoạch như rớt hư điện thoại, ốm đau hay bạn mời cưới làm bể ngân sách thì bạn xoay sao?"
-        },
-        {
-         "n": "06",
-         "role": "Ngọc",
-         "zh": "小钱嘛，就从当月娱乐预算里挤一挤；要是大开销，我就先拿平时攒的“应急备用金”顶上，后面一两个月少买点儿非必需品慢慢补回来。我尽量不借钱也不乱分期，免得欠债心里不踏实。",
-         "pinyin": "xiǎo qián ma, jiù cóng dāng yuè yú lè yù suàn lǐ jǐ yi jǐ; yào shì dà kāi xiāo, wǒ jiù xiān ná píng shí zǎn de “yìng jí bèi yòng jīn” dǐng shàng, hòu miàn yì liǎng gè yuè shǎo mǎi diǎnr fēi bì xū pǐn màn man bǔ huí lái. wǒ jǐn liàng bú jiè qián yě bú luàn fēn qī, miǎn de qiàn zhài xīn lǐ bù tā shi.",
-         "vi": "Khoản nhỏ thì bóp bớt quỹ ăn chơi trong tháng bù qua; còn khoản lớn thì lấy “quỹ dự phòng” tui để sẵn ra đỡ trước, rồi một hai tháng sau bớt mua đồ không cần thiết bù lại từ từ. Tui hạn chế vay mượn hay trả góp bừa kẻo mang nợ nặng đầu."
-        },
-        {
-         "n": "07",
-         "role": "Khánh",
-         "zh": "对哦，手里有备用金心里真不慌！行，看来我得告别大手大脚，学你精打细算——先存后花、坚持记账，有计划地管好钱，日子才能过得又踏实又自在！",
-         "pinyin": "duì o, shǒu lǐ yǒu bèi yòng jīn xīn lǐ zhēn bù huāng! xíng, kàn lái wǒ děi gào bié dà shǒu dà jiǎo, xué nǐ jīng dǎ xì suàn — xiān cún hòu huā, jiān chí jì zhàng, yǒu jì huà de guǎn hǎo qián, rì zi cái néng guò de yòu tā shi yòu zì zai!",
-         "vi": "Đúng ha, có quỹ phòng thân trong tay đỡ lo hẳn! Chốt luôn, tui phải bỏ tật tiêu rộng tay để học bạn tính toán hợp lý — cất trước tiêu sau, chịu khó ghi chép, quản tiền có kế hoạch thì sống mới vừa an tâm vừa thoải mái!"
+         "zh": "哈哈咱们想一块儿去了！我明年除了把专业学扎实，还打算攒钱带爸妈去旅游一趟。不过说到底，“计划赶不上变化”嘛——不管周末过节还是明年规划，提前有方向才心里有底，遇到变化灵活调整，准能越过越顺！",
+         "pinyin": "hā hā zán men xiǎng yí kuàir qù le! wǒ míng nián chú le bǎ zhuān yè xué zhā shi, hái dǎ suàn zǎn qián dài bà mā qù lǚ yóu yí tàng. bú guò shuō dào dǐ, “jì huà gǎn bu shàng biàn huà” ma — bù guǎn zhōu mò guò jié hái shì míng nián guī huà, tí qián yǒu fāng xiàng cái xīn lǐ yǒu dǐ, yù dào biàn huà líng huó tiáo zhěng, zhǔn néng yuè guò yuè shùn!",
+         "vi": "Haha tụi mình nghĩ y chang nhau luôn! Năm tới ngoài việc học chắc chuyên ngành, tui còn tính để dành tiền dẫn ba mẹ đi du lịch một chuyến. Cơ mà nói đi nói lại, “kế hoạch không kịp đổi thay” mà — dù là cuối tuần, ngày lễ hay dự định năm mới, có hướng trước mới yên tâm, còn gặp biến đổi cứ linh hoạt xoay xở là chắc chắn mọi thứ sẽ càng ngày càng suôn sẻ!"
         }
        ],
        "changes": []
