@@ -17,7 +17,7 @@ describe("Doubao speaking drills content", () => {
 
   expect(catalog.map((book) => book.id)).toEqual(["giao-trinh", "trung-cap"]);
   expect(catalog.map((book) => book.lessons.flatMap((lesson) => lesson.topics).length)).toEqual([
-   6, 7,
+   6, 5,
   ]);
  });
 
@@ -73,20 +73,26 @@ describe("Doubao speaking drills content", () => {
   expect(text.endsWith("\n结束对话")).toBe(true);
  });
 
- it("loads all 7 consolidated trung-cap themes with Khánh-Ngọc roles and structured briefs", () => {
+ it("loads all 5 official trung-cap exam themes (Lessons 2, 3, 5, 8) with Khánh-Ngọc roles and structured briefs", () => {
   const [, book] = getSpeakingDrillsCatalog();
   const catalogTopics = book.lessons.flatMap((lesson) => lesson.topics);
 
+  expect(book.lessons.map((lesson) => lesson.id)).toEqual(["b2", "b3", "b5", "b8"]);
   expect(catalogTopics.filter((topic) => !topic.isReference).map((topic) => topic.id)).toEqual([
    "b2-c1",
    "b3-c1",
    "b5-c1",
    "b5-c2",
-  ]);
-  expect(catalogTopics.filter((topic) => topic.isReference).map((topic) => topic.id)).toEqual([
-   "b7-c1",
    "b8-c1",
-   "b9-c1",
+  ]);
+  expect(catalogTopics.filter((topic) => topic.isReference)).toEqual([]);
+
+  const lesson8 = getSpeakingDrillSelection("b8-c1");
+  expect(lesson8.topic.coveredQuestions).toEqual([
+   "Câu 1: 空闲的时候你会做什么？ (Lúc rảnh rỗi bạn sẽ làm gì?)",
+   "Câu 2: 周末你有什么打算？ (Cuối tuần bạn có dự định gì?)",
+   "Câu 3: 节假日你有什么安排？ (Ngày lễ bạn có sắp xếp gì?)",
+   "Câu 4: 明年的计划 (Kế hoạch năm tới)",
   ]);
 
   for (const entry of catalogTopics) {
