@@ -10,10 +10,9 @@ import { Typography } from "@/components/ui/display/typography";
 import { DetailHint } from "@/features/hanzihome/components/DetailHint";
 import { HanziAwareText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
+import { useStudySheet } from "@/features/hanzihome/study-sheet/study-sheet-context";
 
 import type { StoreListItem } from "./store-lists";
-import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
-import { vocabularyWordHref } from "./vocabulary-index";
 import { VocabularyWordLink } from "./VocabularyWordLink";
 import { WordGist } from "./WordGist";
 
@@ -28,7 +27,7 @@ export function VocabularyEntryCard({
  const t = useTranslations("Inspector.store");
  const format = useFormatter();
  const [hintOpen, setHintOpen] = useState(false);
- const sheet = useVocabularyWordSheet();
+ const sheet = useStudySheet();
 
  return (
   <Card variant="default" padding="md" className="h-full">
@@ -58,7 +57,6 @@ export function VocabularyEntryCard({
     actions={
      <>
       <DetailHint
-       href={vocabularyWordHref(entry.hanzi)}
        label={t("hintAria", { hanzi: entry.hanzi })}
        open={hintOpen}
        onOpenChange={setHintOpen}

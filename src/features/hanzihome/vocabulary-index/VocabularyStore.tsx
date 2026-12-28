@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/forms/input";
 import { SegmentedControl } from "@/components/ui/forms/segmented-control";
 import { Card } from "@/components/ui/layout/card";
 import type { RadicalCharacterView } from "@/features/hanzihome/radical-characters/radical-characters.schemas";
+import { StudySheetProvider } from "@/features/hanzihome/study-sheet/StudySheet";
 import { useDebounce } from "@/hooks/useDebounce";
 import { PHONE_QUERY, useMediaQuery } from "@/hooks/useMediaQuery";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -23,7 +24,6 @@ import { buildStoreLists, type StoreListItem } from "./store-lists";
 import { useLearnerStoreWords } from "./useLearnerWords";
 import { VocabularyEntryCard } from "./VocabularyEntryCard";
 import { paginateVocabulary, type VocabularyEntry } from "./vocabulary-index";
-import { VocabularyWordSheetProvider } from "./VocabularyWordSheet";
 
 /** One page of the store as the server found it. */
 export type StorePage = {
@@ -118,7 +118,7 @@ function StoreWords({
 }) {
  return (
   // Around the notice as well: undoing the edit of the last word on show leaves its sheet open.
-  <VocabularyWordSheetProvider words={words.map(({ entry }) => entry.hanzi)}>
+  <StudySheetProvider words={words.map(({ entry }) => entry.hanzi)}>
    {words.length > 0 ? (
     <ul
      className={cn(
@@ -135,7 +135,7 @@ function StoreWords({
    ) : (
     children
    )}
-  </VocabularyWordSheetProvider>
+  </StudySheetProvider>
  );
 }
 

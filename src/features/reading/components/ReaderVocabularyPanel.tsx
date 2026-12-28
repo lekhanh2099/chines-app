@@ -7,7 +7,7 @@ import { VocabularyCardList } from "@/features/hanzihome/components/lesson-overv
 import { matchesVocabularyQuery } from "@/features/hanzihome/components/lesson-overview/overview/vocabulary-search";
 import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { editReaderVocabulary } from "@/features/hanzihome/vocabulary-index/learner-words";
-import { VocabularyWordSheetProvider } from "@/features/hanzihome/vocabulary-index/VocabularyWordSheet";
+import { StudySheetProvider } from "@/features/hanzihome/study-sheet/StudySheet";
 
 import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
 
@@ -25,7 +25,7 @@ export function ReaderVocabularyPanel({ vocabulary }: { vocabulary: ReaderVocabu
  );
 
  return (
-  <VocabularyWordSheetProvider words={filteredVocabulary.map((item) => item.word)}>
+  <StudySheetProvider words={filteredVocabulary.map((item) => item.word)}>
    <VocabularyCardList
     totalCount={vocabulary.length}
     query={query}
@@ -45,6 +45,6 @@ export function ReaderVocabularyPanel({ vocabulary }: { vocabulary: ReaderVocabu
      />
     ))}
    </VocabularyCardList>
-  </VocabularyWordSheetProvider>
+  </StudySheetProvider>
  );
 }

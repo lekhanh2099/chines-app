@@ -7,6 +7,7 @@ import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { RadicalWorkspace } from "@/features/hanzihome/components/RadicalWorkspace";
 import { HanziHomeWorkspaceMessage } from "@/features/hanzihome/components/layout/HanziHomeWorkspaceMessage";
 import { useRadicals } from "@/features/hanzihome/radical-characters/useRadicals";
+import { StudySheetProvider } from "@/features/hanzihome/study-sheet/StudySheet";
 
 export function RadicalsPageView() {
  const tWorkspace = useTranslations("Shell.workspace");
@@ -36,7 +37,9 @@ export function RadicalsPageView() {
     {tWorkspace("radicalsTitle")}
    </Typography>
    <div className="hanzihome-workspace-shell flex w-full max-w-full flex-col gap-2.5">
-    <RadicalWorkspace radicals={radicalsQuery.data} />
+    <StudySheetProvider>
+     <RadicalWorkspace radicals={radicalsQuery.data} />
+    </StudySheetProvider>
    </div>
   </div>
  );

@@ -7,32 +7,35 @@ import { DetailSheetPane } from "@/components/layout/workspace/detail-sheet";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
+import { useStudySheet } from "@/features/hanzihome/study-sheet/study-sheet-context";
 
 import { useLearnerWord } from "./useLearnerWords";
 import { VocabularyWordDetail } from "./VocabularyWordDetail";
-import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
 import { OwnWordEditPane, StoreWordEditPane } from "./WordEditPanes";
 
 /**
  * One word in a sheet: to read, and in the same place to edit. Give it the word as `key`. Opened
- * with `editWordId` it is there for the edit alone, and leaves the sheet after it.
+ * with `editWordId` it is there for the edit alone, and goes away after it.
  */
 export function VocabularyWordPane({
  hanzi,
- editWordId = "",
+ editWordId,
+ isCovered,
 }: {
  hanzi: string;
- editWordId?: string;
+ /** The word whose edit form is open at once; empty to read first. */
+ editWordId: string;
+ isCovered: boolean;
 }) {
  const t = useTranslations("Inspector.store");
  const common = useTranslations("Common.actions");
- const { closeWord } = useVocabularyWordSheet();
+ const { back } = useStudySheet();
  const [editedId, setEditedId] = useState(editWordId);
  const word = useLearnerWord(hanzi, true);
  const edited = word.readings.find(({ entry }) => entry.id === editedId);
 
  if (edited) {
-  const onClose = editWordId ? closeWord : () => setEditedId("");
+  const onClose = editWordId ? back : () => setEditedId("");
   return edited.stored ? (
    <StoreWordEditPane reading={edited} stored={edited.stored} onClose={onClose} />
   ) : (
@@ -41,7 +44,7 @@ export function VocabularyWordPane({
  }
 
  return (
-  <DetailSheetPane>
+  <DetailSheetPane isCovered={isCovered}>
    {word.readings.length > 0 ? (
     <VocabularyWordDetail
      readings={word.readings}

@@ -7,12 +7,12 @@ export function explainedCharactersIn(text: string): string[] {
  return [...new Set(text)].filter((character) => explainedForms.has(character));
 }
 
-/** Detail page of one explained character. */
+/** The radical list with one explained character open over it. */
 export function radicalCharacterHref(hanzi: string): string {
- return `/radicals/characters/${encodeURIComponent(hanzi)}`;
+ return `/radicals?character=${encodeURIComponent(hanzi)}`;
 }
 
-/** Detail page of one radical from the radical catalog. */
+/** The radical list with one of its radicals open over it. */
 export function radicalHref(radicalId: string): string {
- return `/radicals/${encodeURIComponent(radicalId)}`;
+ return `/radicals?radical=${encodeURIComponent(radicalId)}`;
 }

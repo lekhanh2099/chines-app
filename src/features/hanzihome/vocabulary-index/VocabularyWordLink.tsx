@@ -3,11 +3,11 @@
 import type { ComponentProps } from "react";
 
 import { DetailSheetLink } from "@/components/layout/workspace/detail-sheet";
+import { useStudySheet } from "@/features/hanzihome/study-sheet/study-sheet-context";
 
 import { vocabularyWordHref } from "./vocabulary-index";
-import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
 
-/** Opens one word: in the sheet of the list around it, else on the word's page. */
+/** Opens one word: in the sheet of the page around it, else on the word's own page. */
 export function VocabularyWordLink({
  hanzi,
  onOpened,
@@ -16,14 +16,13 @@ export function VocabularyWordLink({
  hanzi: string;
  onOpened?: () => void;
 }) {
- const sheet = useVocabularyWordSheet();
+ const sheet = useStudySheet();
  const word = hanzi.trim();
 
  return (
   <DetailSheetLink
    {...props}
    href={vocabularyWordHref(word)}
-   aria-current={sheet.activeHanzi === word ? "true" : undefined}
    onOpen={
     sheet.isAvailable
      ? () => {

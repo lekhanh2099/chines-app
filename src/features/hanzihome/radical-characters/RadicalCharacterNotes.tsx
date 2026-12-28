@@ -5,7 +5,6 @@ import { LayoutGrid, List } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll";
-import { DetailSheetLink } from "@/components/layout/workspace/detail-sheet";
 import { Chip } from "@/components/ui/actions/chip";
 import { Badge } from "@/components/ui/display/badge";
 import { Card } from "@/components/ui/layout/card";
@@ -20,24 +19,21 @@ import {
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import { cn } from "@/lib/utils";
 
-import { radicalCharacterHref } from "./radical-character-forms";
 import type { RadicalCharacterSet, RadicalCharacterView } from "./radical-characters.schemas";
+import { RadicalCharacterLink } from "./RadicalCharacterLink";
 
 /** Explained characters of one radical by meaning group; `focusCharacter` is highlighted. */
 export function RadicalCharacterNotes({
  set,
  focusCharacter,
- onOpenCharacter,
 }: {
  set: RadicalCharacterSet;
  focusCharacter: string;
- /** Shows a character in the sheet around the notes; without it, a character opens its page. */
- onOpenCharacter?: (hanzi: string) => void;
 }) {
  const t = useTranslations("Radicals.characterNotes");
  const [view, setView] = useState<RadicalCharacterView>("grid");
  const groupsRef = useRef(new Map<string, HTMLElement>());
- const count = set.groups.reduce((sum, group) => sum + group.characters.length, 0);
+ const characters = set.groups.flatMap((group) => group.characters.map(({ hanzi }) => hanzi));
 
  return (
   <section className="grid min-w-0 gap-4" aria-label={t("title")}>
@@ -47,7 +43,7 @@ export function RadicalCharacterNotes({
       {t("title")}
      </Typography>
      <Typography as="span" variant="bodySmall" tone="muted">
-      {t("count", { count })}
+      {t("count", { count: characters.length })}
      </Typography>
     </div>
     <SegmentedControl<RadicalCharacterView>
@@ -107,15 +103,15 @@ export function RadicalCharacterNotes({
          >
           <div className="flex min-w-0 items-start gap-2">
            <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-1">
-            <DetailSheetLink
-             href={radicalCharacterHref(character.hanzi)}
-             onOpen={onOpenCharacter ? () => onOpenCharacter(character.hanzi) : undefined}
+            <RadicalCharacterLink
+             hanzi={character.hanzi}
+             list={characters}
              aria-label={t("openDetail", { hanzi: character.hanzi })}
             >
              <HanziText as="span" size="card" tone="primary" weight="black" leading="none">
               {character.hanzi}
              </HanziText>
-            </DetailSheetLink>
+            </RadicalCharacterLink>
             {character.otherForms.map((form) => (
              <HanziText key={form} as="span" size="large" tone="muted" leading="none">
               {form}

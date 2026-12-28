@@ -12,6 +12,7 @@ import {
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
 import type { UniversalPipMode } from "@/features/hanzihome/components/review/UniversalAmbientPip";
 import { formatContextualReadingPinyin } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
+import { StudySheetProvider } from "@/features/hanzihome/study-sheet/StudySheet";
 import {
  analyzeDailyReadingText,
  type DailyReadingVocabularyItem,
@@ -40,50 +41,52 @@ export function DailyReadingVocabularyTab({
 }: DailyReadingVocabularyTabProps) {
  const t = useTranslations("DailyReading");
  return (
-  <VocabularyCardList
-   totalCount={vocabItems.length}
-   query={vocabSearchQuery}
-   onQueryChange={onVocabSearchQueryChange}
-   resultCount={filteredVocabItems.length}
-   actions={
-    <VocabularyPipActions
-     dictationActive={isPipActive && pipMode === "dictation"}
-     reviewActive={isPipActive && pipMode === "vocab"}
-     onToggle={onTogglePip}
-    />
-   }
-  >
-   {filteredVocabItems.map((item) => {
-    const itemPronunciation = analyzeDailyReadingText(item.hanzi);
-    const resolvedPinyin =
-     itemPronunciation !== null ? formatContextualReadingPinyin(itemPronunciation) : "";
-    return (
-     <VocabPreviewRow
-      key={item.id}
-      hanzi={item.hanzi}
-      pinyin={resolvedPinyin}
-      hanviet=""
-      category={item.categoryVi}
-      meaning={displayMode.showMeaning ? item.meaningVi : ""}
-      rawMeaning={item.meaningVi}
-      header={
-       <SpeakableBusinessChineseText
-        pronunciationId={`daily-vocab-${item.id}`}
-        text={item.hanzi}
-        sourcePinyin={resolvedPinyin}
-        displayMode={displayMode}
-        variant="body"
-       />
-      }
-     >
-      {displayMode.showMeaning && item.meaningInContextVi ? (
-       <Typography variant="caption" tone="muted">
-        {t("generated.vocabulary.inContext", { meaning: item.meaningInContextVi })}
-       </Typography>
-      ) : null}
-     </VocabPreviewRow>
-    );
-   })}
-  </VocabularyCardList>
+  <StudySheetProvider words={filteredVocabItems.map((item) => item.hanzi)}>
+   <VocabularyCardList
+    totalCount={vocabItems.length}
+    query={vocabSearchQuery}
+    onQueryChange={onVocabSearchQueryChange}
+    resultCount={filteredVocabItems.length}
+    actions={
+     <VocabularyPipActions
+      dictationActive={isPipActive && pipMode === "dictation"}
+      reviewActive={isPipActive && pipMode === "vocab"}
+      onToggle={onTogglePip}
+     />
+    }
+   >
+    {filteredVocabItems.map((item) => {
+     const itemPronunciation = analyzeDailyReadingText(item.hanzi);
+     const resolvedPinyin =
+      itemPronunciation !== null ? formatContextualReadingPinyin(itemPronunciation) : "";
+     return (
+      <VocabPreviewRow
+       key={item.id}
+       hanzi={item.hanzi}
+       pinyin={resolvedPinyin}
+       hanviet=""
+       category={item.categoryVi}
+       meaning={displayMode.showMeaning ? item.meaningVi : ""}
+       rawMeaning={item.meaningVi}
+       header={
+        <SpeakableBusinessChineseText
+         pronunciationId={`daily-vocab-${item.id}`}
+         text={item.hanzi}
+         sourcePinyin={resolvedPinyin}
+         displayMode={displayMode}
+         variant="body"
+        />
+       }
+      >
+       {displayMode.showMeaning && item.meaningInContextVi ? (
+        <Typography variant="caption" tone="muted">
+         {t("generated.vocabulary.inContext", { meaning: item.meaningInContextVi })}
+        </Typography>
+       ) : null}
+      </VocabPreviewRow>
+     );
+    })}
+   </VocabularyCardList>
+  </StudySheetProvider>
  );
 }

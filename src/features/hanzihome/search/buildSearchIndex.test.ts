@@ -3,12 +3,16 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 
 import { HanyuLessonSchema } from "@/features/hanzihome/schemas/hanyu-lesson.schema";
+import { getRadicals } from "@/features/hanzihome/static-json/radicals-static-content";
 import {
  getStaticStudioAggregateItems,
  getStaticStudioLessonDetail,
 } from "@/features/hanzihome/static-json/studio-static-content";
 import type { HanziHomeLesson } from "@/features/hanzihome/types";
-import { buildHanziHomeLessonSearchItems } from "./buildSearchIndex";
+import {
+ buildHanziHomeLessonSearchItems,
+ buildHanziHomeRadicalSearchItems,
+} from "./buildSearchIndex";
 
 describe("canonical search index nodes", () => {
  it.each([false, true])("indexes reading once when legacy blocks are mirrored: %s", (hasItems) => {
@@ -76,5 +80,10 @@ describe("canonical search index nodes", () => {
     meaning: item.meaning,
    },
   });
+ });
+
+ it("leads a radical to the radical list with that radical open", () => {
+  const [item] = buildHanziHomeRadicalSearchItems(getRadicals());
+  expect(item?.href).toBe("/radicals?radical=radical-001");
  });
 });

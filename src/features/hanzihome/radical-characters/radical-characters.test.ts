@@ -60,7 +60,7 @@ describe("explained radical characters package", () => {
    [..."休息假"].filter((character) => index.notesByForm.has(character)),
   );
   expect(explainedCharactersIn("abc 123")).toEqual([]);
-  expect(radicalCharacterHref("休")).toBe("/radicals/characters/%E4%BC%91");
+  expect(radicalCharacterHref("休")).toBe("/radicals?character=%E4%BC%91");
  });
 
  it("resolves a simplified or traditional form to its note and primary radical set", () => {

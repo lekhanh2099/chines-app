@@ -17,9 +17,6 @@ vi.mock("@/i18n/navigation", () => ({
 vi.mock("@/components/providers/QueryProvider", () => ({
  useClientSession: () => ({ userId: null }),
 }));
-vi.mock("@/features/hanzihome/search/searchNavigationStore", () => ({
- useHanziHomeSearchNavigationIntent: () => null,
-}));
 
 const cases = [
  {

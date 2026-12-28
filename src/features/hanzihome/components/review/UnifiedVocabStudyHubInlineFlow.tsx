@@ -24,7 +24,7 @@ import { VocabVaultToggleButton } from "@/features/hanzihome/components/lesson-o
 import { CharacterNoteHint } from "@/features/hanzihome/radical-characters/CharacterNoteHint";
 import { WordOccurrencesHint } from "@/features/hanzihome/vocabulary-index/WordOccurrencesHint";
 import { VocabularyWordLink } from "@/features/hanzihome/vocabulary-index/VocabularyWordLink";
-import { VocabularyWordSheetProvider } from "@/features/hanzihome/vocabulary-index/VocabularyWordSheet";
+import { StudySheetProvider } from "@/features/hanzihome/study-sheet/StudySheet";
 import { matchesVocabularyQuery } from "@/features/hanzihome/components/lesson-overview/overview/vocabulary-search";
 import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
@@ -281,7 +281,7 @@ export function UnifiedVocabStudyHubInlineFlow({
        {matches.length === 0 ? (
         <VocabularyNoResults query={query} />
        ) : (
-        <VocabularyWordSheetProvider words={matches.map((item) => item.hanzi)}>
+        <StudySheetProvider words={matches.map((item) => item.hanzi)}>
          {view === "grid" ? (
           <div className="grid min-w-0 grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
            {pageItems.map((item) => (
@@ -305,7 +305,7 @@ export function UnifiedVocabStudyHubInlineFlow({
            ))}
           </div>
          )}
-        </VocabularyWordSheetProvider>
+        </StudySheetProvider>
        )}
        {pageCount > 1 && matches.length > 0 ? (
         <div className="flex justify-end pt-1">{renderPager()}</div>

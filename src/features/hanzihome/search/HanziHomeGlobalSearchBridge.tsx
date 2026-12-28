@@ -10,10 +10,6 @@ import { toast } from "sonner";
 import { useHanziHomeCatalogData } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
 import { useHanziHomeCourseLessons } from "@/features/hanzihome/hooks/useHanziHomeCourseLessons";
 import { GlobalSearchDialog } from "@/features/hanzihome/search/GlobalSearchDialog";
-import {
- clearHanziHomeSearchNavigationIntent,
- setHanziHomeSearchNavigationIntent,
-} from "@/features/hanzihome/search/searchNavigationStore";
 import type { HanziHomeSearchResultItem } from "@/features/hanzihome/search/types";
 import { findLessonByRouteParam } from "@/features/hanzihome/utils/lesson-route";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -70,17 +66,6 @@ export function HanziHomeGlobalSearchBridge() {
   }
 
   requestNavigation(() => {
-   clearHanziHomeSearchNavigationIntent();
-   if (item.module || item.targetId) {
-    setHanziHomeSearchNavigationIntent({
-     courseId: item.courseId,
-     lessonId: item.lessonId,
-     lessonNumber: item.lessonNumber,
-     module: item.module,
-     targetId: item.targetId,
-    });
-   }
-
    if (item.href) router.push(item.href);
    closeAndClear();
   });

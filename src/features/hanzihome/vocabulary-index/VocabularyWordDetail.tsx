@@ -22,10 +22,8 @@ import { VocabVaultToggleButton } from "@/features/hanzihome/components/lesson-o
 import { ContextualHanzi } from "@/features/hanzihome/components/reading/ContextualReaderText";
 import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
-import {
- explainedCharactersIn,
- radicalCharacterHref,
-} from "@/features/hanzihome/radical-characters/radical-character-forms";
+import { explainedCharactersIn } from "@/features/hanzihome/radical-characters/radical-character-forms";
+import { RadicalCharacterLink } from "@/features/hanzihome/radical-characters/RadicalCharacterLink";
 import { useRadicalCharacterIndex } from "@/features/hanzihome/radical-characters/useRadicalCharacterIndex";
 import { parsePartOfSpeech } from "@/features/hanzihome/utils/part-of-speech";
 import { Link } from "@/i18n/navigation";
@@ -167,14 +165,7 @@ function OccurrenceRow({
     </div>
    ))}
    {occurrence.source.href ? (
-    <Link
-     href={occurrence.source.href}
-     prefetch={false}
-     className="flex max-w-full min-w-0 items-center gap-1 justify-self-start text-sm font-medium text-success-text hover:underline"
-    >
-     <span className="truncate">{occurrence.source.label}</span>
-     <ArrowRight className="size-3.5 shrink-0" />
-    </Link>
+    <SourceLink hanzi={hanzi} occurrence={occurrence} />
    ) : (
     <Typography as="span" variant="bodySmall" tone="success">
      {occurrence.source.label}
@@ -184,9 +175,35 @@ function OccurrenceRow({
  );
 }
 
+/** Leads to the lesson of a meaning. The note of a character opens here, as characters do. */
+function SourceLink({
+ hanzi,
+ occurrence: { isCharacterNote, source },
+}: {
+ hanzi: string;
+ occurrence: VocabularyWordOccurrence;
+}) {
+ const link = {
+  className:
+   "flex max-w-full min-w-0 items-center gap-1 justify-self-start text-sm font-medium text-success-text hover:underline",
+  children: (
+   <>
+    <span className="truncate">{source.label}</span>
+    <ArrowRight className="size-3.5 shrink-0" />
+   </>
+  ),
+ };
+ return isCharacterNote ? (
+  <RadicalCharacterLink {...link} hanzi={hanzi} list={[hanzi]} />
+ ) : (
+  <Link {...link} href={source.href} prefetch={false} />
+ );
+}
+
 function WordCharacters({ characters }: { characters: readonly VocabularyWordCharacter[] }) {
  const t = useTranslations("Inspector.store");
  if (characters.length === 0) return null;
+ const explained = explainedCharactersIn(characters.map(({ hanzi }) => hanzi).join(""));
 
  return (
   <section className="grid min-w-0 gap-2" aria-label={t("charactersTitle")}>
@@ -197,7 +214,7 @@ function WordCharacters({ characters }: { characters: readonly VocabularyWordCha
     {characters.map((character) => (
      <li key={character.hanzi} className="min-w-0">
       <Card variant="default" padding="lg" className="grid h-full content-start gap-2">
-       <CharacterNote character={character} />
+       <CharacterNote character={character} explained={explained} />
        {character.relatedWords.length > 0 ? (
         <div className="grid min-w-0 gap-1.5 pt-1">
          <Typography as="p" variant="bodySmall" tone="muted">
@@ -234,9 +251,16 @@ export function RelatedWords({ words }: { words: VocabularyWordCharacter["relate
 }
 
 /** The radical note of a character, else what the store knows of it. */
-function CharacterNote({ character }: { character: VocabularyWordCharacter }) {
+function CharacterNote({
+ character,
+ explained,
+}: {
+ character: VocabularyWordCharacter;
+ /** The characters of the word that have a radical note. */
+ explained: readonly string[];
+}) {
  const t = useTranslations("Inspector.store");
- const isExplained = explainedCharactersIn(character.hanzi).length > 0;
+ const isExplained = explained.includes(character.hanzi);
  const index = useRadicalCharacterIndex(isExplained);
  const edits = useWordEdits();
  const [note] = index.data?.notesByForm.get(character.hanzi) ?? [];
@@ -248,15 +272,15 @@ function CharacterNote({ character }: { character: VocabularyWordCharacter }) {
   <>
    <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
     {isExplained ? (
-     <Link
-      href={radicalCharacterHref(character.hanzi)}
-      prefetch={false}
+     <RadicalCharacterLink
+      hanzi={character.hanzi}
+      list={explained}
       aria-label={t("openCharacter", { hanzi: character.hanzi })}
      >
       <HanziText as="span" size="card" tone="primary" weight="black" leading="none">
        {character.hanzi}
       </HanziText>
-     </Link>
+     </RadicalCharacterLink>
     ) : (
      <HanziText as="span" size="card" weight="black" leading="none">
       {character.hanzi}

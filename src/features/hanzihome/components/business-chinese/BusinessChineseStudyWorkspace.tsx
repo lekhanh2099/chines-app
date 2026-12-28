@@ -11,7 +11,7 @@ import {
  type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { editTextbookLesson } from "@/features/hanzihome/vocabulary-index/learner-words";
-import { VocabularyWordSheetProvider } from "@/features/hanzihome/vocabulary-index/VocabularyWordSheet";
+import { StudySheetProvider } from "@/features/hanzihome/study-sheet/StudySheet";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
 import { BusinessChineseReader } from "./BusinessChineseReader";
@@ -145,7 +145,7 @@ export function BusinessChineseStudyWorkspace({
 
  return (
   <MandarinTtsProvider>
-   <VocabularyWordSheetProvider words={sheetWords}>
+   <StudySheetProvider words={sheetWords}>
     <ReaderPronunciationSessionProvider key={lesson.id}>
      <BusinessChineseReader
       key={readerDocument.id}
@@ -155,7 +155,7 @@ export function BusinessChineseStudyWorkspace({
       disableSpeech={allTextSectionsHaveAudio}
      />
     </ReaderPronunciationSessionProvider>
-   </VocabularyWordSheetProvider>
+   </StudySheetProvider>
   </MandarinTtsProvider>
  );
 }

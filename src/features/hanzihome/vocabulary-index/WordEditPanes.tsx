@@ -12,12 +12,12 @@ import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
+import { useStudySheet } from "@/features/hanzihome/study-sheet/study-sheet-context";
 import type { CustomVocabItem } from "@/features/hanzihome/types";
 
 import type { LearnerReading } from "./learner-words";
 import { OwnWordFields, ownWordValues } from "./OwnWordFields";
 import { useOwnWordDelete } from "./useSavedWord";
-import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
 import type { VocabularyWordEntry } from "./vocabulary-index";
 
 /** A form over the word on show, with its actions pinned below it. */
@@ -196,14 +196,14 @@ export function OwnWordEditPane({ item, onClose }: { item: CustomVocabItem; onCl
  const t = useTranslations("Inspector.store");
  const learning = useLearningState();
  const deleteOwnWord = useOwnWordDelete();
- const { closeWord } = useVocabularyWordSheet();
+ const { back } = useStudySheet();
  const form = useAppForm({
   defaultValues: ownWordValues(item),
   onSubmit: ({ value, formApi }) => {
    if (!formApi.state.isDefaultValue) learning.updateCustomVocab(item.id, value);
    // Under another written form it is no longer the word on show.
    if (value.hanzi.trim() === item.hanzi) onClose();
-   else closeWord();
+   else back();
   },
  });
  const isDirty = useStore(form.store, (state) => !state.isDefaultValue);
@@ -219,7 +219,7 @@ export function OwnWordEditPane({ item, onClose }: { item: CustomVocabItem; onCl
      variant="ghost"
      onClick={() => {
       deleteOwnWord(item);
-      closeWord();
+      back();
      }}
     >
      <Trash2 data-icon="inline-start" />

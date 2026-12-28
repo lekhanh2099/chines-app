@@ -5,8 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
 import { Button } from "@/components/ui/actions/button";
-
-import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
+import { useStudySheet } from "@/features/hanzihome/study-sheet/study-sheet-context";
 
 /**
  * Opens the edit form of a store word over the list that shows it. Renders nothing for a guest,
@@ -15,7 +14,7 @@ import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
 export function EditWordButton({ hanzi, wordId }: { hanzi: string; wordId: string }) {
  const t = useTranslations("Inspector.store");
  const { userId } = useClientSession();
- const sheet = useVocabularyWordSheet();
+ const sheet = useStudySheet();
  if (!userId || !sheet.isAvailable) return null;
 
  return (

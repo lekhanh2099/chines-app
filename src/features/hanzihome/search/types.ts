@@ -96,13 +96,3 @@ export const HanziHomeSearchResponseSchema = z.object({
  counts: HanziHomeSearchCategoryCountsSchema,
 });
 export type HanziHomeSearchResponse = z.infer<typeof HanziHomeSearchResponseSchema>;
-
-export const HanziHomeSearchNavigationIntentSchema = z.object({
- id: z.string(),
- courseId: z.string().optional(),
- lessonId: z.string().optional(),
- lessonNumber: z.number().optional(),
- module: moduleSchema.optional(),
- targetId: z.string().optional(),
-});
-export type HanziHomeSearchNavigationIntent = z.infer<typeof HanziHomeSearchNavigationIntentSchema>;
