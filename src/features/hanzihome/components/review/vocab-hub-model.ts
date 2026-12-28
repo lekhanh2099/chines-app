@@ -2,12 +2,17 @@ import {
  getItWebVocabItemsByFilter,
  type ItWebQuickPreset,
  type ItWebVocabCorpus,
-} from "@/features/hanzihome/static-json/it-web-vocab-static-content";
+} from "@/features/hanzihome/static-json/it-web-vocab";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
+import {
+ editPlacedWord,
+ type WordEdits,
+} from "@/features/hanzihome/vocabulary-index/learner-words";
 import type { BookmarkedTextbookGroup, StudyBundle } from "./vocab-hub-adapter";
 import {
  buildExercisesFromVocabItems,
  customVocabListToHanziHomeVocabItems,
+ OWN_WORDS_LABEL,
 } from "./vocab-hub-custom";
 import {
  isHardVocabEntry,
@@ -59,7 +64,18 @@ export function selectBookmarkedLessons(
 }
 
 /** Builds the IT quick-study deck from the selector value ("preset:<key>" or "group:<id>"). */
-export function buildItQuickBundle(itSelection: string, itCorpus: ItWebVocabCorpus): StudyBundle {
+export function buildItQuickBundle(
+ itSelection: string,
+ shippedCorpus: ItWebVocabCorpus,
+ edits: WordEdits,
+): StudyBundle {
+ const itCorpus = {
+  ...shippedCorpus,
+  groups: shippedCorpus.groups.map((group) => ({
+   ...group,
+   items: group.items.map((word) => editPlacedWord(word, edits)),
+  })),
+ };
  const isGroup = itSelection.startsWith("group:");
  const rawKey = itSelection.replace(/^(preset|group):/u, "");
  const presetKey: ItWebQuickPreset =
@@ -72,7 +88,7 @@ export function buildItQuickBundle(itSelection: string, itCorpus: ItWebVocabCorp
    ? rawKey
    : "core20";
 
- const vocabItems = getItWebVocabItemsByFilter({
+ const vocabItems = getItWebVocabItemsByFilter(itCorpus, {
   preset: isGroup ? "all" : presetKey,
   groupIds: isGroup ? [rawKey] : undefined,
  });
@@ -90,14 +106,14 @@ export function buildItQuickBundle(itSelection: string, itCorpus: ItWebVocabCorp
  };
 }
 
-/** Builds the learner's private-vault deck. */
+/** Builds the deck of the learner's own words: those they added and those they saved. */
 export function buildCustomVaultBundle(
  customVocabItems: Parameters<typeof customVocabListToHanziHomeVocabItems>[0],
 ): StudyBundle {
  const vocabItems = customVocabListToHanziHomeVocabItems(customVocabItems);
  const practiceItems = buildExercisesFromVocabItems(vocabItems);
  return {
-  title: "Kho từ vựng riêng",
+  title: OWN_WORDS_LABEL,
   vocabItems,
   sentenceDictationItems: [],
   grammarItems: [],

@@ -76,17 +76,21 @@ async function openFirstCoreReading(page: Page) {
  await expect(page.getByRole("button", { name: "Đánh dấu đã học xong" })).toBeVisible();
 }
 
-async function resetReaderProgress() {
- const admin = createAdminClient();
+async function accountAId(admin: SupabaseClient<Database>) {
  const { data, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 1_000 });
  if (error) throw error;
  const user = data.users.find((candidate) => candidate.email === accountA.email);
  if (!user) throw new Error(`Fixture user ${accountA.email} is missing`);
- const { error: deleteError } = await admin
+ return user.id;
+}
+
+async function resetReaderProgress() {
+ const admin = createAdminClient();
+ const { error } = await admin
   .from("hanzihome_reader_progress")
   .delete()
-  .eq("user_id", user.id);
- if (deleteError) throw deleteError;
+  .eq("user_id", await accountAId(admin));
+ if (error) throw error;
 }
 
 test("keeps account A state isolated after logout and account B login", async ({ page }) => {
@@ -1025,12 +1029,159 @@ test("opens Studio and textbooks online: a radical opens in a sheet over the lis
 }) => {
  await login(page, accountA);
  await page.goto("/vi/radicals");
- await page.getByRole("link", { name: "Mở bộ 一 (Nhất)" }).click();
+ await page.getByRole("link", { name: "Mở bộ 人 (bộ Nhân)" }).click();
  const sheet = page.getByRole("dialog");
- await expect(sheet.getByRole("heading", { name: "Nhất", exact: true })).toBeVisible();
+ await expect(sheet.getByRole("heading", { name: "bộ Nhân", exact: true })).toBeVisible();
  await expect(sheet.getByRole("heading", { name: "Ý nghĩa cốt lõi" })).toBeVisible();
  await expect(page).toHaveURL(/\/vi\/radicals$/u);
  await sheet.getByRole("button", { name: "Đóng" }).click();
  await expect(sheet).toBeHidden();
  await expect(page.getByRole("textbox", { name: "Tìm bộ thủ" })).toBeVisible();
+});
+
+test("opens Studio and textbooks online: a word the learner adds or edits shows wherever the word does", async ({
+ context,
+ page,
+}) => {
+ test.setTimeout(60_000);
+ const admin = createAdminClient();
+ const userId = await accountAId(admin);
+ const cleared = await admin
+  .from("user_learning_state")
+  .update({ settings: {} })
+  .eq("user_id", userId);
+ if (cleared.error) throw cleared.error;
+ const savedSettings = async () => {
+  const saved = await admin
+   .from("user_learning_state")
+   .select("settings")
+   .eq("user_id", userId)
+   .single();
+  if (saved.error) throw saved.error;
+  return saved.data.settings;
+ };
+
+ await login(page, accountA);
+ const dialog = page.getByRole("dialog");
+ const listSize = (name: string) =>
+  page.getByRole("button", { name: new RegExp(`^${name} `, "u") });
+
+ // The search that found nothing starts the new word, which gets its pinyin by itself.
+ await page.goto(`/vi/inspector?q=${encodeURIComponent("内卷")}`);
+ await page.getByRole("button", { name: "Thêm từ" }).last().click();
+ await expect(dialog.getByLabel("Chữ Hán")).toHaveValue("内卷");
+ await expect(dialog.getByLabel("Pinyin")).toHaveValue("nèijuǎn");
+ await dialog.getByLabel(/^Nghĩa/u).fill("cạnh tranh quá mức");
+ await dialog.getByRole("button", { name: "Lưu vào kho" }).click();
+ await expect(listSize("Bạn thêm")).toHaveText(/1$/u);
+
+ // An edit of the reading reaches every place, a meaning only the lesson it was written for.
+ await page.goto("/vi/hsk/han-thuong-mai/1?tab=vocab");
+ await page.getByRole("button", { name: "Sửa 注册" }).click();
+ await dialog.getByLabel("Hán Việt").fill("chú sách mới");
+ await dialog.getByLabel(/^Hán thương mại 3/u).fill("mở tài khoản ngân hàng");
+ await dialog.getByRole("button", { name: "Lưu", exact: true }).click();
+ await expect(dialog).toBeHidden();
+ await expect(page.getByText("mở tài khoản ngân hàng")).toBeVisible();
+ await page.getByRole("button", { name: "Lưu 开户 vào Từ của bạn" }).click();
+ await page.goto(`/vi/inspector/${encodeURIComponent("注册")}`);
+ const meanings = page.getByRole("region", { name: "Nghĩa theo từng bài" });
+ await expect(page.getByText("chú sách mới")).toBeVisible();
+ await expect(meanings).toContainText("mở tài khoản ngân hàng");
+ await expect(meanings).toContainText("đăng ký, ghi danh, register");
+
+ // Without a network a word waits on the device.
+ await page.goto("/vi/inspector");
+ await page.getByRole("button", { name: "Xem toàn bộ kho" }).click();
+ await context.setOffline(true);
+ await page.getByRole("button", { name: "Thêm từ" }).first().click();
+ await dialog.getByLabel("Chữ Hán").fill("吐槽");
+ await dialog.getByLabel("Pinyin").fill("tǔcáo");
+ await dialog.getByLabel(/^Nghĩa/u).fill("than phiền");
+ await dialog.getByRole("button", { name: "Lưu vào kho" }).click();
+ await expect(listSize("Bạn thêm")).toHaveText(/2$/u);
+ await context.setOffline(false);
+
+ await expect.poll(savedSettings).toMatchObject({
+  customVocab: [
+   { hanzi: "内卷", pinyin: "nèijuǎn", meaning: "cạnh tranh quá mức" },
+   { hanzi: "开户", wordId: "开户" },
+   { hanzi: "吐槽", pinyin: "tǔcáo", meaning: "than phiền" },
+  ],
+  wordEdits: { 注册: { hanviet: "chú sách mới" } },
+ });
+});
+
+test("opens Studio and textbooks online: earlier answers come back, also one given without a network", async ({
+ context,
+ page,
+}) => {
+ test.setTimeout(90_000);
+ const admin = createAdminClient();
+ const userId = await accountAId(admin);
+ const removed = await admin.from("hanzihome_practice_attempts").delete().eq("user_id", userId);
+ if (removed.error) throw removed.error;
+ const savedAnswers = async () => {
+  const saved = await admin
+   .from("hanzihome_practice_attempts")
+   .select("surface, answer")
+   .eq("user_id", userId)
+   .order("created_at");
+  if (saved.error) throw saved.error;
+  return saved.data;
+ };
+
+ await login(page, accountA);
+ await page.goto("/vi/hsk/doc-hieu/3?tab=practice");
+ const progress = page.getByRole("group", { name: "Bài làm đã lưu" });
+ const exercise = (block: string) =>
+  page.locator(
+   `[data-textbook-block="doc-hieu-unit-03-article-01-practice-block-${block}"]:visible`,
+  );
+ const option = (block: string, letter: string) =>
+  exercise(block).getByRole("button", { name: `${letter}.`, exact: true });
+ await expect(progress).toContainText(/Đã làm 0\/\d+ câu/u);
+ await option("073", "A").click();
+ await expect(progress).toContainText(/Đã làm 1\/\d+ câu/u);
+ await expect.poll(savedAnswers).toEqual([{ surface: "exercise", answer: { text: "A" } }]);
+
+ await context.setOffline(true);
+ await option("082", "A").click();
+ await expect(progress).toContainText("1 câu chờ gửi");
+ await context.setOffline(false);
+ await expect(progress).not.toContainText("chờ gửi");
+ expect(await savedAnswers()).toHaveLength(2);
+
+ await page.reload();
+ await expect(progress).toContainText(/Đã làm 2\/\d+ câu/u);
+ for (const block of ["073", "082"]) {
+  await expect(option(block, "A")).toHaveAttribute("aria-pressed", "true");
+  await expect(exercise(block)).toContainText("Lần trước");
+ }
+ const showsEarlierAnswers = page.getByRole("switch", { name: "Hiện bài làm cũ" });
+ await showsEarlierAnswers.click();
+ await expect(option("073", "A")).toHaveAttribute("aria-pressed", "false");
+ await showsEarlierAnswers.click();
+ await expect(option("073", "A")).toHaveAttribute("aria-pressed", "true");
+
+ // An answer that is opened again stands there without its key.
+ const openReviewMode = async (name: string) => {
+  await page.goto("/vi/hsk/doc-hieu/3?tab=review");
+  await page.getByRole("button", { name }).first().click();
+ };
+ for (const { mode, field, check, key } of [
+  { mode: "Luyện dịch", field: "Câu trả lời dịch", check: "Kiểm tra", key: "Đáp án tham chiếu" },
+  { mode: "Nghe chép", field: "Câu trả lời cho câu", check: "Chấm câu", key: "chữ thiếu" },
+ ]) {
+  const before = (await savedAnswers()).length;
+  const answer = page.getByRole("textbox", { name: field });
+  await openReviewMode(mode);
+  await answer.fill("家庭");
+  await page.getByRole("button", { name: check, exact: true }).click();
+  await expect(page.getByText(key).first()).toBeVisible();
+  await expect.poll(async () => (await savedAnswers()).length).toBe(before + 1);
+  await openReviewMode(mode);
+  await expect(answer).toHaveValue("家庭");
+  await expect(page.getByText(key)).toHaveCount(0);
+ }
 });

@@ -4,23 +4,25 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
+import { SavedAnswersNotice } from "@/features/hanzihome/practice/saved-answers/SavedAnswersNotice";
+import type { DictationAnswers } from "@/features/hanzihome/practice/saved-answers/useDictationAnswers";
 import { cn } from "@/lib/utils";
 
-import type { LessonDictationEntryStatus } from "./LessonDictationPlayerBar";
 import type { LessonDictationEntry } from "./lesson-dictation-model";
+import { LessonDictationProgress } from "./LessonDictationProgress";
 
-/** One numbered chip per sentence, coloured by its latest check. */
+/** One numbered chip per sentence, coloured by its last score. */
 export function LessonDictationSentenceChips({
  entries,
  activeIndex,
- statusById,
- averageScore,
+ scores,
+ savedAnswers,
  onSelect,
 }: {
  entries: readonly LessonDictationEntry[];
  activeIndex: number;
- statusById: ReadonlyMap<string, LessonDictationEntryStatus>;
- averageScore: number | null;
+ scores: ReadonlyMap<string, number>;
+ savedAnswers?: Pick<DictationAnswers, "status" | "waitingCount">;
  onSelect: (index: number) => void;
 }) {
  const t = useTranslations("Dictation.lesson");
@@ -33,10 +35,8 @@ export function LessonDictationSentenceChips({
      <LegendDot className="bg-warning" label={t("legendMistakes")} />
      <LegendDot className="bg-primary" label={t("legendCurrent")} />
     </div>
-    <Typography variant="caption" tone="muted" className="tabular-nums">
-     {t("checkedSummary", { checked: statusById.size, total: entries.length })}
-     {averageScore !== null ? ` · ${t("averageScore", { score: averageScore })}` : ""}
-    </Typography>
+    <LessonDictationProgress scores={scores} total={entries.length} savedAnswers={savedAnswers} />
+    {savedAnswers ? <SavedAnswersNotice {...savedAnswers} className="basis-full" /> : null}
    </div>
    <div
     role="group"
@@ -44,7 +44,7 @@ export function LessonDictationSentenceChips({
     className="flex min-w-0 gap-1.5 max-sm:overflow-x-auto max-sm:pb-1 sm:flex-wrap"
    >
     {entries.map((entry, index) => {
-     const status = statusById.get(entry.id);
+     const score = scores.get(entry.id);
      const active = index === activeIndex;
      return (
       <Button
@@ -54,7 +54,7 @@ export function LessonDictationSentenceChips({
        aria-current={active ? "step" : undefined}
        aria-label={t("sentenceLabel", { number: index + 1 })}
        variant={
-        active ? "default" : status?.checked ? (status.perfect ? "success" : "warning") : "outline"
+        active ? "default" : score === undefined ? "outline" : score === 100 ? "success" : "warning"
        }
        className="shrink-0 tabular-nums"
        onClick={() => onSelect(index)}

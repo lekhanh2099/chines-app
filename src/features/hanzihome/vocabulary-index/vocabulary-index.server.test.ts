@@ -1,85 +1,55 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-const repository = vi.hoisted(() => ({
- getAggregateItems: vi.fn(),
- getAggregateVocabRevision: vi.fn(),
-}));
+import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/features/hanzihome/repositories/hanzihome-content-repository", () => ({
- hanzihomeContentRepository: repository,
-}));
 
 import {
+ getReaderDocument,
+ listReaderDocuments,
+} from "@/features/reading/repositories/reading-content.repository";
+
+import { VOCABULARY_WORD_MAX_LENGTH } from "./vocabulary-index";
+import {
  getReusedVocabularyWords,
- getVocabularyWord,
+ getVocabularyEntries,
  getVocabularyPage,
+ getVocabularyWord,
 } from "./vocabulary-index.server";
 
-const courseWord = (meaning: string) => ({
- id: "lesson-1__vocab-1",
- wordId: "word-1",
- courseId: "course-1",
- bookId: "book-1",
- lessonId: "lesson-1",
- lessonNumber: 1,
- lessonOrder: 1,
- lessonTitle: "第一课",
- word: "仅课程词",
- pinyin: "jǐn kèchéng cí",
- hanViet: "",
- meaning,
- category: "Từ vựng",
- level: null,
- pos: { vi: null, zh: null },
-});
-
-describe("vocabulary store course cache", () => {
- beforeEach(() => {
-  repository.getAggregateItems.mockReset();
-  repository.getAggregateVocabRevision.mockReset();
+describe("vocabulary store of the shipped content", () => {
+ it("starts with the first course lesson and links each word to its lesson", () => {
+  const { items } = getVocabularyPage({ query: "", page: 1 });
+  expect(items[0]).toMatchObject({
+   hanzi: "喂",
+   occurrences: expect.arrayContaining([
+    expect.objectContaining({
+     source: {
+      label: "BÀI 1: 田芳去哪儿了",
+      href: "/textbooks/hanyu-q2-shang/1?tab=vocab",
+     },
+    }),
+   ]),
+  });
  });
 
- it("reads course vocabulary once per content revision", async () => {
-  repository.getAggregateVocabRevision.mockResolvedValue("revision-1");
-  repository.getAggregateItems.mockResolvedValue([courseWord("nghĩa cũ")]);
-  await getVocabularyPage({ ownerId: "owner-1", query: "", page: 1 });
-  await getVocabularyPage({ ownerId: "owner-1", query: "", page: 2 });
-  const {
-   entries: [cached],
-  } = await getVocabularyWord({ ownerId: "owner-1", hanzi: "仅课程词" });
-  expect(repository.getAggregateItems).toHaveBeenCalledTimes(1);
-  expect(cached?.occurrences[0]?.meaning).toBe("nghĩa cũ");
-
-  repository.getAggregateVocabRevision.mockResolvedValue("revision-2");
-  repository.getAggregateItems.mockResolvedValue([courseWord("nghĩa mới")]);
-  const {
-   entries: [edited],
-  } = await getVocabularyWord({ ownerId: "owner-1", hanzi: "仅课程词" });
-  expect(repository.getAggregateItems).toHaveBeenCalledTimes(2);
-  expect(edited?.occurrences[0]?.meaning).toBe("nghĩa mới");
+ it("joins the words of course books and textbooks", () => {
+  const books = getVocabularyWord("尽管").entries.flatMap((entry) =>
+   entry.occurrences.map((occurrence) => occurrence.source.href.split("/").at(2)),
+  );
+  expect(books).toEqual(expect.arrayContaining(["hanyu-q3-shang", "nhip-cau-han-ngu"]));
  });
 
- it("lists a word as reused only when it occurs in more than one place", async () => {
-  repository.getAggregateVocabRevision.mockResolvedValue("revision-reuse");
-  repository.getAggregateItems.mockResolvedValue([
-   courseWord("một nơi"),
-   { ...courseWord("bài một"), id: "lesson-1__vocab-2", word: "两处词" },
-   {
-    ...courseWord("bài hai"),
-    id: "lesson-2__vocab-3",
-    word: "两处词",
-    lessonId: "lesson-2",
-    lessonNumber: 2,
-   },
-  ]);
-  const reused = await getReusedVocabularyWords({ ownerId: "owner-reuse" });
-  expect(reused).toContain("两处词");
-  expect(reused).not.toContain("仅课程词");
+ it("lists a word as reused only when it occurs in more than one place", () => {
+  const reused = new Set(getReusedVocabularyWords());
+  const { items } = getVocabularyPage({ query: "", page: 1 });
+  const occurrenceCount = (hanzi: string) =>
+   getVocabularyWord(hanzi).entries.flatMap((entry) => entry.occurrences).length;
+  expect(items.some((item) => reused.has(item.hanzi))).toBe(true);
+  expect(items.some((item) => !reused.has(item.hanzi))).toBe(true);
+  for (const { hanzi } of items) expect(reused.has(hanzi)).toBe(occurrenceCount(hanzi) > 1);
  });
 
- it("gives a word its lesson sentence, part of speech and the other words of its characters", async () => {
-  const word = await getVocabularyWord({ ownerId: "", hanzi: "尽管" });
+ it("gives a word its lesson sentence, part of speech and the other words of its characters", () => {
+  const word = getVocabularyWord("尽管");
   const occurrences = word.entries.flatMap((entry) => entry.occurrences);
   const examples = occurrences.flatMap((occurrence) => occurrence.examples);
   expect(examples.length).toBeGreaterThan(0);
@@ -94,16 +64,59 @@ describe("vocabulary store course cache", () => {
   }
  });
 
- it("has no entries for a word outside the store", async () => {
-  expect(await getVocabularyWord({ ownerId: "", hanzi: "不在库里的词" })).toEqual({
-   entries: [],
-   characters: [],
-  });
+ it("explains the characters of a word outside the store", () => {
+  const word = getVocabularyWord("尽词");
+  expect(word.entries).toEqual([]);
+  expect(word.characters.map((character) => character.hanzi)).toEqual(["尽", "词"]);
  });
 
- it("does not read course vocabulary for a signed-out visitor", async () => {
-  await getVocabularyPage({ ownerId: "", query: "", page: 1 });
-  expect(repository.getAggregateVocabRevision).not.toHaveBeenCalled();
-  expect(repository.getAggregateItems).not.toHaveBeenCalled();
+ it("opens every word of a row that teaches several", () => {
+  const { entries } = getVocabularyWord("公共汽车 / 大巴");
+  expect(entries.map((entry) => entry.id)).toEqual(["公共汽车", "大巴"]);
+ });
+
+ it("finds words by id, and every reading of a written form", () => {
+  const found = (ids: string[], forms: string[]) =>
+   getVocabularyEntries({ ids, forms }).map((entry) => entry.id);
+  expect(found(["尽管", "không có", "喂 wéi"], [])).toEqual(["喂 wéi", "尽管"]);
+  expect(found(["尽管"], ["喂", "không có"])).toEqual(["喂 wéi", "喂", "尽管"]);
+ });
+
+ it("keeps one id per word and per place that teaches it", () => {
+  const pages = getVocabularyPage({ query: "", page: 1 }).pageCount;
+  const entries = Array.from({ length: pages }, (_, index) =>
+   getVocabularyPage({ query: "", page: index + 1 }),
+  ).flatMap((page) => page.items);
+  expect(new Set(entries.map((entry) => entry.id)).size).toBe(entries.length);
+  for (const { id, hanzi, occurrences } of entries) {
+   expect(id === hanzi || id.startsWith(`${hanzi} `)).toBe(true);
+   expect(id.length).toBeLessThanOrEqual(VOCABULARY_WORD_MAX_LENGTH);
+   expect(new Set(occurrences.map((occurrence) => occurrence.id)).size).toBe(occurrences.length);
+  }
+ });
+
+ it("names a place of a Studio word as the reading documents name its row", async () => {
+  const documents = await Promise.all(
+   (await listReaderDocuments("core")).map(({ id }) => getReaderDocument(id)),
+  );
+  const rows = documents.flatMap((document) => document?.vocabulary ?? []);
+  expect(rows.length).toBeGreaterThan(0);
+  for (const row of rows) {
+   const [entry] = getVocabularyEntries({ ids: [row.wordId], forms: [] });
+   expect(entry?.occurrences).toContainEqual(
+    expect.objectContaining({ id: row.id, wordId: row.wordId, meaning: row.meaning }),
+   );
+  }
+ });
+
+ it("adds the radical notes to the word they explain instead of listing it twice", () => {
+  // The note of 都 lists "dū / dōu"; the lessons teach dōu.
+  const { entries } = getVocabularyWord("都");
+  expect(entries.map((entry) => entry.pinyin)).toEqual(["dōu"]);
+  expect(entries[0]?.occurrences.map((occurrence) => occurrence.isCharacterNote)).toEqual([
+   false,
+   true,
+   true,
+  ]);
  });
 });

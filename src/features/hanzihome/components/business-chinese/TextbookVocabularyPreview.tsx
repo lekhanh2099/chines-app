@@ -56,6 +56,7 @@ function TextbookVocabularyCards({
       meaning={displayMode.showMeaning ? word.meaning : ""}
       rawMeaning={word.meaning}
       rawHanviet={word.hanviet}
+      place={word}
       header={
        <SpeakableBusinessChineseText
         pronunciationId={word.id}

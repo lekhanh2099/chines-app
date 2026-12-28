@@ -1,39 +1,42 @@
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSelector } from "@tanstack/react-store";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 
+import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { textbookLessonSchema } from "@/features/hanzihome/static-json/textbook-catalog";
 import { fetchTextbookLesson } from "@/features/hanzihome/static-json/textbook-lesson-client";
+import { editPlacedWord } from "@/features/hanzihome/vocabulary-index/learner-words";
 
 import type { LineWord } from "../../model/line-pinyin";
 import { listeningTrackKindSchema, type ListeningTrack } from "../../model/listening-track.schemas";
 import { isTextTrack, textLines, type TrackLine } from "../../model/track-lines";
 import { listeningPlayerStore, listeningStatusSchema } from "../../runtime/listening-player-store";
-import { vocabRecording } from "../../runtime/vocab-recording";
+import { vocabRecording, type SpokenWord } from "../../runtime/vocab-recording";
 
 /** Longer than this without a pause, and a scroll or a tap would have to wait. */
 const BLOCKING_MS = 30;
 
-async function loadLines(track: ListeningTrack, signal: AbortSignal): Promise<TrackLine[]> {
+/** A track reads either words or the lines of a text. */
+type SpokenText = { words: readonly SpokenWord[]; lines: readonly TrackLine[] };
+
+async function loadText(track: ListeningTrack, signal: AbortSignal): Promise<SpokenText> {
  if (track.kind === listeningTrackKindSchema.enum.vocab) {
   const { words } = await vocabRecording(track);
-  return words.map(({ startSec, hanzi, pinyin, meaning }) => ({
-   startSec,
-   hanzi,
-   pinyin,
-   translation: meaning,
-   startsParagraph: false,
-  }));
+  return { words, lines: [] };
  }
  const bookKey = textbookLessonSchema.shape.bookKey.parse(track.bookId);
  const lesson = await fetchTextbookLesson(bookKey, track.lessonNumber, signal);
- return textLines(lesson, track.src);
+ return { words: [], lines: textLines(lesson, track.src) };
 }
 
-function trackLinesOptions(track: ListeningTrack) {
+function wordLine({ startSec, hanzi, pinyin, meaning }: SpokenWord): TrackLine {
+ return { startSec, hanzi, pinyin, translation: meaning, startsParagraph: false };
+}
+
+function trackTextOptions(track: ListeningTrack) {
  return queryOptions({
-  queryKey: ["listening", "lines", track.id],
-  queryFn: ({ signal }) => loadLines(track, signal),
+  queryKey: ["listening", "text", track.id],
+  queryFn: ({ signal }) => loadText(track, signal),
   staleTime: Infinity,
   // The service worker answers without a connection when it has seen the lesson before.
   networkMode: "always",
@@ -42,7 +45,15 @@ function trackLinesOptions(track: ListeningTrack) {
 
 /** What a track says, line by line; no lines for a recording without a text. */
 export function useTrackLines(track: ListeningTrack) {
- return useQuery(trackLinesOptions(track));
+ const edits = useWordEdits();
+ const select = useCallback(
+  ({ words, lines }: SpokenText) => [
+   ...lines,
+   ...words.map((word) => wordLine(editPlacedWord(word, edits))),
+  ],
+  [edits],
+ );
+ return useQuery({ ...trackTextOptions(track), select });
 }
 
 /**
@@ -56,7 +67,7 @@ export function usePrefetchTrackLines(track: ListeningTrack | undefined) {
   ({ status }) => status === listeningStatusSchema.enum.playing,
  );
  useEffect(() => {
-  if (track && isPlaying && isTextTrack(track)) void client.prefetchQuery(trackLinesOptions(track));
+  if (track && isPlaying && isTextTrack(track)) void client.prefetchQuery(trackTextOptions(track));
  }, [client, isPlaying, track]);
 }
 

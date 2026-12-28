@@ -9,6 +9,7 @@ import {
 } from "@/features/hanzihome/html-artifacts/html-artifact.schema";
 import { hasHanziHomeContentCapability } from "@/features/hanzihome/server/content-capability";
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 import type { Tables, TablesUpdate } from "@/types/supabase.generated";
 
 type RouteContext = {
@@ -73,9 +74,7 @@ function wouldCreateCycle({
 export async function PATCH(request: Request, context: RouteContext) {
  const { folderId } = await context.params;
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return jsonError("Unauthorized", 401);
@@ -163,9 +162,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 export async function DELETE(_request: Request, context: RouteContext) {
  const { folderId } = await context.params;
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return jsonError("Unauthorized", 401);

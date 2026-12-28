@@ -14,19 +14,22 @@ export function resolveAppScrollTargetTop({
  containerScrollTop,
  containerRect,
  targetRect,
+ topInset = 0,
 }: {
  block: AppScrollBlock;
  containerClientHeight: number;
  containerScrollTop: number;
  containerRect: ScrollRect;
  targetRect: ScrollRect;
+ /** Height of what covers the top of the container, such as a sticky bar. */
+ topInset?: number;
 }): number {
- const targetTop = containerScrollTop + targetRect.top - containerRect.top;
+ const targetTop = containerScrollTop + targetRect.top - containerRect.top - topInset;
  const targetBottom = containerScrollTop + targetRect.bottom - containerRect.top;
 
  switch (block) {
   case "center":
-   return Math.max(0, targetTop - (containerClientHeight - targetRect.height) / 2);
+   return Math.max(0, targetTop - (containerClientHeight - topInset - targetRect.height) / 2);
   case "end":
    return Math.max(0, targetBottom - containerClientHeight);
   case "nearest": {
@@ -89,7 +92,12 @@ function renderSkippedSection(target: HTMLElement): void {
  );
 }
 
-function measureScroll(target: HTMLElement, container: HTMLElement | null, block: AppScrollBlock) {
+function measureScroll(
+ target: HTMLElement,
+ container: HTMLElement | null,
+ block: AppScrollBlock,
+ topInset: number,
+) {
  const containerRect = container?.getBoundingClientRect() ?? {
   top: 0,
   bottom: window.innerHeight,
@@ -103,6 +111,7 @@ function measureScroll(target: HTMLElement, container: HTMLElement | null, block
   containerScrollTop,
   containerRect,
   targetRect,
+  topInset,
  });
  return { top, distance: top - containerScrollTop, containerRect, targetRect };
 }
@@ -131,14 +140,20 @@ export function scrollAppContentToElement(
   behavior = "smooth",
   block = "nearest",
   allowViewport = false,
- }: { behavior?: ScrollBehavior; block?: AppScrollBlock; allowViewport?: boolean } = {},
+  topInset = 0,
+ }: {
+  behavior?: ScrollBehavior;
+  block?: AppScrollBlock;
+  allowViewport?: boolean;
+  topInset?: number;
+ } = {},
 ): void {
  if (target === null) return;
  const container = getScrollContainerForTarget(target);
  if (container === null && (!allowViewport || typeof window === "undefined")) return;
 
  renderSkippedSection(target);
- const scroll = measureScroll(target, container, block);
+ const scroll = measureScroll(target, container, block, topInset);
  if (container === null) {
   document.scrollingElement?.scrollTo({ behavior, left: 0, top: scroll.top });
   return;
@@ -156,7 +171,7 @@ export function scrollAppContentToElement(
   container.scrollTo({
    behavior: "instant",
    left: 0,
-   top: measureScroll(target, container, block).top,
+   top: measureScroll(target, container, block, topInset).top,
   });
  });
 }

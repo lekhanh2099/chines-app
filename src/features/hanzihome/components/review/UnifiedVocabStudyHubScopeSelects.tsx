@@ -145,12 +145,6 @@ export function AnyLessonScopeSelect({ anyLesson }: { anyLesson: VocabStudyHubDe
      {t("summariesError")}
     </Typography>
    ) : null}
-   {anyLesson.canRetry ? (
-    <Button type="button" size="compact" variant="outline" onClick={anyLesson.retry}>
-     <RotateCw className="size-3.5" />
-     <span>{t("retry")}</span>
-    </Button>
-   ) : null}
   </div>
  );
 }
@@ -195,4 +189,15 @@ export function ItVocabScopeSelect({
    </SelectContent>
   </Select>
  );
+}
+
+/** Loads the words of the picked source again after a failure; hidden while there is none. */
+export function DeckRetryButton({ deck }: { deck: VocabStudyHubDeck }) {
+ const common = useTranslations("Common.actions");
+ return deck.canRetry ? (
+  <Button type="button" size="compact" variant="outline" onClick={deck.retry}>
+   <RotateCw />
+   {common("retry")}
+  </Button>
+ ) : null;
 }

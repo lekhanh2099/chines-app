@@ -7,10 +7,10 @@ import type { JsonFieldValue } from "@/types/json";
 
 vi.mock("server-only", () => ({}));
 
-const { createClient, generate, getUser, getVoices } = vi.hoisted(() => ({
+const { createClient, generate, getClaims, getVoices } = vi.hoisted(() => ({
  createClient: vi.fn(),
  generate: vi.fn<EdgeTTS["generate"]>(),
- getUser: vi.fn(),
+ getClaims: vi.fn(),
  getVoices: vi.fn<EdgeTTS["getVoices"]>(),
 }));
 
@@ -67,10 +67,10 @@ describe("/api/tts", () => {
  beforeEach(({ task }) => {
   createClient.mockReset();
   generate.mockReset();
-  getUser.mockReset();
+  getClaims.mockReset();
   getVoices.mockReset();
-  createClient.mockResolvedValue({ auth: { getUser } });
-  getUser.mockResolvedValue({ data: { user: { id: task.id } } });
+  createClient.mockResolvedValue({ auth: { getClaims } });
+  getClaims.mockResolvedValue({ data: { claims: { sub: task.id } }, error: null });
   getVoices.mockResolvedValue([xiaoxiaoVoice, taiwanVoice]);
   generate.mockResolvedValue({
    audio: Buffer.from([1, 2, 3]),
@@ -83,7 +83,7 @@ describe("/api/tts", () => {
  });
 
  it("rejects requests without an authenticated user", async () => {
-  getUser.mockResolvedValue({ data: { user: null } });
+  getClaims.mockResolvedValue({ data: null, error: null });
 
   const getResponse = await GET();
   const postResponse = await POST(
@@ -152,9 +152,9 @@ describe("/api/tts", () => {
   expect(await second.arrayBuffer()).toEqual(await first.arrayBuffer());
   expect(second.headers.get("Cache-Control")).toBe("private, no-store");
   expect(generate).toHaveBeenCalledOnce();
-  getUser.mockResolvedValueOnce({ data: { user: null } });
+  getClaims.mockResolvedValueOnce({ data: null, error: null });
   expect((await POST(postRequest(body))).status).toBe(401);
-  getUser.mockResolvedValueOnce({ data: { user: { id: "another-owner" } } });
+  getClaims.mockResolvedValueOnce({ data: { claims: { sub: "another-owner" } }, error: null });
   await POST(postRequest(body));
   await POST(postRequest({ ...body, rate: 1.1 }));
   await POST(postRequest({ ...body, text: "再见" }));

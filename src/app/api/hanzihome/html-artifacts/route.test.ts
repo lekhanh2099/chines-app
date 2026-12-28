@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { JsonFieldValue } from "@/types/json";
 
-const { getUser, hasHanziHomeContentCapability, requireSessionOrBearerAuthenticatedRoute } =
+const { getClaims, hasHanziHomeContentCapability, requireSessionOrBearerAuthenticatedRoute } =
  vi.hoisted(() => ({
-  getUser: vi.fn(),
+  getClaims: vi.fn(),
   hasHanziHomeContentCapability: vi.fn(),
   requireSessionOrBearerAuthenticatedRoute: vi.fn(),
  }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({
- createClient: vi.fn(async () => ({ auth: { getUser } })),
+ createClient: vi.fn(async () => ({ auth: { getClaims } })),
 }));
 vi.mock("@/features/hanzihome/server/content-capability", () => ({
  hasHanziHomeContentCapability,
@@ -30,7 +30,7 @@ import { GET, POST } from "./route";
 
 describe("/api/hanzihome/html-artifacts", () => {
  beforeEach(() => {
-  getUser.mockReset();
+  getClaims.mockReset();
   hasHanziHomeContentCapability.mockReset();
   hasHanziHomeContentCapability.mockResolvedValue(true);
   requireSessionOrBearerAuthenticatedRoute.mockReset();
@@ -85,7 +85,7 @@ describe("/api/hanzihome/html-artifacts", () => {
  });
 
  it("rejects malformed artifact writes before touching the repository", async () => {
-  getUser.mockResolvedValue({ data: { user: { id: "user-1" } } });
+  getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } }, error: null });
 
   const response = await POST(
    new Request("https://app.example/api/hanzihome/html-artifacts", {
@@ -101,7 +101,7 @@ describe("/api/hanzihome/html-artifacts", () => {
  });
 
  it("does not turn the internal create route into a Bearer write endpoint", async () => {
-  getUser.mockResolvedValue({ data: { user: null } });
+  getClaims.mockResolvedValue({ data: null, error: null });
 
   const response = await POST(
    new Request("https://app.example/api/hanzihome/html-artifacts", {

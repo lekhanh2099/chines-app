@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
- getUser: vi.fn(),
+ getClaims: vi.fn(),
  fetchYoutubeTranscript: vi.fn(),
  generateShadowingSupport: vi.fn(),
  loadUserApiKeyInventory: vi.fn(),
@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({
- createClient: vi.fn(async () => ({ auth: { getUser: mocks.getUser } })),
+ createClient: vi.fn(async () => ({ auth: { getClaims: mocks.getClaims } })),
 }));
 vi.mock("@/services/ai/user-api-keys.service", () => ({
  loadUserApiKeyInventory: mocks.loadUserApiKeyInventory,
@@ -36,13 +36,13 @@ function createRequest(query = "") {
 
 describe("GET /api/shadowing/youtube-transcript", () => {
  beforeEach(() => {
-  mocks.getUser.mockReset();
+  mocks.getClaims.mockReset();
   mocks.fetchYoutubeTranscript.mockReset();
-  mocks.getUser.mockResolvedValue({ data: { user: { id: "user-1" } }, error: null });
+  mocks.getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } }, error: null });
  });
 
  it("returns 401 when unauthenticated", async () => {
-  mocks.getUser.mockResolvedValue({ data: { user: null }, error: null });
+  mocks.getClaims.mockResolvedValue({ data: null, error: null });
 
   const response = await GET(createRequest("?videoId=oLHfnK9IVZs"));
 
@@ -112,7 +112,7 @@ describe("POST /api/shadowing/youtube-transcript", () => {
  const segment = { startMs: 1000, endMs: 3000, text: "大家好" };
 
  beforeEach(() => {
-  mocks.getUser.mockResolvedValue({ data: { user: { id: "user-1" } }, error: null });
+  mocks.getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } }, error: null });
   mocks.fetchYoutubeTranscript.mockReset();
   mocks.generateShadowingSupport.mockReset();
   mocks.loadUserApiKeyInventory.mockReset();

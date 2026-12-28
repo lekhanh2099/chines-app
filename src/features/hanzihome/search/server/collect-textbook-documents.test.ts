@@ -36,7 +36,8 @@ describe("collectTextbookDocuments", () => {
       document.item.metadata?.bookKey === lesson.bookKey &&
       document.item.metadata?.lessonNumber === lesson.number,
     );
-    expect(vocab).toHaveLength(lesson.vocab.length);
+    // Each result carries its word, for its reading and meaning to follow the learner's edits.
+    expect(vocab.map((document) => document.item.word)).toEqual(lesson.vocab);
    }
   }
   expect(new Set(documents.map((document) => document.item.id)).size).toBe(documents.length);

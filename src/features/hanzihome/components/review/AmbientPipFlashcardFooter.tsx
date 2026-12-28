@@ -1,27 +1,33 @@
 "use client";
 
 import { BookmarkPlus, Check, ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
+import { useTranslations } from "next-intl";
+
 import { Button } from "@/components/ui/actions/button";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import type { NewCustomVocabItem } from "@/features/hanzihome/hooks/learning-state-update-model";
+import { useSavedWord } from "@/features/hanzihome/vocabulary-index/useSavedWord";
 
-/** Previous / flip / next navigation, the private-vault toggle and the interval cycler. */
+/** Previous / flip / next navigation, the bookmark of the word on show and the interval cycler. */
 export function AmbientPipFlashcardFooter({
  handlePrev,
  handleToggleFlip,
  handleNext,
- isCurrentInVault,
- handleToggleCurrentVault,
+ word,
  handleCycleInterval,
  intervalSeconds,
 }: {
  handlePrev: () => void;
  handleToggleFlip: () => void;
  handleNext: () => void;
- isCurrentInVault: boolean;
- handleToggleCurrentVault: () => void;
+ /** The word on show, as the learner would save it. */
+ word: NewCustomVocabItem;
  handleCycleInterval: () => void;
  intervalSeconds: number;
 }) {
+ const t = useTranslations("Vocab.cards");
+ const { isSaved, toggle } = useSavedWord(word);
+
  return (
   <div className="flex items-center justify-between border-t border-border-default/40 bg-surface-muted/20 px-3 py-1.5 text-xs">
    <div className="flex items-center gap-1">
@@ -62,16 +68,14 @@ export function AmbientPipFlashcardFooter({
    <div className="flex items-center gap-1">
     <Button
      type="button"
-     variant={isCurrentInVault ? "active" : "ghost"}
+     variant={isSaved ? "active" : "ghost"}
      size="compact"
-     onClick={handleToggleCurrentVault}
-     title={
-      isCurrentInVault ? "Đã lưu trong Kho riêng (nhấn để gỡ)" : "Thêm từ này vào Kho từ vựng riêng"
-     }
-     aria-label={isCurrentInVault ? "Đã lưu trong Kho riêng" : "Thêm vào Kho riêng"}
+     onClick={toggle}
+     title={t(isSaved ? "savedInVaultTitle" : "saveToVaultTitle")}
+     aria-label={t(isSaved ? "removeFromVaultAria" : "saveToVaultAria", { hanzi: word.hanzi })}
     >
-     {isCurrentInVault ? <Check className="size-3.5" /> : <BookmarkPlus className="size-3.5" />}
-     <span className="hidden sm:inline">{isCurrentInVault ? "Trong kho" : "Kho riêng"}</span>
+     {isSaved ? <Check className="size-3.5" /> : <BookmarkPlus className="size-3.5" />}
+     <span className="hidden sm:inline">{t(isSaved ? "saved" : "save")}</span>
     </Button>
     <StudyInstructionText variant="caption" tone="muted">
      Chu kỳ:

@@ -5,7 +5,8 @@ import type {
  AggregateKind,
  AggregateResourceItem,
 } from "@/features/hanzihome/repositories/hanzihome-content-resources";
-import type { HanziHomeCatalogData, StaticRadicalData } from "@/features/hanzihome/types";
+import type { HanziHomeCatalogData } from "@/features/hanzihome/types";
+import { getRadicals } from "@/features/hanzihome/static-json/radicals-static-content";
 import {
  getStaticStudioAggregateItems,
  getStaticStudioCourseCatalog,
@@ -29,18 +30,16 @@ export function getPublishedStudioCourseLessons(courseId: string) {
  return getStaticStudioCourseCatalog(courseId)?.lessons ?? null;
 }
 
-/**
- * The course catalog: the built-in Studio grammar course, plus the radicals the
- * caller read from the database.
- */
+/** The course catalog: the built-in Studio grammar course, plus the radicals when asked for. */
 export function getPublishedStudioCatalog({
  includeLessons,
- radicals,
+ includeRadicals,
 }: {
  includeLessons: boolean;
- radicals: StaticRadicalData[];
+ includeRadicals: boolean;
 }): HanziHomeCatalogData {
  const grammarCourse = getStaticStudioCourseCatalog("hanzihome-studio-grammar");
+ const radicals = includeRadicals ? getRadicals() : [];
  return {
   source: "static",
   courses: grammarCourse ? [grammarCourse.course] : [],

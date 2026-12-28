@@ -1,5 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
 import { HanyuLessonSchema } from "@/features/hanzihome/schemas/hanyu-lesson.schema";
+import {
+ getStaticStudioAggregateItems,
+ getStaticStudioLessonDetail,
+} from "@/features/hanzihome/static-json/studio-static-content";
 import type { HanziHomeLesson } from "@/features/hanzihome/types";
 import { buildHanziHomeLessonSearchItems } from "./buildSearchIndex";
 
@@ -48,5 +55,26 @@ describe("canonical search index nodes", () => {
   expect(nodes.map((item) => item.metadata?.contentNodeId)).toEqual(["reading-one", "reading-two"]);
   expect(nodes.map((item) => item.title)).toEqual(["希望", "学校"]);
   expect(new Set(index.map((item) => item.id)).size).toBe(index.length);
+ });
+
+ it("gives a word its id in the store and the id of the row that teaches it", () => {
+  const filters = { courseId: "", bookId: "", lessonId: "", q: "" };
+  const [item] = getStaticStudioAggregateItems({ kind: "vocab", filters });
+  if (!item || !("word" in item)) throw new Error("Missing a Studio word");
+  const lesson = getStaticStudioLessonDetail(item.lessonId);
+  if (!lesson) throw new Error(`Missing the Studio lesson ${item.lessonId}`);
+
+  const [found] = buildHanziHomeLessonSearchItems([lesson]).filter(({ kind }) => kind === "vocab");
+  expect(found).toMatchObject({
+   title: item.word,
+   word: {
+    id: item.id.replace(`${item.lessonId}__`, ""),
+    wordId: item.wordId,
+    hanzi: item.word,
+    pinyin: item.pinyin,
+    hanviet: item.hanViet,
+    meaning: item.meaning,
+   },
+  });
  });
 });

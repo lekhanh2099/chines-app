@@ -267,12 +267,14 @@ export function useAmbientPipDictationSpeech({
   playCurrentAudioRef.current = playCurrentAudio;
  }, [playCurrentAudio]);
 
- // Speak audio on word load (rate changes adjust playback smoothly without restarting)
+ // Speak audio on word load (rate changes adjust playback smoothly without restarting). An edit of
+ // the word gives a new item with the same id, which is no reason to say it again.
+ const currentItemId = currentItem?.id;
  useEffect(() => {
-  if (isAutoSpeak && currentItem && !isCompleted && dictationMode !== "meaning-to-zh") {
+  if (isAutoSpeak && currentItemId && !isCompleted && dictationMode !== "meaning-to-zh") {
    playCurrentAudioRef.current();
   }
- }, [currentIndex, currentItem, dictationMode, isAutoSpeak, isCompleted]);
+ }, [currentIndex, currentItemId, dictationMode, isAutoSpeak, isCompleted]);
 
  // Background prefetch upcoming audio
  useEffect(() => {

@@ -24,6 +24,8 @@ export function getDescribedBy(...ids: OptionalText[]) {
 type FieldShellProps = {
  inputId: string;
  label: string;
+ /** The label steps back where the texts in the fields are what to read. */
+ quietLabel?: boolean;
  required?: boolean;
  description?: ReactNode;
  descriptionId?: string;
@@ -36,6 +38,7 @@ type FieldShellProps = {
 export function FieldShell({
  inputId,
  label,
+ quietLabel = false,
  required,
  description,
  descriptionId,
@@ -45,9 +48,15 @@ export function FieldShell({
  className,
 }: FieldShellProps) {
  return (
-  <div className={cn("grid gap-2", className)}>
-   <Label htmlFor={inputId} variant="label" tone="default" weight="black" className="gap-1">
-    {label}
+  <div className={cn("grid grid-cols-1 gap-2", className)}>
+   <Label
+    htmlFor={inputId}
+    variant="label"
+    tone={quietLabel ? "secondary" : "default"}
+    weight={quietLabel ? "semibold" : "black"}
+    className="gap-1"
+   >
+    {quietLabel ? <span className="min-w-0 truncate leading-snug">{label}</span> : label}
     {required ? (
      <Typography as="span" tone="danger">
       *

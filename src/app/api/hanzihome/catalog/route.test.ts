@@ -1,16 +1,12 @@
 import type { JsonFieldValue } from "@/types/json";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { getRadicals, getStaticStudioCourseCatalog, requireAuthenticatedRoute } = vi.hoisted(() => ({
- getRadicals: vi.fn(),
+const { getStaticStudioCourseCatalog, requireAuthenticatedRoute } = vi.hoisted(() => ({
  getStaticStudioCourseCatalog: vi.fn(),
  requireAuthenticatedRoute: vi.fn(),
 }));
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/features/hanzihome/repositories/hanzihome-content-repository", () => ({
- hanzihomeContentRepository: { getRadicals },
-}));
 vi.mock("@/features/hanzihome/static-json/studio-static-content", () => ({
  getStaticStudioCourseCatalog,
 }));
@@ -23,6 +19,8 @@ vi.mock("@/lib/api/authenticated-route", () => ({
 }));
 
 vi.mock("@/lib/content-version", () => ({ contentVersion: "build-1" }));
+
+import { getRadicals } from "@/features/hanzihome/static-json/radicals-static-content";
 
 import { GET } from "./route";
 
@@ -41,7 +39,6 @@ const grammarCourse = {
 
 describe("GET /api/hanzihome/catalog", () => {
  beforeEach(() => {
-  getRadicals.mockReset();
   getStaticStudioCourseCatalog.mockReset();
   requireAuthenticatedRoute.mockReset();
   getStaticStudioCourseCatalog.mockReturnValue(grammarCourse);
@@ -58,7 +55,7 @@ describe("GET /api/hanzihome/catalog", () => {
   );
 
   expect(response.status).toBe(401);
-  expect(getRadicals).not.toHaveBeenCalled();
+  expect(getStaticStudioCourseCatalog).not.toHaveBeenCalled();
  });
 
  it("returns the bundled HSK grammar course with private no-store caching", async () => {
@@ -82,7 +79,6 @@ describe("GET /api/hanzihome/catalog", () => {
   expect(payload.catalog.lessons).toEqual([]);
   expect(payload.catalog.radicals).toEqual([]);
   expect(payload.catalog.meta.counts).toMatchObject({ lessons: 6, grammarPoints: 577 });
-  expect(getRadicals).not.toHaveBeenCalled();
  });
 
  it("includes lesson summaries in the single catalog request when requested", async () => {
@@ -127,9 +123,8 @@ describe("GET /api/hanzihome/catalog", () => {
   },
  );
 
- it("reads radicals from the database only when the radicals module requests them", async () => {
+ it("adds the radicals when the request asks for them", async () => {
   requireAuthenticatedRoute.mockResolvedValue({ authenticated: true, context: {} });
-  getRadicals.mockResolvedValue([{ id: "radical-1", index: 1, radical: "一" }]);
 
   const response = await GET(
    new Request("https://app.example/api/hanzihome/catalog?includeRadicals=1"),
@@ -137,31 +132,26 @@ describe("GET /api/hanzihome/catalog", () => {
 
   expect(response.status).toBe(200);
   const payload = await response.json();
-  expect(payload.catalog.radicals).toEqual([expect.objectContaining({ id: "radical-1" })]);
-  expect(payload.catalog.meta.counts.radicals).toBe(1);
-  expect(getRadicals).toHaveBeenCalledOnce();
+  expect(payload.catalog.radicals).toEqual(getRadicals());
+  expect(payload.catalog.meta.counts.radicals).toBe(getRadicals().length);
  });
 
- it("lets the browser keep what ships with the deployment, but never the radicals", async () => {
+ it("lets the browser keep the catalog of this deployment only", async () => {
   requireAuthenticatedRoute.mockResolvedValue({ authenticated: true, context: {} });
-  getRadicals.mockResolvedValue([]);
 
-  const shipped = await GET(new Request("https://app.example/api/hanzihome/catalog?v=build-1"));
-  const editable = await GET(
+  const shipped = await GET(
    new Request("https://app.example/api/hanzihome/catalog?includeRadicals=1&v=build-1"),
   );
+  const other = await GET(new Request("https://app.example/api/hanzihome/catalog?v=build-2"));
 
   expect(shipped.headers.get("Cache-Control")).toBe("public, max-age=31536000, immutable");
-  expect(editable.headers.get("Cache-Control")).toBe("private, no-store");
+  expect(other.headers.get("Cache-Control")).toBe("private, no-store");
  });
 
- it("hides database error details from clients", async () => {
-  requireAuthenticatedRoute.mockResolvedValue({ authenticated: true, context: {} });
-  getRadicals.mockRejectedValue(new Error("password authentication failed for postgres"));
+ it("hides error details from clients", async () => {
+  requireAuthenticatedRoute.mockRejectedValue(new Error("private session failure"));
 
-  const response = await GET(
-   new Request("https://app.example/api/hanzihome/catalog?includeRadicals=1"),
-  );
+  const response = await GET(new Request("https://app.example/api/hanzihome/catalog"));
 
   expect(response.status).toBe(503);
   await expect(response.json()).resolves.toEqual({

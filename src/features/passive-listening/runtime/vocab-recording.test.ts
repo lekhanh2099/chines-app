@@ -36,15 +36,22 @@ function clip(sound: number, frameCount: number) {
  ]);
 }
 
-const word = (hanzi: string, pinyin: string, meaning: string) => ({ hanzi, pinyin, meaning });
-/** What the lesson also knows about a word. */
-const unread = { id: "v", traditional: "", pos: "", hanviet: "" };
+const word = (hanzi: string, pinyin: string, meaning: string) => ({
+ id: `row-${hanzi}`,
+ wordId: hanzi,
+ hanzi,
+ traditional: "",
+ pinyin,
+ hanviet: "",
+ pos: "",
+ meaning,
+});
 const track = (id: string) => ({ id, src: `/api/lessons/${id}` });
 const lessons = new Map<string, ReturnType<typeof word>[]>();
 const fetchLesson = vi.fn(async (address: string) => {
  const vocab = lessons.get(address);
  return vocab
-  ? Response.json({ lesson: { vocab: vocab.map((entry) => ({ ...unread, ...entry })) } })
+  ? Response.json({ lesson: { vocab } })
   : Response.json({ error: "none" }, { status: 404 });
 });
 

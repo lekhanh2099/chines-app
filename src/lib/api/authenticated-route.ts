@@ -10,13 +10,14 @@ import { NextResponse } from "next/server";
 
 import { publicSupabaseEnv } from "@/lib/env/public";
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 import type { Database } from "@/types/supabase.generated";
 
 export const expectedAuthenticatedOwnerHeader = "X-HanziHome-Owner-Id";
 
 export type AuthenticatedRouteContext = {
  supabase: SupabaseClient<Database>;
- user: User;
+ user: Pick<User, "id">;
 };
 
 type AuthenticatedRouteResultMap = {
@@ -45,12 +46,9 @@ export function verifyExpectedAuthenticatedOwner(
 
 export async function requireAuthenticatedRoute(): Promise<AuthenticatedRouteResult> {
  const supabase = await createClient();
- const {
-  data: { user },
-  error,
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
- if (error || !user) {
+ if (!user) {
   return {
    authenticated: false,
    response: apiError("Unauthorized", 401, "UNAUTHORIZED"),

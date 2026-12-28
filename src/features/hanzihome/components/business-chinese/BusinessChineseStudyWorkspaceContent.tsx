@@ -23,6 +23,7 @@ import { LESSON_GLYPH_BUDGET } from "./business-chinese-glyph-budget";
 import { BusinessChineseGrammarNavigationMenu } from "./BusinessChineseGrammarNavigation";
 import { BusinessChineseHeaderContextBridge } from "./BusinessChineseHeaderContextBridge";
 import { BusinessChineseLessonHeading } from "./BusinessChineseOverviewCard";
+import type { OpenedPractice } from "./BusinessChinesePracticeHeader";
 import { type BusinessChineseReviewMode } from "./BusinessChineseReviewView";
 import { useBusinessChineseVocabSearch } from "./BusinessChineseVocabView";
 import { BusinessChineseDesktopTabActions } from "./BusinessChineseWorkspaceToolbar";
@@ -62,6 +63,14 @@ function findSectionElement(sectionId: string) {
  );
 }
 
+/** The recording of a section stays on top while its exercises scroll, so it would cover one there. */
+function stickyRecordingHeight(target: HTMLElement | null) {
+ const recording = target?.parentElement
+  ?.closest("section")
+  ?.querySelector<HTMLElement>(":scope > [data-sticky-recording]");
+ return recording?.offsetHeight ?? 0;
+}
+
 export function BusinessChineseStudyWorkspaceContent({
  books,
  lesson,
@@ -97,7 +106,7 @@ export function BusinessChineseStudyWorkspaceContent({
   null,
  );
  const reviewMode = selectedReviewMode ?? initialReviewMode;
- const [isInteractivePracticeOpen, setIsInteractivePracticeOpen] = useState(false);
+ const [openedItems, setOpenedItems] = useState<OpenedPractice["openedItems"]>([]);
  const [revealedSectionIds, setRevealedSectionIds] = useState<ReadonlySet<string>>(() => new Set());
  const vocabSearch = useBusinessChineseVocabSearch(lesson.vocab);
 
@@ -151,10 +160,12 @@ export function BusinessChineseStudyWorkspaceContent({
   (sectionId: string) => {
    // The scroll needs the section itself, not the short placeholder it replaces.
    flushSync(() => revealSection(sectionId));
-   scrollAppContentToElement(findSectionElement(sectionId), {
+   const target = findSectionElement(sectionId);
+   scrollAppContentToElement(target, {
     behavior: "smooth",
     block: "start",
     allowViewport: true,
+    topInset: stickyRecordingHeight(target),
    });
    showContentOnScreen();
   },
@@ -225,7 +236,10 @@ export function BusinessChineseStudyWorkspaceContent({
    : undefined;
 
  return (
-  <LessonExerciseResultsProvider lessonId={lesson.id}>
+  <LessonExerciseResultsProvider
+   lessonId={lesson.id}
+   isEnabled={visibleSections.some((section) => section.category === "practice")}
+  >
    <BusinessChineseAnnotationsContext.Provider value={annotationsContextValue}>
     <ReaderServicesContext.Provider value={readerServicesValue}>
      <BusinessChineseHeaderContextBridge books={books} lesson={lesson} />
@@ -304,8 +318,8 @@ export function BusinessChineseStudyWorkspaceContent({
            onRevealSection={revealSection}
            showGrammarNavigation={showGrammarNavigation}
            focusMode={focusMode}
-           isInteractivePracticeOpen={isInteractivePracticeOpen}
-           onInteractivePracticeOpenChange={setIsInteractivePracticeOpen}
+           openedItems={openedItems}
+           onOpenItems={setOpenedItems}
           />
          </LongView>
         </div>

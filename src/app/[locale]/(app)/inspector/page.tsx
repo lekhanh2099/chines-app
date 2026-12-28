@@ -5,16 +5,13 @@ import { Suspense } from "react";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { VocabularyStoreWorkspace } from "@/features/hanzihome/vocabulary-index/VocabularyStoreWorkspace";
 import { getVocabularyPage } from "@/features/hanzihome/vocabulary-index/vocabulary-index.server";
-import { requireAuthenticatedRoute } from "@/lib/api/authenticated-route";
 
 type StoreSearchParams = PageProps<"/[locale]/inspector">["searchParams"];
 
 async function VocabularyStore({ searchParams }: { searchParams: StoreSearchParams }) {
  const params = await searchParams;
  const query = typeof params.q === "string" ? params.q.trim().slice(0, 200) : "";
- const auth = await requireAuthenticatedRoute();
- const result = await getVocabularyPage({
-  ownerId: auth.authenticated ? auth.context.user.id : "",
+ const result = getVocabularyPage({
   query,
   page: typeof params.page === "string" ? Number(params.page) : 1,
  });
@@ -24,7 +21,6 @@ async function VocabularyStore({ searchParams }: { searchParams: StoreSearchPara
    query={query}
    items={result.items}
    total={result.total}
-   storeTotal={result.storeTotal}
    page={result.page}
    pageCount={result.pageCount}
   />

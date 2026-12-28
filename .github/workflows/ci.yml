@@ -192,6 +192,8 @@ jobs:
    - uses: actions/checkout@v5
      with:
       ref: ${{ github.sha }}
+      # The parent commit holds the content that learners' saved answers point at.
+      fetch-depth: 2
 
    - uses: actions/setup-node@v5
      with:
@@ -282,12 +284,15 @@ jobs:
      run: npm run test:run -- scripts --maxWorkers=2
    - name: Static checks
      if: needs.changes.outputs.code == 'true'
+     env:
+      CONTENT_BASE_REF: HEAD^1
      run: |
       npm run lint
       npm run source:check
       npm run route:check
       npm run ui:check
       npm run api:check
+      npm run content:check
       npm run typecheck
    - name: Node regression tests
      if: needs.changes.outputs.code == 'true'

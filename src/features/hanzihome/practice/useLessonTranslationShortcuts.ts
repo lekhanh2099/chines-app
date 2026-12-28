@@ -16,7 +16,7 @@ export function useLessonTranslationShortcuts({
  onCheckAnswer,
  onEditAgain,
  onMove,
-}: TranslationAnswerActionsProps) {
+}: Omit<TranslationAnswerActionsProps, "canCheckAgain">) {
  useEffect(() => {
   const handleKeyDown = (event: globalThis.KeyboardEvent) => {
    const isModifier = event.ctrlKey || event.metaKey;

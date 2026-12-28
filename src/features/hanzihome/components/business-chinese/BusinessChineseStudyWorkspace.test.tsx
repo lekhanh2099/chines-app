@@ -86,6 +86,8 @@ vi.mock("@/features/hanzihome/hooks/useLearningState", () => ({
   toggleBookmark: toggleBookmarkMock,
   recordReview: vi.fn(),
  }),
+ useLearningSettings: () => mockSettings,
+ useWordEdits: () => mockSettings,
 }));
 
 vi.mock("@/hooks/useAddressQuery", () => ({
@@ -1263,6 +1265,26 @@ describe("BusinessChineseStudyWorkspace", fullLessonRenderTimeout, () => {
   },
   15_000,
  );
+
+ it("shows a word as the learner edited it and marks it", () => {
+  const lesson = getTextbookLesson("tm3", 1);
+  const word = lesson?.vocab.find(({ hanzi }) => hanzi === "注册");
+  if (!lesson || !word) throw new Error("Expected 注册 in Business Chinese lesson 1.");
+  mockParams = new URLSearchParams("lesson=1&tab=vocab");
+  const render = () =>
+   renderWorkspace(<BusinessChineseStudyWorkspace books={getTextbookCatalog()} lesson={lesson} />);
+  expect(render()).not.toContain("Đã sửa");
+
+  const editedAt = "2026-12-28T08:00:00.000Z";
+  mockSettings = {
+   wordEdits: { [word.wordId]: { hanviet: "chú sách mới", editedAt } },
+   meaningEdits: { [word.id]: { wordId: word.wordId, meaning: "mở tài khoản", editedAt } },
+  };
+  const markup = render();
+  expect(markup).toContain("chú sách mới");
+  expect(markup).toContain("mở tài khoản");
+  expect(markup.match(/Đã sửa/gu)).toHaveLength(1);
+ });
 
  it("shows dictation-only review, pairs text questions in Bài khóa, and hides vocab/grammar/practice tabs for Nghe Hán ngữ 3", () => {
   const lesson = getTextbookLesson("nghe-han-ngu-3", 1);

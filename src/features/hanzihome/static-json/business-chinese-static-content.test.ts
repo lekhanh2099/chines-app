@@ -6,87 +6,97 @@ import {
  getTextbookLesson,
  getTextbookCatalogForBookKeys,
 } from "./business-chinese-static-content";
+import businessChineseSeed from "./business-chinese.json";
+import { textbookBookSourceSchema } from "./textbook-source";
+
+/**
+ * The lessons as their file has them: which word stands where and what it means there. How a word is
+ * written and read belongs to words.json and may be corrected there without changing a lesson.
+ */
+const sourceLessons = businessChineseSeed.books.flatMap(
+ (book) => textbookBookSourceSchema.parse(book).lessons,
+);
 
 const expectedSectionHashes = [
  [
   "business-chinese-tm2-lesson-01",
-  "c9fef85a7faefa07b35181d12fec29db25545133a32ad78e216a692577f212c8",
+  "ebdd52bace89d3680c150f5196750441e4d36a7db6492f2aed85635f39ab6731",
  ],
  [
   "business-chinese-tm2-lesson-02",
-  "5f5200746d281f5116063f5b448d671c6eaa25a36ee531a5ad4d8922edf583bc",
+  "d31fcbe3ab383a0e8ddca4f378c2fb28099932c85d8e095d73bed9092697bd1c",
  ],
  [
   "business-chinese-tm2-lesson-03",
-  "1d3a2d4584bacdc02437f74a0d50a0a334b3b4be589b57ba860270926fc4ab39",
+  "75fba7e1d54c0ac3b61d4a9e3832b1675fb671ba1340a3383b5b7cd6493b5e42",
  ],
  [
   "business-chinese-tm2-lesson-04",
-  "5df2f891a58423e7f09476d93a110a500b79880ba1e0c5c1f50511a6cc8f845e",
+  "2db1922437e0f03aa582b3bb36a964a1fd6c7d5444e63da818c64afd43b68690",
  ],
  [
   "business-chinese-tm2-lesson-05",
-  "4bcc897cd6b50c28be7fcece64b84adcefcd655d144d8465699c4f6ffe0a55aa",
+  "1cce8dd3648b74006e17514905386262f44e4a99cd78a2d13e27582f4ac4bb18",
  ],
  [
   "business-chinese-tm2-lesson-06",
-  "91523d82b29b65f190e71449c256807fd24ffab2089762a6dc31650b500dbff1",
+  "9d29b674fff77e3e895ab2750156440c4ec980e747b0ac3b86bee1c253288188",
  ],
  [
   "business-chinese-tm2-lesson-07",
-  "b88db1182ac97834c0211d3f57262ca5327a94ee6ad5a566a66a8931a7ab2784",
+  "ee9d0fbce983e8cac30a4ad93357af9563c3e6e46251e129c2c63410bd83b511",
  ],
  [
   "business-chinese-tm2-lesson-08",
-  "e5d2f6f4bf4fc2f71872a91ac9717200ea44660df3ca2c14d8b9ffa6192d2ab0",
+  "b6c919d13c3c01dd6ba56e5e6287489d9c38c6e32da59f10e655d6e29fc158d4",
  ],
  [
   "business-chinese-tm2-lesson-09",
-  "4a13909be4054afb435a7d44c50e173d78616db4b409ee8d163413da31b439da",
+  "29e71e21d367d1a1b770e6a3ec821b428ccf543ba71d63e17a1285bf583fa3ab",
  ],
  [
   "business-chinese-tm2-lesson-10",
-  "012ed8ce5fcefbe117de39197b3b329db3bae6b18d7e8d4da3eda9686f84ca00",
+  "91b0cf80f8effa4d60454eb7a6a5497cbf187fa6f3ea7b4c19a0e38857f972a7",
  ],
  [
   "business-chinese-tm3-lesson-01",
-  "5da91ffad11d2578cf3634a7563a7096293c9826bd17d6e89f950e2c56950d20",
+  "d957c0a49b2d3415ca4982354b4a8476bdff4e68b71b5aa5f30d69d0ae6379bd",
  ],
  [
   "business-chinese-tm3-lesson-02",
-  "91e75be5094296d68e64cde5837f59e10f6879d4192bb6cc9a38a2a80a5a2f2e",
+  "d9a435a307968ecf3e40d21063a6381f5541b8c5d83b2e7d2fa4d61f584b8e62",
  ],
  [
   "business-chinese-tm3-lesson-03",
-  "428a99cf3e6360e01f20a691d34a4972ee743565a1aaf885c6fa4519389f4b25",
+  "7551afa64cf0cec7514d8b704c6e456e3df085c15fc37ab298e25db84ca7aa28",
  ],
  [
   "business-chinese-tm3-lesson-04",
-  "427b1204a5dc1bdce924729f30b6fee1a9f782402080413b9e7b11a20c26ee8d",
+  "2b8a1f258a44fd8d4d2b041a62d9e2cb6595ac87d050bbc5121928bedb802009",
  ],
  [
   "business-chinese-tm3-lesson-05",
-  "c1ceb0510e9bcf040385626c69fb9b1676d70bf270d8389ee853e7d7ec18bf20",
+  "10a1a89fa8e7143518edb473af67749730f94295e0999e8579acf8534a368c04",
  ],
  [
   "business-chinese-tm3-lesson-06",
-  "7038947286af02d945f083c2defe1c8656ea8a6babe3936893ec6de13c293e94",
+  "768adb8fb0644d563748a9770625afca61883bd9084d5deb0d3b83fa0434da83",
  ],
  [
   "business-chinese-tm3-lesson-07",
-  "242258d63dbf37e0b1ff35f7e9f74d342dc1937684306d4d34ab8a59b31979ff",
+  "f708ed36794d8c937dc5ff8cd800af1209cd3317d0f8bb888481869bb062b88f",
  ],
  [
   "business-chinese-tm3-lesson-08",
-  "d74644faf870e07a5e1230a8eaa86d4943990666781af7efaf7b3b5cb707d2d1",
+  "e98246e931f34ffc3a23c365a399506a4a96b1cef6e3d8f4a939a2c138bdd52e",
  ],
  [
   "business-chinese-tm3-lesson-09",
-  "5d20e2fc50be5ba2adbc8503be000fbc847f82204d2144aab2b24e134afc7c09",
+  "f676af9e16ee4e95a32250c14e867359acae4c38b839b6b818d0207a1b41fe38",
  ],
  [
   "business-chinese-tm3-lesson-10",
-  "f62a61c7957c0c8a735d34f70d9c7323df8e24ef4dd45a3190fc765bea8de343",
+  "d6c9744667e71a31d53b9d7aca790a10b336096ed1456f4f0b00f10c6c27279b",
  ],
 ];
 
@@ -149,26 +159,14 @@ describe("Business Chinese static content", () => {
  });
 
  it("locks the ordered section payload for all twenty lessons", () => {
-  const corpus = getBusinessChineseCorpus();
-  const actualHashes = corpus.books.flatMap((book) =>
-   book.lessons.map((lesson) => {
-    // Recording metadata is locked by the dictation audio tests; this hash locks the text.
-    const sections = lesson.sections.map(({ audio: _audio, ...section }) => ({
-     ...section,
-     blocks: section.blocks.map(({ sentenceAudioCues: _cues, ...block }) =>
-      section.category === "vocab" && block.rows[0]?.[8] === "Nghĩa ví dụ"
-       ? {
-          ...block,
-          rows: block.rows
-           .filter((row, index) => index === 0 || !row[6])
-           .map((row) => row.slice(0, 6)),
-         }
-       : block,
-     ),
-    }));
-    return [lesson.id, createHash("sha256").update(JSON.stringify(sections)).digest("hex")];
-   }),
-  );
+  const actualHashes = sourceLessons.map((lesson) => {
+   // Recording metadata is locked by the dictation audio tests; this hash locks the text.
+   const sections = lesson.sections.map(({ audio: _audio, ...section }) => ({
+    ...section,
+    blocks: section.blocks.map(({ sentenceAudioCues: _cues, ...block }) => block),
+   }));
+   return [lesson.id, createHash("sha256").update(JSON.stringify(sections)).digest("hex")];
+  });
 
   expect(actualHashes).toEqual(expectedSectionHashes);
  });

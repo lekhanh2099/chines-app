@@ -29,7 +29,9 @@ const { mockLearningState } = vi.hoisted(() => ({
   addCustomVocab: () => undefined,
   updateCustomVocab: () => undefined,
   removeCustomVocab: () => undefined,
-  toggleCustomVocabByHanzi: () => undefined,
+  restoreCustomVocab: () => undefined,
+  toggleCustomVocab: () => undefined,
+  editWord: () => undefined,
  } satisfies ReturnType<typeof useLearningState>,
 }));
 

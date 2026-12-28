@@ -2,9 +2,15 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
+import { useTranslations } from "next-intl";
+import { useLearningState, useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
-import { getItWebVocabCorpus } from "@/features/hanzihome/static-json/it-web-vocab-static-content";
+import {
+ EMPTY_IT_WEB_CORPUS,
+ fetchItWebVocabCorpus,
+} from "@/features/hanzihome/static-json/it-web-vocab";
+import { currentLearnerItem } from "@/features/hanzihome/vocabulary-index/learner-words";
+import { useLearnerWords } from "@/features/hanzihome/vocabulary-index/useLearnerWords";
 import { useVocabStudyHubAnyLesson } from "./useVocabStudyHubAnyLesson";
 import type { BookmarkedTextbookGroup, StudyBundle } from "./vocab-hub-adapter";
 import {
@@ -35,14 +41,12 @@ export function useVocabStudyHubDeck({
  defaultSource: HubSourceMode;
  shouldLoadBundle?: boolean;
 }) {
+ const t = useTranslations("BusinessChinese.vocabHub.workspace");
  const learning = useLearningState();
+ const edits = useWordEdits();
  const bookmarkedLessonIds = useMemo(
   () => learning.state.bookmarks.lessons ?? [],
   [learning.state.bookmarks.lessons],
- );
- const customVocabItems = useMemo(
-  () => learning.state.settings.customVocab ?? [],
-  [learning.state.settings.customVocab],
  );
 
  const bookmarkedGroupsQuery = useQuery({
@@ -75,7 +79,15 @@ export function useVocabStudyHubDeck({
  }, [defaultSource, totalBookmarkedLessons, userSelectedSource]);
 
  // IT Quick State (single selector value: "preset:<key>" or "group:<id>")
- const itCorpus = useMemo(() => getItWebVocabCorpus(), []);
+ const itCorpusQuery = useQuery({
+  queryKey: hanzihomeQueryKeys.itVocabulary,
+  queryFn: ({ signal }) => fetchItWebVocabCorpus(signal),
+  staleTime: Number.POSITIVE_INFINITY,
+  // Asks even without a network, where the service worker may have the list.
+  networkMode: "always",
+  refetchOnReconnect: true,
+ });
+ const itCorpus = itCorpusQuery.data ?? EMPTY_IT_WEB_CORPUS;
  const [itSelection, setItSelection] = useState<string>("preset:core20");
 
  // Bookmarked lessons are checked by default; the learner unchecks the ones to skip, so a
@@ -118,9 +130,13 @@ export function useVocabStudyHubDeck({
  const bookmarkedBundleQuery = useQuery({
   queryKey: hanzihomeQueryKeys.bookmarkedTextbookBundle(
    selectedBookmarkedLessons.map((lesson) => lesson.id),
+   edits,
   ),
   queryFn: async () =>
-   (await loadTextbookStudy()).buildStudyBundleFromBookmarkedLessons(selectedBookmarkedLessons),
+   (await loadTextbookStudy()).buildStudyBundleFromBookmarkedLessons(
+    selectedBookmarkedLessons,
+    edits,
+   ),
   enabled:
    shouldLoadBundle && sourceMode === "bookmarked-lessons" && selectedBookmarkedLessons.length > 0,
   staleTime: Number.POSITIVE_INFINITY,
@@ -146,8 +162,10 @@ export function useVocabStudyHubDeck({
    ? bookmarkedBundle.vocabItems.length
    : allBookmarkedLessons.reduce((sum, lesson) => sum + lesson.vocabCount, 0);
 
- const anyLesson = useVocabStudyHubAnyLesson({ enabled: sourceMode === "lessons" });
+ const anyLesson = useVocabStudyHubAnyLesson({ enabled: sourceMode === "lessons", edits });
  const anyLessonBundle = anyLesson.bundle;
+
+ const { items: ownItems, entries: ownEntries } = useLearnerWords(sourceMode === "custom-vault");
 
  const activeBundle = useMemo<StudyBundle>(() => {
   if (sourceMode === "lessons") {
@@ -155,19 +173,43 @@ export function useVocabStudyHubDeck({
   }
 
   if (sourceMode === "it-quick") {
-   return buildItQuickBundle(itSelection, itCorpus);
+   return buildItQuickBundle(itSelection, itCorpus, edits);
   }
 
   if (sourceMode === "bookmarked-lessons") {
    return bookmarkedBundle ?? EMPTY_BOOKMARKED_BUNDLE;
   }
 
-  return buildCustomVaultBundle(customVocabItems);
- }, [anyLessonBundle, bookmarkedBundle, customVocabItems, itCorpus, itSelection, sourceMode]);
+  return buildCustomVaultBundle(
+   ownItems.map((item) => currentLearnerItem(item, ownEntries, edits)),
+  );
+ }, [
+  anyLessonBundle,
+  bookmarkedBundle,
+  edits,
+  itCorpus,
+  itSelection,
+  ownEntries,
+  ownItems,
+  sourceMode,
+ ]);
+
+ // Why the picked source has no words to show yet; empty once it does.
+ const itStatus = itCorpusQuery.data ? "" : t(itCorpusQuery.isError ? "itError" : "itLoading");
+ const sourceState =
+  sourceMode === "lessons"
+   ? anyLesson
+   : {
+      status: sourceMode === "it-quick" ? itStatus : "",
+      canRetry: sourceMode === "it-quick" && itCorpusQuery.isError,
+      retry: () => void itCorpusQuery.refetch(),
+     };
 
  return {
-  learning,
-  customVocabItems,
+  status: sourceState.status,
+  canRetry: sourceState.canRetry,
+  retry: sourceState.retry,
+  ownWordCount: ownItems.length,
   bookmarkedGroups,
   totalBookmarkedLessons,
   allBookmarkedVocabCount,

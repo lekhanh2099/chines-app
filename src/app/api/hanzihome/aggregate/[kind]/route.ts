@@ -1,20 +1,11 @@
-import { hanzihomeContentRepository } from "@/features/hanzihome/repositories/hanzihome-content-repository";
 import {
  AggregateKindSchema,
  type AggregateFilters,
 } from "@/features/hanzihome/repositories/hanzihome-content-resources";
-import {
- getPublishedStudioAggregateItems,
- isPublishedStudioContentId,
-} from "@/features/hanzihome/static-json/studio-published-content.server";
-import {
- apiError,
- privateNoStoreJson,
- requireAuthenticatedRoute,
-} from "@/lib/api/authenticated-route";
-
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+import { getCourseVocabularyItems } from "@/features/hanzihome/static-json/course-vocabulary.server";
+import { getPublishedStudioAggregateItems } from "@/features/hanzihome/static-json/studio-published-content.server";
+import { apiError } from "@/lib/api/authenticated-route";
+import { shippedContentJson } from "@/lib/api/shipped-content";
 
 type RouteContext = {
  params: Promise<{
@@ -38,24 +29,12 @@ export async function GET(request: Request, context: RouteContext) {
    lessonId: url.searchParams.get("lessonId") ?? "",
    q: url.searchParams.get("q") ?? "",
   };
-  const staticItems = getPublishedStudioAggregateItems({ kind: kind.data, filters });
-  // Grammar is static content only; the database keeps the vocabulary store rows.
-  if (
-   kind.data !== "vocab" ||
-   isPublishedStudioContentId(filters.courseId || filters.bookId || filters.lessonId)
-  ) {
-   return privateNoStoreJson({ items: staticItems });
-  }
+  // The converted course books have words; grammar points exist in the Studio course only.
+  const courseItems = kind.data === "vocab" ? getCourseVocabularyItems(filters) : [];
 
-  const auth = await requireAuthenticatedRoute();
-  if (!auth.authenticated) return auth.response;
-
-  const items = [
-   ...(await hanzihomeContentRepository.getAggregateItems({ kind: "vocab", filters })),
-   ...staticItems,
-  ];
-
-  return privateNoStoreJson({ items });
+  return shippedContentJson(request, {
+   items: [...courseItems, ...getPublishedStudioAggregateItems({ kind: kind.data, filters })],
+  });
  } catch {
   return apiError("Could not load aggregate content", 503, "AGGREGATE_UNAVAILABLE");
  }

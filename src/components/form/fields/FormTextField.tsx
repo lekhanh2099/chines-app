@@ -18,14 +18,17 @@ type FormTextFieldProps = Omit<
  keyof ControlledInputProps
 > & {
  label: string;
+ quietLabel?: boolean;
  description?: ReactNode;
  required?: boolean;
+ font?: InputProps["font"];
  inputClassName?: InputProps["className"];
 };
 
 export function FormTextField({
  id,
  label,
+ quietLabel,
  description,
  required,
  inputClassName,
@@ -44,6 +47,7 @@ export function FormTextField({
   <FieldShell
    inputId={inputId}
    label={label}
+   quietLabel={quietLabel}
    required={required}
    description={description}
    descriptionId={descriptionId}

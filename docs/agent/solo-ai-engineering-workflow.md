@@ -17,7 +17,7 @@ Requirement → acceptance → design when needed → diff → verification
 
 Preserve the original blueprint's foundation: the existing repository, GitHub for change management and CI, one primary coding agent, human approval for risky actions, independent review when warranted and a pilot before adding orchestration.
 
-HanziHome already has an [agent contract](../../AGENTS.md), [contribution workflow](../../CONTRIBUTING.md), [CI](../../.github/workflows/ci.yml), [ADRs](../adr/0001-supabase-runtime-source.md), [test ownership](../testing/frontend-flow-coverage.md) and [risk policy](risk-confirmation.md). Reuse these owners rather than creating parallel standards, architecture documents or test matrices. The authority order remains defined in `AGENTS.md`.
+HanziHome already has an [agent contract](../../AGENTS.md), [contribution workflow](../../CONTRIBUTING.md), [CI](../../.github/workflows/ci.yml), [ADRs](../adr/0001-shared-content-and-learner-data.md), [test ownership](../testing/frontend-flow-coverage.md) and [risk policy](risk-confirmation.md). Reuse these owners rather than creating parallel standards, architecture documents or test matrices. The authority order remains defined in `AGENTS.md`.
 
 Do not change routes, types, schemas, persistence, state ownership or dependencies to accommodate this workflow. PDF remains deferred under the master plan; workflow adoption does not reopen that scope.
 

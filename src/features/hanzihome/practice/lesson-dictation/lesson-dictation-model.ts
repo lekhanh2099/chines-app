@@ -195,6 +195,18 @@ export function scorePassageBySentence(
  });
 }
 
+/** The score of a whole passage: every sentence counts as much as it has characters. */
+export function passageScore(
+ entries: readonly LessonDictationEntry[],
+ results: readonly PassageSentenceResult[],
+): number {
+ const lengths = entries.map((entry) => Array.from(normalizeChineseAnswer(entry.zh)).length);
+ const total = lengths.reduce((sum, length) => sum + length, 0);
+ if (total === 0) return 0;
+ const reached = results.reduce((sum, { score }, index) => sum + score * (lengths[index] ?? 0), 0);
+ return Math.round(reached / total);
+}
+
 /**
  * Caret position in the raw `answer` just before the first mistake of `tokens`
  * (a diff of the normalized answer), or the end of the answer when it has none.

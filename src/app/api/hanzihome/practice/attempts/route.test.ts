@@ -14,7 +14,9 @@ const authContext = vi.hoisted(() => ({
 }));
 
 const repo = vi.hoisted(() => ({
+ PracticeAttemptRefusedError: class extends Error {},
  countPracticeAttempts: vi.fn(),
+ listLatestPracticeAttempts: vi.fn(),
  listPracticeAttempts: vi.fn(),
  listRecentPracticeAttempts: vi.fn(),
  savePracticeAttempt: vi.fn(),
@@ -30,13 +32,15 @@ vi.mock("@/lib/api/authenticated-route", async (importOriginal) => {
 });
 
 vi.mock("@/features/hanzihome/practice/practice-attempt-repository.server", () => ({
+ PracticeAttemptRefusedError: repo.PracticeAttemptRefusedError,
  countPracticeAttempts: repo.countPracticeAttempts,
+ listLatestPracticeAttempts: repo.listLatestPracticeAttempts,
  listPracticeAttempts: repo.listPracticeAttempts,
  listRecentPracticeAttempts: repo.listRecentPracticeAttempts,
  savePracticeAttempt: repo.savePracticeAttempt,
 }));
 
-import { POST } from "./route";
+import { GET, POST } from "./route";
 
 const samplePayload = {
  attemptId: "af84c8d0-aa7f-4af7-a4b7-71ff6e887a35",
@@ -63,17 +67,20 @@ function practicePostRequest(options?: { ownerHeader?: string; body?: object }) 
  });
 }
 
+beforeEach(() => {
+ vi.clearAllMocks();
+ authContext.requireAuthenticatedRoute.mockResolvedValue({
+  authenticated: true,
+  context: {
+   user: { id: "user-1" },
+   supabase: {},
+  },
+ });
+ authContext.verifyExpectedAuthenticatedOwner.mockReturnValue(null);
+});
+
 describe("POST /api/hanzihome/practice/attempts", () => {
  beforeEach(() => {
-  vi.clearAllMocks();
-  authContext.requireAuthenticatedRoute.mockResolvedValue({
-   authenticated: true,
-   context: {
-    user: { id: "user-1" },
-    supabase: {},
-   },
-  });
-  authContext.verifyExpectedAuthenticatedOwner.mockReturnValue(null);
   repo.savePracticeAttempt.mockResolvedValue({
    id: "attempt-1",
    user_id: "user-1",
@@ -132,5 +139,72 @@ describe("POST /api/hanzihome/practice/attempts", () => {
   expect(response.status).toBe(412);
   await expect(response.json()).resolves.toMatchObject({ code: "AUTH_OWNER_MISMATCH" });
   expect(repo.savePracticeAttempt).not.toHaveBeenCalled();
+ });
+
+ it("refuses for good what the database cannot hold, and only then", async () => {
+  repo.savePracticeAttempt.mockRejectedValueOnce(new repo.PracticeAttemptRefusedError());
+  expect((await POST(practicePostRequest())).status).toBe(400);
+
+  repo.savePracticeAttempt.mockRejectedValueOnce(new Error("connection refused"));
+  expect((await POST(practicePostRequest())).status).toBe(503);
+ });
+});
+
+describe("GET /api/hanzihome/practice/attempts?mode=latest", () => {
+ function latestRequest(contentIds: readonly string[], headers?: Record<string, string>) {
+  const params = new URLSearchParams([
+   ["mode", "latest"],
+   ["surface", "translation"],
+   ...contentIds.map((contentId) => ["contentId", contentId]),
+  ]);
+  return new Request(`https://app.example/api/hanzihome/practice/attempts?${params.toString()}`, {
+   headers,
+  });
+ }
+
+ it("reads the newest attempts of the signed-in learner for all named contents at once", async () => {
+  const attempts = [{ content_id: "segment-2", attempt_count: 3 }];
+  repo.listLatestPracticeAttempts.mockResolvedValue(attempts);
+
+  const response = await GET(latestRequest(["segment-1", "segment-2"]));
+
+  expect(response.status).toBe(200);
+  expect(response.headers.get("Cache-Control")).toContain("no-store");
+  await expect(response.json()).resolves.toEqual({ attempts });
+  expect(repo.listLatestPracticeAttempts).toHaveBeenCalledWith(
+   { surface: "translation", contentIds: ["segment-1", "segment-2"] },
+   "user-1",
+  );
+ });
+
+ it("refuses a request without contents or with more than one screen needs", async () => {
+  const tooMany = Array.from({ length: 201 }, (_, index) => `segment-${index}`);
+  for (const contentIds of [[], tooMany]) {
+   const response = await GET(latestRequest(contentIds));
+   expect(response.status).toBe(400);
+   await expect(response.json()).resolves.toMatchObject({ code: "INVALID_QUERY" });
+  }
+  expect(repo.listLatestPracticeAttempts).not.toHaveBeenCalled();
+ });
+
+ it("does not hand the answers of one account to a page of another", async () => {
+  const { apiError } = await import("@/lib/api/authenticated-route");
+  authContext.verifyExpectedAuthenticatedOwner.mockReturnValue(
+   apiError("Another owner", 412, "AUTH_OWNER_MISMATCH"),
+  );
+
+  const response = await GET(latestRequest(["segment-1"], { "X-HanziHome-Owner-Id": "user-2" }));
+
+  expect(response.status).toBe(412);
+  expect(repo.listLatestPracticeAttempts).not.toHaveBeenCalled();
+ });
+
+ it("reports an unreachable database as temporary", async () => {
+  repo.listLatestPracticeAttempts.mockRejectedValue(new Error("connection refused"));
+
+  const response = await GET(latestRequest(["segment-1"]));
+
+  expect(response.status).toBe(503);
+  await expect(response.json()).resolves.toMatchObject({ code: "PRACTICE_HISTORY_UNAVAILABLE" });
  });
 });

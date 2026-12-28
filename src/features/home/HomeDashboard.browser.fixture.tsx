@@ -30,6 +30,7 @@ import "@/app/globals.css";
 import homeMessages from "../../../messages/vi/home.json";
 import commonMessages from "../../../messages/vi/common.json";
 import shellMessages from "../../../messages/vi/shell.json";
+import inspectorMessages from "../../../messages/vi/inspector.json";
 
 const ownerId = "00000000-0000-4000-8000-000000000001";
 const params = new URLSearchParams(location.search);
@@ -99,7 +100,12 @@ root.render(
   messages={
    fullDashboard
     ? await loadAppMessages(locale)
-    : { Home: homeMessages, Common: commonMessages, Shell: shellMessages }
+    : {
+       Home: homeMessages,
+       Common: commonMessages,
+       Shell: shellMessages,
+       Inspector: inspectorMessages,
+      }
   }
   timeZone="Asia/Ho_Chi_Minh"
  >

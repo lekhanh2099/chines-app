@@ -8,12 +8,13 @@ import hanyuThreeShang from "./courses/hanyu-q3-shang.json";
 import hanyuThreeXia from "./courses/hanyu-q3-xia.json";
 import {
  courseBookKeySchema,
+ fillBookWords,
  getTextbookLesson,
- textbookBookSchema,
  type CourseBookKey,
  type TextbookBook,
  type TextbookLesson,
 } from "./business-chinese-static-content";
+import { textbookBookSourceSchema } from "./textbook-source";
 
 const courseBookKeys: readonly CourseBookKey[] = [
  "hanyu-q2-shang",
@@ -46,9 +47,9 @@ function getRawCourseBook(bookKey: CourseBookKey) {
 function getCourseTextbookBook(bookKey: CourseBookKey): TextbookBook {
  const cached = _courseBooksByKey.get(bookKey);
  if (cached !== undefined) return cached;
- const parsed = textbookBookSchema.parse(getRawCourseBook(bookKey));
- _courseBooksByKey.set(bookKey, parsed);
- return parsed;
+ const book = fillBookWords(textbookBookSourceSchema.parse(getRawCourseBook(bookKey)));
+ _courseBooksByKey.set(bookKey, book);
+ return book;
 }
 
 /** The converted course books with full lesson content; validated lazily per book. */

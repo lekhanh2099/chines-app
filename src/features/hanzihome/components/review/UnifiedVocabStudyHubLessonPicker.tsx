@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FolderPlus, ListChecks, PictureInPicture2, RotateCw, Search } from "lucide-react";
+import { ListChecks, PictureInPicture2, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -25,8 +25,9 @@ import {
  SelectValue,
 } from "@/components/ui/forms/select";
 import { HanziInlineText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import { AddWordButton } from "@/features/hanzihome/vocabulary-index/AddWordButton";
 import { cn } from "@/lib/utils";
-import { ItVocabScopeSelect } from "./UnifiedVocabStudyHubScopeSelects";
+import { DeckRetryButton, ItVocabScopeSelect } from "./UnifiedVocabStudyHubScopeSelects";
 import { VocabHubSourceSelect } from "./UnifiedVocabStudyHubSourceSelect";
 import type { useVocabStudyHubDeck } from "./useVocabStudyHubDeck";
 import type { BookmarkedTextbookGroup } from "./vocab-hub-adapter";
@@ -46,8 +47,6 @@ export function UnifiedVocabStudyHubLessonPicker({
  deck,
  selectionTitle,
  selectedWordCount,
- isVaultDrawerOpen,
- onToggleVaultDrawer,
  isPipActive,
  canLaunchPip,
  onLaunchPip,
@@ -55,8 +54,6 @@ export function UnifiedVocabStudyHubLessonPicker({
  deck: VocabStudyHubDeck;
  selectionTitle: string;
  selectedWordCount: number;
- isVaultDrawerOpen: boolean;
- onToggleVaultDrawer: () => void;
  isPipActive: boolean;
  canLaunchPip: boolean;
  onLaunchPip: () => void;
@@ -122,32 +119,9 @@ export function UnifiedVocabStudyHubLessonPicker({
      startWithFirstBook
     />
    ) : null}
-   {isLibrary && anyLesson.canRetry ? (
-    <Button type="button" size="compact" variant="outline" onClick={anyLesson.retry}>
-     <RotateCw />
-     <span>{tAny("retry")}</span>
-    </Button>
-   ) : null}
+   <DeckRetryButton deck={deck} />
 
-   {sourceMode === "custom-vault" ? (
-    <Button
-     type="button"
-     size="toolbar"
-     variant={isVaultDrawerOpen ? "active" : "outline"}
-     aria-expanded={isVaultDrawerOpen}
-     onClick={() => {
-      setIsSheetOpen(false);
-      onToggleVaultDrawer();
-     }}
-    >
-     <FolderPlus />
-     <span>
-      {isVaultDrawerOpen
-       ? t("vaultHide")
-       : t("vaultManage", { count: deck.customVocabItems.length })}
-     </span>
-    </Button>
-   ) : null}
+   {sourceMode === "custom-vault" ? <AddWordButton size="touch" variant="outline" /> : null}
   </div>
  );
  const pipLabel = isPipActive ? t("learningInPip") : t("learnInPip");

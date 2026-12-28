@@ -17,6 +17,25 @@ describe("resolveAppScrollTargetTop", () => {
   ).toBe(500);
  });
 
+ it("keeps the target clear of a bar that covers the top", () => {
+  const covered = {
+   containerClientHeight: 600,
+   containerScrollTop: 200,
+   containerRect,
+   topInset: 140,
+  };
+  const target = { top: 364, bottom: 464, height: 100 };
+  expect(resolveAppScrollTargetTop({ ...covered, block: "start", targetRect: target })).toBe(360);
+  expect(resolveAppScrollTargetTop({ ...covered, block: "center", targetRect: target })).toBe(180);
+  expect(
+   resolveAppScrollTargetTop({
+    ...covered,
+    block: "nearest",
+    targetRect: { top: 104, bottom: 204, height: 100 },
+   }),
+  ).toBe(100);
+ });
+
  it("centers a target without scrolling above zero", () => {
   expect(
    resolveAppScrollTargetTop({

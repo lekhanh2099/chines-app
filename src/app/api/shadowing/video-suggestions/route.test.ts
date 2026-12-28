@@ -2,13 +2,13 @@ import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
- getUser: vi.fn(),
+ getClaims: vi.fn(),
  loadShadowingVideoSuggestions: vi.fn(),
 }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/server", () => ({
- createClient: vi.fn(async () => ({ auth: { getUser: mocks.getUser } })),
+ createClient: vi.fn(async () => ({ auth: { getClaims: mocks.getClaims } })),
 }));
 vi.mock("@/features/youtube-shadowing/server/video-suggestions.server", () => ({
  loadShadowingVideoSuggestions: mocks.loadShadowingVideoSuggestions,
@@ -22,13 +22,13 @@ function createRequest(query = "") {
 
 describe("GET /api/shadowing/video-suggestions", () => {
  beforeEach(() => {
-  mocks.getUser.mockReset();
+  mocks.getClaims.mockReset();
   mocks.loadShadowingVideoSuggestions.mockReset();
-  mocks.getUser.mockResolvedValue({ data: { user: { id: "user-1" } }, error: null });
+  mocks.getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } }, error: null });
  });
 
  it("returns 401 when unauthenticated", async () => {
-  mocks.getUser.mockResolvedValue({ data: { user: null }, error: null });
+  mocks.getClaims.mockResolvedValue({ data: null, error: null });
 
   const response = await GET(createRequest("?topic=technology"));
 

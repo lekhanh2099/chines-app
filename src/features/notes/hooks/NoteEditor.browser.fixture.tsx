@@ -930,7 +930,7 @@ const libraryHarness = {
     counts: { lessons: 0, vocab: 0, grammarPoints: 0, radicals: 0, flashcards: 0 },
    },
   };
-  client.setQueryData(hanzihomeQueryKeys.catalog(true, false), catalog);
+  client.setQueryData(hanzihomeQueryKeys.catalog(true), catalog);
   listReads = 0;
   folderReads = 0;
   detailReads.length = 0;

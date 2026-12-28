@@ -40,11 +40,6 @@ import { LessonDictationMobileMenu } from "./LessonDictationMobileMenu";
 import type { useDictationTtsPrefetch } from "./useDictationTtsPrefetch";
 import type { LessonDictationPlayback } from "./useLessonDictationPlayback";
 
-export type LessonDictationEntryStatus = {
- checked: boolean;
- perfect: boolean;
-};
-
 /**
  * Transport for lesson dictation: play/pause, sentence and seek steps, mode,
  * loop and rate, over a timeline whose segments are the section's sentences.
@@ -55,7 +50,7 @@ export function LessonDictationPlayerBar({
  mode,
  playback,
  ttsPrefetch,
- statusById,
+ scores,
  onModeChange,
  onPrevious,
  onNext,
@@ -65,7 +60,8 @@ export function LessonDictationPlayerBar({
  mode: LessonDictationMode;
  playback: LessonDictationPlayback;
  ttsPrefetch: ReturnType<typeof useDictationTtsPrefetch>;
- statusById: ReadonlyMap<string, LessonDictationEntryStatus>;
+ /** The last score of every sentence that has one. */
+ scores: ReadonlyMap<string, number>;
  onModeChange: (mode: LessonDictationMode) => void;
  onPrevious: () => void;
  onNext: () => void;
@@ -280,7 +276,7 @@ export function LessonDictationPlayerBar({
     className="flex h-2 min-w-0 items-stretch gap-0.5"
    >
     {entries.map((entry, index) => {
-     const status = statusById.get(entry.id);
+     const score = scores.get(entry.id);
      const active = index === activeIndex;
      return (
       <div
@@ -289,11 +285,11 @@ export function LessonDictationPlayerBar({
         "relative min-w-0.5 overflow-hidden rounded-full",
         active
          ? "bg-primary/35"
-         : status?.checked
-           ? status.perfect
-            ? "bg-success/70"
-            : "bg-warning/70"
-           : "bg-surface-muted",
+         : score === undefined
+           ? "bg-surface-muted"
+           : score === 100
+             ? "bg-success/70"
+             : "bg-warning/70",
        )}
        style={{ flexGrow: weights[index] ?? 1, flexBasis: 0 }}
       >

@@ -8,6 +8,7 @@ import {
  stripLocaleFromPathname,
 } from "@/i18n/config";
 import { publicSupabaseEnv } from "@/lib/env/public";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 import type { Database } from "@/types/supabase.generated";
 
 function withSecurityHeaders(response: NextResponse) {
@@ -48,10 +49,8 @@ export async function updateSession(request: NextRequest, initialResponse?: Next
   logicalPathname.startsWith("/personal-learning/") ||
   logicalPathname === "/tts";
 
- // API handlers own their authentication boundary. Running getUser here as
- // well doubles the auth request for every API call and does not add route
- // protection because the handlers validate the session before reading or
- // mutating user data.
+ // API handlers own their authentication boundary: they validate the session
+ // before reading or mutating user data, so a check here would protect nothing.
  if (logicalPathname === "/api" || logicalPathname.startsWith("/api/")) {
   return withSecurityHeaders(supabaseResponse);
  }
@@ -82,13 +81,10 @@ export async function updateSession(request: NextRequest, initialResponse?: Next
   },
  });
 
- // IMPORTANT: Avoid writing any logic between createServerClient and
- // supabase.auth.getUser(). A simple mistake could make it very hard to debug
- // issues with users being randomly logged out.
-
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ // IMPORTANT: Avoid writing any logic between createServerClient and this
+ // call, which also renews an expiring session. A simple mistake could make it
+ // very hard to debug issues with users being randomly logged out.
+ const user = await getServerSessionUser(supabase);
 
  const isLoginRoute = logicalPathname === "/login";
 

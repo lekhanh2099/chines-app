@@ -1,5 +1,6 @@
 import type { AggregateFilters, AggregateKind } from "./repositories/hanzihome-content-resources";
 import type { HanziHomeSearchRequest } from "./search/types";
+import type { WordEdits } from "./vocabulary-index/learner-words";
 
 type LessonResourceKind = "overview" | "sections" | "vocabulary" | "grammar";
 type UserScope = string | null;
@@ -15,12 +16,9 @@ export const hanzihomeQueryKeys = {
  learningState: (userId: UserScope) => ["hanzihome", "learning-state", userId],
  catalogRoot: ["hanzihome", "catalog"],
  radicalCharacters: ["hanzihome", "radical-characters"],
+ radicals: ["hanzihome", "radicals"],
  libraryCovers: ["hanzihome", "library-covers"],
- catalog: (includeLessons: boolean, includeRadicals = false) => [
-  "hanzihome",
-  "catalog",
-  { includeLessons, includeRadicals },
- ],
+ catalog: (includeLessons: boolean) => ["hanzihome", "catalog", { includeLessons }],
  courseLessons: (courseId: string) => ["hanzihome", "course-lessons", courseId],
  lessonDetail: (lessonId: string | null) => ["hanzihome", "lesson-detail", lessonId],
  lessonResource: (lessonId: string, resource: LessonResourceKind) => [
@@ -84,6 +82,28 @@ export const hanzihomeQueryKeys = {
   "count",
   since,
  ],
+ latestPracticeAttempts: (userId: UserScope, surface: string, contentIds: readonly string[]) => [
+  "hanzihome",
+  "practice-attempts",
+  userId,
+  "latest",
+  surface,
+  contentIds,
+ ],
+ latestPracticeAttemptsForUser: (userId: UserScope) => [
+  "hanzihome",
+  "practice-attempts",
+  userId,
+  "latest",
+ ],
+ // Attempts of the owner that still wait on this device.
+ queuedPracticeAttempts: (userId: UserScope) => [
+  "hanzihome",
+  "practice-attempts",
+  userId,
+  "queued",
+ ],
+ savePracticeAttempt: (userId: UserScope) => ["hanzihome", "practice-attempts", userId, "save"],
  homeLearningOverview: (userId: UserScope) => ["hanzihome", "home-learning-overview", userId],
  aiConversationRuntimeHealth: (runtimeKeyId: string) => [
   "hanzihome",
@@ -95,12 +115,6 @@ export const hanzihomeQueryKeys = {
  ttsLibraryForUser: (userId: UserScope) => ["hanzihome", "tts", "library", userId],
  canEdit: ["hanzihome", "can-edit"],
  canEditForUser: (userId: UserScope) => ["hanzihome", "can-edit", userId],
- exerciseResults: (userId: string, lessonId: string) => [
-  "hanzihome",
-  "exercise-results",
-  userId,
-  lessonId,
- ],
  rememberedTextbookLessons: (bookKey: string) => [
   "hanzihome",
   "textbook-lesson",
@@ -114,14 +128,15 @@ export const hanzihomeQueryKeys = {
   lessonNumber,
  ],
  vocabularyRoot: ["hanzihome", "vocabulary"],
- reusedVocabulary: (userId: string) => ["hanzihome", "vocabulary", "reused", userId],
- vocabularyWord: (userId: string, hanzi: string) => [
+ reusedVocabulary: ["hanzihome", "vocabulary", "reused"],
+ vocabularyWord: (hanzi: string) => ["hanzihome", "vocabulary", "word", hanzi],
+ vocabularyEntries: (requests: readonly string[]) => [
   "hanzihome",
   "vocabulary",
-  "word",
-  userId,
-  hanzi,
+  "entries",
+  requests,
  ],
+ itVocabulary: ["hanzihome", "vocabulary", "it"],
  searchRoot: ["hanzihome", "search"],
  // Results include the user's own notes, so the owner is part of the key.
  search: (
@@ -137,10 +152,12 @@ export const hanzihomeQueryKeys = {
  ],
  // Lesson summaries of every library textbook, for the PiP "any lesson" picker.
  selectableTextbookGroups: ["hanzihome", "bookmarked-textbook", "selectable-groups"],
- bookmarkedTextbookBundle: (lessonIds: readonly string[]) => [
+ // The learner's edits are laid over the lessons while the bundle is built.
+ bookmarkedTextbookBundle: (lessonIds: readonly string[], edits: WordEdits) => [
   "hanzihome",
   "bookmarked-textbook",
   "bundle",
   [...lessonIds],
+  edits,
  ],
 };

@@ -17,9 +17,6 @@ vi.mock("@/i18n/navigation", () => ({
 vi.mock("@/components/providers/QueryProvider", () => ({
  useClientSession: () => ({ userId: null }),
 }));
-vi.mock("@/features/hanzihome/hooks/useHanziHomeCanEdit", () => ({
- useHanziHomeCanEdit: () => false,
-}));
 vi.mock("@/features/hanzihome/search/searchNavigationStore", () => ({
  useHanziHomeSearchNavigationIntent: () => null,
 }));
@@ -47,8 +44,6 @@ const radical: StaticRadicalData = {
  distinguish: [],
 };
 
-const noop = () => {};
-
 describe("Radical locale ownership", () => {
  it.each(cases)("localizes chrome and keeps learner content in $locale", async (item) => {
   const messages = await loadAppMessages(item.locale);
@@ -58,7 +53,7 @@ describe("Radical locale ownership", () => {
      <QueryClientProvider client={new QueryClient()}>
       <RadicalWorkspace radicals={[radical]} />
      </QueryClientProvider>
-     <RadicalDetailPanel radical={radical} editMode={false} onEdit={noop} />
+     <RadicalDetailPanel radical={radical} />
     </MandarinTtsProvider>
    </NextIntlClientProvider>,
   );

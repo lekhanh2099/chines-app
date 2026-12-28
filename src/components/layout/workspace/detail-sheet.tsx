@@ -90,20 +90,23 @@ export function DetailSheet({
 /** Scrolls one item. Give it the item as `key`, so that every item starts from its top. */
 export function DetailSheetPane({
  isCovered = false,
+ footer,
  children,
 }: {
  /** Another pane is on show; this one keeps its scroll position for the way back. */
  isCovered?: boolean;
+ /** Actions that stay in view below the item, such as those of a form. */
+ footer?: ReactNode;
  children: ReactNode;
 }) {
  return (
-  <div
-   className={cn(
-    "absolute inset-0 overflow-y-auto overscroll-contain p-4 scrollbar-soft md:p-6",
-    isCovered && "invisible",
-   )}
-  >
-   {children}
+  <div className={cn("absolute inset-0 flex flex-col", isCovered && "invisible")}>
+   <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 scrollbar-soft md:p-6">
+    {children}
+   </div>
+   {footer ? (
+    <div className="shrink-0 border-t border-border-subtle px-4 py-2.5 md:px-6">{footer}</div>
+   ) : null}
   </div>
  );
 }

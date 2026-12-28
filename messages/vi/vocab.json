@@ -11,9 +11,12 @@
   "dictationPipTitle": "Mở cửa sổ nổi nghe chép từ vựng (nghe tiếng Trung hoặc tiếng Việt)",
   "reviewPip": "Mở PiP",
   "reviewPipTitle": "Mở cửa sổ nổi ôn tập từ vựng và bài tập",
-  "saveToVaultTitle": "Thêm vào Kho từ vựng riêng",
-  "savedInVaultTitle": "Đã lưu trong Kho riêng (nhấn để gỡ)",
-  "saveToVaultAria": "Thêm {hanzi} vào Kho riêng",
-  "removeFromVaultAria": "Gỡ {hanzi} khỏi Kho riêng"
+  "save": "Lưu từ",
+  "saved": "Đã lưu",
+  "saveToVaultTitle": "Lưu vào Từ của bạn",
+  "savedInVaultTitle": "Đã lưu trong Từ của bạn (nhấn để gỡ)",
+  "saveToVaultAria": "Lưu {hanzi} vào Từ của bạn",
+  "removeFromVaultAria": "Gỡ {hanzi} khỏi Từ của bạn",
+  "edited": "Đã sửa"
  }
 }

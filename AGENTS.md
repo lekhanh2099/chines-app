@@ -133,6 +133,11 @@ Directory responsibilities and state ownership are defined in
 - Shared code must not import feature implementation code.
 - Client Components must not import server-only modules.
 - External/untrusted data is validated or normalized at its owning boundary.
+- Shared content is checked-in JSON; Supabase holds learner data that names the content by id
+  ([ADR 0001](docs/adr/0001-shared-content-and-learner-data.md)). Decide for every new value which
+  side it belongs to, and never renumber content ids.
+- This repository is public. Learner data, database copies and secrets never enter source, fixtures,
+  logs, pull requests or CI artifacts.
 - Generated files are not edited manually unless the generator contract is understood.
 - Do not create a new global architecture layer without proving the current model cannot express the requirement.
 - One value has one authoritative state owner; do not introduce a second owner.

@@ -23,7 +23,7 @@ import {
  updateReaderAnnotation,
 } from "@/features/reading/services/reading-annotation-api";
 import type { ReaderStateBootstrap } from "@/features/reading/services/reading-state-api";
-import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
+import type { ReaderVocabularyRow } from "@/features/reading/model/reading-resource.schemas";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import type { ReaderAnnotationRow } from "@/features/reading/model/reading-annotation.schemas";
 import type { ReaderStore } from "@/features/reader/runtime/reader-store";
@@ -47,7 +47,7 @@ export function useReaderSelectionActions({
  playFromCharacter,
 }: {
  document: ReaderDocumentModel;
- vocabulary?: ReaderDocumentResource["vocabulary"];
+ vocabulary?: ReaderVocabularyRow[];
  stateOwner: ReaderProgressOwner;
  analysisBySegmentId?: ReadonlyMap<string, ReaderPronunciationAnalysis>;
  setSaveError: (error: string) => void;

@@ -30,7 +30,7 @@ import { ContextualHanzi } from "@/features/hanzihome/components/reading/Context
 import { MandarinSpeakButton } from "@/features/hanzihome/listening/MandarinSpeakButton";
 import type { RadicalCharacterView } from "@/features/hanzihome/radical-characters/radical-characters.schemas";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
-import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
+import { getVocabDisplayMeaning, vocabItemToSave } from "@/features/hanzihome/utils/vocab-item";
 import { cn } from "@/lib/utils";
 import type { useVocabStudyHubDeck } from "./useVocabStudyHubDeck";
 import { filterHubVocab } from "./vocab-hub-model";
@@ -58,6 +58,7 @@ export function UnifiedVocabStudyHubInlineFlow({
  isExternalOpen,
  fillHeight = false,
  activeBundle,
+ emptyText,
  lessonLabels,
  onReturnFromExternal,
 }: {
@@ -70,6 +71,8 @@ export function UnifiedVocabStudyHubInlineFlow({
  /** From `lg`, title, filters and search stay put and only the cards scroll. */
  fillHeight?: boolean;
  activeBundle: VocabStudyHubDeck["activeBundle"];
+ /** Stands in for the cards of a deck without words. */
+ emptyText: string;
  /** Short source label for each `lessonId` of the deck (lesson or IT topic). */
  lessonLabels: ReadonlyMap<string, string>;
  onReturnFromExternal: () => void;
@@ -234,7 +237,7 @@ export function UnifiedVocabStudyHubInlineFlow({
     {vocabItems.length === 0 ? (
      <Card variant="subtle" padding="md">
       <Typography variant="bodySmall" tone="muted">
-       {tHub("emptySelection")}
+       {emptyText}
       </Typography>
      </Card>
     ) : (
@@ -372,13 +375,7 @@ function VocabHubWordCard({
     <div className="flex shrink-0 items-center gap-0.5">
      <WordOccurrencesHint hanzi={item.hanzi} />
      <CharacterNoteHint text={item.hanzi} />
-     <VocabVaultToggleButton
-      hanzi={item.hanzi}
-      pinyin={item.pinyin}
-      meaning={meaning || item.hanzi}
-      hanviet={hanviet}
-      category={item.pos.raw_vi}
-     />
+     <VocabVaultToggleButton word={vocabItemToSave(item)} />
     </div>
    </div>
 
@@ -510,13 +507,7 @@ function VocabHubWordRow({
      <div className="flex items-center gap-0.5">
       <WordOccurrencesHint hanzi={item.hanzi} />
       <CharacterNoteHint text={item.hanzi} />
-      <VocabVaultToggleButton
-       hanzi={item.hanzi}
-       pinyin={item.pinyin}
-       meaning={meaning || item.hanzi}
-       hanviet={hanviet}
-       category={item.pos.raw_vi}
-      />
+      <VocabVaultToggleButton word={vocabItemToSave(item)} />
      </div>
     </div>
    </div>

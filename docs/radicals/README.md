@@ -2,7 +2,7 @@
 
 Tài liệu này tổng hợp chi tiết **toàn bộ 214 bộ thủ Khang Hy chuẩn** (69 bộ cốt lõi ở `01`–`06` + 145 bộ Khang Hy còn lại ở `07`–`14`) cùng **14 linh kiện mở rộng đang có sẵn trong DB** (`15`), theo đúng bố cục giải nghĩa **Bộ thủ + Thiên bàng đứng chung**, và **ánh xạ trực tiếp vào toàn bộ 244 dòng hiện có của bảng `public.hanzihome_radicals`** trong HanziHome (module **HÁN TỰ -> Bộ thủ**).
 
-> **Trạng thái hiện tại:** Đây là bản tài liệu Markdown để xem duyệt trước. Chưa có thay đổi nào được ghi đè lên database Supabase (`hanzihome_radicals`).
+> **Trạng thái hiện tại:** Từ 2026-12-28 app đọc bộ thủ từ `src/features/hanzihome/static-json/radicals.json` (202 bộ, giữ nguyên id `radical-xxx` ở mục 4; 42 dòng rỗng ở mục 2 không chuyển sang). Bảng `hanzihome_radicals` chỉ còn là dữ liệu cũ, app không đọc và không ghi. Muốn sửa bộ thủ thì sửa file JSON đó; các mục 1 và 2 dưới đây ghi lại cách đối chiếu lúc nội dung còn ở database.
 
 ---
 

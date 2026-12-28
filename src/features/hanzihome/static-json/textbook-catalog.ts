@@ -22,11 +22,40 @@ const businessChineseAudioCueSchema = z.object({
  label: z.string().min(1).optional(),
 });
 
-const businessChineseBlockSchema = z.object({
+/** One word of the shared store (`words.json`): what it is, whichever lesson uses it. */
+export const storeWordSchema = z.object({
+ id: z.string().min(1),
+ hanzi: z.string().min(1),
+ traditional: z.string().default(""),
+ pinyin: z.string().min(1),
+ hanviet: z.string(),
+});
+export type StoreWord = z.output<typeof storeWordSchema>;
+
+/** A shared word at one place of the content (a row of a lesson, a drill or a list). */
+export const placedWordSchema = storeWordSchema.extend({
+ /** The row, which a learner's own meaning for this place refers to. */
+ id: z.string().min(1),
+ wordId: z.string().min(1),
+ /** What the word means in this place. */
+ meaning: z.string(),
+ /** Each word of a row that teaches several at once ("fēn / fèn"); absent for a single word. */
+ words: z.array(storeWordSchema).optional(),
+});
+export type PlacedWord = z.output<typeof placedWordSchema>;
+
+const lessonWordSchema = placedWordSchema.extend({ pos: z.string() });
+export type LessonWord = z.output<typeof lessonWordSchema>;
+
+export const textbookBlockSchema = z.object({
  id: z.string().min(1),
  type: z.enum(["paragraph", "subheading", "table"]),
  text: z.string(),
  rows: z.array(z.array(z.string())),
+ /** The words a word table lists, one per body row. */
+ words: z.array(lessonWordSchema).optional(),
+ /** The table is the lesson's own word list: its rows follow `vocab`. */
+ listsLessonWords: z.boolean().optional(),
  translation: z.string().optional(),
  speaker: z.string().optional(),
  answerColumnIndexes: z.array(z.number().int().nonnegative()).optional(),
@@ -43,42 +72,12 @@ const businessChineseBlockSchema = z.object({
   .optional(),
 });
 
-const businessChineseSectionSchema = z.object({
+export const textbookSectionSchema = z.object({
  id: z.string().min(1),
  title: z.string().min(1),
  category: z.enum(["overview", "core", "text", "vocab", "grammar", "practice"]),
  audio: businessChineseAudioTrackSchema.optional(),
- blocks: z.array(businessChineseBlockSchema),
-});
-
-const businessChineseVocabSchema = z.object({
- id: z.string().min(1),
- hanzi: z.string().min(1),
- traditional: z.string(),
- pinyin: z.string(),
- pos: z.string(),
- hanviet: z.string(),
- meaning: z.string().min(1),
-});
-
-export const businessChineseLessonSchema = z.object({
- id: z.string().min(1),
- bookKey: z.enum(["tm2", "tm3"]),
- bookLabel: z.string().min(1),
- number: z.number().int().min(1).max(10),
- rawTitle: z.string().min(1),
- title: z.string().min(1),
- intro: z.array(z.string()),
- sections: z.array(businessChineseSectionSchema),
- vocab: z.array(businessChineseVocabSchema),
-});
-
-export const businessChineseBookSchema = z.object({
- id: z.string().min(1),
- key: z.enum(["tm2", "tm3"]),
- label: z.string().min(1),
- sourceFile: z.string().min(1),
- lessons: z.array(businessChineseLessonSchema).length(10),
+ blocks: z.array(textbookBlockSchema),
 });
 
 /**
@@ -94,7 +93,8 @@ export const courseBookKeySchema = z.enum([
 ]);
 export type CourseBookKey = z.output<typeof courseBookKeySchema>;
 
-export const textbookLessonSchema = businessChineseLessonSchema.extend({
+export const textbookLessonSchema = z.object({
+ id: z.string().min(1),
  bookKey: z.enum([
   "tm2",
   "tm3",
@@ -104,7 +104,13 @@ export const textbookLessonSchema = businessChineseLessonSchema.extend({
   "nghe-han-ngu-3",
   ...courseBookKeySchema.options,
  ]),
+ bookLabel: z.string().min(1),
  number: z.number().int().positive(),
+ rawTitle: z.string().min(1),
+ title: z.string().min(1),
+ intro: z.array(z.string()),
+ sections: z.array(textbookSectionSchema),
+ vocab: z.array(lessonWordSchema.extend({ meaning: z.string().min(1) })),
 });
 
 /** Skill-hub listening textbooks: dictation-only review, linked under `/skills`. */
@@ -112,8 +118,11 @@ export function isListeningSkillBookKey(bookKey: z.output<typeof textbookLessonS
  return bookKey === "nghe-han-ngu-3";
 }
 
-export const textbookBookSchema = businessChineseBookSchema.extend({
+export const textbookBookSchema = z.object({
+ id: z.string().min(1),
  key: textbookLessonSchema.shape.bookKey,
+ label: z.string().min(1),
+ sourceFile: z.string().min(1),
  lessons: z.array(textbookLessonSchema).min(1),
 });
 

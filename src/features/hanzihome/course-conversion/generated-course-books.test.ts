@@ -3,12 +3,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { courseBookKeySchema, courseBookSchema } from "./course-book.schema";
+import { textbookBookSourceSchema } from "@/features/hanzihome/static-json/textbook-source";
+
+import { courseBookKeySchema } from "./course-book.schema";
 
 const directory = fileURLToPath(new URL("../static-json/courses/", import.meta.url));
-// `catalog.json` and `legacy-routes.json` are indexes, not books.
+// Indexes and word details of the books, not books.
+const otherFiles = ["catalog.json", "legacy-routes.json", "vocab-details.json"];
 const files = readdirSync(directory).filter(
- (file) => file.endsWith(".json") && file !== "catalog.json" && file !== "legacy-routes.json",
+ (file) => file.endsWith(".json") && !otherFiles.includes(file),
 );
 
 describe("generated course books", () => {
@@ -19,7 +22,9 @@ describe("generated course books", () => {
  });
 
  it.each(files)("%s matches the textbook contract and has unique block ids", (file) => {
-  const book = courseBookSchema.parse(JSON.parse(readFileSync(path.join(directory, file), "utf8")));
+  const book = textbookBookSourceSchema.parse(
+   JSON.parse(readFileSync(path.join(directory, file), "utf8")),
+  );
   expect(`${book.key}.json`).toBe(file);
   const blockIds = book.lessons.flatMap((lesson) =>
    lesson.sections.flatMap((section) => section.blocks.map((block) => block.id)),

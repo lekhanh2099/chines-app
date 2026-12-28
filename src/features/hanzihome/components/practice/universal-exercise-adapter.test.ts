@@ -3,6 +3,7 @@ import {
  adaptVocabDrillsToUniversal,
  adaptTextbookPracticeToUniversal,
  evaluateUniversalAnswer,
+ restoreUniversalAnswer,
 } from "./universal-exercise-adapter";
 import type { ContextualVocabDrillItem } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
 import {
@@ -131,6 +132,25 @@ describe("universal-exercise-adapter", () => {
   if (clozeItem && clozeItem.interaction.type === "cloze") {
    expect(clozeItem.interaction.expectedAnswer).toBe("多少");
   }
+ });
+
+ it("lays the pieces of a saved sentence again, and starts blank when they no longer fit", () => {
+  const [reorder, cloze] = adaptTextbookPracticeToUniversal([
+   {
+    id: "reorder",
+    type: "paragraph",
+    text: "这么 / 你 / 呢 / 何必 / 计较 → 你何必这么计较呢？",
+    rows: [],
+   },
+   { id: "cloze", type: "paragraph", text: "我们____合作。 → 长期", rows: [] },
+  ]);
+  if (!reorder || !cloze) throw new Error("Expected two exercises.");
+
+  const restored = restoreUniversalAnswer(reorder, "你何必这么计较呢");
+  expect(restored).toBe("你 何必 这么 计较 呢");
+  expect(evaluateUniversalAnswer(reorder, restored)).toBe(true);
+  expect(restoreUniversalAnswer(reorder, "你何必这么生气呢")).toBe("");
+  expect(restoreUniversalAnswer(cloze, "长久")).toBe("长久");
  });
 
  describe("evaluateUniversalAnswer", () => {

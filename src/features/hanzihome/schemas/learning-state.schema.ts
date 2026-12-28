@@ -47,8 +47,13 @@ const lessonTextDisplayModeSchema = z.object({
  revealMode: lessonTextRevealModeSchema.optional().default("always"),
 });
 
+/** A word in the learner's part of the shared store: one they added, or one of the store they saved. */
 export const customVocabItemSchema = z.object({
  id: z.string().min(1),
+ /** The store word (`words.json`) that a saved item stands for; a word the learner typed has none. */
+ wordId: z.string().min(1).optional(),
+ /** The content row a word was saved from; its meaning is the one the learner wants to study. */
+ placeId: z.string().min(1).optional(),
  hanzi: z.string().trim().min(1),
  pinyin: z.string().trim().default(""),
  meaning: z.string().trim().min(1),
@@ -62,6 +67,22 @@ export const customVocabItemSchema = z.object({
 });
 
 const bookStudiedAtSchema = z.iso.datetime();
+
+const editedTextSchema = z.string().trim().min(1);
+
+/** How the learner writes a store word. A part that is absent stays as the store has it. */
+const wordEditSchema = z.object({
+ pinyin: editedTextSchema.optional(),
+ hanviet: editedTextSchema.optional(),
+ editedAt: z.iso.datetime(),
+});
+
+/** What a store word means to the learner at one place of the content. */
+const meaningEditSchema = z.object({
+ wordId: z.string().min(1),
+ meaning: editedTextSchema,
+ editedAt: z.iso.datetime(),
+});
 
 export const userLearningStateSchema = z.object({
  settings: z
@@ -95,6 +116,10 @@ export const userLearningStateSchema = z.object({
    // static textbooks. Absent in legacy state written before it existed.
    bookLastStudiedAt: z.record(z.string().min(1), bookStudiedAtSchema).optional(),
    customVocab: z.array(customVocabItemSchema).optional(),
+   // What the learner changed of the shared words, by word id and by content row id. The words
+   // themselves stay in the content files; undoing the last edit leaves an empty record.
+   wordEdits: z.record(z.string().min(1), wordEditSchema).optional(),
+   meaningEdits: z.record(z.string().min(1), meaningEditSchema).optional(),
   })
   .default({}),
  bookmarks: z

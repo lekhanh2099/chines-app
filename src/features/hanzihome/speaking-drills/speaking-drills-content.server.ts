@@ -1,7 +1,10 @@
 import "server-only";
 
 import speakingDrillsSeed from "../static-json/khau-ngu-doubao.json";
-import { speakingDrillsContentSchema } from "./speaking-drills.schemas";
+import { placeWords } from "../static-json/lesson-words";
+import type { PlacedWord } from "../static-json/textbook-catalog";
+import { getStoreWords } from "../static-json/words-static-content";
+import { speakingDrillsContentSchema, type SpeakingDrillLesson } from "./speaking-drills.schemas";
 import type { SpeakingDrillsCatalogBook, SpeakingDrillSelection } from "./speaking-drills.types";
 
 const speakingDrillsContent = speakingDrillsContentSchema.parse(speakingDrillsSeed);
@@ -23,6 +26,15 @@ export function getSpeakingDrillsCatalog(): SpeakingDrillsCatalogBook[] {
     isReference: topic.isReference,
    })),
   })),
+ }));
+}
+
+/** The words of a lesson, as the shared store has them. */
+function lessonVocabulary(lesson: SpeakingDrillLesson): PlacedWord[] {
+ return lesson.vocab.map(({ vi, ...row }, index) => ({
+  id: `${lesson.id}-vocab-${index + 1}`,
+  ...placeWords(row, getStoreWords()),
+  meaning: vi,
  }));
 }
 
@@ -53,7 +65,7 @@ function toSelection(
    id: lesson.id,
    no: lesson.no,
    title: lesson.title,
-   vocab: lesson.vocab,
+   vocab: lessonVocabulary(lesson),
    patterns: lesson.patterns,
    expressions: lesson.expressions,
    notes: lesson.notes,
@@ -67,7 +79,7 @@ export function listSpeakingDrillVocabulary() {
  return speakingDrillsContent.books.flatMap((book) =>
   book.lessons.flatMap((lesson) => {
    const [firstTopic] = lesson.topics;
-   return lesson.vocab.map((item) => ({
+   return lessonVocabulary(lesson).map((item) => ({
     ...item,
     bookName: book.name,
     lessonNo: lesson.no,

@@ -230,8 +230,8 @@
   "aria": "Nội dung học"
  },
  "unsavedDraft": {
-  "title": "Bài tập chưa nộp",
-  "description": "Bạn có bài tập chưa nộp. Bạn có chắc chắn muốn rời đi?",
+  "title": "Còn phần chưa lưu",
+  "description": "Phần bạn vừa nhập chưa được lưu hoặc chưa nộp. Rời đi thì sẽ mất.",
   "stay": "Ở lại",
   "leave": "Rời đi"
  },

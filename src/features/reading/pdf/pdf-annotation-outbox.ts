@@ -9,6 +9,7 @@ import {
  readFromStore,
  replaceInStoreIf,
 } from "@/features/hanzihome/local/hanzihome-local-db";
+import { runExclusively } from "@/lib/exclusive-lock";
 import {
  annotationPayloadSchema,
  fetchPdfAnnotation,
@@ -38,29 +39,14 @@ const pendingPdfSchema = z.strictObject({
  submittedInput: storedAnnotationInputSchema.optional(),
 });
 type PendingPdfAnnotation = z.output<typeof pendingPdfSchema>;
-const ownerWriteTails = new Map<string, Promise<void>>();
 // Revision the server last acknowledged for a page queued from this tab. A page
 // view whose queue was drained by another caller (the reconnect sync, or the
 // flush of a page view that just closed) still holds the revision it loaded;
 // a new edit must build on this one or it would conflict with its own save.
 const acknowledgedRevisions = new Map<string, number>();
 
-async function withPdfOwnerLock<T>(ownerUserId: string, operation: () => Promise<T>): Promise<T> {
- if (typeof navigator !== "undefined" && navigator.locks) {
-  return navigator.locks.request(`pdf-annotations:${ownerUserId}`, operation);
- }
- const previous = ownerWriteTails.get(ownerUserId) ?? Promise.resolve();
- const next = previous.then(operation, operation);
- const tail = next.then(
-  () => {},
-  () => {},
- );
- ownerWriteTails.set(ownerUserId, tail);
- try {
-  return await next;
- } finally {
-  if (ownerWriteTails.get(ownerUserId) === tail) ownerWriteTails.delete(ownerUserId);
- }
+function withPdfOwnerLock<T>(ownerUserId: string, operation: () => Promise<T>): Promise<T> {
+ return runExclusively(`pdf-annotations:${ownerUserId}`, operation);
 }
 
 function rebaseOnAcknowledged(item: PendingPdfAnnotation): PendingPdfAnnotation {

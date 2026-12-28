@@ -17,21 +17,17 @@ import {
  type TranslationSentence,
 } from "../model/exam-hub.schema";
 import {
- evaluateRequiredVocabDraft,
- evaluateTranslationSentenceDraft,
+ isTranslationParagraphCorrect,
+ isTranslationSentenceCorrect,
  SessionItemOutcomeSchema,
  useExamPracticeSession,
 } from "../model/useExamPracticeSession";
+import { useExamTextWork } from "../model/useExamTextWork";
 import { ExamPracticeSessionShell } from "./ExamPracticeSessionShell";
+import { ExamSavedAnswersStrip } from "./ExamSavedAnswersStrip";
 import { ExamEmptyResult } from "./ExamSourceBadge";
 import { ExamStudyToolbar } from "./ExamStudyToolbar";
 import { TranslationParagraphCard, TranslationSentenceCard } from "./TranslationCards";
-
-function buildRevealAllMap(ids: readonly { id: string }[]): Record<string, boolean> {
- const next: Record<string, boolean> = {};
- for (const item of ids) next[item.id] = true;
- return next;
-}
 
 const INITIAL_VISIBLE_SENTENCES = 25;
 const SENTENCE_PAGE_STEP = 25;
@@ -57,32 +53,21 @@ function buildLessonFilterOptions(
 
 function TranslationSentenceSessionView({
  session,
- drafts,
- checkedDrafts,
- revealedIds,
+ work,
  showExplanations,
  onShowExplanationsChange,
- onDraftChange,
  onCheckOrAdvance,
- onToggleReveal,
- onResetReveals,
 }: {
  session: ReturnType<typeof useExamPracticeSession<TranslationSentence>>;
- drafts: Readonly<Record<string, string>>;
- checkedDrafts: Readonly<Record<string, string>>;
- revealedIds: Readonly<Record<string, boolean>>;
+ work: ReturnType<typeof useExamTextWork>;
  showExplanations: boolean;
  onShowExplanationsChange: (checked: boolean) => void;
- onDraftChange: (id: string, value: string) => void;
  onCheckOrAdvance: (item: TranslationSentence) => void;
- onToggleReveal: (id: string) => void;
- onResetReveals: () => void;
 }) {
  const t = useTranslations("ExamHub");
  const current = session.currentItem;
- const isRevealed = current !== undefined && revealedIds[current.id] === true;
- const needsRecheck =
-  current !== undefined && isRevealed && checkedDrafts[current.id] !== (drafts[current.id] ?? "");
+ const isRevealed = current !== undefined && work.isOpen(current.id);
+ const isChecked = current !== undefined && work.isChecked(current.id);
 
  return (
   <ExamPracticeSessionShell
@@ -92,7 +77,7 @@ function TranslationSentenceSessionView({
    correctCount={session.stats.correctCount}
    retryCount={session.stats.retryIds.length}
    isCompleted={session.isCompleted}
-   canAdvance={isRevealed && !needsRecheck}
+   canAdvance={isChecked}
    smartHint={isRevealed ? t("session.hintEnterNext") : t("session.hintEnterCheck")}
    showExplanations={showExplanations}
    onShowExplanationsChange={onShowExplanationsChange}
@@ -100,11 +85,11 @@ function TranslationSentenceSessionView({
    onNext={session.next}
    onShuffle={session.shuffle}
    onRestart={() => {
-    onResetReveals();
+    work.startAgain();
     session.restart();
    }}
    onRetryNeedsReview={() => {
-    onResetReveals();
+    work.startAgain();
     session.retryNeedsReview();
    }}
    onExit={session.exit}
@@ -112,15 +97,14 @@ function TranslationSentenceSessionView({
    {current ? (
     <TranslationSentenceCard
      item={current}
-     draft={drafts[current.id] ?? ""}
+     draft={work.draftOf(current.id)}
      isQuickReview={false}
      isRevealed={isRevealed}
      showExplanations={showExplanations}
      focusSession
-     needsRecheck={needsRecheck}
-     onDraftChange={onDraftChange}
+     needsRecheck={isRevealed && !isChecked}
+     onDraftChange={work.setDraft}
      onCheckOrAdvance={onCheckOrAdvance}
-     onToggleReveal={onToggleReveal}
     />
    ) : null}
   </ExamPracticeSessionShell>
@@ -129,28 +113,20 @@ function TranslationSentenceSessionView({
 
 function TranslationParagraphSessionView({
  session,
- drafts,
- revealedIds,
+ work,
  showExplanations,
  onShowExplanationsChange,
- onDraftChange,
  onCheckOrAdvance,
- onToggleReveal,
- onResetReveals,
 }: {
  session: ReturnType<typeof useExamPracticeSession<TranslationParagraph>>;
- drafts: Readonly<Record<string, string>>;
- revealedIds: Readonly<Record<string, boolean>>;
+ work: ReturnType<typeof useExamTextWork>;
  showExplanations: boolean;
  onShowExplanationsChange: (checked: boolean) => void;
- onDraftChange: (id: string, value: string) => void;
  onCheckOrAdvance: (para: TranslationParagraph) => void;
- onToggleReveal: (id: string) => void;
- onResetReveals: () => void;
 }) {
  const t = useTranslations("ExamHub");
  const current = session.currentItem;
- const isRevealed = current !== undefined && revealedIds[current.id] === true;
+ const isRevealed = current !== undefined && work.isOpen(current.id);
 
  return (
   <ExamPracticeSessionShell
@@ -168,11 +144,11 @@ function TranslationParagraphSessionView({
    onNext={session.next}
    onShuffle={session.shuffle}
    onRestart={() => {
-    onResetReveals();
+    work.startAgain();
     session.restart();
    }}
    onRetryNeedsReview={() => {
-    onResetReveals();
+    work.startAgain();
     session.retryNeedsReview();
    }}
    onExit={session.exit}
@@ -180,14 +156,13 @@ function TranslationParagraphSessionView({
    {current ? (
     <TranslationParagraphCard
      para={current}
-     draft={drafts[current.id] ?? ""}
+     draft={work.draftOf(current.id)}
      isQuickReview={false}
      isRevealed={isRevealed}
      showExplanations={showExplanations}
      focusSession
-     onDraftChange={onDraftChange}
+     onDraftChange={work.setDraft}
      onCheckOrAdvance={onCheckOrAdvance}
-     onToggleReveal={onToggleReveal}
     />
    ) : null}
   </ExamPracticeSessionShell>
@@ -213,15 +188,15 @@ export function TranslationReviewPanel({
  const [source, setSource] = useState("all");
  const [query, setQuery] = useState("");
  const [visibleSentenceCount, setVisibleSentenceCount] = useState(INITIAL_VISIBLE_SENTENCES);
- const [drafts, setDrafts] = useState<Record<string, string>>({});
- const [checkedDrafts, setCheckedDrafts] = useState<Record<string, string>>({});
- const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
 
  const isQuickReview = mode === ExamStudyModeSchema.enum["quick-review"];
  const isSentencesTab = subTab === TranslationSubTabSchema.enum.sentences;
 
  const sentenceSession = useExamPracticeSession(data.sentences);
  const paragraphSession = useExamPracticeSession(data.paragraphs);
+ const work = useExamTextWork({
+  isSession: isSentencesTab ? sentenceSession.isActive : paragraphSession.isActive,
+ });
 
  const sentenceLessonOptions = useMemo(
   () => buildLessonFilterOptions(data.sentences, t("filters.lessonAll")),
@@ -254,65 +229,39 @@ export function TranslationReviewPanel({
   [data.paragraphs, lessonKey, query],
  );
 
+ const checkSentence = (item: TranslationSentence) => {
+  const isCorrect = isTranslationSentenceCorrect(work.draftOf(item.id), item);
+  work.check(item.id, isCorrect);
+  sentenceSession.markOutcome(
+   item.id,
+   isCorrect ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
+  );
+ };
+ const checkParagraph = (para: TranslationParagraph) => {
+  const isCorrect = isTranslationParagraphCorrect(work.draftOf(para.id), para);
+  work.check(para.id, isCorrect);
+  paragraphSession.markOutcome(
+   para.id,
+   isCorrect ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
+  );
+ };
  const handleSentenceCheckOrAdvance = (item: TranslationSentence) => {
-  const draft = drafts[item.id] ?? "";
-  const alreadyRevealed = revealedIds[item.id] === true;
-  const editedSinceCheck = alreadyRevealed && checkedDrafts[item.id] !== draft;
-
-  if (!alreadyRevealed || editedSinceCheck) {
-   setRevealedIds((prev) => ({ ...prev, [item.id]: true }));
-   setCheckedDrafts((prev) => ({ ...prev, [item.id]: draft }));
-   const result = evaluateTranslationSentenceDraft(draft, item);
-   const passed =
-    result.isExactMatch ||
-    (result.matchedKeywords.length > 0 && result.missingKeywords.length === 0);
-   sentenceSession.markOutcome(
-    item.id,
-    passed ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
-   );
-   return;
-  }
-
-  if (sentenceSession.isActive) {
-   sentenceSession.next();
-  }
+  if (!work.isChecked(item.id)) checkSentence(item);
+  else if (sentenceSession.isActive) sentenceSession.next();
  };
-
  const handleParagraphCheckOrAdvance = (para: TranslationParagraph) => {
-  const draft = drafts[para.id] ?? "";
-  if (revealedIds[para.id] !== true) {
-   setRevealedIds((prev) => ({ ...prev, [para.id]: true }));
-   const vocab = evaluateRequiredVocabDraft(draft, para.vocabList);
-   const allMatched = para.vocabList.length > 0 && vocab.missing.length === 0;
-   paragraphSession.markOutcome(
-    para.id,
-    allMatched ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
-   );
-   return;
-  }
-  if (paragraphSession.isActive) {
-   paragraphSession.next();
-  }
- };
-
- const resetSessionReveal = () => {
-  setRevealedIds({});
-  setCheckedDrafts({});
+  if (!work.isOpen(para.id)) checkParagraph(para);
+  else if (paragraphSession.isActive) paragraphSession.next();
  };
 
  if (isSentencesTab && sentenceSession.isActive) {
   return (
    <TranslationSentenceSessionView
     session={sentenceSession}
-    drafts={drafts}
-    checkedDrafts={checkedDrafts}
-    revealedIds={revealedIds}
+    work={work}
     showExplanations={showExplanations}
     onShowExplanationsChange={onShowExplanationsChange}
-    onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
     onCheckOrAdvance={handleSentenceCheckOrAdvance}
-    onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
-    onResetReveals={resetSessionReveal}
    />
   );
  }
@@ -321,14 +270,10 @@ export function TranslationReviewPanel({
   return (
    <TranslationParagraphSessionView
     session={paragraphSession}
-    drafts={drafts}
-    revealedIds={revealedIds}
+    work={work}
     showExplanations={showExplanations}
     onShowExplanationsChange={onShowExplanationsChange}
-    onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
     onCheckOrAdvance={handleParagraphCheckOrAdvance}
-    onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
-    onResetReveals={() => setRevealedIds({})}
    />
   );
  }
@@ -369,17 +314,15 @@ export function TranslationReviewPanel({
        type="button"
        variant="ghost"
        size="compact"
-       onClick={() =>
-        setRevealedIds((prev) => ({
-         ...prev,
-         ...buildRevealAllMap(isSentencesTab ? filteredSentences : filteredParagraphs),
-        }))
-       }
+       onClick={() => {
+        if (isSentencesTab) filteredSentences.forEach(checkSentence);
+        else filteredParagraphs.forEach(checkParagraph);
+       }}
       >
        <Eye aria-hidden="true" />
        <span>{t("actions.expandAll")}</span>
       </Button>
-      <Button type="button" variant="ghost" size="compact" onClick={() => setRevealedIds({})}>
+      <Button type="button" variant="ghost" size="compact" onClick={work.closeAll}>
        <EyeOff aria-hidden="true" />
        <span>{t("actions.collapseAll")}</span>
       </Button>
@@ -418,11 +361,39 @@ export function TranslationReviewPanel({
      setVisibleSentenceCount(INITIAL_VISIBLE_SENTENCES);
     }}
     onStartPractice={() => {
-     resetSessionReveal();
+     work.startAgain();
      if (isSentencesTab) sentenceSession.start(filteredSentences);
      else paragraphSession.start(filteredParagraphs);
     }}
    />
+
+   {isQuickReview ? null : isSentencesTab ? (
+    <ExamSavedAnswersStrip
+     results={work.results}
+     items={filteredSentences}
+     onContinue={(undoneItems) => {
+      work.startAgain();
+      sentenceSession.start(undoneItems);
+     }}
+     onRedo={(needsReviewItems) => {
+      work.startBlank(needsReviewItems);
+      sentenceSession.start(needsReviewItems);
+     }}
+    />
+   ) : (
+    <ExamSavedAnswersStrip
+     results={work.results}
+     items={filteredParagraphs}
+     onContinue={(undoneItems) => {
+      work.startAgain();
+      paragraphSession.start(undoneItems);
+     }}
+     onRedo={(needsReviewItems) => {
+      work.startBlank(needsReviewItems);
+      paragraphSession.start(needsReviewItems);
+     }}
+    />
+   )}
 
    {isSentencesTab ? (
     filteredSentences.length === 0 ? (
@@ -433,13 +404,14 @@ export function TranslationReviewPanel({
        <TranslationSentenceCard
         key={item.id}
         item={item}
-        draft={drafts[item.id] ?? ""}
+        draft={work.draftOf(item.id)}
+        previousAnswer={isQuickReview ? undefined : work.previousAnswerOf(item.id)}
         isQuickReview={isQuickReview}
-        isRevealed={isQuickReview || revealedIds[item.id] === true}
+        isRevealed={isQuickReview || work.isOpen(item.id)}
         showExplanations={showExplanations}
-        onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
+        onDraftChange={work.setDraft}
         onCheckOrAdvance={handleSentenceCheckOrAdvance}
-        onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
+        onToggleReveal={() => (work.isOpen(item.id) ? work.close(item.id) : checkSentence(item))}
        />
       ))}
       {filteredSentences.length > visibleSentenceCount ? (
@@ -474,13 +446,14 @@ export function TranslationReviewPanel({
       <TranslationParagraphCard
        key={para.id}
        para={para}
-       draft={drafts[para.id] ?? ""}
+       draft={work.draftOf(para.id)}
+       previousAnswer={isQuickReview ? undefined : work.previousAnswerOf(para.id)}
        isQuickReview={isQuickReview}
-       isRevealed={isQuickReview || revealedIds[para.id] === true}
+       isRevealed={isQuickReview || work.isOpen(para.id)}
        showExplanations={showExplanations}
-       onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
+       onDraftChange={work.setDraft}
        onCheckOrAdvance={handleParagraphCheckOrAdvance}
-       onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
+       onToggleReveal={() => (work.isOpen(para.id) ? work.close(para.id) : checkParagraph(para))}
       />
      ))}
     </div>

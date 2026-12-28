@@ -134,7 +134,7 @@ describe("static Reader content repository", () => {
    orphanExerciseGroups: 0,
    orphanExerciseItems: 0,
    orphanAssets: 0,
-   issues: ["11 canonical vocab thiếu pinyin trong static source."],
+   issues: [],
   });
  });
 });

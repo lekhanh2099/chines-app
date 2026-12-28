@@ -18,10 +18,10 @@ const lesson = {
 };
 
 describe("HanziHome API response contracts", () => {
- it("preserves canonical word IDs and nullable links in aggregate vocabulary responses", () => {
+ it("keeps which shared word an aggregate vocabulary item shows, and refuses one without a word", () => {
   const item = {
    id: "lesson-1__vocab-1",
-   wordId: "word-1",
+   wordId: "行 xíng",
    courseId: "course-1",
    bookId: "book-1",
    lessonId: "lesson-1",
@@ -35,14 +35,14 @@ describe("HanziHome API response contracts", () => {
    category: "Từ vựng",
   };
   expect(aggregateApiResponseSchema.parse({ items: [item] }).items[0]).toMatchObject({
-   wordId: "word-1",
+   wordId: "行 xíng",
    meaning: "đi",
   });
-  expect(
-   aggregateApiResponseSchema.parse({ items: [{ ...item, wordId: null }] }).items[0],
-  ).toMatchObject({ wordId: null });
+  expect(aggregateApiResponseSchema.safeParse({ items: [{ ...item, wordId: null }] }).success).toBe(
+   false,
+  );
   const { wordId, ...missingLink } = item;
-  expect(wordId).toBe("word-1");
+  expect(wordId).toBe("行 xíng");
   expect(aggregateApiResponseSchema.safeParse({ items: [missingLink] }).success).toBe(false);
  });
 

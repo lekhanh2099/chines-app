@@ -550,6 +550,7 @@ export const POLYPHONIC_DICTIONARY: Readonly<Record<string, string>> = {
  重重地: "zhòng zhòng de",
  撒上: "sǎ shàng",
  卷走: "juǎn zǒu",
+ 内卷: "nèi juǎn",
  夹在: "jiā zài",
  东栅: "dōng zhà",
  西栅: "xī zhà",

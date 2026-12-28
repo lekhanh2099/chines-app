@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { normalizeGeminiModel } from "@/lib/ai/gemini-models";
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 import {
  getUserAiPromptSettings,
  upsertUserAiPromptSettings,
@@ -16,9 +17,7 @@ const aiPromptSettingsSchema = z.object({
 
 export async function GET() {
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -30,9 +29,7 @@ export async function GET() {
 
 export async function PUT(request: NextRequest) {
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

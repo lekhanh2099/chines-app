@@ -15,6 +15,7 @@ type ControlledTextareaProps = {
 };
 type FormTextareaProps = Omit<ComponentProps<typeof Textarea>, keyof ControlledTextareaProps> & {
  label: string;
+ quietLabel?: boolean;
  description?: ReactNode;
  required?: boolean;
 };
@@ -22,6 +23,7 @@ type FormTextareaProps = Omit<ComponentProps<typeof Textarea>, keyof ControlledT
 export function FormTextarea({
  id,
  label,
+ quietLabel,
  description,
  required,
  disabled,
@@ -39,6 +41,7 @@ export function FormTextarea({
   <FieldShell
    inputId={inputId}
    label={label}
+   quietLabel={quietLabel}
    required={required}
    description={description}
    descriptionId={descriptionId}

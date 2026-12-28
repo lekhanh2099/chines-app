@@ -14,6 +14,7 @@ import {
 import { INTERACTION_REGISTRY } from "./exercise-interaction-registry";
 import { UniversalExerciseActionBar } from "./UniversalExerciseActionBar";
 import { UniversalExerciseSummary } from "./UniversalExerciseSummary";
+import type { NewSavedAnswer } from "@/features/hanzihome/practice/saved-answers/useSavedAnswers";
 import type { UniversalExerciseItem } from "./universal-exercise.types";
 import { useUniversalExerciseSession } from "./useUniversalExerciseSession";
 
@@ -24,6 +25,14 @@ export type UniversalExerciseRunnerProps = {
  readonly onClose?: () => void;
  readonly onComplete?: (score: { total: number; correct: number }) => void;
  readonly extraActions?: ReactNode;
+ /** Earlier answers by item id. The questions start with them, not checked yet. */
+ readonly previousAnswers?: ReadonlyMap<string, string>;
+ /** Called with every newly checked answer. An open question has no score. */
+ readonly onAnswer?: (
+  item: UniversalExerciseItem,
+  answer: string,
+  scorePercent: NewSavedAnswer["scorePercent"],
+ ) => void;
 };
 
 export function UniversalExerciseRunner({
@@ -33,8 +42,10 @@ export function UniversalExerciseRunner({
  onClose,
  onComplete,
  extraActions,
+ previousAnswers,
+ onAnswer,
 }: UniversalExerciseRunnerProps) {
- const session = useUniversalExerciseSession({ rawItems, onComplete });
+ const session = useUniversalExerciseSession({ rawItems, onComplete, previousAnswers, onAnswer });
  const {
   totalCount,
   currentIndex,
@@ -56,10 +67,8 @@ export function UniversalExerciseRunner({
  // Keyboard shortcuts (Enter to check/next, Left/Right arrows)
  useEffect(() => {
   const handleKeyDown = (e: KeyboardEvent) => {
-   // Skip if inside an open textarea without modifier
-   if (e.target instanceof HTMLTextAreaElement && !e.ctrlKey && !e.metaKey) {
-    return;
-   }
+   // An answer field submits itself, and the page may hold fields of other exercises.
+   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
    if (e.key === "Enter" && !e.isComposing) {
     e.preventDefault();
@@ -70,11 +79,6 @@ export function UniversalExerciseRunner({
     } else {
      handleNext();
     }
-    return;
-   }
-
-   // Arrow keys navigation when not actively typing in an input
-   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
     return;
    }
 

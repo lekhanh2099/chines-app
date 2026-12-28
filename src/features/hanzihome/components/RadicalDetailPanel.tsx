@@ -1,9 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Typography } from "@/components/ui/display/typography";
-import { Pencil } from "lucide-react";
 
 import { Badge } from "@/components/ui/display/badge";
-import { Button } from "@/components/ui/actions/button";
 import { Card } from "@/components/ui/layout/card";
 import { RadicalSection } from "@/features/hanzihome/components/RadicalSection";
 import {
@@ -14,13 +12,7 @@ import { ContextualHanzi } from "@/features/hanzihome/components/reading/Context
 import type { StaticRadicalData } from "@/features/hanzihome/types";
 import { radicalForms } from "./radical-workspace-utils";
 
-type RadicalDetailPanelProps = {
- radical: StaticRadicalData;
- editMode: boolean;
- onEdit: () => void;
-};
-
-export function RadicalDetailPanel({ radical, editMode, onEdit }: RadicalDetailPanelProps) {
+export function RadicalDetailPanel({ radical }: { radical: StaticRadicalData }) {
  const t = useTranslations("Radicals");
  const [mainForm = radical.radical, ...otherForms] = radicalForms(radical.radical);
  const relatedComponents = radical.relatedComponents ?? [];
@@ -50,19 +42,6 @@ export function RadicalDetailPanel({ radical, editMode, onEdit }: RadicalDetailP
       </Badge>
      </div>
     </div>
-    {editMode ? (
-     <Button
-      type="button"
-      variant="outline"
-      size="touch"
-      disabled={!radical.editMeta}
-      aria-label={t("editThis")}
-      onClick={onEdit}
-     >
-      <Pencil data-icon="inline-start" />
-      <span className="hidden sm:inline">{t("editThis")}</span>
-     </Button>
-    ) : null}
    </div>
 
    <Card asChild variant="default" padding="none">

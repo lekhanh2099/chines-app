@@ -8,8 +8,14 @@ import {
 
 export { courseBookKeySchema };
 
-/** The textbook lesson/book contract narrowed to the converted course books. */
-export const courseLessonSchema = textbookLessonSchema.extend({ bookKey: courseBookKeySchema });
+/**
+ * The textbook lesson/book contract narrowed to the converted course books. The conversion writes
+ * its words whole; `npm run content:words` then points them at the shared store.
+ */
+export const courseLessonSchema = textbookLessonSchema.extend({
+ bookKey: courseBookKeySchema,
+ vocab: z.array(textbookLessonSchema.shape.vocab.element.omit({ wordId: true, words: true })),
+});
 
 export const courseBookSchema = textbookBookSchema.extend({
  key: courseBookKeySchema,

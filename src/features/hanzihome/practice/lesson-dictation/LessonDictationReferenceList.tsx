@@ -10,7 +10,6 @@ import {
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { cn } from "@/lib/utils";
 
-import type { LessonDictationEntryStatus } from "./LessonDictationPlayerBar";
 import type { LessonDictationEntry } from "./lesson-dictation-model";
 
 /** The section's text, revealed sentence by sentence as each one is checked. */
@@ -18,19 +17,18 @@ export function LessonDictationReferenceList({
  title,
  entries,
  activeIndex,
- statusById,
- scoreById,
+ scores,
 }: {
  title: string;
  entries: readonly LessonDictationEntry[];
  activeIndex: number;
- statusById: ReadonlyMap<string, LessonDictationEntryStatus>;
- scoreById: ReadonlyMap<string, number>;
+ /** The scores of the sentences checked in this visit: an earlier result keeps its text hidden. */
+ scores: ReadonlyMap<string, number>;
 }) {
  const t = useTranslations("Dictation.lesson");
  // Only checked sentences are listed: the numbered chips already show the rest.
  const revealed = entries.flatMap((entry, index) =>
-  statusById.get(entry.id)?.checked ? [{ entry, index }] : [],
+  scores.has(entry.id) ? [{ entry, index }] : [],
  );
 
  return (
@@ -54,9 +52,8 @@ export function LessonDictationReferenceList({
    ) : null}
    <ol className="grid min-w-0 content-start gap-2 overflow-y-auto overscroll-contain xl:min-h-0 xl:flex-1">
     {revealed.map(({ entry, index }) => {
-     const status = statusById.get(entry.id);
      const active = index === activeIndex;
-     const score = scoreById.get(entry.id);
+     const score = scores.get(entry.id);
      return (
       <li
        key={entry.id}
@@ -65,9 +62,9 @@ export function LessonDictationReferenceList({
         "grid min-w-0 gap-1 rounded-lg border px-3 py-2",
         active
          ? "border-primary/40 bg-primary/5"
-         : status?.checked && !status.perfect
-           ? "border-warning/30 bg-warning-subtle"
-           : "border-border-default",
+         : score === 100
+           ? "border-border-default"
+           : "border-warning/30 bg-warning-subtle",
        )}
       >
        <div className="flex items-center justify-between gap-2">

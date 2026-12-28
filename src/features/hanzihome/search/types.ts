@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { moduleSchema } from "@/features/hanzihome/schemas/learning-state.schema";
+import { placedWordSchema } from "@/features/hanzihome/static-json/textbook-catalog";
 
 export const HanziHomeSearchKindSchema = z.enum([
  "vocab",
@@ -22,6 +23,8 @@ export const HanziHomeSearchIndexItemSchema = z.object({
  subtitle: z.string().optional(),
  searchText: z.string(),
  pinyin: z.string().optional(),
+ /** The word of a `vocab` item, for its reading and meaning to follow what the learner changed. */
+ word: placedWordSchema.optional(),
  courseId: z.string().optional(),
  courseTitle: z.string().optional(),
  bookId: z.string().optional(),

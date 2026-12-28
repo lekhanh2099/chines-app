@@ -126,6 +126,7 @@ export function SearchResultItem({
  const config = kindConfig[item.kind];
  const Icon = config.icon;
  const isVocabOrRadical = item.kind === "vocab" || item.kind === "radical";
+ const context = [item.word?.pinyin, item.word?.meaning, item.subtitle].filter(Boolean).join(" · ");
 
  return (
   <Button
@@ -181,7 +182,7 @@ export function SearchResultItem({
      </Typography>
     ) : null}
 
-    {item.subtitle ? (
+    {context ? (
      <Typography
       as="span"
       variant="caption"
@@ -190,7 +191,7 @@ export function SearchResultItem({
       clamp="one"
       className="block min-w-0"
      >
-      {item.subtitle}
+      {context}
      </Typography>
     ) : null}
    </span>

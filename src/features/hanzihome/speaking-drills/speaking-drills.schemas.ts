@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { wordReferenceSchema } from "../static-json/textbook-source";
+
 const speakingDrillTextSchema = z.object({
  zh: z.string().min(1),
  pinyin: z.string(),
@@ -40,13 +42,7 @@ const speakingDrillLessonSchema = z.object({
  id: z.string().min(1),
  no: z.number().int().positive(),
  title: z.string().min(1),
- vocab: z.array(
-  z.object({
-   hanzi: z.string().min(1),
-   pinyin: z.string(),
-   vi: z.string().min(1),
-  }),
- ),
+ vocab: z.array(wordReferenceSchema.extend({ vi: z.string().min(1) })),
  patterns: z.array(
   z.object({
    title: z.string().min(1),

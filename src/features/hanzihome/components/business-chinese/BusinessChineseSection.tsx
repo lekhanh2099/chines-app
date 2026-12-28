@@ -39,6 +39,7 @@ import {
  splitBusinessChineseGrammarExample,
  splitPipePhraseDrill,
 } from "./business-chinese-study-utils";
+import { isTextbookExercise } from "./textbook-exercises";
 
 type LessonSection = TextbookLesson["sections"][number];
 
@@ -87,9 +88,7 @@ export function BusinessChineseSection({
   section.category === "practice" ? visibleBlocks : [],
  );
  const isExercise = (block: LessonSection["blocks"][number]) =>
-  section.category === "practice" &&
-  block.type === "paragraph" &&
-  (block.text.includes("→") || pairedAnswers.has(block.id));
+  section.category === "practice" && isTextbookExercise(block, pairedAnswers);
  const numberedPracticeItem = /^(?:[（(]\d+[）)]|[①-⑳]|\d+[.．、])/u;
  const blockGroups: TextbookLesson["sections"][number]["blocks"][] = [];
  for (const block of visibleBlocks) {

@@ -156,10 +156,9 @@ curl --request POST \
 
 | Scope                                    | Covers                                                                                                   |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `content:read`                           | Catalog and lessons of the built-in Studio courses, aggregates and search.                               |
-| `content:write`                          | Radical updates. Lesson content is static and has no write API.                                          |
+| `content:read`                           | Catalog and lessons of the built-in Studio courses, aggregates and search. Content has no write API.     |
 | `notes:read` / `notes:write`             | Note library, folders and lesson links.                                                                  |
-| `learning:read` / `learning:write`       | Learning state, annotations and personal memory tips.                                                    |
+| `learning:read` / `learning:write`       | Learning state and annotations.                                                                          |
 | `artifacts:read` / `artifacts:write`     | HTML artifacts, folders and runtime state.                                                               |
 | `lookup:read`                            | Basic lookup calls.                                                                                      |
 | `ai:generate`                            | Deep lookup, vocabulary generation and editor context; only the key owner's BYOK credential may be used. |
@@ -167,7 +166,7 @@ curl --request POST \
 | `tts:generate`                           | Mandarin voice list and audio generation.                                                                |
 
 Use distinct keys for distinct integrations. For example, a reporting service
-usually needs `content:read`; it should not be given `content:write` or
+usually needs `content:read`; it should not be given `notes:write` or
 `ai:generate`.
 
 ## Errors and recovery

@@ -17,8 +17,10 @@ import { Typography } from "@/components/ui/display/typography";
 import { AnswerInput } from "@/components/ui/forms/answer-input";
 import { Card } from "@/components/ui/layout/card";
 import { Separator } from "@/components/ui/layout/separator";
+import type { ExerciseAnswer } from "@/features/hanzihome/practice/saved-answers/useExerciseAnswers";
+import { useRoundState } from "@/features/hanzihome/practice/saved-answers/useRoundState";
 import type { IOption } from "@/types/option";
-import { filterErrorCorrectionItems, normalizeMandarinAnswer } from "../model/exam-hub-data";
+import { filterErrorCorrectionItems, isErrorCorrectionCorrect } from "../model/exam-hub-data";
 import {
  type ErrorCorrectionDataset,
  type ErrorCorrectionItem,
@@ -26,15 +28,20 @@ import {
  ExamStudyModeSchema,
 } from "../model/exam-hub.schema";
 import { SessionItemOutcomeSchema, useExamPracticeSession } from "../model/useExamPracticeSession";
+import { useExamTextWork } from "../model/useExamTextWork";
 import { ExamHighlightedText } from "./ExamHighlightedText";
 import { ExamPracticeSessionShell } from "./ExamPracticeSessionShell";
+import { ExamPreviousResult, ExamSavedAnswersStrip } from "./ExamSavedAnswersStrip";
 import { ExamEmptyResult, ExamSourceLabel } from "./ExamSourceBadge";
 import { ExamStudyToolbar } from "./ExamStudyToolbar";
+
+const NO_HINTS: Readonly<Record<string, boolean>> = {};
 
 function ErrorCorrectionCard({
  item,
  index,
  draft,
+ previousAnswer,
  isQuickReview,
  isHinted,
  isRevealed,
@@ -49,6 +56,7 @@ function ErrorCorrectionCard({
  item: ErrorCorrectionItem;
  index: number;
  draft: string;
+ previousAnswer?: ExerciseAnswer;
  isQuickReview: boolean;
  isHinted: boolean;
  isRevealed: boolean;
@@ -58,13 +66,13 @@ function ErrorCorrectionCard({
  onDraftChange: (id: string, value: string) => void;
  onToggleHint: (id: string) => void;
  onCheckOrAdvance: (item: ErrorCorrectionItem) => void;
- onToggleReveal: (id: string) => void;
+ /** Left out in a session, where only a check opens the answer. */
+ onToggleReveal?: () => void;
 }) {
  const t = useTranslations("ExamHub");
  const inputRef = useRef<HTMLInputElement>(null);
  const hasDraft = draft.trim().length > 0;
- const isExactMatch =
-  hasDraft && normalizeMandarinAnswer(draft) === normalizeMandarinAnswer(item.plainCorrected);
+ const isExactMatch = isErrorCorrectionCorrect(draft, item);
 
  useEffect(() => {
   if (focusSession) {
@@ -91,6 +99,7 @@ function ErrorCorrectionCard({
        {item.grammarTag}
       </span>
      ) : null}
+     <ExamPreviousResult answer={previousAnswer} />
     </div>
 
     <div className="flex items-center gap-1">
@@ -100,13 +109,8 @@ function ErrorCorrectionCard({
         <Lightbulb aria-hidden="true" />
         <span>{isHinted ? t("actions.hideHint") : t("actions.showHint")}</span>
        </Button>
-       {!focusSession ? (
-        <Button
-         type="button"
-         variant="ghost"
-         size="compact"
-         onClick={() => onToggleReveal(item.id)}
-        >
+       {onToggleReveal ? (
+        <Button type="button" variant="ghost" size="compact" onClick={onToggleReveal}>
          {isRevealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
          <span>{isRevealed ? t("actions.hideAnswer") : t("actions.showAnswer")}</span>
         </Button>
@@ -273,13 +277,11 @@ export function ErrorCorrectionPanel({
  const [lessonKey, setLessonKey] = useState("all");
  const [source, setSource] = useState("all");
  const [query, setQuery] = useState("");
- const [drafts, setDrafts] = useState<Record<string, string>>({});
- const [checkedDrafts, setCheckedDrafts] = useState<Record<string, string>>({});
- const [hintedIds, setHintedIds] = useState<Record<string, boolean>>({});
- const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
 
  const isQuickReview = mode === ExamStudyModeSchema.enum["quick-review"];
  const session = useExamPracticeSession(data.items);
+ const work = useExamTextWork({ isSession: session.isActive });
+ const { state: hintedIds, update: updateHintedIds } = useRoundState(NO_HINTS, () => NO_HINTS);
 
  const lessonOptions = useMemo<IOption[]>(() => {
   const seen = new Map<string, string>();
@@ -308,34 +310,29 @@ export function ErrorCorrectionPanel({
   [data.items, lessonKey, source, query],
  );
 
+ const checkItem = (item: ErrorCorrectionItem) => {
+  const isCorrect = isErrorCorrectionCorrect(work.draftOf(item.id), item);
+  work.check(item.id, isCorrect);
+  session.markOutcome(
+   item.id,
+   isCorrect ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
+  );
+ };
  const handleCheckOrAdvance = (item: ErrorCorrectionItem) => {
-  const draft = drafts[item.id] ?? "";
-  const alreadyRevealed = revealedIds[item.id] === true;
-  const editedSinceCheck = alreadyRevealed && checkedDrafts[item.id] !== draft;
-
-  if (!alreadyRevealed || editedSinceCheck) {
-   setRevealedIds((prev) => ({ ...prev, [item.id]: true }));
-   setCheckedDrafts((prev) => ({ ...prev, [item.id]: draft }));
-   const exact =
-    draft.trim().length > 0 &&
-    normalizeMandarinAnswer(draft) === normalizeMandarinAnswer(item.plainCorrected);
-   session.markOutcome(
-    item.id,
-    exact ? SessionItemOutcomeSchema.enum.correct : SessionItemOutcomeSchema.enum.reviewed,
-   );
-   return;
-  }
-
-  if (session.isActive) {
-   session.next();
-  }
+  if (!work.isChecked(item.id)) checkItem(item);
+  else if (session.isActive) session.next();
+ };
+ const toggleHint = (id: string) =>
+  updateHintedIds((current) => ({ ...current, [id]: !current[id] }));
+ const startAgain = () => {
+  work.startAgain();
+  updateHintedIds(() => NO_HINTS);
  };
 
  if (session.isActive) {
   const current = session.currentItem;
-  const isRevealed = current !== undefined && revealedIds[current.id] === true;
-  const needsRecheck =
-   current !== undefined && isRevealed && checkedDrafts[current.id] !== (drafts[current.id] ?? "");
+  const isRevealed = current !== undefined && work.isOpen(current.id);
+  const isChecked = current !== undefined && work.isChecked(current.id);
 
   return (
    <ExamPracticeSessionShell
@@ -345,7 +342,7 @@ export function ErrorCorrectionPanel({
     correctCount={session.stats.correctCount}
     retryCount={session.stats.retryIds.length}
     isCompleted={session.isCompleted}
-    canAdvance={isRevealed && !needsRecheck}
+    canAdvance={isChecked}
     smartHint={isRevealed ? t("session.hintEnterNext") : t("session.hintEnterCheck")}
     showExplanations={showExplanations}
     onShowExplanationsChange={onShowExplanationsChange}
@@ -353,15 +350,11 @@ export function ErrorCorrectionPanel({
     onNext={session.next}
     onShuffle={session.shuffle}
     onRestart={() => {
-     setRevealedIds({});
-     setHintedIds({});
-     setCheckedDrafts({});
+     startAgain();
      session.restart();
     }}
     onRetryNeedsReview={() => {
-     setRevealedIds({});
-     setHintedIds({});
-     setCheckedDrafts({});
+     startAgain();
      session.retryNeedsReview();
     }}
     onExit={session.exit}
@@ -370,17 +363,16 @@ export function ErrorCorrectionPanel({
      <ErrorCorrectionCard
       item={current}
       index={session.currentIndex}
-      draft={drafts[current.id] ?? ""}
+      draft={work.draftOf(current.id)}
       isQuickReview={false}
       isHinted={hintedIds[current.id] === true}
       isRevealed={isRevealed}
       showExplanations={showExplanations}
       focusSession
-      needsRecheck={needsRecheck}
-      onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
-      onToggleHint={(id) => setHintedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
+      needsRecheck={isRevealed && !isChecked}
+      onDraftChange={work.setDraft}
+      onToggleHint={toggleHint}
       onCheckOrAdvance={handleCheckOrAdvance}
-      onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
      />
     ) : null}
    </ExamPracticeSessionShell>
@@ -410,12 +402,26 @@ export function ErrorCorrectionPanel({
      setQuery("");
     }}
     onStartPractice={() => {
-     setRevealedIds({});
-     setHintedIds({});
-     setCheckedDrafts({});
+     startAgain();
      session.start(filteredItems);
     }}
    />
+
+   {isQuickReview ? null : (
+    <ExamSavedAnswersStrip
+     results={work.results}
+     items={filteredItems}
+     onContinue={(undoneItems) => {
+      startAgain();
+      session.start(undoneItems);
+     }}
+     onRedo={(needsReviewItems) => {
+      startAgain();
+      work.startBlank(needsReviewItems);
+      session.start(needsReviewItems);
+     }}
+    />
+   )}
 
    {filteredItems.length === 0 ? (
     <ExamEmptyResult />
@@ -426,15 +432,16 @@ export function ErrorCorrectionPanel({
        key={item.id}
        item={item}
        index={idx}
-       draft={drafts[item.id] ?? ""}
+       draft={work.draftOf(item.id)}
+       previousAnswer={isQuickReview ? undefined : work.previousAnswerOf(item.id)}
        isQuickReview={isQuickReview}
        isHinted={isQuickReview || hintedIds[item.id] === true}
-       isRevealed={isQuickReview || revealedIds[item.id] === true}
+       isRevealed={isQuickReview || work.isOpen(item.id)}
        showExplanations={showExplanations}
-       onDraftChange={(id, value) => setDrafts((prev) => ({ ...prev, [id]: value }))}
-       onToggleHint={(id) => setHintedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
+       onDraftChange={work.setDraft}
+       onToggleHint={toggleHint}
        onCheckOrAdvance={handleCheckOrAdvance}
-       onToggleReveal={(id) => setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
+       onToggleReveal={() => (work.isOpen(item.id) ? work.close(item.id) : checkItem(item))}
       />
      ))}
     </div>

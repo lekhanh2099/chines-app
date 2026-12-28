@@ -16,7 +16,7 @@ import { dictationSourcesToPipItems } from "@/features/hanzihome/components/revi
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import { ReaderNotes } from "@/features/reading/components/ReaderStudyModules";
 import { businessChinesePronunciationAnalyses } from "@/features/hanzihome/components/business-chinese/business-chinese-study-utils";
-import type { ReaderDocumentResource } from "@/features/reading/model/reading-document.schemas";
+import type { ReaderVocabularyRow } from "@/features/reading/model/reading-resource.schemas";
 import { DailyReadingNoteCard } from "@/features/daily-reading/components/DailyReadingNoteCard";
 import { useMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
 import { useReaderSessionPronunciation } from "@/features/reading/hooks/useReaderSessionPronunciation";
@@ -108,7 +108,7 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
   [locale],
  );
 
- const readerVocabulary: ReaderDocumentResource["vocabulary"] =
+ const readerVocabulary: ReaderVocabularyRow[] =
   reading && reading.enrichment.vocabulary.status === "ready"
    ? reading.enrichment.vocabulary.data.items.map((item) => ({
       id: item.id,

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, Suspense, useEffect, useState, useSyncExternalStore } from "react";
+import { type ReactNode, Suspense, useEffect, useState } from "react";
 import { LockKeyhole, Search, SlidersHorizontal, WifiOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSelector } from "@tanstack/react-store";
@@ -16,6 +16,7 @@ import {
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Switch } from "@/components/ui/forms/switch";
 import { Typography } from "@/components/ui/display/typography";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { usePathname } from "@/i18n/navigation";
 import { appShellStore } from "@/stores/shell/app-shell-store";
 import { focusModeStore } from "@/stores/shell/focus-mode-store";
@@ -315,30 +316,9 @@ function FocusModePill() {
  );
 }
 
-function subscribeOnlineStatus(callback: () => void) {
- window.addEventListener("online", callback);
- window.addEventListener("offline", callback);
- return () => {
-  window.removeEventListener("online", callback);
-  window.removeEventListener("offline", callback);
- };
-}
-
-function getOnlineSnapshot() {
- return navigator.onLine;
-}
-
-function getServerOnlineSnapshot() {
- return true;
-}
-
 function ConnectionStatus() {
  const t = useTranslations("Shell.header");
- const isOnline = useSyncExternalStore(
-  subscribeOnlineStatus,
-  getOnlineSnapshot,
-  getServerOnlineSnapshot,
- );
+ const isOnline = useOnlineStatus();
 
  if (isOnline) return null;
 

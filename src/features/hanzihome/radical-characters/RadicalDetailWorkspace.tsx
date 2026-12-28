@@ -11,19 +11,19 @@ import {
  AppHeaderBreadcrumbSeparator,
 } from "@/components/layout/header/app-header-breadcrumb";
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
-import { useHanziHomeCatalogQuery } from "@/features/hanzihome/hooks/useHanziHomeCatalogData";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 
 import { RadicalDetail } from "./RadicalDetail";
+import { useRadicals } from "./useRadicals";
 
 const headerOwnerId = "radical-detail";
 
-/** Detail page of one catalog radical with the explained characters that belong to it. */
+/** Detail page of one radical with the explained characters that belong to it. */
 export function RadicalDetailWorkspace({ radicalId }: { radicalId: string }) {
  const t = useTranslations("Radicals");
  const tShell = useTranslations("Shell");
- const catalog = useHanziHomeCatalogQuery({ includeRadicals: true });
- const radical = catalog.data.radicals.find((item) => item.id === radicalId);
+ const radicals = useRadicals();
+ const radical = radicals.data?.find((item) => item.id === radicalId);
  const title = radical ? `${radical.radical} · ${radical.nameVi || t("unnamed")}` : "";
 
  useEffect(() => {
@@ -58,9 +58,9 @@ export function RadicalDetailWorkspace({ radicalId }: { radicalId: string }) {
      <RadicalDetail radical={radical} />
     ) : (
      <StudyInstructionText tone="muted">
-      {catalog.isPending
+      {radicals.isPending
        ? t("characterNotes.radicalLoading")
-       : catalog.isError
+       : radicals.isError
          ? t("characterNotes.radicalUnavailable")
          : t("characterNotes.radicalMissing")}
      </StudyInstructionText>

@@ -8,6 +8,7 @@ import {
 } from "@/features/hanzihome/html-artifacts/html-artifact.schema";
 import { hasHanziHomeContentCapability } from "@/features/hanzihome/server/content-capability";
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -58,9 +59,7 @@ async function verifyOwnedArtifact(
 export async function GET(_request: Request, context: RouteContext) {
  const { artifactId } = await context.params;
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return jsonError("Unauthorized", 401);
@@ -102,9 +101,7 @@ export async function GET(_request: Request, context: RouteContext) {
 export async function PUT(request: Request, context: RouteContext) {
  const { artifactId } = await context.params;
  const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
+ const user = await getServerSessionUser(supabase);
 
  if (!user) {
   return jsonError("Unauthorized", 401);

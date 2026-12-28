@@ -8,6 +8,7 @@ import {
  cleanVietnameseSpeechText,
 } from "../../src/lib/speech/speech-text-clean.ts";
 import { voicePackClipId } from "../../src/lib/speech/voice-pack-key.ts";
+import { fillContentWords } from "../content-words.mjs";
 
 /** One clip: `label` names its file (pinyin for Chinese, the text itself for Vietnamese). */
 export type VoicePackText = {
@@ -54,6 +55,8 @@ export function voicePackTexts(files: readonly string[]): VoicePackText[] {
    return;
   }
   const record = new Map(Object.entries(node));
+  // The pack voices what a lesson teaches; words listed inside its texts are voiced on demand.
+  if (record.get("type") === "table") return;
   const hanzi = record.get("hanzi");
   const pinyin = record.get("pinyin");
   const meaning = record.get("meaning") ?? record.get("vi");
@@ -70,6 +73,9 @@ export function voicePackTexts(files: readonly string[]): VoicePackText[] {
   }
   for (const child of record.values()) if (child && typeof child === "object") walk(child, source);
  };
- for (const file of files) walk(JSON.parse(readFileSync(file, "utf8")), basename(file, ".json"));
+ const readJson = (file: string) => JSON.parse(readFileSync(file, "utf8"));
+ // The lessons name their words by id; the pack voices the words themselves.
+ const words = readJson(join(contentDir, "words.json"));
+ for (const file of files) walk(fillContentWords(readJson(file), words), basename(file, ".json"));
  return texts;
 }

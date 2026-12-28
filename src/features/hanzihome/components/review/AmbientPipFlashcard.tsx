@@ -12,9 +12,8 @@ import {
  prefetchMandarinAudio,
  useFastMandarinSpeech,
 } from "@/features/hanzihome/hooks/useFastMandarinSpeech";
-import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
 import type { HanziHomeVocabItem } from "@/features/hanzihome/types";
-import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
+import { vocabItemToSave } from "@/features/hanzihome/utils/vocab-item";
 
 import { AmbientPipFlashcardFooter } from "./AmbientPipFlashcardFooter";
 import { AmbientPipFlashcardSurface } from "./AmbientPipFlashcardSurface";
@@ -48,7 +47,6 @@ export function AmbientPipFlashcard({
  const rootRef = useRef<HTMLDivElement>(null);
 
  const { speak, stop } = useFastMandarinSpeech();
- const learning = useLearningState();
 
  const totalCount = items.length;
  const session = useOptionalClientSession();
@@ -93,23 +91,6 @@ export function AmbientPipFlashcard({
    // Keep navigation working even when the device is full.
   }
  }, [currentItem, deckKey, ready, suspended]);
- const customVocabList = learning.state.settings.customVocab ?? [];
- const isCurrentInVault = Boolean(
-  currentItem && customVocabList.some((word) => word.hanzi.trim() === currentItem.hanzi.trim()),
- );
-
- const handleToggleCurrentVault = useCallback(() => {
-  if (!currentItem) return;
-  learning.toggleCustomVocabByHanzi({
-   hanzi: currentItem.hanzi,
-   pinyin: currentItem.pinyin,
-   meaning: getVocabDisplayMeaning(currentItem),
-   hanviet: currentItem.meaning.hanviet || undefined,
-   exampleZh: currentItem.examples[0]?.zh,
-   exampleVi: currentItem.examples[0]?.vi,
-   note: lessonTitle,
-  });
- }, [currentItem, learning, lessonTitle]);
 
  const handleNext = useCallback(() => {
   if (totalCount === 0) return;
@@ -154,13 +135,14 @@ export function AmbientPipFlashcard({
   resetRemaining(nextSec);
  }, [intervalSeconds, resetRemaining]);
 
+ // The texts and not the item, which an edit of the reading or the meaning replaces.
+ const currentHanzi = currentItem?.hanzi;
+ const currentExample = currentItem?.examples[0]?.zh;
  useEffect(() => {
-  if (ready && isAutoSpeak && currentItem?.hanzi) {
-   const exampleZh = currentItem.examples[0]?.zh;
-   const segments = exampleZh ? [currentItem.hanzi, exampleZh] : [currentItem.hanzi];
-   speakTracked(segments);
+  if (ready && isAutoSpeak && currentHanzi) {
+   speakTracked(currentExample ? [currentHanzi, currentExample] : [currentHanzi]);
   }
- }, [currentIndex, currentItem, isAutoSpeak, ready, speakTracked]);
+ }, [currentExample, currentHanzi, currentIndex, isAutoSpeak, ready, speakTracked]);
 
  // Proactive background prefetch for next card's audio
  useEffect(() => {
@@ -323,8 +305,7 @@ export function AmbientPipFlashcard({
     handlePrev={handlePrev}
     handleToggleFlip={handleToggleFlip}
     handleNext={handleNext}
-    isCurrentInVault={isCurrentInVault}
-    handleToggleCurrentVault={handleToggleCurrentVault}
+    word={{ ...vocabItemToSave(currentItem), note: lessonTitle }}
     handleCycleInterval={handleCycleInterval}
     intervalSeconds={intervalSeconds}
    />

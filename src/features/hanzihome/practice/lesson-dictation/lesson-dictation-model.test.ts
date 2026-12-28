@@ -7,6 +7,7 @@ import {
  firstMistakeCaret,
  passageAudioSpan,
  passageEntryIndexAt,
+ passageScore,
  scorePassageBySentence,
  stepPlaybackRate,
  type LessonDictationEntry,
@@ -80,6 +81,9 @@ describe("lesson dictation model", () => {
    { entryId: "a", answer: "这里的菜新鲜嫩绿", score: 100, mistakeCount: 0 },
    { entryId: "b", answer: "老人哭了", score: 75, mistakeCount: 1 },
   ]);
+  // Eight characters right and three of the other four.
+  expect(passageScore(recorded, results)).toBe(92);
+  expect(passageScore([], [])).toBe(0);
  });
 });
 

@@ -72,13 +72,8 @@
    "description": "Luyện nghe chép chính tả từng câu ngắn trong bài.",
    "open": "Mở Nghe chép ({count} câu)"
   },
-  "previous": {
-   "correct": "Lần trước: đúng",
-   "incorrect": "Lần trước: chưa đúng"
-  },
   "itemNumber": "Câu {number}",
-  "questionLabel": "Câu hỏi",
-  "saveFailed": "Không lưu được kết quả bài tập."
+  "questionLabel": "Câu hỏi"
  },
  "audio": {
   "play": "Phát audio",
@@ -149,14 +144,16 @@
    "loading": "Đang tải bài học…",
    "error": "Không tải được bài học này.",
    "missing": "Không tìm thấy bài đã chọn.",
-   "empty": "Bài này chưa có từ vựng để học bằng PiP.",
-   "retry": "Thử lại"
+   "empty": "Bài này chưa có từ vựng để học bằng PiP."
   },
   "workspace": {
    "sourceSelect": "Chọn nguồn từ vựng",
    "sourceBookmarked": "Bài đã đánh dấu ({count})",
-   "sourceIt": "Học nhanh IT ({count})",
-   "sourceCustom": "Kho riêng ({count})",
+   "sourceIt": "Học nhanh IT{count, plural, =0 {} other { (#)}}",
+   "sourceCustom": "Từ của bạn ({count})",
+   "itLoading": "Đang tải danh sách từ IT…",
+   "itError": "Chưa tải được danh sách từ IT.",
+   "ownEmpty": "Chưa có từ nào. Bấm “Thêm từ”, hoặc bấm dấu lưu cạnh một từ trong bài học.",
    "pickerTitle": "Chọn bài",
    "pickerToggle": "Chọn bài",
    "pickerMeta": "{lessons} bài · {words} từ",
@@ -190,9 +187,7 @@
    "grid": "Lưới",
    "list": "Danh sách",
    "viewAria": "Kiểu hiển thị",
-   "emptySelection": "Chọn bài ở cột Chọn bài để xem từ vựng.",
-   "vaultManage": "Thêm / Sửa kho ({count})",
-   "vaultHide": "Ẩn quản lý kho"
+   "emptySelection": "Chọn bài ở cột Chọn bài để xem từ vựng."
   }
  }
 }

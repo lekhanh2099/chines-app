@@ -1,14 +1,13 @@
 import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 
 import { ttsClipRowSchema, ttsFolderRowSchema } from "./tts-studio.schemas";
 
 async function authenticatedClient() {
  const client = await createClient();
- const {
-  data: { user },
- } = await client.auth.getUser();
+ const user = await getServerSessionUser(client);
  if (!user) throw new Error("Authentication required");
  return { client, user };
 }

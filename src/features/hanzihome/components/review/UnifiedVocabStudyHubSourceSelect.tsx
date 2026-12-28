@@ -16,7 +16,7 @@ import { parseSourceMode } from "./vocab-hub-model";
 
 type VocabStudyHubDeck = ReturnType<typeof useVocabStudyHubDeck>;
 
-/** Picks the hub's word source: bookmarked lessons, IT quick study, private vault or any lesson. */
+/** Picks the hub's word source: bookmarked lessons, IT words, the learner's own or any lesson. */
 export function VocabHubSourceSelect({
  deck,
  size = "compact",
@@ -30,7 +30,7 @@ export function VocabHubSourceSelect({
  const labels = {
   "bookmarked-lessons": t("workspace.sourceBookmarked", { count: deck.totalBookmarkedLessons }),
   "it-quick": t("workspace.sourceIt", { count: deck.itCorpus.meta.vocabCount }),
-  "custom-vault": t("workspace.sourceCustom", { count: deck.customVocabItems.length }),
+  "custom-vault": t("workspace.sourceCustom", { count: deck.ownWordCount }),
   lessons: t("anyLesson.source"),
  } satisfies Record<VocabStudyHubDeck["sourceMode"], string>;
 

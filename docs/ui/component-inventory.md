@@ -26,9 +26,9 @@ override generic shadcn or vendor guidance.
 | IconTile         | `src/components/ui/display/icon-tile.tsx`       | canonical                | decorative icon tile                          |
 | Popover          | `src/components/ui/overlays/base-popover.tsx`   | canonical                | contextual non-menu content                   |
 | Card             | `src/components/ui/layout/card.tsx`             | canonical                | section/subtle/interactive surfaces           |
-| Input            | `src/components/ui/forms/input.tsx`             | canonical                | text input + density                          |
+| Input            | `src/components/ui/forms/input.tsx`             | canonical                | text input + density, Hanzi font              |
 | AnswerInput      | `src/components/ui/forms/answer-input.tsx`      | canonical                | typed exercise answer, no autofill bar        |
-| Textarea         | `src/components/ui/forms/textarea.tsx`          | canonical                | multiline input                               |
+| Textarea         | `src/components/ui/forms/textarea.tsx`          | canonical                | multiline input, Hanzi font                   |
 | Checkbox         | `src/components/ui/forms/checkbox.tsx`          | canonical                | independent boolean selection                 |
 | Separator        | `src/components/ui/layout/separator.tsx`        | canonical                | semantic separation                           |
 | PageHeader       | `src/components/ui/layout/page-header.tsx`      | canonical                | page heading/description/meta/actions         |

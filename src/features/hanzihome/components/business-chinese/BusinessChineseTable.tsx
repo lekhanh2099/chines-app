@@ -104,6 +104,9 @@ export function BusinessChineseTable({
          meaning={
           visibleColumnIndexes.includes(meaningColumnIndex) ? (row[meaningColumnIndex] ?? "") : ""
          }
+         rawMeaning={row[meaningColumnIndex]}
+         rawHanviet={row[hanvietColumnIndex]}
+         place={block.words?.[rowIndex]}
          header={
           <SpeakableBusinessChineseText
            pronunciationId={`${block.id}:row:${rowIndex}:cell:${hanziColumnIndex}`}

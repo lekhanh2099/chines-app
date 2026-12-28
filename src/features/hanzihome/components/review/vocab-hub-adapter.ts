@@ -10,6 +10,10 @@ import { textbookLessonToReviewLesson } from "@/features/hanzihome/components/bu
 import { adaptAllLessonExercises } from "@/features/hanzihome/components/practice/universal-exercise-adapter";
 import type { UniversalExerciseItem } from "@/features/hanzihome/components/practice/universal-exercise.types";
 import { getVocabDisplayMeaning } from "@/features/hanzihome/utils/vocab-item";
+import {
+ editTextbookLesson,
+ type WordEdits,
+} from "@/features/hanzihome/vocabulary-index/learner-words";
 import { wordPinyinKey } from "@/features/hanzihome/vocabulary-index/word-key";
 import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { adaptTextbookGrammarToPip, type PipGrammarPoint } from "./pip-grammar-adapter";
@@ -92,10 +96,13 @@ function buildTextbookGroups(
 
 export async function buildStudyBundleFromBookmarkedLessons(
  selectedLessonEntries: readonly BookmarkedLessonEntry[],
+ edits: WordEdits,
 ): Promise<StudyBundle> {
  // Lesson content is not bundled with the client; each lesson is loaded on demand.
  const lessons = await Promise.all(
-  selectedLessonEntries.map((entry) => fetchTextbookLesson(entry.bookKey, entry.number)),
+  selectedLessonEntries.map(async (entry) =>
+   editTextbookLesson(await fetchTextbookLesson(entry.bookKey, entry.number), edits),
+  ),
  );
  const vocabItems: HanziHomeVocabItem[] = [];
  const sentenceDictationItems: HanziHomeVocabItem[] = [];

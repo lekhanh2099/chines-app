@@ -42,7 +42,7 @@ export function LessonDictationHeader({
  const isVocab = selectedSource.id === VOCAB_SOURCE_ID;
 
  return (
-  <Card variant="section" padding="md" className="grid gap-3">
+  <Card variant="section" padding="md" className="grid grid-cols-1 gap-3">
    <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
     <div className="grid min-w-0 gap-1">
      <Typography variant="overline" tone="accent" clamp="one">

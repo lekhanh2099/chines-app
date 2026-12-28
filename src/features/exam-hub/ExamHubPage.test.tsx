@@ -1,3 +1,5 @@
+import type { ComponentProps } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
@@ -35,6 +37,17 @@ vi.mock("@/features/hanzihome/components/review/UnifiedVocabStudyHub", () => ({
  UnifiedVocabStudyHub: () => <div data-testid="mock-unified-vocab-hub">Marked Vocab Hub</div>,
 }));
 
+function TestProviders({
+ children,
+ ...intl
+}: Pick<ComponentProps<typeof NextIntlClientProvider>, "locale" | "messages" | "children">) {
+ return (
+  <NextIntlClientProvider {...intl} timeZone="Asia/Ho_Chi_Minh">
+   <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
+  </NextIntlClientProvider>
+ );
+}
+
 function decodeHtmlEntities(html: string): string {
  return html.replaceAll("&amp;", "&");
 }
@@ -47,9 +60,9 @@ describe("ExamHubPage and panels", () => {
    const messages = await loadAppMessages(locale);
    const html = decodeHtmlEntities(
     renderToStaticMarkup(
-     <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <TestProviders locale={locale} messages={messages}>
       <ExamHubPage dataset={dataset} />
-     </NextIntlClientProvider>,
+     </TestProviders>,
     ),
    );
 
@@ -68,7 +81,7 @@ describe("ExamHubPage and panels", () => {
   const messages = await loadAppMessages("vi");
   const practiceHtml = decodeHtmlEntities(
    renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <TestProviders locale="vi" messages={messages}>
      <TranslationReviewPanel
       data={dataset.translation}
       mode={ExamStudyModeSchema.enum.practice}
@@ -76,14 +89,14 @@ describe("ExamHubPage and panels", () => {
       showExplanations
       onShowExplanationsChange={vi.fn()}
      />
-    </NextIntlClientProvider>,
+    </TestProviders>,
    ),
   );
   expect(practiceHtml).toContain(messages.ExamHub.translation.sentenceInputPlaceholder);
 
   const withExplanations = decodeHtmlEntities(
    renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <TestProviders locale="vi" messages={messages}>
      <TranslationReviewPanel
       data={dataset.translation}
       mode={ExamStudyModeSchema.enum["quick-review"]}
@@ -91,7 +104,7 @@ describe("ExamHubPage and panels", () => {
       showExplanations
       onShowExplanationsChange={vi.fn()}
      />
-    </NextIntlClientProvider>,
+    </TestProviders>,
    ),
   );
 
@@ -103,7 +116,7 @@ describe("ExamHubPage and panels", () => {
 
   const withoutExplanations = decodeHtmlEntities(
    renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <TestProviders locale="vi" messages={messages}>
      <TranslationReviewPanel
       data={dataset.translation}
       mode={ExamStudyModeSchema.enum["quick-review"]}
@@ -111,7 +124,7 @@ describe("ExamHubPage and panels", () => {
       showExplanations={false}
       onShowExplanationsChange={vi.fn()}
      />
-    </NextIntlClientProvider>,
+    </TestProviders>,
    ),
   );
 
@@ -123,7 +136,7 @@ describe("ExamHubPage and panels", () => {
   const messages = await loadAppMessages("vi");
   const practiceHtml = decodeHtmlEntities(
    renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <TestProviders locale="vi" messages={messages}>
      <ErrorCorrectionPanel
       data={dataset.errorCorrection}
       mode={ExamStudyModeSchema.enum.practice}
@@ -131,7 +144,7 @@ describe("ExamHubPage and panels", () => {
       showExplanations
       onShowExplanationsChange={vi.fn()}
      />
-    </NextIntlClientProvider>,
+    </TestProviders>,
    ),
   );
 
@@ -141,7 +154,7 @@ describe("ExamHubPage and panels", () => {
 
   const quickHtml = decodeHtmlEntities(
    renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <TestProviders locale="vi" messages={messages}>
      <ErrorCorrectionPanel
       data={dataset.errorCorrection}
       mode={ExamStudyModeSchema.enum["quick-review"]}
@@ -149,7 +162,7 @@ describe("ExamHubPage and panels", () => {
       showExplanations
       onShowExplanationsChange={vi.fn()}
      />
-    </NextIntlClientProvider>,
+    </TestProviders>,
    ),
   );
 
@@ -162,7 +175,7 @@ describe("ExamHubPage and panels", () => {
   const messages = await loadAppMessages("vi");
   const wordOrderHtml = decodeHtmlEntities(
    renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <TestProviders locale="vi" messages={messages}>
      <WordOrderPanel
       data={dataset.wordOrder}
       mode={ExamStudyModeSchema.enum.practice}
@@ -170,7 +183,7 @@ describe("ExamHubPage and panels", () => {
       showExplanations
       onShowExplanationsChange={vi.fn()}
      />
-    </NextIntlClientProvider>,
+    </TestProviders>,
    ),
   );
 
@@ -179,7 +192,7 @@ describe("ExamHubPage and panels", () => {
 
   const grammarHtml = decodeHtmlEntities(
    renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <TestProviders locale="vi" messages={messages}>
      <GrammarDrillPanel
       data={dataset.grammarDrills}
       mode={ExamStudyModeSchema.enum["quick-review"]}
@@ -187,7 +200,7 @@ describe("ExamHubPage and panels", () => {
       showExplanations
       onShowExplanationsChange={vi.fn()}
      />
-    </NextIntlClientProvider>,
+    </TestProviders>,
    ),
   );
 
@@ -201,7 +214,7 @@ describe("ExamHubPage and panels", () => {
   const messages = await loadAppMessages("vi");
   const activeHtml = decodeHtmlEntities(
    renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <TestProviders locale="vi" messages={messages}>
      <ExamPracticeSessionShell
       currentIndex={0}
       total={10}
@@ -222,7 +235,7 @@ describe("ExamHubPage and panels", () => {
      >
       <div>Active question</div>
      </ExamPracticeSessionShell>
-    </NextIntlClientProvider>,
+    </TestProviders>,
    ),
   );
   expect(activeHtml).toContain("Câu 1 / 10");
@@ -230,7 +243,7 @@ describe("ExamHubPage and panels", () => {
 
   const doneHtml = decodeHtmlEntities(
    renderToStaticMarkup(
-    <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
+    <TestProviders locale="vi" messages={messages}>
      <ExamPracticeSessionShell
       currentIndex={9}
       total={10}
@@ -250,7 +263,7 @@ describe("ExamHubPage and panels", () => {
      >
       <div />
      </ExamPracticeSessionShell>
-    </NextIntlClientProvider>,
+    </TestProviders>,
    ),
   );
   expect(doneHtml).toContain(messages.ExamHub.session.completedTitle);

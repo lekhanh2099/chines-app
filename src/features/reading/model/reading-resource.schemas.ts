@@ -79,11 +79,18 @@ export const readerVocabularyLinkRowSchema = z.strictObject({
  updated_at: z.iso.datetime({ offset: true }),
 });
 
-export const readerVocabularyRowSchema = z.strictObject({
+/** A word a reader text explains. */
+const readerVocabularyRowSchema = z.strictObject({
  id: z.string().min(1),
  word: z.string().min(1),
  pinyin: z.string(),
  meaning: z.string(),
 });
 
+/** A word of a bundled document: `wordId` names it in the shared word store. */
+export const readerStoreWordRowSchema = readerVocabularyRowSchema.extend({
+ wordId: z.string().min(1),
+});
+
+export type ReaderVocabularyRow = z.output<typeof readerVocabularyRowSchema>;
 export type ReaderDocumentRow = z.output<typeof readerDocumentRowSchema>;

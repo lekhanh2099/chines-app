@@ -9,7 +9,7 @@ import {
  PinyinText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 
-import { useVocabularyWord } from "./useVocabularyWords";
+import { useLearnerWord } from "./useLearnerWords";
 
 /** The meaning a word carries in each lesson, textbook or note, grouped by reading. */
 export function WordOccurrenceList({
@@ -23,27 +23,26 @@ export function WordOccurrenceList({
  limit: number;
 }) {
  const t = useTranslations("Inspector.store");
- const word = useVocabularyWord(hanzi, enabled);
+ const { readings, isPending, isError } = useLearnerWord(hanzi, enabled);
 
- if (word.isError) {
+ if (isError) {
   return (
    <Typography as="p" variant="bodySmall" tone="danger">
     {t("reuseLoadError")}
    </Typography>
   );
  }
- if (!word.data) return <Spinner />;
+ if (isPending) return <Spinner />;
 
- const multipleReadings = word.data.entries.length > 1;
- return word.data.entries.map((entry) => (
-  <div key={entry.pinyin} className="grid gap-2">
-   {multipleReadings && entry.pinyin ? (
+ return readings.map(({ entry }) => (
+  <div key={entry.id} className="grid gap-2">
+   {readings.length > 1 && entry.pinyin ? (
     <PinyinText tone="accent" weight="bold">
      {entry.pinyin}
     </PinyinText>
    ) : null}
    {entry.occurrences.slice(0, limit).map((occurrence) => (
-    <div key={`${occurrence.source.href}:${occurrence.meaning}`} className="grid gap-0.5">
+    <div key={occurrence.id} className="grid gap-0.5">
      <Typography as="span" variant="bodySmall" tone="success">
       {occurrence.source.label}
      </Typography>

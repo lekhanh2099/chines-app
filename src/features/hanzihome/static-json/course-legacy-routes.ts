@@ -2,11 +2,7 @@ import { z } from "zod";
 
 import { buildTextbookHref } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 
-import {
- courseBookKeySchema,
- getCourseTextbookCatalog,
- type CourseBookKey,
-} from "./textbook-catalog";
+import { courseBookKeySchema, getCourseTextbookCatalog } from "./textbook-catalog";
 import legacyRoutesSeed from "./courses/legacy-routes.json";
 
 const legacyRoutesSchema = z.object({
@@ -38,33 +34,17 @@ function legacyRoutes() {
  return routes;
 }
 
-type ConvertedCourseLesson = { bookKey: CourseBookKey; number: number; title: string };
-const _convertedLessons: Map<string, ConvertedCourseLesson>[] = [];
-
 /**
- * The converted course lesson that replaced a lesson row of the former database
- * course; `null` when the id does not name a converted lesson.
+ * The course and lesson ids a converted lesson had as a database lesson. They stay part of the
+ * vocabulary item ids, which saved reviews name; `null` when no database lesson preceded it.
  */
-export function convertedCourseLesson(legacyLessonId: string): ConvertedCourseLesson | null {
- if (_convertedLessons.length === 0) {
-  const catalog = getCourseTextbookCatalog();
-  const lessons = new Map<string, ConvertedCourseLesson>();
-  for (const entry of legacyRoutes()?.lessons ?? []) {
-   const summary = catalog
-    .find((book) => book.key === entry.bookKey)
-    ?.lessons.find((lesson) => lesson.number === entry.number);
-   if (summary) {
-    lessons.set(entry.legacyId, {
-     bookKey: entry.bookKey,
-     number: entry.number,
-     title: summary.title,
-    });
-   }
-  }
-  _convertedLessons.push(lessons);
- }
- const [lessons] = _convertedLessons;
- return lessons?.get(legacyLessonId) ?? null;
+export function legacyCourseLessonIds(bookKey: string, lessonNumber: number) {
+ const routes = legacyRoutes();
+ const course = routes?.courseBooks.find((entry) => entry.bookKey === bookKey);
+ const lesson = routes?.lessons.find(
+  (entry) => entry.bookKey === bookKey && entry.number === lessonNumber,
+ );
+ return course && lesson ? { courseId: course.courseId, lessonId: lesson.legacyId } : null;
 }
 
 /**

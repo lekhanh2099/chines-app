@@ -1,3 +1,4 @@
+import type { PlacedWord } from "../static-json/textbook-catalog";
 import type {
  SpeakingDrillBook,
  SpeakingDrillLesson,
@@ -16,6 +17,6 @@ export type SpeakingDrillsCatalogBook = Pick<
 export type SpeakingDrillSelection = {
  bookId: SpeakingDrillBook["id"];
  generalPrompt: SpeakingDrillBook["generalPrompt"];
- lesson: Omit<SpeakingDrillLesson, "topics">;
+ lesson: Omit<SpeakingDrillLesson, "topics" | "vocab"> & { vocab: PlacedWord[] };
  topic: SpeakingDrillTopic;
 };

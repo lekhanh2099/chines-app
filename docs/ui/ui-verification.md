@@ -245,14 +245,6 @@ and iPad portrait, and verify the wide-desktop menu separately.
 - compact enter/exit thresholds do not flicker;
 - section/group filters remain keyboard reachable and horizontally scrollable when narrow.
 
-### Memory Tips
-
-- loading, query error and empty state remain distinct;
-- edit/pin/delete actions live in overflow menu;
-- edit dialog opens controlled from menu and preserves form behavior;
-- delete requires confirmation and reports soft-delete/archive behavior;
-- tags/status remain readable without overwhelming title/body hierarchy.
-
 ### Settings
 
 - app/reading/AI tabs preserve URL section state;

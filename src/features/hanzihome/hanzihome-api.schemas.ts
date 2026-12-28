@@ -144,7 +144,7 @@ export const lessonSchema = z.object({
  editableRecords: z.record(z.string(), editableRecordMetaSchema).optional(),
 });
 
-const radicalSchema = z.object({
+export const radicalSchema = z.object({
  id: z.string(),
  index: z.number().int().positive(),
  radical: z.string(),
@@ -159,7 +159,6 @@ const radicalSchema = z.object({
  relatedComponents: z.array(z.object({ form: z.string(), note: z.string() })).optional(),
  distinguish: z.array(z.string()),
  groups: z.array(z.object({ name: z.string(), chars: z.array(z.string()) })).optional(),
- editMeta: editableRecordMetaSchema.optional(),
 });
 
 const metaSchema = z.object({
@@ -189,7 +188,8 @@ const hanziHomeCatalogSchema = z.object({
 
 export const aggregateVocabItemSchema = z.object({
  id: z.string(),
- wordId: z.string().nullable(),
+ /** The word in the shared store. */
+ wordId: z.string(),
  courseId: z.string(),
  bookId: z.string(),
  lessonId: z.string(),

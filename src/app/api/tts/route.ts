@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { EdgeTTSError, type EdgeTTS } from "@andresaya/edge-tts";
 import { createClient } from "@/lib/supabase/server";
+import { getServerSessionUser } from "@/lib/supabase/server-session";
 import { logger } from "@/lib/logger";
 import { EdgeTTSV2 } from "./edge-tts.server";
 
@@ -29,11 +30,7 @@ const ttsSchema = z.object({
 });
 
 async function getAuthenticatedUser() {
- const supabase = await createClient();
- const {
-  data: { user },
- } = await supabase.auth.getUser();
- return user;
+ return getServerSessionUser(await createClient());
 }
 
 type EdgeVoiceList = Awaited<ReturnType<EdgeTTS["getVoices"]>>;

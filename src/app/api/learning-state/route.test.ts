@@ -3,14 +3,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { emptyLearningState } from "@/features/hanzihome/utils/learning-state";
 
 const supabase = vi.hoisted(() => ({
- getUser: vi.fn(),
+ getClaims: vi.fn(),
  from: vi.fn(),
 }));
 
 vi.mock("@/lib/supabase/server", () => ({
  createClient: () =>
   Promise.resolve({
-   auth: { getUser: supabase.getUser },
+   auth: { getClaims: supabase.getClaims },
    from: supabase.from,
   }),
 }));
@@ -56,14 +56,38 @@ function createReadQuery(
  return query;
 }
 
+/** Sends `settings` over the `stored` ones and returns the row that was written. */
+async function putOverStored(stored: object, settings: object) {
+ const updatedAt = "2026-08-19T00:00:00.000Z";
+ const writeQuery = { update: vi.fn(), eq: vi.fn(), select: vi.fn(), maybeSingle: vi.fn() };
+ writeQuery.update.mockReturnValue(writeQuery);
+ writeQuery.eq.mockReturnValue(writeQuery);
+ writeQuery.select.mockReturnValue(writeQuery);
+ writeQuery.maybeSingle.mockResolvedValue({
+  data: { ...emptyLearningState, updated_at: "2026-08-19T00:00:02.000Z" },
+  error: null,
+ });
+ supabase.from
+  .mockReturnValueOnce(createReadQuery(updatedAt, { settings: stored }))
+  .mockReturnValueOnce(writeQuery);
+
+ const response = await PUT(
+  learningStateRequest("PUT", {
+   body: { state: { ...emptyLearningState, settings }, expectedUpdatedAt: updatedAt },
+  }),
+ );
+ expect(response.status).toBe(200);
+ return writeQuery.update.mock.calls[0]?.[0];
+}
+
 describe("/api/learning-state", () => {
  beforeEach(() => {
   vi.clearAllMocks();
-  supabase.getUser.mockResolvedValue({ data: { user: { id: "user-1" } } });
+  supabase.getClaims.mockResolvedValue({ data: { claims: { sub: "user-1" } }, error: null });
  });
 
  it("rejects unauthenticated reads", async () => {
-  supabase.getUser.mockResolvedValue({ data: { user: null } });
+  supabase.getClaims.mockResolvedValue({ data: null, error: null });
 
   const response = await GET(learningStateRequest("GET"));
 
@@ -155,40 +179,47 @@ describe("/api/learning-state", () => {
    updatedAt: "2026-08-19T00:00:01.000Z",
   });
  });
+
  it("writes only settings and bookmarks, leaving legacy progress columns untouched", async () => {
-  const readQuery = createReadQuery("2026-08-19T00:00:00.000Z");
-  const writeQuery = {
-   update: vi.fn(),
-   eq: vi.fn(),
-   select: vi.fn(),
-   maybeSingle: vi.fn(),
-  };
-  writeQuery.update.mockReturnValue(writeQuery);
-  writeQuery.eq.mockReturnValue(writeQuery);
-  writeQuery.select.mockReturnValue(writeQuery);
-  writeQuery.maybeSingle.mockResolvedValue({
-   data: {
-    settings: emptyLearningState.settings,
-    bookmarks: emptyLearningState.bookmarks,
-    updated_at: "2026-08-19T00:00:02.000Z",
-   },
-   error: null,
-  });
-  supabase.from.mockReturnValueOnce(readQuery).mockReturnValueOnce(writeQuery);
+  const written = await putOverStored({}, {});
 
-  const response = await PUT(
-   learningStateRequest("PUT", {
-    body: { state: emptyLearningState, expectedUpdatedAt: "2026-08-19T00:00:00.000Z" },
-   }),
-  );
-
-  expect(response.status).toBe(200);
-  const written = writeQuery.update.mock.calls[0]?.[0];
   expect(Object.keys(written).toSorted()).toEqual([
    "bookmarks",
    "settings",
    "updated_at",
    "user_id",
   ]);
+ });
+
+ it("keeps the word edits that a page from before them leaves out", async () => {
+  const editedAt = "2026-12-28T08:00:00.000Z";
+  const wordEdits = { 注册: { pinyin: "zhùcè", editedAt } };
+  const meaningEdits = { "row-1": { wordId: "注册", meaning: "ghi danh", editedAt } };
+  const word = { hanzi: "押金", pinyin: "yājīn", meaning: "tiền cọc", createdAt: editedAt };
+  const stored = {
+   wordEdits,
+   meaningEdits,
+   customVocab: [{ ...word, id: "saved-1", wordId: "押金", placeId: "row-2" }],
+  };
+
+  const fromOldPage = await putOverStored(stored, {
+   lastLessonId: "lesson-1",
+   customVocab: [
+    { ...word, id: "saved-1", note: "mới" },
+    { ...word, id: "typed-1", hanzi: "内卷" },
+   ],
+  });
+  expect(JSON.parse(JSON.stringify(fromOldPage.settings))).toEqual({
+   lastLessonId: "lesson-1",
+   wordEdits,
+   meaningEdits,
+   customVocab: [
+    { ...word, id: "saved-1", note: "mới", wordId: "押金", placeId: "row-2" },
+    { ...word, id: "typed-1", hanzi: "内卷" },
+   ],
+  });
+
+  const afterUndo = await putOverStored(stored, { wordEdits: {}, meaningEdits: {} });
+  expect(afterUndo.settings).toMatchObject({ wordEdits: {}, meaningEdits: {} });
  });
 });

@@ -12,6 +12,7 @@ import { useSharedMandarinTts } from "@/features/speech/MandarinTtsProvider";
 
 import { DictationPracticeSurface } from "./lesson-dictation/DictationPracticeSurface";
 import { LessonDictationHeader } from "./lesson-dictation/LessonDictationHeader";
+import { useDictationAnswers, type DictationAnswers } from "./saved-answers/useDictationAnswers";
 import { dictationSourcesFromLesson, type DictationSource } from "./translation-practice";
 
 type LessonDictationWorkspaceProps = {
@@ -22,7 +23,18 @@ type LessonDictationWorkspaceProps = {
  onOpenPip?: () => void;
  isPipActive?: boolean;
  onSelectedSourceChange?: (sourceId: string) => void;
+ /** The learner's earlier answers in this lesson, to open them again. */
+ savedAnswers?: DictationAnswers;
 };
+
+/** The dictation practice of a textbook lesson, which opens with the learner's earlier answers. */
+export function SavedLessonDictationWorkspace({
+ lessonId,
+ ...props
+}: Omit<LessonDictationWorkspaceProps, "savedAnswers"> & { lessonId: string }) {
+ const savedAnswers = useDictationAnswers(lessonId);
+ return <LessonDictationWorkspace {...props} savedAnswers={savedAnswers} />;
+}
 
 /** Lesson dictation: pick a section of the lesson, then practise it. */
 export function LessonDictationWorkspace({
@@ -33,6 +45,7 @@ export function LessonDictationWorkspace({
  onOpenPip,
  isPipActive = false,
  onSelectedSourceChange,
+ savedAnswers,
 }: LessonDictationWorkspaceProps) {
  const t = useTranslations("Dictation.lesson");
  const tts = useSharedMandarinTts();
@@ -108,7 +121,9 @@ export function LessonDictationWorkspace({
     key={selectedSource.id}
     entries={selectedSource.entries}
     passageAudio={selectedSource.passageAudio}
+    passageId={`${selectedSource.id}:passage`}
     referenceTitle={selectedSource.label}
+    savedAnswers={savedAnswers}
    />
   </div>
  );

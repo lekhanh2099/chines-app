@@ -18,12 +18,15 @@ import { appShellStore } from "@/stores/shell/app-shell-store";
 export function DictationRoomFrame({
  title,
  progressLabel,
+ summary,
  onEnter,
  onExit,
  children,
 }: {
  title: string;
  progressLabel: string;
+ /** Shown before the room opens, below its description. */
+ summary?: ReactNode;
  onEnter: () => void;
  onExit: () => void;
  children: ReactNode;
@@ -60,6 +63,7 @@ export function DictationRoomFrame({
        {progressLabel}
       </Typography>
      </div>
+     {summary}
      <Button type="button" size="touch" variant="default" onClick={enter}>
       <Headphones data-icon="inline-start" aria-hidden="true" />
       {t("roomEnter")}

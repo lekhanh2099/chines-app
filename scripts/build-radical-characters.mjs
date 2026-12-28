@@ -27,7 +27,7 @@ const parseTableCells = (line) =>
   .split("|")
   .map((cell) => cell.trim());
 
-// README section 4 is the single reviewed mapping from each note to its hanzihome_radicals row.
+// README section 4 is the single reviewed mapping from each note to its entry in radicals.json.
 function loadRadicalIdByOrder() {
  const radicalIdByOrder = new Map();
  let inMappingSection = false;

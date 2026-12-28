@@ -249,6 +249,7 @@ Rules:
 - non-submit buttons default to `type="button"`;
 - submit buttons explicitly use `type="submit"`;
 - command bars use `toolbar` / `icon-toolbar`;
+- a secondary action on a raised Card uses `cardAction`; `outline` has the Card's own background;
 - navigation rows use `navigation` / `active`;
 - icon-only controls require accessible names;
 - toggles expose `aria-pressed` or use Switch/Checkbox;
@@ -342,9 +343,10 @@ routes, not sheets.
 Every dialog requires a title, managed focus, Escape behavior, focus return and
 an explicit async state when applicable.
 
-Overlay elevation uses the shared ladder: modal backdrop `100`, modal content
-`101`, menu/select/popover/floating content `120`, tooltip `130`. Feature code
-does not repair z-index locally.
+Overlay elevation uses the shared ladder: modal backdrop and content `100` (the
+one opened last is on top, and its backdrop dims the modal below),
+menu/select/popover/floating content `120`, tooltip `130`. Feature code does not
+repair z-index locally.
 
 A destructive user-facing action requires either:
 

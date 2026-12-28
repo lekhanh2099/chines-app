@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
+import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { buildBusinessChineseReaderDocument } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
 import {
@@ -9,6 +10,8 @@ import {
  type TextbookBookSummary,
  type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
+import { editTextbookLesson } from "@/features/hanzihome/vocabulary-index/learner-words";
+import { VocabularyWordSheetProvider } from "@/features/hanzihome/vocabulary-index/VocabularyWordSheet";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import { MandarinTtsProvider } from "@/features/speech/MandarinTtsProvider";
 import { BusinessChineseReader } from "./BusinessChineseReader";
@@ -38,9 +41,14 @@ export function BusinessChineseStudyWorkspace({
  /** The tab that the server already opened in this page. */
  tab?: string;
 }) {
+ const edits = useWordEdits();
+ const editedLesson = useMemo(
+  () => editTextbookLesson(initialLesson, edits),
+  [edits, initialLesson],
+ );
  const lessonView = useBusinessChineseLessonView({
   books: initialBooks,
-  lesson: initialLesson,
+  lesson: editedLesson,
   tab,
  });
  // The learner picked another lesson: show the loading state at once; this
@@ -69,10 +77,9 @@ export function BusinessChineseStudyWorkspace({
   () => buildBusinessChineseReaderDocument(lesson, activeView),
   [activeView, lesson],
  );
- const vocabulary = useMemo(
-  () => businessChineseReaderVocabulary(collectTextbookLessonVocabulary(lesson)),
-  [lesson],
- );
+ const lessonWords = useMemo(() => collectTextbookLessonVocabulary(lesson), [lesson]);
+ const vocabulary = useMemo(() => businessChineseReaderVocabulary(lessonWords), [lessonWords]);
+ const sheetWords = useMemo(() => lessonWords.map((word) => word.hanzi), [lessonWords]);
  const audioSectionIds = useMemo(
   () =>
    new Set(
@@ -138,15 +145,17 @@ export function BusinessChineseStudyWorkspace({
 
  return (
   <MandarinTtsProvider>
-   <ReaderPronunciationSessionProvider key={lesson.id}>
-    <BusinessChineseReader
-     key={readerDocument.id}
-     document={readerDocument}
-     bookKey={bookKey}
-     services={workspaceReaderServices}
-     disableSpeech={allTextSectionsHaveAudio}
-    />
-   </ReaderPronunciationSessionProvider>
+   <VocabularyWordSheetProvider words={sheetWords}>
+    <ReaderPronunciationSessionProvider key={lesson.id}>
+     <BusinessChineseReader
+      key={readerDocument.id}
+      document={readerDocument}
+      bookKey={bookKey}
+      services={workspaceReaderServices}
+      disableSpeech={allTextSectionsHaveAudio}
+     />
+    </ReaderPronunciationSessionProvider>
+   </VocabularyWordSheetProvider>
   </MandarinTtsProvider>
  );
 }
