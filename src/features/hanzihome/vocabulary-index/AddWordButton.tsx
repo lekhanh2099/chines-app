@@ -6,11 +6,9 @@ import { useTranslations } from "next-intl";
 
 import { useClientSession } from "@/components/providers/QueryProvider";
 import { Button } from "@/components/ui/actions/button";
+import { StudySheetProvider } from "@/features/hanzihome/study-sheet/StudySheet";
 
 import { AddWordDialog } from "./AddWordDialog";
-import { VocabularyWordSheetProvider } from "./VocabularyWordSheet";
-
-const noWords: string[] = [];
 
 /** Opens the form that adds words to the store. A guest has nowhere to keep them, so gets none. */
 export function AddWordButton({
@@ -26,12 +24,12 @@ export function AddWordButton({
  if (isResolved && !userId) return null;
 
  return (
-  <VocabularyWordSheetProvider words={noWords}>
+  <StudySheetProvider>
    <Button type="button" {...button} disabled={!userId} onClick={() => setIsOpen(true)}>
     <Plus data-icon="inline-start" />
     {t("addWord")}
    </Button>
    <AddWordDialog isOpen={isOpen} hanzi={hanzi} onClose={() => setIsOpen(false)} />
-  </VocabularyWordSheetProvider>
+  </StudySheetProvider>
  );
 }

@@ -7,11 +7,14 @@ import { textbookLessonTabs } from "./src/lib/textbook-address";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-const legacyHanziHomeRedirects = [
+const legacyRedirects = [
  ["/hanzihome/vocab/review", "/vocab/review"],
  ["/hanzihome/vocab", "/vocab"],
  ["/hanzihome/grammar", "/grammar"],
  ["/hanzihome/html-artifacts", "/html-artifacts"],
+ // A radical and a character open over the radical list, where they once had pages of their own.
+ ["/radicals/characters/:hanzi", "/radicals?character=:hanzi"],
+ ["/radicals/:radicalId", "/radicals?radical=:radicalId"],
 ] as const;
 
 const nextConfig: NextConfig = {
@@ -40,13 +43,13 @@ const nextConfig: NextConfig = {
  },
  async redirects() {
   return [
-   ...legacyHanziHomeRedirects.map(([source, destination]) => ({
+   ...legacyRedirects.map(([source, destination]) => ({
     source,
     destination,
     permanent: true,
    })),
    ...appLocales.flatMap((locale) =>
-    legacyHanziHomeRedirects.map(([source, destination]) => ({
+    legacyRedirects.map(([source, destination]) => ({
      source: `/${locale}${source}`,
      destination: `/${locale}${destination}`,
      permanent: true,

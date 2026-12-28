@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/overlays/dialog";
 import type { NewCustomVocabItem } from "@/features/hanzihome/hooks/learning-state-update-model";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
+import { useStudySheet } from "@/features/hanzihome/study-sheet/study-sheet-context";
 import { useCloseRequest } from "@/hooks/useCloseRequest";
 import { useDebounce } from "@/hooks/useDebounce";
 
@@ -30,7 +31,6 @@ import { OwnWordFields, ownWordValues } from "./OwnWordFields";
 import { suggestPinyin } from "./suggest-pinyin";
 import { useLearnerWord } from "./useLearnerWords";
 import { useSavedWord } from "./useSavedWord";
-import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
 import { WordGist } from "./WordGist";
 import { parseWordList } from "./word-list-input";
 
@@ -78,7 +78,7 @@ function AddWordForms({ startHanzi, onClose }: { startHanzi: string; onClose: ()
  const t = useTranslations("Inspector.store.form");
  const common = useTranslations("Common.actions");
  const { addCustomVocab } = useLearningState();
- const { openWord } = useVocabularyWordSheet();
+ const { openWord } = useStudySheet();
  const [isList, setIsList] = useState(false);
 
  const wordForm = useAppForm({

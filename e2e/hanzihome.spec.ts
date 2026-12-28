@@ -1037,6 +1037,43 @@ test("opens Studio and textbooks online: a radical opens in a sheet over the lis
  await sheet.getByRole("button", { name: "Đóng" }).click();
  await expect(sheet).toBeHidden();
  await expect(page.getByRole("textbox", { name: "Tìm bộ thủ" })).toBeVisible();
+
+ // The pages that a radical and a character once had lead to the same sheet.
+ await page.goto("/vi/radicals/radical-001");
+ await expect(sheet.getByRole("heading", { name: "bộ Nhân", exact: true })).toBeVisible();
+ await expect(page).toHaveURL(/\/vi\/radicals$/u);
+ await page.goto(`/vi/radicals/characters/${encodeURIComponent("休")}`);
+ await expect(sheet.getByRole("heading", { name: "Bộ 人 (Nhân)" })).toBeVisible();
+ await expect(page).toHaveURL(/\/vi\/radicals$/u);
+});
+
+test("opens Studio and textbooks online: the note beside a word opens over its lesson", async ({
+ page,
+}) => {
+ await login(page, accountA);
+ await page.goto("/vi/hsk/doc-hieu/1?tab=vocab");
+ const lesson = page.url();
+ await page.getByRole("button", { name: "Giải nghĩa chữ trong “白天”" }).click();
+ const sheet = page.getByRole("dialog");
+ await expect(sheet.getByText("Chữ 1 / 2")).toBeVisible();
+ await expect(sheet.getByRole("region", { name: "Nét viết" })).toBeVisible();
+
+ // A word with that character lies over it, and a character of that word over the word.
+ const meanings = sheet.getByRole("region", { name: "Nghĩa theo từng bài" });
+ await sheet.getByRole("link", { name: /^明白/u }).click();
+ await expect(meanings).toBeVisible();
+ await sheet.getByRole("link", { name: "Xem chi tiết chữ 明" }).click();
+ await expect(meanings).toBeHidden();
+ await sheet.getByRole("button", { name: "Về 明白" }).click();
+ await expect(meanings).toBeVisible();
+
+ // The character that all this started from is shown again, not a second time on top.
+ await sheet.getByRole("link", { name: "Xem chi tiết chữ 白" }).click();
+ await expect(meanings).toBeHidden();
+ await expect(sheet.getByRole("button", { name: /^Về/u })).toBeHidden();
+ await sheet.getByRole("button", { name: "Đóng" }).click();
+ await expect(sheet).toBeHidden();
+ expect(page.url()).toBe(lesson);
 });
 
 test("opens Studio and textbooks online: a word the learner adds or edits shows wherever the word does", async ({

@@ -335,8 +335,12 @@ semibold weight for content a learner must read; reserve bold for the Hanzi,
 the pinyin and headings.
 
 A study list links a word to more detail through `DetailHint`: hover or tap
-previews, a mouse or keyboard press opens the detail **route**. Detail views are
-routes, not sheets.
+previews, a mouse or keyboard press opens the detail over the list. A radical, a
+character and a word open in one sheet, `StudySheetProvider`
+(`src/features/hanzihome/study-sheet/StudySheet.tsx`), which the page puts around its
+list. Links inside it (`RadicalCharacterLink`, `VocabularyWordLink`) lead to one another
+without leaving the page. Do not add a page of its own for such a detail: an address for
+one, such as `/radicals?character=休`, opens the list with the sheet over it.
 
 ## 11. Dialog and destructive actions
 
@@ -506,7 +510,7 @@ button or row style.
 - Details of one item of a list open over it in `DetailSheet`
   (`src/components/layout/workspace/detail-sheet.tsx`): at the right edge from `md`, from
   the bottom edge on phones with the same grab handle. The list keeps its filters, page
-  and scroll position. A detail of the detail opens as a second `DetailSheetPane` with a
+  and scroll position. A detail of the detail opens as a further `DetailSheetPane` with a
   way back, and the covered pane keeps its scroll position. Items open with
   `DetailSheetLink`, which keeps a real address for a new tab.
 

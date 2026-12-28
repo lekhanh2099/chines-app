@@ -36,8 +36,6 @@
   "notInCatalog": "Bộ này chưa có trong danh mục bộ thủ; dưới đây là phần giải nghĩa chữ.",
   "componentsHeader": "Thiên bàng",
   "explanationHeader": "Giải nghĩa",
-  "sheetTitle": "{radical} · bộ {name}",
-  "breadcrumbAria": "Điều hướng bộ thủ",
   "radicalTitle": "Bộ {radical} ({name})",
   "radicalLoading": "Đang tải thông tin bộ thủ…",
   "radicalUnavailable": "Chưa tải được thông tin bộ thủ này.",
@@ -46,18 +44,9 @@
   "viewAria": "Kiểu hiển thị chữ",
   "viewing": "Đang xem",
   "radicalMissing": "Không tìm thấy bộ thủ này.",
+  "characterMissing": "Chữ này chưa có phần giải nghĩa.",
   "groupsAria": "Nhảy tới nhóm chữ",
   "relatedWords": "Từ có chữ {hanzi} trong kho",
   "listen": "Nghe"
- },
- "sheet": {
-  "position": "Bộ {position} / {total}",
-  "openPrevious": "Bộ trước: {name}",
-  "openNext": "Bộ sau: {name}",
-  "backTo": "Về {name}",
-  "characterPosition": "Chữ {position} / {total}",
-  "previousCharacter": "Chữ trước: {hanzi}",
-  "nextCharacter": "Chữ sau: {hanzi}",
-  "word": "Từ {hanzi}"
  }
 }

@@ -33,6 +33,7 @@ import skillsHub from "../../messages/vi/skills-hub.json";
 import examHub from "../../messages/vi/exam-hub.json";
 import passiveListening from "../../messages/vi/passive-listening.json";
 import savedAnswers from "../../messages/vi/saved-answers.json";
+import studySheet from "../../messages/vi/study-sheet.json";
 
 /** Every interface message in Vietnamese, composed into the namespaces the app reads. */
 export const viMessages = {
@@ -67,4 +68,5 @@ export const viMessages = {
  ExamHub: examHub,
  PassiveListening: passiveListening,
  SavedAnswers: savedAnswers,
+ StudySheet: studySheet,
 };

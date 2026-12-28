@@ -1,0 +1,7 @@
+{
+ "title": "{kind, select, radical {Bộ} character {Chữ} other {Từ}} {name}",
+ "position": "{kind, select, radical {Bộ} character {Chữ} other {Từ}} {position} / {total}",
+ "previous": "{kind, select, radical {Bộ} character {Chữ} other {Từ}} trước: {name}",
+ "next": "{kind, select, radical {Bộ} character {Chữ} other {Từ}} sau: {name}",
+ "backTo": "Về {name}"
+}

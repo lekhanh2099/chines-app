@@ -1,4 +1,5 @@
 import { JsonObjectSchema, type JsonFieldValue, type JsonObject } from "@/types/json";
+import { radicalHref } from "@/features/hanzihome/radical-characters/radical-character-forms";
 import type {
  HanziHomeLesson,
  HanziHomeModule,
@@ -295,7 +296,7 @@ function buildLessonNavigationItems(lesson: HanziHomeLesson) {
  );
 }
 
-/** Radicals are read from the database; every radical opens the radical workspace. */
+/** A radical opens over the radical list. */
 export function buildHanziHomeRadicalSearchItems(radicals: readonly StaticRadicalData[]) {
  return radicals.map((radical) => {
   const record = asRecord(radical);
@@ -330,7 +331,7 @@ export function buildHanziHomeRadicalSearchItems(radicals: readonly StaticRadica
    body,
    module: "radicals",
    targetId: radicalId,
-   href: "/radicals",
+   href: radicalHref(radicalId),
   });
  });
 }

@@ -13,13 +13,13 @@ import {
 import { Typography } from "@/components/ui/display/typography";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
+import { useStudySheet } from "@/features/hanzihome/study-sheet/study-sheet-context";
+import { StudySheetProvider } from "@/features/hanzihome/study-sheet/StudySheet";
 import { headerToolbarStore } from "@/stores/shell/header-toolbar-store";
 
 import { useLearnerReadings } from "./useLearnerWords";
 import type { VocabularyWord } from "./vocabulary-index";
 import { VocabularyWordDetail } from "./VocabularyWordDetail";
-import { VocabularyWordSheetProvider } from "./VocabularyWordSheet";
-import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
 
 const headerOwnerId = "vocabulary-word";
 
@@ -49,9 +49,9 @@ export function VocabularyWordWorkspace({ hanzi, word }: { hanzi: string; word: 
  return (
   <div className="hanzihome-static-page">
    <div className="mx-auto w-full max-w-3xl min-w-0 pb-6">
-    <VocabularyWordSheetProvider words={[hanzi]}>
+    <StudySheetProvider words={[hanzi]}>
      <WordOfPage hanzi={hanzi} word={word} />
-    </VocabularyWordSheetProvider>
+    </StudySheetProvider>
    </div>
   </div>
  );
@@ -60,7 +60,7 @@ export function VocabularyWordWorkspace({ hanzi, word }: { hanzi: string; word: 
 function WordOfPage({ hanzi, word }: { hanzi: string; word: VocabularyWord }) {
  const t = useTranslations("Inspector.store");
  const { isLoading } = useLearningState();
- const { openWord } = useVocabularyWordSheet();
+ const { openWord } = useStudySheet();
  const readings = useLearnerReadings(hanzi, word.entries);
 
  if (readings.length > 0) {

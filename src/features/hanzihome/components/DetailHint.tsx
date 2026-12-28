@@ -10,14 +10,12 @@ import {
  BasePopoverTrigger,
 } from "@/components/ui/overlays/base-popover";
 import { hasCoarsePointer } from "@/hooks/useCoarsePointer";
-import { useRouter } from "@/i18n/navigation";
 
 /**
  * The shared "(i)" of study lists: hover (or tap on touch) previews `children`;
- * pressing it with a mouse or keyboard opens the detail.
+ * pressing it with a mouse or keyboard opens the detail over the list.
  */
 export function DetailHint({
- href,
  label,
  open,
  onOpenChange,
@@ -25,28 +23,21 @@ export function DetailHint({
  onOpenDetail,
  children,
 }: {
- href: string;
  label: string;
  /** Defaults to the "(i)" glyph. */
  icon?: ReactNode;
  open: boolean;
  onOpenChange: (open: boolean) => void;
- /** Shows the detail over the current page instead of going to `href`. */
+ /** Without it, a press shows the preview as a tap does. The hint itself never leaves the page. */
  onOpenDetail?: () => void;
  children: ReactNode;
 }) {
- const router = useRouter();
-
  return (
   <Popover.Root
    open={open}
    onOpenChange={(nextOpen, details) => {
-    if (details.reason === "trigger-press" && !hasCoarsePointer()) {
-     if (onOpenDetail) onOpenDetail();
-     else router.push(href);
-     return;
-    }
-    onOpenChange(nextOpen);
+    if (onOpenDetail && details.reason === "trigger-press" && !hasCoarsePointer()) onOpenDetail();
+    else onOpenChange(nextOpen);
    }}
   >
    <BasePopoverTrigger

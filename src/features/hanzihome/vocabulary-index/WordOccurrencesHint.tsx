@@ -5,10 +5,9 @@ import { ArrowRight, Layers } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { DetailHint } from "@/features/hanzihome/components/DetailHint";
+import { useStudySheet } from "@/features/hanzihome/study-sheet/study-sheet-context";
 
 import { useIsReusedVocabularyWord } from "./useVocabularyWords";
-import { vocabularyWordHref } from "./vocabulary-index";
-import { useVocabularyWordSheet } from "./vocabulary-word-sheet-context";
 import { VocabularyWordLink } from "./VocabularyWordLink";
 import { WordOccurrenceList } from "./WordOccurrenceList";
 
@@ -21,14 +20,12 @@ const previewOccurrenceCount = 5;
 export function WordOccurrencesHint({ hanzi }: { hanzi: string }) {
  const t = useTranslations("Inspector.store");
  const [open, setOpen] = useState(false);
- const sheet = useVocabularyWordSheet();
+ const sheet = useStudySheet();
  const reused = useIsReusedVocabularyWord(hanzi);
  if (!reused) return null;
- const href = vocabularyWordHref(hanzi.trim());
 
  return (
   <DetailHint
-   href={href}
    label={t("reuseHintAria", { hanzi })}
    open={open}
    onOpenChange={setOpen}

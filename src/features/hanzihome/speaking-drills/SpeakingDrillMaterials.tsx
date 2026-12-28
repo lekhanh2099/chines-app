@@ -15,7 +15,7 @@ import { VocabPreviewRow } from "@/features/hanzihome/components/lesson-overview
 import { VocabularyCardGrid } from "@/features/hanzihome/components/lesson-overview/overview/VocabularyCardList";
 import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { editPlacedWord } from "@/features/hanzihome/vocabulary-index/learner-words";
-import { VocabularyWordSheetProvider } from "@/features/hanzihome/vocabulary-index/VocabularyWordSheet";
+import { StudySheetProvider } from "@/features/hanzihome/study-sheet/StudySheet";
 
 import type { SpeakingDrillSelection } from "./speaking-drills.types";
 
@@ -42,7 +42,7 @@ export function SpeakingDrillMaterials({
       {t("vocabCount", { count: lesson.vocab.length })}
      </Typography>
     </div>
-    <VocabularyWordSheetProvider words={vocab.map((word) => word.hanzi)}>
+    <StudySheetProvider words={vocab.map((word) => word.hanzi)}>
      <VocabularyCardGrid>
       {vocab.map((item, index) => (
        <VocabPreviewRow
@@ -67,7 +67,7 @@ export function SpeakingDrillMaterials({
        />
       ))}
      </VocabularyCardGrid>
-    </VocabularyWordSheetProvider>
+    </StudySheetProvider>
    </Card>
 
    <div className="grid min-w-0 gap-3">
