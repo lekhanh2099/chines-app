@@ -103,8 +103,11 @@ export function SpeakingDrillsWorkspace({
   </Button>
  );
 
+ const tabPanelClassName =
+  "h-full min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain pr-1 pb-4 scrollbar-soft";
+
  return (
-  <div className="grid min-w-0 gap-3">
+  <div className="hanzihome-workspace-shell flex w-full max-w-full flex-col gap-2">
    <SpeakingDrillsHeaderBreadcrumb
     catalog={catalog}
     selection={selection}
@@ -149,12 +152,12 @@ export function SpeakingDrillsWorkspace({
           />
          }
          actions={toolbar}
-         listClassName="sticky top-0 z-30 bg-background"
+         className="grid h-full min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 overflow-hidden"
          aria-label={t("tabsAria")}
         >
-         <TabsContent value="dialogue" className="pt-3">
+         <TabsContent value="dialogue" className={tabPanelClassName}>
           <div className="grid min-w-0 gap-3 2xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:items-start">
-           <aside className="min-w-0 2xl:sticky 2xl:top-16 2xl:order-last">
+           <aside className="min-w-0 2xl:sticky 2xl:top-0 2xl:order-last 2xl:max-h-full 2xl:overflow-y-auto scrollbar-soft">
             <SpeakingDrillBrief
              topic={topic}
              displayMode={displayMode}
@@ -248,17 +251,17 @@ export function SpeakingDrillsWorkspace({
           </div>
          </TabsContent>
 
-         <TabsContent value="materials" className="pt-3">
+         <TabsContent value="materials" className={tabPanelClassName}>
           <SpeakingDrillMaterials lesson={lesson} displayMode={displayMode} />
          </TabsContent>
 
          {hasVersions ? (
-          <TabsContent value="compare" className="pt-3">
+          <TabsContent value="compare" className={tabPanelClassName}>
            <SpeakingDrillComparison topic={topic} />
           </TabsContent>
          ) : null}
 
-         <TabsContent value="prompt" className="pt-3">
+         <TabsContent value="prompt" className={tabPanelClassName}>
           <Card variant="section" padding="md" className="grid gap-3">
            <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="grid min-w-0 flex-1 gap-1">

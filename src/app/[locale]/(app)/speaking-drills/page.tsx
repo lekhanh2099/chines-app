@@ -21,7 +21,7 @@ export default async function SpeakingDrillsPage({
  const topicId = typeof params.topic === "string" ? params.topic : "";
 
  return (
-  <div className="hanzihome-static-page min-w-0">
+  <div className="hanzihome-static-page hanzihome-workspace-page min-w-0">
    <SpeakingDrillsWorkspace
     catalog={getSpeakingDrillsCatalog()}
     selection={getSpeakingDrillSelection(topicId)}
