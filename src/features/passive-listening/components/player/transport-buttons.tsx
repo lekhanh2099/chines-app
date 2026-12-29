@@ -1,7 +1,7 @@
 "use client";
 
 import { useSelector } from "@tanstack/react-store";
-import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -87,6 +87,23 @@ export function NextButton({ className, iconClassName, shortcut }: TransportButt
    onClick={() => listeningPlayer.next()}
   >
    <SkipForward aria-hidden="true" className={cn("fill-current", iconClassName)} />
+  </Button>
+ );
+}
+
+/** Stops the sound and takes every player away; playlists stay. */
+export function CloseButton({ className, iconClassName }: Omit<TransportButtonProps, "shortcut">) {
+ const label = useTranslations("PassiveListening.player")("close");
+ return (
+  <Button
+   variant="ghost"
+   size="icon-sm"
+   className={className}
+   aria-label={label}
+   title={label}
+   onClick={() => listeningPlayer.close()}
+  >
+   <X aria-hidden="true" className={cn("text-text-muted", iconClassName)} />
   </Button>
  );
 }
