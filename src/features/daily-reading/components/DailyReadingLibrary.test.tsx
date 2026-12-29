@@ -177,8 +177,8 @@ vi.mock("@/features/speech/MandarinTtsProvider", () => ({
  }),
 }));
 
-vi.mock("@/features/reading/hooks/useReaderSessionPronunciation", () => ({
- useReaderSessionPronunciation: () => new Map(),
+vi.mock("@/features/reading/hooks/useReaderPronunciation", () => ({
+ useReaderPronunciation: () => new Map(),
 }));
 
 vi.mock("@/features/reader/runtime/reader-context", async (importOriginal) => ({

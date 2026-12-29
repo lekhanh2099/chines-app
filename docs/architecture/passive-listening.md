@@ -19,7 +19,8 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 
 - Máy tính (`lg` trở lên), trong trang: panel playlist bên trái, danh sách bài ở giữa, thanh phát đầy đủ dưới cùng. Nút `Lời bài` ở thanh phát đổi danh sách ở giữa thành lời của bài đang nghe.
 - Máy tính, trang khác: thẻ đang phát ở cuối thanh bên. Trang nghe không hiện thẻ này vì đã có thanh phát. Thanh bên thu gọn thì thẻ còn bìa và nút phát.
-- Dưới `lg`, mọi trang: một dải ngay trên thanh điều hướng dưới. Chạm vào tên bài mở trình phát lớn: lời bài chiếm chỗ của bìa, từ vựng hiện thẻ từ, bài tập nghe hiện bìa. Nút hoặc cử chỉ Back của Android gập trình phát lớn và đóng khung trượt chứ không rời trang (`useCloseRequest`). Safari chưa có `CloseWatcher`: ở đó Back vẫn rời trang và trình phát lớn gập theo.
+- Dưới `lg`, mọi trang: một dải ngay trên thanh điều hướng dưới. Nút X cuối dải tắt trình phát. Chạm vào tên bài mở trình phát lớn: lời bài chiếm chỗ của bìa, từ vựng hiện thẻ từ, bài tập nghe hiện bìa. Nút hoặc cử chỉ Back của Android gập trình phát lớn và đóng khung trượt chứ không rời trang (`useCloseRequest`). Safari chưa có `CloseWatcher`: ở đó Back vẫn rời trang và trình phát lớn gập theo.
+- Dưới `lg`, tab bài khóa có thanh nghe riêng của bài: chỉ một trong hai thanh hiện (`src/stores/shell/player-bar-store.ts`). Đang nghe playlist mà mở bài thì dải playlist ở lại, thanh của bài thu thành nút tròn. Playlist đang dừng thì nhường chỗ cho thanh của bài, rời trang thì dải hiện lại. Bên nào phát sau thì thanh thuộc về bên đó; chỉ tạm dừng thì không đổi. Đọc một từ hay một câu bằng giọng đọc cũng không đổi.
 - Chưa phát gì thì không có thanh, thẻ hay dải nào. Toàn màn hình và chế độ đọc tập trung giấu cả ba, tiếng vẫn chạy.
 
 ## Hành vi
@@ -33,6 +34,7 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 
 ### Chuyển bài
 
+- Trên Android, một thẻ audio im lặng chạy lặp song song suốt lúc playlist phát (`runtime/media-session-keeper.ts`). Nếu không, giữa hai bài có lúc không thẻ nào phát, Chrome bỏ thông báo phát nhạc và khi tắt màn hình thì Android không cho phát lại: hết một bài là tắt luôn.
 - Hết bài tự sang bài sau. Lặp có ba nấc: cả danh sách (mặc định), một bài, không lặp. Không lặp mà hết danh sách thì dừng, quay về bài đầu, chờ bấm phát.
 - `Bài sau` ở bài cuối quay về bài đầu. Đang lặp một bài mà bấm `Bài sau` thì vẫn sang bài khác.
 - `Bài trước`: đã nghe quá 3 giây thì về đầu bài, chưa quá thì về bài trước. Ở bài đầu chỉ về đầu bài.

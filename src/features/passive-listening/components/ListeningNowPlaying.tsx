@@ -4,9 +4,9 @@ import { useSelector } from "@tanstack/react-store";
 import dynamic from "next/dynamic";
 
 import { useDesktopLayout } from "@/hooks/useDesktopLayout";
+import { usePhoneBars } from "@/hooks/usePhoneBars";
 import { usePathname } from "@/i18n/navigation";
-import { appShellStore } from "@/stores/shell/app-shell-store";
-import { readingFocusStore, selectReadingFocusActive } from "@/stores/shell/reading-focus-store";
+import { playerBarStore, selectIsAppBarShown } from "@/stores/shell/player-bar-store";
 
 import { PASSIVE_LISTENING_PATH } from "../model/listening-lists";
 import { listeningPlayerStore } from "../runtime/listening-player-store";
@@ -35,14 +35,11 @@ export function ListeningSidebarSlot() {
 
 /**
  * What is playing, above the bottom navigation of a phone or a tablet, on every page. It leaves the
- * screen together with that navigation.
+ * screen together with that navigation, and makes room for the player of a page that has its own.
  */
 export function ListeningPhoneSlot() {
  const hasQueue = useHasQueue();
- const isDesktop = useDesktopLayout();
- const isContentFullscreen = useSelector(appShellStore, (state) => state.isContentFullscreen);
- const isReadingFocused = useSelector(readingFocusStore, selectReadingFocusActive);
- return hasQueue && !isDesktop && !isContentFullscreen && !isReadingFocused ? (
-  <ListeningPhoneStrip />
- ) : null;
+ const hasPhoneBars = usePhoneBars();
+ const isShown = useSelector(playerBarStore, selectIsAppBarShown);
+ return hasQueue && hasPhoneBars && isShown ? <ListeningPhoneStrip /> : null;
 }

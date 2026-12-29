@@ -2,9 +2,13 @@ import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSelector } from "@tanstack/react-store";
 import { useCallback, useEffect } from "react";
 
-import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
+import { useReadingEdits, useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { textbookLessonSchema } from "@/features/hanzihome/static-json/textbook-catalog";
 import { fetchTextbookLesson } from "@/features/hanzihome/static-json/textbook-lesson-client";
+import {
+ createLearnedReadings,
+ type LearnedReadings,
+} from "@/features/hanzihome/pronunciation/learned-readings";
 import { editPlacedWord } from "@/features/hanzihome/vocabulary-index/learner-words";
 
 import type { LineWord } from "../../model/line-pinyin";
@@ -71,7 +75,11 @@ export function usePrefetchTrackLines(track: ListeningTrack | undefined) {
  }, [client, isPlaying, track]);
 }
 
-async function loadLineWords(lines: readonly TrackLine[], signal: AbortSignal) {
+async function loadLineWords(
+ lines: readonly TrackLine[],
+ learnedReadings: LearnedReadings,
+ signal: AbortSignal,
+) {
  const { lineWords } = await import("../../model/line-pinyin");
  const words: LineWord[][] = [];
  let pausedAt = performance.now();
@@ -81,16 +89,17 @@ async function loadLineWords(lines: readonly TrackLine[], signal: AbortSignal) {
    signal.throwIfAborted();
    pausedAt = performance.now();
   }
-  words.push(lineWords(hanzi));
+  words.push(lineWords(hanzi, learnedReadings));
  }
  return words;
 }
 
 /** The words of every line with their pinyin. The dictionary is a large download, so on demand. */
 export function useLineWords(trackId: string, lines: readonly TrackLine[], isWanted: boolean) {
+ const edits = useReadingEdits();
  const { data } = useQuery({
-  queryKey: ["listening", "line-words", trackId],
-  queryFn: ({ signal }) => loadLineWords(lines, signal),
+  queryKey: ["listening", "line-words", trackId, edits],
+  queryFn: ({ signal }) => loadLineWords(lines, createLearnedReadings(edits), signal),
   enabled: isWanted,
   staleTime: Infinity,
   networkMode: "always",

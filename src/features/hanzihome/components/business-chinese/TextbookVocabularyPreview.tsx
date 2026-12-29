@@ -62,6 +62,7 @@ function TextbookVocabularyCards({
         pronunciationId={word.id}
         text={word.hanzi}
         sourcePinyin={word.pinyin}
+        place={word}
         displayMode={displayMode}
         variant="body"
        />

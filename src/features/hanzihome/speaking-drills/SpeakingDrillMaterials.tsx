@@ -60,6 +60,7 @@ export function SpeakingDrillMaterials({
           pronunciationId={`speaking-drill-vocab-${lesson.id}-${index}`}
           text={item.hanzi}
           sourcePinyin={item.pinyin}
+          place={item}
           displayMode={displayMode}
           variant="body"
          />

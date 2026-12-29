@@ -3,7 +3,6 @@ import type { ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
 import { GlyphBudgetProvider } from "@/features/reader/components/glyph-budget";
 import { cookReaderData } from "@/features/reader/model/cook-reader-data";
 import { ReaderProvider } from "@/features/reader/runtime/ReaderProvider";
@@ -16,13 +15,11 @@ async function renderText(glyphBudget: number, props: LessonTextProps) {
  const messages = await loadAppMessages("vi");
  return renderToStaticMarkup(
   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
-   <ReaderPronunciationSessionProvider>
-    <ReaderProvider content={cookReaderData([])}>
-     <GlyphBudgetProvider value={glyphBudget}>
-      <BusinessChineseText {...props} />
-     </GlyphBudgetProvider>
-    </ReaderProvider>
-   </ReaderPronunciationSessionProvider>
+   <ReaderProvider content={cookReaderData([])}>
+    <GlyphBudgetProvider value={glyphBudget}>
+     <BusinessChineseText {...props} />
+    </GlyphBudgetProvider>
+   </ReaderProvider>
   </NextIntlClientProvider>,
  );
 }

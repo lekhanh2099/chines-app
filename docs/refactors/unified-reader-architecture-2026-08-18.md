@@ -42,7 +42,7 @@ Authoritative implementation là [contextual-pronunciation](../../src/lib/pronun
 - Word segmentation dùng existing Intl candidates và reviewed orthographic rules. ICU/Node/browser parity và whole-corpus merge quality vẫn là acceptance mở; không coi `Intl.Segmenter` hoặc dictionary membership là oracle.
 - Joined syllables dùng existing apostrophe rule trước a/e/o; không tự thêm proper-noun capitalization/erhua conventions hoặc global polyphonic override.
 
-[Session pronunciation hook](../../src/features/reading/hooks/useReaderSessionPronunciation.tsx) giữ source-owned overrides/analysis/review target và trả prepared segments cùng typed service. Auto-detect bật thì truyền reading-unit map; tắt thì giữ source Pinyin trừ explicit manual override theo existing hook. Generic `ReaderDisplay` không có auto-detect flag hay một pronunciation store khác.
+[Reader pronunciation hook](../../src/features/reading/hooks/useReaderPronunciation.tsx) giữ analysis/review target, đọc chỗ người học đã sửa từ `useLearnedReadings()` và trả prepared segments cùng typed service. Auto-detect bật thì truyền reading-unit map; tắt thì giữ source Pinyin trừ explicit manual override theo existing hook. Generic `ReaderDisplay` không có auto-detect flag hay một pronunciation store khác.
 
 Persistent Reader corrections do source hook/API sở hữu; generic session correction phải nói rõ session-only, không báo durable confirmation. Confirming one phrase không cho phép global character override; corpus contrasts như `想得通`, `我得去`, `听得入迷` cần current-context proof ở utility owner. Không thêm dictionary/package hoặc normalization layer để che mismatch. Offset alignment/NFC và hydration parity thiếu proof giữ trong master.
 

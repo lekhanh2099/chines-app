@@ -3,6 +3,7 @@
 import {
  useEffect,
  useId,
+ useLayoutEffect,
  useRef,
  useState,
  useSyncExternalStore,
@@ -22,6 +23,7 @@ import {
  writeVersionedStorage,
 } from "@/lib/storage/versioned-storage";
 import { cn } from "@/lib/utils";
+import { playerBarStore } from "@/stores/shell/player-bar-store";
 import { LessonListeningDock } from "./LessonListeningDock";
 import { useAudioCueSequence } from "./AudioCueSequence";
 import { useLessonAudioShortcuts } from "./lesson-audio-shortcuts";
@@ -720,6 +722,12 @@ export function LessonListeningBar({
   }
  });
  const [position, setPosition] = useState({ x: 1, y: 1 });
+ const barId = useId();
+ // Before the browser paints, so that a phone never shows two bars.
+ useLayoutEffect(() => {
+  playerBarStore.actions.claim(barId);
+  return () => playerBarStore.actions.release(barId);
+ }, [barId]);
  const current =
   sources.find((source) => source.id === (playingSourceId || activeSourceId)) ?? sources[0];
  if (!current) return null;

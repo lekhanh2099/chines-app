@@ -112,6 +112,7 @@ export function BusinessChineseTable({
            pronunciationId={`${block.id}:row:${rowIndex}:cell:${hanziColumnIndex}`}
            text={row[hanziColumnIndex] ?? ""}
            sourcePinyin={row[pinyinColumnIndex]}
+           place={block.words?.[rowIndex]}
            displayMode={displayMode}
            variant="body"
           />

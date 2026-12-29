@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearnedReadings } from "@/features/hanzihome/pronunciation/LearnedReadingsProvider";
 import { useMemo, type ComponentProps, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
@@ -255,9 +256,15 @@ export function ContextualHanzi({
  onSpeak?: () => void;
  keyword?: string;
 }) {
+ const learnedReadings = useLearnedReadings();
  const analysis = useMemo(
-  () => analyzeContextualPronunciation({ text, sourcePinyin: pinyin ?? null }),
-  [pinyin, text],
+  () =>
+   analyzeContextualPronunciation({
+    text,
+    sourcePinyin: pinyin ?? null,
+    overrides: learnedReadings({ placeId: "", text, sourcePinyin: pinyin }),
+   }),
+  [learnedReadings, pinyin, text],
  );
  return (
   <ContextualReaderText

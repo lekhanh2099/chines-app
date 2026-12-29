@@ -2,7 +2,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import { defaultTextbookDisplaySettings } from "@/features/hanzihome/utils/learning-state";
 import { WaitingBlocks } from "@/features/reader/components/glyph-budget";
@@ -54,11 +53,9 @@ async function renderSection(showMeaning: boolean, waiting: boolean) {
  return renderToStaticMarkup(
   <NextIntlClientProvider locale="vi" messages={messages} timeZone="Asia/Ho_Chi_Minh">
    <MandarinTtsProvider>
-    <ReaderPronunciationSessionProvider>
-     <ReaderProvider content={cookReaderData([])}>
-      {waiting ? <WaitingBlocks>{section}</WaitingBlocks> : section}
-     </ReaderProvider>
-    </ReaderPronunciationSessionProvider>
+    <ReaderProvider content={cookReaderData([])}>
+     {waiting ? <WaitingBlocks>{section}</WaitingBlocks> : section}
+    </ReaderProvider>
    </MandarinTtsProvider>
   </NextIntlClientProvider>,
  );

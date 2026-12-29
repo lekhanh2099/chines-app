@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearnedReadings } from "@/features/hanzihome/pronunciation/LearnedReadingsProvider";
 import { useMemo } from "react";
 import { adaptAllLessonExercises } from "@/features/hanzihome/components/practice/universal-exercise-adapter";
 import { adaptTextbookGrammarToPip } from "@/features/hanzihome/components/review/pip-grammar-adapter";
@@ -79,13 +80,14 @@ export function useBusinessChinesePracticeMaterials({
   () => (isReviewView ? generateContextualVocabDrills(lesson) : []),
   [isReviewView, lesson],
  );
+ const learnedReadings = useLearnedReadings();
  const translationSegments = useMemo(
-  () => (needsTranslation ? translationSegmentsFromTextbook(lesson) : []),
-  [lesson, needsTranslation],
+  () => (needsTranslation ? translationSegmentsFromTextbook(lesson, learnedReadings) : []),
+  [learnedReadings, lesson, needsTranslation],
  );
  const dictationSources = useMemo(
-  () => (needsDictationSources ? dictationSourcesFromTextbook(lesson) : []),
-  [lesson, needsDictationSources],
+  () => (needsDictationSources ? dictationSourcesFromTextbook(lesson, learnedReadings) : []),
+  [learnedReadings, lesson, needsDictationSources],
  );
  const sentenceDictationItems = useMemo(
   () =>

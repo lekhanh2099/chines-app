@@ -4,7 +4,6 @@ import { useEffect, useMemo } from "react";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { useWordEdits } from "@/features/hanzihome/hooks/useLearningState";
 import { buildBusinessChineseReaderDocument } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
-import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
 import {
  isListeningSkillBookKey,
  type TextbookBookSummary,
@@ -146,15 +145,13 @@ export function BusinessChineseStudyWorkspace({
  return (
   <MandarinTtsProvider>
    <StudySheetProvider words={sheetWords}>
-    <ReaderPronunciationSessionProvider key={lesson.id}>
-     <BusinessChineseReader
-      key={readerDocument.id}
-      document={readerDocument}
-      bookKey={bookKey}
-      services={workspaceReaderServices}
-      disableSpeech={allTextSectionsHaveAudio}
-     />
-    </ReaderPronunciationSessionProvider>
+    <BusinessChineseReader
+     key={readerDocument.id}
+     document={readerDocument}
+     bookKey={bookKey}
+     services={workspaceReaderServices}
+     disableSpeech={allTextSectionsHaveAudio}
+    />
    </StudySheetProvider>
   </MandarinTtsProvider>
  );

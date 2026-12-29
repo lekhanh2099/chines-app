@@ -195,10 +195,17 @@ describe("/api/learning-state", () => {
   const editedAt = "2026-12-28T08:00:00.000Z";
   const wordEdits = { 注册: { pinyin: "zhùcè", editedAt } };
   const meaningEdits = { "row-1": { wordId: "注册", meaning: "ghi danh", editedAt } };
+  const readings = ["lao4"];
+  const readingEdits = {
+   "能落|1": { placeId: "p", clause: "能落", start: 1, text: "落", readings, editedAt },
+  };
+  const placePinyinEdits = { "row-1": { wordId: "落", pinyin: "lào", readings, editedAt } };
   const word = { hanzi: "押金", pinyin: "yājīn", meaning: "tiền cọc", createdAt: editedAt };
   const stored = {
    wordEdits,
    meaningEdits,
+   readingEdits,
+   placePinyinEdits,
    customVocab: [{ ...word, id: "saved-1", wordId: "押金", placeId: "row-2" }],
   };
 
@@ -213,6 +220,8 @@ describe("/api/learning-state", () => {
    lastLessonId: "lesson-1",
    wordEdits,
    meaningEdits,
+   readingEdits,
+   placePinyinEdits,
    customVocab: [
     { ...word, id: "saved-1", note: "mới", wordId: "押金", placeId: "row-2" },
     { ...word, id: "typed-1", hanzi: "内卷" },

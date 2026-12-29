@@ -84,6 +84,27 @@ const meaningEditSchema = z.object({
  editedAt: z.iso.datetime(),
 });
 
+const readingsSchema = z.array(z.string().regex(/^[a-zv]+[1-5]$/u)).min(1);
+
+/** How characters of a text read, with the words around them (`pronunciation/learned-readings.ts`). */
+const readingEditSchema = z.object({
+ placeId: z.string().min(1),
+ clause: z.string().min(1),
+ /** Where `text` starts in `clause`. */
+ start: z.number().int().nonnegative(),
+ text: z.string().min(1),
+ readings: readingsSchema,
+ editedAt: z.iso.datetime(),
+});
+
+/** How a store word reads at one place of the content. */
+const placePinyinEditSchema = z.object({
+ wordId: z.string().min(1),
+ pinyin: editedTextSchema,
+ readings: readingsSchema,
+ editedAt: z.iso.datetime(),
+});
+
 export const userLearningStateSchema = z.object({
  settings: z
   .object({
@@ -120,6 +141,9 @@ export const userLearningStateSchema = z.object({
    // themselves stay in the content files; undoing the last edit leaves an empty record.
    wordEdits: z.record(z.string().min(1), wordEditSchema).optional(),
    meaningEdits: z.record(z.string().min(1), meaningEditSchema).optional(),
+   // The pinyin the learner corrected: in a text by its words, and in a word row by its id.
+   readingEdits: z.record(z.string().min(1), readingEditSchema).optional(),
+   placePinyinEdits: z.record(z.string().min(1), placePinyinEditSchema).optional(),
   })
   .default({}),
  bookmarks: z
