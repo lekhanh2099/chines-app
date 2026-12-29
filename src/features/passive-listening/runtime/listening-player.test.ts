@@ -322,6 +322,47 @@ describe("the end of a track", () => {
  });
 });
 
+describe("on Android, behind a locked screen", () => {
+ const playPhone = async (...ids: string[]) => {
+  const opened = await openPage();
+  vi.stubGlobal("navigator", { mediaSession, userAgent: "Linux; Android 16" });
+  opened.player.playList(list(...ids));
+  const [audio, keeper] = audios;
+  await audio.arrive();
+  return { ...opened, audio, keeper };
+ };
+
+ it("always has an element that plays while the next track is being loaded", async () => {
+  const { currentId, audio, keeper } = await playPhone("a", "b");
+  expect(keeper).toMatchObject({ loop: true, paused: false });
+  await audio.end();
+  expect(currentId()).toBe("b");
+  expect(audio.readyState).toBe(0);
+  expect(keeper.paused).toBe(false);
+  await audio.arrive();
+  expect(audios).toHaveLength(2);
+ });
+
+ it("is silent for the phone too once the player is paused, at its end or closed", async () => {
+  const { player, audio, keeper } = await playPhone("a", "b");
+  player.toggle();
+  expect(keeper.paused).toBe(true);
+  player.toggle();
+  expect(keeper.paused).toBe(false);
+
+  player.setRepeat("off");
+  player.next();
+  await audio.arrive();
+  await audio.end();
+  expect(keeper.paused).toBe(true);
+
+  player.toggle();
+  expect(keeper.paused).toBe(false);
+  player.close();
+  expect(keeper.paused).toBe(true);
+ });
+});
+
 describe("previous and seeking", () => {
  it("goes to the start of a track first, and to the one before right after it", async () => {
   const { player, store, currentId, audio } = await playPage("a", "b");
