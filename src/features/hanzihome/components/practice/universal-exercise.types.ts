@@ -67,4 +67,6 @@ export type InteractionComponentProps = {
  readonly isCorrect?: boolean;
  readonly onChange: (value: string) => void;
  readonly onSubmit: () => void;
+ readonly onNext?: () => void;
+ readonly onRetry?: () => void;
 };

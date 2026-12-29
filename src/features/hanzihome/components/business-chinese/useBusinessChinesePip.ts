@@ -19,18 +19,28 @@ export function useBusinessChinesePip() {
  const [isInAppFloatingOpen, setIsInAppFloatingOpen] = useState(false);
  const [pipMode, setPipMode] = useState<UniversalPipMode>("vocab");
  const [dictationSectionId, setDictationSectionId] = useState<string | undefined>(undefined);
+ const [practiceScope, setPracticeScope] = useState<string | undefined>(undefined);
 
  const handleTogglePip = useCallback(
-  async (targetMode: UniversalPipMode = "vocab") => {
+  async (targetMode: UniversalPipMode = "vocab", nextPracticeScope?: string) => {
    setPipMode(targetMode);
+   if (targetMode === "practice") {
+    setPracticeScope(nextPracticeScope);
+   }
    if (isPipOpen) {
-    if (pipMode === targetMode) {
+    if (
+     pipMode === targetMode &&
+     (targetMode !== "practice" || practiceScope === nextPracticeScope)
+    ) {
      closePip();
     }
     return;
    }
    if (isInAppFloatingOpen) {
-    if (pipMode === targetMode) {
+    if (
+     pipMode === targetMode &&
+     (targetMode !== "practice" || practiceScope === nextPracticeScope)
+    ) {
      setIsInAppFloatingOpen(false);
     }
     return;
@@ -44,7 +54,7 @@ export function useBusinessChinesePip() {
     setIsInAppFloatingOpen(true);
    }
   },
-  [closePip, isInAppFloatingOpen, isPipOpen, isPipSupported, openPip, pipMode],
+  [closePip, isInAppFloatingOpen, isPipOpen, isPipSupported, openPip, pipMode, practiceScope],
  );
 
  return {
@@ -56,6 +66,7 @@ export function useBusinessChinesePip() {
   pipMode,
   dictationSectionId,
   setDictationSectionId,
+  practiceScope,
   handleTogglePip,
  };
 }

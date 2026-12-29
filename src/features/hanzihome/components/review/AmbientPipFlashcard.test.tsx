@@ -79,6 +79,7 @@ describe("AmbientPipFlashcard", () => {
   expect(html).toContain(`1/${reviewLesson.vocab.length}`);
   expect(html.replace(/<[^>]*>/g, "")).toContain(reviewLesson.vocab[0]?.hanzi);
   expect(html).toContain("Nhấn đúp để đọc từ chữ");
+  expect(html).toContain('aria-label="Bật xáo trộn thẻ"');
  });
 
  it("shows the source and Vietnamese example on the back of a supplemental card", () => {

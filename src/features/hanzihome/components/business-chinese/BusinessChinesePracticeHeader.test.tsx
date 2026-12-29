@@ -17,6 +17,7 @@ import type { UniversalExerciseItem } from "@/features/hanzihome/components/prac
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import { loadAppMessages } from "@/i18n/messages";
 import { BusinessChinesePracticeHeader } from "./BusinessChinesePracticeHeader";
+import type { BusinessChinesePipControls } from "./useBusinessChinesePip";
 import { LessonExercisesStrip } from "./LessonExercisesStrip";
 
 const messages = await loadAppMessages("vi");
@@ -81,6 +82,7 @@ function renderHeader(scores: Record<string, number>) {
     pipMode: "practice",
     dictationSectionId: undefined,
     setDictationSectionId: vi.fn(),
+    practiceScope: undefined,
     handleTogglePip: vi.fn(),
    }}
   />,
@@ -116,6 +118,57 @@ describe("progress above the exercises of a lesson", () => {
   const markup = renderHeader({});
   expect(markup).toContain("Luyện tập từng câu (2 câu)");
   expect(markup).not.toContain("Hiện bài làm cũ");
+ });
+
+ it("renders the answers-only toggle when the practice section has answer keys", () => {
+  const keyedLesson: TextbookLesson = {
+   ...lesson,
+   sections: [
+    {
+     id: "practice",
+     title: "Bài tập",
+     category: "practice",
+     blocks: [{ id: "q1", type: "paragraph", text: "1. 我们____合作。 → 长期", rows: [] }],
+    },
+   ],
+  };
+  const pip: BusinessChinesePipControls = {
+   isPipOpen: false,
+   pipWindow: null,
+   closePip: vi.fn(),
+   isInAppFloatingOpen: false,
+   setIsInAppFloatingOpen: vi.fn(),
+   pipMode: "practice",
+   dictationSectionId: undefined,
+   setDictationSectionId: vi.fn(),
+   practiceScope: undefined,
+   handleTogglePip: vi.fn(),
+  };
+  const baseProps = {
+   lesson: keyedLesson,
+   sections: keyedLesson.sections,
+   canonicalVocabularyTableIds: [],
+   translationSegments: [],
+   dictationEntryCount: 0,
+   practiceItems: [cloze("q1")],
+   openedItems: [],
+   onOpenItems: vi.fn(),
+   onSelectSection: vi.fn(),
+   onOpenReviewMode: vi.fn(),
+   onToggleAnswersOnly: vi.fn(),
+   pip,
+  };
+  const offMarkup = renderWithScores(
+   {},
+   <BusinessChinesePracticeHeader {...baseProps} isAnswersOnly={false} />,
+  );
+  expect(offMarkup).toContain("Xem toàn bộ đáp án");
+
+  const onMarkup = renderWithScores(
+   {},
+   <BusinessChinesePracticeHeader {...baseProps} isAnswersOnly />,
+  );
+  expect(onMarkup).toContain("Hiện lại câu hỏi");
  });
 });
 

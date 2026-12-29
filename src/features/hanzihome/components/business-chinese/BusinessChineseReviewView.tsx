@@ -7,6 +7,7 @@ import {
  LessonReviewHub,
  type LessonReviewMode,
 } from "@/features/hanzihome/components/review/LessonReviewHub";
+import { CONTEXTUAL_PIP_PRACTICE_SCOPE } from "@/features/hanzihome/components/review/pip-exercise-utils";
 import type { UniversalAmbientPipProps } from "@/features/hanzihome/components/review/UniversalAmbientPip";
 import type {
  DictationSource,
@@ -112,7 +113,11 @@ export function BusinessChineseReviewView({
    }
    pip={{
     isOpen: isAnyPipOpen,
-    onToggle: (mode) => void handleTogglePip(mode),
+    onToggle: (mode) =>
+     void handleTogglePip(
+      mode,
+      mode === "practice" && reviewMode === "drills" ? CONTEXTUAL_PIP_PRACTICE_SCOPE : undefined,
+     ),
     onClose: () => {
      if (isPipOpen) closePip();
      if (isInAppFloatingOpen) setIsInAppFloatingOpen(false);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import { CheckCircle2, Volume2 } from "lucide-react";
+import { CheckCircle2, Shuffle, Volume2 } from "lucide-react";
 import { Card } from "@/components/ui/layout/card";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
@@ -53,6 +53,9 @@ export function UniversalExerciseRunner({
   currentAnswer,
   currentEvaluation,
   isCurrentSubmitted,
+  isCurrentRequeued,
+  isShuffled,
+  canShuffle,
   evaluations,
   isCompleted,
   speak,
@@ -60,17 +63,40 @@ export function UniversalExerciseRunner({
   handleCheckCurrent,
   handleNext,
   handlePrev,
+  handleRetryCurrent,
+  handleToggleShuffle,
   handleRetryMistakes,
   handleRestartAll,
  } = session;
 
- // Keyboard shortcuts (Enter to check/next, Left/Right arrows)
+ // Keyboard shortcuts (Enter check/next, Esc retry, Ctrl/Cmd+Arrows or Arrows prev/next)
  useEffect(() => {
   const handleKeyDown = (e: KeyboardEvent) => {
-   // An answer field submits itself, and the page may hold fields of other exercises.
+   if (e.isComposing) return;
+
+   if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+    if (e.key === "ArrowLeft" && currentIndex > 0) {
+     e.preventDefault();
+     handlePrev();
+     return;
+    }
+    if (e.key === "ArrowRight" && currentIndex + 1 < totalCount) {
+     e.preventDefault();
+     handleNext();
+     return;
+    }
+   }
+
+   // An answer field handles its own Enter/Esc, and the page may hold fields of other exercises.
    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
-   if (e.key === "Enter" && !e.isComposing) {
+   if (e.key === "Escape" && isCurrentSubmitted && currentEvaluation === false) {
+    e.preventDefault();
+    handleRetryCurrent();
+    return;
+   }
+
+   if (e.key === "Enter") {
     e.preventDefault();
     if (!isCurrentSubmitted) {
      if (currentAnswer.trim()) {
@@ -95,10 +121,12 @@ export function UniversalExerciseRunner({
   return () => window.removeEventListener("keydown", handleKeyDown);
  }, [
   currentAnswer,
+  currentEvaluation,
   currentIndex,
   handleCheckCurrent,
   handleNext,
   handlePrev,
+  handleRetryCurrent,
   isCurrentSubmitted,
   totalCount,
  ]);
@@ -130,6 +158,9 @@ export function UniversalExerciseRunner({
  if (!currentItem) return null;
 
  const InteractionView = INTERACTION_REGISTRY[currentItem.interaction.type];
+ const hasInlineClozeSentence =
+  currentItem.interaction.type === "cloze" &&
+  Boolean(currentItem.interaction.preText || currentItem.interaction.postText);
  const progressPercent = ((currentIndex + 1) / totalCount) * 100;
  const correctCount = Array.from(evaluations.values()).filter(Boolean).length;
 
@@ -156,6 +187,16 @@ export function UniversalExerciseRunner({
       <Badge variant="accent" size="md" casing="natural">
        {`Câu ${currentIndex + 1} / ${totalCount}`}
       </Badge>
+      {isCurrentRequeued ? (
+       <Badge
+        variant="danger"
+        size="sm"
+        casing="natural"
+        title="Câu bạn vừa làm sai, luyện lại ngay"
+       >
+        làm lại
+       </Badge>
+      ) : null}
       {currentItem.title ? (
        <StudyInstructionText tone="secondary" weight="bold">
         {currentItem.title}
@@ -169,6 +210,21 @@ export function UniversalExerciseRunner({
         <CheckCircle2 className="size-3.5 text-success" />
         <span>{`${correctCount}/${evaluations.size} đúng`}</span>
        </div>
+      ) : null}
+      {canShuffle ? (
+       <Button
+        type="button"
+        variant={isShuffled ? "active" : "ghost"}
+        size="toolbar"
+        onClick={handleToggleShuffle}
+        title={
+         isShuffled ? "Đang xáo trộn (Bấm để theo thứ tự gốc)" : "Xáo trộn câu hỏi (Ngẫu nhiên)"
+        }
+        aria-label={isShuffled ? "Tắt xáo trộn câu hỏi" : "Bật xáo trộn câu hỏi"}
+        aria-pressed={isShuffled}
+       >
+        <Shuffle className="size-3.5" />
+       </Button>
       ) : null}
       {extraActions}
      </div>
@@ -186,53 +242,63 @@ export function UniversalExerciseRunner({
    {/* Main Interactive Question Card */}
    <Card variant="default" padding="md" className="grid gap-4">
     {/* Prompt Area */}
-    <div className="grid gap-2">
-     <div className="flex items-start justify-between gap-2">
-      <div className="grid gap-1 flex-1">
-       <HanziText as="h3" size="large" weight="bold" leading="relaxed">
-        {currentItem.prompt}
-       </HanziText>
-       {currentItem.promptTranslation ? (
-        <StudyInstructionText tone="secondary" variant="bodySmall">
-         {currentItem.promptTranslation}
-        </StudyInstructionText>
+    {!hasInlineClozeSentence ||
+    currentItem.promptTranslation ||
+    currentItem.hint ||
+    currentItem.audioText ? (
+     <div className="grid gap-2">
+      <div className="flex items-start justify-between gap-2">
+       <div className="grid flex-1 gap-1">
+        {!hasInlineClozeSentence ? (
+         <HanziText as="h3" size="large" weight="bold" leading="relaxed">
+          {currentItem.prompt}
+         </HanziText>
+        ) : null}
+        {currentItem.promptTranslation ? (
+         <StudyInstructionText tone="secondary" variant="bodySmall">
+          {currentItem.promptTranslation}
+         </StudyInstructionText>
+        ) : null}
+       </div>
+
+       {currentItem.audioText ? (
+        <Button
+         type="button"
+         variant="ghost"
+         size="icon-xs"
+         onClick={() => {
+          if (currentItem.audioText)
+           speak(isCurrentSubmitted ? currentItem.audioText : currentItem.prompt);
+         }}
+         aria-label="Phát âm câu hỏi"
+        >
+         <Volume2 className="size-4 text-muted-foreground hover:text-primary" />
+        </Button>
        ) : null}
       </div>
 
-      {currentItem.audioText ? (
-       <Button
-        type="button"
-        variant="ghost"
-        size="icon-xs"
-        onClick={() => {
-         if (currentItem.audioText)
-          speak(isCurrentSubmitted ? currentItem.audioText : currentItem.prompt);
-        }}
-        aria-label="Phát âm câu hỏi"
-       >
-        <Volume2 className="size-4 text-muted-foreground hover:text-primary" />
-       </Button>
+      {currentItem.hint ? (
+       <div className="flex items-center gap-1.5 pt-0.5">
+        <Badge variant="default" size="sm" casing="natural">
+         {`Gợi ý: ${currentItem.hint}`}
+        </Badge>
+       </div>
       ) : null}
      </div>
-
-     {currentItem.hint ? (
-      <div className="flex items-center gap-1.5 pt-0.5">
-       <Badge variant="default" size="sm" casing="natural">
-        {`Gợi ý: ${currentItem.hint}`}
-       </Badge>
-      </div>
-     ) : null}
-    </div>
+    ) : null}
 
     {/* Render the interaction component via Registry without any switch or if/else */}
     <div className="pt-1">
      <InteractionView
+      key={`${currentItem.id}:${currentIndex}`}
       item={currentItem}
       value={currentAnswer}
       isSubmitted={isCurrentSubmitted}
       isCorrect={currentEvaluation}
       onChange={handleAnswerChange}
       onSubmit={handleCheckCurrent}
+      onNext={handleNext}
+      onRetry={handleRetryCurrent}
      />
     </div>
 

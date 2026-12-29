@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/actions/button";
 import { Typography } from "@/components/ui/display/typography";
 import { Separator } from "@/components/ui/layout/separator";
@@ -25,6 +25,7 @@ import {
  type OpenedPractice,
  type PracticeMaterials,
 } from "./BusinessChinesePracticeHeader";
+import { BusinessChinesePracticeAnswerKey } from "./BusinessChinesePracticeAnswerKey";
 import { BusinessChineseReader } from "./BusinessChineseReader";
 import { BusinessChineseSection } from "./BusinessChineseSection";
 import { LessonExercisesStrip } from "./LessonExercisesStrip";
@@ -132,6 +133,8 @@ export function BusinessChineseSectionsView({
   otherSectionServices: ReaderServices;
   pip: BusinessChinesePipControls;
  }) {
+ const [answersOnlyLessonId, setAnswersOnlyLessonId] = useState<string | null>(null);
+ const isAnswersOnly = activeView === "practice" && answersOnlyLessonId === lesson.id;
  const deferBelowFoldSections = activeView === "all" && visibleSections.length >= 4;
  const sectionBudgets = splitGlyphBudget(
   useGlyphBudget(),
@@ -159,76 +162,96 @@ export function BusinessChineseSectionsView({
      dictationEntryCount={dictationEntryCount}
      practiceItems={practiceItems}
      openedItems={openedItems}
-     onOpenItems={onOpenItems}
+     onOpenItems={(items) => {
+      if (items.length > 0) setAnswersOnlyLessonId(null);
+      onOpenItems(items);
+     }}
      pip={pip}
      onOpenReviewMode={onOpenReviewMode}
+     isAnswersOnly={isAnswersOnly}
+     onToggleAnswersOnly={() => {
+      if (!isAnswersOnly) {
+       onOpenItems([]);
+       setAnswersOnlyLessonId(lesson.id);
+      } else {
+       setAnswersOnlyLessonId(null);
+      }
+     }}
     />
    ) : null}
-   {isListeningSkillBookKey(lesson.bookKey) ? (
+   {isListeningSkillBookKey(lesson.bookKey) && !isAnswersOnly ? (
     <LessonExercisesStrip
      sections={visibleSections}
      canonicalVocabularyTableIds={canonicalVocabularyTableIds}
      onSelectSection={onSelectSection}
     />
    ) : null}
-   {visibleSections.map((section, index) => {
-    const hasCanonicalVocabTable = section.blocks.some(
-     (block) => block.id === canonicalVocabularyTableIds[0],
-    );
-    const shouldDeferSection =
-     deferBelowFoldSections &&
-     index >= 2 &&
-     section.category !== "text" &&
-     !hasCanonicalVocabTable &&
-     section.blocks.length >= 40;
-    const isSectionRevealed = !shouldDeferSection || revealedSectionIds.has(section.id);
+   {isAnswersOnly ? (
+    <BusinessChinesePracticeAnswerKey
+     sections={visibleSections}
+     displayMode={displayMode}
+     canonicalVocabularyTableIds={canonicalVocabularyTableIds}
+    />
+   ) : (
+    visibleSections.map((section, index) => {
+     const hasCanonicalVocabTable = section.blocks.some(
+      (block) => block.id === canonicalVocabularyTableIds[0],
+     );
+     const shouldDeferSection =
+      deferBelowFoldSections &&
+      index >= 2 &&
+      section.category !== "text" &&
+      !hasCanonicalVocabTable &&
+      section.blocks.length >= 40;
+     const isSectionRevealed = !shouldDeferSection || revealedSectionIds.has(section.id);
 
-    const renderSectionBody = () => (
-     <BusinessChineseSection
-      section={section}
-      displayMode={displayMode}
-      translations={translations}
-      canonicalVocabularyTableIds={canonicalVocabularyTableIds}
-      deferLayout={!showGrammarNavigation}
-      vocabularyPreview={
-       hasCanonicalVocabTable ? (
-        <TextbookVocabularyPreview
-         vocabulary={lesson.vocab}
-         displayMode={displayMode}
-         onOpenVocabulary={activeView === "all" ? () => onActiveViewChange("vocab") : undefined}
-        />
-       ) : undefined
-      }
-     />
-    );
-    return (
-     <GlyphBudgetProvider key={section.id} value={sectionBudgets[index] ?? 0}>
-      {section.category === "text" ? (
-       <div className={cn("grid min-w-0 gap-2", !section.audio && "content-auto")}>
-        {section.audio ? <LessonAudioPlayer audio={section.audio} /> : null}
-        <BusinessChineseReader
-         bookKey={bookKey}
-         document={sectionDocuments.get(section.id) ?? textReaderDocument}
-         services={index === 0 ? firstSectionServices : otherSectionServices}
-         stickyToolbar={!section.audio}
-         disableSpeech={Boolean(section.audio)}
-        />
-       </div>
-      ) : shouldDeferSection ? (
-       <DeferredLessonSection
-        section={section}
-        revealed={isSectionRevealed}
-        onReveal={onRevealSection}
-       >
-        {isSectionRevealed ? <WaitingBlocks>{renderSectionBody()}</WaitingBlocks> : null}
-       </DeferredLessonSection>
-      ) : (
-       renderSectionBody()
-      )}
-      {index < visibleSections.length - 1 ? <Separator /> : null}
-     </GlyphBudgetProvider>
-    );
-   })}
+     const renderSectionBody = () => (
+      <BusinessChineseSection
+       section={section}
+       displayMode={displayMode}
+       translations={translations}
+       canonicalVocabularyTableIds={canonicalVocabularyTableIds}
+       deferLayout={!showGrammarNavigation}
+       vocabularyPreview={
+        hasCanonicalVocabTable ? (
+         <TextbookVocabularyPreview
+          vocabulary={lesson.vocab}
+          displayMode={displayMode}
+          onOpenVocabulary={activeView === "all" ? () => onActiveViewChange("vocab") : undefined}
+         />
+        ) : undefined
+       }
+      />
+     );
+     return (
+      <GlyphBudgetProvider key={section.id} value={sectionBudgets[index] ?? 0}>
+       {section.category === "text" ? (
+        <div className={cn("grid min-w-0 gap-2", !section.audio && "content-auto")}>
+         {section.audio ? <LessonAudioPlayer audio={section.audio} /> : null}
+         <BusinessChineseReader
+          bookKey={bookKey}
+          document={sectionDocuments.get(section.id) ?? textReaderDocument}
+          services={index === 0 ? firstSectionServices : otherSectionServices}
+          stickyToolbar={!section.audio}
+          disableSpeech={Boolean(section.audio)}
+         />
+        </div>
+       ) : shouldDeferSection ? (
+        <DeferredLessonSection
+         section={section}
+         revealed={isSectionRevealed}
+         onReveal={onRevealSection}
+        >
+         {isSectionRevealed ? <WaitingBlocks>{renderSectionBody()}</WaitingBlocks> : null}
+        </DeferredLessonSection>
+       ) : (
+        renderSectionBody()
+       )}
+       {index < visibleSections.length - 1 ? <Separator /> : null}
+      </GlyphBudgetProvider>
+     );
+    })
+   )}
   </div>
  );
 }

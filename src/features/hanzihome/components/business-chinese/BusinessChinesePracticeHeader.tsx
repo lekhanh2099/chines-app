@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import dynamic from "next/dynamic";
 import { useSelector } from "@tanstack/react-store";
 import { useTranslations } from "next-intl";
-import { PictureInPicture2, Sparkles } from "lucide-react";
+import { Eye, EyeOff, PictureInPicture2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { AppLoading } from "@/components/ui/feedback/app-loading";
 import { restoreUniversalAnswer } from "@/features/hanzihome/components/practice/universal-exercise-adapter";
@@ -17,6 +17,7 @@ import type { TranslationSegment } from "@/features/hanzihome/practice/translati
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import { cn } from "@/lib/utils";
 import { CompactSectionNavigation } from "./BusinessChineseSectionNavigation";
+import { extractPracticeAnswerGroups } from "./BusinessChinesePracticeAnswerKey";
 import { useLessonExerciseResults } from "./LessonExerciseResults";
 import { businessChineseVisibleBlocks } from "./business-chinese-study-utils";
 import { answerableExerciseIds } from "./textbook-exercises";
@@ -51,11 +52,16 @@ type PracticeHeaderProps = PracticeMaterials &
   onSelectSection: (sectionId: string) => void;
   pip: BusinessChinesePipControls;
   onOpenReviewMode: (mode: LessonReviewMode) => void;
+  isAnswersOnly?: boolean;
+  onToggleAnswersOnly?: () => void;
  };
 
-/** Launchers above the exercises: in-page jumps, step-by-step practice, PiP, translation, dictation. */
+/** Launchers above the exercises: in-page jumps, step-by-step practice, answers-only, PiP, translation, dictation. */
 function PracticeToolbar({
  practiceSubheadings,
+ hasAnswerKey,
+ isAnswersOnly = false,
+ onToggleAnswersOnly,
  onSelectSection,
  translationSegments,
  dictationEntryCount,
@@ -67,6 +73,7 @@ function PracticeToolbar({
  className,
 }: Omit<PracticeHeaderProps, "lesson" | "sections" | "canonicalVocabularyTableIds"> & {
  practiceSubheadings: readonly Pick<TextbookLesson["sections"][number], "id" | "title">[];
+ hasAnswerKey: boolean;
  className?: string;
 }) {
  const t = useTranslations("BusinessChinese");
@@ -92,6 +99,21 @@ function PracticeToolbar({
     </Button>
    ) : null}
    <CompactSectionNavigation sections={practiceSubheadings} onSelect={onSelectSection} />
+   {hasAnswerKey && onToggleAnswersOnly ? (
+    <Button
+     type="button"
+     size="toolbar"
+     variant={isAnswersOnly ? "active" : "outline"}
+     aria-pressed={isAnswersOnly}
+     onClick={onToggleAnswersOnly}
+     title={
+      isAnswersOnly ? "Quay lại danh sách câu hỏi bài tập" : "Ẩn câu hỏi, chỉ xem toàn bộ đáp án"
+     }
+    >
+     {isAnswersOnly ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+     <span>{isAnswersOnly ? "Hiện lại câu hỏi" : "Xem toàn bộ đáp án"}</span>
+    </Button>
+   ) : null}
    {practiceItems.length > 0 ? (
     <Button
      type="button"
@@ -155,13 +177,20 @@ export function BusinessChinesePracticeHeader({
  const t = useTranslations("SavedAnswers");
  const { status, answers, waitingCount, record } = useLessonExerciseResults();
  const { isShown, round } = useSelector(previousAnswersStore, (state) => state);
- const practiceSubheadings = sections.flatMap((section) =>
-  section.category === "practice"
-   ? businessChineseVisibleBlocks(section, canonicalVocabularyTableIds)
-      .filter((block) => block.type === "subheading")
-      .map((block) => ({ id: block.id, title: block.text }))
-   : [],
+ const answerGroups = useMemo(
+  () => extractPracticeAnswerGroups(sections, canonicalVocabularyTableIds),
+  [canonicalVocabularyTableIds, sections],
  );
+ const hasAnswerKey = answerGroups.length > 0;
+ const practiceSubheadings = toolbar.isAnswersOnly
+  ? answerGroups.map((group) => ({ id: group.id, title: group.title }))
+  : sections.flatMap((section) =>
+     section.category === "practice"
+      ? businessChineseVisibleBlocks(section, canonicalVocabularyTableIds)
+         .filter((block) => block.type === "subheading")
+         .map((block) => ({ id: block.id, title: block.text }))
+      : [],
+    );
  const undoneItems = useMemo(
   () => practiceItems.filter(({ id }) => !answers.has(id)),
   [answers, practiceItems],
@@ -182,6 +211,7 @@ export function BusinessChinesePracticeHeader({
 
  if (
   practiceSubheadings.length <= 1 &&
+  !hasAnswerKey &&
   translationSegments.length === 0 &&
   dictationEntryCount === 0 &&
   practiceItems.length === 0
@@ -202,6 +232,7 @@ export function BusinessChinesePracticeHeader({
    <PracticeToolbar
     {...toolbar}
     practiceSubheadings={practiceSubheadings}
+    hasAnswerKey={hasAnswerKey}
     className={showsProgress ? undefined : "border-b border-border-subtle pb-2"}
    />
    {showsProgress ? (

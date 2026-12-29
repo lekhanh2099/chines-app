@@ -31,8 +31,10 @@ export function ReorderInteractionView({
    selectedIndices.push(tokenIndex);
   });
 
+ const isLocked = isSubmitted && isCorrect === true;
+
  const handleToggleToken = (index: number) => {
-  if (isSubmitted) return;
+  if (isLocked) return;
 
   if (selectedIndices.includes(index)) {
    const next = selectedIndices.filter((i) => i !== index);
@@ -46,7 +48,7 @@ export function ReorderInteractionView({
  };
 
  const handleReset = () => {
-  if (isSubmitted) return;
+  if (isLocked) return;
   onChange("");
  };
 
@@ -72,7 +74,7 @@ export function ReorderInteractionView({
          type="button"
          variant="default"
          size="compact"
-         disabled={isSubmitted}
+         disabled={isLocked}
          onClick={() => handleToggleToken(tokenIndex)}
         >
          {tokenText}
@@ -94,7 +96,7 @@ export function ReorderInteractionView({
         type="button"
         variant="outline"
         size="compact"
-        disabled={isSubmitted || isUsed}
+        disabled={isLocked || isUsed}
         onClick={() => handleToggleToken(index)}
        >
         {token}
@@ -103,7 +105,7 @@ export function ReorderInteractionView({
      })}
     </div>
 
-    {!isSubmitted && selectedIndices.length > 0 ? (
+    {!isLocked && selectedIndices.length > 0 ? (
      <Button
       type="button"
       variant="ghost"

@@ -38,16 +38,30 @@ export function UniversalExerciseActionBar({
 
    <div className="flex items-center gap-2">
     {!isCurrentSubmitted ? (
-     <Button
-      type="button"
-      variant="default"
-      size="compact"
-      disabled={!currentAnswer.trim()}
-      onClick={handleCheckCurrent}
-     >
-      <span>Kiểm tra</span>
-      <span className="hidden text-xs opacity-70 sm:inline">(Enter)</span>
-     </Button>
+     <>
+      <Button
+       type="button"
+       variant="default"
+       size="compact"
+       disabled={!currentAnswer.trim()}
+       onClick={handleCheckCurrent}
+      >
+       <span>Kiểm tra</span>
+       <span className="hidden text-xs opacity-70 sm:inline">(Enter)</span>
+      </Button>
+      {currentIndex + 1 < totalCount ? (
+       <Button
+        type="button"
+        variant="ghost"
+        size="compact"
+        onClick={handleNext}
+        aria-label="Bỏ qua sang câu tiếp theo"
+       >
+        <span>Bỏ qua</span>
+        <ChevronRight className="size-4" />
+       </Button>
+      ) : null}
+     </>
     ) : (
      <>
       {currentEvaluation === false ? (

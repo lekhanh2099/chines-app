@@ -38,18 +38,32 @@ export function AmbientPipExerciseFooter({
 
    <div className="flex items-center gap-1.5">
     {!isCurrentSubmitted ? (
-     <Button
-      type="button"
-      variant="default"
-      size="compact"
-      onClick={handleCheckCurrent}
-      disabled={!currentAnswer.trim()}
-     >
-      <span>Kiểm tra</span>
-     </Button>
+     <>
+      <Button
+       type="button"
+       variant="default"
+       size="compact"
+       onClick={handleCheckCurrent}
+       disabled={!currentAnswer.trim()}
+      >
+       <span>Kiểm tra</span>
+      </Button>
+      {currentIndex + 1 < totalCount ? (
+       <Button
+        type="button"
+        variant="ghost"
+        size="compact"
+        onClick={handleNext}
+        aria-label="Câu tiếp theo"
+       >
+        <span className="hidden sm:inline">Tiếp</span>
+        <ChevronRight className="size-3.5" />
+       </Button>
+      ) : null}
+     </>
     ) : (
      <>
-      {!currentEvaluation ? (
+      {currentEvaluation === false ? (
        <Button
         type="button"
         variant="outline"

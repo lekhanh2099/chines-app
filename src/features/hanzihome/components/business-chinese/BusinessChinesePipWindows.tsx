@@ -31,6 +31,7 @@ export function BusinessChinesePipWindows({
   setIsInAppFloatingOpen,
   pipMode,
   dictationSectionId,
+  practiceScope,
  } = pip;
  return (
   <>
@@ -45,6 +46,7 @@ export function BusinessChinesePipWindows({
         initialSentenceSectionId={dictationSectionId}
         grammarItems={grammarItems}
         practiceItems={practiceItems}
+        initialPracticeScope={practiceScope}
         onClose={closePip}
         portalContainer={pipWindow.document.body}
        />,
@@ -61,6 +63,7 @@ export function BusinessChinesePipWindows({
      initialSentenceSectionId={dictationSectionId}
      grammarItems={grammarItems}
      practiceItems={practiceItems}
+     initialPracticeScope={practiceScope}
      onClose={() => setIsInAppFloatingOpen(false)}
      isFloatingInApp
     />
