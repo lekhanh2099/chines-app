@@ -70,6 +70,8 @@ export function keepUnsentWordSettings(
    ...(customVocab ? { customVocab } : {}),
    wordEdits: sent.settings.wordEdits ?? stored.settings.wordEdits,
    meaningEdits: sent.settings.meaningEdits ?? stored.settings.meaningEdits,
+   readingEdits: sent.settings.readingEdits ?? stored.settings.readingEdits,
+   placePinyinEdits: sent.settings.placePinyinEdits ?? stored.settings.placePinyinEdits,
   },
  };
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearnedReadings } from "@/features/hanzihome/pronunciation/LearnedReadingsProvider";
 import { useEffect, useEffectEvent, useRef, type KeyboardEventHandler } from "react";
 import { ArrowRight, Lightbulb, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -122,7 +123,9 @@ export function LessonDictationSentenceEditor({
  };
 
  const showsPrevious = !isChecked && previous !== undefined;
- const tokens = isChecked && attempt ? annotateDictationDiff(entry.zh, attempt.answer) : [];
+ const learnedReadings = useLearnedReadings();
+ const tokens =
+  isChecked && attempt ? annotateDictationDiff(entry.zh, attempt.answer, learnedReadings) : [];
 
  return (
   <div className="grid min-w-0 gap-3">

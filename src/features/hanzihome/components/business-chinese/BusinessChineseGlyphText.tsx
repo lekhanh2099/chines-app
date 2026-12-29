@@ -35,18 +35,16 @@ import {
  type ContextualPronunciationAnalysis,
  type ContextualPronunciationGlyph,
 } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
-import { getChineseSpeechSegments } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import {
- useReaderPronunciationSessionActions,
- useReaderPronunciationSessionOverrides,
-} from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
+ isWordOfPlace,
+ LearnerPronunciationReview,
+ type WordPlace,
+} from "@/features/hanzihome/pronunciation/LearnerPronunciationReview";
+import { useLearnedReadings } from "@/features/hanzihome/pronunciation/LearnedReadingsProvider";
+import { getChineseSpeechSegments } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import { defaultTextbookDisplaySettings } from "@/features/hanzihome/utils/learning-state";
 import type { ReaderSegment } from "@/features/reader/model/reader-document.types";
 import { useReaderCommands, useReaderSelector } from "@/features/reader/runtime/reader-context";
-import {
- ReaderPronunciationReviewPopover,
- type ReaderPronunciationSaveInput,
-} from "@/features/reading/components/ReaderPronunciationReviewPopover";
 import type { ReaderSurfacePronunciationTarget } from "@/features/reading/model/reading-interactions";
 import { cn } from "@/lib/utils";
 import { BusinessChineseAnnotationsContext } from "./business-chinese-annotations-context";
@@ -66,6 +64,8 @@ export type BusinessChineseTextProps = {
  compactHanzi?: boolean;
  learnerContent?: boolean;
  speakable?: boolean;
+ /** The content row that `text` is the word of. */
+ place?: WordPlace;
 };
 
 export const practiceBlankPattern = /[_＿]{3,}/u;
@@ -134,6 +134,7 @@ export function BusinessChineseGlyphText({
  compactHanzi = false,
  learnerContent = false,
  speakable: speakableProp,
+ place,
 }: BusinessChineseTextProps) {
  const { displayMode, showPinyin } = useMemo(
   () =>
@@ -148,8 +149,8 @@ export function BusinessChineseGlyphText({
  );
  const annotationsContext = useContext(BusinessChineseAnnotationsContext);
  const tts = useOptionalMandarinTtsControls();
- const pronunciationSessionActions = useReaderPronunciationSessionActions();
- const pronunciationOverrides = useReaderPronunciationSessionOverrides(pronunciationId);
+ const learnedReadings = useLearnedReadings();
+ const placeId = isWordOfPlace(place, text) ? place.id : pronunciationId;
  const readerCommands = useReaderCommands();
  const canPlayFromCharacter = useReaderSelector(
   (state) =>
@@ -183,9 +184,9 @@ export function BusinessChineseGlyphText({
    analyzeContextualPronunciation({
     text,
     sourcePinyin: sourcePinyin ?? null,
-    overrides: pronunciationOverrides,
+    overrides: learnedReadings({ placeId, text, sourcePinyin }),
    }),
-  [pronunciationOverrides, sourcePinyin, text],
+  [learnedReadings, placeId, sourcePinyin, text],
  );
  const playbackStartCharacterIndex = Array.from(text.slice(0, playbackStartOffset)).length;
  const activeCharacterIndex =
@@ -209,30 +210,6 @@ export function BusinessChineseGlyphText({
   },
   [analysis, segment],
  );
- const savePronunciation = useCallback(
-  (input: ReaderPronunciationSaveInput) => {
-   pronunciationSessionActions.upsert(pronunciationId, text, input);
-   setPronunciationPreview(null);
-  },
-  [pronunciationId, pronunciationSessionActions, text],
- );
- const resetPronunciation = useCallback(() => {
-  if (pronunciationPreview === null) return;
-  const token = pronunciationPreview.analysis.tokens.find(
-   (item) =>
-    item.type === "hanzi" &&
-    item.start <= pronunciationPreview.glyph.start &&
-    item.end >= pronunciationPreview.glyph.end,
-  );
-  pronunciationSessionActions.remove(
-   pronunciationId,
-   token?.start ?? pronunciationPreview.glyph.start,
-   token?.end ?? pronunciationPreview.glyph.end,
-  );
-  setPronunciationPreview(null);
- }, [pronunciationId, pronunciationPreview, pronunciationSessionActions]);
- const pronunciationConfirmed =
-  pronunciationPreview?.glyph.evidence.includes("manual-override") ?? false;
  const playFromGlyph =
   speakable && (canPlayFromCharacter || tts)
    ? (start: number) => {
@@ -281,13 +258,10 @@ export function BusinessChineseGlyphText({
     {content}
    </BusinessChineseTextHeading>
    {pronunciationPreview ? (
-    <ReaderPronunciationReviewPopover
+    <LearnerPronunciationReview
      target={pronunciationPreview}
-     confirmed={pronunciationConfirmed}
-     saveScope="session"
+     word={place}
      onClose={() => setPronunciationPreview(null)}
-     onSave={savePronunciation}
-     onReset={pronunciationConfirmed ? resetPronunciation : undefined}
     />
    ) : null}
   </>

@@ -82,7 +82,8 @@ Answers, annotations, notes and progress in the database name content by id only
   `hanzihome_word_pinyin_key` serves the retired tables; keep both identical while
   those exist (`word-key.test.ts`).
 - What a learner adds, changes or saves is not shared content. It stays in
-  `user_learning_state.settings` (`customVocab`, `wordEdits`, `meaningEdits`) and is
+  `user_learning_state.settings` (`customVocab`, `wordEdits`, `meaningEdits`,
+  `placePinyinEdits`) and is
   laid over the words by `vocabulary-index/learner-words.ts`. A screen that shows
   words of the content MUST show them through it.
 

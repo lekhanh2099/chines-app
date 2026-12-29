@@ -10,7 +10,7 @@ import type { ReaderDocumentModel } from "@/features/reader/model/reader-documen
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
 import type { ReaderDisplayAdapter } from "@/features/reader/model/reader-display";
 import { useMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
-import { useReaderSessionPronunciation } from "@/features/reading/hooks/useReaderSessionPronunciation";
+import { useReaderPronunciation } from "@/features/reading/hooks/useReaderPronunciation";
 import { useReadingSourceTarget } from "@/features/reading/hooks/useReadingSourceTarget";
 import { useLessonAnnotationContext } from "../annotations/LessonAnnotationProvider";
 import { useLearningState } from "../hooks/useLearningState";
@@ -74,10 +74,7 @@ export function useLessonReader({
  );
  const speech = useMandarinReaderSpeechService();
  const annotationContext = useLessonAnnotationContext();
- const pronunciation = useReaderSessionPronunciation(
-  document.segments,
-  displayMode.autoDetectPinyin,
- );
+ const pronunciation = useReaderPronunciation(document.segments, displayMode.autoDetectPinyin);
  const data = useMemo(
   () => ({
    ...document,

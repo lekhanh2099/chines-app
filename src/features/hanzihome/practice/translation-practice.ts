@@ -1,3 +1,7 @@
+import {
+ noLearnedReadings,
+ type LearnedReadings,
+} from "@/features/hanzihome/pronunciation/learned-readings";
 import { z } from "zod";
 
 import {
@@ -423,6 +427,7 @@ export function dictationSourcesFromLesson(
 
 export function dictationSourcesFromTextbook(
  lesson: TextbookLesson | null | undefined,
+ learnedReadings: LearnedReadings = noLearnedReadings,
 ): DictationSource[] {
  if (!lesson) return [];
  return extractTextbookDictationSections(lesson).map((section) => ({
@@ -432,7 +437,10 @@ export function dictationSourcesFromTextbook(
   entries: section.entries.map((entry) => ({
    ...entry,
    pinyin: formatContextualReadingPinyin(
-    analyzeContextualPronunciation({ text: entry.zh, sourcePinyin: null }),
+    analyzeContextualPronunciation({
+     text: entry.zh,
+     overrides: learnedReadings({ placeId: entry.id, text: entry.zh }),
+    }),
    ),
   })),
  }));
@@ -440,6 +448,7 @@ export function dictationSourcesFromTextbook(
 
 export function translationSegmentsFromTextbook(
  lesson: TextbookLesson | null | undefined,
+ learnedReadings: LearnedReadings = noLearnedReadings,
 ): TranslationSegment[] {
  if (!lesson) return [];
  const segments: TranslationSegment[] = [];
@@ -491,7 +500,10 @@ export function translationSegmentsFromTextbook(
    if (!cleanZh || !cleanVi || !containsHanziText(cleanZh)) continue;
 
    const segmentPinyin = formatContextualReadingPinyin(
-    analyzeContextualPronunciation({ text: cleanZh, sourcePinyin: null }),
+    analyzeContextualPronunciation({
+     text: cleanZh,
+     overrides: learnedReadings({ placeId: block.id, text: cleanZh }),
+    }),
    );
 
    segments.push(

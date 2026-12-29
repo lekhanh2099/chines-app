@@ -70,6 +70,8 @@ const contextualPhraseDictionary: PronunciationDictionaryEntry[] = [
  { id: "complement-solid", text: "坚固得", pinyin: "jiān gù de", priority: 100 },
  { id: "complement-think-through", text: "想得通", pinyin: "xiǎng de tōng", priority: 100 },
  { id: "complement-take-lightly", text: "看得开", pinyin: "kàn de kāi", priority: 100 },
+ // 落 lào, "to gain"; the engine only knows it as luò.
+ { id: "gain-ten-thousand", text: "能落一万", pinyin: "néng lào yí wàn", priority: 100 },
  { id: "modal-must-go", text: "我得去", pinyin: "wǒ děi qù", priority: 100 },
  ...engineEntries,
 ];

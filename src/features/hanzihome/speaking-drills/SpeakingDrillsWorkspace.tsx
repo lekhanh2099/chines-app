@@ -18,10 +18,9 @@ import {
 import { StudyInstructionText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import { DEFAULT_LESSON_DISPLAY_MODE } from "@/features/hanzihome/components/lesson-overview/types";
 import { useLearningState } from "@/features/hanzihome/hooks/useLearningState";
-import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
 import { Reader } from "@/features/reader/components/Reader";
 import { useReaderCommands } from "@/features/reader/runtime/reader-context";
-import { useReaderSessionPronunciation } from "@/features/reading/hooks/useReaderSessionPronunciation";
+import { useReaderPronunciation } from "@/features/reading/hooks/useReaderPronunciation";
 import { useMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
 import { useRouter } from "@/i18n/navigation";
 
@@ -68,7 +67,7 @@ export function SpeakingDrillsWorkspace({
   () => buildSpeakingDrillReaderDocument(selection, activeVersion),
   [selection, activeVersion],
  );
- const pronunciation = useReaderSessionPronunciation(readerDocument.segments, true);
+ const pronunciation = useReaderPronunciation(readerDocument.segments, true);
  const doubaoText = buildDoubaoPracticeText(
   selection,
   activeVersion === "v1" ? topic.v1Lines : topic.v2Lines,
@@ -117,184 +116,182 @@ export function SpeakingDrillsWorkspace({
     {book.name} · {t("topicHeading", { lesson: lesson.no, topic: topic.no })} · {topic.titleVi}
    </Typography>
 
-   <ReaderPronunciationSessionProvider>
-    <Reader
-     data={{ ...readerDocument, segments: pronunciation.segments }}
-     display={{
-      value: displayMode,
-      onChange: (value) =>
-       learningState.updateSettings({ lessonTextDisplayMode: { ...displayMode, ...value } }),
-     }}
-     services={{
-      speech,
-      compactContent: true,
-      placeToolbarInLayout: activeTab === "dialogue",
-      toolbar: {
-       hidePinyinToggle: true,
-       hideTranslationToggle: true,
-      },
-      pronunciationReview: pronunciation.service,
-      renderReader: ({ content, toolbar }) => (
-       <>
-        <StopPlaybackWhenHidden hidden={activeTab !== "dialogue"} />
-        <Tabs
-         value={activeTab}
-         items={visibleTabs}
-         onValueChange={setTab}
-         overflow={
-          <BusinessChineseWorkspaceNavMenu
-           tabs={overflowTabs}
-           activeView={activeTab}
-           onActiveViewChange={(view) => {
-            const next = tabItems.find((item) => item.key === view);
-            if (next) setTab(next.key);
-           }}
-          />
-         }
-         actions={toolbar}
-         className="grid h-full min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 overflow-hidden"
-         aria-label={t("tabsAria")}
-        >
-         <TabsContent value="dialogue" className={tabPanelClassName}>
-          <div className="grid min-w-0 gap-3 2xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:items-start">
-           <aside className="min-w-0 2xl:sticky 2xl:top-0 2xl:order-last 2xl:max-h-full 2xl:overflow-y-auto scrollbar-soft">
-            <SpeakingDrillBrief
-             topic={topic}
-             displayMode={displayMode}
-             notesOpen={wideLayout}
-             footer={
-              <>
-               <div className="flex flex-wrap items-center gap-2">
-                {copyButton(doubaoText, t("copyForDoubao"), "default")}
-                <Button
-                 type="button"
-                 size="toolbar"
-                 variant="ghost"
-                 onClick={() => setTab("prompt")}
-                >
-                 {t("viewPrompt")}
-                </Button>
-               </div>
-               <StudyInstructionText variant="caption" tone="muted">
-                {hasVersions
-                 ? t("copyForDoubaoHint", { version: versionLabel })
-                 : t("copySingleDialogueHint")}
-               </StudyInstructionText>
-              </>
-             }
-            />
-           </aside>
-           <div className="grid min-w-0 gap-3">
-            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-             {hasVersions ? (
-              <div className="min-w-0">
-               <SegmentedControl
-                value={version}
-                items={[
-                 { key: "v2", label: t("versionOptimized") },
-                 { key: "v1", label: t("versionOriginal") },
-                ]}
-                onChange={setVersion}
-                aria-label={t("versionAria")}
-               />
+   <Reader
+    data={{ ...readerDocument, segments: pronunciation.segments }}
+    display={{
+     value: displayMode,
+     onChange: (value) =>
+      learningState.updateSettings({ lessonTextDisplayMode: { ...displayMode, ...value } }),
+    }}
+    services={{
+     speech,
+     compactContent: true,
+     placeToolbarInLayout: activeTab === "dialogue",
+     toolbar: {
+      hidePinyinToggle: true,
+      hideTranslationToggle: true,
+     },
+     pronunciationReview: pronunciation.service,
+     renderReader: ({ content, toolbar }) => (
+      <>
+       <StopPlaybackWhenHidden hidden={activeTab !== "dialogue"} />
+       <Tabs
+        value={activeTab}
+        items={visibleTabs}
+        onValueChange={setTab}
+        overflow={
+         <BusinessChineseWorkspaceNavMenu
+          tabs={overflowTabs}
+          activeView={activeTab}
+          onActiveViewChange={(view) => {
+           const next = tabItems.find((item) => item.key === view);
+           if (next) setTab(next.key);
+          }}
+         />
+        }
+        actions={toolbar}
+        className="grid h-full min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 overflow-hidden"
+        aria-label={t("tabsAria")}
+       >
+        <TabsContent value="dialogue" className={tabPanelClassName}>
+         <div className="grid min-w-0 gap-3 2xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:items-start">
+          <aside className="min-w-0 2xl:sticky 2xl:top-0 2xl:order-last 2xl:max-h-full 2xl:overflow-y-auto scrollbar-soft">
+           <SpeakingDrillBrief
+            topic={topic}
+            displayMode={displayMode}
+            notesOpen={wideLayout}
+            footer={
+             <>
+              <div className="flex flex-wrap items-center gap-2">
+               {copyButton(doubaoText, t("copyForDoubao"), "default")}
+               <Button
+                type="button"
+                size="toolbar"
+                variant="ghost"
+                onClick={() => setTab("prompt")}
+               >
+                {t("viewPrompt")}
+               </Button>
               </div>
-             ) : null}
-             <SpeakingDrillVoiceMenu />
-            </div>
-            {content}
-            <nav aria-label={t("topicPagerAria")} className="grid gap-2 sm:grid-cols-2">
-             {adjacent.previous.map((previous) => (
-              <Button
-               key={previous.id}
-               type="button"
-               variant="outline"
-               size="menu"
-               align="start"
-               wrap="normal"
-               onClick={() => openTopic(previous.id)}
-              >
-               <ChevronLeft data-icon="inline-start" />
-               <span className="grid min-w-0 gap-0.5">
-                <Typography as="span" variant="caption" tone="muted">
-                 {t("previousTopic")}
-                </Typography>
-                <Typography as="span" variant="label" className="truncate">
-                 {previous.titleVi}
-                </Typography>
-               </span>
-              </Button>
-             ))}
-             {adjacent.next.map((next) => (
-              <Button
-               key={next.id}
-               type="button"
-               variant="outline"
-               size="menu"
-               align="between"
-               wrap="normal"
-               className="sm:col-start-2"
-               onClick={() => openTopic(next.id)}
-              >
-               <span className="grid min-w-0 gap-0.5 text-right">
-                <Typography as="span" variant="caption" tone="muted">
-                 {t("nextTopic")}
-                </Typography>
-                <Typography as="span" variant="label" className="truncate">
-                 {next.titleVi}
-                </Typography>
-               </span>
-               <ChevronRight data-icon="inline-end" />
-              </Button>
-             ))}
-            </nav>
+              <StudyInstructionText variant="caption" tone="muted">
+               {hasVersions
+                ? t("copyForDoubaoHint", { version: versionLabel })
+                : t("copySingleDialogueHint")}
+              </StudyInstructionText>
+             </>
+            }
+           />
+          </aside>
+          <div className="grid min-w-0 gap-3">
+           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+            {hasVersions ? (
+             <div className="min-w-0">
+              <SegmentedControl
+               value={version}
+               items={[
+                { key: "v2", label: t("versionOptimized") },
+                { key: "v1", label: t("versionOriginal") },
+               ]}
+               onChange={setVersion}
+               aria-label={t("versionAria")}
+              />
+             </div>
+            ) : null}
+            <SpeakingDrillVoiceMenu />
+           </div>
+           {content}
+           <nav aria-label={t("topicPagerAria")} className="grid gap-2 sm:grid-cols-2">
+            {adjacent.previous.map((previous) => (
+             <Button
+              key={previous.id}
+              type="button"
+              variant="outline"
+              size="menu"
+              align="start"
+              wrap="normal"
+              onClick={() => openTopic(previous.id)}
+             >
+              <ChevronLeft data-icon="inline-start" />
+              <span className="grid min-w-0 gap-0.5">
+               <Typography as="span" variant="caption" tone="muted">
+                {t("previousTopic")}
+               </Typography>
+               <Typography as="span" variant="label" className="truncate">
+                {previous.titleVi}
+               </Typography>
+              </span>
+             </Button>
+            ))}
+            {adjacent.next.map((next) => (
+             <Button
+              key={next.id}
+              type="button"
+              variant="outline"
+              size="menu"
+              align="between"
+              wrap="normal"
+              className="sm:col-start-2"
+              onClick={() => openTopic(next.id)}
+             >
+              <span className="grid min-w-0 gap-0.5 text-right">
+               <Typography as="span" variant="caption" tone="muted">
+                {t("nextTopic")}
+               </Typography>
+               <Typography as="span" variant="label" className="truncate">
+                {next.titleVi}
+               </Typography>
+              </span>
+              <ChevronRight data-icon="inline-end" />
+             </Button>
+            ))}
+           </nav>
+          </div>
+         </div>
+        </TabsContent>
+
+        <TabsContent value="materials" className={tabPanelClassName}>
+         <SpeakingDrillMaterials lesson={lesson} displayMode={displayMode} />
+        </TabsContent>
+
+        {hasVersions ? (
+         <TabsContent value="compare" className={tabPanelClassName}>
+          <SpeakingDrillComparison topic={topic} />
+         </TabsContent>
+        ) : null}
+
+        <TabsContent value="prompt" className={tabPanelClassName}>
+         <Card variant="section" padding="md" className="grid gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+           <div className="grid min-w-0 flex-1 gap-1">
+            <Typography as="h2" variant="cardTitle">
+             {t("promptTitle", { book: book.name })}
+            </Typography>
+            <Typography as="p" variant="bodySmall" tone="muted">
+             {t("promptDescription")}
+            </Typography>
+           </div>
+           <div className="flex flex-wrap gap-2">
+            {copyButton(selection.generalPrompt, t("copyPrompt"), "outline")}
+            {copyButton(doubaoText, t("copyForDoubao"), "default")}
            </div>
           </div>
-         </TabsContent>
-
-         <TabsContent value="materials" className={tabPanelClassName}>
-          <SpeakingDrillMaterials lesson={lesson} displayMode={displayMode} />
-         </TabsContent>
-
-         {hasVersions ? (
-          <TabsContent value="compare" className={tabPanelClassName}>
-           <SpeakingDrillComparison topic={topic} />
-          </TabsContent>
-         ) : null}
-
-         <TabsContent value="prompt" className={tabPanelClassName}>
-          <Card variant="section" padding="md" className="grid gap-3">
-           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="grid min-w-0 flex-1 gap-1">
-             <Typography as="h2" variant="cardTitle">
-              {t("promptTitle", { book: book.name })}
-             </Typography>
-             <Typography as="p" variant="bodySmall" tone="muted">
-              {t("promptDescription")}
-             </Typography>
-            </div>
-            <div className="flex flex-wrap gap-2">
-             {copyButton(selection.generalPrompt, t("copyPrompt"), "outline")}
-             {copyButton(doubaoText, t("copyForDoubao"), "default")}
-            </div>
-           </div>
-           <Separator />
-           <StudyInstructionText
-            lang="zh-CN"
-            variant="bodySmall"
-            tone="default"
-            className="whitespace-pre-line"
-           >
-            {selection.generalPrompt}
-           </StudyInstructionText>
-          </Card>
-         </TabsContent>
-        </Tabs>
-       </>
-      ),
-     }}
-    />
-    {pronunciation.popover}
-   </ReaderPronunciationSessionProvider>
+          <Separator />
+          <StudyInstructionText
+           lang="zh-CN"
+           variant="bodySmall"
+           tone="default"
+           className="whitespace-pre-line"
+          >
+           {selection.generalPrompt}
+          </StudyInstructionText>
+         </Card>
+        </TabsContent>
+       </Tabs>
+      </>
+     ),
+    }}
+   />
+   {pronunciation.popover}
   </div>
  );
 }

@@ -45,6 +45,9 @@ const { mockLearningState, learningStateMock, checkboxItemMock, radioGroupMock, 
    restoreCustomVocab: () => undefined,
    toggleCustomVocab: () => undefined,
    editWord: () => undefined,
+   saveReading: () => undefined,
+   savePlacePinyin: () => undefined,
+   removeReading: () => undefined,
   } satisfies ReturnType<typeof useLearningState>,
  }));
 

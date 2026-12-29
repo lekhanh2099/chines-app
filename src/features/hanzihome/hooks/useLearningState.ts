@@ -12,6 +12,7 @@ import {
  normalizeLearningState,
 } from "@/features/hanzihome/utils/learning-state";
 import { hanzihomeQueryKeys } from "@/features/hanzihome/query-keys";
+import type { LearnedReadingSettings } from "@/features/hanzihome/pronunciation/learned-readings";
 import type { WordEdits } from "@/features/hanzihome/vocabulary-index/learner-words";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
@@ -28,6 +29,9 @@ import {
  applyCustomVocabRestore,
  applyCustomVocabToggle,
  applyCustomVocabUpdate,
+ applyPlacePinyinEdit,
+ applyReadingEdit,
+ applyReadingRemove,
  applySettingsUpdate,
  applyWordEdit,
  type NewCustomVocabItem,
@@ -90,10 +94,11 @@ export function useLearningSettings(): UserLearningState["settings"] {
 }
 
 const selectWordEdits = ({
- settings: { wordEdits, meaningEdits },
+ settings: { wordEdits, meaningEdits, placePinyinEdits },
 }: UserLearningState): WordEdits => ({
  wordEdits,
  meaningEdits,
+ placePinyinEdits,
 });
 const noWordEdits: WordEdits = {};
 
@@ -104,6 +109,20 @@ export function useWordEdits(): WordEdits {
   select: selectWordEdits,
  });
  return query.data ?? noWordEdits;
+}
+
+const selectReadingEdits = ({
+ settings: { readingEdits, placePinyinEdits },
+}: UserLearningState): LearnedReadingSettings => ({ readingEdits, placePinyinEdits });
+const noReadingEdits: LearnedReadingSettings = {};
+
+/** The readings the learner corrected. The object stays the same until one of them changes. */
+export function useReadingEdits(): LearnedReadingSettings {
+ const query = useQuery({
+  ...learningStateQueryOptions(useClientSession()),
+  select: selectReadingEdits,
+ });
+ return query.data ?? noReadingEdits;
 }
 
 export function useLearningState() {
@@ -162,6 +181,14 @@ export function useLearningState() {
 
    editWord: (entry: Parameters<typeof applyWordEdit>[1], draft: WordDraft) =>
     updateState((current) => applyWordEdit(current, entry, draft)),
+
+   saveReading: (key: string, edit: Parameters<typeof applyReadingEdit>[2]) =>
+    updateState((current) => applyReadingEdit(current, key, edit)),
+
+   savePlacePinyin: (placeId: string, edit: Parameters<typeof applyPlacePinyinEdit>[2]) =>
+    updateState((current) => applyPlacePinyinEdit(current, placeId, edit)),
+
+   removeReading: (id: string) => updateState((current) => applyReadingRemove(current, id)),
   }),
   [isResolved, query.isError, query.isLoading, retrySync, state, syncUiState, updateState],
  );

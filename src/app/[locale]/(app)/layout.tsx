@@ -14,6 +14,7 @@ import { HanziHomeSidebar } from "@/features/hanzihome/components/layout/Content
 import { HanziHomeGlobalSearchBridge } from "@/features/hanzihome/search/HanziHomeGlobalSearchBridge";
 import { HanziTypographyPreferenceBridge } from "@/features/hanzihome/typography/HanziTypographyPreferenceBridge";
 import { DialogueVoicePreferenceBridge } from "@/features/hanzihome/speech/DialogueVoicePreferenceBridge";
+import { LearnedReadingsProvider } from "@/features/hanzihome/pronunciation/LearnedReadingsProvider";
 import { LearningStateSyncAgent } from "@/features/hanzihome/hooks/useLearningState";
 import {
  ListeningPhoneSlot,
@@ -47,23 +48,25 @@ export default function AppLayout({
     <SkillVisitAgent />
    </Suspense>
    <AppNotificationToasts />
-   <AppShellFrame sidebar={<HanziHomeSidebar nowPlaying={<ListeningSidebarSlot />} />}>
-    <Header
-     actions={<GlobalHeaderStudyDialogs />}
-     quickSettingsExtras={<GlobalHeaderStudySettingsItems />}
-     quickListeningExtras={<GlobalHeaderStudySettingsItems listening />}
-    />
-    <Suspense fallback={null}>
-     <HanziHomeGlobalSearchBridge />
-    </Suspense>
-    {/* Ahead of the page in the HTML, because the browser draws a long page while still reading it.
+   <LearnedReadingsProvider>
+    <AppShellFrame sidebar={<HanziHomeSidebar nowPlaying={<ListeningSidebarSlot />} />}>
+     <Header
+      actions={<GlobalHeaderStudyDialogs />}
+      quickSettingsExtras={<GlobalHeaderStudySettingsItems />}
+      quickListeningExtras={<GlobalHeaderStudySettingsItems listening />}
+     />
+     <Suspense fallback={null}>
+      <HanziHomeGlobalSearchBridge />
+     </Suspense>
+     {/* Ahead of the page in the HTML, because the browser draws a long page while still reading it.
         On screen, for the keyboard and for screen readers it stands behind the page. */}
-    <ListeningPhoneSlot />
-    <MobileBottomNavigation />
-    <AppScrollViewport className="page-shell nova-page scrollbar-soft">
-     <RouteLoadingBoundary>{children}</RouteLoadingBoundary>
-    </AppScrollViewport>
-   </AppShellFrame>
+     <ListeningPhoneSlot />
+     <MobileBottomNavigation />
+     <AppScrollViewport className="page-shell nova-page scrollbar-soft">
+      <RouteLoadingBoundary>{children}</RouteLoadingBoundary>
+     </AppScrollViewport>
+    </AppShellFrame>
+   </LearnedReadingsProvider>
   </UnsavedDraftNavigationGuard>
  );
 }
