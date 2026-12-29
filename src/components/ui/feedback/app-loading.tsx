@@ -9,7 +9,7 @@ const appLoadingVariants = cva("min-w-0", {
  variants: {
   variant: {
    page:
-    "flex min-h-[16rem] w-full flex-1 flex-col items-center justify-center gap-3 px-4 py-10 text-center",
+    "flex h-full min-h-[16rem] w-full flex-1 flex-col items-center justify-center gap-3 px-4 py-10 text-center",
    section: "flex min-h-[8rem] w-full flex-col items-center justify-center gap-2.5 p-5 text-center",
    inline: "inline-flex items-center gap-2 py-1 text-left",
   },

@@ -30,6 +30,9 @@ describe("AppLoading", () => {
   const inlineMarkup = renderToStaticMarkup(<AppLoading variant="inline" label="Đang đồng bộ…" />);
 
   expect(pageMarkup).toContain("app-loading-bar");
+  expect(pageMarkup).toContain("h-full");
+  expect(pageMarkup).toContain("items-center");
+  expect(pageMarkup).toContain("justify-center");
   expect(inlineMarkup).not.toContain("app-loading-bar");
  });
 });

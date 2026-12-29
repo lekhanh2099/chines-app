@@ -8,11 +8,7 @@ import { AppLoading } from "@/components/ui/feedback/app-loading";
 
 function RouteLoading() {
  const t = useTranslations("Shell.workspace");
- return (
-  <div className="hanzihome-static-page flex min-h-0 flex-1 items-center justify-center">
-   <AppLoading variant="page" label={t("loading")} />
-  </div>
- );
+ return <AppLoading variant="page" label={t("loading")} />;
 }
 
 /**

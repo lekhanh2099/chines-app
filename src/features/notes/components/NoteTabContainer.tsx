@@ -137,7 +137,7 @@ export function NoteTabContainer({ initialNoteId, initialTitle }: NoteTabContain
  }, [tabs.length, router]);
 
  if (!hasHydrated || (initialNoteId && tabs.length === 0)) {
-  return <AppLoading variant="page" className="h-full" />;
+  return <AppLoading variant="page" />;
  }
 
  if (tabs.length === 0) {
