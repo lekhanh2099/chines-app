@@ -39,6 +39,7 @@ import {
  listeningStatusSchema,
  type ListeningPlayerState,
 } from "./listening-player-store";
+import { keepMediaSession, releaseMediaSession } from "./media-session-keeper";
 import {
  dropVocabRecordings,
  silentClipSrc,
@@ -230,6 +231,7 @@ function pausePlayback() {
 function showPaused() {
  awaitedId = "";
  playerBarStore.actions.appPauses();
+ releaseMediaSession();
  show({ status: statuses.paused, positionSec: position(), sleepLeftSec });
  savePosition();
  releaseAudioFocus(pausePlayback);
@@ -319,6 +321,7 @@ function prepareNext(queue: ListeningQueue) {
 }
 
 function play(audio: HTMLAudioElement) {
+ keepMediaSession();
  audio.play().catch((error) => {
   // A refused start has no event. A broken recording has one, and a replaced one does not matter.
   const isRefused = error instanceof DOMException && error.name === "NotAllowedError";

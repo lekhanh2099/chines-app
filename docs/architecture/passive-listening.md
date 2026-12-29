@@ -34,6 +34,7 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 
 ### Chuyển bài
 
+- Trên Android, một thẻ audio im lặng chạy lặp song song suốt lúc playlist phát (`runtime/media-session-keeper.ts`). Nếu không, giữa hai bài có lúc không thẻ nào phát, Chrome bỏ thông báo phát nhạc và khi tắt màn hình thì Android không cho phát lại: hết một bài là tắt luôn.
 - Hết bài tự sang bài sau. Lặp có ba nấc: cả danh sách (mặc định), một bài, không lặp. Không lặp mà hết danh sách thì dừng, quay về bài đầu, chờ bấm phát.
 - `Bài sau` ở bài cuối quay về bài đầu. Đang lặp một bài mà bấm `Bài sau` thì vẫn sang bài khác.
 - `Bài trước`: đã nghe quá 3 giây thì về đầu bài, chưa quá thì về bài trước. Ở bài đầu chỉ về đầu bài.
