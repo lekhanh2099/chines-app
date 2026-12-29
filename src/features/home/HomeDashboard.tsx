@@ -39,11 +39,7 @@ export function HomeDashboard({
  const skillItems = useSkillContinueItems(places);
 
  if (dashboard.isLoading || arePlacesPending) {
-  return (
-   <PageContainer>
-    <AppLoading variant="page" />
-   </PageContainer>
-  );
+  return <AppLoading variant="page" />;
  }
 
  const [latestBook] = dashboard.resumeBooks;

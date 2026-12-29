@@ -48,7 +48,7 @@ export function VocabularyWordWorkspace({ hanzi, word }: { hanzi: string; word: 
 
  return (
   <div className="hanzihome-static-page">
-   <div className="mx-auto w-full max-w-3xl min-w-0 pb-6">
+   <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-1 flex-col pb-6">
     <StudySheetProvider words={[hanzi]}>
      <WordOfPage hanzi={hanzi} word={word} />
     </StudySheetProvider>
