@@ -14,6 +14,8 @@ import {
  applyCustomVocabRestore,
  applyCustomVocabToggle,
  applyCustomVocabUpdate,
+ applyPlacePinyinEdit,
+ applyReadingRemove,
  applySettingsUpdate,
  applyWordEdit,
 } from "./learning-state-update-model";
@@ -187,6 +189,22 @@ describe("learning state update model", () => {
   const undone = applyWordEdit(edited, entry, { pinyin: "", hanViet: "", meanings: new Map() });
   expect(undone.settings.wordEdits).toEqual({ 咨询: { pinyin: "zīxún", editedAt } });
   expect(undone.settings.meaningEdits).toEqual({});
+ });
+
+ it("keeps a reading of one place until it is taken back or the word is written anew", () => {
+  const entry = { id: "落", pinyin: "luò", hanViet: "lạc", occurrences: [] };
+  const reading = { wordId: "落", pinyin: "lào", readings: ["lao4"] };
+  const picked = applyPlacePinyinEdit(base, "row-1", reading);
+  expect(picked.settings.placePinyinEdits).toEqual({
+   "row-1": { ...reading, editedAt: expect.any(String) },
+  });
+  expect(applyReadingRemove(picked, "row-1").settings.placePinyinEdits).toEqual({});
+
+  const draft = { pinyin: "luò", hanViet: "lạc", meanings: new Map() };
+  const untouched = applyWordEdit(picked, entry, { ...draft, hanViet: "lạc, rơi" });
+  expect(untouched.settings.placePinyinEdits).toEqual(picked.settings.placePinyinEdits);
+  const rewritten = applyWordEdit(picked, entry, { ...draft, pinyin: "là" });
+  expect(rewritten.settings.placePinyinEdits).toEqual({});
  });
 
  it("changes the learner's own meaning of a store word in their own item", () => {

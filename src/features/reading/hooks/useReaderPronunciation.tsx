@@ -8,25 +8,28 @@ import {
  formatContextualReadingPinyin,
  formatContextualSpokenPinyin,
  getContextualReadingUnits,
- type PronunciationOverride,
 } from "@/lib/pronunciation/contextual-pronunciation";
-import { ReaderPronunciationReviewPopover } from "@/features/reading/components/ReaderPronunciationReviewPopover";
+import { LearnerPronunciationReview } from "@/features/hanzihome/pronunciation/LearnerPronunciationReview";
+import { useLearnedReadings } from "@/features/hanzihome/pronunciation/LearnedReadingsProvider";
+import type { LearnedReadings } from "@/features/hanzihome/pronunciation/learned-readings";
 import type { ReaderSurfacePronunciationTarget } from "@/features/reading/model/reading-interactions";
 
 /**
  * Looks each segment up when the Reader first shows it. A lesson has hundreds of segments, and a
  * view shows only some of them.
  */
-function createSessionPronunciation(
+function createReaderPronunciation(
  segments: readonly ReaderSegment[],
  autoDetectPinyin: boolean,
- overridesBySegmentId: ReadonlyMap<string, readonly PronunciationOverride[]>,
+ learnedReadings: LearnedReadings,
 ) {
  const segmentsById = new Map(segments.map((segment) => [segment.id, segment]));
  const analysisBySegmentId = new Map<string, ReturnType<typeof analyzeContextualPronunciation>>();
+ const overridesOf = ({ id, zh, pinyin }: ReaderSegment) =>
+  learnedReadings({ placeId: id, text: zh, sourcePinyin: pinyin });
  const isAnalyzed = (segment: ReaderSegment) =>
   segment.zh.length <= 2_000 &&
-  (autoDetectPinyin || Boolean(segment.pinyin) || overridesBySegmentId.has(segment.id));
+  (autoDetectPinyin || Boolean(segment.pinyin) || overridesOf(segment).length > 0);
  const analysisOf = (segmentId: string) => {
   const known = analysisBySegmentId.get(segmentId);
   const segment = segmentsById.get(segmentId);
@@ -34,7 +37,7 @@ function createSessionPronunciation(
   const analysis = analyzeContextualPronunciation({
    text: segment.zh,
    sourcePinyin: segment.pinyin && segment.pinyin.length <= 8_000 ? segment.pinyin : null,
-   overrides: overridesBySegmentId.get(segmentId) ?? [],
+   overrides: overridesOf(segment),
   });
   analysisBySegmentId.set(segmentId, analysis);
   return analysis;
@@ -44,7 +47,7 @@ function createSessionPronunciation(
   segments: segments.map((segment) => {
    // Detected Pinyin replaces the one of the source; `pinyinBySegmentId` has it.
    if (autoDetectPinyin) return isAnalyzed(segment) ? { ...segment, pinyin: undefined } : segment;
-   const analysis = overridesBySegmentId.has(segment.id) ? analysisOf(segment.id) : undefined;
+   const analysis = overridesOf(segment).length > 0 ? analysisOf(segment.id) : undefined;
    return analysis?.glyphs.some((glyph) => glyph.evidence.includes("manual-override"))
     ? { ...segment, pinyin: formatContextualSpokenPinyin(analysis) }
     : segment;
@@ -67,19 +70,16 @@ function createSessionPronunciation(
  };
 }
 
-// Source workspaces own session-only corrections; the Reader consumes analyses
-// and callbacks, never another pronunciation context or persisted store.
-export function useReaderSessionPronunciation(
+/** The pinyin of a document as the learner corrected it, and the popover to correct more of it. */
+export function useReaderPronunciation(
  segments: readonly ReaderSegment[],
  autoDetectPinyin: boolean,
 ) {
- const [overridesBySegmentId, setOverridesBySegmentId] = useState<
-  ReadonlyMap<string, readonly PronunciationOverride[]>
- >(() => new Map());
+ const learnedReadings = useLearnedReadings();
  const [target, setTarget] = useState<ReaderSurfacePronunciationTarget | null>(null);
  const pronunciation = useMemo(
-  () => createSessionPronunciation(segments, autoDetectPinyin, overridesBySegmentId),
-  [segments, autoDetectPinyin, overridesBySegmentId],
+  () => createReaderPronunciation(segments, autoDetectPinyin, learnedReadings),
+  [segments, autoDetectPinyin, learnedReadings],
  );
  const service = useMemo<ReaderServices["pronunciationReview"]>(
   () => ({
@@ -95,60 +95,8 @@ export function useReaderSessionPronunciation(
   }),
   [pronunciation, segments],
  );
- const confirmed = target?.glyph.evidence.includes("manual-override") ?? false;
  const popover = target ? (
-  <ReaderPronunciationReviewPopover
-   target={target}
-   confirmed={confirmed}
-   saveScope="session"
-   onClose={() => setTarget(null)}
-   onSave={(input) => {
-    const override: PronunciationOverride = {
-     id: `local:${target.segment.id}:${input.start}:${input.end}`,
-     text: input.text,
-     readings: [...input.readings],
-     scope: "sentence-instance",
-     sentenceText: target.segment.zh,
-     start: input.start,
-     end: input.end,
-     updatedAt: new Date().toISOString(),
-    };
-    setOverridesBySegmentId((current) => {
-     const next = new Map(current);
-     next.set(target.segment.id, [
-      ...(current.get(target.segment.id) ?? []).filter(
-       (item) =>
-        item.scope !== "sentence-instance" || item.start !== input.start || item.end !== input.end,
-      ),
-      override,
-     ]);
-     return next;
-    });
-    setTarget(null);
-   }}
-   onReset={
-    confirmed
-     ? () => {
-        const token = target.analysis.tokens.find(
-         (item) =>
-          item.type === "hanzi" && item.start <= target.glyph.start && item.end >= target.glyph.end,
-        );
-        const start = token?.start ?? target.glyph.start;
-        const end = token?.end ?? target.glyph.end;
-        setOverridesBySegmentId((current) => {
-         const next = new Map(current);
-         const remaining = (current.get(target.segment.id) ?? []).filter(
-          (item) => item.scope !== "sentence-instance" || item.start !== start || item.end !== end,
-         );
-         if (remaining.length) next.set(target.segment.id, remaining);
-         else next.delete(target.segment.id);
-         return next;
-        });
-        setTarget(null);
-       }
-     : undefined
-   }
-  />
+  <LearnerPronunciationReview target={target} onClose={() => setTarget(null)} />
  ) : null;
  return { segments: pronunciation.segments, service, popover };
 }

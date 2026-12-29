@@ -22,7 +22,10 @@ import { wordPinyinKey } from "./word-key";
 // changed or added is in their learning state and is laid over the words here, wherever they show.
 
 /** What the learner changed of the store words. */
-export type WordEdits = Pick<UserLearningState["settings"], "wordEdits" | "meaningEdits">;
+export type WordEdits = Pick<
+ UserLearningState["settings"],
+ "wordEdits" | "meaningEdits" | "placePinyinEdits"
+>;
 
 type WordIdentity = Pick<CustomVocabItem, "hanzi" | "pinyin" | "wordId">;
 
@@ -51,10 +54,14 @@ function editStoreWord(word: StoreWord, { wordEdits }: WordEdits): StoreWord {
 /** Whether the learner changed a word of this row, or what the row says it means. */
 export function isEditedPlace(
  { id, wordId, words }: Pick<PlacedWord, "id" | "wordId" | "words">,
- { wordEdits, meaningEdits }: WordEdits,
+ { wordEdits, meaningEdits, placePinyinEdits }: WordEdits,
 ) {
  const wordIds = words?.map((word) => word.id) ?? [wordId];
- return wordIds.some((word) => wordEdits?.[word]) || meaningEdits?.[id]?.wordId === wordId;
+ return (
+  wordIds.some((word) => wordEdits?.[word]) ||
+  meaningEdits?.[id]?.wordId === wordId ||
+  placePinyinEdits?.[id]?.wordId === wordId
+ );
 }
 
 type MeaningPlace = Pick<PlacedWord, "id" | "wordId" | "meaning">;
@@ -65,15 +72,23 @@ function placeMeaning({ id, wordId, meaning }: MeaningPlace, { meaningEdits }: W
  return edit?.wordId === wordId ? edit.meaning : meaning;
 }
 
+/** How the word reads at one place, where the learner corrected it there. */
+function placePinyin({ id, wordId }: Pick<PlacedWord, "id" | "wordId">, edits: WordEdits) {
+ const edit = edits.placePinyinEdits?.[id];
+ return edit?.wordId === wordId ? edit.pinyin : undefined;
+}
+
 /** A row of the content with its words as the learner has them; the same row without an edit. */
 export function editPlacedWord<Row extends PlacedWord>(row: Row, edits: WordEdits): Row {
  const words = [...wordsOfPlace(row)];
  const editedWords = changeEach(words, (word) => editStoreWord(word, edits));
  const meaning = placeMeaning(row, edits);
- if (editedWords === words && meaning === row.meaning) return row;
+ const pinyin = placePinyin(row, edits);
+ if (editedWords === words && meaning === row.meaning && !pinyin) return row;
  return {
   ...row,
   ...joinStoreWords(editedWords),
+  ...(pinyin ? { pinyin } : {}),
   meaning,
   ...(row.words ? { words: editedWords } : {}),
  };
@@ -106,7 +121,7 @@ export function editReaderVocabulary<Row extends MeaningPlace & Pick<PlacedWord,
  edits: WordEdits,
 ): Row[] {
  return changeEach(rows, (row) => {
-  const pinyin = edits.wordEdits?.[row.wordId]?.pinyin ?? row.pinyin;
+  const pinyin = placePinyin(row, edits) ?? edits.wordEdits?.[row.wordId]?.pinyin ?? row.pinyin;
   const meaning = placeMeaning(row, edits);
   return pinyin === row.pinyin && meaning === row.meaning ? row : { ...row, pinyin, meaning };
  });
@@ -267,7 +282,7 @@ export function currentLearnerItem(
   ...item,
   wordId: id,
   hanzi,
-  pinyin,
+  pinyin: (place && placePinyin(place, edits)) ?? pinyin,
   hanviet: hanViet,
   meaning: place?.meaning ?? item.meaning,
  };

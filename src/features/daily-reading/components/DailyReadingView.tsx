@@ -19,7 +19,7 @@ import { businessChinesePronunciationAnalyses } from "@/features/hanzihome/compo
 import type { ReaderVocabularyRow } from "@/features/reading/model/reading-resource.schemas";
 import { DailyReadingNoteCard } from "@/features/daily-reading/components/DailyReadingNoteCard";
 import { useMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
-import { useReaderSessionPronunciation } from "@/features/reading/hooks/useReaderSessionPronunciation";
+import { useReaderPronunciation } from "@/features/reading/hooks/useReaderPronunciation";
 import { DailyReadingLearningSupportPanel } from "@/features/daily-reading/components/DailyReadingLearningSupportPanel";
 import { DailyReadingReaderTab } from "@/features/daily-reading/components/DailyReadingReaderTab";
 import {
@@ -49,7 +49,6 @@ import { useDailyReadingHeaderBreadcrumb } from "@/features/daily-reading/hooks/
 import { useDailyReadingPip } from "@/features/daily-reading/hooks/useDailyReadingPip";
 import { useDailyReadingLibrary } from "@/features/daily-reading/services/daily-reading.client";
 import { buildDailyReadingReaderDocument } from "@/features/daily-reading/model/daily-reading-view-model";
-import { ReaderPronunciationSessionProvider } from "@/features/hanzihome/reader-adapters/reader-pronunciation-session";
 import { BusinessChineseWorkspaceNavMenu } from "@/features/hanzihome/components/business-chinese/BusinessChineseWorkspaceNavMenu";
 import { useReadingFocusWorkspace } from "@/features/hanzihome/components/business-chinese/useReadingFocusWorkspace";
 import {
@@ -91,7 +90,7 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
  const readerDocument = reading === null ? null : buildDailyReadingReaderDocument(reading, []);
  const titlePronunciation =
   reading === null ? null : analyzeDailyReadingText(reading.article.titleZh);
- const pronunciation = useReaderSessionPronunciation(readerDocument?.segments ?? [], true);
+ const pronunciation = useReaderPronunciation(readerDocument?.segments ?? [], true);
  const dateFormatter = useMemo(
   () =>
    new Intl.DateTimeFormat(locale, {
@@ -199,129 +198,127 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
     />
    )}
 
-   <ReaderPronunciationSessionProvider>
-    <DailyReadingReaderTab
-     readerDocument={readerDocument}
-     vocabulary={readerVocabulary}
-     pronunciation={pronunciation}
-     displayMode={displayMode}
-     onDisplayModeChange={(value) =>
-      learningState.updateSettings({ lessonTextDisplayMode: { ...displayMode, ...value } })
-     }
-     display={{
-      value: displayMode,
-      onChange: (value) =>
-       learningState.updateSettings({ lessonTextDisplayMode: { ...displayMode, ...value } }),
-     }}
-     speech={speech}
-     annotations={annotationsQuery.data}
-     selection={selection}
-     readerTabActive={effectiveTab === "reader"}
-     renderLayout={({ content, toolbar }) => (
-      <Tabs
-       value={effectiveTab}
-       items={visibleTabs}
-       onValueChange={setTab}
-       overflow={
-        <BusinessChineseWorkspaceNavMenu
-         tabs={overflowTabs}
-         activeView={effectiveTab}
-         onActiveViewChange={(view) => {
-          const next = tabs.find((key) => key === view);
-          if (next) setTab(next);
-         }}
-        />
-       }
-       actions={toolbar}
-       listClassName="sticky top-0 z-30 bg-background/95 backdrop-blur-sm"
-       aria-label={t("tabs.aria")}
-      >
-       <TabsContent value="reader" className="grid gap-3 pt-3">
-        <DailyReadingMasthead
-         reading={reading}
+   <DailyReadingReaderTab
+    readerDocument={readerDocument}
+    vocabulary={readerVocabulary}
+    pronunciation={pronunciation}
+    displayMode={displayMode}
+    onDisplayModeChange={(value) =>
+     learningState.updateSettings({ lessonTextDisplayMode: { ...displayMode, ...value } })
+    }
+    display={{
+     value: displayMode,
+     onChange: (value) =>
+      learningState.updateSettings({ lessonTextDisplayMode: { ...displayMode, ...value } }),
+    }}
+    speech={speech}
+    annotations={annotationsQuery.data}
+    selection={selection}
+    readerTabActive={effectiveTab === "reader"}
+    renderLayout={({ content, toolbar }) => (
+     <Tabs
+      value={effectiveTab}
+      items={visibleTabs}
+      onValueChange={setTab}
+      overflow={
+       <BusinessChineseWorkspaceNavMenu
+        tabs={overflowTabs}
+        activeView={effectiveTab}
+        onActiveViewChange={(view) => {
+         const next = tabs.find((key) => key === view);
+         if (next) setTab(next);
+        }}
+       />
+      }
+      actions={toolbar}
+      listClassName="sticky top-0 z-30 bg-background/95 backdrop-blur-sm"
+      aria-label={t("tabs.aria")}
+     >
+      <TabsContent value="reader" className="grid gap-3 pt-3">
+       <DailyReadingMasthead
+        reading={reading}
+        displayMode={displayMode}
+        titlePronunciation={titlePronunciation}
+        shortDateFormatter={shortDateFormatter}
+       />
+       {content}
+      </TabsContent>
+
+      <TabsContent value="notes" className="grid gap-4 pt-3">
+       {annotationsQuery.data && annotationsQuery.data.length > 0 ? (
+        <ReaderNotes annotations={annotationsQuery.data} onRemove={selection.removeAnnotation} />
+       ) : null}
+       <DailyReadingNoteCard reading={reading} />
+      </TabsContent>
+
+      <TabsContent value="support" className="pt-3">
+       <DailyReadingLearningSupportPanel reading={reading} />
+      </TabsContent>
+
+      <TabsContent value="vocabulary" className="pt-3">
+       {reading.enrichment.vocabulary.status === "ready" ? (
+        <DailyReadingVocabularyTab
+         vocabItems={vocabItems}
+         filteredVocabItems={filteredVocabItems}
+         vocabSearchQuery={vocabSearchQuery}
+         onVocabSearchQueryChange={setVocabSearchQuery}
          displayMode={displayMode}
-         titlePronunciation={titlePronunciation}
-         shortDateFormatter={shortDateFormatter}
+         isPipActive={isPipActive}
+         pipMode={pip.pipMode}
+         onTogglePip={(mode) => void pip.handleTogglePip(mode)}
         />
-        {content}
-       </TabsContent>
+       ) : null}
+      </TabsContent>
 
-       <TabsContent value="notes" className="grid gap-4 pt-3">
-        {annotationsQuery.data && annotationsQuery.data.length > 0 ? (
-         <ReaderNotes annotations={annotationsQuery.data} onRemove={selection.removeAnnotation} />
-        ) : null}
-        <DailyReadingNoteCard reading={reading} />
-       </TabsContent>
+      <TabsContent value="review" className="pt-3">
+       <LessonReviewHub
+        lessonTitle={reading.article.titleZh}
+        vocabItems={reviewVocabItems}
+        sentenceDictationItems={reviewSentenceDictationItems}
+        translationCount={reviewTranslationSegments.length}
+        dictationCount={reviewDictationCount}
+        translationContent={
+         reviewTranslationSegments.length > 0 ? (
+          <LessonTranslationWorkspace
+           segments={reviewTranslationSegments}
+           displayMode={displayMode}
+          />
+         ) : undefined
+        }
+        dictationContent={
+         reviewDictationSources.length > 0 ? (
+          <LessonDictationWorkspace
+           sources={reviewDictationSources}
+           titleVi={translation?.titleVi || reading.article.titleZh}
+           titleZh={reading.article.titleZh}
+           onOpenPip={() =>
+            void pip.handleTogglePip(
+             reviewSentenceDictationItems.length > 0 ? "sentence-dictation" : "dictation",
+            )
+           }
+           isPipActive={
+            isPipActive && (pip.pipMode === "sentence-dictation" || pip.pipMode === "dictation")
+           }
+          />
+         ) : undefined
+        }
+        pip={{
+         isOpen: isPipActive,
+         onToggle: (mode) => void pip.handleTogglePip(mode),
+         onClose: () => {
+          if (pip.isPipOpen) pip.closePip();
+          if (pip.isInAppFloatingOpen) pip.setIsInAppFloatingOpen(false);
+         },
+        }}
+       />
+      </TabsContent>
 
-       <TabsContent value="support" className="pt-3">
-        <DailyReadingLearningSupportPanel reading={reading} />
-       </TabsContent>
-
-       <TabsContent value="vocabulary" className="pt-3">
-        {reading.enrichment.vocabulary.status === "ready" ? (
-         <DailyReadingVocabularyTab
-          vocabItems={vocabItems}
-          filteredVocabItems={filteredVocabItems}
-          vocabSearchQuery={vocabSearchQuery}
-          onVocabSearchQueryChange={setVocabSearchQuery}
-          displayMode={displayMode}
-          isPipActive={isPipActive}
-          pipMode={pip.pipMode}
-          onTogglePip={(mode) => void pip.handleTogglePip(mode)}
-         />
-        ) : null}
-       </TabsContent>
-
-       <TabsContent value="review" className="pt-3">
-        <LessonReviewHub
-         lessonTitle={reading.article.titleZh}
-         vocabItems={reviewVocabItems}
-         sentenceDictationItems={reviewSentenceDictationItems}
-         translationCount={reviewTranslationSegments.length}
-         dictationCount={reviewDictationCount}
-         translationContent={
-          reviewTranslationSegments.length > 0 ? (
-           <LessonTranslationWorkspace
-            segments={reviewTranslationSegments}
-            displayMode={displayMode}
-           />
-          ) : undefined
-         }
-         dictationContent={
-          reviewDictationSources.length > 0 ? (
-           <LessonDictationWorkspace
-            sources={reviewDictationSources}
-            titleVi={translation?.titleVi || reading.article.titleZh}
-            titleZh={reading.article.titleZh}
-            onOpenPip={() =>
-             void pip.handleTogglePip(
-              reviewSentenceDictationItems.length > 0 ? "sentence-dictation" : "dictation",
-             )
-            }
-            isPipActive={
-             isPipActive && (pip.pipMode === "sentence-dictation" || pip.pipMode === "dictation")
-            }
-           />
-          ) : undefined
-         }
-         pip={{
-          isOpen: isPipActive,
-          onToggle: (mode) => void pip.handleTogglePip(mode),
-          onClose: () => {
-           if (pip.isPipOpen) pip.closePip();
-           if (pip.isInAppFloatingOpen) pip.setIsInAppFloatingOpen(false);
-          },
-         }}
-        />
-       </TabsContent>
-
-       <TabsContent value="source" className="pt-3">
-        <DailyReadingSourcePanel reading={reading} dateFormatter={dateFormatter} />
-       </TabsContent>
-      </Tabs>
-     )}
-    />
-   </ReaderPronunciationSessionProvider>
+      <TabsContent value="source" className="pt-3">
+       <DailyReadingSourcePanel reading={reading} dateFormatter={dateFormatter} />
+      </TabsContent>
+     </Tabs>
+    )}
+   />
    <DailyReadingVocabPip
     reading={reading}
     vocabItems={vocabItems}

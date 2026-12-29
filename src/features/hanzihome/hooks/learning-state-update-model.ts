@@ -191,11 +191,64 @@ export function applyWordEdit(
   meaningEdits[placeId] = previous?.meaning === meaning ? previous : { wordId, meaning, editedAt };
  }
 
- const edited = { ...current, settings: { ...current.settings, wordEdits, meaningEdits } };
+ // The form writes the word for every place, so a reading picked at one place gives way to it.
+ const placePinyinEdits =
+  pinyin === known?.pinyin
+   ? current.settings.placePinyinEdits
+   : Object.fromEntries(
+      Object.entries(current.settings.placePinyinEdits ?? {}).filter(
+       ([, { wordId }]) => wordId !== entry.id,
+      ),
+     );
+ const edited = {
+  ...current,
+  settings: {
+   ...current.settings,
+   wordEdits,
+   meaningEdits,
+   ...(placePinyinEdits ? { placePinyinEdits } : {}),
+  },
+ };
  const own = current.settings.customVocab ?? [];
  if (!own.some((item) => draft.meanings.has(item.id))) return edited;
  return withCustomVocab(
   edited,
   own.map((item) => ({ ...item, meaning: filled(draft.meanings.get(item.id)) ?? item.meaning })),
  );
+}
+
+type Settings = UserLearningState["settings"];
+type ReadingEdit = NonNullable<Settings["readingEdits"]>[string];
+type PlacePinyinEdit = NonNullable<Settings["placePinyinEdits"]>[string];
+
+/** Keeps how characters of a text read; `key` and `edit` come from `readingEditOf`. */
+export function applyReadingEdit(
+ current: UserLearningState,
+ key: string,
+ edit: ReadingEdit,
+): UserLearningState {
+ const readingEdits = { ...current.settings.readingEdits, [key]: edit };
+ return { ...current, settings: { ...current.settings, readingEdits } };
+}
+
+/** Keeps how the word of one content row reads there; other rows of the word stay as they are. */
+export function applyPlacePinyinEdit(
+ current: UserLearningState,
+ placeId: string,
+ edit: Omit<PlacePinyinEdit, "editedAt">,
+): UserLearningState {
+ const placePinyinEdits = {
+  ...current.settings.placePinyinEdits,
+  [placeId]: { ...edit, editedAt: new Date().toISOString() },
+ };
+ return { ...current, settings: { ...current.settings, placePinyinEdits } };
+}
+
+/** Takes back a corrected reading, by the key of its text or the id of its row. */
+export function applyReadingRemove(current: UserLearningState, id: string): UserLearningState {
+ const without = <Edit>(edits: Record<string, Edit> = {}) =>
+  Object.fromEntries(Object.entries(edits).filter(([key]) => key !== id));
+ const readingEdits = without(current.settings.readingEdits);
+ const placePinyinEdits = without(current.settings.placePinyinEdits);
+ return { ...current, settings: { ...current.settings, readingEdits, placePinyinEdits } };
 }

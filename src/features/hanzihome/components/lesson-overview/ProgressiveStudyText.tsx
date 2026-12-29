@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearnedReadings } from "@/features/hanzihome/pronunciation/LearnedReadingsProvider";
 import { Button } from "@/components/ui/actions/button";
 import {
  containsHanziText,
@@ -97,9 +98,19 @@ export function ProgressiveStudyText({
  const t = useTranslations("Reader.document.text");
  const characterLabels = useCharacterLabelTemplates();
  const graphemes = useMemo(() => [...graphemeSegmenter.segment(zh)], [zh]);
+ const learnedReadings = useLearnedReadings();
  const contextualPronunciation = useMemo(
-  () => analyzeContextualPronunciation({ text: zh, sourcePinyin: pinyin ?? null }),
-  [pinyin, zh],
+  () =>
+   analyzeContextualPronunciation({
+    text: zh,
+    sourcePinyin: pinyin ?? null,
+    overrides: learnedReadings({
+     placeId: annotationTarget?.nodeId ?? "",
+     text: zh,
+     sourcePinyin: pinyin,
+    }),
+   }),
+  [annotationTarget?.nodeId, learnedReadings, pinyin, zh],
  );
  const contextualPinyin = useMemo(
   () => formatContextualReadingPinyin(contextualPronunciation),

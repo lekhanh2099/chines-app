@@ -9,7 +9,7 @@ import { Reader } from "@/features/reader/components/Reader";
 import type { ReaderDocumentModel } from "@/features/reader/model/reader-document.types";
 import { useReaderCommands } from "@/features/reader/runtime/reader-context";
 import type { ReaderServices } from "@/features/reader/runtime/reader-services";
-import type { useReaderSessionPronunciation } from "@/features/reading/hooks/useReaderSessionPronunciation";
+import type { useReaderPronunciation } from "@/features/reading/hooks/useReaderPronunciation";
 import type { useMandarinReaderSpeechService } from "@/features/speech/MandarinTtsProvider";
 import type { useDailyReadingAnnotations } from "@/features/daily-reading/hooks/useDailyReadingAnnotations";
 
@@ -18,7 +18,7 @@ type DailyReadingAnnotations = ReturnType<typeof useDailyReadingAnnotations>;
 type DailyReadingReaderTabProps = {
  readerDocument: ReaderDocumentModel;
  vocabulary: ReaderServices["vocabulary"];
- pronunciation: ReturnType<typeof useReaderSessionPronunciation>;
+ pronunciation: ReturnType<typeof useReaderPronunciation>;
  displayMode: LessonDisplayMode;
  onDisplayModeChange: (updates: Partial<LessonDisplayMode>) => void;
  display: NonNullable<ComponentProps<typeof Reader>["display"]>;

@@ -304,6 +304,24 @@ export function mergeLearningStateAfterConflict({
    remote.settings.meaningEdits,
   );
  }
+ if (base.settings.readingEdits ?? local.settings.readingEdits ?? remote.settings.readingEdits) {
+  settings.readingEdits = mergeEdits(
+   base.settings.readingEdits,
+   local.settings.readingEdits,
+   remote.settings.readingEdits,
+  );
+ }
+ if (
+  base.settings.placePinyinEdits ??
+  local.settings.placePinyinEdits ??
+  remote.settings.placePinyinEdits
+ ) {
+  settings.placePinyinEdits = mergeEdits(
+   base.settings.placePinyinEdits,
+   local.settings.placePinyinEdits,
+   remote.settings.placePinyinEdits,
+  );
+ }
 
  const bookmarks = {
   lessons: mergeMembershipList(

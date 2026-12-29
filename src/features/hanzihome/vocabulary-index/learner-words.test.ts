@@ -289,3 +289,27 @@ describe("the learner's words over the shared store", () => {
   expect(currentLearnerItem(saved, [], edits)).toBe(saved);
  });
 });
+
+describe("a reading picked at one place", () => {
+ const edit = (wordId: string) => ({
+  wordId,
+  pinyin: "zhúcè",
+  readings: ["zhu2", "ce4"],
+  editedAt,
+ });
+
+ it("shows in the word list and in the tables of its lesson, and nowhere else", () => {
+  const edited = editTextbookLesson(lesson, { placePinyinEdits: { "row-1": edit("注册") } });
+  expect(edited.vocab[0]?.pinyin).toBe("zhúcè");
+  expect(edited.sections[0]?.blocks[0]?.rows[1]).toContain("zhúcè");
+  expect(edited.vocab[1]).toBe(lesson.vocab[1]);
+  expect(
+   isEditedPlace({ id: "row-1", wordId: "注册" }, { placePinyinEdits: { "row-1": edit("注册") } }),
+  ).toBe(true);
+  expect(editTextbookLesson(lesson, { placePinyinEdits: { other: edit("注册") } })).toBe(lesson);
+ });
+
+ it("does not go on to another word that the row teaches later", () => {
+  expect(editTextbookLesson(lesson, { placePinyinEdits: { "row-1": edit("咨询") } })).toBe(lesson);
+ });
+});

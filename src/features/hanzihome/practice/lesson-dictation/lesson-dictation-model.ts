@@ -8,6 +8,10 @@ import {
 } from "@/features/hanzihome/practice/text-comparison";
 import type { DictationAudioClip } from "@/features/hanzihome/practice/textbook-dictation-texts";
 import type { DictationSource } from "@/features/hanzihome/practice/translation-practice";
+import {
+ noLearnedReadings,
+ type LearnedReadings,
+} from "@/features/hanzihome/pronunciation/learned-readings";
 import { analyzeContextualPronunciation } from "@/lib/pronunciation/contextual-pronunciation";
 import { getPolyphonicAlternatives, pinyinBase } from "@/lib/pronunciation/pinyin-engine";
 
@@ -130,10 +134,17 @@ export function classifyReplacement(
  * The character diff of an answer. Each token carries the expected character's
  * reading in context, and a wrong character is classified against it.
  */
-export function annotateDictationDiff(expected: string, answer: string): AnnotatedDictationToken[] {
+export function annotateDictationDiff(
+ expected: string,
+ answer: string,
+ learnedReadings: LearnedReadings = noLearnedReadings,
+): AnnotatedDictationToken[] {
  const normalized = normalizeChineseAnswer(expected);
  const glyphs = normalized
-  ? analyzeContextualPronunciation({ text: normalized, sourcePinyin: null }).glyphs
+  ? analyzeContextualPronunciation({
+     text: normalized,
+     overrides: learnedReadings({ placeId: "", text: normalized }),
+    }).glyphs
   : [];
  let expectedIndex = 0;
  return buildDictationDiff(expected, answer).map((token) => {

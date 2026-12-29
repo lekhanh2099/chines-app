@@ -56,11 +56,12 @@ speech to the words of the converted courses.
 
 What a learner does to words is in `user_learning_state.settings`:
 
-| Setting        | What it holds                                                                                        |
-| -------------- | ---------------------------------------------------------------------------------------------------- |
-| `wordEdits`    | Their pinyin and Hán Việt by word id, shown in every place that has the word                         |
-| `meaningEdits` | Their meaning for one place, by the id of its row and of the word                                    |
-| `customVocab`  | "Từ của bạn": words they typed themselves, and words of the store they saved (these have a `wordId`) |
+| Setting            | What it holds                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| `wordEdits`        | Their pinyin and Hán Việt by word id, shown in every place that has the word                           |
+| `meaningEdits`     | Their meaning for one place, by the id of its row and of the word                                      |
+| `placePinyinEdits` | How the word reads at one place, by the id of its row: 落 is `lào` in one lesson and `luò` in the next |
+| `customVocab`      | "Từ của bạn": words they typed themselves, and words of the store they saved (these have a `wordId`)   |
 
 `vocabulary-index/learner-words.ts` lays this over the shared words in the browser.
 A screen that shows words of the content passes them through it with `useWordEdits()`
@@ -68,6 +69,18 @@ A screen that shows words of the content passes them through it with `useWordEdi
 nor stores them again. A field that was not edited keeps following the store. A saved
 word shows what the store has now; the text saved with it only stands in while the
 store cannot be reached. Recorded voices read what the book says, not the edit.
+
+## Corrected pinyin
+
+A learner corrects pinyin by tapping it above a character. The word of a content row is kept in
+`placePinyinEdits` (above); its flashcards read the same. Characters of a text are kept in
+`user_learning_state.settings.readingEdits` with the words around them, not with an offset in the
+paragraph. `pronunciation/learned-readings.ts` turns them into overrides for any text: the same words
+between two punctuation marks, the same word of two or more characters, or the character between the
+same two neighbours. A character with several readings is never changed everywhere. Where the content
+gives the pinyin itself, only a correction of the same words goes before it. A screen that detects
+pinyin takes the overrides from `useLearnedReadings()`. Reading documents still keep theirs per
+paragraph in `hanzihome_reader_pronunciation_overrides`.
 
 ## Read contracts
 

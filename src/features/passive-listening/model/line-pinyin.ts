@@ -1,4 +1,8 @@
 import {
+ noLearnedReadings,
+ type LearnedReadings,
+} from "@/features/hanzihome/pronunciation/learned-readings";
+import {
  analyzeContextualPronunciation,
  formatContextualReadingUnitPinyin,
  getContextualReadingUnits,
@@ -8,8 +12,14 @@ import {
 export type LineWord = { text: string; pinyin?: string };
 
 /** The words of a sentence with the pinyin that they have in it. */
-export function lineWords(hanzi: string): LineWord[] {
- const analysis = analyzeContextualPronunciation({ text: hanzi, sourcePinyin: null });
+export function lineWords(
+ hanzi: string,
+ learnedReadings: LearnedReadings = noLearnedReadings,
+): LineWord[] {
+ const analysis = analyzeContextualPronunciation({
+  text: hanzi,
+  overrides: learnedReadings({ placeId: "", text: hanzi }),
+ });
  return getContextualReadingUnits(analysis).map((unit) => ({
   text: unit.text,
   pinyin: formatContextualReadingUnitPinyin(analysis, unit) ?? undefined,

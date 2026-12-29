@@ -367,6 +367,24 @@ describe("mergeLearningStateAfterConflict", () => {
   expect(untouched.settings).not.toHaveProperty("meaningEdits");
  });
 
+ it("merges corrected readings one by one", () => {
+  const edit = (pinyin: string, editedAt: string) => ({
+   wordId: "落",
+   pinyin,
+   readings: ["lao4"],
+   editedAt,
+  });
+  const [first, later] = ["2026-12-28T08:00:00.000Z", "2026-12-28T09:00:00.000Z"];
+  const { settings } = mergeLearningStateAfterConflict({
+   base: stateWith({ settings: { placePinyinEdits: { undone: edit("lào", first) } } }),
+   local: stateWith({ settings: { placePinyinEdits: { here: edit("lào", later) } } }),
+   remote: stateWith({
+    settings: { placePinyinEdits: { undone: edit("lào", first), there: edit("là", later) } },
+   }),
+  });
+  expect(Object.keys(settings.placePinyinEdits ?? {}).sort()).toEqual(["here", "there"]);
+ });
+
  it("applies local bookmark additions over unrelated remote additions", () => {
   const base = stateWith({ bookmarks: { lessons: ["A"] } });
   const local = stateWith({ bookmarks: { lessons: ["A", "B"] } });
