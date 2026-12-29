@@ -72,4 +72,56 @@ describe("step-by-step practice over earlier answers", () => {
    currentAnswer: "",
   });
  });
+
+ it("lets the learner edit directly or retry after a wrong check without losing typed text", () => {
+  expect(practise([write("练字"), check, write("篮子")])).toMatchObject({
+   currentAnswer: "篮子",
+   isCurrentSubmitted: false,
+  });
+  expect(practise([write("练字"), check, (session) => session.handleRetryCurrent()])).toMatchObject(
+   {
+    currentAnswer: "练字",
+    isCurrentSubmitted: false,
+   },
+  );
+ });
+
+ it("re-queues a wrong question later in a multi-item deck and allows skipping or shuffling", () => {
+  const deck: UniversalExerciseItem[] = [
+   cloze,
+   {
+    id: "cloze-2",
+    category: "vocab_cloze",
+    prompt: "他提着菜____。",
+    interaction: { type: "cloze", expectedAnswer: "篮子" },
+   },
+   {
+    id: "cloze-3",
+    category: "vocab_cloze",
+    prompt: "这是____的标准。",
+    interaction: { type: "cloze", expectedAnswer: "检验" },
+   },
+  ];
+  const runDeck = (steps: readonly Step[]) =>
+   runHook(() => useUniversalExerciseSession({ rawItems: deck }), steps);
+
+  // Wrong answer on index 0 re-queues it at the end of a 3-item deck
+  const afterWrong = runDeck([write("错"), check]);
+  expect(afterWrong.totalCount).toBe(4);
+  expect(afterWrong.currentEvaluation).toBe(false);
+
+  // Skipping works without submitting, and the re-queued copy starts blank and marked
+  const atRequeued = runDeck([write("错"), check, next, next, next]);
+  expect(atRequeued.currentItem?.id).toBe(cloze.id);
+  expect(atRequeued.isCurrentRequeued).toBe(true);
+  expect(atRequeued.currentAnswer).toBe("");
+  expect(atRequeued.isCurrentSubmitted).toBe(false);
+
+  // Shuffle toggles on and off cleanly
+  expect(runDeck([(session) => session.handleToggleShuffle()])).toMatchObject({
+   isShuffled: true,
+   currentIndex: 0,
+   totalCount: 3,
+  });
+ });
 });

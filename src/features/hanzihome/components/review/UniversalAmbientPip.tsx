@@ -32,6 +32,7 @@ export type UniversalAmbientPipProps = {
  readonly initialSentenceSectionId?: string;
  readonly grammarItems?: readonly PipGrammarPoint[];
  readonly practiceItems?: readonly UniversalExerciseItem[];
+ readonly initialPracticeScope?: string;
  readonly onClose?: () => void;
  readonly isFloatingInApp?: boolean;
  readonly isInline?: boolean;
@@ -47,6 +48,7 @@ export function UniversalAmbientPip({
  initialSentenceSectionId,
  grammarItems = [],
  practiceItems = [],
+ initialPracticeScope,
  onClose,
  isFloatingInApp = false,
  isInline = false,
@@ -191,8 +193,10 @@ export function UniversalAmbientPip({
  if (activeMode === "practice" && practiceItems.length > 0) {
   return (
    <AmbientPipExerciseRunner
+    key={`practice:${initialPracticeScope ?? "all"}`}
     items={practiceItems}
     lessonTitle={lessonTitle}
+    initialPracticeScope={initialPracticeScope}
     onClose={onClose}
     isFloatingInApp={isFloatingInApp}
     isInline={isInline}

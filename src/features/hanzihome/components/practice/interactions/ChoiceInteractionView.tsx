@@ -22,7 +22,7 @@ export function ChoiceInteractionView({
  const rootRef = useRef<HTMLDivElement>(null);
 
  useEffect(() => {
-  if (isSubmitted || options.length === 0) return;
+  if ((isSubmitted && isCorrect) || options.length === 0) return;
   const targetWindow = rootRef.current?.ownerDocument.defaultView;
   if (!targetWindow) return;
 
@@ -56,7 +56,7 @@ export function ChoiceInteractionView({
 
   targetWindow.addEventListener("keydown", handleKeyDown);
   return () => targetWindow.removeEventListener("keydown", handleKeyDown);
- }, [isSubmitted, onChange, options]);
+ }, [isCorrect, isSubmitted, onChange, options]);
 
  if (!interaction) {
   return null;
@@ -93,7 +93,7 @@ export function ChoiceInteractionView({
        size="touch"
        align="start"
        wrap="normal"
-       disabled={isSubmitted}
+       disabled={isSubmitted && isCorrect === true}
        onClick={() => {
         onChange(option.key);
        }}

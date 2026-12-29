@@ -1,8 +1,16 @@
 "use client";
 
-import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+ useCallback,
+ useContext,
+ useEffect,
+ useMemo,
+ useRef,
+ useState,
+ type ReactNode,
+} from "react";
 import { useOptionalClientSession } from "@/components/providers/QueryProvider";
-import { Play, Pause, X, Volume2, VolumeX } from "lucide-react";
+import { Play, Pause, Shuffle, X, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/actions/button";
 import { Badge } from "@/components/ui/display/badge";
 import { Card } from "@/components/ui/layout/card";
@@ -17,6 +25,7 @@ import { vocabItemToSave } from "@/features/hanzihome/utils/vocab-item";
 
 import { AmbientPipFlashcardFooter } from "./AmbientPipFlashcardFooter";
 import { AmbientPipFlashcardSurface } from "./AmbientPipFlashcardSurface";
+import { shuffledPipDictationIndices } from "./pip-dictation-utils";
 import { usePipAutoAdvance } from "./usePipAutoAdvance";
 
 type AmbientPipFlashcardProps = {
@@ -30,6 +39,110 @@ type AmbientPipFlashcardProps = {
 
 const INTERVAL_OPTIONS: readonly number[] = [10, 15, 30, 60];
 
+function AmbientPipFlashcardHeader({
+ currentIndex,
+ totalCount,
+ lessonTitle,
+ isInline,
+ extraHeaderActions,
+ canShuffle,
+ isShuffled,
+ onToggleShuffle,
+ isAutoSpeak,
+ onToggleAutoSpeak,
+ isAutoPlay,
+ onToggleAuto,
+ onClose,
+}: {
+ currentIndex: number;
+ totalCount: number;
+ lessonTitle: string;
+ isInline: boolean;
+ extraHeaderActions?: ReactNode;
+ canShuffle: boolean;
+ isShuffled: boolean;
+ onToggleShuffle: () => void;
+ isAutoSpeak: boolean;
+ onToggleAutoSpeak: () => void;
+ isAutoPlay: boolean;
+ onToggleAuto: () => void;
+ onClose?: () => void;
+}) {
+ return (
+  <div className="border-b border-border-default/40 bg-surface-muted/30 px-3 py-1.5">
+   <div className="flex items-center justify-between gap-2">
+    <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden">
+     <Badge variant="accent" size="sm" casing="natural" className="shrink-0">
+      {`${currentIndex + 1}/${totalCount}`}
+     </Badge>
+     <StudyInstructionText
+      tone="secondary"
+      weight="bold"
+      clamp="one"
+      className={isInline ? "hidden sm:block" : undefined}
+     >
+      {lessonTitle}
+     </StudyInstructionText>
+    </div>
+
+    <div className="flex shrink-0 items-center gap-1">
+     {extraHeaderActions}
+
+     {canShuffle ? (
+      <Button
+       type="button"
+       variant={isShuffled ? "active" : "ghost"}
+       size="toolbar"
+       onClick={onToggleShuffle}
+       title={isShuffled ? "Đang xáo trộn (Bấm để theo thứ tự sách)" : "Xáo trộn thẻ (Ngẫu nhiên)"}
+       aria-label={isShuffled ? "Tắt xáo trộn thẻ" : "Bật xáo trộn thẻ"}
+       aria-pressed={isShuffled}
+      >
+       <Shuffle className="size-3.5" />
+      </Button>
+     ) : null}
+
+     <Button
+      type="button"
+      variant="ghost"
+      size="toolbar"
+      onClick={onToggleAutoSpeak}
+      aria-label={isAutoSpeak ? "Tắt tự động đọc từ" : "Bật tự động đọc từ"}
+     >
+      {isAutoSpeak ? (
+       <Volume2 className="size-3.5 text-primary" />
+      ) : (
+       <VolumeX className="size-3.5" />
+      )}
+     </Button>
+
+     <Button
+      type="button"
+      variant="ghost"
+      size="toolbar"
+      onClick={onToggleAuto}
+      aria-label={isAutoPlay ? "Tạm dừng lướt tự động" : "Tiếp tục lướt tự động"}
+     >
+      {isAutoPlay ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+     </Button>
+
+     {onClose ? (
+      <Button
+       type="button"
+       variant="ghost"
+       size="toolbar"
+       onClick={onClose}
+       aria-label="Đóng cửa sổ nổi"
+      >
+       <X className="size-3.5" />
+      </Button>
+     ) : null}
+    </div>
+   </div>
+  </div>
+ );
+}
+
 export function AmbientPipFlashcard({
  items,
  lessonTitle = "Ôn tập nhận diện",
@@ -39,6 +152,7 @@ export function AmbientPipFlashcard({
  extraHeaderActions,
 }: AmbientPipFlashcardProps) {
  const [currentIndex, setCurrentIndex] = useState(0);
+ const [shuffledIndices, setShuffledIndices] = useState<readonly number[] | null>(null);
  const [transitionDirection, setTransitionDirection] = useState(0);
  const [isFlipped, setIsFlipped] = useState(false);
  const [isAutoPlay, setIsAutoPlay] = useState(true);
@@ -48,7 +162,13 @@ export function AmbientPipFlashcard({
 
  const { speak, stop } = useFastMandarinSpeech();
 
- const totalCount = items.length;
+ const isShuffled = shuffledIndices !== null && shuffledIndices.length === items.length;
+ const orderedItems = useMemo<readonly HanziHomeVocabItem[]>(
+  () =>
+   isShuffled && shuffledIndices ? shuffledIndices.map((idx) => items[idx] ?? items[0]) : items,
+  [isShuffled, items, shuffledIndices],
+ );
+ const totalCount = orderedItems.length;
  const session = useOptionalClientSession();
  const userId = session?.userId;
  const suspended = useContext(FastSpeechSuspendedContext);
@@ -82,15 +202,15 @@ export function AmbientPipFlashcard({
   onAdvance: () => handleNext(),
   onHalfway: () => setIsFlipped(true),
  });
- const currentItem = items[currentIndex] ?? items[0];
+ const currentItem = orderedItems[currentIndex] ?? orderedItems[0];
  useEffect(() => {
-  if (!deckKey || !ready || suspended || !currentItem) return;
+  if (!deckKey || !ready || suspended || isShuffled || !currentItem) return;
   try {
    window.localStorage.setItem(deckKey, currentItem.id);
   } catch {
    // Keep navigation working even when the device is full.
   }
- }, [currentItem, deckKey, ready, suspended]);
+ }, [currentItem, deckKey, isShuffled, ready, suspended]);
 
  const handleNext = useCallback(() => {
   if (totalCount === 0) return;
@@ -127,6 +247,17 @@ export function AmbientPipFlashcard({
   setIsAutoSpeak((prev) => !prev);
  }, []);
 
+ const handleToggleShuffle = useCallback(() => {
+  if (items.length <= 1) return;
+  setShuffledIndices((prev) =>
+   prev !== null && prev.length === items.length ? null : shuffledPipDictationIndices(items.length),
+  );
+  setTransitionDirection(0);
+  setCurrentIndex(0);
+  setIsFlipped(false);
+  resetRemaining(intervalSeconds);
+ }, [intervalSeconds, items.length, resetRemaining]);
+
  const handleCycleInterval = useCallback(() => {
   const idx = INTERVAL_OPTIONS.indexOf(intervalSeconds);
   const nextIdx = idx >= 0 && idx < INTERVAL_OPTIONS.length - 1 ? idx + 1 : 0;
@@ -147,11 +278,11 @@ export function AmbientPipFlashcard({
  // Proactive background prefetch for next card's audio
  useEffect(() => {
   if (!ready || suspended || totalCount === 0) return;
-  const nextItem = items[(currentIndex + 1) % totalCount];
+  const nextItem = orderedItems[(currentIndex + 1) % totalCount];
   if (nextItem) {
    prefetchMandarinAudio([nextItem.hanzi, nextItem.examples[0]?.zh]);
   }
- }, [currentIndex, items, ready, suspended, totalCount]);
+ }, [currentIndex, orderedItems, ready, suspended, totalCount]);
 
  useEffect(() => {
   return () => {
@@ -204,12 +335,24 @@ export function AmbientPipFlashcard({
    if (event.key.toLowerCase() === "p") {
     event.preventDefault();
     handleToggleAuto();
+    return;
+   }
+   if (event.key.toLowerCase() === "s") {
+    event.preventDefault();
+    handleToggleShuffle();
    }
   };
 
   targetWindow.addEventListener("keydown", handleKeyDown);
   return () => targetWindow.removeEventListener("keydown", handleKeyDown);
- }, [handleNext, handlePrev, handleReplayAudio, handleToggleAuto, handleToggleFlip]);
+ }, [
+  handleNext,
+  handlePrev,
+  handleReplayAudio,
+  handleToggleAuto,
+  handleToggleFlip,
+  handleToggleShuffle,
+ ]);
 
  if (!currentItem) {
   return null;
@@ -220,63 +363,21 @@ export function AmbientPipFlashcard({
  const content = (
   <>
    {/* Window Title & Progress Bar */}
-   <div className="border-b border-border-default/40 bg-surface-muted/30 px-3 py-1.5">
-    <div className="flex items-center justify-between gap-2">
-     <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden">
-      <Badge variant="accent" size="sm" casing="natural" className="shrink-0">
-       {`${currentIndex + 1}/${totalCount}`}
-      </Badge>
-      <StudyInstructionText
-       tone="secondary"
-       weight="bold"
-       clamp="one"
-       className={isInline ? "hidden sm:block" : undefined}
-      >
-       {lessonTitle}
-      </StudyInstructionText>
-     </div>
-
-     <div className="flex shrink-0 items-center gap-1">
-      {extraHeaderActions}
-
-      <Button
-       type="button"
-       variant="ghost"
-       size="toolbar"
-       onClick={handleToggleAutoSpeak}
-       aria-label={isAutoSpeak ? "Tắt tự động đọc từ" : "Bật tự động đọc từ"}
-      >
-       {isAutoSpeak ? (
-        <Volume2 className="size-3.5 text-primary" />
-       ) : (
-        <VolumeX className="size-3.5" />
-       )}
-      </Button>
-
-      <Button
-       type="button"
-       variant="ghost"
-       size="toolbar"
-       onClick={handleToggleAuto}
-       aria-label={isAutoPlay ? "Tạm dừng lướt tự động" : "Tiếp tục lướt tự động"}
-      >
-       {isAutoPlay ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
-      </Button>
-
-      {onClose ? (
-       <Button
-        type="button"
-        variant="ghost"
-        size="toolbar"
-        onClick={onClose}
-        aria-label="Đóng cửa sổ nổi"
-       >
-        <X className="size-3.5" />
-       </Button>
-      ) : null}
-     </div>
-    </div>
-   </div>
+   <AmbientPipFlashcardHeader
+    currentIndex={currentIndex}
+    totalCount={totalCount}
+    lessonTitle={lessonTitle}
+    isInline={isInline}
+    extraHeaderActions={extraHeaderActions}
+    canShuffle={items.length > 1}
+    isShuffled={isShuffled}
+    onToggleShuffle={handleToggleShuffle}
+    isAutoSpeak={isAutoSpeak}
+    onToggleAutoSpeak={handleToggleAutoSpeak}
+    isAutoPlay={isAutoPlay}
+    onToggleAuto={handleToggleAuto}
+    onClose={onClose}
+   />
 
    {/* Timer progress bar */}
    <div className="h-0.5 w-full overflow-hidden bg-border-default/30" aria-hidden="true">
