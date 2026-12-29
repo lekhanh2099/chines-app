@@ -15,7 +15,7 @@ import { usePrefetchTrackLines } from "../text/useTrackText";
 import { ListeningPhonePlayer } from "./ListeningPhonePlayer";
 import { ProgressLine } from "./PlaybackPosition";
 import { PlaybackError, TrackCaption } from "./TrackCaption";
-import { NextButton, PlayButton } from "./transport-buttons";
+import { CloseButton, NextButton, PlayButton } from "./transport-buttons";
 import { usePlayingTrack } from "./usePlayingTrack";
 
 /** What is playing, in one row above the bottom navigation; its title opens the big player. */
@@ -53,6 +53,7 @@ export function ListeningPhoneStrip() {
     </DialogTrigger>
     <PlayButton className="size-11.5" iconClassName="size-5" />
     <NextButton className="size-11" iconClassName="size-4.5" />
+    <CloseButton className="size-11" iconClassName="size-4.5" />
    </section>
    <ListeningPhonePlayer queue={queue} track={track} />
   </Dialog>

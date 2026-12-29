@@ -7,6 +7,7 @@ import {
  type WordEdits,
 } from "@/features/hanzihome/vocabulary-index/learner-words";
 import { claimAudioFocus, releaseAudioFocus } from "@/lib/audio/audio-focus";
+import { playerBarStore } from "@/stores/shell/player-bar-store";
 
 import {
  readListeningPreferences,
@@ -228,6 +229,7 @@ function pausePlayback() {
 
 function showPaused() {
  awaitedId = "";
+ playerBarStore.actions.appPauses();
  show({ status: statuses.paused, positionSec: position(), sleepLeftSec });
  savePosition();
  releaseAudioFocus(pausePlayback);
@@ -244,6 +246,7 @@ function letGo() {
   audio.removeAttribute("src");
   audio.load();
  }
+ playerBarStore.actions.appYields();
  closeListeningMediaSession();
 }
 
@@ -411,6 +414,7 @@ function shutDown() {
 
 function handlePlay(audio: HTMLAudioElement) {
  silenceOthers();
+ playerBarStore.actions.appPlays();
  speaker.otherTabs?.postMessage("playing");
  saveSession();
  const hasSound = audio.readyState >= audio.HAVE_FUTURE_DATA;

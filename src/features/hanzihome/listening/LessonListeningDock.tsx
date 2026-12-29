@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { Check, ChevronUp, Headphones, Maximize2, Minus, Volume2, X } from "lucide-react";
+import { useSelector } from "@tanstack/react-store";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -20,7 +21,9 @@ import {
  DialogTrigger,
 } from "@/components/ui/overlays/dialog";
 import { splitTrailingTranslation } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
+import { usePhoneBars } from "@/hooks/usePhoneBars";
 import { cn } from "@/lib/utils";
+import { playerBarStore } from "@/stores/shell/player-bar-store";
 import type { LessonListeningBar } from "./LessonAudioPlayer";
 
 type ListeningSources = ComponentProps<typeof LessonListeningBar>["sources"];
@@ -200,7 +203,7 @@ export function LessonListeningDock({
  onSelectSource,
  readAloudControls,
  sticky,
- mini,
+ mini: isMinimized,
  position,
  setPosition,
  onToggleSize,
@@ -216,6 +219,11 @@ export function LessonListeningDock({
  const t = useTranslations("BusinessChinese.audio");
  const drag = useRef({ id: -1, x: 0, y: 0, left: 0, top: 0, moved: false });
  const toggleRef = useRef<HTMLButtonElement>(null);
+ const hasPhoneBars = usePhoneBars();
+ const isAppInFront = useSelector(playerBarStore, (state) => state.isAppInFront);
+ // The bar of the app stands below. Playing here takes its place, so there is nothing to expand.
+ const yieldsBar = hasPhoneBars && isAppInFront;
+ const mini = isMinimized || yieldsBar;
 
  const toggleSize = () => {
   onToggleSize();
@@ -329,7 +337,7 @@ export function LessonListeningDock({
      ) : (
       readAloudControls
      )}
-     {resize}
+     {yieldsBar ? null : resize}
     </div>
    ) : (
     <div className="pointer-events-auto @container grid w-full max-w-6xl min-w-0 items-center rounded-xl border border-border-default bg-surface-raised px-1 pb-1 shadow-tactile-dock sm:px-3 sm:pb-2 xl:py-2">

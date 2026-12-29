@@ -1,7 +1,6 @@
 "use client";
 
 import { useSelector } from "@tanstack/react-store";
-import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/actions/button";
@@ -10,12 +9,11 @@ import { Link } from "@/i18n/navigation";
 import { sidebarStore } from "@/stores/shell/sidebar-store";
 
 import { listeningListHref } from "../../model/listening-lists";
-import { listeningPlayer } from "../../runtime/listening-player";
 import { listeningPlayerStore } from "../../runtime/listening-player-store";
 import { ListeningCoverTile } from "../ListeningCoverTile";
 import { ProgressLine } from "./PlaybackPosition";
 import { PlaybackError, TrackCaption } from "./TrackCaption";
-import { NextButton, PlayButton, PreviousButton } from "./transport-buttons";
+import { CloseButton, NextButton, PlayButton, PreviousButton } from "./transport-buttons";
 import { usePlayingTrack } from "./usePlayingTrack";
 
 /** What is playing, for the sidebar of a computer: a card, or cover and play in the narrow one. */
@@ -70,16 +68,7 @@ export function ListeningSidebarCard() {
      <PreviousButton className="pointer-coarse:size-11" iconClassName="size-4.5" />
      <PlayButton className="pointer-coarse:size-11" iconClassName="size-4.5" />
      <NextButton className="pointer-coarse:size-11" iconClassName="size-4.5" />
-     <Button
-      variant="ghost"
-      size="icon-sm"
-      className="pointer-coarse:size-11"
-      aria-label={t("close")}
-      title={t("close")}
-      onClick={() => listeningPlayer.close()}
-     >
-      <X aria-hidden="true" className="text-text-muted" />
-     </Button>
+     <CloseButton className="pointer-coarse:size-11" iconClassName="size-4" />
     </div>
    </section>
   </div>
