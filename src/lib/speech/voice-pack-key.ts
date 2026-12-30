@@ -9,13 +9,25 @@ export const VOICE_PACK_BASE_PATH = "/audio/voice-pack";
  * Folder of the current clips in the Storage bucket. Clips are cached for a year, so re-encoded
  * clips go to a new folder instead of replacing files a browser may already hold.
  */
-export const VOICE_PACK_REVISION = "v2";
+export const VOICE_PACK_REVISION = "v3";
 export const VOICE_PACK_LANGUAGES: readonly string[] = ["zh", "vi"];
 
-/** "zh" for a Mandarin voice, "vi" for a Vietnamese one, "" when the pack has no voice for it. */
+/**
+ * Default voices that the pre-generated voice pack stands in for.
+ * Bare language codes ("zh", "vi") are used by Passive Listening vocabulary tracks.
+ * Explicitly chosen alternative voices (e.g. male dialogue Speaker B or another Edge TTS voice)
+ * return "" so playback stays on that single voice instead of jumping to the female pack narrator.
+ */
+const VOICE_PACK_DEFAULT_VOICES: Readonly<Record<string, string>> = {
+ zh: "zh",
+ "zh-cn-xiaoxiaoneural": "zh",
+ vi: "vi",
+ "vi-vn-hoaimyneural": "vi",
+};
+
+/** "zh" for the default Mandarin voice, "vi" for the default Vietnamese one, "" otherwise. */
 export function voicePackLanguage(voice: string): string {
- const prefix = voice.trim().toLowerCase().slice(0, 2);
- return VOICE_PACK_LANGUAGES.includes(prefix) ? prefix : "";
+ return VOICE_PACK_DEFAULT_VOICES[voice.trim().toLowerCase()] ?? "";
 }
 
 export function normalizeVoicePackText(text: string): string {

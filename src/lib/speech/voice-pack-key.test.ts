@@ -9,9 +9,15 @@ import {
 } from "./voice-pack-key";
 
 describe("voice pack keys", () => {
- it("maps Mandarin and Vietnamese voices to their pack language", () => {
+ it("maps default Mandarin and Vietnamese voices and bare language codes to their pack language", () => {
+  expect(voicePackLanguage("zh")).toBe("zh");
+  expect(voicePackLanguage("vi")).toBe("vi");
   expect(voicePackLanguage("zh-CN-XiaoxiaoNeural")).toBe("zh");
   expect(voicePackLanguage("vi-VN-HoaiMyNeural")).toBe("vi");
+  expect(voicePackLanguage("zh-CN-YunxiNeural")).toBe("");
+  expect(voicePackLanguage("zh-CN-XiaoyiNeural")).toBe("");
+  expect(voicePackLanguage("zh-CN-YunjianNeural")).toBe("");
+  expect(voicePackLanguage("zh-CN-YunyangNeural")).toBe("");
   expect(voicePackLanguage("en-US-AriaNeural")).toBe("");
  });
 

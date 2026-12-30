@@ -77,6 +77,15 @@ function formatRate(rate: number) {
  return `${percentage >= 0 ? "+" : ""}${percentage}%`;
 }
 
+/**
+ * Brings Edge TTS output close to the app's -16 LUFS target (recordings + voice pack).
+ * Mandarin voices reach ~-16.2 LUFS at +50%; Vietnamese HoaiMy reaches ~-15.7 LUFS at +30%
+ * (and rejects +50% with NO_AUDIO).
+ */
+function formatVolume(voice: string) {
+ return voice.trim().toLowerCase().startsWith("vi") ? "+30%" : "+50%";
+}
+
 export async function GET() {
  const user = await getAuthenticatedUser();
  if (!user) {
@@ -154,6 +163,7 @@ export async function POST(request: NextRequest) {
      try {
       const { audio } = await communication.generate(synthesisText, voice, {
        rate: formatRate(rate),
+       volume: formatVolume(voice),
       });
       if (audio.length === 0) throw new Error("Edge TTS returned no audio");
       chunks.push(audio);
