@@ -119,14 +119,3 @@ export function markBookStudied(
  const studiedAt = new Date(Math.max(now.getTime(), latestMs + 1)).toISOString();
  return { bookLastStudiedAt: { [bookKey]: studiedAt } };
 }
-
-export function lessonDisplaySettings(
- state: UserLearningState,
- lesson: Pick<HanziHomeLesson, "bookId" | "courseId">,
-): LessonTextDisplaySettings {
- return (
-  state.settings.bookDisplayModes?.[lessonBookKey(lesson)] ??
-  state.settings.lessonTextDisplayMode ??
-  defaultLessonTextDisplaySettings
- );
-}

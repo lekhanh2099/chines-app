@@ -407,7 +407,8 @@ describe("playing lesson audio", () => {
  it("has room for every recording, so that a playlist that starts over downloads nothing again", async () => {
   const folder = new URL("../../../../public/audio/", import.meta.url);
   const clips = readdirSync(folder, { recursive: true, encoding: "utf8" })
-   .filter((file) => file.endsWith(".mp3"))
+   // Vocabulary voices are served from the Storage bucket; a local copy is git-ignored.
+   .filter((file) => file.endsWith(".mp3") && !file.startsWith("voice-pack"))
    .map((file) => `/audio/${file}`);
   const site = new Server(
    Object.fromEntries(clips.map((path) => [path, recording("0123456789", "a")])),
