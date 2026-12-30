@@ -6,7 +6,7 @@ import { z } from "zod";
 
 const DB_NAME = "tts-audio-cache";
 const STORE_NAME = "audio";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const MAX_ENTRIES = 3000;
 const CachedAudioSchema = z.object({
  key: z.string(),
@@ -18,11 +18,14 @@ function openDb(): Promise<IDBDatabase> {
  return new Promise((resolve, reject) => {
   const request = indexedDB.open(DB_NAME, DB_VERSION);
 
-  request.onupgradeneeded = () => {
+  request.onupgradeneeded = (event) => {
    const db = request.result;
    if (!db.objectStoreNames.contains(STORE_NAME)) {
     const store = db.createObjectStore(STORE_NAME, { keyPath: "key" });
     store.createIndex("createdAt", "createdAt");
+   } else if (event.oldVersion < DB_VERSION) {
+    // Edge TTS output loudness was raised to match -16 LUFS; drop older quieter clips.
+    request.transaction?.objectStore(STORE_NAME).clear();
    }
   };
 

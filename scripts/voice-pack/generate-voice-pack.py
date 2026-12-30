@@ -16,6 +16,9 @@ import tempfile
 import time
 from pathlib import Path
 
+import numpy as np
+import scipy.signal as sig
+
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "public" / "audio" / "voice-pack"
 REF_AUDIO = ROOT / "public" / "audio" / "nghe-han-ngu-3" / "l01-main-text.mp3"
@@ -24,6 +27,13 @@ REF_TEXT = "人际交往中，常常会有些迎来送往，这时候我们怎�
 QWEN_MODEL = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
 VI_PRESET = "Mỹ Duyên"
 SAMPLE_RATE = 24000
+# Calibrated BS.1770 K-weighted active-speech loudness matching -16.0 LUFS continuous textbook audio.
+TARGET_ACTIVE_LUFS = -14.75
+TARGET_TP_DBFS = -1.5
+# Byte framing expected by src/features/passive-listening/runtime/vocab-recording.ts.
+CLIP_HEAD_BYTES = 236
+FRAME_BYTES = 144
+FRAME_HEADER = bytes([0xFF, 0xF3, 0x64, 0xC4])
 
 
 def ffmpeg(*args):
@@ -36,19 +46,91 @@ def duration(path):
     return float(out or 0)
 
 
+def k_weight(samples, sr=SAMPLE_RATE):
+    """ITU-R BS.1770-4 K-weighting filter at arbitrary sample rate."""
+    f0, gain_db, q = 1681.974450955533, 3.999843853973347, 0.7071752369554196
+    k = np.tan(np.pi * f0 / sr)
+    vh = 10.0 ** (gain_db / 20.0)
+    vb = vh ** 0.4996667741545416
+    a0 = 1.0 + k / q + k * k
+    b1 = np.array([(vh + vb * k / q + k * k) / a0, 2.0 * (k * k - vh) / a0, (vh - vb * k / q + k * k) / a0])
+    a1 = np.array([1.0, 2.0 * (k * k - 1.0) / a0, (1.0 - k / q + k * k) / a0])
+
+    f0_hp, q_hp = 38.13547087602444, 0.5003270373238773
+    k2 = np.tan(np.pi * f0_hp / sr)
+    a0_2 = 1.0 + k2 / q_hp + k2 * k2
+    b2 = np.array([1.0 / a0_2, -2.0 / a0_2, 1.0 / a0_2])
+    a2 = np.array([1.0, 2.0 * (k2 * k2 - 1.0) / a0_2, (1.0 - k2 / q_hp + k2 * k2) / a0_2])
+    return sig.lfilter(b2, a2, sig.lfilter(b1, a1, samples.astype(np.float64)))
+
+
+def active_k_lufs(audio_path, sr=SAMPLE_RATE):
+    """BS.1770 K-weighted active-speech loudness, accurate on short single-word clips."""
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(audio_path), "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"],
+        capture_output=True,
+        check=True,
+    ).stdout
+    y = np.frombuffer(raw, dtype=np.float32)
+    win, hop = int(0.05 * sr), int(0.01 * sr)
+    if len(y) < win:
+        return -70.0
+    yk = k_weight(y, sr)
+    n = (len(yk) - win) // hop + 1
+    frames = np.lib.stride_tricks.as_strided(yk, shape=(n, win), strides=(yk.strides[0] * hop, yk.strides[0]))
+    ms = np.mean(frames**2, axis=1) + 1e-15
+    peak = float(np.max(ms))
+    speech_cand = ms >= max(peak * (10.0 ** (-25.0 / 10.0)), 10.0 ** (-55.0 / 10.0))
+    if not np.any(speech_cand):
+        return -70.0
+    mean_cand = float(np.mean(ms[speech_cand]))
+    active = ms >= mean_cand * (10.0 ** (-10.0 / 10.0))
+    return float(-0.691 + 10.0 * np.log10(np.mean(ms[active])))
+
+
+def verify_mp3_framing(path):
+    data = Path(path).read_bytes()
+    if len(data) <= CLIP_HEAD_BYTES or (len(data) - CLIP_HEAD_BYTES) % FRAME_BYTES != 0:
+        raise RuntimeError(f"Unexpected voice-pack MP3 size {len(data)} for {path}")
+    if data[CLIP_HEAD_BYTES : CLIP_HEAD_BYTES + 4] != FRAME_HEADER:
+        raise RuntimeError(f"Unexpected voice-pack MP3 frame header for {path}")
+
+
 def finish(raw_wav, dst, lead_trim=0.0):
-    """Trim silence at both ends, even out loudness, then encode a small mono mp3.
+    """Trim silence at both ends, match active speech loudness to -16 LUFS textbooks, then encode mono mp3.
     lead_trim drops that many seconds from the start first: Qwen3-TTS opens every clip with a ~30 ms
     thump, which would otherwise count as sound, survive the silence trim and play as a pop.
     src/features/passive-listening/runtime/vocab-recording.ts joins the clips byte by byte: another encoding
     here needs new numbers there and all clips made again."""
+    trimmed = Path(raw_wav).with_suffix(".trimmed.wav")
     tmp = dst.with_suffix(".tmp.mp3")
     lead = f"atrim=start={lead_trim},asetpts=PTS-STARTPTS," if lead_trim else ""
-    ffmpeg("-i", str(raw_wav), "-af", lead +
-           "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
-           "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
-           "loudnorm=I=-17:TP=-1.5:LRA=7,apad=pad_dur=0.12",
-           "-ac", "1", "-ar", str(SAMPLE_RATE), "-c:a", "libmp3lame", "-b:a", "48k", str(tmp))
+    ffmpeg(
+        "-i",
+        str(raw_wav),
+        "-af",
+        lead
+        + "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
+        "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
+        "apad=pad_dur=0.12",
+        "-ac",
+        "1",
+        "-ar",
+        str(SAMPLE_RATE),
+        str(trimmed),
+    )
+    cur = active_k_lufs(trimmed, SAMPLE_RATE)
+    gain_db = float(np.clip(TARGET_ACTIVE_LUFS - cur, -12.0, 18.0))
+    for _ in range(2):
+        af = f"volume={gain_db:.2f}dB,alimiter=limit={TARGET_TP_DBFS}dB:attack=3:release=40:level=false"
+        ffmpeg("-i", str(trimmed), "-af", af, "-ac", "1", "-ar", str(SAMPLE_RATE), "-c:a", "libmp3lame", "-b:a", "48k", str(tmp))
+        post = active_k_lufs(tmp, SAMPLE_RATE)
+        if abs(post - TARGET_ACTIVE_LUFS) <= 0.4:
+            break
+        gain_db = float(np.clip(gain_db + (TARGET_ACTIVE_LUFS - post), -12.0, 18.0))
+    verify_mp3_framing(tmp)
+    if trimmed.exists():
+        trimmed.unlink()
     tmp.replace(dst)
 
 

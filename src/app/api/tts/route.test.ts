@@ -50,6 +50,13 @@ const taiwanVoice: Voice = {
  Locale: "zh-TW",
  FriendlyName: "Microsoft HsiaoChen Online (Natural) - Chinese (Taiwan)",
 };
+const hoaiMyVoice: Voice = {
+ ...xiaoxiaoVoice,
+ Name: "Microsoft Server Speech Text to Speech Voice (vi-VN, HoaiMyNeural)",
+ ShortName: "vi-VN-HoaiMyNeural",
+ Locale: "vi-VN",
+ FriendlyName: "Microsoft HoaiMy Online (Natural) - Vietnamese (Vietnam)",
+};
 
 function postRequest(body: JsonFieldValue) {
  return new NextRequest("https://app.example/api/tts", {
@@ -71,7 +78,7 @@ describe("/api/tts", () => {
   getVoices.mockReset();
   createClient.mockResolvedValue({ auth: { getClaims } });
   getClaims.mockResolvedValue({ data: { claims: { sub: task.id } }, error: null });
-  getVoices.mockResolvedValue([xiaoxiaoVoice, taiwanVoice]);
+  getVoices.mockResolvedValue([xiaoxiaoVoice, taiwanVoice, hoaiMyVoice]);
   generate.mockResolvedValue({
    audio: Buffer.from([1, 2, 3]),
    format: "mp3",
@@ -141,6 +148,19 @@ describe("/api/tts", () => {
   expect(new Uint8Array(await response.arrayBuffer())).toEqual(new Uint8Array([1, 2, 3]));
   expect(generate).toHaveBeenCalledWith("你好", xiaoxiaoVoice.ShortName, {
    rate: "-10%",
+   volume: "+50%",
+  });
+ });
+
+ it("applies safe loudness boost for Vietnamese voices", async () => {
+  const response = await POST(
+   postRequest({ text: "Xin chào", voice: hoaiMyVoice.ShortName, rate: 1 }),
+  );
+
+  expect(response.status).toBe(200);
+  expect(generate).toHaveBeenCalledWith("Xin chào", hoaiMyVoice.ShortName, {
+   rate: "+0%",
+   volume: "+30%",
   });
  });
 
@@ -221,7 +241,10 @@ describe("/api/tts", () => {
   const response = await POST(postRequest({ text: "你好", voice: xiaoxiaoVoice.ShortName, rate }));
 
   expect(response.status).toBe(200);
-  expect(generate).toHaveBeenCalledWith("你好", xiaoxiaoVoice.ShortName, { rate: percentage });
+  expect(generate).toHaveBeenCalledWith("你好", xiaoxiaoVoice.ShortName, {
+   rate: percentage,
+   volume: "+50%",
+  });
  });
 
  it("preserves every character and joins audio across UTF-8 synthesis chunks", async () => {
@@ -235,7 +258,10 @@ describe("/api/tts", () => {
   for (const synthesisText of synthesisTexts) {
    expect(Buffer.byteLength(synthesisText)).toBeLessThanOrEqual(4_096);
    expect(synthesisText.isWellFormed()).toBe(true);
-   expect(generate).toHaveBeenCalledWith(synthesisText, xiaoxiaoVoice.ShortName, { rate: "-10%" });
+   expect(generate).toHaveBeenCalledWith(synthesisText, xiaoxiaoVoice.ShortName, {
+    rate: "-10%",
+    volume: "+50%",
+   });
   }
   expect(new Uint8Array(await response.arrayBuffer())).toEqual(
    new Uint8Array(synthesisTexts.flatMap(() => [1, 2, 3])),

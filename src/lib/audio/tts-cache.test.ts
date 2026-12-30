@@ -76,6 +76,40 @@ describe("IndexedDB audio lifetime", () => {
   await expect(setCachedAudio("missing", new Blob(["audio"]))).resolves.toBeUndefined();
   expect(close).toHaveBeenCalledTimes(2);
  });
+ it("clears older quieter clips when upgrading the IndexedDB schema", async () => {
+  const clear = vi.fn();
+  const close = vi.fn();
+  const open = vi.fn(() => {
+   const request = {
+    result: {
+     objectStoreNames: { contains: () => true },
+     transaction: () => ({
+      objectStore: () => ({
+       get: () => {
+        const read = { result: undefined, onsuccess: () => {} };
+        queueMicrotask(() => read.onsuccess());
+        return read;
+       },
+      }),
+     }),
+     close,
+    },
+    transaction: {
+     objectStore: () => ({ clear }),
+    },
+    onupgradeneeded: (_event: { oldVersion: number }) => {},
+    onsuccess: () => {},
+   };
+   queueMicrotask(() => {
+    request.onupgradeneeded({ oldVersion: 1 });
+    request.onsuccess();
+   });
+   return request;
+  });
+  vi.stubGlobal("indexedDB", { open });
+  await expect(getCachedAudio("old-key")).resolves.toBeNull();
+  expect(clear).toHaveBeenCalledOnce();
+ });
 });
 
 describe("buildCacheKey", () => {
