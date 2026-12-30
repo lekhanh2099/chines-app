@@ -56,7 +56,7 @@ These are roles across phases, not six continuously running agents. Ordinary tas
 
 Each implementation chat has one scope that can be accepted. Continue the same task in its existing chat; start a new chat for an independent objective or separate review context. A planning chat is not another backlog.
 
-Default to one writer per checkout. When parallel implementation is authorized, separate worktrees and file ownership, then review integration before combining changes. Worktrees do not isolate external databases, credentials or deployment targets. A sample prompt does not authorize branch creation, commits, pushes or PRs.
+Default to one writer in the main checkout, and run parallel parts one after another. A git worktree needs the owner's explicit permission for that task ([checkout rules](../../AGENTS.md#branches-and-checkouts)). When it is given, separate file ownership and review integration before combining changes; worktrees do not isolate external databases, credentials or deployment targets. A sample prompt does not authorize a worktree, commits, pushes or PRs.
 
 At a handoff, retain decisions, acceptance and evidence at the existing owner. A new session reads that owner, relevant contracts and the current diff before continuing; it should not require the full previous transcript.
 
@@ -111,6 +111,15 @@ Done within the assigned scope:
 - Record local verification, CI, merge, preview, production and observation separately; explain N/A steps.
 
 The [PR template](../../.github/pull_request_template.md) maps acceptance to evidence and verification tier. Do not force every task through identical commands or weaken gates to obtain a pass.
+
+### Approved implementation checkpoints
+
+For an approved checkpoint-based plan, keep the repository plan current. Mark a
+checkpoint `[x]` only after all of its acceptance criteria and required gates
+pass on the final source. Record the changed owners, actual commands/results,
+remaining limitations and rollback before starting the next checkpoint. Keep
+partial, failed or blocked checkpoints unchecked; never substitute a partial
+test pass for completion. Respect any stricter publish/CI gate in the plan.
 
 ## 6. Task brief and independent review
 
@@ -241,12 +250,14 @@ Claim workflow-proven only for the pilot scope that passed. Production readiness
 
 ## 10. Operational baseline checked on 2026-10-23
 
+**Update 2026-12-30:** `main` is now protected. `CI gate` is required on an up-to-date branch, also for admins; conversations must be resolved; force pushes and deletion are off; no approving review is required. This replaces the protection status in the list below.
+
 Baseline for SHA `b34da67be9f9b691c1382875710533870351f383`, not a certification of future source:
 
-- GitHub Issues is enabled. `main` reports `protected=false`, the protection endpoint returned Branch not protected and rulesets were empty.
+- GitHub Issues is enabled. On that date `main` had no protection and no rulesets.
 - [CI run](https://github.com/lekhanh2099/chines-app/actions/runs/39953616345): changes/e2e succeeded; verify/browser failed. Do not alter gates or close acceptance to hide failures; remediation needs its own scope.
 - Vercel project `chines-app` has a production deployment marked `READY` for the same SHA. This metadata does not prove traffic assignment or user-facing behavior. The repository enables Git deployments for `main` and disables other branches; do not assume task branches automatically receive previews.
 - Local `CI gate` logic passed 1,024 selection/result combinations; six affected-selection cases and 42 existing tooling tests passed. This does not prove GitHub required-check enforcement or permission boundaries.
 - Full `npm run check`, using CI public placeholders and `SWC_NATIVE_BINDING_CACHE` under `/private/tmp`, passed lint/source/route/UI/API/typecheck, Node tests and formatting, then stopped at audit due to sandbox networking. A separate network-enabled `npm run audit:prod` also failed on advisories outside the baseline. The final build did not run; the full gate has not passed. The cache override supports local verification only and changes neither compiler settings nor CI.
 
-Rollout order: approve the diff/publication, publish the task branch and PR when authorized, inspect remote `CI gate`, obtain human approval for branch protection, address scoped CI blockers with their required approvals, then run the pilot. This local setup did not configure protections or change deployment policy.
+Rollout order at that time: approve the diff/publication, publish the task branch and PR when authorized, inspect remote `CI gate`, obtain human approval for branch protection, address scoped CI blockers with their required approvals, then run the pilot. This local setup did not configure protections or change deployment policy.
