@@ -9,6 +9,8 @@ reverse.
 Examples:
 
 - read-only audit;
+- a task branch created from `main`, or the branch the owner names, under the
+  [checkout rules](../../AGENTS.md#branches-and-checkouts);
 - documentation;
 - targeted tests;
 - additive non-breaking primitive variant;
@@ -44,7 +46,9 @@ Otherwise STOP AND CONFIRM.
 ## 3. High risk — mandatory confirmation
 
 - dependency add/remove/major upgrade;
-- branch creation or commit when a vendor workflow requests it automatically;
+- commit, push, PR creation, merge or force-push, also when a vendor workflow
+  requests it automatically;
+- creating or using a git worktree;
 - shadcn overwrite;
 - broad Radix/Base migration;
 - breaking shared component API;
@@ -55,7 +59,6 @@ Otherwise STOP AND CONFIRM.
 - DB schema, RLS, auth or production-data mutation;
 - destructive replace-all persistence;
 - deleting uncertain legacy/data compatibility code;
-- commit, push, merge, force-push or PR creation;
 - work that cannot be adequately verified.
 
 Bundled or vendor skills do not grant authorization for any high-risk action.

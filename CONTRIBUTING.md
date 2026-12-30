@@ -67,6 +67,22 @@ Keep progress/evidence on that issue; do not infer READY or approval from form s
 
 Do not commit secrets, generated build output, raw production data, or app code that writes external static seed artifacts.
 
+## Pull requests and CI
+
+- There is no repository pre-commit gate that runs the full suite: local commits stay cheap and CI/PR
+  owns full-repository validation. Run targeted commands before a commit and `npm run check` before
+  merge/release when appropriate.
+- The `pre-push` hook runs lint, format check and typecheck, the fast checks CI fails on. Fix what it
+  reports before pushing.
+- A **draft** pull request runs only the fast `verify` job (lint, types, affected unit tests, build).
+- Mark the PR ready for review once, when the work is complete. That run adds the selected product
+  E2E suite and is the pre-merge verification. A ready PR repeats it on every push, so finish pushing
+  first.
+- `main` requires the `CI gate` check on an up-to-date branch. Pull requests are squash-merged.
+- The push to `main` after a squash merge runs `verify` and the selected E2E suite again (about 8
+  minutes for #165): `ci.yml` skips that push only for a merge commit. Vercel deploys `main`
+  independently of it.
+
 ## Review and completion
 
 - Map each acceptance criterion to a test, observed result or explicit unverified
@@ -96,19 +112,21 @@ Keep scripts required by the current CI/E2E flow and the Supabase schema/type wo
 
 Historical Studio packaging tools and manual performance/session/font utilities were retired on 11/10/2026. Their removal preserves the checked-in Studio seed, generated database types and font assets. The former Studio regeneration tooling remains recoverable in Git history.
 
-| Entry point                                                    | Current purpose                                                                                                                                                     | Execution and writes                                                                                                                           |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run source:check`, `route:check`, `ui:check`, `api:check` | Source ownership/types, navigation, UI contracts and API inventory                                                                                                  | Read-only guards in the full local check and code-change CI.                                                                                   |
-| `npm run content:check`                                        | Generated radical and catalog data is current, every word is written once in `words.json`, and every content id still shows the content that learners' records name | Read-only; compares with `origin/main`, or with `CONTENT_BASE_REF`. The `content:*` scripts regenerate.                                        |
-| `npm run audit:prod`                                           | Dependency advisories against `scripts/npm-audit-baseline.json`                                                                                                     | Reads the npm registry; the empty baseline allows no advisory exceptions. No dependency install or baseline update.                            |
-| `npm run test:run -- scripts`                                  | Guard and CI workflow regression tests                                                                                                                              | Node tests; fixture writes use temporary directories. No browser or Supabase required.                                                         |
-| `npm run e2e:seed`                                             | Isolated product E2E accounts and content                                                                                                                           | CI product E2E setup; writes fixtures and requires a localhost Supabase target.                                                                |
-| `npm run backup:export`, `backup:restore-sql`                  | Copy of all learner data, and the SQL that puts missing rows back                                                                                                   | Manual, authenticated. The export only reads the database and writes a new folder outside this public repository; the SQL is printed, not run. |
-| `npm run types:supabase`, `types:supabase:check`               | Generated database contract and remote drift                                                                                                                        | Manual, authenticated remote schema read; generation writes `src/types/supabase.generated.ts`, `--check` compares it.                          |
+| Entry point                                                    | Current purpose                                                                                                                                                     | Execution and writes                                                                                                                                                       |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run source:check`, `route:check`, `ui:check`, `api:check` | Source ownership/types, navigation, UI contracts and API inventory                                                                                                  | Read-only guards in the full local check and code-change CI.                                                                                                               |
+| `npm run content:check`                                        | Generated radical and catalog data is current, every word is written once in `words.json`, and every content id still shows the content that learners' records name | Read-only; compares with `origin/main`, or with `CONTENT_BASE_REF`. The `content:*` scripts regenerate.                                                                    |
+| `npm run audit:prod`                                           | Dependency advisories against `scripts/npm-audit-baseline.json`                                                                                                     | Reads the npm registry; the empty baseline allows no advisory exceptions. No dependency install or baseline update.                                                        |
+| `npm run test:run -- scripts`                                  | Guard and CI workflow regression tests                                                                                                                              | Node tests; fixture writes use temporary directories. No browser or Supabase required.                                                                                     |
+| `scripts/agent-guard.mjs`                                      | Claude Code hook that refuses or asks before commands that publish, touch the live database, make a worktree or discard work                                        | Runs before each tool call through `.claude/settings.json`; reads the command text and writes nothing. Codex and other agents do not run it.                               |
+| `npm run e2e:seed`                                             | Isolated product E2E accounts and content                                                                                                                           | CI product E2E setup; writes fixtures and requires a localhost Supabase target.                                                                                            |
+| `npm run backup:export`, `backup:restore-sql`                  | Copy of all learner data, and the SQL that puts missing rows back                                                                                                   | Manual, authenticated. The export only reads the database and writes a new folder outside this public repository; the SQL is printed, not run.                             |
+| `npm run voice-pack:upload`                                    | Publishes the generated vocabulary voices to the public Storage bucket `voice-pack`                                                                                 | Manual, with the secret key. **Writes to the live Supabase Storage** (bucket settings, missing clips, `index.tsv`, `manifest.json`); needs the owner's approval each time. |
+| `npm run types:supabase`, `types:supabase:check`               | Generated database contract and remote drift                                                                                                                        | Manual, authenticated remote schema read; generation writes `src/types/supabase.generated.ts`, `--check` compares it.                                                      |
 
 CI selection stays in [the existing workflow](.github/workflows/ci.yml). Manual tools are not default CI steps; keep their execution separate from ordinary checks.
 
 The workflow's `CI gate` aggregates `changes`, `verify` and the selected browser/E2E
-suites. A selected suite must succeed; an unselected suite may be skipped. Use
-this stable check for branch protection only after the workflow is published and
-the check has run remotely. A local workflow file does not enforce GitHub merges.
+suites. A selected suite must succeed; an unselected suite may be skipped. Branch
+protection on `main` requires this check; a local workflow file does not enforce
+GitHub merges by itself.

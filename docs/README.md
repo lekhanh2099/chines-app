@@ -17,7 +17,9 @@
 - [Frontend structure/state ownership](architecture/frontend-structure.md), [sao lưu và khôi phục database](architecture/current-system.md#backup-and-restore).
 - [Contribution/commands](../CONTRIBUTING.md), [risk/confirmation](agent/risk-confirmation.md).
 - [Solo AI engineering workflow v1](agent/solo-ai-engineering-workflow.md) adapts the research blueprint to HanziHome, preserves existing ownership and remains unvalidated by a pilot; it grants no authority to install tools, publish or deploy.
-- [AGENTS.md](../AGENTS.md) là owner routing của năm core skills: architecture/state, UI, content editing, test review và Supabase. Hướng dẫn bảo trì skills cũng nằm tại đó; không giữ inventory/scorecard riêng.
+- [AGENTS.md](../AGENTS.md) là owner routing của năm core skills: architecture/state, UI, content editing, test review và Supabase. Bảo trì skills và dùng vendor skill: [skill maintenance](agent/skill-maintenance.md); không giữ inventory/scorecard riêng.
+- [TypeScript và runtime contracts](architecture/typescript-contracts.md): chọn type, khi nào dùng Zod, xử lý khi type mâu thuẫn. Luật cấm nằm trong `AGENTS.md`.
+- [Antigravity và Codex Desktop](agent/antigravity-codex.md): chỉ dành cho Antigravity.
 - [Frontend flow coverage](testing/frontend-flow-coverage.md) giữ checklist test canonical, test owners, affected CI selection và proof boundaries. Skill Test Review dẫn tới đây, không giữ matrix riêng.
 - `.agents/skills` giữ trigger và quy trình truy vết cho agent; docs và nearest `AGENTS.md` giữ contracts/checklists. Migration review dùng [Supabase instructions](../supabase/AGENTS.md), content editing dùng [HanziHome contract](../src/features/hanzihome/AGENTS.md).
 - [Master plan](refactors/feature-quality-audit-enhancement-2026-10-04.md) giữ duy nhất acceptance còn mở, completed slices và approvals. Whole-feature audit vẫn PARTIAL, PDF deferred; không chạy lại fix đã có proof chỉ vì checklist cũ chưa đóng parent.
