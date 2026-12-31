@@ -5,7 +5,7 @@ import {
  type TextbookLesson,
 } from "@/features/hanzihome/static-json/business-chinese-static-content";
 
-import { lineIndexAt, textLines } from "./track-lines";
+import { characterIndexAt, lineIndexAt, spokenCharacters, textLines } from "./track-lines";
 
 const src = "/audio/a.mp3";
 
@@ -64,13 +64,20 @@ describe("textLines", () => {
   expect(textLines(lesson, src)).toEqual([
    {
     startSec: 1,
+    endSec: 2,
     hanzi: "你好！",
     translation: "Chào bạn!",
     speaker: "秘书",
     startsParagraph: true,
    },
-   { startSec: 2, hanzi: "去哪儿？", translation: "Bạn đi đâu?", startsParagraph: false },
-   { startSec: 3, hanzi: "上课。", translation: "Đi học.", startsParagraph: true },
+   {
+    startSec: 2,
+    endSec: 3,
+    hanzi: "去哪儿？",
+    translation: "Bạn đi đâu?",
+    startsParagraph: false,
+   },
+   { startSec: 3, endSec: 4, hanzi: "上课。", translation: "Đi học.", startsParagraph: true },
   ]);
  });
 
@@ -117,8 +124,9 @@ describe("textLines", () => {
     if (!lesson || !audio || category !== "text") continue;
     const lines = textLines(lesson, audio.src);
     expect(lines.length, audio.src).toBeGreaterThan(3);
-    for (const [index, { startSec, hanzi, translation }] of lines.entries()) {
+    for (const [index, { startSec, endSec, hanzi, translation }] of lines.entries()) {
      expect(startSec).toBeGreaterThan(lines[index - 1]?.startSec ?? -1);
+     expect(endSec).toBeGreaterThan(startSec);
      expect(hanzi).toMatch(/^[“‘（(《\p{L}\p{N}…—]/u);
      expect(hanzi + translation).not.toContain('"');
     }
@@ -127,7 +135,42 @@ describe("textLines", () => {
  });
 });
 
+describe("karaoke in a recorded sentence", () => {
+ const line = { startSec: 2, endSec: 4 };
+ const characters = spokenCharacters("“你，好 𠮷！3”");
+
+ it("keeps the offsets of whole characters and skips pauses and punctuation", () => {
+  expect(characters.map(({ segment, index }) => [segment, index])).toEqual([
+   ["你", 1],
+   ["好", 3],
+   ["𠮷", 5],
+   ["3", 8],
+  ]);
+ });
+
+ it("follows the audio time in both directions and clears the gap before the next line", () => {
+  expect(
+   [1.99, 2, 2.5, 3, 3.99, 4, 4.1, 2.2].map((time) =>
+    characterIndexAt(line, characters.length, time),
+   ),
+  ).toEqual([-1, 0, 1, 2, 3, -1, -1, 0]);
+ });
+
+ it("does not estimate across vocabulary clips or an empty span", () => {
+  expect(characterIndexAt({ startSec: 2 }, 2, 2.1)).toBe(-1);
+  expect(characterIndexAt({ startSec: 2, endSec: 2 }, 2, 2)).toBe(-1);
+  expect(characterIndexAt(line, spokenCharacters("……").length, 3)).toBe(-1);
+ });
+});
+
 describe("lineIndexAt", () => {
+ it("keeps the last character until the next recorded sentence actually starts", () => {
+  const lines = textLines(lessonWith([paragraph("a", 1, ["你好！", "再见。"], "")]), src);
+  expect(lineIndexAt(lines, 0.99)).toBe(-1);
+  expect(lineIndexAt(lines, 1.99)).toBe(0);
+  expect(lineIndexAt(lines, 2)).toBe(1);
+ });
+
  const lines = [1, 4].map((startSec) => ({
   startSec,
   hanzi: "好",

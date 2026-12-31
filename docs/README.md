@@ -7,7 +7,7 @@
 - **Kim chỉ nam:** nội dung dùng chung (bài khóa, bài tập, từ trong sách, bộ thủ) là JSON trong source; Supabase chỉ giữ dữ liệu của người học và gọi nội dung bằng id ([ADR 0001](adr/0001-shared-content-and-learner-data.md)). Thêm hoặc sửa bài: [luật giữ id](../src/features/hanzihome/AGENTS.md#content-ids).
 - **Course → lesson → học, lưu và hiện lại đáp án:** [current architecture](architecture/current-system.md), [Reader/Pinyin](refactors/unified-reader-architecture-2026-08-18.md), [content ownership](adr/0002-content-ownership.md), [lesson resources](adr/0004-lesson-resource-boundaries.md).
 - **Reader → notes → offline/sync:** [annotation/cache/offline contract](architecture/reader-annotations-offline-and-sync.md).
-- **Nghe thụ động → playlist → trình phát theo mọi trang:** [hành vi và điểm mở rộng](architecture/passive-listening.md).
+- **Thư viện nghe → playlist → trình phát theo mọi trang:** [hành vi và điểm mở rộng](architecture/passive-listening.md).
 - **AI/BYOK và Daily Reading:** [runtime/task routing](architecture/ai-runtime-byok.md), [operations](architecture/ai-runtime-daily-reading-operations.md), [source acquisition](architecture/daily-reading-generation-handoff.md).
 - **UI và locale:** [component contracts](ui/component-contracts.md), [component inventory](ui/component-inventory.md), [theme](ui/theme-contract.md), [rendered verification](ui/ui-verification.md), [locale/interface copy](architecture/i18n.md), [primitive policy](adr/0003-ui-primitive-policy.md).
 - **API integration:** [Developer API v1](developer-api.md), tài liệu app đang dẫn người dùng tới.

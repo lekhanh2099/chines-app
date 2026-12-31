@@ -1,4 +1,8 @@
-import { extractTextbookDictationSections } from "@/features/hanzihome/practice/textbook-dictation-texts";
+import { getActiveCharacterIndex } from "@/features/hanzihome/components/lesson-overview/progressive-study-text-utils";
+import {
+ extractTextbookDictationSections,
+ type DictationAudioClip,
+} from "@/features/hanzihome/practice/textbook-dictation-texts";
 import { splitTrailingTranslation } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 
@@ -7,6 +11,8 @@ import { listeningTrackKindSchema, type ListeningTrack } from "./listening-track
 /** What is read out in one go: a sentence of a recording, or a word of the vocabulary. */
 export type TrackLine = {
  startSec: number;
+ /** Recorded sentences have an end. A vocabulary line includes several clips and pauses. */
+ endSec?: DictationAudioClip["endSec"];
  hanzi: string;
  /** Only words bring theirs along; that of a sentence is worked out when the learner wants it. */
  pinyin?: string;
@@ -25,12 +31,30 @@ export function isTextTrack({ kind }: Pick<ListeningTrack, "kind">) {
  return kind !== vocab && kind !== exercise;
 }
 
-/** The player reports its position four times a second, so a line may light up this much early. */
-const LEAD_SEC = 0.15;
+/** Words follow the player's coarse updates. Sentences use the exact start of the recording cue. */
+const WORD_LEAD_SEC = 0.15;
 
 /** The line that is read at this position: the last one that has started, or -1 before the first. */
 export function lineIndexAt(lines: readonly TrackLine[], positionSec: number) {
- return lines.findLastIndex(({ startSec }) => startSec <= positionSec + LEAD_SEC);
+ const lead = lines[0]?.endSec === undefined ? WORD_LEAD_SEC : 0;
+ return lines.findLastIndex(({ startSec }) => startSec <= positionSec + lead);
+}
+
+const graphemes = new Intl.Segmenter("zh-CN", { granularity: "grapheme" });
+
+/** Keep offsets into the original line, including when a character takes two code units. */
+export function spokenCharacters(hanzi: string) {
+ return [...graphemes.segment(hanzi)].filter(({ segment }) => /[\p{L}\p{N}]/u.test(segment));
+}
+
+/** Estimate within the recorded sentence only. The silence before the next one has no character. */
+export function characterIndexAt(
+ { startSec, endSec }: Pick<TrackLine, "startSec" | "endSec">,
+ count: number,
+ positionSec: number,
+) {
+ if (endSec === undefined || positionSec < startSec || positionSec >= endSec) return -1;
+ return getActiveCharacterIndex(count, 0, count, (positionSec - startSec) / (endSec - startSec));
 }
 
 /**
@@ -74,6 +98,7 @@ export function textLines(
    audio
     ? {
        startSec: audio.startSec,
+       endSec: audio.endSec,
        hanzi: hanzi[index] ?? "",
        translation: translations[index] ?? "",
        // Some names of two characters have a space inside: "秘 书".

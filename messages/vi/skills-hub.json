@@ -11,7 +11,7 @@
    "action": "Bắt đầu"
   },
   "passiveListening": {
-   "description": "Gom bài khóa, bài đọc thêm và phần nghe mở rộng của giáo trình thành playlist để nghe trong lúc làm việc khác.",
+   "description": "Nghe bản thu giáo trình, theo dõi từng chữ hoặc tạo playlist để nghe khi làm việc khác.",
    "action": "Mở"
   },
   "listeningQ3": {

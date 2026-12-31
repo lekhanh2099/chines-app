@@ -9,7 +9,7 @@ import {
 } from "@/lib/pronunciation/contextual-pronunciation";
 
 /** A word of a line, or what stands between two words; that has no pinyin. */
-export type LineWord = { text: string; pinyin?: string };
+export type LineWord = { text: string; start: number; pinyin?: string };
 
 /** The words of a sentence with the pinyin that they have in it. */
 export function lineWords(
@@ -22,6 +22,7 @@ export function lineWords(
  });
  return getContextualReadingUnits(analysis).map((unit) => ({
   text: unit.text,
+  start: unit.start,
   pinyin: formatContextualReadingUnitPinyin(analysis, unit) ?? undefined,
  }));
 }
