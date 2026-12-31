@@ -94,7 +94,7 @@ function useListeningState() {
 }
 
 /**
- * The page "Nghe thụ động": every recording of the textbooks as lists to play while doing something
+ * The page "Thư viện nghe": every recording of the textbooks as lists to play while doing something
  * else. The behaviour is written down in `docs/architecture/passive-listening.md`.
  */
 export function PassiveListeningWorkspace({ books }: { books: readonly ListeningBook[] }) {

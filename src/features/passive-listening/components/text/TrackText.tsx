@@ -3,7 +3,7 @@
 import { useSelector } from "@tanstack/react-store";
 import { Captions, CloudOff, LocateFixed } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Fragment, memo, useCallback } from "react";
+import { Fragment, memo, useCallback, useMemo, useSyncExternalStore } from "react";
 
 import { EmptyState } from "@/components/patterns/empty-state";
 import { Button } from "@/components/ui/actions/button";
@@ -14,27 +14,50 @@ import {
  PinyinText,
  TranslationText,
 } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import { selectablePinyinAttribute } from "@/features/reader/runtime/pinyin-selection";
 import { cn } from "@/lib/utils";
 
 import type { LineWord } from "../../model/line-pinyin";
 import { listeningTrackKindSchema, type ListeningTrack } from "../../model/listening-track.schemas";
-import { lineIndexAt, type TrackLine } from "../../model/track-lines";
-import { listeningPlayer } from "../../runtime/listening-player";
-import { listeningPlayerStore } from "../../runtime/listening-player-store";
+import {
+ characterIndexAt,
+ lineIndexAt,
+ spokenCharacters,
+ type TrackLine,
+} from "../../model/track-lines";
+import { listeningPlayer, position } from "../../runtime/listening-player";
+import { listeningPlayerStore, listeningStatusSchema } from "../../runtime/listening-player-store";
 import { listeningTextStore } from "../../runtime/listening-text-store";
 import { useFollowedLine } from "./useFollowedLine";
 import { useLineWords, useTrackLines } from "./useTrackText";
 
 const kinds = listeningTrackKindSchema.enum;
 
-function HanziWithPinyin({ words }: { words: readonly LineWord[] }) {
- return words.map(({ text, pinyin }, index) =>
-  pinyin ? (
-   <Fragment key={index}>
+function HanziWithPinyin({
+ words,
+ current,
+}: {
+ words: readonly LineWord[];
+ current?: Intl.SegmentData;
+}) {
+ return words.map(({ text, start, pinyin }) => {
+  const offset = current ? current.index - start : -1;
+  const content =
+   current && offset >= 0 && offset < text.length ? (
+    <>
+     {text.slice(0, offset)}
+     <span className="reading-progress-highlight">{current.segment}</span>
+     {text.slice(offset + current.segment.length)}
+    </>
+   ) : (
+    text
+   );
+  return pinyin ? (
+   <Fragment key={start}>
     <wbr />
     <ruby className="whitespace-nowrap">
-     {text}
-     <rt className="px-0.5 pt-1">
+     {content}
+     <rt className="px-0.5 pt-1" {...selectablePinyinAttribute}>
       <PinyinText variant="caption" tone="inherit" weight="normal">
        {pinyin}
       </PinyinText>
@@ -42,8 +65,57 @@ function HanziWithPinyin({ words }: { words: readonly LineWord[] }) {
     </ruby>
    </Fragment>
   ) : (
-   text
-  ),
+   <Fragment key={start}>{content}</Fragment>
+  );
+ });
+}
+
+/** A sentence or a character can start between timeupdate events. Read the real audio clock
+ * again at that boundary, without ticking the player store or running while hidden. */
+function subscribeToText(notify: () => void, nextBoundary: (now: number) => number) {
+ let timer: number;
+ const sync = () => {
+  window.clearTimeout(timer);
+  if (document.hidden) return;
+  notify();
+  const { status, rate } = listeningPlayerStore.state;
+  if (status !== listeningStatusSchema.enum.playing) return;
+  const now = position();
+  const remaining = nextBoundary(now) - now;
+  if (remaining > 0) timer = window.setTimeout(sync, Math.ceil((remaining * 1000) / rate));
+ };
+ const subscription = listeningPlayerStore.subscribe(sync);
+ document.addEventListener("visibilitychange", sync);
+ sync();
+ return () => {
+  subscription.unsubscribe();
+  document.removeEventListener("visibilitychange", sync);
+  window.clearTimeout(timer);
+ };
+}
+
+/** Only the current sentence is segmented and updates character by character. */
+function PlayingHanzi({ line, words }: { line: TrackLine; words?: readonly LineWord[] }) {
+ const text = words ? line.hanzi.normalize("NFC") : line.hanzi;
+ const characters = useMemo(() => spokenCharacters(text), [text]);
+ const count = characters.length;
+ const subscribe = useCallback(
+  (notify: () => void) =>
+   subscribeToText(notify, (now) => {
+    const { startSec, endSec } = line;
+    if (!count || endSec === undefined || now >= endSec) return now;
+    const next = characterIndexAt(line, count, now) + 1;
+    return startSec + (next * (endSec - startSec)) / count;
+   }),
+  [count, line],
+ );
+ const index = useSyncExternalStore(
+  subscribe,
+  () => characterIndexAt(line, count, position()),
+  () => -1,
+ );
+ return (
+  <HanziWithPinyin words={words ?? [{ text: line.hanzi, start: 0 }]} current={characters[index]} />
  );
 }
 
@@ -65,7 +137,7 @@ const TextLine = memo(function TextLine({
 }) {
  const { hanzi, pinyin, translation, speaker, startsParagraph } = line;
  // A word is there to be learned, so it always has all of its parts.
- const shownWords = pinyin ? [{ text: hanzi, pinyin }] : words;
+ const shownWords = pinyin ? [{ text: hanzi, start: 0, pinyin }] : words;
  const shownTranslation = pinyin || showMeaning ? translation : "";
  return (
   <li
@@ -93,7 +165,13 @@ const TextLine = memo(function TextLine({
      weight="normal"
      leading="compactLearner"
     >
-     {shownWords ? <HanziWithPinyin words={shownWords} /> : hanzi}
+     {isCurrent && line.endSec !== undefined ? (
+      <PlayingHanzi line={line} words={words} />
+     ) : shownWords ? (
+      <HanziWithPinyin words={shownWords} />
+     ) : (
+      hanzi
+     )}
     </HanziText>
     {shownTranslation ? (
      <TranslationText
@@ -121,8 +199,18 @@ function FollowedLines({
  isLarge: boolean;
 }) {
  const t = useTranslations("PassiveListening.text");
- const currentIndex = useSelector(listeningPlayerStore, ({ positionSec }) =>
-  lineIndexAt(lines, positionSec),
+ const subscribe = useCallback(
+  (notify: () => void) =>
+   subscribeToText(notify, (now) => {
+    if (track.kind === kinds.vocab) return now;
+    return lines[lineIndexAt(lines, now) + 1]?.startSec ?? now;
+   }),
+  [lines, track.kind],
+ );
+ const currentIndex = useSyncExternalStore(
+  subscribe,
+  () => lineIndexAt(lines, position()),
+  () => -1,
  );
  const { isAway, release, follow, regionProps } = useFollowedLine(currentIndex);
  const { showPinyin, showMeaning } = useSelector(listeningTextStore);

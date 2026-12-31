@@ -150,7 +150,7 @@ function editWords(edits: WordEdits) {
 }
 
 /** The store stands still while the page is hidden, so the element is asked whenever it knows. */
-function position() {
+export function position() {
  const { audio } = speaker;
  return audio && audio.readyState > 0 && isLoaded()
   ? audio.currentTime

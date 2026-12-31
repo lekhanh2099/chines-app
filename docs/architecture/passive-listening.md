@@ -1,4 +1,4 @@
-# Nghe thụ động: hành vi và điểm mở rộng
+# Thư viện nghe
 
 Trang `/skills/nghe-thu-dong` gom bài khóa, bài đọc thêm, phần nghe mở rộng và từ vựng của các giáo trình thành playlist để nghe trong lúc làm việc khác. Người nghe thường không nhìn màn hình: tiếng phải tự chạy tiếp, chuyển trang không được ngắt, và mọi thứ cần thiết phải bấm được từ tai nghe hoặc màn hình khóa.
 
@@ -54,6 +54,7 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 ### Lời bài
 
 - Câu đang đọc sáng lên và tự cuộn tới chỗ khoảng một phần tư phía trên khung, để thấy trước mấy câu sắp tới.
+- Trong câu đang nghe, từng chữ sáng lần lượt theo vị trí phát của bản thu gốc trên máy tính và điện thoại. Thời điểm mỗi chữ được ước tính trong khoảng bắt đầu và kết thúc của câu, bỏ qua dấu câu và khoảng trắng. Giữa hai câu không có chữ nào sáng. Tạm dừng giữ nguyên vị trí, tua hoặc đổi tốc độ thì chữ theo tiếng. Không gọi TTS.
 - Bấm một câu thì nghe từ câu đó. Đang dừng mà bấm câu thì phát luôn, khác với thanh tua.
 - Cuộn tay tới khi câu đang đọc ra khỏi khung thì chữ đứng yên và hiện nút `Về chỗ đang đọc`. Bấm nút, bấm một câu hoặc cuộn về lại thì chữ chạy theo tiếp. Cuộn nhẹ mà câu vẫn trong khung thì không tính là đi chỗ khác. Ngón tay còn giữ trên chữ thì chữ không tự cuộn.
 - `Pinyin` và `Nghĩa` bật tắt riêng, nhớ theo máy, mặc định chỉ hiện nghĩa. Bật tắt hay xoay máy thì câu đang đọc vẫn ở chỗ cũ. Từ điển pinyin nặng nên chỉ tải khi bật.
