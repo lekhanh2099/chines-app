@@ -67,6 +67,9 @@ describe("Daily Reading manual agent enrichment panel", () => {
     </NextIntlClientProvider>,
    );
 
+   expect(markup).toContain(messages.DailyReading.shortcut.run);
+   expect(markup).toContain(messages.DailyReading.shortcut.receive);
+   expect(markup).not.toContain(messages.DailyReading.shortcut.save);
    expect(markup).toContain(messages.DailyReading.manualEnrichment.step1.title);
    expect(markup).toContain(messages.DailyReading.manualEnrichment.actions.copyPrompt);
    expect(markup).toContain(messages.DailyReading.manualEnrichment.step2.inputPlaceholder);

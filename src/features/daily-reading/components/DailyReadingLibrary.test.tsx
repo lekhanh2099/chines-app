@@ -213,6 +213,7 @@ vi.mock("@/features/daily-reading/components/DailyReadingNoteCard", () => ({
  DailyReadingNoteCard: () => <div data-testid="note-card-mock">Note Card Mock</div>,
 }));
 
+import { DailyReadingNewsList } from "./DailyReadingNewsList";
 import { DailyReadingLibrary, DailyReadingView } from "./DailyReadingLibrary";
 
 describe("DailyReadingLibrary UI enhancements", () => {
@@ -234,10 +235,63 @@ describe("DailyReadingLibrary UI enhancements", () => {
   expect(markup).toContain('role="tablist"');
   expect(markup).not.toContain("hanzihome-liquid-toolbar");
   expect(markup).toContain(messages.DailyReading.manualFetch.title);
+  expect(markup).toContain(messages.DailyReading.actions.findNewArticle);
+  expect(markup).toContain('href="/daily-reading?view=news"');
+  expect(markup).not.toContain('id="manual-fetch-level"');
+  expect(markup).not.toContain('id="manual-fetch-url-input"');
+  expect(markup).not.toContain(messages.DailyReading.shortcut.run);
   expect(markup).toContain(messages.DailyReading.management.deleteAll);
   expect(markup).toContain("Tìm bài đọc...");
   expect(markup).toContain("1 bài");
   expect(markup).toContain("中越经贸合作迎来新发展");
+ });
+
+ it("keeps headlines external and offers lesson capture only for Chinese sources", async () => {
+  const messages = await loadAppMessages(locale);
+  const news = {
+   tech: [
+    {
+     title: "中文科技新闻",
+     summary: "研究人员介绍了新技术。",
+     imageUrl: "https://img.ithome.com/lead.jpg",
+     url: "https://www.ithome.com/example",
+     publishedAt: "2026-11-05T10:00:00.000Z",
+     publisher: "IT之家",
+     section: "tech",
+    },
+    {
+     title: "第二篇新闻",
+     summary: "",
+     imageUrl: "https://img.ithome.com/second.jpg",
+     url: "https://www.ithome.com/second",
+     publishedAt: "2026-11-05T09:00:00.000Z",
+     publisher: "IT之家",
+     section: "tech",
+    },
+   ],
+   ai: [],
+   world: [],
+   failed: 1,
+  };
+  const renderNews = (language: string) =>
+   renderToStaticMarkup(
+    <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
+     <DailyReadingNewsList news={news} language={language} />
+    </NextIntlClientProvider>,
+   );
+  const chinese = renderNews("zh");
+  expect(chinese).toContain(
+   'href="https://www.ithome.com/example" target="_blank" rel="noreferrer"',
+  );
+  expect(chinese).toContain("研究人员介绍了新技术。");
+  expect(chinese).toContain('src="https://img.ithome.com/lead.jpg"');
+  expect(chinese).toContain("第二篇新闻");
+  expect(chinese).not.toContain("second.jpg");
+  expect(chinese).toContain(messages.DailyReading.news.study);
+  expect(chinese).toContain(messages.DailyReading.news.retry);
+  expect(chinese).not.toContain(messages.DailyReading.shortcut.run);
+  expect(renderNews("vi")).not.toContain(messages.DailyReading.news.study);
+  expect(renderNews("en")).not.toContain(messages.DailyReading.news.study);
  });
 
  it("renders DailyReadingView with a flat tab bar and only the compact header back action", async () => {

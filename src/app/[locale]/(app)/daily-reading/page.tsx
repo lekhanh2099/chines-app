@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { AppLoading } from "@/components/ui/feedback/app-loading";
+import { DailyReadingNews } from "@/features/daily-reading/components/DailyReadingNews";
 import { DailyReadingWorkspace } from "@/features/daily-reading/DailyReadingWorkspace";
 import { SkillsHubHeaderContext } from "@/features/skills-hub/SkillsHubHeaderContext";
 import { GeneratedDailyReadingArea } from "@/features/daily-reading/GeneratedDailyReadingArea";
@@ -23,6 +26,7 @@ export default async function DailyReadingPage({
  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
  const params = await searchParams;
+ const newsLanguage = params.lang === "zh" || params.lang === "en" ? params.lang : "vi";
  const documentId = typeof params.document === "string" ? params.document : "";
 
  if (documentId.length === 0) {
@@ -32,7 +36,13 @@ export default async function DailyReadingPage({
      <SkillsHubHeaderContext sectionId="dailyReading" />
     )}
     <div className="hanzihome-static-page min-w-0">
-     <GeneratedDailyReadingArea />
+     {params.view === "news" && params.generated === undefined ? (
+      <Suspense fallback={<AppLoading variant="section" />}>
+       <DailyReadingNews language={newsLanguage} />
+      </Suspense>
+     ) : (
+      <GeneratedDailyReadingArea />
+     )}
     </div>
    </>
   );

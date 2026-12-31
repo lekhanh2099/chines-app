@@ -116,15 +116,59 @@ function metadataFromValues(input: {
  };
 }
 
-export function parseDailyReadingRss(xml: string, recentTopics: readonly DailyReadingTopic[]) {
- return Array.from(xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/giu)).flatMap((match) => {
+// Some feeds wrap a lead in CDATA, others put a complete, HTML-escaped article here.
+export function dailyReadingNewsPreview(item: string, title: string, imageHost: string) {
+ const description = elementText(sanitizeArticleFragment(item), "description");
+ const plain = textFromFragment(sanitizeArticleFragment(description))
+  .replace(/^\(Dân trí\)\s*-\s*/u, "")
+  .replace(/\s+/gu, " ")
+  .trim();
+ const lead = plain.split(/(?<=[。！？])/u, 1)[0] ?? "";
+ const summary =
+  lead.length > 220
+   ? lead
+      .slice(0, 220)
+      .replace(/\s+\S{1,24}$/u, "")
+      .trimEnd() + "…"
+   : lead;
+ const media = /<(?:enclosure|media:thumbnail|media:content)\b[^>]*?\burl=["']([^"']+)["']/iu.exec(
+  item,
+ )?.[1];
+ const embedded = /<img\b[^>]*?\bsrc=["']([^"']+)["']/iu.exec(description)?.[1];
+ const image = URL.parse(decodeEntities(media || embedded || ""));
+ return {
+  summary: plain === title || lead === title ? "" : summary,
+  imageUrl:
+   imageHost &&
+   image?.protocol === "https:" &&
+   image.host === imageHost &&
+   !image.username &&
+   !image.password
+    ? image.href
+    : "",
+ };
+}
+
+export function dailyReadingRssItems(xml: string) {
+ return Array.from(xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/giu), (match) => {
   const item = match[1] ?? "";
-  const metadata = metadataFromValues({
-   discoveryKind: "official-rss",
-   titleZh: elementText(item, "title"),
+  return {
+   item,
+   title: elementText(item, "title"),
    url: elementText(item, "link") || elementText(item, "guid"),
    publishedAt:
     elementText(item, "pubDate") || elementText(item, "dc:date") || elementText(item, "date"),
+  };
+ });
+}
+
+export function parseDailyReadingRss(xml: string, recentTopics: readonly DailyReadingTopic[]) {
+ return dailyReadingRssItems(xml).flatMap((item) => {
+  const metadata = metadataFromValues({
+   discoveryKind: "official-rss",
+   titleZh: item.title,
+   url: item.url,
+   publishedAt: item.publishedAt,
    recentTopics,
   });
   return metadata === null ? [] : [metadata];

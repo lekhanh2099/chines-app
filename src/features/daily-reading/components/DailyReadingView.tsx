@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Languages } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -241,6 +241,22 @@ export function DailyReadingView({ id, onBack }: { id: string; onBack(): void })
         titlePronunciation={titlePronunciation}
         shortDateFormatter={shortDateFormatter}
        />
+       {translation === null || rawVocabItems === null ? (
+        <Button
+         type="button"
+         variant="outline"
+         size="toolbar"
+         className="justify-self-start"
+         onClick={() => setTab("support")}
+        >
+         <Languages data-icon="inline-start" />
+         {translation === null && rawVocabItems === null
+          ? t("detail.addBoth")
+          : translation === null
+            ? t("detail.addTranslation")
+            : t("detail.addVocabulary")}
+        </Button>
+       ) : null}
        {content}
       </TabsContent>
 

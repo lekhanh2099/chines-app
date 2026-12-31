@@ -76,7 +76,7 @@ export function SkillsHubReadingSection() {
 
  return (
   <Card variant="section" padding="md" className="@container grid min-w-0 gap-3">
-   <div className="flex min-w-0 items-center gap-3">
+   <div className="flex min-w-0 flex-wrap items-center gap-2">
     <IconTile tone="warning" size="sm">
      <Newspaper aria-hidden="true" />
     </IconTile>
@@ -86,9 +86,14 @@ export function SkillsHubReadingSection() {
      </Typography>
     </div>
     <Button variant="ghost" size="toolbar" asChild>
+     <Link href="/daily-reading?view=news" prefetch={false}>
+      {tReading("news.title")}
+     </Link>
+    </Button>
+    <Button variant="ghost" size="toolbar" asChild>
      <Link href="/daily-reading" prefetch={false}>
       <Library data-icon="inline-start" aria-hidden="true" />
-      {t("library")}
+      {tReading("library.tabs.articles")}
      </Link>
     </Button>
    </div>

@@ -1,13 +1,12 @@
 "use client";
 
-import { FileText, History, Settings, Trash2 } from "lucide-react";
+import { History, Newspaper, Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/actions/button";
-import { PageHeader } from "@/components/ui/layout/page-header";
 import { Tabs, TabsContent } from "@/components/ui/navigation/tabs";
 import { Typography } from "@/components/ui/display/typography";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -78,7 +77,7 @@ export function DailyReadingLibrary() {
  );
 
  function openSavedArticle(reading: DailyReading) {
-  router.push(readingHref(reading.id), { scroll: false });
+  router.push(readingHref(reading.id));
  }
 
  async function captureArticle() {
@@ -96,38 +95,31 @@ export function DailyReadingLibrary() {
 
  return (
   <div className="grid min-w-0 gap-4">
-   <PageHeader
-    hideTitle
-    title={t("header.title")}
-    description={t("library.description")}
-    actions={
-     <Button type="button" variant="outline" size="toolbar" asChild>
-      <Link href="/settings?section=ai&panel=daily-reading" prefetch={false}>
-       <Settings data-icon="inline-start" />
-       {t("actions.openSettings")}
-      </Link>
-     </Button>
-    }
-   />
-
-   <DailyReadingManualFetchCard
-    settings={settings}
-    updateSettings={update}
-    capturingNews={capturing}
-    onCaptureNews={() => void captureArticle()}
-    onArticleSaved={openSavedArticle}
-   />
-
    <Tabs
     value={view}
     items={[
-     { key: "articles", label: t("library.tabs.articles"), icon: FileText },
+     { key: "articles", label: t("library.tabs.articles") },
      { key: "activity", label: t("library.tabs.activity"), icon: History },
     ]}
+    actions={
+     <Button asChild size="toolbar" variant="outline">
+      <Link href="/daily-reading?view=news" prefetch={false}>
+       <Newspaper data-icon="inline-start" />
+       {t("news.title")}
+      </Link>
+     </Button>
+    }
     onValueChange={setView}
     aria-label={t("library.tabs.aria")}
    >
-    <TabsContent value="articles" className="pt-3">
+    <TabsContent value="articles" className="grid min-w-0 gap-4 pt-3">
+     <DailyReadingManualFetchCard
+      settings={settings}
+      updateSettings={update}
+      capturingNews={capturing}
+      onCaptureNews={() => void captureArticle()}
+      onArticleSaved={openSavedArticle}
+     />
      <DailyReadingArticleList
       libraryCount={library.items.length}
       filteredArticles={filteredArticles}

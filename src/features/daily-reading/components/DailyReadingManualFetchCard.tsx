@@ -1,6 +1,15 @@
 "use client";
 
-import { ChevronDown, ChevronUp, FileText, Link2, Newspaper, Search } from "lucide-react";
+import {
+ ChevronDown,
+ ChevronUp,
+ FileText,
+ Link2,
+ Plus,
+ Search,
+ Settings,
+ SlidersHorizontal,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -23,6 +32,7 @@ import { Separator } from "@/components/ui/layout/separator";
 import { Spinner } from "@/components/ui/feedback/spinner";
 import { Textarea } from "@/components/ui/forms/textarea";
 import { Typography } from "@/components/ui/display/typography";
+import { Link } from "@/i18n/navigation";
 import { HanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
 import {
  dailyReadingSourceCatalog,
@@ -66,64 +76,79 @@ export function DailyReadingManualFetchCard({
  const t = useTranslations("DailyReading");
  const [mode, setMode] = useState<ManualFetchMode>("news");
 
+ const [open, setOpen] = useState(false);
+
+ function togglePanel(next: ManualFetchMode) {
+  setOpen(!open || (mode === "news") !== (next === "news"));
+  setMode(next);
+ }
+
  return (
-  <Card variant="section" padding="md" className="grid min-w-0 gap-4">
-   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <div className="grid min-w-0 gap-1">
-     <Typography as="h2" variant="cardTitle" weight="bold">
-      {t("manualFetch.title")}
-     </Typography>
-     <Typography as="p" variant="bodySmall" tone="muted">
-      {t("manualFetch.description")}
-     </Typography>
-    </div>
-
-    <SegmentedControl
-     value={mode}
-     onChange={setMode}
-     layout="wrap"
-     className="w-auto sm:shrink-0"
-     aria-label={t("manualFetch.modesAria")}
-     items={[
-      { key: "news", label: t("manualFetch.modes.news"), icon: Newspaper },
-      { key: "url", label: t("manualFetch.modes.url"), icon: Link2 },
-      { key: "paste", label: t("manualFetch.modes.paste"), icon: FileText },
-     ]}
-    />
+  <div className="grid min-w-0 gap-3">
+   <div className="flex flex-wrap items-center gap-2">
+    <Button type="button" size="toolbar" onClick={onCaptureNews} disabled={capturingNews}>
+     {capturingNews ? <Spinner data-icon="inline-start" /> : <Search data-icon="inline-start" />}
+     {capturingNews ? t("actions.findingArticle") : t("actions.findNewArticle")}
+    </Button>
+    <Button
+     type="button"
+     variant="outline"
+     size="toolbar"
+     aria-expanded={open && mode !== "news"}
+     aria-controls="manual-fetch-panel"
+     onClick={() => togglePanel("url")}
+    >
+     <Plus data-icon="inline-start" />
+     {t("manualFetch.title")}
+    </Button>
+    <Button
+     type="button"
+     variant="ghost"
+     size="toolbar"
+     aria-expanded={open && mode === "news"}
+     aria-controls="manual-fetch-panel"
+     onClick={() => togglePanel("news")}
+    >
+     <SlidersHorizontal data-icon="inline-start" />
+     {t("manualFetch.modes.news")}
+    </Button>
    </div>
-
-   <Separator />
-
-   {mode === "news" ? (
-    <ManualNewsFetchPanel
-     settings={settings}
-     updateSettings={updateSettings}
-     capturingNews={capturingNews}
-     onCaptureNews={onCaptureNews}
-    />
+   {open ? (
+    <Card id="manual-fetch-panel" variant="subtle" padding="md" className="grid min-w-0 gap-4">
+     {mode === "news" ? (
+      <ManualNewsFetchPanel settings={settings} updateSettings={updateSettings} />
+     ) : (
+      <>
+       <SegmentedControl<ManualFetchMode>
+        value={mode}
+        onChange={setMode}
+        layout="wrap"
+        className="w-auto justify-self-start"
+        aria-label={t("manualFetch.modesAria")}
+        items={[
+         { key: "url", label: t("manualFetch.modes.url"), icon: Link2 },
+         { key: "paste", label: t("manualFetch.modes.paste"), icon: FileText },
+        ]}
+       />
+       {mode === "url" ? (
+        <ManualUrlFetchForm defaultLevel={settings.targetLevel} onArticleSaved={onArticleSaved} />
+       ) : (
+        <ManualTextPasteForm defaultLevel={settings.targetLevel} onArticleSaved={onArticleSaved} />
+       )}
+      </>
+     )}
+    </Card>
    ) : null}
-
-   {mode === "url" ? (
-    <ManualUrlFetchForm defaultLevel={settings.targetLevel} onArticleSaved={onArticleSaved} />
-   ) : null}
-
-   {mode === "paste" ? (
-    <ManualTextPasteForm defaultLevel={settings.targetLevel} onArticleSaved={onArticleSaved} />
-   ) : null}
-  </Card>
+  </div>
  );
 }
 
 function ManualNewsFetchPanel({
  settings,
  updateSettings,
- capturingNews,
- onCaptureNews,
 }: {
  settings: DailyReadingSettings;
  updateSettings(patch: Partial<DailyReadingSettings>): void;
- capturingNews: boolean;
- onCaptureNews(): void;
 }) {
  const t = useTranslations("DailyReading");
  const [filtersOpen, setFiltersOpen] = useState(false);
@@ -255,9 +280,11 @@ function ManualNewsFetchPanel({
      })}
     </Button>
 
-    <Button type="button" size="toolbar" onClick={onCaptureNews} disabled={capturingNews}>
-     {capturingNews ? <Spinner data-icon="inline-start" /> : <Search data-icon="inline-start" />}
-     {capturingNews ? t("actions.findingArticle") : t("actions.findNewArticle")}
+    <Button variant="ghost" size="toolbar" asChild>
+     <Link href="/settings?section=ai&panel=daily-reading" prefetch={false}>
+      <Settings data-icon="inline-start" />
+      {t("actions.openSettings")}
+     </Link>
     </Button>
    </div>
 

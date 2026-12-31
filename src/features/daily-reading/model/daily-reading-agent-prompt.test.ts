@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { dailyReadingSchema } from "@/features/daily-reading/model/daily-reading.schemas";
 import {
  buildDailyReadingAgentPrompt,
+ buildDailyReadingShortcutPrompt,
  buildManualDailyReadingArticle,
  exportDailyReadingManualEnrichmentJson,
  isManualLocalDailyReadingUrl,
@@ -50,6 +51,29 @@ describe("Daily Reading manual agent prompt & JSON import", () => {
   expect(prompt).toContain("Dịch bài sang tiếng Việt ngắn gọn.");
   expect(prompt).toContain("FORMAT JSON BẮT BUỘC:");
   expect(prompt).toContain("[source-p2] 双方在数字经济与绿色能源领域开展广泛交流。");
+ });
+
+ it("binds a shortcut result to this article while still accepting a plain manual import", () => {
+  const prompt = buildDailyReadingAgentPrompt(article, defaultDailyReadingSettings);
+  const marker = `HanziHome/${article.article.fingerprint}`;
+  const shortcut = buildDailyReadingShortcutPrompt(article, prompt);
+  expect(shortcut).toContain(prompt);
+  expect(shortcut.endsWith(marker)).toBe(true);
+  const json = JSON.stringify({
+   vocabulary: { items: [{ hanzi: "经贸", meaningVi: "kinh tế thương mại" }] },
+  });
+  const result = parseDailyReadingManualEnrichmentImport(`${marker}\r\n${json}`, article);
+  expect(result.ok).toBe(true);
+  expect(result.translation).toBeNull();
+  expect(result.vocabulary?.items[0]?.hanzi).toBe("经贸");
+  expect(result).toEqual(parseDailyReadingManualEnrichmentImport(json, article));
+  expect(parseDailyReadingManualEnrichmentImport(`HanziHome/another\n${json}`, article).ok).toBe(
+   false,
+  );
+  expect(parseDailyReadingManualEnrichmentImport(`${marker}extra\n${json}`, article).ok).toBe(
+   false,
+  );
+  expect(parseDailyReadingManualEnrichmentImport(`${marker}\n{}`, article).ok).toBe(false);
  });
 
  it("parses fenced JSON with translation + vocabulary and normalizes ids/orders", () => {

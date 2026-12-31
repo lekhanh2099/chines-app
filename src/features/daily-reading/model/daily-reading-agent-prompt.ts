@@ -180,6 +180,15 @@ export function buildDailyReadingAgentPrompt(
  return additions.length > 0 ? `${rendered}\n\n${additions.join("\n\n")}` : rendered;
 }
 
+export function buildDailyReadingShortcutPrompt(reading: DailyReading, prompt: string) {
+ return [
+  prompt,
+  "",
+  "Khi chuyển kết quả qua Phím tắt, đặt mã bài dưới đây ở dòng đầu tiên, sau đó xuống dòng và trả nguyên khối JSON theo mẫu. Không đưa mã bài vào JSON.",
+  `HanziHome/${reading.article.fingerprint}`,
+ ].join("\n");
+}
+
 function stripJsonCodeFence(raw: string) {
  const trimmed = raw.trim();
  const fenceMatch = /^```(?:json)?\s*([\s\S]*?)\s*```$/iu.exec(trimmed);
@@ -210,7 +219,12 @@ export function parseDailyReadingManualEnrichmentImport(
  rawInput: string,
  reading: DailyReading,
 ): DailyReadingManualEnrichmentParseResult {
- const cleaned = stripJsonCodeFence(rawInput);
+ const text = rawInput.trim();
+ const marker = `HanziHome/${reading.article.fingerprint}`;
+ if (text.startsWith("HanziHome/") && text.split("\n", 1)[0]?.trim() !== marker) {
+  return parseFailure("Kết quả Phím tắt không khớp với bài đang mở.");
+ }
+ const cleaned = stripJsonCodeFence(text.startsWith(marker) ? text.slice(marker.length) : text);
  if (cleaned.length === 0) {
   return parseFailure("Hãy dán JSON kết quả từ agent trước khi lưu.");
  }

@@ -7,7 +7,10 @@ vi.mock("@/features/daily-reading/local/daily-reading-lock.client", () => ({
  withDailyReadingGenerationLock: <Result>(task: () => Promise<Result>) => task(),
 }));
 
-import { previewDailyReadingSource } from "@/features/daily-reading/services/daily-reading.client";
+import {
+ previewDailyReadingSource,
+ watchDailyReadingShortcut,
+} from "@/features/daily-reading/services/daily-reading.client";
 
 const values = new Map<string, string>();
 
@@ -63,6 +66,112 @@ const responsePayload: DailyReadingCaptureResponse = {
   usedFreshnessDays: 3,
  },
 };
+
+describe("Daily Reading shortcut return", () => {
+ const prompt = "Translate this article.\nHanziHome/1234abcd";
+ const result =
+  'HanziHome/1234abcd\r\n{"vocabulary":{"items":[{"hanzi":"城市","meaningVi":"thành phố"}]}}';
+
+ function launch() {
+  const controller = new AbortController();
+  const onReceive = vi.fn<(text: string) => void>();
+  const onRetry = vi.fn<() => void>();
+  const readText = vi.fn(async () => result);
+  const clipboard = Object.assign(new EventTarget(), { readText });
+  const page = Object.assign(new EventTarget(), {
+   visibilityState: "visible",
+   hasFocus: () => true,
+  });
+  vi.stubGlobal("window", Object.assign(new EventTarget(), { setTimeout, clearTimeout }));
+  vi.stubGlobal("document", page);
+  vi.stubGlobal("navigator", { clipboard });
+  watchDailyReadingShortcut({
+   controller,
+   reading: responsePayload.reading,
+   prompt,
+   onReceive,
+   onRetry,
+  });
+  return { controller, onReceive, onRetry, readText, clipboard, page };
+ }
+
+ beforeEach(() => {
+  vi.useFakeTimers();
+ });
+ afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+ });
+
+ it("receives one matching preview when returning to the focused page", async () => {
+  const { page, readText, onReceive, onRetry } = launch();
+  page.visibilityState = "hidden";
+  page.dispatchEvent(new Event("visibilitychange"));
+  expect(readText).not.toHaveBeenCalled();
+  page.visibilityState = "visible";
+  page.dispatchEvent(new Event("visibilitychange"));
+  window.dispatchEvent(new Event("focus"));
+  await vi.advanceTimersByTimeAsync(0);
+  expect(onReceive).toHaveBeenCalledExactlyOnceWith(result);
+  window.dispatchEvent(new Event("focus"));
+  await vi.advanceTimersByTimeAsync(300_000);
+  expect(readText).toHaveBeenCalledOnce();
+  expect(onRetry).not.toHaveBeenCalled();
+ });
+
+ it("ignores its own prompt and accepts a later clipboard change while focused", async () => {
+  const { clipboard, readText, onReceive, onRetry } = launch();
+  readText.mockResolvedValueOnce(prompt);
+  clipboard.dispatchEvent(new Event("clipboardchange"));
+  await vi.advanceTimersByTimeAsync(0);
+  expect(onReceive).not.toHaveBeenCalled();
+  expect(onRetry).not.toHaveBeenCalled();
+  clipboard.dispatchEvent(new Event("clipboardchange"));
+  await vi.advanceTimersByTimeAsync(0);
+  expect(onReceive).toHaveBeenCalledExactlyOnceWith(result);
+ });
+
+ it.each(["unrelated text", "HanziHome/1234abcd-extra\n{}"])(
+  "rejects unrelated clipboard data (%s)",
+  async (value) => {
+   const { readText, onReceive, onRetry } = launch();
+   readText.mockResolvedValueOnce(value);
+   window.dispatchEvent(new Event("focus"));
+   await vi.advanceTimersByTimeAsync(0);
+   expect(onReceive).not.toHaveBeenCalled();
+   expect(onRetry).toHaveBeenCalledOnce();
+  },
+ );
+
+ it("leaves a manual retry after permission denial without asking on each focus", async () => {
+  const { readText, onReceive, onRetry } = launch();
+  readText.mockRejectedValueOnce(new DOMException("Denied", "NotAllowedError"));
+  window.dispatchEvent(new Event("focus"));
+  await vi.advanceTimersByTimeAsync(0);
+  window.dispatchEvent(new Event("focus"));
+  expect(readText).toHaveBeenCalledOnce();
+  expect(onReceive).not.toHaveBeenCalled();
+  expect(onRetry).toHaveBeenCalledOnce();
+ });
+
+ it("discards an in-flight read when leaving the article or starting a manual draft", async () => {
+  const { controller, readText, onReceive, onRetry } = launch();
+  window.dispatchEvent(new Event("focus"));
+  expect(readText).toHaveBeenCalledOnce();
+  controller.abort();
+  await vi.advanceTimersByTimeAsync(300_000);
+  expect(onReceive).not.toHaveBeenCalled();
+  expect(onRetry).not.toHaveBeenCalled();
+ });
+
+ it("stops listening after five minutes without polling", async () => {
+  const { readText, onRetry } = launch();
+  await vi.advanceTimersByTimeAsync(300_000);
+  window.dispatchEvent(new Event("focus"));
+  expect(readText).not.toHaveBeenCalled();
+  expect(onRetry).toHaveBeenCalledOnce();
+ });
+});
 
 describe("Daily Reading source preview", () => {
  beforeEach(() => {

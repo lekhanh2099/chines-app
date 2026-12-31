@@ -15,6 +15,7 @@ import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-o
 import { formatContextualReadingPinyin } from "@/features/hanzihome/pronunciation/contextual-pronunciation";
 import { getReaderTitleTypographyStyle } from "@/features/reader/components/reader-typography";
 import type { DailyReading } from "@/features/daily-reading/model/daily-reading.schemas";
+import { isManualLocalDailyReadingUrl } from "@/features/daily-reading/model/daily-reading-agent-prompt";
 import {
  type analyzeDailyReadingText,
  getTopicTranslationKey,
@@ -65,15 +66,21 @@ export function DailyReadingMasthead({
     <Badge size="sm" casing="natural">
      {t(getTopicTranslationKey(reading.classification.topic))}
     </Badge>
-    <a
-     href={reading.source.url}
-     target="_blank"
-     rel="noreferrer"
-     className="inline-flex items-center gap-1 text-xs font-semibold text-text-secondary transition-colors hover:text-text-primary"
-    >
-     <span>{reading.source.publisher}</span>
-     <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
-    </a>
+    {isManualLocalDailyReadingUrl(reading.source.url) ? (
+     <Typography variant="caption" tone="secondary">
+      {reading.source.publisher}
+     </Typography>
+    ) : (
+     <a
+      href={reading.source.url}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-1 text-xs font-semibold text-text-secondary transition-colors hover:text-text-primary"
+     >
+      <span>{reading.source.publisher}</span>
+      <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
+     </a>
+    )}
     <Typography variant="caption" tone="muted">
      {"· "}
      {t("document.minutes", { count: reading.estimatedMinutes })}
