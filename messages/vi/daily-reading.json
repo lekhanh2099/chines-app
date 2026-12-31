@@ -1,14 +1,14 @@
 {
  "header": {
   "eyebrow": "Bài đọc hôm nay",
-  "title": "Bài đọc tiếng Trung mỗi ngày",
+  "title": "Đọc báo",
   "description": "Thư viện các bài đọc hằng ngày đã được kiểm tra và lưu lại.",
   "settings": "Cài đặt đọc",
   "openSample": "Mở bài mẫu"
  },
  "empty": {
-  "title": "Chưa có bài đọc đã thu thập",
-  "description": "Thư viện chỉ hiển thị các bài đọc đã qua kiểm tra."
+  "title": "Chưa có bài đã lưu",
+  "description": "Tìm một bài tiếng Trung theo trình độ của bạn, nhập đường dẫn hoặc dán văn bản. Bạn cũng có thể mở Tin tức để đọc báo tự do."
  },
  "sample": {
   "eyebrow": "Bài mẫu offline",
@@ -34,7 +34,7 @@
  },
  "document": {
   "notFound": "Không tìm thấy bài đọc hằng ngày trong dữ liệu hiện có.",
-  "back": "Danh sách bài hằng ngày",
+  "back": "Quay lại",
   "minutes": "{count} phút"
  },
  "attempts": {
@@ -295,16 +295,16 @@
  "actions": {
   "findNewArticle": "Tìm bài mới",
   "findingArticle": "Đang tìm bài",
-  "openSettings": "Cài đặt Prompt"
+  "openSettings": "Cài đặt mẫu dịch"
  },
  "manualFetch": {
-  "title": "Lấy bài đọc thủ công",
+  "title": "Nhập bài",
   "description": "Chỉ lấy nguyên văn tiếng Trung chuẩn và lưu vào thư viện. Không tự động dịch hay gọi AI chạy ngầm.",
-  "modesAria": "Chọn cách lấy bài đọc thủ công",
+  "modesAria": "Chọn cách nhập bài",
   "topicLabel": "Chủ đề",
   "modes": {
-   "news": "Tìm từ báo chí",
-   "url": "Tải từ link",
+   "news": "Bộ lọc",
+   "url": "Từ liên kết",
    "paste": "Dán văn bản"
   },
   "news": {
@@ -326,14 +326,14 @@
    "publisherPlaceholder": "Ví dụ: Nhân Dân Nhật Báo, Blog cá nhân...",
    "bodyLabel": "Nội dung tiếng Trung (mỗi đoạn một dòng)",
    "bodyPlaceholder": "Dán các đoạn văn tiếng Trung vào đây...",
-   "hint": "Bài dán thủ công được lưu ngay trên thiết bị, sau đó bạn có thể copy prompt dịch & từ vựng.",
+   "hint": "Bài được lưu trên thiết bị này. Bạn có thể thêm bản dịch và từ vựng sau.",
    "submit": "Lưu bài đọc",
    "failed": "Không thể lưu bài đọc vừa dán."
   }
  },
  "manualEnrichment": {
-  "title": "Từ vựng & Bản dịch (Agent ngoài)",
-  "description": "Copy prompt đã gắn sẵn bài nguồn + schema JSON đúng type của app cho agent xử lý, sau đó dán JSON kết quả vào để lưu.",
+  "title": "Bản dịch và từ vựng",
+  "description": "Chọn Phím tắt Apple hoặc nhập thủ công khi cần. Bài gốc luôn được giữ nguyên.",
   "status": {
    "translationReady": "Đã có bản dịch",
    "translationEmpty": "Chưa có bản dịch",
@@ -341,28 +341,28 @@
    "vocabularyEmpty": "Chưa có từ vựng"
   },
   "step1": {
-   "title": "Bước 1: Copy prompt cho Agent",
-   "description": "Prompt đã tự động chèn đủ {paragraphs} đoạn nguyên văn, đúng paragraphId nguồn và yêu cầu {vocabularyCount} từ vựng theo JSON schema của app.",
-   "previewAria": "Xem trước nội dung prompt sẽ copy"
+   "title": "Sao chép yêu cầu",
+   "description": "Nội dung gồm {paragraphs} đoạn và yêu cầu chọn {vocabularyCount} từ. Dán vào ứng dụng AI bạn muốn dùng.",
+   "previewAria": "Xem yêu cầu"
   },
   "step2": {
-   "title": "Bước 2: Dán JSON kết quả & Lưu",
-   "description": "Dán JSON từ agent vào bên dưới (hỗ trợ cả khối ```json ... ```). App sẽ kiểm tra khớp paragraphId và lưu ngay vào bài đọc.",
+   "title": "Dán kết quả",
+   "description": "Bạn có thể nhập bản dịch, từ vựng hoặc cả hai. Chỉ phần được nhập sẽ được cập nhật.",
    "inputLabel": "JSON bản dịch & từ vựng",
-   "inputPlaceholder": "Dán JSON kết quả từ agent (gồm translation và/hoặc vocabulary) vào đây..."
+   "inputPlaceholder": "Dán JSON bản dịch hoặc từ vựng…"
   },
   "actions": {
-   "editPromptTemplate": "Chỉnh prompt mẫu",
-   "copyPrompt": "Copy prompt đầy đủ",
-   "copied": "Đã copy prompt",
-   "showPreview": "Xem trước prompt",
-   "hidePreview": "Ẩn xem trước",
-   "loadCurrentJson": "Nạp JSON hiện tại",
-   "validateAndSave": "Kiểm tra & Lưu vào bài đọc",
+   "editPromptTemplate": "Sửa mẫu",
+   "copyPrompt": "Sao chép yêu cầu",
+   "copied": "Đã sao chép",
+   "showPreview": "Xem trước",
+   "hidePreview": "Thu gọn",
+   "loadCurrentJson": "Sửa dữ liệu đã lưu",
+   "validateAndSave": "Kiểm tra và lưu",
    "clearInput": "Xóa ô nhập"
   },
   "toast": {
-   "promptCopied": "Đã copy prompt kèm nguyên văn và schema JSON.",
+   "promptCopied": "Đã sao chép yêu cầu và bài gốc.",
    "copyFailed": "Không thể tự copy vào clipboard. Bạn hãy copy trực tiếp trong khung xem trước.",
    "savedBoth": "Đã lưu bản dịch và {count} từ vựng vào bài đọc.",
    "savedTranslation": "Đã lưu bản dịch vào bài đọc.",
@@ -371,7 +371,7 @@
   }
  },
  "library": {
-  "description": "Tìm bài báo tiếng Trung thủ công, tải từ link hoặc dán trực tiếp. Sau đó copy prompt cho agent tạo bản dịch & từ vựng đúng format rồi lưu lại.",
+  "description": "Tìm hoặc nhập một bài tiếng Trung để đọc và lưu trên thiết bị này.",
   "autoOn": "Tự tìm bài đang bật",
   "autoOff": "Chỉ tìm bài thủ công",
   "learningReady": "{ready}/{total} phần hỗ trợ đã có",
@@ -380,9 +380,9 @@
   "searchResults": "({count} kết quả)",
   "noSearchResults": "Không tìm thấy bài đọc nào khớp với “{query}”",
   "tabs": {
-   "articles": "Bài đã tìm",
+   "articles": "Thư viện",
    "activity": "Hoạt động",
-   "aria": "Thư viện và lịch sử Daily Reading"
+   "aria": "Thư viện và lịch sử Đọc báo"
   },
   "status": {
    "todayLabel": "Hôm nay",
@@ -399,18 +399,18 @@
   },
   "article": {
    "sourceReady": "Bài nguồn sẵn sàng",
-   "sourceOnly": "Chưa có dịch & từ vựng",
-   "learningComplete": "Đủ dịch & từ vựng",
+   "sourceOnly": "Nguyên văn",
+   "learningComplete": "Có bản dịch và từ vựng",
    "learningRunning": "Đang cập nhật",
    "learningAttention": "Chưa có dịch & từ vựng",
-   "learningPending": "{ready}/{total} dịch & từ vựng"
+   "learningPending": "Đã thêm {ready}/{total} phần"
   }
  },
  "activity": {
   "title": "Lịch sử hoạt động",
-  "description": "Nhật ký thật của các lần tìm bài và tạo hỗ trợ AI trên thiết bị này, mới nhất ở trên.",
+  "description": "Xem các lần tìm bài và hoạt động trước đây trên thiết bị này.",
   "emptyTitle": "Chưa có hoạt động nào",
-  "emptyDescription": "Khi Daily Reading tìm bài hoặc tạo hỗ trợ học, trạng thái và thời gian sẽ xuất hiện tại đây.",
+  "emptyDescription": "Khi bạn tìm bài mới, kết quả sẽ xuất hiện ở đây.",
   "captureTitle": "Tìm bài nguồn",
   "enrichmentTitle": "AI hỗ trợ học",
   "captureDetail": "{mode} · {stage}",
@@ -436,11 +436,14 @@
   }
  },
  "detail": {
-  "supportTab": "Dịch & Từ vựng",
+  "supportTab": "Thêm học liệu",
   "capturedMeta": "Đã lưu {time} · {publisher} · {minutes} phút",
   "translationRunning": "Bản dịch đang tạo",
   "temporaryTranslation": "Bản dịch tạm — chưa lưu",
-  "translationProgress": "Đã dịch {completed}/{total} đoạn"
+  "translationProgress": "Đã dịch {completed}/{total} đoạn",
+  "addBoth": "Thêm bản dịch và từ vựng",
+  "addTranslation": "Thêm bản dịch",
+  "addVocabulary": "Thêm từ vựng"
  },
  "management": {
   "title": "Bài đã lưu",
@@ -452,11 +455,11 @@
   "emptyDescription": "Khi tìm được bài mới, bài sẽ xuất hiện tại đây.",
   "learningState": "Dịch & từ vựng: {ready}/{total} phần sẵn sàng",
   "deleteArticle": "Xóa bài",
-  "deleteAll": "Xóa tất cả bài",
+  "deleteAll": "Xóa tất cả",
   "close": "Đóng",
   "confirmArticleTitle": "Xóa bài này?",
   "confirmArticleDescription": "Bài “{title}” sẽ bị xóa khỏi thư viện trên thiết bị này.",
-  "confirmAllTitle": "Xóa tất cả bài Daily Reading?",
+  "confirmAllTitle": "Xóa tất cả bài đã lưu?",
   "confirmAllDescription": "Sẽ xóa {count} bài đã lưu trên thiết bị này.",
   "historyPreserved": "Lịch sử tác vụ vẫn được giữ để xem thời gian, trạng thái và lỗi đã xảy ra.",
   "cancel": "Hủy",
@@ -545,5 +548,43 @@
   "translationFailedTitle": "Dịch bài đọc thất bại",
   "read": "Đọc ngay",
   "retry": "Tìm lại"
+ },
+ "news": {
+  "title": "Tin tức",
+  "heading": "Tin đáng đọc",
+  "language": "Ngôn ngữ nguồn tin",
+  "vi": "Tiếng Việt",
+  "zh": "Tiếng Trung",
+  "en": "Tiếng Anh",
+  "tech": "Công nghệ",
+  "ai": "AI",
+  "world": "Thế giới",
+  "hint": "Chọn tiêu đề để đọc trên trang báo gốc.",
+  "studyHint": "Chọn tiêu đề để đọc báo gốc hoặc Học bài này để lưu vào thư viện.",
+  "study": "Học bài này",
+  "open": "Mở bài đã lưu",
+  "partial": "Một số nguồn chưa có tin mới hoặc tạm thời không truy cập được.",
+  "unavailable": "Chưa tải được tin mới từ các nguồn này. Bạn có thể đổi ngôn ngữ hoặc thử lại.",
+  "retry": "Thử lại",
+  "empty": "Chưa có tin mới ở mục này."
+ },
+ "shortcut": {
+  "run": "Chạy Phím tắt Apple",
+  "receive": "Nhận kết quả",
+  "hint": "Phím tắt dùng nội dung bài trong bộ nhớ tạm. Nếu chọn ChatGPT, nội dung sẽ được gửi cho ChatGPT.",
+  "setup": "Thiết lập Phím tắt một lần",
+  "create": "Trên iPhone, iPad hoặc Mac, mở Phím tắt và tạo phím tắt tên HanziHome.",
+  "model": "Trên thiết bị hỗ trợ Apple Intelligence, thêm tác vụ Sử dụng mô hình (Use Model). Chọn mô hình bạn muốn, dùng Đầu vào phím tắt làm lời nhắc và chọn đầu ra văn bản.",
+  "copy": "Thêm tác vụ Sao chép vào bộ nhớ tạm với kết quả của mô hình rồi lưu Phím tắt. Khi chạy xong, quay lại bài để xem trước kết quả.",
+  "return": "Khi Phím tắt chạy xong, quay lại đây. Trong 5 phút, HanziHome sẽ thử nhận kết quả từ bộ nhớ tạm. Nếu chưa thấy bản xem trước, bấm Nhận kết quả.",
+  "retry": "Chưa tự nhận được kết quả. Bấm Nhận kết quả hoặc dán vào phần nhập thủ công.",
+  "noResult": "Chưa thấy kết quả của bài này trong bộ nhớ tạm. Nếu đã có JSON, hãy dán vào phần nhập thủ công bên dưới.",
+  "paste": "Trình duyệt chưa cho đọc bộ nhớ tạm. Hãy dán kết quả vào ô bên dưới.",
+  "launchFailed": "Không mở được Phím tắt. Bạn có thể sao chép nội dung bên dưới để dùng thủ công.",
+  "manual": "Nhập thủ công",
+  "summary": "Đã kiểm tra {paragraphs} đoạn dịch và {words} từ vựng.",
+  "replace": "Khi lưu, các phần có trong kết quả sẽ thay thế phần tương ứng của bài này.",
+  "save": "Lưu vào bài",
+  "cancel": "Bỏ kết quả"
  }
 }

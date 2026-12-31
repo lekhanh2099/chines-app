@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
 import {
@@ -14,16 +16,27 @@ import type { findDailyReading } from "@/features/daily-reading/components/daily
 
 /** Publishes the Daily Reading article breadcrumb into the app header toolbar. */
 export function useDailyReadingHeaderBreadcrumb(reading: ReturnType<typeof findDailyReading>) {
+ const t = useTranslations("DailyReading");
+ const params = new URLSearchParams(useSearchParams().toString());
+ params.delete("generated");
+ const fromNews = params.get("view") === "news";
+ const fromActivity = params.get("view") === "activity";
+ const href = params.size > 0 ? `/daily-reading?${params.toString()}` : "/daily-reading";
+ const label = fromNews
+  ? t("news.title")
+  : fromActivity
+    ? t("library.tabs.activity")
+    : t("header.title");
  useEffect(() => {
   if (reading === null) return;
   const content = (
    <AppHeaderBreadcrumb
-    aria-label="Daily Reading navigation"
+    aria-label={t("library.tabs.aria")}
     className="min-w-0 max-w-[min(44rem,78vw)]"
    >
     <AppHeaderBreadcrumbItem className="hidden md:flex">
-     <AppHeaderBreadcrumbLink href="/daily-reading" title="Daily Reading">
-      Daily Reading
+     <AppHeaderBreadcrumbLink href={href} title={label}>
+      {label}
      </AppHeaderBreadcrumbLink>
     </AppHeaderBreadcrumbItem>
     <AppHeaderBreadcrumbSeparator className="hidden md:flex" />
@@ -38,5 +51,5 @@ export function useDailyReadingHeaderBreadcrumb(reading: ReturnType<typeof findD
   return () => {
    headerToolbarStore.actions.clearOwnedContent("daily-reading-view");
   };
- }, [reading]);
+ }, [href, label, reading, t]);
 }

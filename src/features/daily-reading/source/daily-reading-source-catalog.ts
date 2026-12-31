@@ -94,3 +94,77 @@ export function domainsForDailyReadingSources(sourceIds: readonly DailyReadingSo
   selected.has(source.id) ? source.domains : [],
  );
 }
+
+// Casual reading uses publisher feeds only. Never pass these headlines through lesson discovery.
+export const dailyReadingNewsFeeds = [
+ {
+  language: "vi",
+  publisher: "Dân trí",
+  host: "dantri.com.vn",
+  imageHost: "cdnphoto.dantri.com.vn",
+  section: "tech",
+  url: "https://dantri.com.vn/rss/cong-nghe.rss",
+ },
+ {
+  language: "vi",
+  publisher: "VnExpress",
+  host: "vnexpress.net",
+  imageHost: "i1-vnexpress.vnecdn.net",
+  section: "tech",
+  url: "https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss",
+ },
+ {
+  language: "vi",
+  publisher: "VnExpress",
+  host: "vnexpress.net",
+  imageHost: "i1-vnexpress.vnecdn.net",
+  section: "world",
+  url: "https://vnexpress.net/rss/the-gioi.rss",
+ },
+ {
+  language: "zh",
+  publisher: "IT之家",
+  host: "www.ithome.com",
+  imageHost: "img.ithome.com",
+  section: "tech",
+  url: "https://www.ithome.com/rss/",
+ },
+ {
+  language: "zh",
+  publisher: "量子位",
+  host: "www.qbitai.com",
+  section: "ai",
+  url: "https://www.qbitai.com/feed",
+ },
+ {
+  language: "zh",
+  publisher: "中国新闻网",
+  host: "www.chinanews.com.cn",
+  section: "world",
+  url: "https://www.chinanews.com.cn/rss/world.xml",
+ },
+ {
+  language: "en",
+  publisher: "WIRED",
+  host: "www.wired.com",
+  imageHost: "media.wired.com",
+  section: "ai",
+  url: "https://www.wired.com/feed/tag/ai/latest/rss",
+ },
+ {
+  language: "en",
+  publisher: "BBC",
+  host: "www.bbc.co.uk",
+  imageHost: "ichef.bbci.co.uk",
+  section: "tech",
+  url: "https://feeds.bbci.co.uk/news/technology/rss.xml",
+ },
+ {
+  language: "en",
+  publisher: "BBC",
+  host: "www.bbc.co.uk",
+  imageHost: "ichef.bbci.co.uk",
+  section: "world",
+  url: "https://feeds.bbci.co.uk/news/world/rss.xml",
+ },
+];

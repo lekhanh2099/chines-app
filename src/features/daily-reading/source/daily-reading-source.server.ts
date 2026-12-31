@@ -9,6 +9,7 @@ import {
 } from "@/features/daily-reading/model/daily-reading.schemas";
 import type { ResolvedDailyReadingCollectionPolicy } from "@/features/daily-reading/model/daily-reading-collection-policy";
 import {
+ dailyReadingNewsFeeds,
  defaultDailyReadingSourceIds,
  domainsForDailyReadingSources,
  findDailyReadingSourceByHostname,
@@ -24,6 +25,8 @@ import {
  type DailyReadingSourceMetadata,
 } from "@/features/daily-reading/source/daily-reading-source-policy.server";
 import {
+ dailyReadingNewsPreview,
+ dailyReadingRssItems,
  extractDailyReadingSourceDocument,
  parseDailyReadingListing,
  parseDailyReadingRss,
@@ -161,6 +164,72 @@ async function readLimitedText(response: Response) {
   text += decoder.decode(result.value, { stream: true });
  }
  return text + decoder.decode();
+}
+
+const aiHeadline =
+ /\bAI\b|trí tuệ nhân tạo|artificial intelligence|人工智能|大模型|生成式|OpenAI|ChatGPT|Gemini|DeepSeek|Anthropic|Claude|Copilot/iu;
+
+export async function getDailyReadingNews(language: string) {
+ const feeds = dailyReadingNewsFeeds.filter((feed) => feed.language === language);
+ const results = await Promise.all(
+  feeds.map(async (feed) => {
+   try {
+    const response = await fetch(feed.url, {
+     next: { revalidate: 600 },
+     redirect: "error",
+     signal: AbortSignal.timeout(officialTimeoutMilliseconds),
+    });
+    if (!response.ok) return [];
+    const xml = await readLimitedText(response);
+    if (!xml) return [];
+    return dailyReadingRssItems(xml).flatMap(({ item, title, url, publishedAt }) => {
+     const link = URL.parse(url);
+     const age = Date.now() - Date.parse(publishedAt);
+     if (
+      !title ||
+      !link ||
+      link.protocol !== "https:" ||
+      link.origin !== `https://${feed.host}` ||
+      link.username ||
+      link.password ||
+      !Number.isFinite(age) ||
+      age < -3_600_000 ||
+      age > 7 * 86_400_000
+     )
+      return [];
+     const section = feed.section === "tech" && aiHeadline.test(title) ? "ai" : feed.section;
+     return [
+      {
+       title,
+       url: link.href,
+       publishedAt: new Date(publishedAt).toISOString(),
+       publisher: feed.publisher,
+       section,
+       ...dailyReadingNewsPreview(item, title, feed.imageHost ?? ""),
+      },
+     ];
+    });
+   } catch {
+    return [];
+   }
+  }),
+ );
+ const seen = new Set<string>();
+ const items = results
+  .flat()
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+  .filter((item) => {
+   if (seen.has(item.url) || seen.has(item.title)) return false;
+   seen.add(item.url);
+   seen.add(item.title);
+   return true;
+  });
+ return {
+  tech: items.filter((item) => item.section === "tech").slice(0, 6),
+  ai: items.filter((item) => item.section === "ai").slice(0, 6),
+  world: items.filter((item) => item.section === "world").slice(0, 6),
+  failed: results.filter((items) => items.length === 0).length,
+ };
 }
 
 async function fetchText(url: string, timeout: number, accept: string): Promise<TextFetchResult> {

@@ -269,6 +269,54 @@ export async function captureDailyReadingFromUrlNow(input: {
  }
 }
 
+export function watchDailyReadingShortcut({
+ controller,
+ reading,
+ prompt,
+ onReceive,
+ onRetry,
+}: {
+ controller: AbortController;
+ reading: DailyReading;
+ prompt: string;
+ onReceive(text: string): void;
+ onRetry(): void;
+}) {
+ const { signal } = controller;
+ const marker = `HanziHome/${reading.article.fingerprint}`;
+ const retry = () => {
+  controller.abort();
+  onRetry();
+ };
+
+ // Switching back from Shortcuts can fire both visibilitychange and focus.
+ let receiving = false;
+ const receiveOnReturn = async () => {
+  if (receiving || document.visibilityState !== "visible" || !document.hasFocus()) return;
+  receiving = true;
+  try {
+   const text = (await navigator.clipboard.readText()).trim();
+   if (signal.aborted || text === prompt.trim()) return;
+   if (text.split("\n", 1)[0]?.trim() !== marker) {
+    retry();
+    return;
+   }
+   controller.abort();
+   onReceive(text);
+  } catch {
+   if (!signal.aborted) retry();
+  } finally {
+   receiving = false;
+  }
+ };
+
+ window.addEventListener("focus", receiveOnReturn, { signal });
+ document.addEventListener("visibilitychange", receiveOnReturn, { signal });
+ navigator.clipboard.addEventListener("clipboardchange", receiveOnReturn, { signal });
+ const timeout = window.setTimeout(retry, 5 * 60_000);
+ signal.addEventListener("abort", () => window.clearTimeout(timeout), { once: true });
+}
+
 export function saveManualDailyReadingText(input: {
  titleZh: string;
  bodyZh: string;

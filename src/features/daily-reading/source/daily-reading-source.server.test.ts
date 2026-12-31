@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { discoverDailyReadingSourceWithPolicy } from "@/features/daily-reading/source/daily-reading-source.server";
+import {
+ discoverDailyReadingSourceWithPolicy,
+ getDailyReadingNews,
+} from "@/features/daily-reading/source/daily-reading-source.server";
 
 vi.mock("server-only", () => ({}));
 
@@ -44,6 +47,90 @@ describe("Daily Reading source discovery resilience", () => {
  afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
+ });
+
+ it("only fetches the selected language and keeps useful headlines when one source fails", async () => {
+  const fetchMock = vi.fn(async (url: string) => {
+   if (url.startsWith("https://dantri.com.vn/")) {
+    return new Response(
+     "<item><title>Công nghệ mới</title><link>https://dantri.com.vn/device</link><pubDate>2026-08-18</pubDate></item>",
+    );
+   }
+   if (url.endsWith("the-gioi.rss")) throw new Error("offline");
+   return new Response(`<rss><channel>
+    <item><title><![CDATA[AI &amp; khoa học]]></title><link>https://vnexpress.net/ai</link><pubDate>Wed, 19 Aug 2026 09:00:00 +0700</pubDate>
+     <description><![CDATA[<a href="https://vnexpress.net/ai"><img src="cover.jpg"></a></br>Thông tin <b>AI</b> &amp; khoa học.<script>ignored()</script>]]></description>
+     <enclosure type="image/jpeg" url="https://i1-vnexpress.vnecdn.net/ai.jpg?w=300&amp;h=200" />
+    </item>
+    <item><title>Trùng</title><link>https://vnexpress.net/ai</link><pubDate>2026-08-18</pubDate></item>
+    <item><title>Thiết bị</title><link>https://vnexpress.net/tech</link><pubDate>2026-08-19</pubDate>
+     <description>Thiết bị</description><media:thumbnail url="https://i1-vnexpress.vnecdn.net.example.org/image.jpg"/>
+    </item>
+    <item><title>Tin cũ</title><link>https://vnexpress.net/old</link><pubDate>2025-01-01</pubDate></item>
+    <item><title>Liên kết sai</title><link>https://vnexpress.net.example.org/article</link><pubDate>2026-08-18</pubDate></item>
+    <item><title>Script</title><link>javascript:alert(1)</link><pubDate>2026-08-18</pubDate></item>
+    <item><title>Không có ngày</title><link>https://vnexpress.net/date</link></item>
+   </channel></rss>`);
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  const news = await getDailyReadingNews("vi");
+  expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+   "https://dantri.com.vn/rss/cong-nghe.rss",
+   "https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss",
+   "https://vnexpress.net/rss/the-gioi.rss",
+  ]);
+  expect(news.failed).toBe(1);
+  expect(news.ai.map((item) => item.title)).toEqual(["AI & khoa học"]);
+  expect(news.ai[0]?.summary).toBe("Thông tin AI & khoa học.");
+  expect(news.ai[0]?.imageUrl).toBe("https://i1-vnexpress.vnecdn.net/ai.jpg?w=300&h=200");
+  expect(news.tech[0]?.summary).toBe("");
+  expect(news.tech[0]?.imageUrl).toBe("");
+  expect(news.tech[1]?.summary).toBe("");
+  expect(news.tech.map((item) => item.title)).toEqual(["Thiết bị", "Công nghệ mới"]);
+  expect(news.world).toEqual([]);
+ });
+
+ it("does not treat a language parameter as a feed URL or follow links to article bodies", async () => {
+  const fetchMock = vi.fn(async (url: string) => {
+   if (url.includes("qbitai")) return new Response("unavailable", { status: 503 });
+   const host = new URL(url).hostname;
+   return new Response(
+    `<item><title>${host}</title><link>https://${host}/story</link><pubDate>2026-08-18</pubDate>
+     <description>&lt;p&gt;研究人员介绍了新技术。&lt;/p&gt;&lt;p&gt;第二段内容。&lt;/p&gt;&lt;img src="https://img.ithome.com/photo.jpg"&gt;</description>
+    </item>`,
+   );
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  await getDailyReadingNews("https://example.org");
+  expect(fetchMock).not.toHaveBeenCalled();
+  const news = await getDailyReadingNews("zh");
+  expect(fetchMock).toHaveBeenCalledTimes(3);
+  expect(news.failed).toBe(1);
+  expect(news.tech[0]?.publisher).toBe("IT之家");
+  expect(news.tech[0]?.summary).toBe("研究人员介绍了新技术。");
+  expect(news.tech[0]?.imageUrl).toBe("https://img.ithome.com/photo.jpg");
+  expect(news.world[0]?.imageUrl).toBe("");
+  expect(news.world[0]?.publisher).toBe("中国新闻网");
+  expect(news.ai).toEqual([]);
+ });
+
+ it("keeps long news descriptions short and omits the original RSS markup", async () => {
+  vi.stubGlobal(
+   "fetch",
+   vi.fn(
+    async () =>
+     new Response(`<item>
+    <title>Research update</title><link>https://www.wired.com/story</link>
+    <pubDate>2026-08-18</pubDate>
+    <description>&lt;p&gt;${"Research update ".repeat(30)}&lt;/p&gt;</description>
+    <media:content url="https://media.wired.com/lead.jpg" />
+   </item>`),
+   ),
+  );
+  const news = await getDailyReadingNews("en");
+  expect(news.ai[0]?.summary).toBe(`${"Research update ".repeat(13)}Research…`);
+  expect(news.ai[0]?.imageUrl).toBe("https://media.wired.com/lead.jpg");
+  expect(news.ai[0]).not.toHaveProperty("item");
  });
 
  it("continues beyond eight quality rejects and selects a later valid article", async () => {

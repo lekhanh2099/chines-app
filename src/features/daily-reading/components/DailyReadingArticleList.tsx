@@ -85,56 +85,37 @@ export function DailyReadingArticleList({
  return (
   <div className="grid gap-3">
    {libraryCount > 0 ? (
-    <Card
-     variant="subtle"
-     padding="sm"
-     className="flex min-w-0 flex-wrap items-center justify-between gap-2.5"
-    >
-     <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <Typography
-       variant="caption"
-       tone="muted"
-       weight="bold"
-       tracking="wide"
-       transform="uppercase"
-       className="hidden sm:inline"
-      >
-       {t("library.tabs.articles")}
-      </Typography>
-      <Typography variant="bodySmall" tone="secondary" weight="semibold">
-       {t("library.articleCount", { count: libraryCount })}
-      </Typography>
-      <div className="relative min-w-[150px] sm:min-w-[220px]">
-       <Input
-        type="search"
-        density="compact"
-        adornment="start"
-        value={articleSearchQuery}
-        onChange={(e) => onArticleSearchQueryChange(e.target.value)}
-        placeholder={t("library.searchPlaceholder")}
-        aria-label={t("library.searchPlaceholder")}
-       />
-       <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-      </div>
-      {articleSearchQuery ? (
-       <Typography variant="caption" tone="secondary">
-        {t("library.searchResults", { count: filteredArticles.length })}
-       </Typography>
-      ) : null}
+    <div className="flex min-w-0 flex-wrap items-center gap-2">
+     <Typography variant="bodySmall" tone="secondary" weight="semibold">
+      {t("library.articleCount", { count: libraryCount })}
+     </Typography>
+     <div className="relative min-w-36 flex-1 sm:max-w-sm">
+      <Input
+       type="search"
+       density="compact"
+       adornment="start"
+       value={articleSearchQuery}
+       onChange={(e) => onArticleSearchQueryChange(e.target.value)}
+       placeholder={t("library.searchPlaceholder")}
+       aria-label={t("library.searchPlaceholder")}
+      />
+      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
      </div>
-
-     <div className="flex flex-wrap items-center gap-2">
-      <Button
-       type="button"
-       variant="destructive"
-       size="toolbar"
-       onClick={() => setDeleteTarget({ kind: "all" })}
-      >
-       <Trash2 data-icon="inline-start" />
-       {t("management.deleteAll")}
-      </Button>
-     </div>
-    </Card>
+     {articleSearchQuery ? (
+      <Typography variant="caption" tone="secondary">
+       {t("library.searchResults", { count: filteredArticles.length })}
+      </Typography>
+     ) : null}
+     <Button
+      type="button"
+      variant="ghost"
+      size="compact"
+      className="ml-auto"
+      onClick={() => setDeleteTarget({ kind: "all" })}
+     >
+      {t("management.deleteAll")}
+     </Button>
+    </div>
    ) : null}
 
    {filteredArticles.length === 0 && articleSearchQuery ? (
