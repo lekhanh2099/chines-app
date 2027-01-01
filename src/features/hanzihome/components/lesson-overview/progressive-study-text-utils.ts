@@ -1,3 +1,10 @@
+const graphemes = new Intl.Segmenter("zh-CN", { granularity: "grapheme" });
+
+/** Keep offsets into the original line, including when a character takes two code units. */
+export function spokenCharacters(hanzi: string) {
+ return [...graphemes.segment(hanzi)].filter(({ segment }) => /[\p{L}\p{N}]/u.test(segment));
+}
+
 export function getActiveCharacterIndex(
  characterCount: number,
  startIndex: number,

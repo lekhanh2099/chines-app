@@ -8,12 +8,19 @@ import {
 } from "@/components/layout/scroll/app-scroll";
 import { useOpensInBrowser } from "@/hooks/useOpensInBrowser";
 
-import { useReaderRegistry, useReaderSelector, useReaderStore } from "./reader-context";
+import {
+ useReaderRegistry,
+ useReaderSelector,
+ useReaderServices,
+ useReaderStore,
+} from "./reader-context";
 import { readingLineOffset, readReadingPlace } from "./reading-place";
 
 export function useReaderContentPositionSync() {
  const registry = useReaderRegistry();
- const { actions } = useReaderStore();
+ const store = useReaderStore();
+ const { actions } = store;
+ const { speechDisabledSectionIds } = useReaderServices();
  const documentId = useReaderSelector((state) => state.content.id);
  const ids = useReaderSelector((state) => state.content.segmentIds);
  const activeId = useReaderSelector((state) => state.navigation.activeSegmentId);
@@ -24,9 +31,57 @@ export function useReaderContentPositionSync() {
   if (!activeId || (positionSource !== "command" && positionSource !== "playback")) return;
   const element = registry.get(activeId);
   if (!element) return;
+  const sectionId = store.state.content.segmentsById[activeId]?.sectionId;
+  if (positionSource === "playback" && sectionId && speechDisabledSectionIds?.has(sectionId)) {
+   // A recorded paragraph may span several screens. Follow its glyph after React commits it,
+   // without subscribing the whole document to every character.
+   const container = getScrollContainerForTarget(element);
+   let frame = 0;
+   const follow = () => {
+    const glyph = element.querySelector<HTMLElement>("[data-reader-source] [aria-current=true]");
+    if (!glyph || !glyph.getClientRects().length) return;
+    const bounds = container?.getBoundingClientRect();
+    const rect = glyph.getBoundingClientRect();
+    const inset = readingLineOffset(bounds?.height ?? window.innerHeight);
+    const visible =
+     rect.top >= (bounds?.top ?? 0) &&
+     rect.bottom <= (bounds?.bottom ?? window.innerHeight) - inset;
+    if (visible) {
+     followingCommand.current = true;
+    } else if (followingCommand.current) {
+     scrollAppContentToElement(glyph, {
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+       ? "instant"
+       : "smooth",
+      block: "center",
+      allowViewport: true,
+     });
+    }
+   };
+   const update = () => {
+    cancelAnimationFrame(frame);
+    if (store.state.playback.segmentId === activeId) frame = requestAnimationFrame(follow);
+   };
+   // A seek within the same paragraph changes no navigation id. Resume following even if
+   // the learner had scrolled away. Media events do not bubble.
+   const resume = () => {
+    followingCommand.current = true;
+    update();
+   };
+   const subscription = store.subscribe(update);
+   container?.addEventListener("seeking", resume, true);
+   container?.addEventListener("play", resume, true);
+   resume();
+   return () => {
+    subscription.unsubscribe();
+    cancelAnimationFrame(frame);
+    container?.removeEventListener("seeking", resume, true);
+    container?.removeEventListener("play", resume, true);
+   };
+  }
   followingCommand.current = true;
   scrollAppContentToElement(element, { behavior: "smooth", block: "center", allowViewport: true });
- }, [activeId, positionSource, registry]);
+ }, [activeId, positionSource, registry, speechDisabledSectionIds, store]);
  useEffect(() => {
   const first = ids[0];
   const element = first ? registry.get(first) : undefined;
@@ -51,8 +106,21 @@ export function useReaderContentPositionSync() {
     containerHeight: height,
     getSegmentRect: (id) => registry.get(id)?.getBoundingClientRect() ?? null,
    });
-   if (closest) actions.selectSegment(closest, "scroll");
-   return closest !== null;
+   if (!closest) return false;
+   // A paused recording keeps its glyph, but scrolling to a different section still switches
+   // the dock. A paused read-aloud session retains its existing navigation lock.
+   const { playback, content, navigation } = store.state;
+   const section = content.segmentsById[navigation.activeSegmentId ?? ""]?.sectionId;
+   if (
+    playback.status === "paused" &&
+    section &&
+    speechDisabledSectionIds?.has(section) &&
+    content.segmentsById[closest]?.sectionId !== section
+   ) {
+    actions.resetPlayback();
+   }
+   actions.selectSegment(closest, "scroll");
+   return true;
   };
   const update = () => {
    cancelAnimationFrame(frame);
@@ -85,7 +153,7 @@ export function useReaderContentPositionSync() {
    target.removeEventListener("pointerdown", releaseOnScrollbar);
    target.removeEventListener("keydown", release);
   };
- }, [documentId, ids, registry, actions]);
+ }, [documentId, ids, registry, actions, speechDisabledSectionIds, store]);
 }
 
 export function findReaderSegmentAtReadingLine(input: {

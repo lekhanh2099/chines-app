@@ -229,6 +229,59 @@ test("opens the lesson text again at the passage the learner was reading", async
  await expect(last).toBeInViewport();
 });
 
+test("opens Studio and textbooks online: the recorded lesson follows one Hanzi through a seek", async ({
+ page,
+}) => {
+ await login(page, accountA);
+ await page.goto("/vi/hsk/nhip-cau-han-ngu/12?tab=text");
+ const panel = page.getByRole("tabpanel");
+ const audio = panel.locator('audio[src="/audio/nhip-cau/l12-text.mp3"]');
+ const glyph = panel.locator('[data-reader-source] [aria-current="true"]');
+ const play = panel.getByRole("button", { name: "Phát audio", exact: true });
+ const pause = panel.getByRole("button", { name: "Tạm dừng", exact: true });
+ await expect(glyph).toHaveCount(0);
+ await expect(async () => {
+  if (await play.isVisible()) await play.click();
+  await expect(pause).toBeVisible({ timeout: 1_000 });
+ }).toPass();
+ await expect(glyph).toBeVisible({ timeout: 15_000 });
+ await page.keyboard.press("]");
+ await expect(audio).toHaveJSProperty("playbackRate", 1.25);
+ await pause.click();
+ await expect(audio).toHaveJSProperty("paused", true);
+
+ // Seek while paused so the same recording timestamp is checked even on a slow runner.
+ const seek = (seconds: number) =>
+  audio.evaluate((element, time) => {
+   if (!(element instanceof HTMLAudioElement)) throw new Error("Expected lesson recording");
+   element.currentTime = time;
+  }, seconds);
+ await seek(6);
+ await expect(glyph).toHaveText("就");
+ await seek(8.98);
+ await expect(glyph).toHaveCount(0);
+ await seek(9.1);
+ await expect(glyph).toHaveText("谁");
+ await page.setViewportSize({ width: 390, height: 844 });
+ await seek(60);
+ await expect(glyph).toHaveText("不");
+ await expect(glyph).toBeInViewport();
+ await seek(82);
+ await expect(glyph).toHaveText("里");
+ await expect(glyph).toBeInViewport();
+ await seek(6);
+ await expect(glyph).toHaveText("就");
+ await expect(glyph).toBeInViewport();
+ await glyph.hover();
+ await page.mouse.wheel(0, 1200);
+ await expect(glyph).not.toBeInViewport();
+ await panel.getByRole("button", { name: "Tua tới 2 giây", exact: true }).click();
+ await expect(glyph).toHaveText("啊");
+ await expect(glyph).toBeInViewport();
+ await panel.getByRole("slider", { name: "Tua vị trí phát" }).press("End");
+ await expect(glyph).toHaveCount(0);
+});
+
 test("keeps a listening playlist playing across pages and brings it back silent", async ({
  page,
 }) => {

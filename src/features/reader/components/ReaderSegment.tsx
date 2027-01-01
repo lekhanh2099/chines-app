@@ -68,7 +68,9 @@ export const ReaderSegment = memo(function ReaderSegment({ segmentId }: { segmen
  const position = useReaderSegmentPosition(segmentId);
  const active = position !== "";
  const status = useReaderPlaybackStatus(segmentId);
- const isPlayingSegment = status !== "idle";
+ // Recordings already have their own progress bar. Keep the paragraph height stable in pauses.
+ const isPlayingSegment =
+  status !== "idle" && !services.speechDisabledSectionIds?.has(segment?.sectionId ?? "");
  // A command or a recording can move to text that is still far away. Its text turns complete at
  // once, so that a selection made in it holds.
  const { near, observe } = useDeferredGlyphs(active && position !== "initial");

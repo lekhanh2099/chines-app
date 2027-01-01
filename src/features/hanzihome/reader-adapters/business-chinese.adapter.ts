@@ -1,4 +1,8 @@
 import { containsHanziText } from "@/features/hanzihome/components/lesson-overview/hanzi-typography";
+import {
+ getActiveCharacterIndex,
+ spokenCharacters,
+} from "@/features/hanzihome/components/lesson-overview/progressive-study-text-utils";
 import { wordTableColumns } from "@/features/hanzihome/static-json/lesson-words";
 import {
  courseBookKeySchema,
@@ -8,6 +12,7 @@ import type {
  ReaderDocumentModel,
  ReaderSegment,
 } from "@/features/reader/model/reader-document.types";
+import type { ReaderContentState, ReaderState } from "@/features/reader/model/reader.schemas";
 
 const chineseSpeechSegmentPattern =
  /[\p{Script=Han}\p{Number}%％，。！？；：、“”‘’（）《》〈〉…—\s]+/gu;
@@ -84,6 +89,59 @@ export function getChineseSpeechSegments(value: string) {
  return (withoutOutlineNumber.match(chineseSpeechSegmentPattern) ?? [])
   .map((segment) => segment.replace(/…+/gu, "").trim())
   .filter((segment) => containsHanziText(segment));
+}
+
+/** Locate each sentence in its rendered paragraph, in order even when a sentence repeats. */
+export function buildRecordingPosition(
+ section: TextbookLesson["sections"][number],
+ segments: ReaderContentState["segmentsById"],
+) {
+ const sentences = section.blocks.flatMap((block) => {
+  const segment = segments[block.id];
+  if (!segment || segment.sectionId !== section.id) return [];
+  let from = 0;
+  return (block.sentenceAudioCues ?? []).flatMap(({ src, label, startSec, endSec }) => {
+   if (src !== section.audio?.src || !label || endSec <= startSec) return [];
+   const offset = segment.zh.indexOf(label, from);
+   if (offset < 0) return [];
+   from = offset + label.length;
+   return [{ segmentId: segment.id, offset, label, startSec, endSec }];
+  });
+ });
+
+ let previousLabel = "";
+ let characters: Intl.SegmentData[] = [];
+ return (
+  seconds: number,
+ ): {
+  segmentId: ReaderState["playback"]["segmentId"];
+  startOffset: ReaderState["playback"]["startOffset"];
+  nextSec: number;
+ } => {
+  const sentence = sentences.find(({ endSec }) => seconds < endSec);
+  if (!sentence || seconds < sentence.startSec) {
+   return { segmentId: null, startOffset: 0, nextSec: sentence?.startSec ?? seconds };
+  }
+  const { segmentId, offset, label, startSec, endSec } = sentence;
+  if (label !== previousLabel) {
+   previousLabel = label;
+   characters = spokenCharacters(label);
+  }
+  const count = characters.length;
+  const index = getActiveCharacterIndex(
+   count,
+   0,
+   count,
+   (seconds - startSec) / (endSec - startSec),
+  );
+  const character = characters[index];
+  if (!character) return { segmentId: null, startOffset: 0, nextSec: endSec };
+  return {
+   segmentId,
+   startOffset: offset + character.index,
+   nextSec: startSec + ((index + 1) * (endSec - startSec)) / count,
+  };
+ };
 }
 
 export function buildBusinessChineseReaderDocument(
