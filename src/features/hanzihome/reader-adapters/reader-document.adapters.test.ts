@@ -5,6 +5,7 @@ import { readerResourceToDocument } from "@/features/reading/adapters/reading-re
 import {
  buildBusinessChineseReaderDocument,
  buildRecordingPosition,
+ buildTextListeningParts,
  buildTextbookHref,
 } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import {
@@ -98,6 +99,62 @@ function createResource(): ReaderDocumentResource {
 }
 
 describe("unified reader source adapters", () => {
+ it("offers every supplementary passage once in all 15 Bridge lessons", () => {
+  const readings = ["Bài đọc hiểu", "Bài hội thoại", "Bài nghe hiểu"];
+  for (let number = 1; number <= 15; number++) {
+   const lesson = getTextbookLesson("nhip-cau", number);
+   const section = lesson?.sections.find((item) => item.title.includes("副课文"));
+   if (!lesson || !section) throw new Error(`Missing supplementary reading ${number}`);
+   const parts = buildTextListeningParts(lesson.bookKey, section);
+   const expected =
+    number === 3
+     ? readings.slice(0, 2)
+     : number === 8
+       ? ["1. 从美人说到广告", "2. 广告妙用", ...readings.slice(1)]
+       : readings;
+   expect(parts.map((part) => part.title)).toEqual(
+    expected.map((title) => expect.stringContaining(title)),
+   );
+   expect(parts.flatMap((part) => part.blocks)).toEqual(section.blocks);
+   const document = buildBusinessChineseReaderDocument(lesson, "text");
+   const targets = document.sections.find((item) => item.id === section.id)?.segmentIds;
+   expect(new Set(parts.map((part) => part.id)).size).toBe(parts.length);
+   for (const part of parts) {
+    expect(targets).toContain(part.id);
+    if (!section.audio) {
+     expect(part.cue).toBeUndefined();
+     continue;
+    }
+    const cues = part.blocks.flatMap((block) => block.sentenceAudioCues ?? []);
+    expect(part.cue).toEqual({
+     src: section.audio.src,
+     startSec: cues[0]?.startSec,
+     endSec: cues.at(-1)?.endSec,
+    });
+   }
+  }
+ });
+
+ it("bounds lesson 6 playback to the selected passage of the original MP3", () => {
+  const lesson = getTextbookLesson("nhip-cau", 6);
+  const section = lesson?.sections.find((item) => item.title.includes("副课文"));
+  if (!lesson || !section) throw new Error("Missing lesson 6 supplementary recording");
+  const parts = buildTextListeningParts(lesson.bookKey, section);
+  const src = "/audio/nhip-cau/l06-reading.mp3";
+  expect(parts.map((part) => part.cue)).toEqual([
+   { src, startSec: 0.35, endSec: 158.35 },
+   { src, startSec: 160.1, endSec: 311.19 },
+   { src, startSec: 312.94, endSec: 412.86 },
+  ]);
+  const { segmentsById } = cookReaderData(buildBusinessChineseReaderDocument(lesson, "text"));
+  const dialogue = parts[1];
+  if (!dialogue) throw new Error("Missing lesson 6 dialogue");
+  const at = buildRecordingPosition({ ...section, blocks: dialogue.blocks }, segmentsById);
+  expect(at(139).segmentId).toBeNull();
+  expect(at(160.1).segmentId).toBe(dialogue.id);
+  expect(at(312.94).segmentId).toBeNull();
+ });
+
  it("keeps offsets for repeated sentences, skipping punctuation and other sources", () => {
   const src = "/audio/test.mp3";
   const label = "好，𠮷！";

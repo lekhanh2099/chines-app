@@ -9,13 +9,18 @@ import { scrollAppContentToElement } from "@/components/layout/scroll/app-scroll
 import { showContentOnScreen } from "@/components/layout/scroll/useNearViewport";
 import { type SegmentedControlItem } from "@/components/ui/forms/segmented-control";
 import type { LessonDisplayMode } from "@/features/hanzihome/components/lesson-overview/types";
+import { buildTextListeningParts } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import {
  isListeningSkillBookKey,
  type TextbookBookSummary,
  type TextbookLesson,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 import { LongView } from "@/features/reader/components/glyph-budget";
-import { ReaderServicesContext, useReaderDisplay } from "@/features/reader/runtime/reader-context";
+import {
+ ReaderServicesContext,
+ useReaderCommands,
+ useReaderDisplay,
+} from "@/features/reader/runtime/reader-context";
 import { cn } from "@/lib/utils";
 import { readingFocusStore } from "@/stores/shell/reading-focus-store";
 import { BusinessChineseAnnotationsContext } from "./business-chinese-annotations-context";
@@ -27,7 +32,7 @@ import type { OpenedPractice } from "./BusinessChinesePracticeHeader";
 import { type BusinessChineseReviewMode } from "./BusinessChineseReviewView";
 import { useBusinessChineseVocabSearch } from "./BusinessChineseVocabView";
 import { BusinessChineseDesktopTabActions } from "./BusinessChineseWorkspaceToolbar";
-import { hasTextRecording } from "./BusinessChineseTextListeningBar";
+import { hasTextListeningBar } from "./BusinessChineseTextListeningBar";
 import { BusinessChineseWorkspaceTabs } from "./BusinessChineseWorkspaceTabs";
 import { BusinessChineseWorkspaceViews } from "./BusinessChineseWorkspaceViews";
 import { LessonExerciseResultsProvider } from "./LessonExerciseResults";
@@ -59,7 +64,8 @@ let sectionAfterTabSwitch = NO_PENDING_SECTION;
 function findSectionElement(sectionId: string) {
  return (
   document.getElementById(sectionId) ??
-  document.querySelector<HTMLElement>(`[data-reader-section="${CSS.escape(sectionId)}"]`)
+  document.querySelector<HTMLElement>(`[data-reader-section="${CSS.escape(sectionId)}"]`) ??
+  document.querySelector<HTMLElement>(`[data-reader-segment="${CSS.escape(sectionId)}"]`)
  );
 }
 
@@ -120,6 +126,7 @@ export function BusinessChineseStudyWorkspaceContent({
   readerServicesValue,
  } = useBusinessChineseAnnotationServices(lesson);
  const { value: readerDisplay } = useReaderDisplay();
+ const readerCommands = useReaderCommands();
  const focusMode = useSelector(readingFocusStore, (state) => state.enabled);
 
  const lessonSections = useBusinessChineseLessonSections(lesson, activeView);
@@ -158,6 +165,13 @@ export function BusinessChineseStudyWorkspaceContent({
  }, []);
  const selectSection = useCallback(
   (sectionId: string) => {
+   if (isStandaloneTextReaderView && lesson.bookKey === "nhip-cau") {
+    // The tab menu and listening bar must move the same cursor, even after a paused recording.
+    const section = textReaderDocument.sections.find((item) => item.id === sectionId);
+    readerCommands.stop();
+    readerCommands.selectSegment(section?.segmentIds[0] ?? sectionId);
+    return;
+   }
    // The scroll needs the section itself, not the short placeholder it replaces.
    flushSync(() => revealSection(sectionId));
    const target = findSectionElement(sectionId);
@@ -169,7 +183,7 @@ export function BusinessChineseStudyWorkspaceContent({
    });
    showContentOnScreen();
   },
-  [revealSection],
+  [isStandaloneTextReaderView, lesson.bookKey, readerCommands, textReaderDocument, revealSection],
  );
 
  // A section picked from another tab's hover menu: switch tab, then scroll once
@@ -197,7 +211,9 @@ export function BusinessChineseStudyWorkspaceContent({
  }, [pendingSectionId, selectSection]);
  const tabSectionMenu = (tabKey: string) => {
   if (!SECTION_MENU_TABS.has(tabKey)) return null;
-  const sections = businessChineseVisibleSections(contentSections, tabKey, lesson.bookKey);
+  const sections = businessChineseVisibleSections(contentSections, tabKey, lesson.bookKey).flatMap(
+   (section) => buildTextListeningParts(lesson.bookKey, section),
+  );
   if (sections.length < 2) return null;
   return (
    <TabSectionMenu
@@ -214,7 +230,7 @@ export function BusinessChineseStudyWorkspaceContent({
   );
  };
 
- const hasListeningDock = isStandaloneTextReaderView && hasTextRecording(lesson);
+ const hasListeningDock = isStandaloneTextReaderView && hasTextListeningBar(lesson);
  const tabCapacity = useWorkspaceTabCapacity({
   hasInlineToolbar: isStandaloneTextReaderView && !hasListeningDock,
  });

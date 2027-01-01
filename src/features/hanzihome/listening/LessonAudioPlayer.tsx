@@ -44,10 +44,10 @@ const recordingSchema = z.strictObject({
  rate: z.number().refine((value) => PLAYBACK_RATES.includes(value)),
 });
 
-function useRecordingResume({ src, durationSec }: LessonAudioTrack) {
+function useRecordingResume({ src, durationSec }: LessonAudioTrack, cue?: LessonAudioCue) {
  const audioRef = useRef<HTMLAudioElement>(null);
  const { userId } = useClientSession();
- const [currentTime, setCurrentTime] = useState(0);
+ const [position, setPosition] = useState(cue?.startSec ?? 0);
  const [duration, setDuration] = useState(durationSec ?? 0);
  const [rateIndex, setRateIndex] = useState(1);
  useEffect(() => {
@@ -63,7 +63,8 @@ function useRecordingResume({ src, durationSec }: LessonAudioTrack) {
   const saved = readVersionedStorage(storage, config);
   let last = saved;
   const save = () => {
-   const seconds = element.ended ? 0 : element.currentTime;
+   const seconds =
+    element.ended || (cue && element.currentTime >= cue.endSec) ? 0 : element.currentTime;
    const rate = element.playbackRate;
    if (seconds === last.seconds && rate === last.rate) return;
    last = {
@@ -81,9 +82,13 @@ function useRecordingResume({ src, durationSec }: LessonAudioTrack) {
    restored = true;
    const length = durationSec || saved.duration;
    setDuration(length);
-   element.currentTime = length > 0 && saved.seconds >= length ? 0 : saved.seconds;
+   // The saved clock belongs to the MP3. A different part must open at its own start.
+   const resume = length > 0 && saved.seconds >= length ? 0 : saved.seconds;
+   element.currentTime =
+    cue && (resume < cue.startSec || resume >= cue.endSec) ? cue.startSec : resume;
+   if (cue) last = { ...saved, seconds: element.currentTime };
    element.playbackRate = saved.rate;
-   setCurrentTime(element.currentTime);
+   setPosition(element.currentTime);
    setRateIndex(PLAYBACK_RATES.indexOf(saved.rate));
    element.addEventListener("timeupdate", checkpoint);
    element.addEventListener("pause", save);
@@ -104,8 +109,34 @@ function useRecordingResume({ src, durationSec }: LessonAudioTrack) {
    window.removeEventListener("pagehide", save);
    document.removeEventListener("visibilitychange", save);
   };
- }, [src, durationSec, userId]);
- return { audioRef, currentTime, setCurrentTime, rateIndex, setRateIndex, duration, setDuration };
+ }, [src, durationSec, userId, cue]);
+
+ // Only the controls use time relative to the part. Karaoke and resume use the MP3 clock.
+ const startSec = cue?.startSec ?? 0;
+ const effectiveDuration = cue ? cue.endSec - startSec : duration || durationSec || 0;
+ const currentTime = cue ? Math.min(effectiveDuration, Math.max(0, position - startSec)) : position;
+ const seekTo = (nextSeconds: number) => {
+  const element = audioRef.current;
+  const max =
+   !cue && element && Number.isFinite(element.duration) ? element.duration : effectiveDuration;
+  const clamped = startSec + Math.max(0, max > 0 ? Math.min(max, nextSeconds) : nextSeconds);
+  if (element) element.currentTime = clamped;
+  setPosition(clamped);
+ };
+ const updateTime = (element: HTMLAudioElement) => {
+  if (cue && element.currentTime >= cue.endSec && !element.paused) element.pause();
+  setPosition(element.currentTime);
+ };
+ return {
+  audioRef,
+  currentTime,
+  seekTo,
+  updateTime,
+  rateIndex,
+  setRateIndex,
+  effectiveDuration,
+  setDuration,
+ };
 }
 
 /** Inline recordings stay with their exercise or section. */
@@ -268,12 +299,20 @@ function LessonRecording({
  const labelId = useId();
  const [isPlaying, setIsPlaying] = useState(false);
  const [pausedByShortcut, setPausedByShortcut] = useState(false);
- const { audioRef, currentTime, setCurrentTime, rateIndex, setRateIndex, duration, setDuration } =
-  useRecordingResume(audio);
+ const cue = dock?.current.cue;
+ const {
+  audioRef,
+  currentTime,
+  seekTo,
+  updateTime,
+  rateIndex,
+  setRateIndex,
+  effectiveDuration,
+  setDuration,
+ } = useRecordingResume(audio, cue);
  const [hasError, setHasError] = useState(false);
 
  const rate = PLAYBACK_RATES[rateIndex] ?? 1;
- const effectiveDuration = duration > 0 ? duration : (audio.durationSec ?? 0);
  const progressRatio =
   effectiveDuration > 0 ? Math.min(1, Math.max(0, currentTime / effectiveDuration)) : 0;
  const canControlWithShortcuts = isPlaying || pausedByShortcut;
@@ -286,8 +325,8 @@ function LessonRecording({
  }, [audioRef, followRecording]);
 
  useEffect(() => {
+  const element = audioRef.current;
   const stop = () => {
-   const element = audioRef.current;
    if (element && !element.paused) {
     element.pause();
    }
@@ -302,16 +341,6 @@ function LessonRecording({
   };
  }, [audioRef]);
 
- const seekTo = (nextSeconds: number) => {
-  const element = audioRef.current;
-  const max = element && Number.isFinite(element.duration) ? element.duration : effectiveDuration;
-  const clamped = Math.max(0, max > 0 ? Math.min(max, nextSeconds) : nextSeconds);
-  if (element) {
-   element.currentTime = clamped;
-  }
-  setCurrentTime(clamped);
- };
-
  const startPlayback = () => {
   const element = audioRef.current;
   if (!element) return;
@@ -320,6 +349,9 @@ function LessonRecording({
   pauseOtherLessonAudio(stopRef.current);
   if (element.error) {
    element.load();
+  }
+  if (cue && (element.currentTime < cue.startSec || element.currentTime >= cue.endSec)) {
+   seekTo(0);
   }
   element.playbackRate = rate;
   const result = element.play();
@@ -403,7 +435,7 @@ function LessonRecording({
      setDuration(nextDuration);
     }
    }}
-   onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+   onTimeUpdate={(event) => updateTime(event.currentTarget)}
    onEnded={() => {
     setIsPlaying(false);
     setPausedByShortcut(false);
@@ -687,6 +719,8 @@ type LessonListeningSource = {
  label: string;
  /** The recording for this part; parts without one are read aloud by the reader instead. */
  audio?: LessonAudioTrack;
+ /** Absolute bounds when the source is one part of a longer recording. */
+ cue?: LessonAudioCue;
  /** The textbook reader follows this recording's own media clock. */
  followRecording?: (element: HTMLAudioElement) => () => void;
 };
@@ -781,7 +815,7 @@ export function LessonListeningBar({
  if (!current.audio) return <LessonListeningDock {...dock} />;
  return (
   <LessonRecording
-   key={current.audio.src}
+   key={current.cue ? current.id : current.audio.src}
    audio={current.audio}
    dock={dock}
    autoPlay={autoPlaySourceId === current.id}
@@ -790,7 +824,11 @@ export function LessonListeningBar({
     previousAudioSource ? () => switchTrackAndPlay(previousAudioSource.id) : undefined
    }
    onNextTrack={nextAudioSource ? () => switchTrackAndPlay(nextAudioSource.id) : undefined}
-   onPlayingChange={(playing) => setPlayingSourceId(playing ? current.id : "")}
+   // A synchronized recording already locks scrolling in the reader. An explicit chapter
+   // jump from the text tab must still be able to switch it.
+   onPlayingChange={(playing) =>
+    setPlayingSourceId(playing && !current.followRecording ? current.id : "")
+   }
   />
  );
 }

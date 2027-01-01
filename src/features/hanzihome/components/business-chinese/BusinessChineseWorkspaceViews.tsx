@@ -18,7 +18,7 @@ import type { OpenedPractice } from "./BusinessChinesePracticeHeader";
 import { BusinessChineseSectionsView } from "./BusinessChineseSectionsView";
 import {
  BusinessChineseTextListeningBar,
- hasTextRecording,
+ hasTextListeningBar,
 } from "./BusinessChineseTextListeningBar";
 import {
  BusinessChineseVocabView,
@@ -110,7 +110,7 @@ export function BusinessChineseWorkspaceViews({
 
    {isStandaloneTextReaderView ? (
     <div data-textbook-document className="grid w-full min-w-0 gap-3 pt-3">
-     {hasTextRecording(lesson) ? (
+     {hasTextListeningBar(lesson) ? (
       <BusinessChineseTextListeningBar lesson={lesson} readAloudControls={readerToolbar} />
      ) : null}
      {readerContent}

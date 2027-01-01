@@ -91,6 +91,42 @@ export function getChineseSpeechSegments(value: string) {
   .filter((segment) => containsHanziText(segment));
 }
 
+type TextListeningPart = TextbookLesson["sections"][number] & {
+ cue?: TextbookLesson["sections"][number]["blocks"][number]["audioCue"];
+};
+
+/** Menu targets only. Reader segments and saved annotations keep the original section id. */
+export function buildTextListeningParts(
+ bookKey: TextbookLesson["bookKey"],
+ section: TextbookLesson["sections"][number],
+): TextListeningPart[] {
+ if (bookKey !== "nhip-cau" || section.category !== "text" || !section.title.includes("副课文")) {
+  return [section];
+ }
+ const parts: TextListeningPart[] = [];
+ for (const block of section.blocks) {
+  const current = parts.at(-1);
+  if (!current || (block.type === "subheading" && current.blocks.at(-1)?.type !== "subheading")) {
+   parts.push({ ...section, id: block.id, title: block.text, blocks: [block] });
+  } else {
+   // Lesson 8 has two numbered readings immediately under the reading heading.
+   if (block.type === "subheading") current.title = block.text;
+   current.blocks.push(block);
+  }
+ }
+ if (parts.length < 2) return [section];
+ if (section.audio) {
+  const { src } = section.audio;
+  for (const part of parts) {
+   const first = part.blocks[0]?.sentenceAudioCues?.[0];
+   const last = part.blocks.at(-1)?.sentenceAudioCues?.at(-1);
+   if (first?.src !== src || last?.src !== src || first.startSec >= last.endSec) return [section];
+   part.cue = { src, startSec: first.startSec, endSec: last.endSec };
+  }
+ }
+ return parts;
+}
+
 /** Locate each sentence in its rendered paragraph, in order even when a sentence repeats. */
 export function buildRecordingPosition(
  section: TextbookLesson["sections"][number],
