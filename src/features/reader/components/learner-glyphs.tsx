@@ -263,10 +263,7 @@ function renderWordPeek(model: LearnerGlyphModel, peek: LearnerWordPeek, childre
      data-reader-pinyin=""
      data-reader-word-peek=""
      data-no-inspector=""
-     className={cn(
-      "absolute bottom-full left-1/2 z-20 grid w-max gap-1 rounded-lg bg-surface-raised py-2.5 pr-3 pl-5 text-start font-sans tracking-normal text-foreground select-text shadow-tactile-pill before:pointer-events-none before:absolute before:inset-y-2.5 before:left-2 before:w-0.5 before:rounded-full before:bg-border-strong",
-      term ? "max-w-[min(18rem,calc(100vw_-_1rem))]" : "max-w-44",
-     )}
+     className="absolute bottom-full z-20 grid w-max gap-1 rounded-lg bg-surface-raised py-2.5 pr-3 pl-5 text-start font-sans tracking-normal wrap-anywhere whitespace-normal text-foreground select-text shadow-tactile-pill before:pointer-events-none before:absolute before:inset-y-2.5 before:left-2 before:w-0.5 before:rounded-full before:bg-border-strong"
      onPointerEnter={() => model.pinyinPeek?.hold(peek.key)}
      onPointerDown={() => model.pinyinPeek?.hold(peek.key)}
      onMouseDown={(event) => event.stopPropagation()}
@@ -278,10 +275,10 @@ function renderWordPeek(model: LearnerGlyphModel, peek: LearnerWordPeek, childre
       const view = element?.ownerDocument.defaultView;
       if (!element || !anchor || !view) return;
       const position = () => {
-       const { left, width, top, bottom } = anchor.getBoundingClientRect();
-       const center = left + width / 2;
+       const { left, top, bottom } = anchor.getBoundingClientRect();
        const viewport = element.ownerDocument.documentElement;
-       const right = viewport.clientWidth - center;
+       let clipLeft = 0;
+       let clipRight = viewport.clientWidth;
        let clipTop = 0;
        let clipBottom = viewport.clientHeight;
        for (
@@ -289,17 +286,28 @@ function renderWordPeek(model: LearnerGlyphModel, peek: LearnerWordPeek, childre
         parent && parent !== viewport;
         parent = parent.parentElement
        ) {
-        if (view.getComputedStyle(parent).overflowY === "visible") continue;
+        const { overflowX, overflowY } = view.getComputedStyle(parent);
+        if (overflowX === "visible" && overflowY === "visible") continue;
         const rect = parent.getBoundingClientRect();
-        clipTop = Math.max(clipTop, rect.top);
-        clipBottom = Math.min(clipBottom, rect.bottom);
+        if (overflowX !== "visible") {
+         const start = rect.left + parent.clientLeft;
+         clipLeft = Math.max(clipLeft, start);
+         clipRight = Math.min(clipRight, start + parent.clientWidth);
+        }
+        if (overflowY !== "visible") {
+         clipTop = Math.max(clipTop, rect.top);
+         clipBottom = Math.min(clipBottom, rect.bottom);
+        }
        }
+       element.style.maxWidth = `min(${term ? "18rem" : "11rem"}, ${clipRight - clipLeft}px - 1rem)`;
+       const { width, height } = element.getBoundingClientRect();
        const spaceAbove = top - clipTop;
        const spaceBelow = clipBottom - bottom;
-       const placeBelow = element.offsetHeight > spaceAbove && spaceBelow > spaceAbove;
+       const placeBelow = height > spaceAbove && spaceBelow > spaceAbove;
        element.style.top = placeBelow ? "100%" : "";
        element.style.bottom = placeBelow ? "auto" : "";
-       element.style.translate = `clamp(calc(0.5rem - ${center}px), -50%, calc(${right}px - 0.5rem - 100%))`;
+       // A translated box can still extend the reader's scrollable width at the end of a line.
+       element.style.left = `clamp(calc(${clipLeft - left}px + 0.5rem), calc(50% - ${width / 2}px), calc(${clipRight - left - width}px - 0.5rem))`;
       };
       position();
       const document = element.ownerDocument;
@@ -325,6 +333,7 @@ function renderWordPeek(model: LearnerGlyphModel, peek: LearnerWordPeek, childre
       };
       const observer = new ResizeObserver(position);
       observer.observe(element);
+      if (anchor.parentElement) observer.observe(anchor.parentElement);
       element.addEventListener("pointerleave", resume);
       document.addEventListener("selectionchange", handleSelectionChange);
       return () => {

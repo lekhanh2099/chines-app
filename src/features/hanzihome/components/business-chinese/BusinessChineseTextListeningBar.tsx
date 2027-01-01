@@ -2,7 +2,10 @@
 
 import { useMemo, type ReactNode } from "react";
 import { LessonListeningBar } from "@/features/hanzihome/listening/LessonAudioPlayer";
-import { buildRecordingPosition } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
+import {
+ buildRecordingPosition,
+ buildTextListeningParts,
+} from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import type { TextbookLesson } from "@/features/hanzihome/static-json/textbook-catalog";
 import {
  useReaderCommands,
@@ -11,9 +14,13 @@ import {
 } from "@/features/reader/runtime/reader-context";
 import type { ReaderStore } from "@/features/reader/runtime/reader-store";
 
-/** Lessons whose text tab gets the shared listening bar instead of a toolbar in the tab row. */
-export function hasTextRecording(lesson: TextbookLesson) {
- return lesson.sections.some((section) => section.category === "text" && section.audio);
+/** Keep the same part picker when a lesson only has read-aloud controls. */
+export function hasTextListeningBar(lesson: TextbookLesson) {
+ return lesson.sections.some(
+  (section) =>
+   section.category === "text" &&
+   (section.audio || buildTextListeningParts(lesson.bookKey, section).length > 1),
+ );
 }
 
 /** Like the listening library, wake at the next character and re-read the real media clock. */
@@ -88,8 +95,7 @@ function followRecording(
 }
 
 /**
- * The text tab's listening bar: each reader section is a source, recorded when the textbook has
- * audio for it and read aloud otherwise. The reading position picks the section.
+ * The reading position picks the part. Several parts can share one recorded section.
  */
 export function BusinessChineseTextListeningBar({
  lesson,
@@ -102,38 +108,39 @@ export function BusinessChineseTextListeningBar({
  const store = useReaderStore();
  const sectionIds = useReaderSelector((state) => state.content.sectionIds);
  const sectionsById = useReaderSelector((state) => state.content.sectionsById);
- const activeSectionId = useReaderSelector((state) => {
-  const segmentId = state.navigation.activeSegmentId ?? "";
-  return state.content.segmentsById[segmentId]?.sectionId ?? "";
- });
  const sources = useMemo(
   () =>
    sectionIds.flatMap((id) => {
     const section = sectionsById[id];
-    if (!section) return [];
     const source = lesson.sections.find((lessonSection) => lessonSection.id === id);
-    return [
-     {
-      id,
-      label: section.title,
-      audio: source?.audio,
-      followRecording:
-       source?.audio && source.blocks.some((block) => block.sentenceAudioCues?.length)
-        ? (element: HTMLAudioElement) => followRecording(element, source, store)
-        : undefined,
-     },
-    ];
+    if (!section || !source) return [];
+    return buildTextListeningParts(lesson.bookKey, source).map((part) => ({
+     id: part.id,
+     label: part.id === id ? section.title : part.title,
+     segmentIds: part.id === id ? section.segmentIds : part.blocks.map((block) => block.id),
+     audio: source.audio,
+     cue: part.cue,
+     followRecording:
+      source.audio && part.blocks.some((block) => block.sentenceAudioCues?.length)
+       ? (element: HTMLAudioElement) =>
+          followRecording(element, { ...source, blocks: part.blocks }, store)
+       : undefined,
+    }));
    }),
-  [lesson.sections, sectionIds, sectionsById, store],
+  [lesson.bookKey, lesson.sections, sectionIds, sectionsById, store],
  );
+ const activeSourceId = useReaderSelector((state) => {
+  const segmentId = state.navigation.activeSegmentId ?? "";
+  return sources.find((source) => source.segmentIds.includes(segmentId))?.id ?? "";
+ });
 
  return (
   <LessonListeningBar
    sources={sources}
-   activeSourceId={activeSectionId}
+   activeSourceId={activeSourceId}
    readAloudControls={readAloudControls}
    onSelectSource={(id) => {
-    const firstSegmentId = sectionsById[id]?.segmentIds[0];
+    const firstSegmentId = sources.find((source) => source.id === id)?.segmentIds[0];
     if (firstSegmentId) {
      commands.stop();
      commands.selectSegment(firstSegmentId);

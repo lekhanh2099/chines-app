@@ -166,15 +166,30 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
      if (element instanceof HTMLElement) {
       element.style.overflow = "hidden";
       element.style.paddingTop = "0";
+      element.style.paddingBottom = "4rem";
+      element.style.paddingInline = "0";
+      element.style.marginInline = "auto";
+      element.style.width = "7rem";
      }
     });
     const wordGlyph = page.getByRole("button", { name: "Xem nhanh pinyin chữ 传", exact: true });
     await wordGlyph.click();
     await browserExpect(peek).toHaveText("chuántǒng");
     const previewBounds = await vocabularyPreview.boundingBox();
-    const peekBounds = await peek.boundingBox();
+    const wordPeek = page.locator("[data-reader-word-peek]");
+    const peekBounds = await wordPeek.boundingBox();
     if (!previewBounds || !peekBounds) throw new Error("Expected both vocabulary and peek bounds");
     expect(peekBounds.y).toBeGreaterThanOrEqual(previewBounds.y);
+    expect(peekBounds.y + peekBounds.height).toBeLessThanOrEqual(
+     previewBounds.y + previewBounds.height,
+    );
+    expect(peekBounds.x).toBeGreaterThanOrEqual(previewBounds.x);
+    expect(peekBounds.x + peekBounds.width).toBeLessThanOrEqual(
+     previewBounds.x + previewBounds.width,
+    );
+    expect(
+     await vocabularyPreview.evaluate((element) => element.scrollWidth <= element.clientWidth),
+    ).toBe(true);
     await browserExpect(meaning).toHaveCount(0);
     expect((await page.evaluate(() => window.readerHarness.snapshot())).vocabularySpeech).toEqual(
      [],
@@ -209,7 +224,6 @@ it.runIf(process.env.READER_BROWSER_TEST === "1")(
     await browserExpect(meaning).toHaveText("ba mươi Tết");
     await page.getByRole("button", { name: "Xem nhanh pinyin và nghĩa chữ 早" }).click();
     await browserExpect(meaning).toHaveText("sáng sớm");
-    const wordPeek = page.locator("[data-reader-word-peek]");
     const peekSelection = await wordPeek.evaluate(async (element) => {
      const selection = element.ownerDocument.getSelection();
      const range = element.ownerDocument.createRange();
