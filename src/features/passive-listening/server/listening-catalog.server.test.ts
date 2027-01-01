@@ -12,7 +12,9 @@ import {
  getTextbookCatalogForBookKeys,
 } from "@/features/hanzihome/static-json/textbook-catalog";
 
+import { listeningPlaylistList, playlistTrackIds } from "../model/listening-lists";
 import { listeningTrackSchema } from "../model/listening-track.schemas";
+import { linesForTrack, textLines } from "../model/track-lines";
 import { getListeningBooks } from "./listening-catalog.server";
 
 const allBooks = getListeningBooks((book) => `Từ vựng ${book}`);
@@ -21,7 +23,7 @@ const tracks = books.flatMap((book) => book.tracks);
 const vocabBooks = allBooks.filter((book) => book.kind === "vocab");
 const vocabTracks = vocabBooks.flatMap((book) => book.tracks);
 
-/** Playlists on every device hold these ids: one may be added, but none may change or go. */
+/** Playlists on every device hold these ids. Whole recording ids still select all their parts. */
 const listed = {
  "nhip-cau": [
   "nhip-cau/l01-text | 希 我的“希望工程” | text 1 | 337",
@@ -29,19 +31,31 @@ const listed = {
   "nhip-cau/l03-text | 记 我记忆中的两个女孩 | text 3 | 338",
   "nhip-cau/l04-text | 醉 醉人的春夜 | text 4 | 326",
   "nhip-cau/l05-text | 话 话说“面的” | text 5 | 334",
-  "nhip-cau/l05-reading | 投 投诉拒载 | reading 5 | 352",
+  "nhip-cau/l05-reading#nhip-cau-lesson-05-source-562 | 投 投诉拒载 | reading 5 | 117",
+  "nhip-cau/l05-reading#nhip-cau-lesson-05-source-578 | 怎 怎么叫丈夫起床 | reading 5 | 144",
+  "nhip-cau/l05-reading#nhip-cau-lesson-05-source-620 | 封 一封电报 | reading 5 | 86",
   "nhip-cau/l06-text | 眼 眼光 | text 6 | 455",
-  "nhip-cau/l06-reading | 胡 胡适的白话电报 | reading 6 | 413",
+  "nhip-cau/l06-reading#nhip-cau-lesson-06-source-537 | 胡 胡适的白话电报 | reading 6 | 158",
+  "nhip-cau/l06-reading#nhip-cau-lesson-06-source-573 | 吃 “吃”文化 | reading 6 | 151",
+  "nhip-cau/l06-reading#nhip-cau-lesson-06-source-621 | 画 画家和他的孙女 | reading 6 | 100",
   "nhip-cau/l07-text | 吸 吸烟者的烦恼 | text 7 | 338",
-  "nhip-cau/l07-reading | 烟 烟酒不分家 | reading 7 | 269",
+  "nhip-cau/l07-reading#nhip-cau-lesson-07-source-476 | 烟 烟酒不分家 | reading 7 | 74",
+  "nhip-cau/l07-reading#nhip-cau-lesson-07-source-484 | 烟 烟酒对话 | reading 7 | 130",
+  "nhip-cau/l07-reading#nhip-cau-lesson-07-source-522 | 不 不许偷看 | reading 7 | 61",
   "nhip-cau/l08-text | 广 广告与顾客 | text 8 | 434",
   "nhip-cau/l09-text | 李 李群求职记 | text 9 | 445",
-  "nhip-cau/l09-reading | 招 招聘考试 | reading 9 | 428",
+  "nhip-cau/l09-reading#nhip-cau-lesson-09-source-614 | 招 招聘考试 | reading 9 | 182",
+  "nhip-cau/l09-reading#nhip-cau-lesson-09-source-678 | 机 机会意味着什么 | reading 9 | 145",
+  "nhip-cau/l09-reading#nhip-cau-lesson-09-source-702 | 再 再见，礼品店 | reading 9 | 97",
   "nhip-cau/l10-text | 写 写在助残日之前 | text 10 | 410",
   "nhip-cau/l11-text | 热 热爱绿色 | text 11 | 326",
-  "nhip-cau/l11-reading | 保 保护黄河 | reading 11 | 409",
+  "nhip-cau/l11-reading#nhip-cau-lesson-11-section-5-pdf-1 | 保 保护黄河 | reading 11 | 174",
+  "nhip-cau/l11-reading#nhip-cau-lesson-11-section-5-pdf-7 | 对 我对青霉素过敏 | reading 11 | 134",
+  "nhip-cau/l11-reading#nhip-cau-lesson-11-section-5-pdf-35 | 小 小心钥匙 | reading 11 | 97",
   "nhip-cau/l12-text | 买 买彩票 | text 12 | 411",
-  "nhip-cau/l12-reading | 八 八万元奖金应该属于谁 | reading 12 | 557",
+  "nhip-cau/l12-reading#nhip-cau-lesson-12-section-5-pdf-1 | 八 八万元奖金应该属于谁 | reading 12 | 195",
+  "nhip-cau/l12-reading#nhip-cau-lesson-12-section-5-pdf-10 | 买 买彩票与心理卫生 | reading 12 | 207",
+  "nhip-cau/l12-reading#nhip-cau-lesson-12-section-5-pdf-29 | 周 周末之夜 | reading 12 | 151",
  ],
  tm3: [
   "han-thuong-mai-3/l01-text | 开 开户汇款 | text 1 | 110",
@@ -91,6 +105,43 @@ const listed = {
 };
 
 describe("getListeningBooks", () => {
+ it("lists the three parts of lesson 7 in an old playlist and keeps the original MP3", () => {
+  const trackIds = ["nhip-cau/l07-text", "nhip-cau/l07-reading", "nhip-cau/l08-text"];
+  const playlist = listeningPlaylistList({ id: "p", name: "Playlist", trackIds }, books);
+  expect(playlist.tracks.map(({ title }) => title)).toEqual([
+   "吸烟者的烦恼",
+   "烟酒不分家",
+   "烟酒对话",
+   "不许偷看",
+   "广告与顾客",
+  ]);
+  const readings = playlist.tracks.slice(1, 4);
+  expect(readings.map(({ src }) => src)).toEqual(Array(3).fill("/audio/nhip-cau/l07-reading.mp3"));
+  expect(readings.map(({ startSec }) => startSec)).toEqual([0.35, 76.12, 207.73]);
+  const ids = readings.map(({ id }) => id);
+  expect(playlistTrackIds(["missing", trackIds[1], ids[1]], books)).toEqual(["missing", ...ids]);
+  expect(playlistTrackIds([ids[2], ids[0]], books)).toEqual([ids[2], ids[0]]);
+  expect(trackIds).toHaveLength(3);
+ });
+
+ it.each([5, 6, 7, 9, 11, 12])("keeps every recorded line exactly once in lesson %i", (number) => {
+  const lesson = getTextbookLesson("nhip-cau", number);
+  if (!lesson) throw new Error("Missing lesson");
+  const parts = tracks.filter(
+   (track) =>
+    track.bookId === lesson.bookKey && track.lessonNumber === number && track.kind === "reading",
+  );
+  expect(parts).toHaveLength(3);
+  const lines = textLines(lesson, parts[0].src);
+  const heard = parts.flatMap((part) => {
+   const selected = linesForTrack(lines, part);
+   expect(selected[0].startSec).toBe(0);
+   expect(selected.at(-1)?.endSec).toBeCloseTo(part.durationSec);
+   return selected.map(({ hanzi }) => hanzi);
+  });
+  expect(heard).toEqual(lines.map(({ hanzi }) => hanzi));
+ });
+
  it("lists the three textbooks with their names and covers", () => {
   expect(books.map(({ id, title, cover }) => ({ id, title, cover }))).toEqual([
    { id: "nhip-cau", title: "Nhịp cầu Hán ngữ", cover: { glyph: "桥", tone: "accent" } },
@@ -99,7 +150,7 @@ describe("getListeningBooks", () => {
   ]);
  });
 
- it("keeps the address, name, kind, lesson and length of all 59 recordings", () => {
+ it("keeps the address, name, kind, lesson and length of all 71 tracks", () => {
   const lines = books.map((book) => [
    book.id,
    book.tracks.map(
@@ -108,7 +159,8 @@ describe("getListeningBooks", () => {
    ),
   ]);
   expect(Object.fromEntries(lines)).toEqual(listed);
-  expect(tracks).toHaveLength(59);
+  expect(tracks).toHaveLength(71);
+  expect(new Set(tracks.map((track) => track.id)).size).toBe(71);
  });
 
  it("gives every track the name and colour of its book, and what a stored queue needs", () => {
@@ -140,23 +192,27 @@ describe("getListeningBooks", () => {
    .flatMap(({ id, trackIds }) => (id === lesson ? trackIds : []));
   expect(tracksOfLesson).toEqual([
    "nhip-cau/l05-text",
-   "nhip-cau/l05-reading",
+   "nhip-cau/l05-reading#nhip-cau-lesson-05-source-562",
+   "nhip-cau/l05-reading#nhip-cau-lesson-05-source-578",
+   "nhip-cau/l05-reading#nhip-cau-lesson-05-source-620",
    "nhip-cau/l05-vocab",
   ]);
  });
 
- it("lists every recording of these books exactly once, and only files that exist", () => {
+ it("uses the same 59 original recordings and only files that exist", () => {
   const recordings = getTextbookCatalogForBookKeys(["nhip-cau", "tm3", "nghe-han-ngu-3"])
    .flatMap((book) => book.lessons)
    .flatMap(({ bookKey, number }) => getTextbookLesson(bookKey, number)?.sections ?? [])
    .flatMap(({ audio }) => (audio ? [audio.src] : []));
-  expect(tracks.map((track) => track.src).toSorted()).toEqual([...new Set(recordings)].toSorted());
+  const sources = [...new Set(tracks.map((track) => track.src))];
+  expect(sources).toHaveLength(59);
+  expect(sources.toSorted()).toEqual([...new Set(recordings)].toSorted());
   for (const { src } of tracks) expect(existsSync(path.join("public", src)), src).toBe(true);
  });
 
  it.each([
   ["nhip-cau/l05-text", "/hsk/nhip-cau-han-ngu/5?tab=text"],
-  ["nhip-cau/l05-reading", "/hsk/nhip-cau-han-ngu/5?tab=text"],
+  ["nhip-cau/l05-reading#nhip-cau-lesson-05-source-562", "/hsk/nhip-cau-han-ngu/5?tab=text"],
   ["han-thuong-mai-3/l10-text", "/hsk/han-thuong-mai/10?tab=text"],
   ["nghe-han-ngu-3/l02-ext-1", "/skills/nghe-han-ngu-3/2?tab=text#nghe-han-ngu-3-l2-ext-1"],
   // The text tab of this book does not show these questions.

@@ -50,7 +50,7 @@ export function ListeningTrackPicker({
  const checklist = (
   <ListeningTrackChecklist
    books={books}
-   selectedIds={new Set(playlist.trackIds)}
+   selectedIds={new Set(tracks.map((track) => track.id))}
    includeExercises={includeExercises}
    markedIds={markedIds}
    onCheckedChange={(trackIds, checked) => {

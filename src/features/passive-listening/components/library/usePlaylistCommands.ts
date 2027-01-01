@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { toast } from "sonner";
 
-import { listeningPlaylistList } from "../../model/listening-lists";
+import { listeningPlaylistList, playlistTrackIds } from "../../model/listening-lists";
 import {
  MAX_PLAYLIST_NAME_LENGTH,
  type ListeningPlaylist,
@@ -17,10 +17,6 @@ import { restoreTrackIds, withTrackIds, withoutTrackIds } from "./playlist-edits
 export type EditablePlaylist = Pick<ListeningPlaylist, "id" | "name" | "trackIds">;
 export type PlaylistCommands = ReturnType<typeof usePlaylistCommands>;
 
-function storedPlaylist(id: string): EditablePlaylist | undefined {
- return listeningLibraryStore.state.playlists.find((playlist) => playlist.id === id);
-}
-
 /**
  * Every edit of the learner's playlists. Each one is stored at once, starts from what is stored now,
  * and is followed by the queue when that playlist is on.
@@ -29,6 +25,11 @@ export function usePlaylistCommands(books: readonly ListeningBook[]) {
  const t = useTranslations("PassiveListening");
 
  return useMemo(() => {
+  const trackIdsOf = (playlist: EditablePlaylist) => playlistTrackIds(playlist.trackIds, books);
+  const storedPlaylist = (id: string) => {
+   const playlist = listeningLibraryStore.state.playlists.find((item) => item.id === id);
+   return playlist && { ...playlist, trackIds: trackIdsOf(playlist) };
+  };
   const save = (playlist: EditablePlaylist) => {
    listeningLibraryStore.actions.savePlaylist(playlist);
    const { id, title, tracks } = listeningPlaylistList(playlist, books);
@@ -47,6 +48,7 @@ export function usePlaylistCommands(books: readonly ListeningBook[]) {
 
   return {
    createDraft,
+   trackIdsOf,
    /** Stores a new playlist with these tracks. */
    saveNew: (trackIds: string[]) => save({ ...createDraft(), trackIds }),
    /** Stores a playlist that has the name and the tracks of another list, and returns its id. */

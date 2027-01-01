@@ -44,12 +44,21 @@ export function listeningListHref(listId: string) {
   : `${PASSIVE_LISTENING_PATH}?${LISTENING_LIST_PARAM}=${encodeURIComponent(listId)}`;
 }
 
+/** A saved whole recording stands for all its parts. Keep unavailable ids through edits. */
+export function playlistTrackIds(trackIds: readonly string[], books: readonly ListeningBook[]) {
+ const parts = Map.groupBy(
+  books.flatMap((book) => book.tracks.filter((track) => track.startSec !== undefined)),
+  (track) => track.id.split("#")[0],
+ );
+ return [...new Set(trackIds.flatMap((id) => parts.get(id)?.map((track) => track.id) ?? id))];
+}
+
 export function listeningPlaylistList(
  playlist: Pick<ListeningPlaylist, "id" | "name" | "trackIds">,
  books: readonly ListeningBook[],
 ): ListeningList {
  const known = new Map(books.flatMap((book) => book.tracks.map((track) => [track.id, track])));
- const tracks = playlist.trackIds.flatMap((id) => known.get(id) ?? []);
+ const tracks = playlistTrackIds(playlist.trackIds, books).flatMap((id) => known.get(id) ?? []);
  const covers = tracks.map((track) => track.cover);
  return {
   id: playlist.id,

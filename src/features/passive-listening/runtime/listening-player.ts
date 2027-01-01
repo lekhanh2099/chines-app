@@ -96,11 +96,13 @@ const SKIP_SEC = 5;
 const REREAD_AFTER_SEC = 1.5;
 
 /** Made for the first sound and then kept: a phone may only let an element that a tap started go on. */
-const speaker: { audio?: HTMLAudioElement; otherTabs?: BroadcastChannel } = {};
+const speaker: {
+ audio?: HTMLAudioElement;
+ otherTabs?: BroadcastChannel;
+ recording?: Pick<ListeningTrack, "id" | "src" | "startSec">;
+} = {};
 /** Empty while nobody is signed in; then nothing is stored. */
 let userId = "";
-/** The track whose recording is in the element. After a reload, an error or `letGo`, none. */
-let loadedId = "";
 /** The words of the loaded recording, for a track of words: as they are read, and as shown. */
 let recordedWords: readonly SpokenWord[] = [];
 let loadedWords: readonly SpokenWord[] = [];
@@ -123,7 +125,10 @@ function show(change: Partial<ListeningPlayerState>) {
 }
 
 function isLoaded() {
- return loadedId === listeningPlayerStore.state.queue?.currentId;
+ return (
+  speaker.recording !== undefined &&
+  speaker.recording.id === listeningPlayerStore.state.queue?.currentId
+ );
 }
 
 /** The sound of the element, or its silence, belongs to the current track. */
@@ -151,10 +156,11 @@ function editWords(edits: WordEdits) {
 
 /** The store stands still while the page is hidden, so the element is asked whenever it knows. */
 export function position() {
- const { audio } = speaker;
- return audio && audio.readyState > 0 && isLoaded()
-  ? audio.currentTime
-  : listeningPlayerStore.state.positionSec;
+ const { audio, recording } = speaker;
+ const { positionSec, durationSec } = listeningPlayerStore.state;
+ if (!audio || audio.readyState === 0 || !isLoaded()) return positionSec;
+ if (recording?.startSec === undefined) return audio.currentTime;
+ return Math.max(0, Math.min(durationSec, audio.currentTime - recording.startSec));
 }
 
 function showPosition() {
@@ -243,7 +249,7 @@ function letGo() {
  const { audio } = speaker;
  if (audio?.src) {
   pausePlayback();
-  loadedId = "";
+  speaker.recording = undefined;
   // Emptied, the element is not what the browser resumes when a headset key is pressed.
   audio.removeAttribute("src");
   audio.load();
@@ -272,16 +278,19 @@ function start() {
 /** Puts a recording into the element, at the position of the player, and plays it. */
 function load(
  audio: HTMLAudioElement,
- { id, src }: Pick<ListeningTrack, "id" | "src">,
+ track: Pick<ListeningTrack, "id" | "src" | "startSec">,
  words: readonly SpokenWord[] = [],
 ) {
- loadedId = id;
+ const reuse = speaker.recording?.src === track.src && audio.readyState > 0;
+ speaker.recording = track;
  setWords(words);
  awaitedId = "";
  preparedId = "";
  audio.loop = false;
- audio.src = src;
- audio.currentTime = listeningPlayerStore.state.positionSec;
+ if (!reuse) audio.src = track.src;
+ audio.currentTime = (track.startSec ?? 0) + listeningPlayerStore.state.positionSec;
+ // Seeking within a playing MP3 does not emit another play event.
+ if (reuse && !audio.paused) showMediaSession();
  showWord();
  play(audio);
 }
@@ -292,7 +301,7 @@ function load(
  * it go on with the words.
  */
 function awaitWords(audio: HTMLAudioElement, track: ListeningTrack) {
- loadedId = "";
+ speaker.recording = undefined;
  awaitedId = track.id;
  show({ status: statuses.loading });
  audio.loop = true;
@@ -345,7 +354,7 @@ function select(queue: ListeningQueue, positionSec = 0) {
   positionSec,
   ...(isNewTrack && { durationSec: track.durationSec, word: undefined }),
  });
- if (speaker.audio && isLoaded()) speaker.audio.currentTime = positionSec;
+ if (speaker.audio && isLoaded()) speaker.audio.currentTime = (track?.startSec ?? 0) + positionSec;
  if (queue !== last.queue) saveQueue();
  savePosition();
 }
@@ -435,7 +444,7 @@ function handlePlaying() {
 function handleTimeUpdate(audio: HTMLAudioElement) {
  // While a recording is still being opened, its position says nothing.
  if (audio.readyState === 0) return;
- const { queue, status, sleep } = listeningPlayerStore.state;
+ const { queue, status, sleep, durationSec } = listeningPlayerStore.state;
  const now = performance.now();
  if (status === statuses.playing && sleep === sleeps.minutes) {
   sleepLeftSec -= (now - countedAt) / 1000;
@@ -445,10 +454,16 @@ function handleTimeUpdate(audio: HTMLAudioElement) {
   }
  }
  countedAt = now;
- if (Math.abs(audio.currentTime - savedSec) >= CHECKPOINT_SEC) savePosition();
+ const startSec = speaker.recording?.startSec;
+ const nowSec = position();
+ if (startSec !== undefined && !audio.paused && audio.currentTime >= startSec + durationSec) {
+  handleEnded();
+  return;
+ }
+ if (Math.abs(nowSec - savedSec) >= CHECKPOINT_SEC) savePosition();
  if (!document.hidden) showPosition();
  showWord();
- if (queue && audio.duration - audio.currentTime < PREPARE_BEFORE_END_SEC) prepareNext(queue);
+ if (queue && durationSec - nowSec < PREPARE_BEFORE_END_SEC) prepareNext(queue);
 }
 
 /** Names the word that is being read, also on the lock screen. */
@@ -460,9 +475,10 @@ function showWord() {
 }
 
 function handleMetadata(audio: HTMLAudioElement) {
- const { positionSec } = listeningPlayerStore.state;
+ const startSec = speaker.recording?.startSec ?? 0;
+ const target = startSec + listeningPlayerStore.state.positionSec;
  // A browser may have dropped the position that was set before it knew the recording.
- if (audio.currentTime < positionSec - 1) audio.currentTime = positionSec;
+ if (audio.currentTime < target - 1 || audio.currentTime < startSec) audio.currentTime = target;
 }
 
 function handleEnded() {
@@ -473,7 +489,7 @@ function handleEnded() {
  if (repeat === repeats.one && !queue.currentIsRemoved) select(queue);
  else selectNext();
  if (sleep === sleeps.trackEnd) sleepAfter(0);
- if (isOver) showPaused();
+ if (isOver) pausePlayback();
  else start();
 }
 
@@ -487,7 +503,7 @@ function handleError() {
  if (!queue) return;
  showPosition();
  savePosition();
- loadedId = "";
+ speaker.recording = undefined;
  awaitedId = "";
  // The next start loads it again.
  if (status === statuses.paused) return;
@@ -547,7 +563,9 @@ function openAudio() {
  on("timeupdate", handleTimeUpdate);
  on("loadedmetadata", handleMetadata);
  on("durationchange", () => {
-  if (Number.isFinite(audio.duration)) show({ durationSec: audio.duration });
+  if (speaker.recording?.startSec === undefined && Number.isFinite(audio.duration)) {
+   show({ durationSec: audio.duration });
+  }
   showMediaSession();
  });
  on("seeked", showMediaSession);

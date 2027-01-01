@@ -322,6 +322,85 @@ describe("the end of a track", () => {
  });
 });
 
+describe("parts of the same recording", () => {
+ const recording = {
+  ...list(),
+  tracks: [
+   { ...track("reading"), src: "/audio/lesson.mp3", startSec: 0.35, durationSec: 10 },
+   { ...track("dialogue"), src: "/audio/lesson.mp3", startSec: 12, durationSec: 15 },
+   track("next"),
+  ],
+ };
+
+ it("advances inside the MP3 and seeks, repeats and resumes on the clock of the part", async () => {
+  const { player, store, currentId } = await openPage();
+  player.playList(recording);
+  const [audio] = audios;
+  await audio.arrive(60);
+  expect(audio.currentTime).toBe(0.35);
+  expect(store.state.durationSec).toBe(10);
+  page.hidden = true;
+  await audio.sound(10);
+  expect(currentId()).toBe("dialogue");
+  expect(audio.loads).toEqual(["/audio/lesson.mp3"]);
+  expect(audio.currentTime).toBe(12);
+  expect(store.state).toMatchObject({ durationSec: 15, positionSec: 0 });
+  page.hidden = false;
+  player.setRepeat("one");
+  player.seekTo(14);
+  await audio.sound(1);
+  expect(currentId()).toBe("dialogue");
+  expect(audio.currentTime).toBe(12);
+  player.playFrom(5);
+  await audio.flush();
+  expect(audio.currentTime).toBe(17);
+  expect(mediaSession.setPositionState).toHaveBeenLastCalledWith({
+   position: 5,
+   duration: 15,
+   playbackRate: 1,
+  });
+  player.toggle();
+  const later = await openPage();
+  expect(later.store.state).toMatchObject({ positionSec: 5, durationSec: 15, status: "paused" });
+  later.player.toggle();
+  expect(audios[0].currentTime).toBe(17);
+  audios[0].currentTime = 0;
+  await audios[0].arrive();
+  expect(audios[0].currentTime).toBe(17);
+ });
+
+ it("stops the original sound at a sleep boundary and does not advance a paused seek", async () => {
+  const { player, store, currentId } = await openPage();
+  player.playList({ ...recording, startId: "dialogue" });
+  const [audio] = audios;
+  await audio.arrive();
+  player.toggle();
+  player.seekTo(90);
+  await audio.flush();
+  expect(audio.currentTime).toBe(27);
+  expect(currentId()).toBe("dialogue");
+  player.seekTo(-1);
+  expect(audio.currentTime).toBe(12);
+  player.sleepAtTrackEnd();
+  player.toggle();
+  await audio.sound(15);
+  expect(audio.paused).toBe(true);
+  expect(currentId()).toBe("next");
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 0, sleep: "off" });
+ });
+
+ it("stops a single part without leaking the rest of the recording when repeat is off", async () => {
+  const { player, store } = await openPage();
+  player.setRepeat("off");
+  player.playList({ ...recording, tracks: [recording.tracks[1]] });
+  const [audio] = audios;
+  await audio.arrive();
+  await audio.sound(15);
+  expect(audio).toMatchObject({ paused: true, currentTime: 12 });
+  expect(store.state).toMatchObject({ status: "paused", positionSec: 0 });
+ });
+});
+
 describe("on Android, behind a locked screen", () => {
  const playPhone = async (...ids: string[]) => {
   const opened = await openPage();

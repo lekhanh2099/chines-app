@@ -13,7 +13,7 @@ import { editPlacedWord } from "@/features/hanzihome/vocabulary-index/learner-wo
 
 import type { LineWord } from "../../model/line-pinyin";
 import { listeningTrackKindSchema, type ListeningTrack } from "../../model/listening-track.schemas";
-import { isTextTrack, textLines, type TrackLine } from "../../model/track-lines";
+import { isTextTrack, linesForTrack, textLines, type TrackLine } from "../../model/track-lines";
 import { listeningPlayerStore, listeningStatusSchema } from "../../runtime/listening-player-store";
 import { vocabRecording, type SpokenWord } from "../../runtime/vocab-recording";
 
@@ -39,7 +39,7 @@ function wordLine({ startSec, hanzi, pinyin, meaning }: SpokenWord): TrackLine {
 
 function trackTextOptions(track: ListeningTrack) {
  return queryOptions({
-  queryKey: ["listening", "text", track.id],
+  queryKey: ["listening", "text", track.startSec === undefined ? track.id : track.src],
   queryFn: ({ signal }) => loadText(track, signal),
   staleTime: Infinity,
   // The service worker answers without a connection when it has seen the lesson before.
@@ -52,10 +52,10 @@ export function useTrackLines(track: ListeningTrack) {
  const edits = useWordEdits();
  const select = useCallback(
   ({ words, lines }: SpokenText) => [
-   ...lines,
+   ...linesForTrack(lines, track),
    ...words.map((word) => wordLine(editPlacedWord(word, edits))),
   ],
-  [edits],
+  [edits, track],
  );
  return useQuery({ ...trackTextOptions(track), select });
 }

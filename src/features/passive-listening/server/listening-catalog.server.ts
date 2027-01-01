@@ -2,6 +2,7 @@ import "server-only";
 
 import {
  buildTextbookHref,
+ buildTextListeningParts,
  lessonDisplayTitle,
  splitTrailingTranslation,
  stripLeadingEmoji,
@@ -120,20 +121,22 @@ function recordingTracks(
   // The questions about a text play the recording of that text again.
   if (section.category === "practice" && kind !== exercise) return [];
 
-  const ownTitle = kind === reading || kind === extra ? sectionTitle(section) : "";
-  return [
-   {
+  return buildTextListeningParts(lesson.bookKey, section).map((target) => {
+   const { cue } = target;
+   const ownTitle = kind === reading || kind === extra ? sectionTitle(target) : "";
+   return {
     ...titleAndCover(ownTitle || lessonTitle(lesson.title), book.cover),
-    id,
+    id: cue ? `${id}#${target.id}` : id,
     src,
     kind,
     bookId: book.id,
     bookTitle: book.title,
     lessonNumber: lesson.number,
-    durationSec,
+    ...(cue && { startSec: cue.startSec }),
+    durationSec: cue ? cue.endSec - cue.startSec : durationSec,
     href: sectionHref(lesson, section, kind),
-   },
-  ];
+   };
+  });
  });
  return listeningTrackKindSchema.options.flatMap((kind) =>
   tracks.filter((track) => track.kind === kind),
