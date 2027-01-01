@@ -278,6 +278,12 @@ function LessonRecording({
   effectiveDuration > 0 ? Math.min(1, Math.max(0, currentTime / effectiveDuration)) : 0;
  const canControlWithShortcuts = isPlaying || pausedByShortcut;
  const hasTrackNavigation = Boolean(onPreviousTrack || onNextTrack);
+ const followRecording = dock?.current.followRecording;
+
+ useEffect(() => {
+  const element = audioRef.current;
+  if (element && followRecording) return followRecording(element);
+ }, [audioRef, followRecording]);
 
  useEffect(() => {
   const stop = () => {
@@ -681,6 +687,8 @@ type LessonListeningSource = {
  label: string;
  /** The recording for this part; parts without one are read aloud by the reader instead. */
  audio?: LessonAudioTrack;
+ /** The textbook reader follows this recording's own media clock. */
+ followRecording?: (element: HTMLAudioElement) => () => void;
 };
 
 const MINI_STORAGE_KEY = "hanzihome:lesson-listening-mini";

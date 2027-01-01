@@ -232,7 +232,13 @@ export function ReaderSegmentGlyphs({
  const pinyinPeek = useLearnerPinyinPeek(
   glyphAnalysis !== undefined && (vocabularyByStart.size > 0 || !display.showPinyin),
  );
- if (!services.speech && annotations.length === 0 && !inlinePinyin && !pinyinPeek) {
+ if (
+  status === "idle" &&
+  !services.speech &&
+  annotations.length === 0 &&
+  !inlinePinyin &&
+  !pinyinPeek
+ ) {
   return segment.zh;
  }
 

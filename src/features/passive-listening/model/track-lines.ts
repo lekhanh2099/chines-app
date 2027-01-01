@@ -40,12 +40,7 @@ export function lineIndexAt(lines: readonly TrackLine[], positionSec: number) {
  return lines.findLastIndex(({ startSec }) => startSec <= positionSec + lead);
 }
 
-const graphemes = new Intl.Segmenter("zh-CN", { granularity: "grapheme" });
-
-/** Keep offsets into the original line, including when a character takes two code units. */
-export function spokenCharacters(hanzi: string) {
- return [...graphemes.segment(hanzi)].filter(({ segment }) => /[\p{L}\p{N}]/u.test(segment));
-}
+export { spokenCharacters } from "@/features/hanzihome/components/lesson-overview/progressive-study-text-utils";
 
 /** Estimate within the recorded sentence only. The silence before the next one has no character. */
 export function characterIndexAt(

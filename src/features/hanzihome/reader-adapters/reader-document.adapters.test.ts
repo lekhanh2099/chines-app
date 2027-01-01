@@ -4,12 +4,14 @@ import type { ReaderDocumentResource } from "@/features/reading/model/reading-do
 import { readerResourceToDocument } from "@/features/reading/adapters/reading-resource.adapter";
 import {
  buildBusinessChineseReaderDocument,
+ buildRecordingPosition,
  buildTextbookHref,
 } from "@/features/hanzihome/reader-adapters/business-chinese.adapter";
 import {
  getTextbookCatalog,
  getTextbookLesson,
 } from "@/features/hanzihome/static-json/business-chinese-static-content";
+import { cookReaderData } from "@/features/reader/model/cook-reader-data";
 
 const now = "2026-08-18T00:00:00.000Z";
 
@@ -96,6 +98,58 @@ function createResource(): ReaderDocumentResource {
 }
 
 describe("unified reader source adapters", () => {
+ it("keeps offsets for repeated sentences, skipping punctuation and other sources", () => {
+  const src = "/audio/test.mp3";
+  const label = "好，𠮷！";
+  const text = label.repeat(2);
+  const at = buildRecordingPosition(
+   {
+    id: "dialogue",
+    category: "text",
+    title: "Dialogue",
+    audio: { src },
+    blocks: [
+     {
+      type: "paragraph",
+      id: "turn",
+      text,
+      rows: [],
+      sentenceAudioCues: [
+       { src: "/audio/other.mp3", label, startSec: 0, endSec: 1 },
+       { src, label, startSec: 1, endSec: 3 },
+       { src, label, startSec: 4, endSec: 6 },
+      ],
+     },
+    ],
+   },
+   { turn: { id: "turn", kind: "dialogue-turn", zh: text, sectionId: "dialogue" } },
+  );
+  expect(at(0)).toMatchObject({ segmentId: null, nextSec: 1 });
+  expect(at(2)).toEqual({ segmentId: "turn", startOffset: 2, nextSec: 3 });
+  expect(at(3)).toMatchObject({ segmentId: null, nextSec: 4 });
+  expect(at(4)).toEqual({ segmentId: "turn", startOffset: 5, nextSec: 5 });
+  expect(at(5)).toEqual({ segmentId: "turn", startOffset: 7, nextSec: 6 });
+ });
+
+ it("follows the original lesson 12 recording inside a paragraph, through silence and backwards", () => {
+  const lesson = getTextbookLesson("nhip-cau", 12);
+  const section = lesson?.sections.find(
+   (item) => item.audio?.src === "/audio/nhip-cau/l12-text.mp3",
+  );
+  if (!lesson || !section) throw new Error("Missing lesson 12 recording");
+  const { segmentsById } = cookReaderData(buildBusinessChineseReaderDocument(lesson, "text"));
+  const at = buildRecordingPosition(section, segmentsById);
+  const first = "nhip-cau-lesson-12-pdf-text-1";
+  expect(at(2).segmentId).toBeNull();
+  expect(at(3.08)).toMatchObject({ segmentId: first, startOffset: 0 });
+  expect(at(6)).toMatchObject({ segmentId: first, startOffset: 10 });
+  expect(at(8.94)).toMatchObject({ segmentId: null, nextSec: 9.06 });
+  expect(at(9.06)).toMatchObject({ segmentId: first, startOffset: 23 });
+  expect(at(81.36)).toMatchObject({ segmentId: "nhip-cau-lesson-12-pdf-text-2", startOffset: 0 });
+  expect(at(411.25).segmentId).toBeNull();
+  expect(at(3.08)).toMatchObject({ segmentId: first, startOffset: 0 });
+ });
+
  it.each(getTextbookCatalog())(
   "preserves canonical reading targets and a real source href for $label",
   (book) => {
