@@ -8,7 +8,7 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 
 | Tên     | Nghĩa                                                                                                                           |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Track   | Một bản thu nguyên bài, hoặc từ vựng của một bài đọc liền một mạch. `id` không bao giờ đổi vì playlist trên mọi máy trỏ vào nó. |
+| Track   | Một bản thu nguyên bài, một phần của bản thu hoặc từ vựng của một bài. `id` ổn định để playlist trên mọi thiết bị trỏ đúng bài. |
 | Book    | Một nguồn track theo thứ tự bài: các bản thu (`book`) hoặc từ vựng (`vocab`) của một giáo trình.                                |
 | List    | Thứ đang xem và có thể phát: tất cả bản thu, các bài đã đánh dấu, một book, hoặc một playlist của người học.                    |
 | Queue   | Bản chụp của list tại lúc bấm phát. Xem list khác không đụng tới queue; list gốc bị xóa thì queue vẫn chạy.                     |
@@ -34,6 +34,7 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 
 ### Chuyển bài
 
+- Với bài đọc thêm có nhiều phần, thư viện dùng cùng mốc với menu nghe của giáo trình (`buildTextListeningParts`). Mỗi phần có tên và thời lượng riêng. Tua, lặp, hẹn giờ, lời bài và vị trí lưu đều tính từ đầu phần. Khi đổi phần trong cùng bản thu, trình phát tua trong file MP3 đang mở.
 - Trên Android, một thẻ audio im lặng chạy lặp song song suốt lúc playlist phát (`runtime/media-session-keeper.ts`). Nếu không, giữa hai bài có lúc không thẻ nào phát, Chrome bỏ thông báo phát nhạc và khi tắt màn hình thì Android không cho phát lại: hết một bài là tắt luôn.
 - Hết bài tự sang bài sau. Lặp có ba nấc: cả danh sách (mặc định), một bài, không lặp. Không lặp mà hết danh sách thì dừng, quay về bài đầu, chờ bấm phát.
 - `Bài sau` ở bài cuối quay về bài đầu. Đang lặp một bài mà bấm `Bài sau` thì vẫn sang bài khác.
@@ -98,6 +99,7 @@ Tài liệu này là contract của hành vi. Đổi hành vi thì sửa ở đ�
 
 ### Playlist của người học
 
+- ID cũ của một bản thu trỏ đến đủ các phần theo thứ tự trong sách. Mỗi phần có ID riêng ghép từ ID bản thu và ID tiêu đề trong sách. Mở playlist cũ chỉ hiển thị các phần, khi người học chỉnh danh sách mới lưu các ID riêng.
 - `+` mở một playlist mới ở chế độ sửa: ô tên và khung `Chọn bài`. Playlist chỉ được lưu khi có bài đầu tiên hoặc khi đổi tên, nên mở ra rồi đóng lại không để rác.
 - Trong khung `Chọn bài` mỗi lần tick là lưu ngay, không có nút lưu. Bài mới vào cuối danh sách. Đổi thứ tự bằng `Chuyển lên`, `Chuyển xuống`.
 - `Lưu thành playlist` chép những bài đang hiện của một giáo trình thành playlist mới rồi mở chế độ sửa để bớt bài.

@@ -22,6 +22,8 @@ export const listeningTrackSchema = z.strictObject({
  bookId: z.string().min(1),
  bookTitle: z.string().min(1),
  lessonNumber: z.number().int().positive(),
+ /** Only for a part of a recording. Positions in the player are relative to this point. */
+ startSec: z.number().nonnegative().optional(),
  /** For `vocab` an estimate: the player knows the length once the words are read out. */
  durationSec: z.number().positive(),
  /** Only for `vocab`. */

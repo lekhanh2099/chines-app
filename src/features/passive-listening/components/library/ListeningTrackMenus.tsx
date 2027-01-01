@@ -40,7 +40,7 @@ function PlaylistItems({ track, commands }: TrackMenuProps) {
    {playlists.map((playlist) => (
     <DropdownMenuCheckboxItem
      key={playlist.id}
-     checked={playlist.trackIds.includes(track.id)}
+     checked={commands.trackIdsOf(playlist).includes(track.id)}
      onSelect={(event) => event.preventDefault()}
      onCheckedChange={(checked) =>
       checked

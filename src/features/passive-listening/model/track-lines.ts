@@ -31,6 +31,19 @@ export function isTextTrack({ kind }: Pick<ListeningTrack, "kind">) {
  return kind !== vocab && kind !== exercise;
 }
 
+/** Parts share the MP3's cached lines, but each seek and highlight starts at its own zero. */
+export function linesForTrack(
+ lines: readonly TrackLine[],
+ { startSec, durationSec }: Pick<ListeningTrack, "startSec" | "durationSec">,
+): readonly TrackLine[] {
+ if (startSec === undefined) return lines;
+ return lines.flatMap((line) => {
+  const offset = line.startSec - startSec;
+  if (offset < 0 || offset >= durationSec || line.endSec === undefined) return [];
+  return { ...line, startSec: offset, endSec: line.endSec - startSec };
+ });
+}
+
 /** Words follow the player's coarse updates. Sentences use the exact start of the recording cue. */
 const WORD_LEAD_SEC = 0.15;
 
